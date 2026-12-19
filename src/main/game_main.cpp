@@ -15,35 +15,58 @@
 #include "src/main/heap_pool_global.h"
 #include "src/main/game_context.h"
 
-INCLUDE_RODATA("src/main/game_main", D_800004A0);
+// Built -O3 (Makefile O3_SRCS): the functions small enough to inline are deferred to the end of the
+// TU and emitted in reverse order of definition, after gGameContext's static constructor and
+// destructor. So their source order is the reverse of the ROM's.
 
-INCLUDE_RODATA("src/main/game_main", D_800004B0);
+GameContext gGameContext;
 
-#ifdef NON_MATCHING
-void Game_InitHeaps(void) {  // differs: unverified draft (paperboy-n64)
-    s32 total_size = ((gScreenWidth * gScreenHeight * gScreenDepth) >> 2) + 0x100;
-    gFrameBufferHeap = gHeapPool.alloc(total_size, 6);
+// The game's heaps, allocated from gHeapPool.
+s32 gFrameBufferHeap;
+s32 gDisplayListHeap;
+s32 gFileHeap;
+s32 gMusicHeap;
+s32 gSongHeap;
+s32 gSoundBankHeap;
+s32 gGameHeap;
+s32 gSurfaceHeap;
 
-    total_size += 0x3C800;
-    gDisplayListHeap = gHeapPool.alloc(0x3C800, 6);
+// The message of a fatal error or a failed assertion.
+static char sErrorText[0x100];
 
-    total_size += 0x28000;
-    gFileHeap = gHeapPool.alloc(0x28000, 4);
+// Divides gHeapPool into the game's heaps and gives each subsystem its heap. The game heap gets
+// what the fixed sizes leave.
+void Game_InitHeaps(void) {
+    s32 size;
+    s32 total;
 
-    total_size += 0x38000;
-    gMusicHeap = gHeapPool.alloc(0x38000, 6);
+    total = size = ((gScreenWidth * gScreenHeight * gScreenDepth) >> 2) + 0x100;
+    gFrameBufferHeap = gHeapPool.alloc(size, 6);
 
-    total_size += 0x8800;
-    gSongHeap = gHeapPool.alloc(0x8800, 3);
+    size = 0x3C800;
+    total += size;
+    gDisplayListHeap = gHeapPool.alloc(size, 6);
 
-    total_size += 0x1C000;
-    gSoundBankHeap = gHeapPool.alloc(0x1C000, 3);
+    size = 0x28000;
+    total += size;
+    gFileHeap = gHeapPool.alloc(size, 4);
 
-    s32 temp_s0 = ((gScreenWidth * gScreenHeight << 4) >> 3) + 0x100;
-    total_size += temp_s0;
+    size = 0x38000;
+    total += size;
+    gMusicHeap = gHeapPool.alloc(size, 6);
 
-    gGameHeap = gHeapPool.alloc((gHeapSize - total_size) - 0x80, 3);
-    gSurfaceHeap = gHeapPool.alloc(temp_s0, 6);
+    size = 0x8800;
+    total += size;
+    gSongHeap = gHeapPool.alloc(size, 3);
+
+    size = 0x1C000;
+    total += size;
+    gSoundBankHeap = gHeapPool.alloc(size, 3);
+
+    s32 surfaceSize = ((gScreenWidth * gScreenHeight << 4) >> 3) + 0x100;
+    total += surfaceSize;
+    gGameHeap = gHeapPool.alloc((gHeapSize - total) - 0x80, 3);
+    gSurfaceHeap = gHeapPool.alloc(surfaceSize, 6);
 
     N64FrameBuffer_SetHeapId(gFrameBufferHeap);
     N64DisplayList::setHeapId(gDisplayListHeap);
@@ -56,21 +79,26 @@ void Game_InitHeaps(void) {  // differs: unverified draft (paperboy-n64)
     MusSong_SetHeapId(gSongHeap);
     Heap_PushId(gGameHeap);
 }
-#else
-INCLUDE_ASM("src/main/game_main", Game_InitHeaps);
-#endif
 
-#ifdef NON_MATCHING
-// The game context; the compiler writes its static constructor and destructor.
-// differs: -O2 emits _GLOBAL_.D before _GLOBAL_.I (after Game_Main); under -O3, with Game_Main,
-// __assert and Error_Halt defined in that order after this, the TU comes out as the ROM has it
-// (docs/compiler.md, research/decomp/main_game_main.md)
-GameContext gGameContext;
-#else
-INCLUDE_ASM("src/main/game_main", _GLOBAL_.I.gGameContext);
+s32 Game_Main(s32 argc, u8** argv) {
+    Game_InitHeaps();
+    if (gGameContext.createApp(argc, argv) != 0) {
+        gGameContext.run();
+        gGameContext.destroyApp();
+    }
+    return 0;
+}
 
-INCLUDE_ASM("src/main/game_main", _GLOBAL_.D.gGameContext);
-#endif
+void __assert(const char* msg, const char* file, s32 line, const char* prettyMsg) {
+    const char* p = prettyMsg;
+    if (p == NULL) {
+        p = "<NO PRETTYMSG>";
+    }
+    sprintf(sErrorText, "%s,\nfile %s, line %d, (%s)", msg, file, line, p);
+    __asm__("break 1, 7");
+    while (1) {
+    }
+}
 
 void Error_Halt(s32 errCode, const char* file, s32 line, const char* prettyMsg) {
     const char* msg;
@@ -103,30 +131,10 @@ void Error_Halt(s32 errCode, const char* file, s32 line, const char* prettyMsg) 
             break;
     }
     if (p == NULL) {
-        p = D_800004A0;
+        p = "<NO PRETTYMSG>";
     }
-    sprintf(gErrorText, D_800004B0, msg, file, line, p);
+    sprintf(sErrorText, "%s,\nfile %s, line %d, (%s)", msg, file, line, p);
     __asm__("break 1, 7");
     while (1) {
     }
-}
-
-void __assert(const char* msg, const char* file, s32 line, const char* prettyMsg) {
-    const char* p = prettyMsg;
-    if (p == NULL) {
-        p = D_800004A0;
-    }
-    sprintf(gErrorText, D_800004B0, msg, file, line, p);
-    __asm__("break 1, 7");
-    while (1) {
-    }
-}
-
-s32 Game_Main(s32 argc, u8** argv) {
-    Game_InitHeaps();
-    if (gGameContext.createApp(argc, argv) != 0) {
-        gGameContext.run();
-        gGameContext.destroyApp();
-    }
-    return 0;
 }

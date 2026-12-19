@@ -10,7 +10,6 @@ scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence an
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
 init__14MusAudioDriverl,src/main/mus_audio_driver,1,four config loads are scheduled after two more stores
 destroyMusicBank__14MusAudioDriverP12MusMusicBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
-Game_InitHeaps,src/main/game_main,2,register allocation of the running total (a1/s1) and one instruction more
 destroySoundBank__14MusAudioDriverP12MusSoundBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
 computeWithoutListener__11SoundSource,src/main/sound_source,2,the zero constant lives in one callee-saved register; the ROM reloads it after the pan
 computeForListener__11SoundSourceP13SoundListener,src/main/sound_source,2,one more callee-saved register; same zero-constant reuse as computeWithoutListener__11SoundSource
@@ -440,8 +439,6 @@ advance__6Playerl,src/seg2/player,3,draft: 11 instructions short; register alloc
 custom__6PlayerUc,src/seg2/player,3,draft: 0x54 bytes longer and a frame 0x28 larger (the ROM shares the vector slots between cases); case bodies laid out differently
 render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float register and the house-arrow loop allocated differently
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
-_GLOBAL_.I.gGameContext,src/main/game_main,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
-_GLOBAL_.D.gGameContext,src/main/game_main,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
 func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused
 _._15ObjectGroupIter,src/seg2/object_record,2,the empty destructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
 __15ObjectGroupIter,src/seg2/object_record,2,the empty constructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)

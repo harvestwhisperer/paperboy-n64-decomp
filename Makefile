@@ -67,7 +67,7 @@ CC1PL   := wibo $(SN_DIR)/gcc-2.8.1-sn/cc1pln64.exe
 CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
-O3_SRCS := src/main/n64_app.cpp src/main/gol_font_base.cpp src/main/tiled_surface.cpp src/seg2/ui_element.cpp
+O3_SRCS := src/main/n64_app.cpp src/main/gol_font_base.cpp src/main/tiled_surface.cpp src/seg2/ui_element.cpp src/main/game_main.cpp
 cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \
@@ -90,11 +90,23 @@ all: verify
 
 split:
 	$(PYTHON) tools/atlas/atlas.py gen
-	rm -rf $(ASM_DIR) $(ASSET_DIR) $(LD_SCRIPT)
-	@mkdir -p research/splat
-	$(SPLAT) split $(SPLAT_YAML) 2>&1 | tee research/splat/$(VERSION).log | grep -iE 'error|warn' || true
-	@test -f $(LD_SCRIPT)
+	@$(MAKE) --no-print-directory splat-$(VERSION)
 	$(PYTHON) tools/assets/ljam.py extract $(ASSET_DIR)/jam.bin $(JAM_DIR)
+
+# one version's splat run and build: `make -j all-versions` runs the versions side by side (the atlas
+# and assets/jam/, which they share, stay outside). Files splat writes again unchanged keep their
+# times, so the build after a split compiles only what changed.
+splat-%:
+	@rm -rf build/$*/old build/$*/paperboy.$*.ld
+	@mkdir -p research/splat build/$*/old asm/$* assets/$*
+	@mv asm/$* build/$*/old/asm; mv assets/$* build/$*/old/assets
+	$(SPLAT) split config/$*/splat.$*.yaml 2>&1 | tee research/splat/$*.log | grep -iE 'error|warn' || true
+	@test -f build/$*/paperboy.$*.ld
+	@$(PYTHON) tools/keep_mtimes.py build/$*/old/asm asm/$* build/$*/old/assets assets/$*
+	@rm -rf build/$*/old
+
+build-%:
+	@$(MAKE) --no-print-directory VERSION=$*
 
 $(LD_SCRIPT):
 	@echo "Missing $(LD_SCRIPT); run 'make split VERSION=$(VERSION)' first" && false
@@ -108,7 +120,7 @@ $(BUILD_DIR)/lib/libmus/src/%.o: C_CPPFLAGS += -Ilib/libmus/src -Iultralib/inclu
 $(BUILD_DIR)/lib/n_audio/src/%.o: C_CPPFLAGS += -Ilib/n_audio/src -Iultralib/include/PR \
                                                -Iultralib/include/compiler/gcc -DN_MICRO
 
-$(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
+$(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s) Makefile
 	@mkdir -p $(dir $@)
 	$(CPP) $(C_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.i) $<
 	$(CC1) $(call cflags_for,$<) $(@:.o=.i) -o $(@:.o=.cc.s)
@@ -116,7 +128,7 @@ $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
 
 # cc1pln64 accepts a call to an undeclared function (an implicit `int f(...)`) with a warning:
 # that changes the code, so it fails the build.
-$(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s)
+$(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s) Makefile
 	@mkdir -p $(dir $@)
 	$(CPP) $(CXX_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.ii) $<
 	$(CC1PL) $(call cflags_for,$<) $(@:.o=.ii) -o $(@:.o=.cc.s) 2> $(@:.o=.err); s=$$?; cat $(@:.o=.err) >&2; \
@@ -158,7 +170,10 @@ verify: $(ROM)
 	@$(PYTHON) tools/verify_rom.py $(ROM) $(BASEROM)
 
 all-versions:
-	@set -e; for v in $(VERSIONS); do $(MAKE) --no-print-directory split VERSION=$$v; $(MAKE) --no-print-directory VERSION=$$v; done
+	$(PYTHON) tools/atlas/atlas.py gen
+	@$(MAKE) --no-print-directory $(VERSIONS:%=splat-%)
+	@set -e; for v in $(VERSIONS); do $(PYTHON) tools/assets/ljam.py extract assets/$$v/jam.bin $(JAM_DIR); done
+	@$(MAKE) --no-print-directory $(VERSIONS:%=build-%)
 
 # the C/C++ pipeline of this VERSION, for tools (tools/compare_func.py)
 assets:
@@ -185,14 +200,17 @@ progress:
 # NON_MATCHING drafts: compile every source that has them with -DNON_MATCHING (objects are not
 # linked; the ROM check covers the matching build)
 check-nm:
-	@set -e; n=0; for f in $$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); do \
-	    case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
-	    case " $(O3_SRCS) " in *" $$f "*) fl="$(subst -O2,-O3,$(CFLAGS))";; *) fl="$(CFLAGS)";; esac; \
+	@set -e; l=$$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); \
+	    $(MAKE) --no-print-directory $$(printf 'nm/%s ' $$l); \
+	    echo "check-nm: $$(echo $$l | wc -w) file(s) with NON_MATCHING drafts compile and assemble ($(VERSION))"
+
+nm/%:
+	@f=$*; case $$f in *.cpp) pp="$(CXX_CPPFLAGS)"; cc="$(CC1PL)";; *) pp="$(C_CPPFLAGS)"; cc="$(CC1)";; esac; \
 	    o=build/$(VERSION)-nm/$${f%.*}; mkdir -p $$(dirname $$o); \
-	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f; $$cc $$fl $$o.i -o $$o.s 2> $$o.err || { cat $$o.err; exit 1; }; \
-	    if grep -q "implicit declaration" $$o.err; then grep "implicit declaration" $$o.err; echo "$$f: call to an undeclared function"; exit 1; fi; \
-	    $(ASN64) $(AS) $$o.s $(C_ASFLAGS) -o $$o.o; n=$$((n+1)); \
-	done; echo "check-nm: $$n file(s) with NON_MATCHING drafts compile and assemble ($(VERSION))"
+	    $(CPP) $$pp -DNON_MATCHING -o $$o.i $$f || exit 1; \
+	    $$cc $(call cflags_for,$*) $$o.i -o $$o.s 2> $$o.err || { cat $$o.err; exit 1; }; \
+	    if grep "implicit declaration" $$o.err; then echo "$$f: call to an undeclared function"; exit 1; fi; \
+	    $(ASN64) $(AS) $$o.s $(C_ASFLAGS) -o $$o.o
 
 atlas:
 	$(PYTHON) tools/atlas/atlas.py gen

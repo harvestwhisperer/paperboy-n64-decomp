@@ -812,7 +812,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   come out in place. With the source in that order, n64_app and gol_font_base match whole and
   tiled_surface too; game_main's pair and functions match. The tail of small functions after
   `_GLOBAL_.D` is the same TU's. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and
-  `compare_func` follow it): all but game_main, which waits on a draft. A `static` global's pair is named
+  `compare_func` follow it). A `static` global's pair is named
   after the source file (`_GLOBAL_.I.src_main_n64_app.cpp`), a TU with an earlier public
   definition after that (`_GLOBAL_.I.Game_InitHeaps`); a plain uninitialised global goes to
   `.data`, a `static` one to `.bss`.
@@ -895,6 +895,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - The same register for an index in one loop and an unrelated value in a later one (`$t0`: the outer index, then
   the best slot; `$a3`: the shift, then the best difference) is one variable used for both
   (`computeGridPow2__12TiledSurface`).
+- `total = size = X; f(size);` against `size = X; total = size; f(size);`: in the second form local-alloc
+  (`optimize_reg_copy_1`) replaces the argument's `size` by `total`. In a variable set several times, that copy
+  to `$a1` was the only thing that made global-alloc prefer `$a1`: without it every later value of `size` lands in
+  `$v1`. `cc1pln64 -dg` prints each pseudo's `preferences:`; look there when a whole run of instructions has the
+  same wrong register (`Game_InitHeaps`).
 - `if (a && f()) {} else { body }` around calls, or `if (!a || !f()) { body }` inside a loop, builds a flag
   register; `if (!a) { body } else if (!f()) { body }` with the body written twice is cross-jumped into the
   ROM's plain branches, and the doubled references also move the body's variables to lower saved registers
