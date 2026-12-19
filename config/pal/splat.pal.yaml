@@ -1072,6 +1072,7 @@ segments:
       - [0x84AC0, .rodata, src/seg2/billboard_world_object]
       - [0x84B20, .rodata, src/seg2/collision_world_object]
       - [0x84B80, .rodata, src/seg2/trail]
+      - [0x84BA8, rodatabin, pad/seg2_800BC6C8]
       - [0x84BB0, .rodata, src/seg2/effect]
       - [0x84C20, .rodata, src/seg2/effect_type4]
       - [0x84C90, .rodata, src/seg2/effect_master]

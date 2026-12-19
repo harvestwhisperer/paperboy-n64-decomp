@@ -103,12 +103,7 @@ updateFrameRate__10RoundClock,src/seg2/round_clock,1,the table address is loaded
 SpanTimer_End,src/seg2/round_clock,1,two adds in the other order
 fireDueEvents__10RoundClockUl,src/seg2/round_clock,1,registers differ in the requeue loop
 setPaused__10RoundClockl,src/seg2/round_clock,1,gGameSubContext is loaded before gInputRouter
-build__5TrailP11TrailParams,src/seg2/trail,1,the batch size and the counts are in other registers
-start__5TrailP5Vec3fT1,src/seg2/trail,2,the command list's stores are ordered differently
-writeRow__5TrailP5Vec3fP9ColorRGBAUl,src/seg2/trail,2,the row loops differ (jitter read through a temporary)
-writeBatch__5Trail,src/seg2/trail,2,the ROM reloads each command word between the ORs
-addCurve__5TrailP5Vec3fl,src/seg2/trail,3,draft from the control flow (curve control point; stack layout)
-writeIndices__5Trail,src/seg2/trail,2,the index loop keeps fewer pointers
+build__5TrailP11TrailParams,src/seg2/trail,1,the number of rows (sections * steps + 1) is in v1; the ROM has it in a0
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
 render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
 playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)

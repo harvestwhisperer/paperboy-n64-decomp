@@ -22,21 +22,31 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `build__5TrailP11TrailParams` | build from params | NON_MATCHING tier 1 |
-| `start__5TrailP5Vec3fT1` | start | NON_MATCHING tier 2 |
-| `writeRow__5TrailP5Vec3fP9ColorRGBAUl` | write a row | NON_MATCHING tier 2 |
-| `writeBatch__5Trail` | close a batch | NON_MATCHING tier 2 |
-| `addCurve__5TrailP5Vec3fl` | curved segment | NON_MATCHING tier 3 |
+| `build__5TrailP11TrailParams` | build from params | NON_MATCHING tier 1: 2 of 126, see below |
+| `start__5TrailP5Vec3fT1` | start | matching |
+| `writeRow__5TrailP5Vec3fP9ColorRGBAUl` | write a row | matching |
+| `writeBatch__5Trail` | close a batch | matching |
+| `addCurve__5TrailP5Vec3fl` | curved segment | matching |
 | `clearJitter__5Trail`, `setJitter__5TrailP5Vec3f` | clear / set the jitter table | matching |
 | `lerpPoint__5TrailP5Vec3fT1P9ColorRGBAT3fT1T3` | interpolate point and colour | matching |
 | `draw__5TrailP15GolRenderDevice` | draw | matching |
 | `setColors__5TrailPC9ColorRGBAN21` | set the three colours | matching |
-| `writeIndices__5Trail` | strip indices | NON_MATCHING tier 2 |
+| `writeIndices__5Trail` | strip indices | matching |
 | `end__5Trail` | end | matching |
 | `addLine__5TrailP5Vec3f` | straight segment | matching |
 | `release__5Trail`, `clear__5Trail` | release / clear | matching |
-| `_._5Trail` | destructor | matching (alias) |
+| `_._5Trail` | destructor | matching |
 | `__5Trail` | constructor | matching |
 
-## Reported to the coordinator
-- Renames: `_._5Trail -> _._5Trail`, `__5Trail -> __5Trail` (auto).
+## Structure
+Built `-O3`. The constructor stands first in the source, then `clear`, `release`, `addLine`, `end`, `writeIndices`,
+`setColors`, `draw`, `lerpPoint`, `setJitter`, `clearJitter` (the tail, reversed), with the large functions between them:
+`build` before `release` (it calls it), `addCurve` after `addLine` and `writeIndices` (it has both inlined) and before
+`lerpPoint` (which it calls). The command words are written by `GolModelBase`'s inline writers (`writeTriangleCmd`, ...).
+
+## Open
+- `build__5TrailP11TrailParams`: `sections * steps + 1` is in `$v1`, the ROM has it in `$a0`, with the product by `width`. About 150
+  wordings tried. In the ROM the two are one value that gets its register after the second `sections`; written so (`n = sections *
+  steps + 1; n *= width;`) local-alloc gives that value the higher priority (6 references over 11 instructions against 2
+  over 2) and it takes `$v1` (`diff` 9). The draft's form, `rows` set for both products, is the nearest.
+- `writeBatch__5Trail` matches with the vertex command in a `do { } while (0)` macro (one more reference to `count`).

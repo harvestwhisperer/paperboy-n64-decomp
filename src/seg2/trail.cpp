@@ -6,104 +6,72 @@
 #include "src/main/math.h"
 #include "src/seg2/trail.h"
 
-// Clears the trail (clear's body, inlined into release).
-static inline void reset(Trail* o) {
-    o->unkA8 = 0x20;
-    o->platform = NULL;
-    o->model = NULL;
-    o->vertices = NULL;
-    o->indices = NULL;
-    o->indexCount = 0;
-    o->vertexCount = 0;
-    o->unk9C = 0;
-    o->unkA0 = 0;
-    o->written = 0;
-    o->unkAC = 0;
-    o->unkB0 = 0;
-    o->unkB4 = 0;
-    o->command = 0;
-    o->sections = 0;
-    o->width = 0;
-    o->steps = 0;
-    o->scale = 0;
-    o->flags = 0;
-    o->origin.x = 0;
-    o->origin.y = 0;
-    o->origin.z = 0;
-    o->last.x = 0;
-    o->last.y = 0;
-    o->last.z = 0;
-    o->jitter = NULL;
-    o->colors[0].r = 0xFF;
-    o->colors[1].r = 0xFF;
-    o->colors[2].r = 0xFF;
-    o->colors[0].g = 0xFF;
-    o->colors[1].g = 0xFF;
-    o->colors[2].g = 0xFF;
-    o->colors[0].b = 0xFF;
-    o->colors[1].b = 0xFF;
-    o->colors[2].b = 0xFF;
-    o->colors[0].a = 0xFF;
-    o->colors[1].a = 0xFF;
-    o->colors[2].a = 0xFF;
+// Writes the command that loads `count` vertices from `first`.
+#define LOAD_VERTICES(first, count) \
+    do { \
+        model->writeTriangleCmd(command++, 0, first, count); \
+    } while (0)
+
+static inline void Entity_setScale(GolModelEntity* e, f32 scale) {
+    e->halfExtent = -1.0f;
+    e->scale = scale;
 }
 
-// The strip indices joining the last two rows (writeIndices's body).
-static inline void stripIndices(Trail* o) {
-    u32 i = 0;
-    GdbModelIndexArray::Indices* t = &o->indices[o->unkB4];
-    u8* p;
-    s32 a;
-    s32 b;
-
-    o->unkB4 += o->width * 2;
-    if (o->width - 1 != 0) {
-        p = &t->a;
-        do {
-            t += 2;
-            a = o->unkA0 + i;
-            b = o->unk9C + i;
-            p[2] = a;
-            p[1] = b + 1;
-            p[0] = b;
-            p += 4;
-            p[2] = a;
-            p[1] = a + 1;
-            p[0] = b + 1;
-            i++;
-            p += 4;
-        } while (i < o->width - 1);
-    }
-    a = o->unkA0 + i;
-    t[0].c = a;
-    b = o->unk9C + i;
-    t[0].a = b;
-    t[0].b = o->unk9C;
-    t++;
-    t->c = a;
-    t->b = o->unkA0;
-    t->a = o->unk9C;
+Trail::Trail() {
+    clear();
 }
 
-// A straight segment to `p` (addLine's body).
-static inline void straightSegment(Trail* o, Vec3f* p) {
-    Vec3f q;
-    Vec3f d;
+Trail::~Trail() {
+    release();
+}
 
-    d.x = p->x - o->origin.x;
-    d.y = p->y - o->origin.y;
-    d.z = p->z - o->origin.z;
-    o->entity.worldToLocalDir(&d, &q);
-    o->writeRow(&q, &o->colors[0], 0);
-    o->writeIndices();
-    o->last = q;
+void Trail::clear() {
+    unkA8 = 0x20;
+    platform = NULL;
+    model = NULL;
+    vertices = NULL;
+    indices = NULL;
+    indexCount = 0;
+    vertexCount = 0;
+    unk9C = 0;
+    unkA0 = 0;
+    written = 0;
+    unkAC = 0;
+    unkB0 = 0;
+    unkB4 = 0;
+    command = 0;
+    sections = 0;
+    width = 0;
+    steps = 0;
+    scale = 0;
+    flags = 0;
+    origin.x = 0;
+    origin.y = 0;
+    origin.z = 0;
+    last.x = 0;
+    last.y = 0;
+    last.z = 0;
+    jitter = NULL;
+    colors[0].r = 0xFF;
+    colors[1].r = 0xFF;
+    colors[2].r = 0xFF;
+    colors[0].g = 0xFF;
+    colors[1].g = 0xFF;
+    colors[2].g = 0xFF;
+    colors[0].b = 0xFF;
+    colors[1].b = 0xFF;
+    colors[2].b = 0xFF;
+    colors[0].a = 0xFF;
+    colors[1].a = 0xFF;
+    colors[2].a = 0xFF;
 }
 
 #ifdef NON_MATCHING
 // Builds the trail's model from `params`: `sections` segments of `steps` points `width` wide.
-void Trail::build(TrailParams* params) {  // differs: the batch size and the counts are in other registers
+void Trail::build(TrailParams* params) {  // differs: the number of rows is in v1, not a0
     u32 i;
     u32 n;
+    u32 rows;
     u32 batch;
 
     if (model != NULL) {
@@ -125,67 +93,94 @@ void Trail::build(TrailParams* params) {  // differs: the batch size and the cou
         offsets[i][0] = params->offsets[i][0];
         offsets[i][1] = params->offsets[i][1];
     }
-    n = (sections * steps + 1) * width;
-    batch = n / (0x20 - width * 2);
+    rows = sections * steps + 1;
+    n = rows * width;
+    batch = n / (0x20 - width * 2) * 2 + 4;
     vertexCount = n;
-    indexCount = sections * steps * width * 2;
+    rows = sections * steps;
+    indexCount = rows * width * 2;
     model = platform->createModel();
-    model->create(params->device, 1, vertexCount, indexCount, batch * 2 + 4, 1);
+    model->create(params->device, 1, vertexCount, indexCount, batch, 1);
     entity.setModel(model, 1e37f);
     model->materialTable.setMaterial(0, params->material);
     model->scale = 0.03125f;
-    entity.halfExtent = -1.0f;
-    entity.scale = 1.0f;
+    Entity_setScale(&entity, 1.0f);
 }
 #else
 INCLUDE_ASM("src/seg2/trail", build__5TrailP11TrailParams);
 #endif
 
-INCLUDE_RODATA("src/seg2/trail", D_800BC6B0);
+// Gives the model back to the platform and clears the trail.
+void Trail::release() {
+    if (platform != NULL) {
+        if (model == NULL) {
+            platform = NULL;
+        } else {
+            platform->destroyModel(model);
+            model = NULL;
+            platform = NULL;
+        }
+    }
+    clear();
+}
 
-#ifdef NON_MATCHING
 // Starts the trail at `pos`, facing `dir`.
-void Trail::start(Vec3f* pos, Vec3f* dir) {  // differs: the command list's stores are ordered differently
+void Trail::start(Vec3f* pos, Vec3f* dir) {
     Vec3f up = {0.0f, 0.0f, 1.0f};
     GdbModelIndexArray* idx;
-    N64Model* m;
-    s32 c;
 
     model->getVertexArray(&vertices);
     model->getIndexArray(&idx);
-    m = model;
+    indices = idx->unk8;
+    unk9C = -width;
     command = 0;
-    c = command;
     unkA0 = 0;
     unkB4 = 0;
     written = 0;
     unkAC = 0;
     unkB0 = 0;
-    unk9C = -width;
     unkA8 = 0x20;
-    indices = idx->unk8;
-    command = c + 1;
     flags &= ~1;
-    m->commands[c] = 0x40000000;
-    m->dirtyFlags = 1;
+    model->writeMaterialCmd(command++, 0);
     origin.x = pos->x;
     origin.y = pos->y;
+    origin.z = pos->z;
     last.x = 0;
     last.y = 0;
     last.z = 0;
-    origin.z = pos->z;
     writeRow(&last, &colors[0], 0);
-    entity.setPosition(pos);
-    entity.setOrientation(dir, &up);
+    entity.GolOrientedEntity::setPosition(pos);
+    entity.GolOrientedEntity::setOrientation(dir, &up);
 }
-#else
-INCLUDE_ASM("src/seg2/trail", start__5TrailP5Vec3fT1);
-#endif
 
-#ifdef NON_MATCHING
+// Adds a straight segment to `p`.
+void Trail::addLine(Vec3f* p) {
+    Vec3f q;
+    Vec3f d;
+
+    d.x = p->x - origin.x;
+    d.y = p->y - origin.y;
+    d.z = p->z - origin.z;
+    entity.worldToLocalDir(&d, &q);
+    writeRow(&q, &colors[0], 0);
+    writeIndices();
+    last = q;
+}
+
+// Ends the trail: closes the batch with an end command and resets the model's arrays.
+void Trail::end() {
+    if (unkB4 != 0) {
+        writeBatch();
+        model->writeEndCmd(command);
+        flags |= 1;
+    }
+    model->markDirty(0);
+    model->markDirtyAndBound(0, 0);
+}
+
 // Writes a row of `width` points around `p` (in the entity's space, plus `jitter[row]` while
 // flag 2 is set) with `color`, starting a new batch of vertices when this one is full.
-void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {  // differs: the row loops differ (jitter read through a temporary, the rows' offsets)
+void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {
     Vec3f v;
     u32 i;
 
@@ -196,10 +191,9 @@ void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {  // differs: the row
             unkA8 = 0x20;
             unk9C = width;
         } else {
-            u32 t = unk9C;
+            unkA0 = unk9C;
+            unkA8 = unk9C;
             unk9C = 0;
-            unkA0 = t;
-            unkA8 = t;
         }
     } else {
         unkA0 = unk9C;
@@ -229,64 +223,68 @@ void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {  // differs: the row
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/trail", writeRow__5TrailP5Vec3fP9ColorRGBAUl);
-#endif
 
-#ifdef NON_MATCHING
 // Closes the batch: a vertex-load command for the vertices written since the last one, then a
 // strip command for the indices.
-void Trail::writeBatch() {  // differs: the command words are built with fewer loads
+void Trail::writeBatch() {
     s32 n = unkB4 - unkB0;
-    u32 first;
-    s32 count;
-    s32 c;
-    N64Model* m;
 
     if (n != 0) {
-        first = unkAC;
-        count = written - first;
+        u32 end = written;
+        u32 first = unkAC;
+        u32 count = end - first;
         if (unkA8 >= 0x20 && first >= width) {
-            c = command++;
-            m = model;
-            m->commands[c] = 0;
-            m->commands[c] |= ((count + width - 1) & 0x3F) << 16;
-            m->commands[c] |= (first - width) & 0xFFFF;
+            LOAD_VERTICES(first - width, count + width);
         } else {
-            c = command++;
-            m = model;
-            m->commands[c] = 0;
-            m->commands[c] |= ((count - 1) & 0x3F) << 16;
-            m->commands[c] |= first & 0xFFFF;
+            LOAD_VERTICES(first, count);
         }
-        m->dirtyFlags = 1;
-        c = command++;
-        m = model;
-        m->commands[c] = 0x10000000;
-        m->commands[c] |= (n & 0xFFF) << 16;
-        m->commands[c] |= unkB0 & 0xFFFF;
-        m->dirtyFlags = 1;
+        model->writeStripCmd(command++, unkB0, n);
         unkAC = written;
         unkB0 = unkB4;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/trail", writeBatch__5Trail);
-#endif
 
-INCLUDE_RODATA("src/seg2/trail", D_800BC6C4);
+// The strip indices joining the last two rows.
+void Trail::writeIndices() {
+    u32 i;
+    u32 a;
+    u32 b;
+    GdbModelIndexArray::Indices* t = &indices[unkB4];
+    unkB4 += width * 2;
 
-#ifdef NON_MATCHING
+    for (i = 0; i < width - 1; i++) {
+        a = unkA0 + i;
+        b = unk9C + i;
+        t->c = a;
+        t->b = b + 1;
+        t->a = b;
+        t++;
+        t->c = a;
+        t->b = a + 1;
+        t->a = b + 1;
+        t++;
+    }
+    a = unkA0 + i;
+    b = unk9C + i;
+    t->c = a;
+    t->b = unk9C;
+    t->a = b;
+    t++;
+    t->c = a;
+    t->b = unkA0;
+    t->a = unk9C;
+}
+
 // Adds a curved segment to `p`: from the last point through a control point to its side
 // (`side`: which colour and offset), in `steps` rows.
-void Trail::addCurve(Vec3f* p, s32 side) {  // differs: draft from the control flow (curve control point, stack layout)
+void Trail::addCurve(Vec3f* p, s32 side) {
     Vec3f mid;
     Vec3f ctrl;
-    Vec3f a;
-    Vec3f b;
-    Vec3f q;
+    Vec3f pt;
     Vec3f d;
+    Vec3f b;
     f32 n[2];
+    Vec3f q;
     ColorRGBA ca;
     ColorRGBA cb;
     ColorRGBA cside;
@@ -296,7 +294,8 @@ void Trail::addCurve(Vec3f* p, s32 side) {  // differs: draft from the control f
     u32 i;
 
     if (steps < 2) {
-        straightSegment(this, p);
+        addLine(p);
+        return;
     }
     d.x = p->x - origin.x;
     d.y = p->y - origin.y;
@@ -313,40 +312,38 @@ void Trail::addCurve(Vec3f* p, s32 side) {  // differs: draft from the control f
     } else {
         n[0] = q.z - last.z;
         n[1] = last.x - q.x;
-        cside = colors[2];
         h = -curveLift;
+        cside = colors[2];
     }
     vec2_normalize(n, n);
-    ctrl.y = mid.y + h;
     ctrl.x = mid.x + n[0] * curveBulge;
-    t = 0.0f;
+    ctrl.y = mid.y + h;
     ctrl.z = mid.z + n[1] * curveBulge;
+    t = 0.0f;
     for (i = 0; i < steps - 1; i++) {
         t += stepSize;
-        lerpPoint(&last, &ctrl, &colors[0], &cside, t, &a, &ca);
+        lerpPoint(&last, &ctrl, &colors[0], &cside, t, &d, &ca);
         lerpPoint(&ctrl, &q, &cside, &colors[0], t, &b, &cb);
-        lerpPoint(&a, &b, &ca, &cb, t, &d, &cq);
-        writeRow(&d, &cq, i);
-        stripIndices(this);
+        lerpPoint(&d, &b, &ca, &cb, t, &pt, &cq);
+        writeRow(&pt, &cq, i);
+        writeIndices();
     }
     writeRow(&q, &colors[0], i);
-    stripIndices(this);
-    last.x = q.x;
-    last.y = q.y;
-    last.z = q.z;
-}
-#else
-INCLUDE_ASM("src/seg2/trail", addCurve__5TrailP5Vec3fl);
-#endif
-
-void Trail::clearJitter() {
-    jitter = NULL;
-    flags &= ~2;
+    writeIndices();
+    last = q;
 }
 
-void Trail::setJitter(Vec3f* j) {
-    jitter = j;
-    flags |= 2;
+void Trail::setColors(const ColorRGBA* a, const ColorRGBA* b, const ColorRGBA* c) {
+    colors[0] = *a;
+    colors[1] = *b;
+    colors[2] = *c;
+}
+
+// Draws the trail once it has started.
+void Trail::draw(GolRenderDevice* dev) {
+    if (flags & 1) {
+        dev->drawModel(&entity);
+    }
 }
 
 // Interpolates the point and the colour between `a` and `b` by `t`.
@@ -368,67 +365,12 @@ void Trail::lerpPoint(Vec3f* a, Vec3f* b, ColorRGBA* ca, ColorRGBA* cb, f32 t, V
     cout->a = ca->a + (s32)(t * (cb->a - ca->a));
 }
 
-// Draws the trail once it has started.
-void Trail::draw(GolRenderDevice* dev) {
-    if (flags & 1) {
-        dev->drawModel(&entity);
-    }
+void Trail::setJitter(Vec3f* j) {
+    jitter = j;
+    flags |= 2;
 }
 
-void Trail::setColors(const ColorRGBA* a, const ColorRGBA* b, const ColorRGBA* c) {
-    colors[0] = *a;
-    colors[1] = *b;
-    colors[2] = *c;
-}
-
-#ifdef NON_MATCHING
-void Trail::writeIndices() {  // differs: the index loop keeps fewer pointers
-    stripIndices(this);
-}
-#else
-INCLUDE_ASM("src/seg2/trail", writeIndices__5Trail);
-#endif
-
-// Ends the trail: closes the batch with an end command and resets the model's arrays.
-void Trail::end() {
-    if (unkB4 != 0) {
-        N64Model* m;
-        writeBatch();
-        m = model;
-        m->commands[command] = 0x60000000;
-        m->dirtyFlags = 1;
-        flags |= 1;
-    }
-    model->markDirty(0);
-    model->markDirtyAndBound(0, 0);
-}
-
-void Trail::addLine(Vec3f* p) {
-    straightSegment(this, p);
-}
-
-// Gives the model back to the platform and clears the trail.
-void Trail::release() {
-    if (platform != NULL) {
-        if (model == NULL) {
-            platform = NULL;
-        } else {
-            platform->destroyModel(model);
-            model = NULL;
-            platform = NULL;
-        }
-    }
-    reset(this);
-}
-
-void Trail::clear() {
-    reset(this);
-}
-
-Trail::~Trail() {
-    release();
-}
-
-Trail::Trail() {
-    clear();
+void Trail::clearJitter() {
+    jitter = NULL;
+    flags &= ~2;
 }
