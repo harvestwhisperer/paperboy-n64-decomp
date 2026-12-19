@@ -4182,20 +4182,21 @@ D_800B52F8,rodata,,800B52F8,800B53B8,,src/seg2/free_camera,,auto,
 D_800B52FC,rodata,,800B52FC,800B53BC,,src/seg2/free_camera,,auto,
 D_800B5300,rodata,,800B5300,800B53C0,,src/seg2/free_camera,,auto,
 _vt.10FreeCamera,rodata,,800B5308,800B53C8,,src/seg2/free_camera,,tentative,Unk_800B5308's vtable
-D_800B5580,rodata,,800B5580,800B5640,,src/seg2/camera_rig,,auto,
-D_800B5584,rodata,,800B5584,800B5644,,src/seg2/camera_rig,,auto,
-D_800B5588,rodata,,800B5588,800B5648,,src/seg2/camera_rig,,auto,
-D_800B558C,rodata,,800B558C,800B564C,,src/seg2/camera_rig,,auto,
-D_800B5590,rodata,,800B5590,800B5650,,src/seg2/camera_rig,,auto,
-D_800B5594,rodata,,800B5594,800B5654,,src/seg2/camera_rig,,auto,
-D_800B5598,rodata,,800B5598,800B5658,,src/seg2/camera_rig,,auto,
-D_800B559C,rodata,,800B559C,800B565C,,src/seg2/camera_rig,,auto,
-D_800B55A0,rodata,,800B55A0,800B5660,,src/seg2/camera_rig,,auto,
-D_800B55A4,rodata,,800B55A4,800B5664,,src/seg2/camera_rig,,auto,
-D_800B55A8,rodata,,800B55A8,800B5668,,src/seg2/camera_rig,,auto,
-D_800B55AC,rodata,,800B55AC,800B566C,,src/seg2/camera_rig,,auto,
-D_800B55B0,rodata,,800B55B0,800B5670,,src/seg2/camera_rig,,auto,
-D_800B55B4,rodata,,800B55B4,800B5674,,src/seg2/camera_rig,,auto,
+D_800B5580,rodata,,800B5580,800B5640,0x4,src/seg2/camera_rig,literal,auto,30.0f
+D_800B5584,rodata,,800B5584,800B5644,0x4,src/seg2/camera_rig,literal,auto,1.0f
+D_800B5588,rodata,,800B5588,800B5648,0x4,src/seg2/camera_rig,literal,auto,-1.0f
+D_800B558C,rodata,,800B558C,800B564C,0x4,src/seg2/camera_rig,literal,auto,32.0f
+D_800B5590,rodata,,800B5590,800B5650,0x4,src/seg2/camera_rig,literal,auto,60.0f
+D_800B5594,rodata,,800B5594,800B5654,0x4,src/seg2/camera_rig,literal,auto,5.0f
+D_800B5598,rodata,,800B5598,800B5658,0x4,src/seg2/camera_rig,literal,auto,900.0f
+D_800B559C,rodata,,800B559C,800B565C,0x4,src/seg2/camera_rig,literal,auto,0.0087266462f
+D_800B55A0,rodata,,800B55A0,800B5660,0x4,src/seg2/camera_rig,literal,auto,4.0f
+D_800B55A4,rodata,,800B55A4,800B5664,0x4,src/seg2/camera_rig,literal,auto,0.33333334f
+D_800B55A8,rodata,,800B55A8,800B5668,0x4,src/seg2/camera_rig,literal,auto,-2.0f
+D_800B55AC,rodata,,800B55AC,800B566C,0x4,src/seg2/camera_rig,literal,auto,-1.5f
+D_800B55B0,rodata,,800B55B0,800B5670,0x4,src/seg2/camera_rig,literal,auto,2.0f
+D_800B55B4,rodata,,800B55B4,800B5674,0x4,src/seg2/camera_rig,literal,auto,1.5f
+D_800B55B8,rodata,,800B55B8,800B5678,,pad/seg2_800B55B8,,auto,linker padding after camera_rig's .rodata
 D_800B55C0,rodata,,800B55C0,800B5680,0x18,src/seg2/input_handler,global,auto,const s32[6] 0 2 4 1 3 5; no code reads it
 D_800B55D8,rodata,,800B55D8,800B5698,0x30,src/seg2/input_handler,static,auto,"Unk_800B55D8's vtable, local copy (pure virtuals only); compiler name _vt.12Unk_800B55D8"
 D_800B5608,rodata,,800B5608,800B56C8,,pad/seg2_800B5608,,auto,linker padding after tu_9CA70's .rodata
@@ -8326,6 +8327,7 @@ D_80127658,data,,80127658,80127858,,src/seg2/chase_camera,,auto,
 gChaseCamera,data,,8012765C,8012785C,,src/seg2/chase_camera,,tentative,Unk_800B4F90* (the bike)
 gFreeCamera,data,,80127660,80127860,,src/seg2/free_camera,,tentative,Unk_800B5308* (tu_9BBD0's free camera driver)
 gCameraRig,data,,80127670,80127870,,src/seg2/camera_rig,,tentative,Unk_800D4674* (the camera rig)
+D_80127674,data,,80127674,80127874,,pad/seg2_80127674,,auto,linker padding after camera_rig's .data
 gCameraInputButtonMap,data,,80127680,80127880,,src/seg2/camera_input,,tentative,
 gCameraInputAxisMap,data,,801276A0,801278A0,,src/seg2/camera_input,,tentative,
 gCameraInputAuxAxes,data,,801276A8,801278A8,,src/seg2/camera_input,,tentative,

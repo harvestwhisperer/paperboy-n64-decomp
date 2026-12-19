@@ -49,7 +49,6 @@ select__12UiOptionItem,src/seg2/ui_option_item,2,"gGameSettings kept in two regi
 render__12UiOptionItem,src/seg2/ui_option_item,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
-setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
 update__14AttachedMotionl,src/seg2/attached_motion,1,the last copy's two pointer chains load in the other order; the state bytes are read as u8 (R2's type) and cast
 update__11ChaseMotionl,src/seg2/chase_motion,3,unverified draft (0xAB8 vs 0xAF4)

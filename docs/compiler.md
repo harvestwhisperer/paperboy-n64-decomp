@@ -1326,3 +1326,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `$f0`/`$f2` swapped between a value used through a whole block and the short-lived loads beside it: their priorities are close, and
   the order of the statements (both diagonal terms of a matrix first, then the off-diagonal ones) sets the long one's life
   (`updateProjection__9N64Camera`).
+- `neg.s $f0, $f4` into a fresh register, where `neg.s $f4, $f4` was possible: the negated value is used again after it in the
+  source (`left = -hw; top = -h; right = hw; bottom = h;`), whatever the order of the stores in the ROM (`setup__9CameraRig`).
