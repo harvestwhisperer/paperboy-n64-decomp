@@ -150,15 +150,6 @@ findScriptEffect__14ScriptedObjectSc,src/seg2/scripted_object,2,the search loop'
 nearestPathPointIndex__14ScriptedObjectUlP5Vec3f,src/seg2/scripted_object,2,the loop's shape (the ROM tests the masked index at the top)
 nearestPathPoint__14ScriptedObjectUl,src/seg2/scripted_object,2,the position copy
 readArg__14ScriptedObjectPPUcPUc,src/seg2/scripted_object,2,the switch's layout
-addObject__5HouseP14ScriptedObject,src/seg2/house_events,2,search loop and array growth laid out differently
-addChild__5HouseP14ScriptedObject,src/seg2/house_events,2,search loop and array growth laid out differently
-hideNotToday__5House,src/seg2/house_events,2,the flag tests' branch layout
-isShownToday__5Housel,src/seg2/house_events,1,the subscriber word's register
-setSubscriber__5HouseUl,src/seg2/house_events,2,the variable's value: the ROM keeps the s8 of sub != 0 differently
-getRank__5Housel,src/seg2/house_events,2,branch layout of the two ranks
-removeChild__5HouseP14ScriptedObject,src/seg2/house_events,2,the search loop's layout (0x10 bytes shorter)
-removeObject__5HouseP14ScriptedObject,src/seg2/house_events,2,the search loop's layout (0x18 bytes shorter)
-joinObjects__5House,src/seg2/house_events,1,one instruction scheduled differently
 updateStats__5Route,src/seg2/route,1,the order of the counters' stores
 restoreSaved__5RouteUcP14LevelSlotFlags,src/seg2/route,2,the save-table loop and the empty count loop
 indexOf__5RouteP5House,src/seg2/route,1,the index register at the return

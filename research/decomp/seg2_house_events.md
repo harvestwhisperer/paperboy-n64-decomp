@@ -16,16 +16,27 @@
   gets `dirty` (0xB20, set on every change).
 - Versions: none.
 
+## Structure
+One `-O3` TU with all of `House` (pass 14; its functions from `Route_HouseIndex` on were in route's file). In place:
+`addObject`, `addChild`, `deliver`, `perfect`, `hideNotToday`; the tail of small functions in reverse source order,
+`playSound` first, the destructor and constructor last. The large ones inline the small ones: `removeObject`,
+`removeChild`, `sendEvent`, `applyMaterials`, `isShownToday`, `getObject` (which puts `hideNotToday` over the limit).
+The cut after `__5House` has no pad: the route's large functions start the next object, 16-aligned.
+
 ## Functions (ROM order)
-| Function | What | Callers | Status |
-|---|---|---|---|
-| `addObject__5HouseP14ScriptedObject` | add an object (list A) | route | NON_MATCHING tier 2 |
-| `addChild__5HouseP14ScriptedObject` | add an object (list B) | route | NON_MATCHING tier 2 |
-| `deliver__5House` | delivery: NICE / DELIVERY | scripted_object (interpreter) | matching |
-| `perfect__5Housef` | paper in the house: distance text and score | scripted_object (interpreter) | matching |
-| `hideNotToday__5House` | hide the objects not shown today | route | NON_MATCHING tier 2 |
-| `playSound__5Housel` | sound on the objects (vfunc44) | `deliver__5House`, `perfect__5Housef` | matching |
-| `playBankSound__5Housel` | vfunc43 on the objects | none found | matching |
+All 32 match.
+
+| Function | What |
+|---|---|
+| `addObject__5HouseP14ScriptedObject`, `addChild__5HouseP14ScriptedObject` | add an object to list A / B, taking it out of its previous house |
+| `deliver__5House`, `perfect__5Housef` | delivery (NICE / DELIVERY), paper in the house (distance text and score) |
+| `hideNotToday__5House` | hide the objects not shown today |
+| `playSound__5Housel`, `playBankSound__5Housel` | vfunc44 / vfunc43 on the objects |
+| `Route_HouseIndex` | route index of a house (free function) |
+| `hasKey__5HousePCcl` | house has key |
+| `isShownToday__5Housel`, `isShownOnDay__5Housel` | shown-today tests |
+| `isHouseObject__5HouseP14ScriptedObject`..`func_800F6974` | first object, name, subscriber, messages 0x4C/0x4D/0x49 (damaged, player vfunc43 0x29), player sound 0xF0, rank, variables, materials, empty, remove, keys, release, join |
+| `_._5House`, `__5House` | destructor, constructor |
 
 ## Reported to the coordinator
 - The player (`Player`, R3) is a `ScriptedObject` (cast here for `handleEvent__14ScriptedObjectl`) and has
@@ -34,3 +45,5 @@
 - `GameObject::unkCC` (R1) is a `u16` (the days an object is shown).
 - New declarations: `gPerfectTimeBonus`/`gDeliveryTimeBonus` (game_settings.h), `flashHighlight__8RoundHud` (ui_manager.h),
   `Unk_800B49A4::addSeconds__10RoundClockl(sound, level)`.
+- Pass 14: the file should be `src/seg2/house`; `findObject__12ObjectDescDbPCcSc` takes an `s32`
+  (`findObject__12ObjectDescDbPCcl`; it has an asm label until then).
