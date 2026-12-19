@@ -1,8 +1,6 @@
 #ifndef MEM_CARD_STATE_H
 #define MEM_CARD_STATE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/game_state.h"
 

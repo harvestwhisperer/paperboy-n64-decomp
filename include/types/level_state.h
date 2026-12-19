@@ -1,8 +1,6 @@
 #ifndef LEVEL_STATE_H
 #define LEVEL_STATE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/game_state.h"
 

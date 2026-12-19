@@ -6,17 +6,15 @@
   GameSubContext::unk110), 6 "LIC0", 7 "GMWM", otherwise `gPakSaveMenu->checkPakForMenu__11PakSaveMenu()`.
 - Types: `include/types/front_end_state.h`. The colour setClearColor__15TrackObjManagerG9ColorRGBA takes by value is
   `TrackObjManager_Color` (has a constructor: the caller copies it to a temporary).
-- Data: "UI" (`D_800B1D70`) is a stub while vfunc3 is asm; an `.align 3` before the vtable
-  stub stands for the padding the compiler puts before a vtable.
 
 ## Functions (ROM order)
-| Function | What | Status |
-|---|---|---|
-| `enter__13FrontEndState` | `vfunc3` | NON_MATCHING tier 2: levelName's address in a saved register, ldb reloaded |
-| `draw__13FrontEndState`, `update__13FrontEndStatel` | `vfunc5`, `vfunc6` | matching |
-| `exit__13FrontEndState` | `vfunc4` | matching |
-| `_._13FrontEndState`, `__13FrontEndState` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+Built `-O3`, whole. Source order: constructor, destructor, `enter`, then `exit`, `update`, `draw` (the tail, reversed).
+| Function | What |
+|---|---|
+| `enter__13FrontEndState` | makes the objects, loads the database, shows the screen asked for |
+| `draw__13FrontEndState`, `update__13FrontEndStatel` | empty; the base's |
+| `exit__13FrontEndState` | deletes the objects |
+| `_._13FrontEndState`, `__13FrontEndState` | destructor, constructor |
 
-## Reported to the coordinator
-- Renames: `_vt.13FrontEndState -> _vt.13FrontEndState`, `__13FrontEndState -> __13FrontEndState`,
-  `_._13FrontEndState -> _._13FrontEndState`.
+`enter`: as in memcard_state. The literals run "SBTY", "LIC0", ... but the body that shows "SBTY" stands fifth, before "CRED": cases 3 and 2
+each have their own copy (first and next to last), merged into the last by cross-jumping.

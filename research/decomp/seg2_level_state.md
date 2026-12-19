@@ -10,17 +10,15 @@
 - Types: `include/types/level_state.h`.
 
 ## Functions (ROM order)
-| Function | What | Status |
-|---|---|---|
-| `enter__10LevelState` | `vfunc3`: start the level | NON_MATCHING tier 2: levelName's address not kept in a register; strcpy("LV1") inlined |
-| `exit__10LevelState` | `vfunc4`: save the score, exit | matching |
-| `draw__10LevelState`, `update__10LevelStatel` | `vfunc5` empty, `vfunc6` | matching |
-| `_._10LevelState`, `__10LevelState` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
-| `isInGame__10LevelState`, `loadsLevelData__10LevelState`, `usesSeg3__10LevelState` | `vfunc8`/`vfunc7` 1, `vfunc1` 0 | matching |
+Built `-O3`, whole. Source order: `usesSeg3`, `loadsLevelData`, `isInGame`, constructor, destructor, `enter`, then `update`, `draw`,
+`exit` (the tail, reversed; the three constants may stand anywhere the tail gives this order).
+| Function | What |
+|---|---|
+| `enter__10LevelState` | starts the level |
+| `exit__10LevelState` | saves the score, deletes the objects |
+| `draw__10LevelState`, `update__10LevelStatel` | empty; the base's and the tutorial's |
+| `_._10LevelState`, `__10LevelState` | destructor, constructor |
+| `isInGame__10LevelState`, `loadsLevelData__10LevelState`, `usesSeg3__10LevelState` | 1, 1, 0 |
 
-## Reported to the coordinator
-- Renames: `_vt.10LevelState -> _vt.10LevelState`, `__10LevelState -> __10LevelState`,
-  `_._10LevelState -> _._10LevelState`.
-- `gHeadlineDb` is declared `s32` in ui_commands.h but is the `HeadlineDb*` (its constructor
-  stores it); the state casts. GameSubContext 0x12C (`pad12C`) is a field (a flag: rename the
-  current-level name to "LV1").
+`enter`: as in memcard_state; `strcpy(sub->unk110, "LV1")` is a call, so the string comes through an inline setter; `gRouteMap` is a
+local read before `level->kind` and the level index.

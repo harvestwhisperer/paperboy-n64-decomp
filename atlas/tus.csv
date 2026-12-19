@@ -1098,3 +1098,8 @@ pad/main_800768A8,pad,,,split,linker padding after n64_controller_system's .data
 pad/seg2_80127AC4,pad,,,split,linker padding after headline_db's .data
 pad/seg2_800B5E58,pad,,,split,linker padding after ui_command_item's .rodata
 pad/main_80072BE4,pad,,,split,linker padding after n64_tiled_surface's .data
+pad/seg2_800B1C88,pad,,,split,linker padding after cinema_state's .rodata
+pad/seg2_800B1E18,pad,,,split,linker padding after front_end_state's .rodata
+pad/seg2_800B1CF8,pad,,,split,linker padding after level_state's .rodata
+pad/seg2_800B1EA8,pad,,,split,linker padding after memcard_state's .rodata
+pad/seg2_801258E8,pad,,,split,linker padding after cinema_state's .data

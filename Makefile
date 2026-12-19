@@ -101,6 +101,7 @@ O3_SRCS := \
     src/seg2/chase_camera.cpp \
     src/seg2/chase_motion.cpp \
     src/seg2/cheat_codes.cpp \
+    src/seg2/cinema_state.cpp \
     src/seg2/collision_grid.cpp \
     src/seg2/compiled_script.cpp \
     src/seg2/controller_pak_menu.cpp \
@@ -109,6 +110,7 @@ O3_SRCS := \
     src/seg2/effect_resource_list.cpp \
     src/seg2/falling_motion.cpp \
     src/seg2/forward_motion.cpp \
+    src/seg2/front_end_state.cpp \
     src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/game_session_frame.cpp \
@@ -121,7 +123,9 @@ O3_SRCS := \
     src/seg2/input_router.cpp \
     src/seg2/ldb_reader.cpp \
     src/seg2/level_info.cpp \
+    src/seg2/level_state.cpp \
     src/seg2/level_table.cpp \
+    src/seg2/memcard_state.cpp \
     src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \

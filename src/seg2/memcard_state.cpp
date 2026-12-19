@@ -24,12 +24,30 @@
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg2/memcard_state", D_800B1E20);
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+static inline TrackObjManager* trackObjs() {
+    return gTrackObjManager;
+}
+
+MemCardState::MemCardState() {
+    ui = NULL;
+    ldb = NULL;
+    unk18 = NULL;
+    unk1C = NULL;
+    names = NULL;
+    prepareSeg3();
+}
+
+MemCardState::~MemCardState() {
+}
 
 // Starts the start-up Controller Pak check ("MEMCARD.LDB"): the licence screen, "no
 // controller", the front end, the game state 6, or the Controller Pak screen.
-#ifdef NON_MATCHING
-void MemCardState::enter() {  // differs: levelName's address kept in a saved register
+void MemCardState::enter() {
     char name[16];
     char levelName[8];
     GameSubContext* sub = gGameSubContext;
@@ -38,15 +56,19 @@ void MemCardState::enter() {  // differs: levelName's address kept in a saved re
     names = new ObjectNameTable;
     ui = new UiManager;
     ui->setup();
-    Name8_ToBaseName(levelName, gLevelTable->levels[sub->levelIndex]->name);
+    getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
     unk18 = new UiCommandRegistry;
     unk18->clearFlag();
     ldb = new UiLevelDb;
-    ldb->load("UI", gGameContextPtr->unk10 ? "MEMCARD.LDB" : "MEMCARD.LDF");
+    if (gGameContextPtr->unk10) {
+        ldb->load("UI", "MEMCARD.LDB");
+    } else {
+        ldb->load("UI", "MEMCARD.LDF");
+    }
     char dbName[8];
     Name8_Copy(dbName, "MEMCARD");
-    Name8_ToBaseName(ldb->name, dbName);
+    Name8_ToBaseName(ldb->unk6C, dbName);
     ui->usePakCheckActions();
     ui->startObjects();
     unk1C = new TextRenderer;
@@ -61,29 +83,40 @@ void MemCardState::enter() {  // differs: levelName's address kept in a saved re
         gUiManager->showScreen("LIC0");
     } else if (controllers->count == 0) {
         gUiManager->showScreen("NC00");
-    } else if (gPakSaveMenu->wasPakSwapped()) {
-        GameSubContext* s = gGameSubContext;
-        s->setNextState(1);
-        s->unk100 = 1;
-    } else if (!gPakSaveMenu->isPakReady()) {
-        GameSubContext* s = gGameSubContext;
-        s->setNextState(6);
-        s->unk100 = 1;
     } else {
-        gUiManager->showScreen("MCB0");
+        PakSaveMenu* menu = gPakSaveMenu;
+        if (menu->wasPakSwapped()) {
+            GameSubContext* s = gGameSubContext;
+            s->setNextState(1);
+            s->unk100 = 1;
+        } else if (!menu->isPakReady()) {
+            GameSubContext* s = gGameSubContext;
+            s->setNextState(6);
+            s->unk100 = 1;
+        } else {
+            gUiManager->showScreen("MCB0");
+        }
     }
     ColorRGBA black;
     memset(&black, 0, 4);
     black.a = 0xFF;
-    gTrackObjManager->setClearColor(black);
+    trackObjs()->setClearColor(black);
     gMusicPlayer->stop();
 }
-#else
-INCLUDE_ASM("src/seg2/memcard_state", enter__12MemCardState);
-#endif
 
-void MemCardState::update(s32 dt) {
-    GameState::update(dt);
+void MemCardState::exit() {
+    ldb->clear();
+    delete ldb;
+    delete unk18;
+    ui->destroyElements();
+    delete ui;
+    TextRenderer_Release(unk1C);
+    delete unk1C;
+    delete names;
+    GameState::exit();
+}
+
+void MemCardState::draw() {
 }
 
 // Leaves for the front end (state 1), or state 6 / 5 when GameSubContext::unk5B4 / unk11C are
@@ -101,31 +134,6 @@ void MemCardState_Leave(MemCardState*) {
     s->unk100 = 1;
 }
 
-void MemCardState::draw() {
-}
-
-void MemCardState::exit() {
-    ldb->clear();
-    delete ldb;
-    delete unk18;
-    ui->destroyElements();
-    delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
-    delete names;
-    GameState::exit();
-}
-
-INCLUDE_RODATA("src/seg2/memcard_state", _vt.12MemCardState);
-
-MemCardState::~MemCardState() {
-}
-
-MemCardState::MemCardState() {
-    ui = NULL;
-    ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    names = NULL;
-    prepareSeg3();
+void MemCardState::update(s32 dt) {
+    GameState::update(dt);
 }
