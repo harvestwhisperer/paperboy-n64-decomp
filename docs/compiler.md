@@ -1227,3 +1227,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   and a sum computed after the `memset`: a block of its own for each vector (`Vec3f a; { Vec3f v; memset(&v, 0, 12); v.x = ...; a = v; } Vec3f b;
   {...}`), probably a macro. A constructor taking the values computes them before the `memset` (`SET_VEC3` in world_collision; closes
   the open entry on `liftToGround`, `followGround`).
+- `$f4`/`$f6` swapped between the first two products of a dot product, the sum in a third register: the result is a variable of the whole function
+  (`dist`, also set elsewhere), so the last `add.s` is not tied to the first product; and the loop depth weighs in (`floor(log2 N) * N / M`
+  with N counted once per loop level), so the same code one level deeper takes the other order: an outer loop that only restarts an
+  inner one is a single loop with the restart's statement written twice (`cullToPoint__7BspTree...`, `cullFrustum__7BspTree...`).
+- Two variables with the same priority in the `-dl` dump take registers in the order of their declaration (`cullFrustumVis__7BspTree...`).
+- `if (f(a) < x) { if (f(b) < x) { continue; } }` with inline calls branches; `&&` of them builds a flag (`cullFrustum__7BspTree...`).

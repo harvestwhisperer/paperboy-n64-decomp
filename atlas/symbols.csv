@@ -5512,7 +5512,7 @@ gTrailColor1,rodata,,800BCAF4,800BCBF4,,src/seg2/trail_effect,,tentative,
 gTrailColor2,rodata,,800BCAF8,800BCBF8,,src/seg2/trail_effect,,tentative,
 _vt.17GolBspModelEntity,rodata,,800BCB00,800BCC00,,src/seg2/gol_bsp_model_entity,,tentative,
 D_800BCBD0,rodata,,800BCBD0,800BCCD0,,src/seg2/bsp_tree,literal,auto,empty string (assert)
-D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/bsp_tree,,auto,.bdb (binary BSP database extension)
+D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/bsp_tree,literal,auto,.bdb (binary BSP database extension)
 D_800BCBE0,rodata,,800BCBE0,800BCCE0,,src/seg2/bsp_tree,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 _vt.7BspTree,rodata,,800BCC90,800BCD90,,src/seg2/bsp_tree,,tentative,
 D_800BCCB0,rodata,,800BCCB0,800BCDB0,,src/seg2/gol_bounding_volume,literal,auto,(assert message)
@@ -8430,7 +8430,8 @@ D_80129574,data,,80129574,80129784,,pad/seg2_80129574,,auto,linker padding after
 gEffectDatabase,data,,80129580,80129790,,src/seg2/effect_database,global,tentative,Unk_8011C070* the instance (set by its constructor)
 gEffectResources,data,,80129590,801297A0,,src/seg2/effect_resources,global,tentative,Unk_8011CB30* the instance (set by its constructor)
 D_80129594,data,,80129594,801297A4,,pad/seg2_80129594,,auto,linker padding after tu_E4DB0's .data
-gBspTreeHeapId,data,,801295A0,801297B0,,src/seg2/bsp_tree,,tentative,heap id for the tree arrays (-1: default)
+gBspTreeHeapId,data,,801295A0,801297B0,,src/seg2/bsp_tree,global,tentative,heap id for the tree arrays (-1: default)
+D_801295A4,data,,801295A4,801297B4,,pad/seg2_801295A4,,auto,linker padding after bsp_tree's .data
 gBoundingVolumeHeapId,data,,801295B0,801297C0,0x4,src/seg2/gol_bounding_volume,global,tentative,heap the volumes allocate from (set by func_8012016C)
 D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after tu_E7550's .data
 gEntityGroupHeapId,data,,801295C0,801297D0,,src/seg2/gol_entity_group,global,tentative,heap id for the child arrays (-1: default)

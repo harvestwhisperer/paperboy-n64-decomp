@@ -92,6 +92,7 @@ O3_SRCS := \
     src/seg2/route.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
+    src/seg2/bsp_tree.cpp \
     src/seg2/chase_camera.cpp \
     src/seg2/collision_grid.cpp \
     src/seg2/controller_pak_menu.cpp \

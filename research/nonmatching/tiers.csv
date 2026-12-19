@@ -59,12 +59,6 @@ steerTowards__14ParticleSystemlffP5Vec3f,src/seg2/particle_system,2,register all
 takeParticle__14ParticleSystem,src/seg2/particle_system,1,register allocation in the free-list branch
 draw__14ParticleSystemP15GolRenderDevice,src/seg2/particle_system,2,register allocation (this s3/s4); the draw-index setup copies the base three times
 buildQuad__14ParticleSystemP8Particle,src/seg2/particle_system,1,scheduling of the triangle-index increments
-cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2,src/seg2/bsp_tree,3,draft from the control flow; unverified
-cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified
-cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified
-cullPoints__7BspTreeP5Vec3fUl,src/seg2/bsp_tree,3,draft from the control flow; unverified
-cullPointsTo__7BspTreeP5Vec3fUlPP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified
-cullFrustumVis__7BspTreeP11FrustumDataP12BspTree_NodePP12BspTree_LeafT3,src/seg2/bsp_tree,1,one extra register copy of the list pointer before the loop
 load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in another order (s0-s4 permuted)
 getExtents__8TrackObjP5Vec3f,src/seg2/track_obj,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 setWorldPos__6RegionP5Vec3f,src/seg2/region,1,world pointer and &rel kept in a0/a1 (register copies)
