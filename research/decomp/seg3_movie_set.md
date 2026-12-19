@@ -16,38 +16,36 @@
 - Types: `GolMovieSet` (`include/types/gol_movie_set.h`), `GolMovieSetTextParser` (a leaf text parser,
   `include/types/gol_text_parser.h`).
 - Versions: identical.
+- Build: `-O3` (the Makefile's `O3_SRCS`), the source in its natural order: the small functions come out
+  after the larger ones, in reverse order of definition. Matches whole in both versions.
 
 ## Functions (ROM order)
 | Function | What | Status | Proposed name |
 |---|---|---|---|
-| `load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl` | load | NON_MATCHING tier 1: matches; the parser's local vtable copy and implicit destructor need their names | |
+| `load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl` | load | matching | |
 | `clear__11GolMovieSet` | `vfunc3`: free | matching | |
-| `readMovies__11GolMovieSetP13GolFileParser` | read the movies | NON_MATCHING tier 2 (loop shape); its `""` is load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl's | |
+| `readMovies__11GolMovieSetP13GolFileParser` | read the movies | matching | |
 | `MovieSet_SetHeapId` | heap id setter | matching | |
 | `setAspect__11GolMovieSetf` | `World::setAspect__5Worldf(x)` on every world | matching | |
 | `getMafTrack__11GolMovieSetUlUlUl`, `getMaf__11GolMovieSetUlUl`, `getBillboard__11GolMovieSetUlUl` | a world's `.maf` track / `.maf` / billboard | matching | |
 | `findBspModel__11GolMovieSetPCc`, `findJointedModel__11GolMovieSetPCc`, `findModel__11GolMovieSetPCc`, `findCamera__11GolMovieSetPCc` | bsp model / jointed model / model / camera by name | matching | |
 | `loadWorlds__11GolMovieSetl` | make and load the worlds | matching | |
-| `readWorldNames__11GolMovieSetP13GolFileParser` | read the worlds' names | NON_MATCHING tier 1: matches; its `""` is load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl's | |
+| `readWorldNames__11GolMovieSetP13GolFileParser` | read the worlds' names | matching | |
 | `reset__11GolMovieSet` | clear | matching | |
-| `_._11GolMovieSet` | destructor | NON_MATCHING tier 1: matches, needs its name | `_._11GolMovieSet` |
-| `__11GolMovieSet` | constructor | matching (`asm` label) | `__11GolMovieSet` |
-| `func_80142DC0` | the text parser's implicit destructor (local copy) | asm (compiler-made) | `_._12Unk_8012CA50` (static) |
+| `_._11GolMovieSet` | destructor | matching | `_._11GolMovieSet` |
+| `__11GolMovieSet` | constructor | matching | `__11GolMovieSet` |
+| `func_80142DC0` | the text parser's implicit destructor (local copy) | matching (compiler-made) | `_._12Unk_8012CA50` (static) |
 | `getWorld__11GolMovieSetUl`…`isLoaded__11GolMovieSet` | accessors (world, world count, listener, movie by name/index, movie count, loaded) | matching | |
 
 ## Open questions
 - The world name tables at 0xA4..0xEB of `World` (six `GolNameTable`s) are not in W2's
   header on master: reached through `worldTable(w, offset)` (a cast) until they are.
-- Emission: the ROM's `.rodata` has the vtables before the 1.0f of `loadWorlds__11GolMovieSetl`; with both
-  vtables stubs placed after `load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl` the order holds. A whole-TU build needs the inline
-  tail (`#pragma implementation`) once the placeholders are named.
 
 ## Reported to the coordinator
 - Class: the vtable is `_vt.11GolMovieSet`, so by the rule the class is `GolMovieSet` (pass 5 named it
   `GolMovieSet` after its constructor).
-- Renames: `_vt.11GolMovieSet -> _vt.11GolMovieSet`, `_._11GolMovieSet -> _._11GolMovieSet`,
-  `__11GolMovieSet -> __11GolMovieSet`, `D_8012CA50 -> _vt.12Unk_8012CA50` (static),
-  `func_80142DC0 -> _._12Unk_8012CA50` (static).
+- Renames (the compiler's local copies, in the object under these names already):
+  `D_8012CA50 -> _vt.21GolMovieSetTextParser`, `func_80142DC0 -> _._21GolMovieSetTextParser` (static).
 - `World::vfunc6() -> vfunc6(GolRenderDevice*, const char*, s32, f32)` (W2's class; the ROM
   passes device, name, binary, 1.0f); added `World::setAspect__5Worldf(f32)`.
 - Needed from W2: `World` 0xA4..0xEB as six `GolNameTable`s (models 0xB0, jointed models

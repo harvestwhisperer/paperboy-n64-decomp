@@ -1,9 +1,6 @@
 #ifndef MOVIE_PLACEMENT_EVENT_H
 #define MOVIE_PLACEMENT_EVENT_H
 
-// The vtable stays asm (D_8012CB30) while the destructor keeps its placeholder.
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/movie_event.h"

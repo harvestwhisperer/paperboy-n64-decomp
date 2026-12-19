@@ -12,6 +12,131 @@
 #include "src/seg3/movie_model_event.h"
 #include "ids/tokens/cdb.h"
 
+// The heap id the events' tracks are allocated with.
+s32 gMovieModelEventHeapId = -1;
+
+void MovieModelEvent_SetHeapId(s32 heap) {
+    gMovieModelEventHeapId = heap;
+}
+
+s32 MovieModelEvent::getKind() {
+    return kind;
+}
+
+GolModelEntity* MovieModelEvent::getBspModel() {
+    return model;
+}
+
+GolModelEntity* MovieModelEvent::getJointedModel() {
+    return model;
+}
+
+GolModelEntity* MovieModelEvent::getModel() {
+    return model;
+}
+
+void MovieModelEvent::setModel(GolModelEntity* m) {
+    model = m;
+}
+
+u32 MovieModelEvent::getTrackCount() {
+    return trackCount;
+}
+
+MovieModelEvent_Track* MovieModelEvent::getTrack(s32 i) {
+    return &tracks[i];
+}
+
+MovieModelEvent::MovieModelEvent() {
+    clearModel();
+}
+
+MovieModelEvent::~MovieModelEvent() {
+    freeTracks();
+}
+
+void MovieModelEvent::clearModel() {
+    kind = 0;
+    modelName[0] = '\0';
+    billboard[0] = 0;
+    billboard[1] = 0;
+    set = NULL;
+    model = NULL;
+    pos.x = 0;
+    pos.y = 0;
+    pos.z = 0;
+    vecA.y = 0;
+    vecA.z = 0;
+    vecB.x = 0;
+    vecB.y = 0;
+    anim = -1;
+    trackCount = 0;
+    tracks = NULL;
+    translucent = FALSE;
+    vecA.x = 1.0f;
+    vecB.z = 1.0f;
+}
+
+void MovieModelEvent::freeTracks() {
+    if (tracks != NULL) {
+        delete[] tracks;
+    }
+    kind = 0;
+    modelName[0] = '\0';
+    billboard[0] = 0;
+    billboard[1] = 0;
+    set = NULL;
+    model = NULL;
+    pos.x = 0;
+    pos.y = 0;
+    pos.z = 0;
+    vecA.y = 0;
+    vecA.z = 0;
+    vecB.x = 0;
+    vecB.y = 0;
+    anim = -1;
+    trackCount = 0;
+    tracks = NULL;
+    translucent = FALSE;
+    vecA.x = 1.0f;
+    vecB.z = 1.0f;
+}
+
+void MovieModelEvent::update(s32 dt) {
+    if (active) {
+        u32 i;
+        model->update(dt);
+        for (i = 0; i < trackCount; i++) {
+            MovieModelEvent_Track* t = (MovieModelEvent_Track*)(i * sizeof(MovieModelEvent_Track) + (u32)tracks);
+            t->track->update(dt, t->maf->keys, t->maf->keyCount);
+        }
+    }
+}
+
+void MovieModelEvent::draw(GolRenderDevice* dev) {
+    if (active && !translucent) {
+        model->draw(dev);
+    }
+}
+
+void MovieModelEvent::drawTranslucent(GolRenderDevice* dev) {
+    if (active && translucent) {
+        model->draw(dev);
+    }
+}
+
+void MovieModelEvent::stop(Movie* movie, MovieListener* listener) {
+    if (model != NULL) {
+        if (kind == 2 && anim >= 0) {
+            model->flags &= ~0x10000;
+        }
+        MovieEvent::stop(movie, listener);
+        if (listener != NULL) {
+            listener->onModelStop(movie, this, this);
+        }
+    }
+}
+
 // Reads the event: `Model name { Start start Duration duration Anim animation EntityName model
 // AnimEntityName jointed-model BspEntityName bsp-model Billboard world billboard Position x y z
 // Orientation ax ay az bx by bz Tracks [world maf track material slot ...] }`.
@@ -164,131 +289,4 @@ void MovieModelEvent::begin(Movie* movie, MovieListener* listener) {
             listener->onModelStart(movie, this, this);
         }
     }
-}
-
-void MovieModelEvent::stop(Movie* movie, MovieListener* listener) {
-    if (model != NULL) {
-        if (kind == 2 && anim >= 0) {
-            model->flags &= ~0x10000;
-        }
-        MovieEvent::stop(movie, listener);
-        if (listener != NULL) {
-            listener->onModelStop(movie, this, this);
-        }
-    }
-}
-
-void MovieModelEvent::drawTranslucent(GolRenderDevice* dev) {
-    if (active && translucent) {
-        model->draw(dev);
-    }
-}
-
-void MovieModelEvent::draw(GolRenderDevice* dev) {
-    if (active && !translucent) {
-        model->draw(dev);
-    }
-}
-
-void MovieModelEvent::update(s32 dt) {
-    if (active) {
-        u32 i;
-        model->update(dt);
-        for (i = 0; i < trackCount; i++) {
-            MovieModelEvent_Track* t = (MovieModelEvent_Track*)(i * sizeof(MovieModelEvent_Track) + (u32)tracks);
-            t->track->update(dt, t->maf->keys, t->maf->keyCount);
-        }
-    }
-}
-
-#ifndef NON_MATCHING
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/movie_model_event", _vt.15MovieModelEvent);
-#endif
-
-void MovieModelEvent::freeTracks() {
-    if (tracks != NULL) {
-        delete[] tracks;
-    }
-    kind = 0;
-    modelName[0] = '\0';
-    billboard[0] = 0;
-    billboard[1] = 0;
-    set = NULL;
-    model = NULL;
-    pos.x = 0;
-    pos.y = 0;
-    pos.z = 0;
-    vecA.y = 0;
-    vecA.z = 0;
-    vecB.x = 0;
-    vecB.y = 0;
-    anim = -1;
-    trackCount = 0;
-    tracks = NULL;
-    translucent = FALSE;
-    vecA.x = 1.0f;
-    vecB.z = 1.0f;
-}
-
-void MovieModelEvent::clearModel() {
-    kind = 0;
-    modelName[0] = '\0';
-    billboard[0] = 0;
-    billboard[1] = 0;
-    set = NULL;
-    model = NULL;
-    pos.x = 0;
-    pos.y = 0;
-    pos.z = 0;
-    vecA.y = 0;
-    vecA.z = 0;
-    vecB.x = 0;
-    vecB.y = 0;
-    anim = -1;
-    trackCount = 0;
-    tracks = NULL;
-    translucent = FALSE;
-    vecA.x = 1.0f;
-    vecB.z = 1.0f;
-}
-
-MovieModelEvent::~MovieModelEvent() {
-    freeTracks();
-}
-
-MovieModelEvent::MovieModelEvent() {
-    clearModel();
-}
-
-MovieModelEvent_Track* MovieModelEvent::getTrack(s32 i) {
-    return &tracks[i];
-}
-
-u32 MovieModelEvent::getTrackCount() {
-    return trackCount;
-}
-
-void MovieModelEvent::setModel(GolModelEntity* m) {
-    model = m;
-}
-
-GolModelEntity* MovieModelEvent::getModel() {
-    return model;
-}
-
-GolModelEntity* MovieModelEvent::getJointedModel() {
-    return model;
-}
-
-GolModelEntity* MovieModelEvent::getBspModel() {
-    return model;
-}
-
-s32 MovieModelEvent::getKind() {
-    return kind;
-}
-
-void MovieModelEvent_SetHeapId(s32 heap) {
-    gMovieModelEventHeapId = heap;
 }

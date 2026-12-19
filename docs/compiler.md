@@ -937,3 +937,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - In 240 of the 265 TUs with both, the atlas has a class's constructor after its destructor: the reverse order of `-O3`'s
   tail. The whole game was probably built `-O3`; where `-O2` matches a TU with reversed or `inline` definitions, that source order
   is an artefact.
+- The seg3 movie TUs, `movie_set`, `material_anim`, `level_sign` and `ui_level_intro` were built `-O3`. The implicit destructor of a
+  leaf parser (`_._21GolMovieSetTextParser`) stands in the tail between the accessors and the constructor when the parser's
+  header is included between their definitions.
+- A function just over or under the `-O3` limit tells how its source was worded: `if (isLoaded()) release();` adds the RTL that
+  keeps `load__12MaterialAnimP15GolRenderDevicePCcl` in place, where `if (tracks != NULL)` gives the same code in the tail
+  (likewise `findNextLocked__9LevelSign`, with `setNextLevelName` and an explicit `break`).
+- A pointer copied in the first block, the copy used only in a later arm (`lw $s1, g; ...; addu $s0, $s1`): `T* a = g; T* b = a;` on
+  consecutive lines, one for each arm. cse only exchanges a copy with the load right before it; with a statement between
+  them the copy disappears. The scheduler moves it down, past calls too (`drawHousesToHit__12UiLevelIntroP9LevelInfo`,
+  `drawInfoPanel__9LevelSignP9UiElementSc`).
+- A loop's guard and first instructions in both arms of an `if` (`bnez $a1; ...; beqz n, end; j loop`) is an outer test of
+  both: `if (p != NULL || n != 0) { if (p != NULL) f(p); for (...) ... }` (`draw__5MovieP15GolRenderDeviceUl`).
+- One use of a constant too few for its saved register: uses inside a loop count more, and a `do ... while (0)` is one
+  (`render__12UiLevelIntro`).
+- `s4`/`s0` for `(u8)index` computed once against computed at each use: `u8 l = index;` for some of the uses and `(u8)index` for
+  the others; cse does not join the two (`pressDown__9LevelSign`, `select__9LevelSign`, `drawInfoPanel__9LevelSignP9UiElementSc`).
+- A value tested and then dead, but in a saved register (`addu $s1, $v0; beqz $s1`): the variable is used again later for
+  something else (`next = getLink(...)`, then `next = element("TBOX")`) (`drawArrows__9LevelSign`, `pressRight__9LevelSign`,
+  `pressLeft__9LevelSign`, `render__9LevelSign`).
+- `table[(u8)(i - 1)]` with the index computed before the table is loaded is an inline getter taking a `u8`
+  (`drawArrows__9LevelSign`).
+- A switch on 0..3 that tests `slti 2` before `beqz` has a signed operand; an unsigned one goes straight to `beqz`
+  (`drawMedal__9LevelSign`).
+- A literal the ROM hoists out of a loop one call earlier than a local set at the same place is the literal itself in the loop
+  (`read__17MovieAmbientEventP13GolFileParser`).

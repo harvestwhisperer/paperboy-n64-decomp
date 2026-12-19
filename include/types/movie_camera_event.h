@@ -1,9 +1,6 @@
 #ifndef MOVIE_CAMERA_EVENT_H
 #define MOVIE_CAMERA_EVENT_H
 
-// The vtable stays asm (D_8012C898) while the destructor keeps its placeholder.
-#pragma interface
-
 #include "common.h"
 #include "types/movie_event.h"
 
@@ -22,8 +19,6 @@ class MovieCameraEvent : public MovieEvent {
     /* 0x30 */ s32 anim;                // -1: none
 
     MovieCameraEvent();
-    // The ROM's destructor is the implicit one; declared while its row keeps its placeholder.
-    virtual ~MovieCameraEvent();
     void update(s32 dt);
     void begin(Movie* movie, MovieListener* listener);
     void stop(Movie* movie, MovieListener* listener);

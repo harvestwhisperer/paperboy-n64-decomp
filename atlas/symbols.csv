@@ -8973,9 +8973,11 @@ _vt.16MovieCameraEvent,rodata,,8012C898,8012CAA8,,src/seg3/movie_camera_event,,t
 D_8012C8D0,rodata,,8012C8D0,8012CAE0,,src/seg3/movie_light_event,literal,auto,
 jtbl_8012C8D8,rodata,,8012C8D8,8012CAE8,,src/seg3/movie_light_event,literal,auto,
 _vt.15MovieLightEvent,rodata,,8012C920,8012CB30,,src/seg3/movie_light_event,,tentative,
+D_8012C958,rodata,,8012C958,8012CB68,,pad/seg3_8012C958,,auto,linker padding after movie_light_event's .rodata
 _vt.10MovieEvent,rodata,,8012C960,8012CB70,,src/seg3/movie_event,,tentative,
-D_8012C9A0,rodata,,8012C9A0,8012CBB0,,src/seg3/movie,,auto,
-_vt.17MovieAmbientEvent,rodata,,8012C9A8,8012CBB8,,src/seg3/movie,,tentative,
+D_8012C998,rodata,,8012C998,8012CBA8,,pad/seg3_8012C998,,auto,linker padding after movie_event's .rodata
+D_8012C9A0,rodata,,8012C9A0,8012CBB0,,src/seg3/movie_ambient_event,,auto,
+_vt.17MovieAmbientEvent,rodata,,8012C9A8,8012CBB8,,src/seg3/movie_ambient_event,,tentative,
 D_8012C9E0,rodata,,8012C9E0,8012CBF0,,src/seg3/movie,literal,auto,
 jtbl_8012C9E8,rodata,,8012C9E8,8012CBF8,,src/seg3/movie,literal,auto,
 D_8012CA34,rodata,,8012CA34,8012CC44,0x4,src/seg3/movie,literal,auto,
@@ -9576,11 +9578,11 @@ setNext__10MovieEventP10MovieEvent,func,,80140808,80140A18,,src/seg3/movie_event
 getNext__10MovieEvent,func,,80140810,80140A20,,src/seg3/movie_event,,tentative,
 setPrev__10MovieEventP10MovieEvent,func,,8014081C,80140A2C,,src/seg3/movie_event,,tentative,
 getPrev__10MovieEvent,func,,80140824,80140A34,,src/seg3/movie_event,,tentative,
-read__17MovieAmbientEventP13GolFileParser,func,,80140830,80140A40,,src/seg3/movie,,tentative,
-update__17MovieAmbientEventl,func,,80140A14,80140C24,,src/seg3/movie,,tentative,
-stop__17MovieAmbientEventP5MovieP13MovieListener,func,,80140AB8,80140CC8,,src/seg3/movie,,tentative,
-begin__17MovieAmbientEventP5MovieP13MovieListener,func,,80140B34,80140D44,,src/seg3/movie,,tentative,
-_._17MovieAmbientEvent,func,,80140BC4,80140DD4,,src/seg3/movie,,tentative,
+read__17MovieAmbientEventP13GolFileParser,func,,80140830,80140A40,,src/seg3/movie_ambient_event,,tentative,
+update__17MovieAmbientEventl,func,,80140A14,80140C24,,src/seg3/movie_ambient_event,,tentative,
+stop__17MovieAmbientEventP5MovieP13MovieListener,func,,80140AB8,80140CC8,,src/seg3/movie_ambient_event,,tentative,
+begin__17MovieAmbientEventP5MovieP13MovieListener,func,,80140B34,80140D44,,src/seg3/movie_ambient_event,,tentative,
+_._17MovieAmbientEvent,func,,80140BC4,80140DD4,,src/seg3/movie_ambient_event,,tentative,
 read__5MovieP11GolMovieSetP13GolFileParser,func,,80140BE0,80140DF0,,src/seg3/movie,,tentative,
 release__5Movie,func,,80140FF4,80141204,,src/seg3/movie,,tentative,
 advance__5Moviel,func,,801412B8,801414C8,,src/seg3/movie,,tentative,
@@ -9752,15 +9754,20 @@ gLevelSignTurnEnded,data,,801481F8,80148408,,src/seg3/level_sign,,tentative,the 
 gLevelSignBlink,data,,801481FC,8014840C,,src/seg3/level_sign,,tentative,blink on (GameSubContext::func_80008F50 passes 3)
 gLevelSignBlinkPhase,data,,80148200,80148410,,src/seg3/level_sign,,tentative,blink phase (1)
 gLevelSignBlinkTimer,data,,80148204,80148414,,src/seg3/level_sign,,tentative,blink timer (ms); the next two words are junk (0 and an addu)
+D_80148208,data,,80148208,80148418,,pad/seg3_80148208,,auto,linker padding after level_sign's .data
 gLevelIntroStartRequest,data,,80148210,80148420,,src/seg3/ui_level_intro,,tentative,
 gLevelGoalTexts,data,,80148214,80148424,,src/seg3/ui_level_intro,,tentative,
+D_80148284,data,,80148284,80148494,,pad/seg3_80148284,,auto,linker padding after ui_level_intro's .data
 gTitleSceneAngle,data,,80148290,801484A0,,src/seg3/ui_title_screen,,tentative,
 gResultsStep,data,,801482A0,801484B0,,src/seg3/ui_round_results,,tentative,
 sSecretCodes,data,,801482A4,801484B4,,src/seg3/ui_round_results,,tentative,
 D_80148314,data,,80148314,80148524,,pad/seg3_80148314,,auto,linker padding after ui_round_results's .data
 gMovieModelEventHeapId,data,,80148320,80148530,,src/seg3/movie_model_event,,tentative,
+D_80148324,data,,80148324,80148534,,pad/seg3_80148324,,auto,linker padding after movie_model_event's .data
 gMovieHeapId,data,,80148330,80148540,,src/seg3/movie,,tentative,
+D_80148334,data,,80148334,80148544,,pad/seg3_80148334,,auto,linker padding after movie's .data
 gMovieSetHeapId,data,,80148340,80148550,,src/seg3/movie_set,,tentative,
+D_80148344,data,,80148344,80148554,,pad/seg3_80148344,,auto,linker padding after movie_set's .data
 gWorldHeapId,data,,80148350,80148560,,src/seg3/world,,tentative,
 gMaterialAnimHeapId,data,,80148360,80148570,,src/seg3/material_anim,,tentative,
 seg3_VRAM_END,segsym,,80148370,80148580,,,,named,"end of seg3 in RAM, where the heap starts (func_8000FF88)"

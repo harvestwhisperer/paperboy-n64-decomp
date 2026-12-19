@@ -5998,7 +5998,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3150) ----
+// ---- .rodata (3152) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -9094,7 +9094,9 @@ _vt.16MovieCameraEvent = 0x8012CAA8;
 D_8012C8D0 = 0x8012CAE0;
 jtbl_8012C8D8 = 0x8012CAE8;
 _vt.15MovieLightEvent = 0x8012CB30;
+D_8012C958 = 0x8012CB68;
 _vt.10MovieEvent = 0x8012CB70;
+D_8012C998 = 0x8012CBA8;
 D_8012C9A0 = 0x8012CBB0;
 _vt.17MovieAmbientEvent = 0x8012CBB8;
 D_8012C9E0 = 0x8012CBF0;
@@ -9150,7 +9152,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (463) ----
+// ---- .data (468) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9603,15 +9605,20 @@ gLevelSignTurnEnded = 0x80148408;
 gLevelSignBlink = 0x8014840C;
 gLevelSignBlinkPhase = 0x80148410;
 gLevelSignBlinkTimer = 0x80148414;
+D_80148208 = 0x80148418;
 gLevelIntroStartRequest = 0x80148420;
 gLevelGoalTexts = 0x80148424;
+D_80148284 = 0x80148494;
 gTitleSceneAngle = 0x801484A0;
 gResultsStep = 0x801484B0;
 sSecretCodes = 0x801484B4;
 D_80148314 = 0x80148524;
 gMovieModelEventHeapId = 0x80148530;
+D_80148324 = 0x80148534;
 gMovieHeapId = 0x80148540;
+D_80148334 = 0x80148544;
 gMovieSetHeapId = 0x80148550;
+D_80148344 = 0x80148554;
 gWorldHeapId = 0x80148560;
 gMaterialAnimHeapId = 0x80148570;
 
