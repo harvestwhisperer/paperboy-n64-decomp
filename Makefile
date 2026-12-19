@@ -93,9 +93,9 @@ O3_SRCS := \
     src/main/sound_source.cpp \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
-    src/seg2/bsp_tree.cpp \
     src/seg2/animation_motion.cpp \
     src/seg2/attached_motion.cpp \
+    src/seg2/bsp_tree.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/camera_rig.cpp \
     src/seg2/chase_camera.cpp \
@@ -109,14 +109,13 @@ O3_SRCS := \
     src/seg2/effect_resource_list.cpp \
     src/seg2/falling_motion.cpp \
     src/seg2/forward_motion.cpp \
-    src/seg2/game_object_manager.cpp \
-    src/seg2/homing_motion.cpp \
     src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
     src/seg2/gol_bsp_model_entity.cpp \
     src/seg2/headline_db.cpp \
+    src/seg2/homing_motion.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \
@@ -151,9 +150,9 @@ O3_SRCS := \
     src/seg2/ui_command_item.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
-    src/seg2/wander_motion.cpp \
     src/seg2/ui_model_item.cpp \
     src/seg2/ui_option_item.cpp \
+    src/seg2/wander_motion.cpp \
     src/seg2/world_collision.cpp \
     src/seg2/world_object.cpp \
     src/seg3/level_sign.cpp \

@@ -10,7 +10,66 @@ all built `-O2` so far but `route_map`. `diff` is the sum over the TU's drafts (
 | C | seg2 `pregame_state` (1, 9), `paper_state` (1, 23), `game_settings` (1, 24), `game_object` (4, 528), `game_session_frame` (3, 393), `world_object` (2, 939) |
 | D | main `sound_front_end` (1, 8), `controller_device` (1, 9), `gol_file_parser` (1, 9), `game_close_archives` (1, 18), `n64_controller_system` (1, 19), `headline_page` (1, 30); seg2 `headline_db` (1, 6), `gol_bsp_model_entity` (1, 7), `route_map` (1, 10), `ui_caption` (1, 11), `ui_model_item` (2, 28), `ui_command_item` (1, 28), `ui_option_item` (2, 29); then main `n64_tiled_surface` (1, 522) |
 
-### Evidence so far
+## Result
+5,453 -> 5,497 matched functions (99.2%), 86 -> 42 drafts, 273 -> 305 whole game TUs (of 332); game code bytes 89.1% -> 95.7%.
+44 of the 45 targeted drafts match; 32 of the 33 TUs are whole. All are built `-O3` but `edb_reader`, `game_close_archives` and
+`headline_page` (the same code at both flags).
+
+| Worker | Drafts matched | Left |
+|---|---|---|
+| A | 10 of 10: the nine motion classes | |
+| B | 7 of 7: `n64_camera`, `camera_rig`, `edb_reader`, `driving_motion` (4, the 3,228-instruction `update` included) | |
+| C | 12 of 12: `pregame_state`, `paper_state`, `game_settings`, `game_object` (4), `game_session_frame` (3), `world_object` (2) | |
+| D | 15 of 16: thirteen TUs, the 747-instruction `N64TiledSurface_DrawRegion` included | `updateMarkerKeys` (`route_map`) |
+
+- `updateMarkerKeys`, 10 of 99: the ROM sets the -1 before the player's position is copied and stores it last. The scheduler gives
+  that order only when the pseudo of `&pos` is set twice; no natural source found for it (`seg2_route_map.md`).
+
+### Behaviour the drafts had wrong
+| Function | Draft | ROM |
+|---|---|---|
+| `update__13DrivingMotionl` | braking never stops the bike (the new speed times itself) | stops when the speed changes sign (`speed * old < 0`) |
+| `update__13FallingMotionl` | tests `gFallingEffectFrame` after the increment | before it: the object's own effect falls on the other frames |
+| `update__16StrictPathMotionl` | the node flag is unsigned in the event key | sign-extended |
+| `update__12WanderMotionl` | `wobble` is 32 bits | 16 bits, wraps |
+| `update__11GameSession` | the waking cheat always halves `dt` | only in game |
+| same | results 0x6C, 0x6D don't go to the Controller Pak menu | they do (pal: 0x6E, 0x6F too) |
+| same, pal | | sets `unk178 = 8` when the demo ends |
+| same | the level flag count is stored as a word | as a byte |
+| `runFrame__11GameSession` | `unkFC` unsigned; `updateFrame()` | signed; passes `this`, ignored |
+| `Obb_Intersect` | along `a`'s third axis the reach sums `abs_r[2], [5], [8]` | `[6], [7], [8]` (a slip of the original) |
+| `enter` of `PreGameState`, `PaperState` | the database's name overwrites `name`, the directory | goes into `UiLevelDb::unk6C` |
+| `update__13SoundFrontEndl` | the audio driver gets no frame time | gets it, ignores it |
+
+### Changes to shared types (coordinator, or flagged by a worker)
+- `GroundSurface` was `GroundType` (`ground_table`): `collision_world_object` links each material to its entry by name.
+- `UiLevelDb`, `WorldLevelDb`: `unk6C[8]`, 0x74 bytes. `GameSubContext`: 0x15C `u8`, 0xFC `s8`. The floats of the effect records.
+- `Unk_800CE8FC`'s destructor is `RoundSummary`'s. `ControllerDevice` and `GolBspModelEntity` have headers of their own.
+- `N64App::updateFrame`, `RoundClock::updateFrameRate`, `TrackObjManager::func_800CA3D8`, `MusAudioDriver::update` take an argument they ignore.
+
+### Open
+- `update__13DrivingMotionl`: two unused `Vec3f` hold two stack slots the frame needs; they may belong to another block. `CLAMP_TO_ROUTE`
+  and `VEC3_OFFSET` are inferred.
+- Wording the ROM can't confirm: `do { } while (0)` in `readInt`, the dead load of `keepKind` (`headline_db`), the accessors that keep
+  `render__13UiCommandItem` in place, the unused copy of `obj->pos` in `StrictPathMotion::update` (the ROM makes it).
+- `Path::getNodeFlag` may return `s8` (its caller sign-extends). `Player`'s small accessors were probably inline in the header:
+  `driving_motion` keeps copies (`Driving_noTarget`, ...).
+- `ParticleEffectRecord` has a token word at 0x24, inside `unk20[8]`.
+- Data without a reference: `D_80129014`, `D_80129018` (1.0f), `D_8012749C` (0).
+
+### Next targets
+42 drafts in 27 TUs (`nm_rank.py`; sum of `diff` per TU, us):
+- The game states: `memcard_state` 52, `level_state` 83, `front_end_state` 90, `cinema_state` 160. All four `enter` drafts write the
+  database's name over the directory: they need the `unk6C` fix of `pregame_state`/`paper_state`, and an inline `getLevelName(level, out)`
+  where the ROM computes `levelName`'s address again (with both, `memcard_state` went to 29 in a try at `-O2`); `level_state` keeps it in a register.
+- Near: `object_desc` 36, `udb_reader` 46 (sibling of `ldb_reader`, `edb_reader`), `gol_material_database`, `object_desc_db` 48, `camera_driver` 51,
+  `ui_manager` 53, `math` 56, `n64_billboard`, `model_effect` 61, `ocb_reader` 66, `headline_list` 73, `gol_file_source` 74.
+- Larger: `gol_surface` 87, `free_camera` 99, `gol_img_file` 108, `game_session` 117, `headline_lists` 170, `track_obj` 193.
+- One draft each that resisted a pass: `SfxRegistry_ReadSpb` 2, `Collision_PushApart`, `Ldb_Read` 8, `updateMarkerKeys` 10, `showCodes` 15.
+- `-O3` candidates that match at `-O2` (untested): `aiming_motion`, `goto_motion`, `rising_motion`, `rotating_motion`, `flee_motion`,
+  `motion_state`; `input_device` and `gol_model_entity`, whose vtables are still `INCLUDE_RODATA`.
+
+### Evidence at the start
 - None of the `-O2` TUs has been checked for `-O3` order in this pass: settle the flag first in each (destructor right before
   the constructor, small functions last). `game_settings` has functions between its constructor and destructor.
 - `edb_reader` (B) is a sibling of `ldb_reader`, matched at `-O3` in pass 15 but for one function: start from its wording

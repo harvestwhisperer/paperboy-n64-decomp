@@ -525,7 +525,7 @@ Open from phase 6:
 - [x] Pass 13: `game_main` and the parked drafts (5 workers with the coordinator, `research/decomp/pass13.md`):
   5,231 / 5,539 matched (94.4%), 308 drafts, 226 of 327 game TUs fully matched. The game was probably built `-O3`
   throughout: most of the 25 TUs this pass completed (201 -> 226) came out whole with that flag
-  - [ ] From pass 13: `RouteMap` 0x648 `Vec2f`, `pad0`/`pad64` `s32`; `GameSubContext` 0x15C `u8`, 0x188 `f32`,
+  - [ ] From pass 13: `RouteMap` 0x648 `Vec2f`, `pad0`/`pad64` `s32`; `GameSubContext` 0x15C `u8` (done: pass 16), 0x188 `f32`,
     0x18C/0x198/0x1A4 `Vec3f`; `countLevelFlags` returns `s8`; route_map's free functions as `RouteMap` methods
 - [x] Pass 14: the TUs in `-O3` order (4 workers, `research/decomp/pass14.md`): 5,369 / 5,539 matched (96.9%), 170
   drafts, 250 of 331 game TUs fully matched. The script interpreter, the player, the world, houses and route, the
@@ -534,7 +534,11 @@ Open from phase 6:
   matched (98.4%), 86 drafts, 273 of 332 game TUs fully matched. The contact handler, the BSP traversals, the animated
   entity, the audio driver, the particle system and the level reader but one function match
   - [ ] From pass 15: the type and name notes under "Open" in `pass15.md`
-- [ ] Later passes: the 86 drafts (phase 10); near and large targets in `pass15.md`
+- [x] Pass 16: motions, game objects, the near TUs (4 workers, `research/decomp/pass16.md`): 5,497 / 5,539 matched
+  (99.2%), 42 drafts, 305 of 332 game TUs fully matched. Every motion class with the 3,228-instruction `DrivingMotion::update`,
+  `GameObject`, `WorldObject`, the session's frame, the effect database reader and the tiled surfaces match whole
+  - [ ] From pass 16: the notes under "Open" in `pass16.md`
+- [ ] Later passes: the 42 drafts (phase 10); targets in `pass16.md`
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in
