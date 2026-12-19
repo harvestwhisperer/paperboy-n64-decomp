@@ -8,7 +8,6 @@ extern "C" {
 #endif
 
 extern s32 gNameTableHeapId;
-extern const char D_80001E50[];
 
 #ifdef __cplusplus
 }
