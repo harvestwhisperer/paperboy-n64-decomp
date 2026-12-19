@@ -6,7 +6,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | stepAndPose__10MenuSlider | 80135CE0 | 0x1A4 | - | advance__10MenuSliderl | ui_commands:2 | getSliderValue__10MenuSlider applyStep__10MenuSlider | gol_animated_entity token_list | 4 | - | - | -
 no | getSliderValue__10MenuSlider | 80135E84 | 0xC | - | stepAndPose__10MenuSlider | ui_vertical_slider:2 sound_menu_slider:1 | - | - | 0 | - | - | -
-open+ ro:ok da:- | setSliderValue__10MenuSliderSc | 80135E90 | 0x10 | - | - | ui_commands:2 | - | - | 0 | - | - | -
+open+ ro:ok da:- | setSliderValue__10MenuSliderUc | 80135E90 | 0x10 | - | - | ui_commands:2 | - | - | 0 | - | - | -
 open+ ro:ok da:- | applyStep__10MenuSlider | 80135EA0 | 0x38 | - | stepAndPose__10MenuSlider | - | - | - | 0 | - | - | -
 no | select__10MenuSlider | 80135ED8 | 0x8 | - | - | tbl:_vt.10MenuSlider tbl:_vt.15SoundMenuSlider tbl:_vt.16UiVerticalSlider | - | - | 0 | - | - | -
 open+ ro:ok da:- | focusOut__10MenuSlider | 80135EE0 | 0x8 | - | - | tbl:_vt.10MenuSlider | - | - | 0 | - | - | -

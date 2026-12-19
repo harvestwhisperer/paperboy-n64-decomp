@@ -43,8 +43,7 @@ class MenuSlider : public UiElement {
 
     void stepAndPose();          // steps the value, poses the model
     u8 getSliderValue();            // the value
-    void setSliderValue(s8 value);  // sets the value
-    void setSliderValue(u8 value) asm("setSliderValue__10MenuSliderSc"); // the callers' form
+    void setSliderValue(u8 value);  // sets the value
     void applyStep();          // adds the step, clamps to 0..100
     s8 getStep();            // the step
     void setStep(s8 step);   // sets the step

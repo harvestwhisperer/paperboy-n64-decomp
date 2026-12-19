@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | `stepAndPose__10MenuSlider` | steps the value; poses animation 0x4D at value% | slot 26 | matching | |
 | `getSliderValue__10MenuSlider` | the value (u8) | ui_vertical_slider, slot 26 | matching | |
-| `setSliderValue__10MenuSliderSc` | sets the value and `changed` | (none in us) | matching | |
+| `setSliderValue__10MenuSliderUc` | sets the value and `changed` | (none in us) | matching | |
 | `applyStep__10MenuSlider` | value += step, clamped to 0..100 | `stepAndPose__10MenuSlider` | matching | |
 | `select__10MenuSlider`, `focusOut__10MenuSlider`, `focusIn__10MenuSlider` | slots 62 (empty), 61 (focus off), 60 (focus on, sound 0xEC) | vtable, ui_vertical_slider | matching | |
 | `_._10MenuSlider` | destructor | derived destructors | NON_MATCHING tier 1: needs its atlas name | `_._10MenuSlider` |

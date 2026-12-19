@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80135CE0	stepAndPose__10MenuSlider	420					4	0		start
 80135E84	getSliderValue__10MenuSlider	12	0	0	ok	-	0	0		no
-80135E90	setSliderValue__10MenuSliderSc	16	1	1	ok	-	0	0		open+
+80135E90	setSliderValue__10MenuSliderUc	16	1	1	ok	-	0	0		open+
 80135EA0	applyStep__10MenuSlider	56	1	1	ok	-	0	0		open+
 80135ED8	select__10MenuSlider	8	0	0	ok	-	0	0		no
 80135EE0	focusOut__10MenuSlider	8	1	1	ok	-	1	0		open+

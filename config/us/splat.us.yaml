@@ -1506,6 +1506,7 @@ segments:
       - [0xF2090, .rodata, src/seg3/cinema_fade]
       - [0xF20D0, .rodata, src/seg3/cinema_color_ramp]
       - [0xF2110, .rodata, src/seg3/screen_fade]
+      - [0xF211C, rodatabin, pad/seg3_80129DEC]
       - [0xF2120, .rodata, src/seg3/screen_fade_pool]
       - [0xF2124, rodatabin, pad/seg3_80129DF4]
       - [0xF2130, .rodata, src/seg3/particle_emitter]

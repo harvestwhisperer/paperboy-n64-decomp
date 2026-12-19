@@ -10,7 +10,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003284C	endScene__16N64RenderContext	1156	0	0	shared _vt.16N64RenderContext	shared gDisplayListSize	1	2		no
 80032CD0	initFormats__16N64RenderContext	752	1	1	shared _vt.16N64RenderContext	shared gGfxSubmitEnabled	1	1		ro-no
 80032FC0	enableZBuffer__16N64RenderContext	216	1	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		ro-no
-80033098	drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial	1168	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	4	0		no
+80033098	drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMateriall	1168	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	4	0		no
 80033528	emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface	2736	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		no
 80033FD8	drawModelTransformed__16N64RenderContextP14GolModelEntityP12DrawCallbackl	536	0	0	shared _vt.16N64RenderContext	shared gRenderContextHeapId	1	0		no
 800341F0	transformVertices__16N64RenderContextlUll	1324	1	1	shared _vt.16N64RenderContext	shared gRenderContextHeapId	0	0		ro-no

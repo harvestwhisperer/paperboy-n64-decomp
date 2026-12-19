@@ -93,4 +93,4 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
   variable set twice (one such variant is down to a register swap), but no natural source with that was found.
 - Layout requests: `RouteMap` 0x648 is a `Vec2f` (the houses' offset; `ui_level_intro` reads it too), `pad0` and `pad64` are
   `s32`; `GameSubContext` 0x188 is an `f32`, 0x18C, 0x198 and 0x1A4 are `Vec3f`.
-- The literal rows `sMapCameraUp`, `sMapCameraEye`, `sMapCameraTarget` should take `D_<vram>` names.
+- The literal rows `D_800B699C`, `D_800B69AC`, `D_800B69B8` should take `D_<vram>` names.

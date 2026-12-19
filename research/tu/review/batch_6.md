@@ -130,7 +130,7 @@ is called by `_._15ParticleEmitter`. One object.
 ### src/seg3/menu_slider
 Purpose: the base UI-screen class (76-slot vtable `_vt.10MenuSlider`, derived from EA5D0). FF430 and
 107570 derive from it and call its methods.
-Rejected: `setSliderValue__10MenuSliderSc` and `applyStep__10MenuSlider` (`open+`) would put `applyStep__10MenuSlider` on the right,
+Rejected: `setSliderValue__10MenuSliderUc` and `applyStep__10MenuSlider` (`open+`) would put `applyStep__10MenuSlider` on the right,
 and it is called only by `stepAndPose__10MenuSlider` (left). `focusOut__10MenuSlider`, `_._10MenuSlider` and the `open`
 starts 801360D0..80136130 are inside the `_vt.10MenuSlider` span or at its tail. One object.
 

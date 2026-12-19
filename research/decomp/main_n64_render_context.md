@@ -58,7 +58,7 @@
 | `endScene__16N64RenderContext` | `vfunc60`: end the frame, submit the task | vtable | matching | |
 | `initFormats__16N64RenderContext` | the nine surface formats (I4..CI8) | open | matching | |
 | `enableZBuffer__16N64RenderContext` | `vfunc57`: z-buffer on | vtable | matching | |
-| `drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial` | `vfunc34`: one screen-space triangle | vtable | matching | |
+| `drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMateriall` | `vfunc34`: one screen-space triangle | vtable | matching | |
 | `emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface` | load a texture into TMEM | n64_font, n64_tiled_surface | matching | |
 | `drawModelTransformed__16N64RenderContextP14GolModelEntityP12DrawCallbackl` | `vfunc37`: draw with a callback | vtable, `vfunc39` | matching | |
 | `transformVertices__16N64RenderContextlUll` | transform vertices for the callback | (callbacks) | matching | |

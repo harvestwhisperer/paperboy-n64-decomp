@@ -13,4 +13,5 @@ sh tools/setup/worktree.sh
 mkdir build
 cp -a "$main/asm" "$main/assets" .
 cp -a "$main/build/us" "$main/build/pal" build/
+for v in us pal; do cp -a "$main"/config/$v/undefined_*_auto.txt config/$v/; done
 for v in us pal; do make -s VERSION=$v; done

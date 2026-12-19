@@ -79,6 +79,6 @@
   item they look up (`DEBUG_ASSERT`, `include/macros.h`): an empty `do { } while (0)` there gives the ROM's registers.
 - `UiCmd_FillLevelNameN` stays in place only with 64 or more RTL instructions: it reads its globals through getters.
 - `HighScoreEntry::unk4` is signed (-1); `PlayerInput::getButtonCode` returns an `s32`; `UiCmd_ShowControls` takes an `s32`.
-- To rename: `setSliderValue__10MenuSliderSc` takes a `u8` (its two callers pass one unextended):
+- To rename: `setSliderValue__10MenuSliderUc` takes a `u8` (its two callers pass one unextended):
   `setSliderValue__10MenuSliderUc`. Until then `menu_slider.h` declares both forms.
 - "NULL" and `.data` stay asm.

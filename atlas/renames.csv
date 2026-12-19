@@ -10473,3 +10473,9 @@ date,old,new,reason
 2026-12-19,D_8012D020,_vt.25GolMaterialAnimTextParser,compiler's local copy (the class is defined in this TU)
 2026-12-19,func_80147DC4,_._25GolMaterialAnimTextParser,compiler's local copy (the class is defined in this TU)
 2026-12-19,drawInfoPanel__9LevelSignP9UiElementSc,drawInfoPanel__9LevelSignP9UiElementl,the index is an s32
+2026-12-19,setSliderValue__10MenuSliderSc,setSliderValue__10MenuSliderUc,both callers pass a u8
+2026-12-19,drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial,drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMateriall,"the callers pass a fifth argument, 0"
+2026-12-19,drawScreenTriangle__18N64OffscreenDeviceP12ScreenVertexN21P11GolMaterial,drawScreenTriangle__18N64OffscreenDeviceP12ScreenVertexN21P11GolMateriall,"the callers pass a fifth argument, 0"
+2026-12-19,sMapCameraUp,D_800B699C,compiler literal of route_map
+2026-12-19,sMapCameraEye,D_800B69AC,compiler literal of route_map
+2026-12-19,sMapCameraTarget,D_800B69B8,compiler literal of route_map

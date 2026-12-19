@@ -112,8 +112,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 
 ## Toolchain facts
 
-- Game code: SN "2.8.1 SN32 BUILD 4.0.0010" `cc1pln64` (C++; `cc1n64` for C), `-O2 -G0`
-  (`docs/compiler.md`), not SN's older 2.7.2 Build 0001. Kits: `tools/setup/setup_sn.sh`
+- Game code: SN "2.8.1 SN32 BUILD 4.0.0010" `cc1pln64` (C++; `cc1n64` for C), `-G0`,
+  `-O3` for the files in the Makefile's `O3_SRCS` (probably the whole game: small functions come last, in
+  reverse source order) and `-O2` for the rest until they are reordered (`docs/compiler.md`), not SN's older 2.7.2 Build 0001. Kits: `tools/setup/setup_sn.sh`
   → `tools/sn/` (gitignored), run under `wibo`.
 - Build: `cpp → cc1pln64/cc1n64 → tools/modern-asn64 → GNU as --no-pad-sections`;
   `INCLUDE_ASM` pulls `asm/<ver>/nonmatchings/<tu>/<func>.s`. Splat's asm goes straight to GNU as.
@@ -141,8 +142,8 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 
 ## Subagents and parallel sessions
 
-Workers build in git worktrees: `sh tools/setup/worktree.sh` links the untracked inputs (ROMs,
-`tools/sn`, ultralib) from the main checkout; commit only changed paths, never the links. Pass
+Workers build in git worktrees: `sh tools/setup/seed_worktree.sh` links the untracked inputs (ROMs,
+`tools/sn`, ultralib) and copies the built products from the main checkout (`worktree.sh` only links); commit only changed paths, never the links. Pass
 plans and briefs: `research/decomp/pass<N>.md`.
 
 Brief every worker with: the TU(s) it owns, "read `CLAUDE.md` and `atlas/README.md` first", and

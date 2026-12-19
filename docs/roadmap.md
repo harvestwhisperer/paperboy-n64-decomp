@@ -509,8 +509,7 @@ Open from phase 6:
   87.1%), 529 `NON_MATCHING` drafts, no asm; 65.3% of code bytes done; 199 game TUs fully
   matched. GameObject is in its original `#pragma implementation` layout. The main TUs with a
   static pair were built `-O3`: the Makefile's `O3_SRCS` (n64_app matches whole)
-  - [ ] `-O3` for `game_main` (after `Game_InitHeaps` matches); `gol_font_base` (pass 11) and
-    `tiled_surface` (pass 12) are done
+  - [x] `-O3` for `game_main` (pass 13), `gol_font_base` (pass 11) and `tiled_surface` (pass 12)
   - [ ] Layouts the workers proved but read through casts (`pass8_merge_notes.md`):
     `GameSubContext` 0x15C/0x188/0x18C..0x1A4, `RouteMap` 0x0/0x64/0x648, `LevelDb`, the effect
     records' floats, `GroundSurface`, `GolRenderDevice::drawScreenTriangle`'s fifth argument
@@ -523,9 +522,12 @@ Open from phase 6:
   drafts. One TU with `gol_font_base_inline`, built `-O3`; matches whole
 - [x] Pass 12: `tiled_surface` (`research/decomp/pass12.md`): 5,071 / 5,539 matched (91.6%), 468
   drafts. One TU with `tiled_surface_methods`, built `-O3`; matches whole
-- [ ] Later passes: the 468 drafts (phase 10); `game_main`, the 40 whose code matches already (parked for
-  a vtable or literal, `pass12.md`), those whose references differ (table in `pass11.md`), then
-  `nm_rank.py`'s nearest
+- [x] Pass 13: `game_main` and the parked drafts (5 workers with the coordinator, `research/decomp/pass13.md`):
+  5,231 / 5,539 matched (94.4%), 308 drafts, 226 of 327 game TUs fully matched. The game was probably built `-O3`
+  throughout: most of the 25 TUs this pass completed (201 -> 226) came out whole with that flag
+  - [ ] From pass 13: `RouteMap` 0x648 `Vec2f`, `pad0`/`pad64` `s32`; `GameSubContext` 0x15C `u8`, 0x188 `f32`,
+    0x18C/0x198/0x1A4 `Vec3f`; `countLevelFlags` returns `s8`; route_map's free functions as `RouteMap` methods
+- [ ] Later passes: the 308 drafts (phase 10), `-O3` with the source in its natural order first (`pass13.md`)
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

@@ -255,7 +255,6 @@ mirrorY__5World,src/seg3/world,1,&pos is set up at the top of the function; the 
 bindEntityTracks__5WorldP14GolModelEntityP12World_Object,src/seg3/world,1,the slot's material table is computed before the track address
 finishEntry__13MenuNameEntry,src/seg3/menu_name_entry,1,the properties pointer and the field swap s0/s2
 render__15SoundMenuSlider,src/seg3/sound_menu_slider,1,s0/s1 swapped (the properties pointer and the flag)
-draw__10ScreenFadeP15GolRenderDevice,src/seg3/screen_fade,2,the ROM passes GolRenderDevice::vfunc34 a sixth argument (0) its declaration lacks
 update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
 startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
 removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next item's properties and an index)
@@ -307,3 +306,4 @@ updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm
 updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"
 N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 interpret__14ScriptedObjectPUc,src/seg2/scripted_object,3,"draft: every opcode written from the asm, unverified (0x3014 vs 0x3568)"
+func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

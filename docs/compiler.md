@@ -971,7 +971,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   inline getters returning `u32`; a `(u32)` cast on the field makes it a `MIN_EXPR` (`sltiu 0x800`)
   (`emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface`).
 - Two halves packed into a word, the low one in a far register (`$t6`) in every copy: `a = ...; lo = ...; a = (a << 16) | lo;` with
-  one `lo` for the whole function (`drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial`).
+  one `lo` for the whole function (`drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMateriall`).
 - Spill slots follow the order of declaration: variables the ROM spills at 0x30, 0x34, 0x38, 0x3C are declared in that order
   at the top, even when set later (`emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl`).
 - Two functions with the same body, one in place and one in the `-O3` tail: both call a third that is inlined, and the

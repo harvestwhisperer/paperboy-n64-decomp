@@ -1742,10 +1742,10 @@ us_vram	name	section	tu	basis	referenced_by
 800B6950	_vt.9UiManager	rodata	src/seg2/ui_manager	ref	src/seg2/ui_manager
 800B6990	D_800B6990	rodata	src/seg2/route_map	edge	
 800B6998	D_800B6998	rodata	src/seg2/route_map	ref	src/seg2/route_map
-800B699C	sMapCameraUp	rodata	src/seg2/route_map	ref	src/seg2/route_map
+800B699C	D_800B699C	rodata	src/seg2/route_map	ref	src/seg2/route_map
 800B69A8	D_800B69A8	rodata	src/seg2/route_map	ref	src/seg2/route_map
-800B69AC	sMapCameraEye	rodata	src/seg2/route_map	ref	src/seg2/route_map
-800B69B8	sMapCameraTarget	rodata	src/seg2/route_map	ref	src/seg2/route_map
+800B69AC	D_800B69AC	rodata	src/seg2/route_map	ref	src/seg2/route_map
+800B69B8	D_800B69B8	rodata	src/seg2/route_map	ref	src/seg2/route_map
 800B69C4	D_800B69C4	rodata	src/seg2/route_map	ref	src/seg2/route_map
 800B69C8	D_800B69C8	rodata	src/seg2/route_map	ref	src/seg2/route_map
 800B69D0	D_800B69D0	rodata	src/seg2/route_map	ref	src/seg2/route_map

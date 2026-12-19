@@ -16,7 +16,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `drawScreenTriangle__18N64OffscreenDeviceP12ScreenVertexN21P11GolMaterial`...`drawCString__18N64OffscreenDevicePvP11GolFontBasellffll` | `vfunc34`..`vfunc26`: empty | vtable | matching | |
+| `drawScreenTriangle__18N64OffscreenDeviceP12ScreenVertexN21P11GolMateriall`...`drawCString__18N64OffscreenDevicePvP11GolFontBasellffll` | `vfunc34`..`vfunc26`: empty | vtable | matching | |
 | `getDrawState__18N64OffscreenDevice`, `findFormat__18N64OffscreenDeviceP16GolSurfaceFormatT1l` | `vfunc5`, `vfunc4`: forward to `ctx` | vtable | matching | |
 | `needsSquareTextures__18N64OffscreenDevice`...`getMinTextureWidth__18N64OffscreenDeviceUl` | `vfunc67`..`vfunc62`: format capabilities | vtable | matching | |
 | `disableZBuffer__18N64OffscreenDevicel`...`drawSortedModel__18N64OffscreenDeviceP17GolBspModelEntity` | `vfunc58`..`vfunc52`, `vfunc45`, `vfunc36`: forward to `ctx` | vtable | matching | |

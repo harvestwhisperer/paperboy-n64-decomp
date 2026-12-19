@@ -4,9 +4,76 @@
 #include "types/gol_camera_base.h"
 #include "types/gol_surface.h"
 
-#ifdef NON_MATCHING
+// Built -O3 (Makefile O3_SRCS): the functions small enough to inline come out after the others, in
+// reverse order of definition.
+
+ScreenFade::ScreenFade() {
+    init();
+}
+
+ScreenFade::~ScreenFade() {
+    release();
+}
+
+void ScreenFade::release() {
+    stop();
+}
+
+void ScreenFade::init() {
+    material = NULL;
+    camera = NULL;
+    remaining = 0;
+    duration = 0;
+    flags = 0;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0;
+}
+
+void ScreenFade::start(u32 duration, s32 fadeIn, GolMaterial* material, GolCameraBase* camera) {
+    this->material = material;
+    remaining = duration;
+    this->duration = duration;
+    this->camera = camera;
+    flags |= 1;
+    if (fadeIn) {
+        flags |= 2;
+    }
+}
+
+void ScreenFade::stop() {
+    material = NULL;
+    camera = NULL;
+    remaining = 0;
+    duration = 0;
+    flags = 0;
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0;
+}
+
+// Counts the fade down; it stops on the update after it reaches zero.
+void ScreenFade::update(u32 dt) {
+    if (flags & 1) {
+        if (remaining == 0) {
+            if (flags & 4) {
+                stop();
+            } else {
+                flags |= 4;
+            }
+        }
+        if (remaining < dt) {
+            remaining = 0;
+        } else {
+            remaining -= dt;
+        }
+    }
+}
+
 // Draws the fade: two triangles over the viewport, alpha by the time left.
-void ScreenFade::draw(GolRenderDevice* dev) {  // differs: the ROM passes vfunc34 a sixth argument, 0
+void ScreenFade::draw(GolRenderDevice* dev) {
     ScreenVertex v[4];
     Viewport vp;
     f32 t;
@@ -70,86 +137,4 @@ void ScreenFade::draw(GolRenderDevice* dev) {  // differs: the ROM passes vfunc3
         dev->drawScreenTriangle(&v[3], &v[0], &v[2], material);
         dev->clearAlphaOverride();
     }
-}
-#else
-INCLUDE_ASM("src/seg3/screen_fade", draw__10ScreenFadeP15GolRenderDevice);
-#endif
-
-INCLUDE_RODATA("src/seg3/screen_fade", D_80129DE8);
-
-static inline void stop(ScreenFade* fade) {
-    fade->material = NULL;
-    fade->camera = NULL;
-    fade->remaining = 0;
-    fade->duration = 0;
-    fade->flags = 0;
-    fade->color.r = 0;
-    fade->color.g = 0;
-    fade->color.b = 0;
-    fade->color.a = 0;
-}
-
-// Counts the fade down; it stops on the update after it reaches zero.
-void ScreenFade::update(u32 dt) {
-    if (flags & 1) {
-        if (remaining == 0) {
-            if (flags & 4) {
-                ::stop(this);
-            } else {
-                flags |= 4;
-            }
-        }
-        if (remaining < dt) {
-            remaining = 0;
-        } else {
-            remaining -= dt;
-        }
-    }
-}
-
-void ScreenFade::stop() {
-    material = NULL;
-    camera = NULL;
-    remaining = 0;
-    duration = 0;
-    flags = 0;
-    color.r = 0;
-    color.g = 0;
-    color.b = 0;
-    color.a = 0;
-}
-
-void ScreenFade::start(u32 duration, s32 fadeIn, GolMaterial* material, GolCameraBase* camera) {
-    this->material = material;
-    remaining = duration;
-    this->duration = duration;
-    this->camera = camera;
-    flags |= 1;
-    if (fadeIn) {
-        flags |= 2;
-    }
-}
-
-void ScreenFade::init() {
-    material = NULL;
-    camera = NULL;
-    remaining = 0;
-    duration = 0;
-    flags = 0;
-    color.r = 0;
-    color.g = 0;
-    color.b = 0;
-    color.a = 0;
-}
-
-void ScreenFade::release() {
-    stop();
-}
-
-ScreenFade::~ScreenFade() {
-    release();
-}
-
-ScreenFade::ScreenFade() {
-    init();
 }

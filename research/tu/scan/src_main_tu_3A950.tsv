@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80039D50	drawScreenTriangle__18N64OffscreenDeviceP12ScreenVertexN21P11GolMaterial	8					1	0		start
+80039D50	drawScreenTriangle__18N64OffscreenDeviceP12ScreenVertexN21P11GolMateriall	8					1	0		start
 80039D58	func_80039D58	8	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
 80039D60	drawImage__18N64OffscreenDevicePvfllll	8	1	1	shared _vt.18N64OffscreenDevice	-	1	0		ro-no
 80039D68	drawImageRegion__18N64OffscreenDevicePvfllllllll	8	0	0	shared _vt.18N64OffscreenDevice	-	0	0		no

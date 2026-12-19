@@ -33,7 +33,7 @@ u8 MenuSlider::getSliderValue() {
     return value;
 }
 
-void MenuSlider::setSliderValue(s8 v) {
+void MenuSlider::setSliderValue(u8 v) {
     value = v;
     changed = 1;
 }
