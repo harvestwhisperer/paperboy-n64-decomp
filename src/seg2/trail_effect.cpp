@@ -17,36 +17,22 @@
 #include "src/main/game_context.h"
 #include "ultra_gu.h"
 
-// Sets the trail up from the record: material 0 of its material set, the section count,
-// width, steps and scale, the offsets across; one jitter entry per point along.
-#ifdef NON_MATCHING
-void TrailEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {  // differs: draft
-    TrailEffectRecord* rec = (TrailEffectRecord*)record;
-    u32 i;
+// The three colours takeResource hands to setColors.
+static const ColorRGBA gTrailColor0 = { 0xFF, 0xFF, 0x80, 0xFF };
+static const ColorRGBA gTrailColor1 = { 0xFF, 0xFF, 0xFF, 0xFF };
+static const ColorRGBA gTrailColor2 = { 0x7D, 0x7D, 0x19, 0xFF };
 
-    this->record = record;
-    unk20 = 50;
-    unk24 = 0;
-    params.platform = gGameContextPtr->unk48->unk6C;
-    params.device = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
-    params.material = ((N64MaterialSet*)rec->unkC)->getMaterial(0);
-    params.sections = rec->unk28;
-    params.width = rec->unk2C;
-    params.scale = rec->unk34;
-    params.steps = rec->unk30;
-    *(TrailEffectRecord_Item*)&params.unk4C = *(TrailEffectRecord_Item*)&rec->unk68;
-    step = 1.0f / rec->unk28;
-    jitterScale = 5.0f;
-    jitterCount = rec->unk28 * rec->unk30;
-    unk84 = new u8[rec->unk28 * 12];
-    for (i = 0; i < 6; i++) {
-        *(TrailEffectRecord_Item*)params.offsets[i] = rec->unk38[i];
-    }
-    Effect::setup(type, owner, record);
+static inline EffectRecord* recordOf(Effect* e) {
+    return e->record;
 }
-#else
-INCLUDE_ASM("src/seg2/trail_effect", setup__11TrailEffectlP10GameObjectP12EffectRecord);
-#endif
+
+static inline N64App* app() {
+    return gGameContextPtr->unk48;
+}
+
+static inline N64MaterialSet* materialsOf(EffectRecord* rec) {
+    return (N64MaterialSet*)rec->unkC;
+}
 
 static inline void vec3_add(Vec3f* v, Vec3f* d) {
     v->x = d->x + v->x;
@@ -85,6 +71,107 @@ static inline void vec3_scale(Vec3f* v, f32 s) {
 static inline f32 randomByte() {
     gRandIndex = (gRandIndex + 1) & 0x3FF;
     return ((u8)gRandTable[gRandIndex] - 0x7F) * 0.015625f;
+}
+
+// The next entry of the shared random table (name_utils), as -0.5..0.5.
+static inline f32 randomSigned() {
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    return gRandTable[gRandIndex] / 1023.0f - 0.5f;
+}
+
+void TrailEffect::enable() {
+}
+
+void TrailEffect::disable() {
+}
+
+TrailEffect::TrailEffect() {
+}
+
+TrailEffect::~TrailEffect() {
+}
+
+void TrailEffect::release() {
+    if (unk84 != NULL) {
+        delete[] (u8*)unk84;
+    }
+    unk84 = NULL;
+    Effect::release();
+}
+
+s32 TrailEffect::update(s32 dt) {
+    if (next != NULL) {
+        next->update(dt);
+    }
+    if (unk1C != 0 && obj == 0) {
+        takeResource(gEffectResources->lists[5].claimAny(this));
+    }
+    return 0;
+}
+
+void TrailEffect::func_8011D410() {
+}
+
+void TrailEffect::activate() {
+    Effect::activate();
+}
+
+void TrailEffect::deactivate() {
+    Effect::deactivate();
+}
+
+void TrailEffect::takeResource(Unk_800CAA20* handle) {
+    Effect::takeResource(handle);
+    ((Trail*)handle->unk3C)->build(&params);
+    ((Trail*)handle->unk3C)->setColors(&gTrailColor0, &gTrailColor1, &gTrailColor2);
+}
+
+void TrailEffect::releaseResource() {
+    Effect::releaseResource();
+}
+
+void TrailEffect::nextJitter() {
+    jitter[jitterIndex++] = randomSigned() * jitterScale;
+    if (jitterIndex >= jitterCount) {
+        jitterIndex = 0;
+    }
+}
+
+void TrailEffect::refillJitter() {
+    u32 i;
+
+    for (i = 0; i < jitterCount; i++) {
+        nextJitter();
+    }
+}
+
+// Sets the trail up from the record: material 0 of its material set, the section count,
+// width, steps and scale, the offsets across; one jitter entry per point along.
+// Sets the trail up from the record: material 0 of its material set, the section count,
+// width, steps and scale, the offsets across; one jitter entry per point along.
+void TrailEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
+    TrailEffectRecord* rec = (TrailEffectRecord*)record;
+    u32 i;
+
+    this->record = record;
+    unk20 = 50;
+    unk24 = 0;
+    params.platform = app()->unk6C;
+    params.device = (GolRenderDevice*)app()->unk78;
+    params.material = materialsOf(recordOf(this))->getMaterial(0);
+    params.sections = rec->unk28;
+    params.width = rec->unk2C;
+    params.scale = rec->unk34;
+    params.steps = rec->unk30;
+    *(TrailEffectRecord_Item*)&params.unk4C = *(TrailEffectRecord_Item*)&rec->unk68;
+    step = 1.0f / rec->unk28;
+    jitterCount = rec->unk28 * rec->unk30;
+    jitterScale = 5.0f;
+    unk84 = new u8[rec->unk28 * 12];
+    for (i = 0; i < 6; i++) {
+        *(TrailEffectRecord_Item*)params.offsets[i] = rec->unk38[i];
+    }
+    Effect::setup(type, owner, record);
 }
 
 // A lightning-like arc from the owner (plus the record's offset) to its target: the trail runs
@@ -150,93 +237,6 @@ s32 TrailEffect::draw() {
         ((Trail*)obj->unk3C)->addLine(&r);
     }
     ((Trail*)obj->unk3C)->end();
-    ((Trail*)obj->unk3C)->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
+    ((Trail*)obj->unk3C)->draw((GolRenderDevice*)app()->unk78);
     return 0;
-}
-
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/trail_effect", _vt.11TrailEffect);
-
-// The next entry of the shared random table (name_utils), as -0.5..0.5.
-static inline f32 randomSigned() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
-    return gRandTable[gRandIndex] / 1023.0f - 0.5f;
-}
-
-void TrailEffect::refillJitter() {
-    u32 i;
-
-    for (i = 0; i < jitterCount; i++) {
-        jitter[jitterIndex++] = randomSigned() * jitterScale;
-        if (jitterIndex >= jitterCount) {
-            jitterIndex = 0;
-        }
-    }
-}
-
-void TrailEffect::nextJitter() {
-    jitter[jitterIndex++] = randomSigned() * jitterScale;
-    if (jitterIndex >= jitterCount) {
-        jitterIndex = 0;
-    }
-}
-
-void TrailEffect::releaseResource() {
-    Effect::releaseResource();
-}
-
-INCLUDE_RODATA("src/seg2/trail_effect", gTrailColor0);
-
-INCLUDE_RODATA("src/seg2/trail_effect", gTrailColor1);
-
-INCLUDE_RODATA("src/seg2/trail_effect", gTrailColor2);
-
-void TrailEffect::takeResource(Unk_800CAA20* handle) {
-    Effect::takeResource(handle);
-    ((Trail*)handle->unk3C)->build(&params);
-    ((Trail*)handle->unk3C)->setColors(&gTrailColor0, &gTrailColor1, &gTrailColor2);
-}
-
-void TrailEffect::deactivate() {
-    Effect::deactivate();
-}
-
-void TrailEffect::activate() {
-    Effect::activate();
-}
-
-void TrailEffect::func_8011D410() {
-}
-
-s32 TrailEffect::update(s32 dt) {
-    if (next != NULL) {
-        next->update(dt);
-    }
-    if (unk1C != 0 && obj == 0) {
-        takeResource(gEffectResources->lists[5].claimAny(this));
-    }
-    return 0;
-}
-
-void TrailEffect::release() {
-    if (unk84 != NULL) {
-        delete[] (u8*)unk84;
-    }
-    unk84 = NULL;
-    Effect::release();
-}
-
-
-TrailEffect::~TrailEffect() {
-}
-
-
-TrailEffect::TrailEffect() {
-}
-
-void TrailEffect::disable() {
-}
-
-void TrailEffect::enable() {
 }

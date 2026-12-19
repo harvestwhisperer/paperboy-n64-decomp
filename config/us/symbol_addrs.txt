@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3154) ----
+// ---- .rodata (3156) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8426,6 +8426,7 @@ D_800BC6B0 = 0x800BC6B0;
 D_800BC6BC = 0x800BC6BC;
 D_800BC6C0 = 0x800BC6C0;
 D_800BC6C4 = 0x800BC6C4;
+D_800BC6C8 = 0x800BC6C8;
 _vt.6Effect = 0x800BC6D0;
 _vt.11EffectType4 = 0x800BC740;
 D_800BC7B0 = 0x800BC7B0;
@@ -8468,9 +8469,10 @@ D_800BCAE0 = 0x800BCAE0;
 D_800BCAE4 = 0x800BCAE4;
 D_800BCAE8 = 0x800BCAE8;
 D_800BCAEC = 0x800BCAEC;
-gTrailColor0 = 0x800BCAF0;
-gTrailColor1 = 0x800BCAF4;
-gTrailColor2 = 0x800BCAF8;
+gTrailColor0 = 0x800BCAF0; // size:0x4
+gTrailColor1 = 0x800BCAF4; // size:0x4
+gTrailColor2 = 0x800BCAF8; // size:0x4
+D_800BCAFC = 0x800BCAFC;
 _vt.17GolBspModelEntity = 0x800BCB00;
 D_800BCBD0 = 0x800BCBD0;
 D_800BCBD4 = 0x800BCBD4;
@@ -9150,7 +9152,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (481) ----
+// ---- .data (483) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9592,6 +9594,7 @@ D_801294E4 = 0x801294E4;
 gEffectMaster = 0x80129570;
 D_80129574 = 0x80129574;
 gEffectDatabase = 0x80129580;
+D_80129584 = 0x80129584;
 gEffectResources = 0x80129590;
 D_80129594 = 0x80129594;
 gBspTreeHeapId = 0x801295A0;
@@ -9600,6 +9603,7 @@ D_801295B4 = 0x801295B4;
 gEntityGroupHeapId = 0x801295C0;
 D_801295C4 = 0x801295C4;
 gParticleSystemHeapId = 0x801295D0;
+D_801295D4 = 0x801295D4;
 gCinemaSceneHeapId = 0x801481A0;
 D_801481A4 = 0x801481A4;
 gCinemaTextHeapId = 0x801481B0;

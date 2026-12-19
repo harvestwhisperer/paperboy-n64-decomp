@@ -1072,6 +1072,7 @@ segments:
       - [0x84AC0, .rodata, src/seg2/billboard_world_object]
       - [0x84B20, .rodata, src/seg2/collision_world_object]
       - [0x84B80, .rodata, src/seg2/trail]
+      - [0x84BA8, rodatabin, pad/seg2_800BC6C8]
       - [0x84BB0, .rodata, src/seg2/effect]
       - [0x84C20, .rodata, src/seg2/effect_type4]
       - [0x84C90, .rodata, src/seg2/effect_master]
@@ -1087,6 +1088,7 @@ segments:
       - [0x84EC4, rodatabin, pad/seg2_800BC9E4]
       - [0x84ED0, .rodata, src/seg2/effect_type1]
       - [0x84F40, .rodata, src/seg2/trail_effect]
+      - [0x84FDC, rodatabin, pad/seg2_800BCAFC]
       - [0x84FE0, .rodata, src/seg2/gol_bsp_model_entity]
       - [0x850B0, .rodata, src/seg2/bsp_tree]
       - [0x85190, .rodata, src/seg2/gol_bounding_volume]
@@ -1493,7 +1495,8 @@ segments:
       - [0xF1AD4, databin, pad/seg2_801294E4]
       - [0xF1B60, .data, src/seg2/effect_master]
       - [0xF1B64, databin, pad/seg2_80129574]
-      - [0xF1B70, data, src/seg2/effect_database]
+      - [0xF1B70, .data, src/seg2/effect_database]
+      - [0xF1B74, databin, pad/seg2_80129584]
       - [0xF1B80, .data, src/seg2/effect_resources]
       - [0xF1B84, databin, pad/seg2_80129594]
       - [0xF1B90, data, src/seg2/bsp_tree]
@@ -1501,7 +1504,8 @@ segments:
       - [0xF1BA4, databin, pad/seg2_801295B4]
       - [0xF1BB0, .data, src/seg2/gol_entity_group]
       - [0xF1BB4, databin, pad/seg2_801295C4]
-      - [0xF1BC0, data, src/seg2/particle_system]
+      - [0xF1BC0, .data, src/seg2/particle_system]
+      - [0xF1BC4, databin, pad/seg2_801295D4]
       - { start: 0xF1BD0, type: .bss, vram: 0x801297F0, name: src/seg2/game_state_machine }
       - { start: 0xF1BD0, type: bss, vram: 0x801297F4, name: pad/seg2_801295E4 }
       - { start: 0xF1BD0, type: bss, vram: 0x80129800, name: src/seg2/ui_manager }

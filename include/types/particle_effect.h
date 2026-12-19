@@ -1,9 +1,6 @@
 #ifndef PARTICLE_EFFECT_H
 #define PARTICLE_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in particle_effect) until its rename.
-#pragma interface
-
 #include "common.h"
 #include "types/effect.h"
 #include "types/effect_type4_record.h"

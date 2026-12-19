@@ -36,13 +36,6 @@ Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds th
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
-loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
-loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
-loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15
-claimSlot__18EffectResourceListP6EffectUl,src/seg2/effect_resource_list,1,the gEffectMaster load is scheduled before the slot address
-claimAny__18EffectResourceListP6Effect,src/seg2/effect_resource_list,2,the branch: count - 1 sits in the delay slot of a bnez
-update__14ParticleEffectl,src/seg2/particle_effect,1,the two vector addresses of the offset add swap v0/v1
-takeResource__14ParticleEffectP12Unk_800CAA20,src/seg2/particle_effect,2,arguments loaded in another order; the ROM leaves the jal delay slot empty
 setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 enter__12PreGameState,src/seg2/pregame_state,1,"keeps levelName's address in $s0 across the call; the ROM recomputes it (same in every game state's vfunc3)"
 enter__13FrontEndState,src/seg2/front_end_state,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
@@ -53,12 +46,6 @@ startLevel__11GameSession,src/seg2/game_session_frame,2,"levelName's address kep
 GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
-init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
-update__14ParticleSysteml,src/seg2/particle_system,1,register allocation (this s1/s2; the next pointer kept in a0 and s2)
-steerTowards__14ParticleSystemlffP5Vec3f,src/seg2/particle_system,2,register allocation and scheduling in the particle loop
-takeParticle__14ParticleSystem,src/seg2/particle_system,1,register allocation in the free-list branch
-draw__14ParticleSystemP15GolRenderDevice,src/seg2/particle_system,2,register allocation (this s3/s4); the draw-index setup copies the base three times
-buildQuad__14ParticleSystemP8Particle,src/seg2/particle_system,1,scheduling of the triangle-index increments
 cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2,src/seg2/bsp_tree,3,draft from the control flow; unverified
 cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified
 cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified
@@ -109,12 +96,6 @@ updateFrameRate__10RoundClock,src/seg2/round_clock,1,the table address is loaded
 SpanTimer_End,src/seg2/round_clock,1,two adds in the other order
 fireDueEvents__10RoundClockUl,src/seg2/round_clock,1,registers differ in the requeue loop
 setPaused__10RoundClockl,src/seg2/round_clock,1,gGameSubContext is loaded before gInputRouter
-build__5TrailP11TrailParams,src/seg2/trail,1,the batch size and the counts are in other registers
-start__5TrailP5Vec3fT1,src/seg2/trail,2,the command list's stores are ordered differently
-writeRow__5TrailP5Vec3fP9ColorRGBAUl,src/seg2/trail,2,the row loops differ (jitter read through a temporary)
-writeBatch__5Trail,src/seg2/trail,2,the ROM reloads each command word between the ORs
-addCurve__5TrailP5Vec3fl,src/seg2/trail,3,draft from the control flow (curve control point; stack layout)
-writeIndices__5Trail,src/seg2/trail,2,the index loop keeps fewer pointers
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
 render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
 playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)
@@ -156,9 +137,6 @@ buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,1,$s1/$s3 (the scr
 showLevelSelect__9UiManager,src/seg2/ui_manager,1,saved registers numbered differently
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
-setup__11TrailEffectlP10GameObjectP12EffectRecord,src/seg2/trail_effect,2,the record pointer is not copied for the material-set load; the 5.0f load is hoisted above the 1.0f one (pool order differs)
-emitText__14ParticleEffectPCcl,src/seg2/particle_effect,2,the character is sign-extended for getAdvance__12TextRendererc (the ROM passes the loaded byte: the parameter looks like plain char); the loop test is laid out differently
-emit__14ParticleEffectlP5Vec3fl,src/seg2/particle_effect,2,the count loop compares with -1 after the decrement (the ROM tests a copy); the glyph's character is sign-extended (the ROM passes the low byte)
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
 update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ
 update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time step on the stack and uses one more saved float (frame 0x18 larger); allocation and scheduling differ

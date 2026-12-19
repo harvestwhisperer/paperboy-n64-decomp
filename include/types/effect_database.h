@@ -1,8 +1,6 @@
 #ifndef EFFECT_DATABASE_H
 #define EFFECT_DATABASE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/effect_record.h"
 

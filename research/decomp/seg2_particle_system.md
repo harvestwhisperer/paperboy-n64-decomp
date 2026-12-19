@@ -22,7 +22,7 @@
 - Strings: `""` (assert after a failed `new[]`).
 - Data owned: `.rodata` `""` and the float literals of each function (0.03125, 1, -1, 0.001
   twice, 0.5, 0.01, 0.98, five copies of 32), then junk (`pad/seg2_800BD358`); `.data`
-  `gParticleSystemHeapId` (`-1`; still `extern` while six functions are asm).
+  `gParticleSystemHeapId` (`-1`), then junk (`pad/seg2_801295D4`).
 - Types: `ParticleSystem` and the factory interface `Unk_80123340` in
   `include/types/particle_system.h`. Uses `GolModelBase`'s inline command-list writers
   (`writeTriangleCmd__12GolModelBasellll`, `writeStripCmd__12GolModelBaselll`, `writeMaterialCmd__12GolModelBasell`, `writeEndCmd__12GolModelBasel`).
@@ -31,12 +31,12 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `init__14ParticleSystemP12Unk_80123340llUl` | set up: model from the factory, particle array | `effect_database`, seg3 | NON_MATCHING tier 1 | |
-| `update__14ParticleSysteml` | age and move the particles | `particle_effect`, seg3, `draw__14ParticleSystemP15GolRenderDevice` | NON_MATCHING tier 1 | |
-| `steerTowards__14ParticleSystemlffP5Vec3f` | steer the particles towards a point | `particle_effect` | NON_MATCHING tier 2 | |
-| `takeParticle__14ParticleSystem` | take a free particle (or the oldest active one) | `spawn__14ParticleSystemP5Vec3fT1Ul` | NON_MATCHING tier 1 | |
-| `draw__14ParticleSystemP15GolRenderDevice` | draw | `particle_effect`, seg3 | NON_MATCHING tier 2 | |
-| `buildQuad__14ParticleSystemP8Particle` | one particle's quad | `draw__14ParticleSystemP15GolRenderDevice` | NON_MATCHING tier 1 | |
+| `init__14ParticleSystemP12Unk_80123340llUl` | set up: model from the factory, particle array | `effect_database`, seg3 | matching | |
+| `update__14ParticleSysteml` | age and move the particles | `particle_effect`, seg3, `draw__14ParticleSystemP15GolRenderDevice` | matching | |
+| `steerTowards__14ParticleSystemlffP5Vec3f` | steer the particles towards a point | `particle_effect` | matching | |
+| `takeParticle__14ParticleSystem` | take a free particle (or the oldest active one) | `spawn__14ParticleSystemP5Vec3fT1Ul` | matching | |
+| `draw__14ParticleSystemP15GolRenderDevice` | draw | `particle_effect`, seg3 | matching | |
+| `buildQuad__14ParticleSystemP8Particle` | one particle's quad | `draw__14ParticleSystemP15GolRenderDevice` | matching | |
 | `flushBatch__14ParticleSystem` | close a batch: draw command | | matching | |
 | `ParticleSystem_SetHeapId` | sets the heap id `gParticleSystemHeapId` | `pak_note_name` | matching | |
 | `emitMaterial__14ParticleSystemP11GolMaterial` | material change: table entry, colour, material command | `draw__14ParticleSystemP15GolRenderDevice` | matching | |
@@ -47,14 +47,13 @@
 | `release__14ParticleSystem`, `clearFields__14ParticleSystem` | release everything / clear the fields | destructor / constructor | matching | |
 | `_._14ParticleSystem`, `__14ParticleSystem` | destructor, constructor | `track_obj_manager`, seg3 | matching | |
 
-## Open questions
-- The six drafts differ in register choices and scheduling only; `draw__14ParticleSystemP15GolRenderDevice`'s triple copy of
-  `unk138` suggests a chained assignment.
+## Structure
+Built `-O3`, the whole TU matches. Source order: constructor, destructor, `clearFields`, `init`, `release`, the three
+`setShape`s, `spawn`, `stop`, `reset`, `update`, `steerTowards`, `takeParticle`, `freeAll`, `draw`, `emitMaterial`,
+`ParticleSystem_SetHeapId`, `buildQuad`, `flushBatch`; `flushBatch` to the constructor is the tail. `takeParticle` (33
+instructions) is in place because it reads the particles and the free list through accessors, which put it over the limit
+of 72; `update` has `reset` inlined, `release` has `clearFields`.
 
 ## Reported to the coordinator
-- `Particle` (`include/types/util/particle.h`): `unk34` is the age and `unk38` the lifetime
-  (compared unsigned), `unk3C` a `GolMaterial*`, `unk40` the next `Particle*`. The TU writes them
-  through `NEXT()`/`MATERIAL()` casts until the fields get those types.
-- `GolModelBase::vfunc9()` → `vfunc9(GolRenderDevice* ctx, u16 type, s32 vertexCount,
-  s32 faceCount, u32 commandCount, u32 materialCount)`, and `N64Model::vfunc9` the same
-  (`create__8N64ModelP15GolRenderDeviceUsllUlUl`'s parameters in `n64_model`; `init__14ParticleSystemP12Unk_80123340llUl`'s call).
+- `Particle`'s fields got their types (no change of layout): `unk34`/`unk38` `u32`, `unk3C` `GolMaterial*`, `unk40`
+  `Particle*`. Their names are known now: age, lifetime, material, next.

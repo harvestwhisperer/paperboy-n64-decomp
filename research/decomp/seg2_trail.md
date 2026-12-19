@@ -22,21 +22,27 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `build__5TrailP11TrailParams` | build from params | NON_MATCHING tier 1 |
-| `start__5TrailP5Vec3fT1` | start | NON_MATCHING tier 2 |
-| `writeRow__5TrailP5Vec3fP9ColorRGBAUl` | write a row | NON_MATCHING tier 2 |
-| `writeBatch__5Trail` | close a batch | NON_MATCHING tier 2 |
-| `addCurve__5TrailP5Vec3fl` | curved segment | NON_MATCHING tier 3 |
+| `build__5TrailP11TrailParams` | build from params | matching |
+| `start__5TrailP5Vec3fT1` | start | matching |
+| `writeRow__5TrailP5Vec3fP9ColorRGBAUl` | write a row | matching |
+| `writeBatch__5Trail` | close a batch | matching |
+| `addCurve__5TrailP5Vec3fl` | curved segment | matching |
 | `clearJitter__5Trail`, `setJitter__5TrailP5Vec3f` | clear / set the jitter table | matching |
 | `lerpPoint__5TrailP5Vec3fT1P9ColorRGBAT3fT1T3` | interpolate point and colour | matching |
 | `draw__5TrailP15GolRenderDevice` | draw | matching |
 | `setColors__5TrailPC9ColorRGBAN21` | set the three colours | matching |
-| `writeIndices__5Trail` | strip indices | NON_MATCHING tier 2 |
+| `writeIndices__5Trail` | strip indices | matching |
 | `end__5Trail` | end | matching |
 | `addLine__5TrailP5Vec3f` | straight segment | matching |
 | `release__5Trail`, `clear__5Trail` | release / clear | matching |
-| `_._5Trail` | destructor | matching (alias) |
+| `_._5Trail` | destructor | matching |
 | `__5Trail` | constructor | matching |
 
-## Reported to the coordinator
-- Renames: `_._5Trail -> _._5Trail`, `__5Trail -> __5Trail` (auto).
+## Structure
+Built `-O3`, the whole TU matches. The constructor stands first in the source, then `clear`, `release`, `addLine`, `end`, `writeIndices`,
+`setColors`, `draw`, `lerpPoint`, `setJitter`, `clearJitter` (the tail, reversed), with the large functions between them:
+`build` before `release` (it calls it), `addCurve` after `addLine` and `writeIndices` (it has both inlined) and before
+`lerpPoint` (which it calls). The command words are written by `GolModelBase`'s inline writers (`writeTriangleCmd`, ...).
+
+`writeBatch` writes its vertex command through a `do { } while (0)` macro (`LOAD_VERTICES`): the extra reference to
+`count` decides its register. `build` sets `indexCount` first, though the ROM computes it after `vertexCount`'s value.

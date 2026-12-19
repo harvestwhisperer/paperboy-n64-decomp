@@ -5457,14 +5457,15 @@ jtbl_800BC568,rodata,,800BC568,800BC668,,src/seg2/world_object,,auto,
 _vt.11WorldObject,rodata,,800BC580,800BC680,,src/seg2/world_object,global,tentative,
 _vt.20BillboardWorldObject,rodata,,800BC5E0,800BC6E0,,src/seg2/billboard_world_object,global,tentative,
 _vt.20CollisionWorldObject,rodata,,800BC640,800BC740,,src/seg2/collision_world_object,global,tentative,
-D_800BC6A0,rodata,,800BC6A0,800BC7A0,,src/seg2/trail,,auto,
-D_800BC6A4,rodata,,800BC6A4,800BC7A4,,src/seg2/trail,,auto,
-D_800BC6A8,rodata,,800BC6A8,800BC7A8,,src/seg2/trail,,auto,
-D_800BC6AC,rodata,,800BC6AC,800BC7AC,,src/seg2/trail,,auto,
-D_800BC6B0,rodata,,800BC6B0,800BC7B0,,src/seg2/trail,,auto,
-D_800BC6BC,rodata,,800BC6BC,800BC7BC,,src/seg2/trail,,auto,
-D_800BC6C0,rodata,,800BC6C0,800BC7C0,,src/seg2/trail,,auto,
-D_800BC6C4,rodata,,800BC6C4,800BC7C4,,src/seg2/trail,,auto,
+D_800BC6A0,rodata,,800BC6A0,800BC7A0,,src/seg2/trail,literal,auto,
+D_800BC6A4,rodata,,800BC6A4,800BC7A4,,src/seg2/trail,literal,auto,
+D_800BC6A8,rodata,,800BC6A8,800BC7A8,,src/seg2/trail,literal,auto,
+D_800BC6AC,rodata,,800BC6AC,800BC7AC,,src/seg2/trail,literal,auto,
+D_800BC6B0,rodata,,800BC6B0,800BC7B0,,src/seg2/trail,literal,auto,
+D_800BC6BC,rodata,,800BC6BC,800BC7BC,,src/seg2/trail,literal,auto,
+D_800BC6C0,rodata,,800BC6C0,800BC7C0,,src/seg2/trail,literal,auto,
+D_800BC6C4,rodata,,800BC6C4,800BC7C4,,src/seg2/trail,literal,auto,
+D_800BC6C8,rodata,,800BC6C8,800BC7C8,,pad/seg2_800BC6C8,,auto,linker padding after trail's .rodata
 _vt.6Effect,rodata,,800BC6D0,800BC7D0,,src/seg2/effect,,tentative,
 _vt.11EffectType4,rodata,,800BC740,800BC840,,src/seg2/effect_type4,,tentative,
 D_800BC7B0,rodata,,800BC7B0,800BC8B0,,src/seg2/effect_master,,auto,
@@ -5486,8 +5487,8 @@ _vt.11ModelEffect,rodata,,800BC810,800BC910,,src/seg2/model_effect,,tentative,
 D_800BC878,rodata,,800BC878,800BC978,,src/seg2/model_effect,literal,auto,
 D_800BC87C,rodata,,800BC87C,800BC97C,,src/seg2/model_effect,literal,auto,
 _vt.18PaletteCycleEffect,rodata,,800BC880,800BC980,,src/seg2/palette_cycle_effect,,tentative,
-D_800BC8F0,rodata,,800BC8F0,800BC9F0,,src/seg2/particle_effect,,auto,
-D_800BC8F4,rodata,,800BC8F4,800BC9F4,,src/seg2/particle_effect,,auto,
+D_800BC8F0,rodata,,800BC8F0,800BC9F0,,src/seg2/particle_effect,literal,auto,
+D_800BC8F4,rodata,,800BC8F4,800BC9F4,,src/seg2/particle_effect,literal,auto,
 _vt.14ParticleEffect,rodata,,800BC8F8,800BC9F8,,src/seg2/particle_effect,,tentative,
 _vt.11EffectType2,rodata,,800BC960,800BCA60,,src/seg2/effect_type2,,tentative,
 D_800BC9C8,rodata,,800BC9C8,800BCAC8,,pad/seg2_800BC9C8,,auto,linker padding after tu_E3240's .rodata
@@ -5497,8 +5498,8 @@ D_800BC9D8,rodata,,800BC9D8,800BCAD8,,pad/seg2_800BC9D8,,auto,linker padding aft
 D_800BC9E0,rodata,,800BC9E0,800BCAE0,,src/seg2/effect_resource_list,literal,auto,
 D_800BC9E4,rodata,,800BC9E4,800BCAE4,,pad/seg2_800BC9E4,,auto,linker padding after tu_E47D0's .rodata
 _vt.11EffectType1,rodata,,800BC9F0,800BCAF0,,src/seg2/effect_type1,,tentative,
-D_800BCA60,rodata,,800BCA60,800BCB60,,src/seg2/trail_effect,,auto,
-D_800BCA64,rodata,,800BCA64,800BCB64,,src/seg2/trail_effect,,auto,
+D_800BCA60,rodata,,800BCA60,800BCB60,,src/seg2/trail_effect,literal,auto,
+D_800BCA64,rodata,,800BCA64,800BCB64,,src/seg2/trail_effect,literal,auto,
 D_800BCA68,rodata,,800BCA68,800BCB68,,src/seg2/trail_effect,literal,auto,
 D_800BCA6C,rodata,,800BCA6C,800BCB6C,,src/seg2/trail_effect,literal,auto,
 D_800BCA70,rodata,,800BCA70,800BCB70,,src/seg2/trail_effect,literal,auto,
@@ -5507,9 +5508,10 @@ D_800BCAE0,rodata,,800BCAE0,800BCBE0,,src/seg2/trail_effect,literal,auto,
 D_800BCAE4,rodata,,800BCAE4,800BCBE4,,src/seg2/trail_effect,literal,auto,
 D_800BCAE8,rodata,,800BCAE8,800BCBE8,,src/seg2/trail_effect,literal,auto,
 D_800BCAEC,rodata,,800BCAEC,800BCBEC,,src/seg2/trail_effect,literal,auto,
-gTrailColor0,rodata,,800BCAF0,800BCBF0,,src/seg2/trail_effect,,tentative,
-gTrailColor1,rodata,,800BCAF4,800BCBF4,,src/seg2/trail_effect,,tentative,
-gTrailColor2,rodata,,800BCAF8,800BCBF8,,src/seg2/trail_effect,,tentative,
+gTrailColor0,rodata,,800BCAF0,800BCBF0,0x4,src/seg2/trail_effect,static,tentative,
+gTrailColor1,rodata,,800BCAF4,800BCBF4,0x4,src/seg2/trail_effect,static,tentative,
+gTrailColor2,rodata,,800BCAF8,800BCBF8,0x4,src/seg2/trail_effect,static,tentative,
+D_800BCAFC,rodata,,800BCAFC,800BCBFC,,pad/seg2_800BCAFC,,auto,linker padding after trail_effect's .rodata
 _vt.17GolBspModelEntity,rodata,,800BCB00,800BCC00,,src/seg2/gol_bsp_model_entity,,tentative,
 D_800BCBD0,rodata,,800BCBD0,800BCCD0,,src/seg2/bsp_tree,literal,auto,empty string (assert)
 D_800BCBD4,rodata,,800BCBD4,800BCCD4,,src/seg2/bsp_tree,,auto,.bdb (binary BSP database extension)
@@ -5554,15 +5556,15 @@ D_800BD310,rodata,,800BD310,800BD410,0x4,src/seg2/gol_entity_group,literal,auto,
 D_800BD314,rodata,,800BD314,800BD414,0x4,src/seg2/gol_entity_group,literal,auto,1.0f
 D_800BD318,rodata,,800BD318,800BD418,0x4,src/seg2/gol_entity_group,literal,auto,-1.0f
 D_800BD31C,rodata,,800BD31C,800BD41C,0x4,src/seg2/gol_entity_group,literal,auto,-1.0f
-D_800BD320,rodata,,800BD320,800BD420,,src/seg2/particle_system,,auto,
-D_800BD324,rodata,,800BD324,800BD424,,src/seg2/particle_system,,auto,
-D_800BD328,rodata,,800BD328,800BD428,,src/seg2/particle_system,,auto,
-D_800BD32C,rodata,,800BD32C,800BD42C,,src/seg2/particle_system,,auto,
-D_800BD330,rodata,,800BD330,800BD430,,src/seg2/particle_system,,auto,
-D_800BD334,rodata,,800BD334,800BD434,,src/seg2/particle_system,,auto,
-D_800BD338,rodata,,800BD338,800BD438,,src/seg2/particle_system,,auto,
-D_800BD33C,rodata,,800BD33C,800BD43C,,src/seg2/particle_system,,auto,
-D_800BD340,rodata,,800BD340,800BD440,,src/seg2/particle_system,,auto,
+D_800BD320,rodata,,800BD320,800BD420,,src/seg2/particle_system,literal,auto,
+D_800BD324,rodata,,800BD324,800BD424,,src/seg2/particle_system,literal,auto,
+D_800BD328,rodata,,800BD328,800BD428,,src/seg2/particle_system,literal,auto,
+D_800BD32C,rodata,,800BD32C,800BD42C,,src/seg2/particle_system,literal,auto,
+D_800BD330,rodata,,800BD330,800BD430,,src/seg2/particle_system,literal,auto,
+D_800BD334,rodata,,800BD334,800BD434,,src/seg2/particle_system,literal,auto,
+D_800BD338,rodata,,800BD338,800BD438,,src/seg2/particle_system,literal,auto,
+D_800BD33C,rodata,,800BD33C,800BD43C,,src/seg2/particle_system,literal,auto,
+D_800BD340,rodata,,800BD340,800BD440,,src/seg2/particle_system,literal,auto,
 D_800BD344,rodata,,800BD344,800BD444,0x4,src/seg2/particle_system,literal,auto,32.0f
 D_800BD348,rodata,,800BD348,800BD448,0x4,src/seg2/particle_system,literal,auto,32.0f
 D_800BD34C,rodata,,800BD34C,800BD44C,0x4,src/seg2/particle_system,literal,auto,32.0f
@@ -8427,6 +8429,7 @@ D_801294E4,data,,801294E4,801296F4,,pad/seg2_801294E4,,auto,0x8C zero bytes afte
 gEffectMaster,data,,80129570,80129780,,src/seg2/effect_master,,tentative,
 D_80129574,data,,80129574,80129784,,pad/seg2_80129574,,auto,linker padding after tu_E1810's .data
 gEffectDatabase,data,,80129580,80129790,,src/seg2/effect_database,global,tentative,Unk_8011C070* the instance (set by its constructor)
+D_80129584,data,,80129584,80129794,,pad/seg2_80129584,,auto,linker padding after effect_database's .data
 gEffectResources,data,,80129590,801297A0,,src/seg2/effect_resources,global,tentative,Unk_8011CB30* the instance (set by its constructor)
 D_80129594,data,,80129594,801297A4,,pad/seg2_80129594,,auto,linker padding after tu_E4DB0's .data
 gBspTreeHeapId,data,,801295A0,801297B0,,src/seg2/bsp_tree,,tentative,heap id for the tree arrays (-1: default)
@@ -8435,6 +8438,7 @@ D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after
 gEntityGroupHeapId,data,,801295C0,801297D0,,src/seg2/gol_entity_group,global,tentative,heap id for the child arrays (-1: default)
 D_801295C4,data,,801295C4,801297D4,,pad/seg2_801295C4,,auto,linker padding after tu_EAD50's .data
 gParticleSystemHeapId,data,,801295D0,801297E0,,src/seg2/particle_system,global,tentative,heap id for the particle arrays (-1: default)
+D_801295D4,data,,801295D4,801297E4,,pad/seg2_801295D4,,auto,linker padding after particle_system's .data
 sSessionRunner,bss,,801295E0,801297F0,,src/seg2/game_state_machine,static,tentative,the current state's scene object (func_800BFF50)
 D_801295E4,bss,,801295E4,801297F4,,pad/seg2_801295E4,,auto,linker padding after tu_88330's .bss
 gScreenShownTime,bss,,801295F0,80129800,,src/seg2/ui_manager,,tentative,
