@@ -4,7 +4,7 @@
 # table _vt.11InputDevice (input_device, 38 ptrs): init__11InputDevice onInput__11InputDevicelll _._11InputDevice disconnect__11InputDevice update__11InputDevicel isActive__11InputDevice getButtonCount__11InputDevice getAxisCount__11InputDevice getCodeName__11InputDevicel func_800414CC poll__11InputDevice enable__11InputDevice disable__11InputDevice pakCheck__11InputDevice  + elsewhere boot:24
 # table _vt.16ControllerDevice (controller_device, 38 ptrs): isActive__11InputDevice getCodeName__11InputDevicel func_800414CC poll__11InputDevice enable__11InputDevice disable__11InputDevice  + elsewhere controller_device:32
 # table D_800054B8 (sfx_set, 2 ptrs): disconnect__11InputDevice update__11InputDevicel
-# table sDefaultListenerUp (sfx_player, 1 ptrs): getCodeName__11InputDevicel
+# table D_800054DC (sfx_player, 1 ptrs): getCodeName__11InputDevicel
 # table D_80005520 (smb_reader, 2 ptrs): func_800414CC  + elsewhere boot:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | sendAxisChange__11InputDeviceffUl | 800410E0 | 0x190 | - | - | controller_device:1 | - | - | 0 | - | - | -
@@ -22,7 +22,7 @@ no | addListener__11InputDevicePv | 80041564 | 0x1C | - | - | - | - | - | 0 | - 
 ro-no ro:shared _vt.11InputDevice da:- | getDirection__11InputDevicell | 80041580 | 0x15C | - | - | - | - | math | 4 | - | - | -
 no | onInput__11InputDevicelll | 800416DC | 0x1C | - | - | tbl:_vt.11InputDevice controller_device:1 | - | - | 0 | - | - | -
 no | resetRepeatAxes__11InputDevice | 800416F8 | 0x78 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.11InputDevice da:- | getCodeName__11InputDevicel | 80041770 | 0xA4 | - | - | tbl:_vt.11InputDevice tbl:_vt.16ControllerDevice tbl:sDefaultListenerUp | - | gol_string_table | 1 | - | - | -
+ro-no ro:shared _vt.11InputDevice da:- | getCodeName__11InputDevicel | 80041770 | 0xA4 | - | - | tbl:_vt.11InputDevice tbl:_vt.16ControllerDevice tbl:D_800054DC | - | gol_string_table | 1 | - | - | -
 no | getAnalogMap__11InputDevice | 80041814 | 0x20 | - | - | input_router:1 | - | - | 0 | gIdentityCodeMap | - | -
 no | getButtonMap__11InputDevice | 80041834 | 0x20 | - | - | input_handler:3 | - | - | 0 | gIdentityCodeMap | - | -
 no | setCodeMaps__11InputDevicePUsT1 | 80041854 | 0x30 | - | - | input_router:1 | - | - | 0 | gIdentityCodeMap | - | -

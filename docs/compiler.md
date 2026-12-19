@@ -1099,3 +1099,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Two saved registers swapped between a parameter used all over the function and a local of one loop: compare their priorities
   in the `-dl` dump (`floor(log2 N) * N / M`); a tie goes to the lower pseudo, and one reference a loop level deeper decides it
   (`processEvents__11InputRouter`).
+- A search loop whose found block stands after the loop and computes the element's address again from the index
+  (`sll; addu; sll; ...` where the loop has a running offset) ends in `break`; `return` there keeps the block inside the loop
+  with the loop's address (`stopAt__9SfxPlayerP5Vec3f`, `for (...) { if (pos(&v[i]) == p) { v[i].release(); break; } }`).
+- `if (a && f())` with `a` an inlined two-test helper: nested `if`s give the ROM's one flag tested once
+  (`li $v1, 0; ...; sltiu $v1; beql $v1`); `&&` of the two calls adds a second flag (`setSoundVolume__9SfxPlayer...`).
+- `Vec3f v = { 0.0f, 0.0f, 1.0f };` after the call that comes before it in the ROM (`memset(&pos, ...)` first) is a declaration in the
+  middle of the block (`updateListener__9SfxPlayer`).

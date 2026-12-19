@@ -631,8 +631,9 @@ D_80005490,rodata,,80005490,80005490,,src/main/sfx_set,literal,auto,string GAMED
 D_800054A8,rodata,,800054A8,800054A8,,src/main/sfx_set,literal,auto,string GAMEDATA\AUDIO
 D_800054B8,rodata,,800054B8,800054B8,,src/main/sfx_set,literal,auto,string GAMEDATA
 D_800054C4,rodata,,800054C4,800054C4,,pad/main_800054C4,,auto,linker padding after tu_4CD90's .rodata
-sDefaultListenerForward,rodata,,800054D0,800054D0,,src/main/sfx_player,,tentative,"Vec3f {0,0,1}: default listener forward"
-sDefaultListenerUp,rodata,,800054DC,800054DC,,src/main/sfx_player,,tentative,"Vec3f {0,1,0}: default listener up"
+D_800054D0,rodata,,800054D0,800054D0,,src/main/sfx_player,literal,auto,"Vec3f {0,0,1}: default listener forward"
+D_800054DC,rodata,,800054DC,800054DC,,src/main/sfx_player,literal,auto,"Vec3f {0,1,0}: default listener up"
+D_800054E8,rodata,,800054E8,800054E8,,pad/main_800054E8,,auto,linker padding after sfx_player's .rodata
 D_800054F0,rodata,,800054F0,800054F0,,src/main/spb_reader,,auto,
 D_80005500,rodata,,80005500,80005500,,src/main/spb_reader,,auto,
 D_80005504,rodata,,80005504,80005504,,src/main/spb_reader,,auto,
@@ -3562,6 +3563,7 @@ D_80076D34,data,,80076D34,80076DE4,,pad/main_80076D34,,auto,linker padding after
 gSfxSetTable,data,,80076D40,80076DF0,,src/main/sfx_set_table,global,tentative,Unk_8004C74C* the sound sets (set by its constructor)
 D_80076D44,data,,80076D44,80076DF4,,pad/main_80076D44,,auto,linker padding after tu_4D0D0's .data
 gSfxPlayer,data,,80076D50,80076E00,,src/main/sfx_player,global,tentative,Unk_8004D350* the sound player (set by its constructor)
+D_80076D54,data,,80076D54,80076E04,,pad/main_80076D54,,auto,linker padding after sfx_player's .data
 gSfxVariantCounter,data,,80076D60,80076E10,,src/main/sfx_handle,global,tentative,u32 counter picking sound variants
 D_80076D64,data,,80076D64,80076E14,,pad/main_80076D64,,auto,linker padding after tu_4DF80's .data
 gSfxBankList,data,,80076D70,80076E20,,src/main/sfx_bank_list,global,tentative,Unk_8004DB44* the bank list (set by its constructor)

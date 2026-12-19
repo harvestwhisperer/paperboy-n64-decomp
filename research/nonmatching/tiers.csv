@@ -38,14 +38,6 @@ Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds th
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
-shutdown__9SfxPlayer,src/main/sfx_player,3,draft: the voice array delete (cookie) written by hand
-play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,voice search loops shaped differently (3 instructions short)
-updateListener__9SfxPlayer,src/main/sfx_player,2,gPlayer used as a GolWorldEntity; one instruction short
-setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
-stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
-stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
 loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15

@@ -9,8 +9,9 @@
   finished one, or the oldest that may be cut (`startTime` at 0x30). Handles
   (`SfxHandle`, `sfx_handle`) drive it; `sound_front_end` (W1) creates and runs it. Subsystem
   overview: `main_sfx_handle.md`.
-- Data owned: `.rodata` `sDefaultListenerForward`/`sDefaultListenerUp` (default forward/up vectors, still stubs);
-  `.data` `gSfxPlayer` (moved here from `sfx_handle`).
+- Data owned: `.rodata` the two constant vectors of `updateListener__9SfxPlayer` (default forward (0, 0, 1) and up
+  (0, 1, 0)); `.data` `gSfxPlayer`.
+- Built `-O3`, whole: `shutdown`, `play`, `updateListener` in place, the rest is the reversed tail.
 - Types: `SfxPlayer`, `SfxPlayer_Voice` and `SfxPlayer_Listener` (views of W1's and
   W6's classes) in `include/types/sfx.h`; `sfx_voice.h` declares the voice functions.
 - Versions: identical.
@@ -18,13 +19,13 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `shutdown__9SfxPlayer`, `startup__9SfxPlayer` | shut down / start up | NON_MATCHING tier 3 (voice array with cookie) |
-| `play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound` | start a sound | NON_MATCHING tier 2 |
-| `updateListener__9SfxPlayer` | listener follows `gPlayer` | NON_MATCHING tier 2 |
+| `shutdown__9SfxPlayer`, `startup__9SfxPlayer` | shut down / start up | matching |
+| `play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound` | start a sound | matching |
+| `updateListener__9SfxPlayer` | listener follows `gPlayer` | matching |
 | `resumeAll__9SfxPlayer`, `pauseAll__9SfxPlayer`, `stopAll__9SfxPlayer`, `loadSounds__9SfxPlayerPCc`, `setVolume__9SfxPlayerUc`, `update__9SfxPlayerl`, `updateVoices__9SfxPlayer`, `loadSet__9SfxPlayerPCc` | per-voice loops, volume, per-frame update | matching |
-| `setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf`, `isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound`, `stopLoopingAt__9SfxPlayerP5Vec3f`, `stopAt__9SfxPlayerP5Vec3f`, `stopSound__9SfxPlayerP5Vec3fl`, `attachListener__9SfxPlayer` | volume / query / stop by group | NON_MATCHING tier 1-2 |
-| `_._9SfxPlayer` | destructor | NON_MATCHING tier 1 (rename pending: `_._9SfxPlayer`) |
-| `__9SfxPlayer` | constructor | matching (label) |
+| `setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf`, `isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound`, `stopLoopingAt__9SfxPlayerP5Vec3f`, `stopAt__9SfxPlayerP5Vec3f`, `stopSound__9SfxPlayerP5Vec3fl`, `attachListener__9SfxPlayer` | volume / query / stop by group | matching |
+| `_._9SfxPlayer` | destructor | matching |
+| `__9SfxPlayer` | constructor | matching |
 
 ## Reported to the coordinator
 - `Player` (the object at `gPlayer`) has its position at 0 and orientation through

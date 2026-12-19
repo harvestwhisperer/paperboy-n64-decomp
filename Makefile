@@ -77,6 +77,7 @@ O3_SRCS := \
     src/main/n64_scene.cpp \
     src/main/n64_skeleton.cpp \
     src/main/n64_tiled_surface_set.cpp \
+    src/main/sfx_player.cpp \
     src/main/tiled_surface.cpp \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
