@@ -1,9 +1,6 @@
 #ifndef SOUND_MENU_SLIDER_H
 #define SOUND_MENU_SLIDER_H
 
-// The vtable stays asm (INCLUDE_RODATA in sound_menu_slider): it keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/menu_slider.h"
 

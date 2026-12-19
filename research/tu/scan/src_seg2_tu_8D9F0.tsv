@@ -7,6 +7,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C6330	func_800C6330	8	1	1	order	shared gObbKeywords	0	0		ro-no
 800C6338	func_800C6338	8	0	0	order	shared gObbKeywords	0	0		no
 800C6340	__9ObbParser	104	1	1	order	shared gObbKeywords	1	3		ro-no
-800C63A8	func_800C63A8	12	0	0	shared _vt.9ObbParser	shared gObbKeywords	2	0		no
+800C63A8	getExtension__9ObbParser	12	0	0	shared _vt.9ObbParser	shared gObbKeywords	2	0		no
 800C63B4	Obb_FindKeywordName	148	0	0	shared _vt.9ObbParser	shared gObbKeywords	0	1		no
 800C6448	_._9ObbParser		0	0	shared _vt.9ObbParser	-	1	0		no

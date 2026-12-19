@@ -1,9 +1,6 @@
 #ifndef PARTICLE_EFFECT_SET_H
 #define PARTICLE_EFFECT_SET_H
 
-// particle_effect_set emits the vtable and the inline members (#pragma implementation).
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/gol_name_table.h"

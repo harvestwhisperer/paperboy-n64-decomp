@@ -1,7 +1,6 @@
 #ifndef CHASE_CAMERA_H
 #define CHASE_CAMERA_H
 
-#pragma interface
 
 #include "common.h"
 #include "types/camera_driver.h"
@@ -108,7 +107,7 @@ class ChaseCamera : public CameraDriver {
     void applyZoomPreset(s32 gear);
     void trackTarget();
     void updateView(s32 dt);
-    void calcHeading();
+    void calcHeading(s32 dt);  // dt: not used
     void updateTargets(s32 dt);
     void pushOutOf(GameObject* other);
     void stepSpring(s32 dt);

@@ -15,7 +15,10 @@
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A490);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
@@ -25,19 +28,123 @@ static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->flags |= 0x400000;
 }
 
+void MenuNameEntry::releaseRight() {
+}
+
+void MenuNameEntry::releaseLeft() {
+}
+
+void MenuNameEntry::releaseDown() {
+}
+
+void MenuNameEntry::releaseUp() {
+}
+
+void MenuNameEntry::vfunc71() {
+}
+
+void MenuNameEntry::vfunc72() {
+}
+
+void MenuNameEntry::vfunc73() {
+}
+
+void MenuNameEntry::vfunc74() {
+}
+
+void MenuNameEntry::incLength() {
+    len++;
+}
+
+char* MenuNameEntry::getName() {
+    return name;
+}
+
+u8 MenuNameEntry::getLength() {
+    return len;
+}
+
+void MenuNameEntry::func_80137088() {
+    unk19C = 1;
+}
+
+void MenuNameEntry::func_80137080() {
+    unk19C = 0;
+}
+
+void MenuNameEntry::reset() {
+    UiElement::reset();
+    getWorldObject()->obj->animEntity->flags |= 0x10000;
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0x4D);
+    if (anim != 0xFF) {
+        getWorldObject()->obj->animEntity->setAnim(anim);
+    }
+}
+
+void MenuNameEntry::advance(s32 dt) {
+    obj->update(dt);
+}
+
+void MenuNameEntry::release() {
+    UiElement::release();
+}
+
+s32 MenuNameEntry::pressDown() {
+    if (gUiManager->getChild(this) != NULL) {
+        unk19C = 1;
+    }
+    return 1;
+}
+
+s32 MenuNameEntry::pressUp() {
+    return 1;
+}
+
+s32 MenuNameEntry::pressLeft() {
+    return 1;
+}
+
+s32 MenuNameEntry::pressRight() {
+    return 1;
+}
+
+MenuNameEntry::MenuNameEntry() {
+    unk19C = 0;
+    len = 0;
+    name[0] = '\0';
+    name2[0] = '\0';
+    focused = 0;
+}
+
+MenuNameEntry::~MenuNameEntry() {
+}
+
+// Loses the focus: plays animations 0xC4 and 0x4D.
+void MenuNameEntry::focusOut() {
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xC4);
+    if (anim != 0xFF) {
+        getWorldObject()->obj->animEntity->setAnim(anim);
+    }
+    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0x4D);
+    if (anim != 0xFF) {
+        blendTo(getWorldObject()->obj->animEntity, anim);
+    }
+    focused = 0;
+}
+
 // Gains the focus: clears the entry, plays animations 0xC2 and 0xC3 and sound 0xEC; a key tells
 // the hub (action 7).
 void MenuNameEntry::focusIn() {
     len = 0;
     name[0] = '\0';
     name2[0] = '\0';
-    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xC2);
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xC2);
     if (anim != 0xFF) {
-        obj->obj->animEntity->setAnim(anim);
+        getWorldObject()->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xC3);
+    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xC3);
     if (anim != 0xFF) {
-        blendTo(obj->obj->animEntity, anim);
+        blendTo(getWorldObject()->obj->animEntity, anim);
     }
     playSound(0xEC);
     focused = 1;
@@ -82,13 +189,13 @@ s32 MenuNameEntry::render() {
 
 // Pressed: plays animations 0xB7 and 0x4D; a key edits its field (link 8) or ends the entry.
 void MenuNameEntry::select() {
-    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xB7);
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xB7);
     if (anim != 0xFF) {
-        obj->obj->animEntity->setAnim(anim);
+        getWorldObject()->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
+    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0x4D);
     if (anim != 0xFF) {
-        blendTo(obj->obj->animEntity, anim);
+        blendTo(getWorldObject()->obj->animEntity, anim);
     }
     MenuNameEntry* field = (MenuNameEntry*)getLink(UI_LINK_LIST);
     if (field != NULL) {
@@ -106,11 +213,41 @@ void MenuNameEntry::select() {
     playSound(0xED);
 }
 
+char* MenuNameEntry::getCaption() {
+    return props->text;
+}
+
+void MenuNameEntry::appendText(const char* text) {
+    if (strlen(name) < 10) {
+        strcat(name, text);
+        len++;
+    }
+}
+
+void MenuNameEntry::deleteLetter() {
+    if (len != 0) {
+        name[len - 1] = '\0';
+        decLength();
+    }
+}
+
+void MenuNameEntry::setName(const char* text) {
+    strcpy(name, text);
+}
+
+void MenuNameEntry::func_80136D84(const char* text) {
+    strcpy(name2, text);
+}
+
+void MenuNameEntry::decLength() {
+    if (len != 0) {
+        len--;
+    }
+}
+
 // Ends the entry on the screen that opened it: "SCEC" checks a secret code (shows "SCOK" or
 // "SCNO"), "NGN" takes the player's name and, for "PAPERBOY"/"PAPERGIRL", switches the
 // character; other screens take the name as their caption.
-#ifdef NON_MATCHING
-// differs: registers: the properties pointer and the field swap s0/s2
 void MenuNameEntry::finishEntry() {
     UiManager* hub = gUiManager;
     GameObject* e = hub->prevFocus;
@@ -149,7 +286,8 @@ void MenuNameEntry::finishEntry() {
                 blendTo(e->obj->obj->animEntity, anim);
                 playSound(0xEB);
                 game->setGirl(0);
-                ((ObjectRecord_Props2*)gObjectNameTable->find("NGG")->props)->nextOption();
+                props = gObjectNameTable->find("NGG")->props;
+                ((ObjectRecord_Props2*)props)->nextOption();
             }
         } else if (strcmp(field->name, "PAPERGIRL") == 0) {
             if (game->unk18 == 0) {
@@ -164,159 +302,11 @@ void MenuNameEntry::finishEntry() {
                 blendTo(e->obj->obj->animEntity, anim);
                 playSound(0xEB);
                 game->setGirl(1);
-                ((ObjectRecord_Props2*)gObjectNameTable->find("NGG")->props)->nextOption();
+                props = gObjectNameTable->find("NGG")->props;
+                ((ObjectRecord_Props2*)props)->nextOption();
             }
         }
     } else {
         strcpy(props->text, field->name);
     }
-}
-#else
-INCLUDE_ASM("src/seg3/menu_name_entry", finishEntry__13MenuNameEntry);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4D0);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4D8);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4E0);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4E4);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4F0);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4F4);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A4FC);
-INCLUDE_RODATA("src/seg3/menu_name_entry", D_8012A500);
-#endif
-
-void MenuNameEntry::decLength() {
-    if (len != 0) {
-        len--;
-    }
-}
-
-void MenuNameEntry::func_80136D84(const char* text) {
-    strcpy(name2, text);
-}
-
-void MenuNameEntry::setName(const char* text) {
-    strcpy(name, text);
-}
-
-void MenuNameEntry::deleteLetter() {
-    if (len != 0) {
-        name[len - 1] = '\0';
-        decLength();
-    }
-}
-
-void MenuNameEntry::appendText(const char* text) {
-    if (strlen(name) < 10) {
-        strcat(name, text);
-        len++;
-    }
-}
-
-char* MenuNameEntry::getCaption() {
-    return props->text;
-}
-
-// Loses the focus: plays animations 0xC4 and 0x4D.
-void MenuNameEntry::focusOut() {
-    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xC4);
-    if (anim != 0xFF) {
-        obj->obj->animEntity->setAnim(anim);
-    }
-    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
-    if (anim != 0xFF) {
-        blendTo(obj->obj->animEntity, anim);
-    }
-    focused = 0;
-}
-
-INCLUDE_RODATA("src/seg3/menu_name_entry", _vt.13MenuNameEntry);
-
-MenuNameEntry::~MenuNameEntry() {
-}
-
-MenuNameEntry::MenuNameEntry() {
-    unk19C = 0;
-    len = 0;
-    name[0] = '\0';
-    name2[0] = '\0';
-    focused = 0;
-}
-
-s32 MenuNameEntry::pressRight() {
-    return 1;
-}
-
-s32 MenuNameEntry::pressLeft() {
-    return 1;
-}
-
-s32 MenuNameEntry::pressUp() {
-    return 1;
-}
-
-s32 MenuNameEntry::pressDown() {
-    if (gUiManager->getChild(this) != NULL) {
-        unk19C = 1;
-    }
-    return 1;
-}
-
-void MenuNameEntry::release() {
-    UiElement::release();
-}
-
-void MenuNameEntry::advance(s32 dt) {
-    obj->update(dt);
-}
-
-void MenuNameEntry::reset() {
-    UiElement::reset();
-    obj->obj->animEntity->flags |= 0x10000;
-    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
-    if (anim != 0xFF) {
-        obj->obj->animEntity->setAnim(anim);
-    }
-}
-
-void MenuNameEntry::func_80137080() {
-    unk19C = 0;
-}
-
-void MenuNameEntry::func_80137088() {
-    unk19C = 1;
-}
-
-u8 MenuNameEntry::getLength() {
-    return len;
-}
-
-char* MenuNameEntry::getName() {
-    return name;
-}
-
-void MenuNameEntry::incLength() {
-    len++;
-}
-
-void MenuNameEntry::vfunc74() {
-}
-
-void MenuNameEntry::vfunc73() {
-}
-
-void MenuNameEntry::vfunc72() {
-}
-
-void MenuNameEntry::vfunc71() {
-}
-
-void MenuNameEntry::releaseUp() {
-}
-
-void MenuNameEntry::releaseDown() {
-}
-
-void MenuNameEntry::releaseLeft() {
-}
-
-void MenuNameEntry::releaseRight() {
 }

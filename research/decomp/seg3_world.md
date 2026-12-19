@@ -18,18 +18,16 @@
 - Data owned: `.rodata` the literals and jump tables of the loaders, the local copy of
   `_vt.18GolTrackTextParser` (`D_8012CE90`), `_vt.5World` (`_vt.5World`), the `1.0f` of the
   inline `clear__5World`, then a junk word (`pad/seg3_8012CFFC`, 0x4F000000); `.data` the heap
-  id `gWorldHeapId` (-1; set by `World_SetHeapId` from the seg3 loader `loadSeg3__9GameState`), still asm.
+  id `gWorldHeapId` (-1; set by `World_SetHeapId` from the seg3 loader `loadSeg3__9GameState`).
 - Types: `World` and its description records `World_Object`, `_Binding`,
   `_Billboard`, `_Camera`, `_Light` (`include/types/world.h`, moved out of
-  `n64_scene.h`; `#pragma interface`, this TU has the `#pragma implementation`).
+  `n64_scene.h`).
   Stand-ins for W1's classes: `Unk_801476D4` (directional_light's directional light),
   `MaterialAnimTrack` (material_anim_track's material animation track).
-- Emission: the getters, the constructor and `clear__5World` are `inline` in the `.cpp`,
-  defined before every caller, and `#pragma implementation` emits them after the vtables in
-  reverse order of definition. `types/gol_text_parser.h` is included between the getters and the
-  constructor: the text parser's implicit destructor (`func_80147398`) is emitted there, and its
-  vtable copy before `_vt.5World`. A loop that hoists `1.0f` into `$f20`
-  (`readCameras__5WorldP13GolFileParser`) needs the constant in a local.
+- Emission: built `-O3` (`O3_SRCS`): the sixteen large functions in place, the rest after them in reverse
+  source order. `types/gol_text_parser.h` is included between the getters and the constructor: the
+  text parser's implicit destructor is emitted there, and its vtable copy before `_vt.5World`. A loop
+  that hoists `1.0f` into `$f20` (`readCameras__5WorldP13GolFileParser`) needs the constant in a local.
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -47,16 +45,16 @@
 | `readAmbientLights__5WorldP13GolFileParser` | block 0x48: ambient lights | `vfunc6` | matching | |
 | `readDirectionalLights__5WorldP13GolFileParser` | block 0x49: directional lights | `vfunc6` | matching | |
 | `allocObjects__5World` | slot 2: allocate the objects | vtable, `vfunc6` | matching | |
-| `build__5World` | build the objects from the description | `vfunc6` | NON_MATCHING tier 2 | |
-| `setUpCamera__5WorldUlP13GolCameraBase` | set camera i up | `build__5World` | NON_MATCHING tier 1 | |
+| `build__5World` | build the objects from the description | `vfunc6` | matching | |
+| `setUpCamera__5WorldUlP13GolCameraBase` | set camera i up | `build__5World` | matching | |
 | `update__5Worldl` | advance tracks, entities, cameras by `dt` | (none in the ROM) | matching | |
-| `mirrorY__5World` | mirror the world in y | (none in the ROM) | NON_MATCHING tier 1 | |
+| `mirrorY__5World` | mirror the world in y | (none in the ROM) | matching | |
 | `setLoadTextureImages__5Worldl` | slot 22: set gol_texture_set's heap id | vtable | matching | |
 | `World_SetHeapId` | set the heap id `gWorldHeapId` | seg3 loader (game_state) | matching | |
 | `setAspect__5Worldf` | set every camera's aspect | movie_set | matching | |
 | `draw__5World` | draw (slots 8..11 when there is something to draw) | (none in the ROM) | matching | |
 | `bindBillboardTrack__5WorldP12N64BillboardP15World_Billboard` | bind a billboard's .maf track | n64_scene | matching | |
-| `bindEntityTracks__5WorldP14GolModelEntityP12World_Object` | bind an entity's .maf tracks (inlined thrice into `build__5World`) | (none in the ROM) | NON_MATCHING tier 1 | |
+| `bindEntityTracks__5WorldP14GolModelEntityP12World_Object` | bind an entity's .maf tracks (inlined thrice into `build__5World`) | (none in the ROM) | matching | |
 | `readBindings__5WorldP13GolFileParserPP13World_BindingPUl` | read a placed object's track bindings | the block readers | matching | |
 | `readMafNames__5WorldP13GolFileParser`..`readTextureNames__5WorldP13GolFileParser` | name lists 0x3D, 0x40, 0x2D..0x27 | `vfunc6` | matching | |
 | `_._5World` | destructor | vtable, n64_scene | matching | |
@@ -73,7 +71,6 @@
   advance the slot index without a bound check.
 
 ## Reported to the coordinator
-- Renames: `_vt.5World -> _vt.5World` (auto, the compiled vtable's name).
 - Proposed class name: `World` -> a world class (tentative: the `.wdb` extension it loads).
 - `GolModelEntity::overrideAnim` holds a `GolModelMaterialTable*` (the material-table override,
   scene `vfunc16`), set with a cast here; `GolBoundedEntity +0x68` (`pad68`) is a

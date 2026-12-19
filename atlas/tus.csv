@@ -1033,6 +1033,8 @@ pad/seg3_8012C524,pad,,,split,linker padding after ui_round_results's .rodata
 pad/main_8006F62C,pad,,,split,linker padding after gol_font_base's .data
 pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
 pad/seg2_801286D8,pad,,,split,linker padding after object_record_list's .data
+pad/seg2_801286E4,pad,,,split,linker padding after game_object_manager's .data (0x2C zero bytes)
+pad/seg2_80128724,pad,,,split,linker padding after route's .data
 pad/seg2_800B8768,pad,,,split,linker padding after game_object_manager's .rodata
 pad/seg2_800B6D98,pad,,,split,linker padding after route_map's .rodata
 pad/seg3_8012C998,pad,,,split,linker padding after movie_event's .rodata
@@ -1057,3 +1059,8 @@ pad/seg2_8012770C,pad,,,split,linker padding after input_router's .data
 pad/main_80076D54,pad,,,split,linker padding after sfx_player's .data
 pad/main_800054E8,pad,,,split,linker padding after sfx_player's .rodata
 pad/seg2_80127484,pad,,,split,linker padding after level_table's .data
+pad/seg3_8012A778,pad,,,split,linker padding after menu_name_entry's .rodata
+pad/seg3_801481D4,pad,,,split,linker padding after particle_effect_set's .data
+pad/seg3_80148354,pad,,,split,linker padding after world's .data
+pad/seg2_800B5288,pad,,,split,linker padding after chase_camera's .rodata
+pad/seg2_8012900C,pad,,,split,linker padding after player's .data

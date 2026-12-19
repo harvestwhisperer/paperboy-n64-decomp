@@ -95,12 +95,6 @@ isEntered__10CheatCodesPCc,src/seg2/cheat_codes,2,the loop adds 4 to its offset 
 findEntry__10CheatCodesPCc,src/seg2/cheat_codes,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
 hasEntered__10CheatCodesPCc,src/seg2/cheat_codes,2,the loop adds 4 to its offset giv instead of using it as the displacement
 PlayerInput_IsHeld,src/seg2/player_input,1,the 0x30000000 constant and the table pointer copy swap
-award__12TrickCounter,src/seg2/player,2,the award block and the loop are laid out differently (an extra frame slot)
-startObject__6Player,src/seg2/player,3,unverified draft (register use and order widely)
-findAimTarget__6Player,src/seg2/player,3,unverified draft (branch layout of the busy/distance tests)
-placeShadow__6Playerl,src/seg2/player,3,unverified draft (vector temporaries and order)
-crash__6PlayerP10GameObject,src/seg2/player,3,unverified draft (switches and the font sizes)
-pickUpBundle__6Playerl,src/seg2/player,1,the slot goes to $a2 (the ROM keeps it there across the call)
 testCollision__10GameObjectP10GameObjectPfP5Vec3fT3,src/seg2/game_object,2,"the parents are compared through a0/a1 copies in the ROM; branch layout"
 shoot__10GameObjectP5Vec3fT1PCc,src/seg2/game_object,3,"draft: frame 0x50 bytes larger, flag test and register allocation"
 showDebugBox__10GameObjectG5Vec3fN31,src/seg2/game_object,3,"draft: clamp loop and literal order differ (0x2EC vs 0x2DC)"
@@ -131,9 +125,6 @@ followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allo
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
-applyZoomPreset__11ChaseCameral,src/seg2/chase_camera,1,the table row address is computed into $v1 instead of $v0
-__11ChaseCamera,src/seg2/chase_camera,2,register allocation and store order of the zeroed vectors (same length)
-Math_TriangleAngle,src/seg2/chase_camera,1,float register allocation (the ROM computes a*b first)
 update__14AttachedMotionl,src/seg2/attached_motion,1,the last copy's two pointer chains load in the other order; the state bytes are read as u8 (R2's type) and cast
 update__11ChaseMotionl,src/seg2/chase_motion,3,unverified draft (0xAB8 vs 0xAF4)
 __13DrivingMotion,src/seg2/driving_motion,1,the player is loaded before the float literals
@@ -142,17 +133,7 @@ update__13ForwardMotionl,src/seg2/forward_motion,3,unverified draft (0x470 vs 0x
 update__13FallingMotionl,src/seg2/falling_motion,3,unverified draft (0x4E8 vs 0x4FC)
 update__16StrictPathMotionl,src/seg2/strict_path_motion,3,unverified draft (0x698 vs 0x6DC)
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
-build__5World,src/seg3/world,2,register allocation (the index and the radius pointer) and stack slots; the bindings loop computes the slot's material table before the track
-setUpCamera__5WorldUlP13GolCameraBase,src/seg3/world,1,the animation set is loaded into its saved register directly; the ROM copies it from $a0
-mirrorY__5World,src/seg3/world,1,&pos is set up at the top of the function; the ROM sets it up before the billboard loop
-bindEntityTracks__5WorldP14GolModelEntityP12World_Object,src/seg3/world,1,the slot's material table is computed before the track address
-finishEntry__13MenuNameEntry,src/seg3/menu_name_entry,1,the properties pointer and the field swap s0/s2
-render__15SoundMenuSlider,src/seg3/sound_menu_slider,1,s0/s1 swapped (the properties pointer and the flag)
-update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
-startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
-removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next item's properties and an index)
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
-Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
 runFrame__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
@@ -184,14 +165,7 @@ update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time s
 update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four instructions short and scheduled differently from the wobble update on
 reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)
 Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer
-shoot__6PlayerP5Vec3fT1PCc,src/seg2/player,2,same instruction count; frame 0x18 larger (the ROM reuses the GolOrientedEntity temporary's slot for the direction) and the saved registers are allocated differently
-advance__6Playerl,src/seg2/player,3,draft: 11 instructions short; register allocation and the behaviour-switch ladder differ
-custom__6PlayerUc,src/seg2/player,3,draft: 0x54 bytes longer and a frame 0x28 larger (the ROM shares the vector slots between cases); case bodies laid out differently
-render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float register and the house-arrow loop allocated differently
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
 func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused
-updateCamera__11ChaseCamerall,src/seg2/chase_camera,3,"draft: the ROM inlines attachToPlayer, updateSlope and stepSpring (0x5FC vs 0x768)"
-updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0x730 vs 0x720)"
-updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"
 N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

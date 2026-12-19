@@ -1,10 +1,6 @@
 #ifndef UNK_80128FD8_H
 #define UNK_80128FD8_H
 
-// The vtable stays asm (INCLUDE_RODATA in player) and the inline members are emitted there
-// (as ordinary functions while the TU is not whole): this keeps the compiler from emitting them.
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/scripted_object.h"
@@ -43,31 +39,8 @@ class TrickCounter {
     s32 award();
     void func_80107500(const char* label, s32 shown, s32 unk) asm("func_80107500");
 
-    // Inline in the original header; emitted in player as func_801075D4.
-    TrickCounter() {
-        turns[0] = 0;
-        turns[1] = 0;
-        turns[2] = 0;
-        turns[3] = 0;
-        angle[0] = 0.0f;
-        angle[1] = 0.0f;
-        rate[0] = 0.0f;
-        rate[1] = 0.0f;
-        label = NULL;
-        points = 0;
-    }
-
-    // Starts a jump: no turns, angles 0, rates 1 (inline; emitted as startJump__12TrickCounter).
-    void startJump() {
-        turns[3] = 0;
-        turns[2] = 0;
-        turns[1] = 0;
-        turns[0] = 0;
-        angle[1] = 0.0f;
-        angle[0] = 0.0f;
-        rate[1] = 1.0f;
-        rate[0] = 1.0f;
-    }
+    TrickCounter();
+    void startJump();  // no turns, angles 0, rates 1
 };
 SIZE_ASSERT(TrickCounter, 0x34);
 

@@ -13,9 +13,11 @@
   them.
 - Strings: "NULL" (an unused helper's literal, first in `.rodata`), "SCUA", "SCDA",
   "UI Static", "UI BUTTON".
+- Emission: built `-O3` (`O3_SRCS`): the six large functions (`pressUp` to `removeItem`) in place, the rest
+  after the vtable in reverse source order. `pressUp` is in place only because it reads `selected` through
+  `getSelected` (73 RTL instructions, limit 72).
 - Data owned: `.rodata` the literals above, two direction vectors (local aggregate copies), the
-  vtable `_vt.12UiScrollList` (76 slots, still `INCLUDE_RODATA`), then `render__12UiScrollList`'s float literals
-  (the vtable is emitted where the ROM has it because it stays asm). No `.data`. The 8 bytes after
+  vtable `_vt.12UiScrollList` (76 slots), then `render__12UiScrollList`'s float literals. No `.data`. The 8 bytes after
   the literals are linker junk: `pad/seg3_8012B198`.
 - Types: `include/types/ui_scroll_list.h`. Its properties block is type 3
   (`ObjectRecord_Props3`): 0x54 is the spacing (a float; ui_manager's "TIME" element uses the
@@ -30,7 +32,7 @@
 | `pressDown__12UiScrollList` | slot 69 (action 7): down | vtable | matching | |
 | `scrollItems__12UiScrollListSc` | moves the items by `dir` rows, shows the rows top..bottom | slots 67/69, `UiScrollList_Relayout` | matching | |
 | `insertItem__12UiScrollListUclPCcN23` | inserts an item | none | matching | |
-| `removeItem__12UiScrollListSc` | removes an item | none | NON_MATCHING tier 1: s2/s3 swapped | |
+| `removeItem__12UiScrollListSc` | removes an item | none | matching | |
 | `getItem__12UiScrollListSc` | the item at `index` | `insertItem__12UiScrollListUclPCcN23` (inlined in `removeItem__12UiScrollListSc`) | matching | |
 | `placeItems__12UiScrollListf` | places the items down from height `y` | `insertItem__12UiScrollListUclPCcN23` (inlined in `removeItem__12UiScrollListSc`) | matching | |
 | `isItemShown__12UiScrollListUc` | whether item `index` is shown | `scrollItems__12UiScrollListSc` | matching | |
@@ -38,7 +40,7 @@
 | `focusOut__12UiScrollList` | slot 61: nothing | vtable | matching | |
 | `focusIn__12UiScrollList` | slot 60: arrows, focus to the first item (`moveFocus__9UiManagerP9UiElement`) | vtable | matching | |
 | `render__12UiScrollList` | slot 27: draws the caption | vtable | matching | |
-| `_._12UiScrollList` | destructor | vtable | NON_MATCHING tier 1: matches, needs its atlas name | `_._12UiScrollList` |
+| `_._12UiScrollList` | destructor | vtable | matching | `_._12UiScrollList` |
 | `__12UiScrollList` | constructor (asm label) | `makeCaptionList__9UiManagerP12ObjectRecord` | matching | `__12UiScrollList` |
 | `release__12UiScrollList`, `advance__12UiScrollListl` | slots 24, 26: base's, `obj->vfunc3` | vtable | matching | |
 | `getRowsShown__12UiScrollList`, `getRowSpacing__12UiScrollList` | the properties' rows, spacing | slot 57 | matching | |
@@ -54,7 +56,5 @@
   what matched; the original may have used an iteration macro.
 
 ## Reported to the coordinator
-- Renames: `_vt.12UiScrollList -> _vt.12UiScrollList`, `_._12UiScrollList -> _._12UiScrollList`,
-  `__12UiScrollList -> __12UiScrollList` (auto); then drop the `.set` in the TU and the asm label.
 - `ObjectRecord_Props3::unk54` is an `s32` for "TIME" and an `f32` for the list: a union
   (`getRowSpacing__12UiScrollList` reads it through a cast).

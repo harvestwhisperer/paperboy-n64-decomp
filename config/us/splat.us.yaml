@@ -918,7 +918,7 @@ segments:
       - [0x7A328, rodatabin, pad/seg2_800B1F48]
       - [0x7A330, .rodata, src/seg2/edb_reader]
       - [0x7A6D0, .rodata, src/seg2/ldb_reader]
-      - [0x7ABA0, .rodata, src/seg2/obb_loader]
+      - [0x7AA80, .rodata, src/seg2/obb_loader]
       - [0x7C4B8, rodatabin, pad/seg2_800B40D8]
       - [0x7C4C0, .rodata, src/seg2/ocb_reader]
       - [0x7C8F0, .rodata, src/seg2/odb_reader]
@@ -949,6 +949,7 @@ segments:
       - [0x7CEE0, .rodata, src/seg2/camera_driver]
       - [0x7D1B8, rodatabin, pad/seg2_800B4DD8]
       - [0x7D1C0, .rodata, src/seg2/chase_camera]
+      - [0x7D668, rodatabin, pad/seg2_800B5288]
       - [0x7D670, .rodata, src/seg2/free_camera]
       - [0x7D960, .rodata, src/seg2/camera_rig]
       - [0x7D9A0, .rodata, src/seg2/input_handler]
@@ -1004,7 +1005,7 @@ segments:
       - [0x81B00, .rodata, src/seg2/tu_CA5E0]
       - [0x81CE0, .rodata, src/seg2/tu_CA700]
       - [0x81EC0, .rodata, src/seg2/tu_CA7B0]
-      - [0x820B0, .rodata, src/seg2/player]
+      - [0x820A0, .rodata, src/seg2/player]
       - [0x82C68, rodatabin, pad/seg2_800BA888]
       - [0x82C70, .rodata, src/seg2/collectable]
       - [0x82E50, .rodata, src/seg2/tu_D01A0]
@@ -1421,7 +1422,7 @@ segments:
       - [0xEDCA4, databin, pad/seg2_801258C4]
       - [0xEDCB0, .data, src/seg2/game_state]
       - [0xEDCC0, data, src/seg2/cinema_state]
-      - [0xEDCD0, data, src/seg2/obb_loader]
+      - [0xEDCD0, .data, src/seg2/obb_loader]
       - [0xEF690, data, src/seg2/track_obj_manager]
       - [0xEF6C0, .data, src/seg2/demo_recording]
       - [0xEF6C4, databin, pad/seg2_801272E4]
@@ -1441,7 +1442,7 @@ segments:
       - [0xEF8B0, data, src/seg2/round_clock]
       - [0xEF910, .data, src/seg2/ui_level_db]
       - [0xEF914, databin, pad/seg2_80127534]
-      - [0xEF920, data, src/seg2/chase_camera]
+      - [0xEF920, .data, src/seg2/chase_camera]
       - [0xEFA40, data, src/seg2/free_camera]
       - [0xEFA50, data, src/seg2/camera_rig]
       - [0xEFA60, .data, src/seg2/camera_input]
@@ -1466,7 +1467,13 @@ segments:
       - [0xF0A90, data, src/seg2/world_collision]
       - [0xF0AB0, .data, src/seg2/object_record_list]
       - [0xF0AB8, databin, pad/seg2_801286D8]
-      - [0xF0AC0, data, src/seg2/player]
+      - [0xF0AC0, .data, src/seg2/game_object_manager]
+      - [0xF0AC4, databin, pad/seg2_801286E4]
+      - [0xF0AF0, data, src/seg2/object_desc_db]
+      - [0xF0B00, .data, src/seg2/route]
+      - [0xF0B04, databin, pad/seg2_80128724]
+      - [0xF0B20, .data, src/seg2/player]
+      - [0xF13EC, databin, pad/seg2_8012900C]
       - [0xF13F0, data, src/seg2/driving_motion]
       - [0xF1400, .data, src/seg2/motion_state_factory]
       - [0xF1404, databin, pad/seg2_80129024]
@@ -1495,7 +1502,7 @@ segments:
       - { start: 0xF19C0, type: bss, vram: 0x801295F0, name: src/seg2/ui_manager }
       - { start: 0xF19C0, type: .bss, vram: 0x80129600, name: src/seg2/scripted_object }
       - { start: 0xF19C0, type: bss, vram: 0x8012961C, name: pad/seg2_8012961C }
-      - { start: 0xF19C0, type: bss, vram: 0x80129620, name: src/seg2/player }
+      - { start: 0xF19C0, type: .bss, vram: 0x80129620, name: src/seg2/player }
       - { start: 0xF19C0, type: .bss, vram: 0x80129650, name: src/seg2/gol_bounding_volume }
 
   - name: seg3
@@ -1530,6 +1537,7 @@ segments:
       - [0xF2510, .rodata, src/seg3/menu_text_scroller]
       - [0xF27BC, rodatabin, pad/seg3_8012A48C]
       - [0xF27C0, .rodata, src/seg3/menu_name_entry]
+      - [0xF2AA8, rodatabin, pad/seg3_8012A778]
       - [0xF2AB0, .rodata, src/seg3/sound_menu_slider]
       - [0xF2D50, .rodata, src/seg3/level_sign]
       - [0xF3208, rodatabin, pad/seg3_8012AED8]
@@ -1627,7 +1635,8 @@ segments:
       - [0x1104E0, data, src/seg3/cinema_text]
       - [0x1104F0, .data, src/seg3/screen_fade_pool]
       - [0x1104F4, databin, pad/seg3_801481C4]
-      - [0x110500, data, src/seg3/particle_effect_set]
+      - [0x110500, .data, src/seg3/particle_effect_set]
+      - [0x110504, databin, pad/seg3_801481D4]
       - [0x110510, .data, src/seg3/emitter_desc]
       - [0x110514, databin, pad/seg3_801481E4]
       - [0x110520, .data, src/seg3/level_sign]
@@ -1643,7 +1652,8 @@ segments:
       - [0x110664, databin, pad/seg3_80148334]
       - [0x110670, .data, src/seg3/movie_set]
       - [0x110674, databin, pad/seg3_80148344]
-      - [0x110680, data, src/seg3/world]
+      - [0x110680, .data, src/seg3/world]
+      - [0x110684, databin, pad/seg3_80148354]
       - [0x110690, .data, src/seg3/material_anim]
 
   # LJAM file archive ("game.jam")

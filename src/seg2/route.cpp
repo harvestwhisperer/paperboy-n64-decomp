@@ -13,6 +13,8 @@
 #include "PR/os_libc.h"
 #include "ids/tokens/obb.h"
 
+Route* gRoute = NULL;
+
 static inline LevelSlotFlags_Slot* slotsOf(LevelSlotFlags* save) {
     return save->slots;
 }

@@ -1,9 +1,6 @@
 #ifndef WORLD_H
 #define WORLD_H
 
-// The inline members are emitted by world (#pragma implementation) only.
-#pragma interface
-
 #include "common.h"
 #include "types/gol_texture.h"
 #include "types/gol_name_table.h"

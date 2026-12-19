@@ -7,9 +7,9 @@ START | applyZoomPreset__11ChaseCameral | 800D0B70 | 0xD8 | - | __11ChaseCamera 
 no | __11ChaseCamera | 800D0C48 | 0x32C | - | - | game_object_manager:1 | applyZoomPreset__11ChaseCameral moveTo__11ChaseCameraP5Vec3fl requestSnap__11ChaseCamera | game_settings camera_driver world_collision | 8 | -; shared 5 | - | -
 no | trackTarget__11ChaseCamera | 800D0F74 | 0x25C | - | updateCamera__11ChaseCamerall | - | - | player | 2 | -; shared 1 | - | -
 ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraZoomPresets | updateView__11ChaseCameral | 800D11D0 | 0xC18 | - | updateCamera__11ChaseCamerall | - | applyZoomPreset__11ChaseCameral | sqrtf level_table round_clock camera_driver game_object math | 31 | D_80127640 D_80127644; shared 7 | - | -
-no | calcHeading__11ChaseCamera | 800D1DE8 | 0x184 | - | updateCamera__11ChaseCamerall | - | - | math | 1 | - | - | -
+no | calcHeading__11ChaseCameral | 800D1DE8 | 0x184 | - | updateCamera__11ChaseCamerall | - | - | math | 1 | - | - | -
 no | updateTargets__11ChaseCameral | 800D1F6C | 0x720 | - | updateCamera__11ChaseCamerall | - | - | level_table camera_driver math | 18 | gChaseCameraSnap D_80127654 D_80127658; shared 3 | - | -
-no | updateCamera__11ChaseCamerall | 800D268C | 0x768 | - | - | tbl:_vt.11ChaseCamera | applyZoomPreset__11ChaseCameral trackTarget__11ChaseCamera updateView__11ChaseCameral calcHeading__11ChaseCamera updateTargets__11ChaseCameral | cosf round_clock camera_driver collision_grid scripted_object math | 28 | gChaseCameraZoomPresets gChaseCameraSnap; shared 5 | - | -
+no | updateCamera__11ChaseCamerall | 800D268C | 0x768 | - | - | tbl:_vt.11ChaseCamera | applyZoomPreset__11ChaseCameral trackTarget__11ChaseCamera updateView__11ChaseCameral calcHeading__11ChaseCameral updateTargets__11ChaseCameral | cosf round_clock camera_driver collision_grid scripted_object math | 28 | gChaseCameraZoomPresets gChaseCameraSnap; shared 5 | - | -
 no | pushOutOf__11ChaseCameraP10GameObject | 800D2DF4 | 0x13C | - | - | - | - | sqrtf game_object math | 1 | - | - | -
 ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | glideMinusOff__11ChaseCamera | 800D2F30 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
 no | glideMinus__11ChaseCamera | 800D2F38 | 0x10 | - | - | tbl:_vt.11ChaseCamera | - | - | 1 | - | - | -

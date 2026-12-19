@@ -1,9 +1,6 @@
 #ifndef OBB_PARSER_H
 #define OBB_PARSER_H
 
-// obb_loader (`#pragma implementation`) emits the vtable and the implicit destructor.
-#pragma interface
-
 #include "common.h"
 #include "types/gol_file_parser.h"
 
@@ -12,7 +9,7 @@
 class ObbParser : public GolKeywordParser {
   public:
     ObbParser();
-    virtual char* getExtension() asm("func_800C63A8");
+    virtual char* getExtension();
 };
 
 #endif

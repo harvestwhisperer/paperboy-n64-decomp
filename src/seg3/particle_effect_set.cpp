@@ -1,32 +1,136 @@
-#pragma implementation "particle_effect_set.h"
 #include "common.h"
 #include "types/particle_effect_set.h"
 #include "src/seg3/particle_effect_set.h"
 
-// The accessors are emitted at the end in reverse order of definition, after the text parser's
-// implicit destructor, which comes from the header included after them.
+s32 gParticleEffectSetHeapId = -1;
 
-inline u32 ParticleEffectSet::getEffectCount() {
+u32 ParticleEffectSet::getEffectCount() {
     return descCount;
 }
 
-inline u32 ParticleEffectSet::getEmitterCount() {
+u32 ParticleEffectSet::getEmitterCount() {
     return emitterCount;
 }
 
-inline s32 ParticleEffectSet::isLoaded() {
+s32 ParticleEffectSet::isLoaded() {
     return descs != NULL;
 }
 
-inline s32 ParticleEffectSet::getHeapId() {
+s32 ParticleEffectSet::getHeapId() {
     return gParticleEffectSetHeapId;
 }
 
+// Here: the text parser's implicit destructor is emitted just before these accessors.
 #include "types/emitter_desc.h"
 #include "types/gol_text_parser.h"
 #include "types/gol_bin_parser.h"
 #include "src/main/operator_new.h"
 #include "src/main/game_main.h"
+
+ParticleEffectSet::ParticleEffectSet() {
+    emitters = NULL;
+    descs = NULL;
+    descCount = 0;
+    emitterCount = 0;
+}
+
+ParticleEffectSet::~ParticleEffectSet() {
+    ParticleEffectSet::clear();
+}
+
+// Frees the descriptions and emitters.
+void ParticleEffectSet::clear() {
+    if (entries != NULL) {
+        GolNameTable::clear();
+    }
+    if (descs != NULL) {
+        delete[] descs;
+        descs = NULL;
+    }
+    if (emitters != NULL) {
+        delete[] emitters;
+        emitters = NULL;
+    }
+    descCount = 0;
+    emitterCount = 0;
+}
+
+ParticleEmitter* ParticleEffectSet::getEmitter(u32 index) {
+    return &emitters[index];
+}
+
+s32 ParticleEffectSet::hasEffect(const char* name) {
+    return findByName(name) != NULL;
+}
+
+// Stops the effect a slot holds and frees the slot.
+void ParticleEffectSet::stopEffect(EmitterSlot* slot) {
+    if (slot->emitter != NULL) {
+        slot->emitter->kill();
+    }
+    slot->emitter = NULL;
+    slot->flags &= ~1;
+}
+
+// Ends the effect a slot holds (its particles finish) and frees the slot.
+void ParticleEffectSet::endEffect(EmitterSlot* slot) {
+    if (slot->emitter != NULL) {
+        slot->emitter->finish();
+    }
+    slot->emitter = NULL;
+    slot->flags &= ~1;
+}
+
+// Stops every running emitter.
+void ParticleEffectSet::stopAll() {
+    u32 i;
+
+    for (i = 0; i < emitterCount; i++) {
+        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
+        if (e->particles.flags & 2) {
+            e->kill();
+        }
+    }
+}
+
+// Advances the running emitters by `dt` ms.
+void ParticleEffectSet::update(s32 dt) {
+    u32 i;
+
+    for (i = 0; i < emitterCount; i++) {
+        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
+        if (e->particles.flags & 2) {
+            e->update(dt);
+        }
+    }
+}
+
+void ParticleEffectSet::drawLate(GolRenderDevice* dev) {
+    u32 i;
+
+    for (i = 0; i < emitterCount; i++) {
+        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
+        if (e->particles.flags & 2) {
+            e->drawLate(dev);
+        }
+    }
+}
+
+// Draws the running emitters.
+void ParticleEffectSet::draw(GolRenderDevice* dev) {
+    u32 i;
+
+    for (i = 0; i < emitterCount; i++) {
+        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
+        if (e->particles.flags & 2) {
+            e->draw(dev);
+        }
+    }
+}
+
+void ParticleEffectSet_SetHeapId(s32 heap) {
+    gParticleEffectSetHeapId = heap;
+}
 
 // Loads the set: `count` emitters (particle systems from `platform`), and the descriptions of the
 // `.emb` file `path` (binary or text).
@@ -80,12 +184,27 @@ void ParticleEffectSet::load(u32 count, N64Platform* platform, GolRenderDevice* 
     }
 }
 
+static inline s32 slotInUse(EmitterSlot* slot) {
+    return slot->flags & 1;
+}
+
+static inline void takeSlot(EmitterSlot* slot) {
+    slot->flags |= 1;
+}
+
+static inline void setEmitter(EmitterSlot* slot, ParticleEmitter* e) {
+    slot->emitter = e;
+}
+
+static inline void setSlot(ParticleEmitter* e, EmitterSlot* slot) {
+    e->slot = slot;
+}
+
 // Starts the description `name` on a free emitter, else on the one running the description of
 // lowest priority (if lower than this one's), at `pos` and turned to `forward`/`up` when given.
 // Returns the slot holding the emitter when the effect runs until stopped, else NULL.
-#ifdef NON_MATCHING
 EmitterSlot* ParticleEffectSet::startEffect(const char* name, Vec3f* pos, Vec3f* forward, Vec3f* up) {
-    // differs: the slot search loop is rotated and the slot's address is hoisted out of the
+  
     // emitter loop (one more saved register)
     ParticleEmitter* victim = NULL;
     u32 minPriority = 0xFF;
@@ -94,7 +213,7 @@ EmitterSlot* ParticleEffectSet::startEffect(const char* name, Vec3f* pos, Vec3f*
     u32 i;
 
     for (s = 0; s < UNK_80129ED0_SLOTS; s++) {
-        if (!(slots[s].flags & 1)) {
+        if (!slotInUse(&slots[s])) {
             break;
         }
     }
@@ -111,19 +230,22 @@ EmitterSlot* ParticleEffectSet::startEffect(const char* name, Vec3f* pos, Vec3f*
             if (pos != NULL) {
                 emitters[i].setPosition(pos);
             }
-            if (desc->duration != -1) {
-                return NULL;
+            if (desc->duration == -1) {
+                takeSlot(&slots[s]);
+                setEmitter(&slots[s], &emitters[i]);
+                setSlot(&emitters[i], &slots[s]);
+                return &slots[s];
             }
-            slots[s].flags |= 1;
-            slots[s].emitter = &emitters[i];
-            emitters[i].slot = &slots[s];
-            return &slots[s];
+            return NULL;
         }
-        if (e->desc == NULL) {
-            minPriority = 0;
-            victim = e;
-        } else if (minPriority >= e->desc->priority) {
+        if (e->desc != NULL) {
+            if (minPriority < e->desc->priority) {
+                continue;
+            }
             minPriority = e->desc->priority;
+            victim = e;
+        } else {
+            minPriority = 0;
             victim = e;
         }
     }
@@ -144,116 +266,8 @@ EmitterSlot* ParticleEffectSet::startEffect(const char* name, Vec3f* pos, Vec3f*
     if (desc->duration != -1) {
         return NULL;
     }
-    slots[s].flags |= 1;
-    slots[s].emitter = victim;
-    victim->slot = &slots[s];
+    takeSlot(&slots[s]);
+    setEmitter(&slots[s], victim);
+    setSlot(victim, &slots[s]);
     return &slots[s];
-}
-#else
-INCLUDE_ASM("src/seg3/particle_effect_set", startEffect__17ParticleEffectSetPCcP5Vec3fN22);
-#endif
-
-void ParticleEffectSet_SetHeapId(s32 heap) {
-    gParticleEffectSetHeapId = heap;
-}
-
-// Draws the running emitters.
-void ParticleEffectSet::draw(GolRenderDevice* dev) {
-    u32 i;
-
-    for (i = 0; i < emitterCount; i++) {
-        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
-            e->draw(dev);
-        }
-    }
-}
-
-void ParticleEffectSet::drawLate(GolRenderDevice* dev) {
-    u32 i;
-
-    for (i = 0; i < emitterCount; i++) {
-        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
-            e->drawLate(dev);
-        }
-    }
-}
-
-// Advances the running emitters by `dt` ms.
-void ParticleEffectSet::update(s32 dt) {
-    u32 i;
-
-    for (i = 0; i < emitterCount; i++) {
-        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
-            e->update(dt);
-        }
-    }
-}
-
-// Stops every running emitter.
-void ParticleEffectSet::stopAll() {
-    u32 i;
-
-    for (i = 0; i < emitterCount; i++) {
-        ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
-            e->kill();
-        }
-    }
-}
-
-// Ends the effect a slot holds (its particles finish) and frees the slot.
-void ParticleEffectSet::endEffect(EmitterSlot* slot) {
-    if (slot->emitter != NULL) {
-        slot->emitter->finish();
-    }
-    slot->emitter = NULL;
-    slot->flags &= ~1;
-}
-
-// Stops the effect a slot holds and frees the slot.
-void ParticleEffectSet::stopEffect(EmitterSlot* slot) {
-    if (slot->emitter != NULL) {
-        slot->emitter->kill();
-    }
-    slot->emitter = NULL;
-    slot->flags &= ~1;
-}
-
-s32 ParticleEffectSet::hasEffect(const char* name) {
-    return findByName(name) != NULL;
-}
-
-ParticleEmitter* ParticleEffectSet::getEmitter(u32 index) {
-    return &emitters[index];
-}
-
-// Frees the descriptions and emitters.
-void ParticleEffectSet::clear() {
-    if (entries != NULL) {
-        GolNameTable::clear();
-    }
-    if (descs != NULL) {
-        delete[] descs;
-        descs = NULL;
-    }
-    if (emitters != NULL) {
-        delete[] emitters;
-        emitters = NULL;
-    }
-    descCount = 0;
-    emitterCount = 0;
-}
-
-ParticleEffectSet::~ParticleEffectSet() {
-    ParticleEffectSet::clear();
-}
-
-ParticleEffectSet::ParticleEffectSet() {
-    emitters = NULL;
-    descs = NULL;
-    descCount = 0;
-    emitterCount = 0;
 }

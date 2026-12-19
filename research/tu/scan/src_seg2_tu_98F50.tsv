@@ -3,9 +3,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D0C48	__11ChaseCamera	812	0	0	align	shared gChaseCameraZoomPresets	8	0		no
 800D0F74	trackTarget__11ChaseCamera	604	0	0	shared _vt.11ChaseCamera	shared gChaseCameraZoomPresets	2	0		no
 800D11D0	updateView__11ChaseCameral	3096	1	1	shared _vt.11ChaseCamera	shared gChaseCameraZoomPresets	31	2		ro-no
-800D1DE8	calcHeading__11ChaseCamera	388	0	0	shared sChaseCameraUp	shared gChaseCameraZoomPresets	1	0		no
-800D1F6C	updateTargets__11ChaseCameral	1824	0	0	shared sChaseCameraUp	shared gChaseCameraZoomPresets	18	3		no
-800D268C	updateCamera__11ChaseCamerall	1896	0	0	shared sChaseCameraUp	shared gChaseCameraZoomPresets	29	2		no
+800D1DE8	calcHeading__11ChaseCameral	388	0	0	shared D_800B4E0C	shared gChaseCameraZoomPresets	1	0		no
+800D1F6C	updateTargets__11ChaseCameral	1824	0	0	shared D_800B4E0C	shared gChaseCameraZoomPresets	18	3		no
+800D268C	updateCamera__11ChaseCamerall	1896	0	0	shared D_800B4E0C	shared gChaseCameraZoomPresets	29	2		no
 800D2DF4	pushOutOf__11ChaseCameraP10GameObject	316	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	1	0		no
 800D2F30	glideMinusOff__11ChaseCamera	8	1	1	shared _vt.11ChaseCamera	shared gChaseCameraSnap	1	0		ro-no
 800D2F38	glideMinus__11ChaseCamera	16	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	2	0		no

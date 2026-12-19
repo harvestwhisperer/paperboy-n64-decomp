@@ -53,6 +53,8 @@
 #include "src/seg2/object_record_list.h"
 #include "ids/tokens/obb.h"
 
+GameObjectManager* gGameObjectManager = NULL;
+
 // Zeroes a vector.
 static inline void vec3_clear(Vec3f* v) {
     v->z = 0.0f;

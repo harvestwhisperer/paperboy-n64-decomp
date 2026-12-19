@@ -1,7 +1,7 @@
 # src/seg2/obb_loader  us rom 8D9F0-8E844  vram 800C5610-800C6464  11 functions
 # rodata: 11 labels 800B27C0-800B40E0
 # data: 3 labels 801258F0-801272B0
-# table _vt.9ObbParser (obb_loader, 21 ptrs): _._9ObbParser func_800C63A8  + elsewhere gol_text_parser:3 gol_stream:8 gol_file_parser:1 rom_file:6 gol_keyword_parser:1
+# table _vt.9ObbParser (obb_loader, 21 ptrs): _._9ObbParser getExtension__9ObbParser  + elsewhere gol_text_parser:3 gol_stream:8 gol_file_parser:1 rom_file:6 gol_keyword_parser:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | Obb_Load | 800C5610 | 0xA48 | - | - | ui_manager:1 game_object_manager:1 | Obb_CompileScript | _op_vnew libc string gol_bin_parser gol_file_parser object_table behavior_state object_record route region name_utils effect_database | 7: VAR_ATTITUDE || VAR_NEAR || VAR_PBDIST || VAR_PBOK || VAR_PBKO || VAR_SUBSCRIBING | gObbKeywords; shared 1 | - | -
 no | Obb_CompileScript | 800C6058 | 0x2C0 | - | Obb_Load | - | - | string gol_file_parser script_cache | 1 | - | - | -
@@ -11,6 +11,6 @@ no | func_800C6328 | 800C6328 | 0x8 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:order da:shared gObbKeywords | func_800C6330 | 800C6330 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800C6338 | 800C6338 | 0x8 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:order da:shared gObbKeywords | __9ObbParser | 800C6340 | 0x68 | - | - | - | - | gol_keyword_parser | 1 | gObbKeywordsReady gObbKeywords gObbKeywordIndex | - | -
-no | func_800C63A8 | 800C63A8 | 0xC | - | - | tbl:_vt.9ObbParser | - | - | 1: .OBB | - | - | -
+no | getExtension__9ObbParser | 800C63A8 | 0xC | - | - | tbl:_vt.9ObbParser | - | - | 1: .OBB | - | - | -
 no | Obb_FindKeywordName | 800C63B4 | 0x94 | - | - | - | - | libc string | 0 | gObbKeywords | - | -
 no | _._9ObbParser | 800C6448 | 0x1C | - | - | tbl:_vt.9ObbParser | - | gol_file_parser | 0 | - | - | 19: movie_set world material_anim gol_animation_table gol_font_table cmb_model_part_track_data

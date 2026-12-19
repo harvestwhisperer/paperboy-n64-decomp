@@ -10489,3 +10489,6 @@ date,old,new,reason
 2026-12-19,testFlag__11LevelRecordl,testFlag__8FlagMaskl,"called on ldb_reader's and game_object_manager's flag readers, never on a LevelRecord"
 2026-12-19,src/seg2/house_events,src/seg2/house,the whole House class
 2026-12-19,enterBehavior__14ScriptedObjectUc,enterBehavior__14ScriptedObjectSc,takes an s8: callers sign-extend it
+2026-12-19,func_800C63A8,getExtension__9ObbParser,ObbParser's getExtension slot
+2026-12-19,calcHeading__11ChaseCamera,calcHeading__11ChaseCameral,"takes the frame time, unused"
+2026-12-19,sChaseCameraUp,D_800B4E0C,a pooled constant: the C writes the literal

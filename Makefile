@@ -92,6 +92,11 @@ O3_SRCS := \
     src/seg2/route.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
+    src/seg2/chase_camera.cpp \
+    src/seg2/controller_pak_menu.cpp \
+    src/seg2/game_object_manager.cpp \
+    src/seg2/obb_loader.cpp \
+    src/seg2/player.cpp \
     src/seg2/route_map.cpp \
     src/seg2/scripted_object.cpp \
     src/seg2/text_renderer.cpp \
@@ -101,6 +106,7 @@ O3_SRCS := \
     src/seg2/ui_element.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \
+    src/seg3/menu_name_entry.cpp \
     src/seg3/movie.cpp \
     src/seg3/movie_ambient_event.cpp \
     src/seg3/movie_camera_event.cpp \
@@ -109,8 +115,13 @@ O3_SRCS := \
     src/seg3/movie_model_event.cpp \
     src/seg3/movie_placement_event.cpp \
     src/seg3/movie_set.cpp \
+    src/seg3/particle_effect_set.cpp \
+    src/seg3/particle_emitter.cpp \
     src/seg3/screen_fade.cpp \
-    src/seg3/ui_level_intro.cpp
+    src/seg3/sound_menu_slider.cpp \
+    src/seg3/ui_level_intro.cpp \
+    src/seg3/ui_scroll_list.cpp \
+    src/seg3/world.cpp
 cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \

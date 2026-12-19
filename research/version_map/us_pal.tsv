@@ -2731,7 +2731,7 @@ seg2	800C6328	func_800C6328	800C6458	func_800C6328	same	1.000	2	2	asm/us/nonmatc
 seg2	800C6330	func_800C6330	800C6460	func_800C6330	same	1.000	2	2	asm/us/nonmatchings/src/seg2/obb_loader/func_800C6330.s
 seg2	800C6338	func_800C6338	800C6468	func_800C6338	same	1.000	2	2	asm/us/nonmatchings/src/seg2/obb_loader/func_800C6338.s
 seg2	800C6340	__9ObbParser	800C6470	__9ObbParser	same	1.000	26	26	asm/us/nonmatchings/src/seg2/obb_loader/__12Unk_800B4028.s
-seg2	800C63A8	func_800C63A8	800C64D8	func_800C63A8	same	1.000	3	3	asm/us/nonmatchings/src/seg2/obb_loader/func_800C63A8.s
+seg2	800C63A8	getExtension__9ObbParser	800C64D8	getExtension__9ObbParser	same	1.000	3	3	asm/us/nonmatchings/src/seg2/obb_loader/getExtension__9ObbParser.s
 seg2	800C63B4	Obb_FindKeywordName	800C64E4	Obb_FindKeywordName	same	1.000	37	37	asm/us/nonmatchings/src/seg2/obb_loader/Obb_FindKeywordName.s
 seg2	800C6448	_._9ObbParser	800C6578	_._9ObbParser	same	1.000	7	7	asm/us/nonmatchings/src/seg2/obb_loader/_._9ObbParser.s
 seg2	800C6470	Ocb_Read	800C65A0	Ocb_Read	same	1.000	521	521	asm/us/nonmatchings/src/seg2/ocb_reader/Ocb_Read.s
@@ -3100,7 +3100,7 @@ seg2	800D0B70	applyZoomPreset__11ChaseCameral	800D0CA0	applyZoomPreset__11ChaseC
 seg2	800D0C48	__11ChaseCamera	800D0D78	__11ChaseCamera	same	1.000	203	203	asm/us/nonmatchings/src/seg2/chase_camera/__11ChaseCamera.s
 seg2	800D0F74	trackTarget__11ChaseCamera	800D10A4	trackTarget__11ChaseCamera	same	1.000	151	151	asm/us/nonmatchings/src/seg2/chase_camera/trackTarget__12Unk_800B4F90.s
 seg2	800D11D0	updateView__11ChaseCameral	800D1300	updateView__11ChaseCameral	same	1.000	774	774	asm/us/nonmatchings/src/seg2/chase_camera/updateView__12Unk_800B4F90l.s
-seg2	800D1DE8	calcHeading__11ChaseCamera	800D1F18	calcHeading__11ChaseCamera	same	1.000	97	97	asm/us/nonmatchings/src/seg2/chase_camera/calcHeading__12Unk_800B4F90.s
+seg2	800D1DE8	calcHeading__11ChaseCameral	800D1F18	calcHeading__11ChaseCameral	same	1.000	97	97	asm/us/nonmatchings/src/seg2/chase_camera/calcHeading__12Unk_800B4F90.s
 seg2	800D1F6C	updateTargets__11ChaseCameral	800D209C	updateTargets__11ChaseCameral	same	1.000	456	456	asm/us/nonmatchings/src/seg2/chase_camera/updateTargets__12Unk_800B4F90l.s
 seg2	800D268C	updateCamera__11ChaseCamerall	800D27BC	updateCamera__11ChaseCamerall	same	1.000	474	474	asm/us/nonmatchings/src/seg2/chase_camera/updateCamera__12Unk_800B4F90ll.s
 seg2	800D2DF4	pushOutOf__11ChaseCameraP10GameObject	800D2F24	pushOutOf__11ChaseCameraP10GameObject	same	1.000	79	79	asm/us/nonmatchings/src/seg2/chase_camera/pushOutOf__12Unk_800B4F90P12Unk_800B8BC8.s

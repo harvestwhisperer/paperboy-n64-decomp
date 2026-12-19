@@ -1,9 +1,6 @@
 #ifndef MENU_NAME_ENTRY_H
 #define MENU_NAME_ENTRY_H
 
-// The vtable stays asm (INCLUDE_RODATA in menu_name_entry): it keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 
