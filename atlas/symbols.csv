@@ -9757,6 +9757,7 @@ gCinemaTextHeapId,data,,801481B0,801483C0,,src/seg3/cinema_text,,tentative,
 gScreenFadePoolHeapId,data,,801481C0,801483D0,,src/seg3/screen_fade_pool,global,tentative,heap id of the fade pool (-1: default)
 D_801481C4,data,,801481C4,801483D4,,pad/seg3_801481C4,,auto,linker padding after tu_FC500's .data
 gParticleEffectSetHeapId,data,,801481D0,801483E0,,src/seg3/particle_effect_set,,tentative,heap id of the .emb sets (setter func_80135300)
+D_801481D4,data,,801481D4,801483E4,,pad/seg3_801481D4,,auto,linker padding after particle_effect_set's .data
 gEmitterDescHeapId,data,,801481E0,801483F0,,src/seg3/emitter_desc,global,tentative,heap id of the emitter descriptions' spawn points
 D_801481E4,data,,801481E4,801483F4,,pad/seg3_801481E4,,auto,linker padding after tu_FDB30's .data
 gLevelSignTurn,data,,801481F0,80148400,,src/seg3/level_sign,,tentative,turn animation kind (0..3)

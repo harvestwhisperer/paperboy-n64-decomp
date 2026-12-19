@@ -1049,3 +1049,4 @@ pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
 pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)
 pad/seg3_80129DEC,pad,,,split,linker padding after screen_fade's .rodata
 pad/seg3_8012A778,pad,,,split,linker padding after menu_name_entry's .rodata
+pad/seg3_801481D4,pad,,,split,linker padding after particle_effect_set's .data

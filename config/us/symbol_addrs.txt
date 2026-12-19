@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (472) ----
+// ---- .data (473) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9599,6 +9599,7 @@ gCinemaTextHeapId = 0x801481B0;
 gScreenFadePoolHeapId = 0x801481C0;
 D_801481C4 = 0x801481C4;
 gParticleEffectSetHeapId = 0x801481D0;
+D_801481D4 = 0x801481D4;
 gEmitterDescHeapId = 0x801481E0;
 D_801481E4 = 0x801481E4;
 gLevelSignTurn = 0x801481F0;

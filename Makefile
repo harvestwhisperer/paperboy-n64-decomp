@@ -96,6 +96,7 @@ O3_SRCS := \
     src/seg3/movie_model_event.cpp \
     src/seg3/movie_placement_event.cpp \
     src/seg3/movie_set.cpp \
+    src/seg3/particle_effect_set.cpp \
     src/seg3/particle_emitter.cpp \
     src/seg3/screen_fade.cpp \
     src/seg3/sound_menu_slider.cpp \
