@@ -712,7 +712,7 @@ segments:
       - [0x6B9D8, databin, pad/main_8006ADD8]
       - [0x6B9E0, .data, src/main/name_utils]
       - [0x6C1E4, databin, pad/main_8006B5E4]
-      - [0x6C1F0, data, src/main/math]
+      - [0x6C1F0, .data, src/main/math]
       - [0x6E1F0, .data, src/main/boot]
       - [0x701F8, databin, pad/main_8006F5F8]
       - [0x70200, .data, src/main/gol_animation_table]

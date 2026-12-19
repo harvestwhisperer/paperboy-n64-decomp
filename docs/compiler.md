@@ -1422,3 +1422,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   one); the ROM's `j` over the `else` had another statement first (`f32 term = k; t = 1.0f; t += term;`, `followTarget__12CameraDriverl`).
 - A sum of three float products whose registers fit no wording at once: `vx = a * r;` as one expression and every later step a statement of its own
   (`vx += fx; vx += sx; vx *= fdt;`); steps for the first product too swap two components (`updateCamera__10FreeCamerall`).
+- The same float literal twice in the pool needs no inlined helper: `atanf` and `followTarget__12CameraDriverl` repeat 1.0 and 1/3 written twice in one
+  function. What fitted the registers of `atanf` was one `p` for both series, every other term a local of its block, the sum in steps.
+- `bc1f end; li $v0, 1; j end; li $v0, 0` in one arm against `bc1t`/`bc1fl` in its mirror: the first is `if (!a && !b && !c) return 1; return 0;`,
+  the second `if (a || b || c) return 0; return 1;` (`tri_contains_point`).
