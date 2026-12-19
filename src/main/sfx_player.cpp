@@ -291,26 +291,21 @@ void SfxPlayer::stopSound(Vec3f* pos, s32 effect) {  // differs: the data/group 
 INCLUDE_ASM("src/main/sfx_player", stopSound__9SfxPlayerP5Vec3fl);
 #endif
 
-#ifdef NON_MATCHING
 // Takes the audio driver's listener.
-void SfxPlayer::attachListener() {  // differs: unverified now that vfunc11 takes the listener
+void SfxPlayer::attachListener() {
     GameMusic* driver = gGameMusic;
 
     this->sets->freeAllNames();
     this->listener = driver->createListener();
     driver->activateListener(this->listener);
 }
-#else
-INCLUDE_ASM("src/main/sfx_player", attachListener__9SfxPlayer);
-#endif
 
 void SfxPlayer::loadSet(const char* name) {
     this->sets->loadSet(name);
 }
 
-#ifdef NON_MATCHING
 // Creates the sound sets, the registry, the bank list and the eight voices.
-void SfxPlayer::startup() {  // differs: unverified draft
+void SfxPlayer::startup() {
     this->active = 1;
     this->sets = new SfxSetTable;
     this->sets->activate();
@@ -320,9 +315,6 @@ void SfxPlayer::startup() {  // differs: unverified draft
     this->banks->activate();
     this->voices = new SfxVoice[NUM_VOICES];
 }
-#else
-INCLUDE_ASM("src/main/sfx_player", startup__9SfxPlayer);
-#endif
 
 
 SfxPlayer::~SfxPlayer() {

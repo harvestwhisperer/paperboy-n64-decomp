@@ -66,8 +66,7 @@ void ObjectRecordList::remove(ObjectRecord* obj) {  // differs: matches; needs _
 INCLUDE_ASM("src/seg2/object_record_list", remove__16ObjectRecordListP12ObjectRecord);
 #endif
 
-#ifdef NON_MATCHING
-void ObjectRecordList::removeAll() {  // differs: matches; needs _._12ObjectRecord
+void ObjectRecordList::removeAll() {
     for (u32 i = 0; i < count; i++) {
         if (items[i] != NULL) {
             items[i]->freeArrays();
@@ -78,9 +77,6 @@ void ObjectRecordList::removeAll() {  // differs: matches; needs _._12ObjectReco
         delete[] items;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/object_record_list", removeAll__16ObjectRecordList);
-#endif
 
 void ObjectRecordList::func_800F1F4C() {
 }

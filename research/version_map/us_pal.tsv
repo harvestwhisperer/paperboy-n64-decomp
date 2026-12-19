@@ -3331,7 +3331,7 @@ seg2	800D949C	UiCmd_LeaveSoundMenu	800D95CC	UiCmd_LeaveSoundMenu	same	1.000	27	2
 seg2	800D9508	UiCmd_SetSfxVolume	800D9638	UiCmd_SetSfxVolume	same	1.000	25	25	asm/us/nonmatchings/src/seg2/ui_commands/UiCmd_SetSfxVolume.s
 seg2	800D956C	UiCmd_CountdownToDemo	800D969C	UiCmd_CountdownToDemo	same	1.000	48	48	asm/us/nonmatchings/src/seg2/ui_commands/UiCmd_CountdownToDemo.s
 seg2	800D962C	UiCmd_ResetAttract	800D975C	UiCmd_ResetAttract	same	1.000	11	11	asm/us/nonmatchings/src/seg2/ui_commands/UiCmd_ResetAttract.s
-seg2	800D9658	UiCmd_ResetIdleTimer	800D9788	UiCmd_ResetIdleTimer	same	1.000	5	5	asm/us/nonmatchings/src/seg2/ui_commands/UiCmd_ResetIdleTimer.s
+seg2	800D9658	resetIdleTimer__17UiCommandRegistry	800D9788	resetIdleTimer__17UiCommandRegistry	same	1.000	5	5	asm/us/nonmatchings/src/seg2/ui_commands/resetIdleTimer__17UiCommandRegistry.s
 seg2	800D966C	func_800D966C	800D979C	func_800D966C	same	1.000	5	5	asm/us/nonmatchings/src/seg2/ui_commands/func_800D966C.s
 seg2	800D9680	UiCmd_PlayCreditsMusic	800D97B0	UiCmd_PlayCreditsMusic	same	1.000	16	16	asm/us/nonmatchings/src/seg2/ui_commands/UiCmd_PlayCreditsMusic.s
 seg2	800D96C0	UiCmd_PlayTallyMusic	800D97F0	UiCmd_PlayTallyMusic	same	1.000	16	16	asm/us/nonmatchings/src/seg2/ui_commands/UiCmd_PlayTallyMusic.s
@@ -3372,13 +3372,13 @@ seg2	800DA808	_._10HeadlineDb	800DA938	_._10HeadlineDb	same	1.000	11	11	asm/us/n
 seg2	800DA834	__10HeadlineDb	800DA964	__10HeadlineDb	same	1.000	20	20	asm/us/nonmatchings/src/seg2/headline_db/__10HeadlineDb.s
 seg2	800DA890	draw__8RoundHud	800DA9C0	draw__8RoundHud	imm	1.000	221	221	asm/us/nonmatchings/src/seg2/ui_manager/draw__12Unk_800DC554.s
 seg2	800DAC04	updateTimeWarning__8RoundHud	800DAD34	updateTimeWarning__8RoundHud	same	1.000	51	51	asm/us/nonmatchings/src/seg2/ui_manager/updateTimeWarning__12Unk_800DC554.s
-seg2	800DACD0	drawTime__8RoundHudP12TextRendererP12Unk_800C3A18	800DAE00	drawTime__8RoundHudP12TextRendererP12Unk_800C3A18	same	1.000	126	126	asm/us/nonmatchings/src/seg2/ui_manager/drawTime__12Unk_800DC554P12Unk_801158A8P12Unk_800C3A18.s
+seg2	800DACD0	drawTime__8RoundHudP12TextRendererP10RoundClockP15ObjectNameTable	800DAE00	drawTime__8RoundHudP12TextRendererP10RoundClockP15ObjectNameTable	same	1.000	126	126	asm/us/nonmatchings/src/seg2/ui_manager/drawTime__12Unk_800DC554P12Unk_801158A8P12Unk_800C3A18.s
 seg2	800DAEC8	drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable	800DAFF8	drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable	same	1.000	89	89	asm/us/nonmatchings/src/seg2/ui_manager/drawCrashQuip__12Unk_800DC554P12Unk_801158A8P12Unk_800CC5A0.s
 seg2	800DB02C	drawScore__8RoundHudP12TextRendererP15ObjectNameTable	800DB15C	drawScore__8RoundHudP12TextRendererP15ObjectNameTable	same	1.000	429	429	asm/us/nonmatchings/src/seg2/ui_manager/drawScore__12Unk_800DC554P12Unk_801158A8P12Unk_800CC5A0.s
 seg2	800DB6E0	drawPapers__8RoundHudP12TextRendererP15ObjectNameTable	800DB810	drawPapers__8RoundHudP12TextRendererP15ObjectNameTable	same	1.000	103	103	asm/us/nonmatchings/src/seg2/ui_manager/drawPapers__12Unk_800DC554P12Unk_801158A8P12Unk_800CC5A0.s
 seg2	800DB87C	drawPowerUp__8RoundHudP15ObjectNameTable	800DB9AC	drawPowerUp__8RoundHudP15ObjectNameTable	same	1.000	276	276	asm/us/nonmatchings/src/seg2/ui_manager/drawPowerUp__12Unk_800DC554P12Unk_800CC5A0.s
 seg2	800DBCCC	drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager	800DBDFC	drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager	same	1.000	84	84	asm/us/nonmatchings/src/seg2/ui_manager/drawBonusIcons__12Unk_800DC554P12Unk_800CC5A0P12Unk_800B6950.s
-seg2	800DBE1C	setBar__8RoundHudScScPCc	800DBF4C	setBar__8RoundHudScScPCc	same	1.000	109	109	asm/us/nonmatchings/src/seg2/ui_manager/setBar__12Unk_800DC554ScScPCc.s
+seg2	800DBE1C	setBar__8RoundHudUlUlPCc	800DBF4C	setBar__8RoundHudUlUlPCc	same	1.000	109	109	asm/us/nonmatchings/src/seg2/ui_manager/setBar__12Unk_800DC554ScScPCc.s
 seg2	800DBFD0	flashHighlight__8RoundHud	800DC100	flashHighlight__8RoundHud	same	1.000	3	3	asm/us/nonmatchings/src/seg2/ui_manager/flashHighlight__12Unk_800DC554.s
 seg2	800DBFDC	resetBar__8RoundHudPCc	800DC10C	resetBar__8RoundHudPCc	same	1.000	18	18	asm/us/nonmatchings/src/seg2/ui_manager/resetBar__8RoundHudPCc.s
 seg2	800DC024	drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	800DC154	drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	same	1.000	79	79	asm/us/nonmatchings/src/seg2/ui_manager/drawCountdown__12Unk_800DC554P12Unk_801158A8P12Unk_800CC5A0P12Unk_800B6950.s
@@ -3409,7 +3409,7 @@ seg2	800DD6BC	update__9UiManagerl	800DD864	update__9UiManagerl	imm	1.000	64	64	a
 seg2	800DD7BC	findResult__9UiManagerP9UiElement	800DD964	findResult__9UiManagerP9UiElement	same	1.000	71	71	asm/us/nonmatchings/src/seg2/ui_manager/findResult__12Unk_800B6950P12Unk_800B7570.s
 seg2	800DD8D8	handleAction__9UiManagerUl	800DDA80	handleAction__9UiManagerUl	changed	0.974	243	252	asm/us/nonmatchings/src/seg2/ui_manager/handleAction__12Unk_800B6950Ul.s
 seg2	800DDCA4	enterScreen__9UiManagerP9UiElement	800DDE70	enterScreen__9UiManagerP9UiElement	same	1.000	89	89	asm/us/nonmatchings/src/seg2/ui_manager/enterScreen__12Unk_800B6950P12Unk_800B7570.s
-seg2	800DDE08	placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff	800DDFD4	placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff	same	1.000	98	98	asm/us/nonmatchings/src/seg2/ui_manager/placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff.s
+seg2	800DDE08	placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f	800DDFD4	placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f	same	1.000	98	98	asm/us/nonmatchings/src/seg2/ui_manager/placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff.s
 seg2	800DDF90	showLevelSelect__9UiManager	800DE15C	showLevelSelect__9UiManager	same	1.000	283	283	asm/us/nonmatchings/src/seg2/ui_manager/showLevelSelect__12Unk_800B6950.s
 seg2	800DE3FC	setTrickScore__9UiManagerPCc	800DE5C8	setTrickScore__9UiManagerPCc	imm	1.000	39	39	asm/us/nonmatchings/src/seg2/ui_manager/setTrickScore__12Unk_800B6950PCc.s
 seg2	800DE498	setTrickPoints__9UiManagerPCc	800DE664	setTrickPoints__9UiManagerPCc	imm	1.000	23	23	asm/us/nonmatchings/src/seg2/ui_manager/setTrickPoints__12Unk_800B6950PCc.s

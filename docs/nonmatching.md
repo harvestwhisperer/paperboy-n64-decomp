@@ -26,3 +26,8 @@ Every draft has a row in `research/nonmatching/tiers.csv` (`function,tu,tier,dif
 
 Phase 10 (matching) drives the tiers down; a tier-1 or tier-2 function is behaviourally the same
 as the ROM, a tier-3 one may not be.
+
+`tools/nm_rank.py` measures them: it compiles every draft, aligns it with the ROM and lists the
+instructions that differ, the same with register numbers ignored, and the callees, globals and
+literals only one side has (`-d FUNC` prints the aligned diff). A draft whose references differ may
+behave differently from the ROM whatever its tier says.

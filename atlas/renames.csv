@@ -10446,3 +10446,7 @@ date,old,new,reason
 2026-12-09,readNormalVertices__8N64ModelP13GolFileParser,readLitVertices__8N64ModelP13GolFileParser,GDB LitVertices (0x29)
 2026-12-09,readNormalVertices__12GolModelBaseP13GolFileParser,readLitVertices__12GolModelBaseP13GolFileParser,GDB LitVertices (0x29)
 2026-12-09,func_800CDE04,getTimeLimit__9LevelInfo,returns LevelInfo::timeLimit (UDB TimeLimit; RoundClock::reset)
+2026-12-18,setBar__8RoundHudScScPCc,setBar__8RoundHudUlUlPCc,"parameter types: the ROM's code (no sign extension, unsigned divide; a struct spilled to its home slots)"
+2026-12-18,placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f,"parameter types: the ROM's code (no sign extension, unsigned divide; a struct spilled to its home slots)"
+2026-12-18,UiCmd_ResetIdleTimer,resetIdleTimer__17UiCommandRegistry,called with gUiCommandRegistry as its (unused) this (handleAction__9UiManagerUl)
+2026-12-18,drawTime__8RoundHudP12TextRendererP12Unk_800C3A18,drawTime__8RoundHudP12TextRendererP10RoundClockP15ObjectNameTable,draw__8RoundHud passes the round clock and the name table (unused)

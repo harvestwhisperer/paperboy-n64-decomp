@@ -26,6 +26,7 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 | `enter__13FrontEndState` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `front_end_state`) |
 | `enter__12MemCardState` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `gPakSaveMenu->isPal__11PakSaveMenu()` is 0, `us` when it is not (`memcard_state`) |
 | `usePaperActions__9UiManager`, `usePreGameActions__9UiManager`, `usePakCheckActions__9UiManager`, `useCinemaActions__9UiManager`, `useLevelActions__9UiManager`, `useFrontEndActions__9UiManager` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `ui_manager.h`); `pal` has two more codes |
+| `draw__9UiManager`, `handleAction__9UiManagerUl` | `pal` draws "INSERT CONTROLLER%CPAK NOW" in the front end while `UiManager::unk12C` is set; selecting and going back clear it |
 | `init__11PakSaveMenu` | the header game code `'NYPE'` → `'NYPP'`, an argument of a virtual call (Controller Pak access?) |
 
 The other `imm` pairs differ only in `%lo` offsets of globals splat did not symbolize (they move

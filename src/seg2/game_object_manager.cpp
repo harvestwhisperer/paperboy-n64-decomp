@@ -358,7 +358,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {  // 
             so->odb = odb;
             if (odb != NULL) {
                 rec->desc->partCount = odb->count;
-                rec->desc->parts = (char(*)[0x30])odb->records;
+                rec->desc->parts = odb->records;
             }
         }
         if (unk4D4 != 0) {

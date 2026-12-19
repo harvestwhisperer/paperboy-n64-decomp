@@ -802,8 +802,7 @@ void ByteSet::clear() {
 }
 
 // Whether `v` is in the set.
-#ifdef NON_MATCHING
-s32 ByteSet::contains(s32 v) {  // differs: the search loop's layout
+s32 ByteSet::contains(s32 v) {
     for (s32 i = 0; i < count; i++) {
         if (items[i] == v) {
             return TRUE;
@@ -811,13 +810,9 @@ s32 ByteSet::contains(s32 v) {  // differs: the search loop's layout
     }
     return FALSE;
 }
-#else
-INCLUDE_ASM("src/seg2/route", contains__7ByteSetl);
-#endif
 
 // The index of `v` (count if absent).
-#ifdef NON_MATCHING
-s32 ByteSet::indexOf(s32 v) {  // differs: the search loop's layout
+s32 ByteSet::indexOf(s32 v) {
     s32 i;
     for (i = 0; i < count; i++) {
         if (items[i] == v) {
@@ -826,9 +821,6 @@ s32 ByteSet::indexOf(s32 v) {  // differs: the search loop's layout
     }
     return i;
 }
-#else
-INCLUDE_ASM("src/seg2/route", indexOf__7ByteSetl);
-#endif
 
 void ByteSet::setAt(s8 v, s8 i) {
     items[i] = v;

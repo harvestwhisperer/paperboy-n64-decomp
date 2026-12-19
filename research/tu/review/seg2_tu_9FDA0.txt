@@ -47,7 +47,7 @@ no | UiCmd_LeaveSoundMenu | 800D949C | 0x6C | - | - | tbl:gUiCommandHandlers | -
 no | UiCmd_SetSfxVolume | 800D9508 | 0x64 | - | - | tbl:gUiCommandHandlers | - | sfx_player game_settings | 0 | -; shared 3 | - | -
 no | UiCmd_CountdownToDemo | 800D956C | 0xC0 | - | - | tbl:gUiCommandHandlers cinema_state:1 | - | libc route_map name_utils | 1: LV1 | -; shared 3 | - | -
 no | UiCmd_ResetAttract | 800D962C | 0x2C | - | - | tbl:gUiCommandHandlers cinema_state:1 front_end_state:1 | - | - | 0 | -; shared 1 | - | -
-no | UiCmd_ResetIdleTimer | 800D9658 | 0x14 | - | - | ui_manager:1 | - | - | 0 | -; shared 1 | - | -
+no | resetIdleTimer__17UiCommandRegistry | 800D9658 | 0x14 | - | - | ui_manager:1 | - | - | 0 | -; shared 1 | - | -
 no | func_800D966C | 800D966C | 0x14 | - | - | tbl:gUiCommandHandlers | - | - | 0 | -; shared 1 | - | -
 ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayCreditsMusic | 800D9680 | 0x40 | - | - | tbl:gUiCommandHandlers | - | music_player | 0 | -; shared 2 | - | -
 ro-no ro:order da:shared gUiCommandHandlers | UiCmd_PlayTallyMusic | 800D96C0 | 0x40 | - | - | tbl:gUiCommandHandlers | - | music_player | 0 | -; shared 2 | - | -

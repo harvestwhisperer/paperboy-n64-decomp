@@ -529,7 +529,8 @@ src/seg2/headline_list,game,A1D70-A246C,A1EA0-A259C,split,pad
 pad/seg2_800DA08C,pad,A246C-A2470,A259C-A25A0,split,linker padding: junk bytes
 src/seg2/headline_db,game,A2470-A2C64,A25A0-A2D94,split,pad
 pad/seg2_800DA884,pad,A2C64-A2C70,A2D94-A2DA0,split,linker padding: junk bytes
-src/seg2/ui_manager,game,A2C70-A80A4,A2DA0-A8288,split,pad
+src/seg2/round_hud,game,A2C70-A49A0,A2DA0-A4AD0,split,strings
+src/seg2/ui_manager,game,A49A0-A80A4,A4AD0-A8288,split,strings
 pad/seg2_800DFCC4,pad,A80A4-A80B0,A8288-A8290,split,linker padding: junk bytes
 src/seg2/route_map,game,A80B0-AC36C,A8290-AC54C,split,pad
 pad/seg2_800E3F8C,pad,AC36C-AC370,AC54C-AC550,split,linker padding: junk bytes
@@ -1022,3 +1023,4 @@ pad/seg3_8012CB24,pad,,,split,linker padding after tu_10A650's .rodata
 pad/seg2_800BA888,pad,,,split,linker padding after player's .rodata
 pad/seg2_800B40D8,pad,,,split,linker padding after obb_loader's .rodata
 pad/main_800864A8,pad,,,split,linker padding after n64_app's .bss
+pad/seg2_800B60BC,pad,,,split,linker padding after ui_commands's .rodata

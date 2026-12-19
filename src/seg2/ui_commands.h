@@ -21,7 +21,6 @@ void UiCmd_LoadGame(s32);
 void HighScore_AddName(HighScoreEntry* table, const char* name);
 int HighScore_Compare(const void* a, const void* b);
 void UiCmd_SetMusicVolume(u8 volume);
-void UiCmd_ResetIdleTimer(s32);
 void func_800D966C(s32);
 void UiCmd_PlayCreditsMusic(s32);
 void UiCmd_PlayTallyMusic(s32);

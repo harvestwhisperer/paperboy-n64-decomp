@@ -837,3 +837,18 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `case 1: if (!(w <= 1.0f)) goto centred; case 0: ...; default: centred: ...` (`drawChar`).
 - A character passed unextended (`lbu`, no `sll/sra`) goes to a plain `char` parameter (unsigned
   here: `-D__CHAR_UNSIGNED__`), not `s8` (`getAdvance__12TextRendererc`).
+- A string that appears twice in one TU's `.rodata` is two TUs (identical literals share a label),
+  unless one copy is written differently (`"%d\0"`): `round_hud`/`ui_manager`.
+- A result copied into `$v0` before its test (`addu $v0, $s0; beqz $v0`) after an inlined function is
+  one variable assigned from both calls of that function (`playable`, `showLevelSelect__9UiManager`).
+- `$a3` stored to its home slot and the floats after it read back from the caller's frame: a `Vec3f`
+  passed by value, not three `f32`s (`placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f`).
+- `if (flag == TRUE)` lets cse use the flag's register for later 1s (`draw__8RoundHud`).
+- `x >>= 4; x = 0x100 - x;` in steps keeps one register; the single expression takes a temporary
+  (`drawTime__8RoundHudP12TextRendererP10RoundClockP15ObjectNameTable`).
+- `i = field; field = i + 1; switch (i)` with a `u32` gives `lw $v1; addiu $v0, $v1, 1`; `switch
+  (field++)` adds a move (`updateIntro__9UiManagerUl`).
+- `s8 now = value;` before `field = now; if (now != last)` gives the ROM's copy of an `s32`
+  (`drawPowerUp__8RoundHudP15ObjectNameTable`).
+- Include `ultra_gu.h` right after `common.h`: further down in `sound_source` and `player` (both drafts)
+  the calls came out as `sqrtf__Ff`, which nothing defines (cause not traced).

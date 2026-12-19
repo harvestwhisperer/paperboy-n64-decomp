@@ -52,7 +52,7 @@ void ObjectDesc::mark() {
         ObjectDescDb* db = gObjectDescDb;
         marked = 1;
         for (; i < partCount; i++) {
-            ObjectDesc* d = db->find(parts[i]);
+            ObjectDesc* d = db->find(parts[i].name);
             d->mark();
         }
     }
@@ -120,7 +120,7 @@ void ObjectDesc::allocParts(s32 count) {
     }
     partCount = count;
     if (count != 0) {
-        parts = new char[count][0x30];
+        parts = new OdbRecord[count];
     }
 }
 

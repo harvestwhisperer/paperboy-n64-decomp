@@ -1,6 +1,6 @@
 #include "common.h"
-#include "types/audio.h"
 #include "ultra_gu.h"
+#include "types/audio.h"
 
 static inline f32 dot(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;

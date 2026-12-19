@@ -42,6 +42,7 @@ class UiCommandRegistry {
     UiCommand* find(const char* name, s32 kind);
     u8 nextSlot();
     void clearFlag();
+    void resetIdleTimer();
     ~UiCommandRegistry();
     UiCommandRegistry();
 };

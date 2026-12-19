@@ -595,7 +595,7 @@ static const Vec3f sCoinIconOffset = { 0.0f, 20.0f, 0.0f };
 // Handles a contact between a and b: records both as the grid's stand-ins, works out the
 // share of the push from their masses (vfunc29) and pushability, lets a bouncing object
 // rebound, sends the hit messages (EV_Bump..EV_Smash) through the dispatcher once per pair every
-// 333 ticks, scores a delivery icon ("GIcon"), and separates them.
+// 333 ticks, scores a delivery icon ("GIcoin"), and separates them.
 void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3f* normal, Vec3f* point) {  // differs: draft: branch layout of the hit messages; flag bits 16 tested with lhu; player and description fields read raw
     ClearedVec3 diff;
     f32 ma;
@@ -686,7 +686,7 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 if ((scorer->flags >> 5) & 1) {
                     ClearedVec3 v;
                     Vec3f offset = sCoinIconOffset;
-                    scorer->shoot(&offset, &v, "GIcon");
+                    scorer->shoot(&offset, &v, "GIcoin");
                     ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit((s32)scorer, NULL, -1);
                     ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit((s32)scorer, NULL, -1);
                     gPlayer->playSound(S_COIN);

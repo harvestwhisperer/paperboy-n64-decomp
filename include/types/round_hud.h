@@ -7,7 +7,7 @@ class GameObject;
 class UiManager;
 class ObjectNameTable;
 class TextRenderer;
-struct Unk_800C3A18;
+class RoundClock;
 
 // ui_manager: the round's HUD (constructor __8RoundHud, one instance gRoundHud), owned by the
 // screen manager (UiManager::hud): score, time, papers, power-ups, the medal and the
@@ -44,13 +44,13 @@ class RoundHud {
 
     void draw();
     void updateTimeWarning();
-    void drawTime(TextRenderer* font, Unk_800C3A18* round);
+    void drawTime(TextRenderer* font, RoundClock* clock, ObjectNameTable* names);
     void drawCrashQuip(TextRenderer* font, ObjectNameTable* names);
     void drawScore(TextRenderer* font, ObjectNameTable* names);
     void drawPapers(TextRenderer* font, ObjectNameTable* names);
     void drawPowerUp(ObjectNameTable* names);
     void drawBonusIcons(ObjectNameTable* names, UiManager* ui);
-    void setBar(s8 value, s8 max, const char* name);
+    void setBar(u32 value, u32 max, const char* name);
     void flashHighlight();
     void resetBar(const char* name);
     void formatTally(u8 n, char* out);

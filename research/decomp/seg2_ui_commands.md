@@ -54,7 +54,7 @@
 | `UiCmd_LeaveSoundMenu` | stops the slider and the sounds, back to the screen's `unk150` | matching |
 | `UiCmd_SetSfxVolume` | effects volume, sound 0x105 | matching |
 | `UiCmd_CountdownToDemo` | idle countdown; at 0 the attract demo on the second level ("LV1") | NON_MATCHING tier 3 |
-| `UiCmd_ResetAttract`, `UiCmd_ResetIdleTimer`, `func_800D966C` | GameSubContext timers/flags | matching |
+| `UiCmd_ResetAttract`, `resetIdleTimer__17UiCommandRegistry`, `func_800D966C` | GameSubContext timers/flags | matching |
 | `UiCmd_PlayCreditsMusic`, `UiCmd_PlayTallyMusic`, `UiCmd_PlayMainUiMusic` | play music track 0x1E/0x1D/0x1C | matching |
 | `UiCmd_ShowPakDelete`, `UiCmd_PakDelete`, `UiCmd_PakAbortDelete` | controller_pak_menu actions on "MCB0" (the TU's first literal, through the inline `pakMenu`) | matching |
 | `func_800D9770` | UI result 0x2F | matching |

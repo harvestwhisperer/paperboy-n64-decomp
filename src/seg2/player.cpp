@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ultra_gu.h"
 #include "types/route.h"
 #include "types/object_behavior.h"
 #include "types/object_desc_db.h"
@@ -55,7 +56,6 @@
 #include "types/gol_oriented_entity.h"
 #include "types/camera_rig.h"
 #include "types/app.h"
-#include "ultra_gu.h"
 #include "types/render/gol_render_device.h"
 #include "types/route.h"
 #include "ids/sounds.h"

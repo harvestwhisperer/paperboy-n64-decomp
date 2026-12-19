@@ -71,8 +71,7 @@ void CameraDriver::setBlendRate(f32 value) {
     unk1D8 = value;
 }
 
-#ifdef NON_MATCHING
-f32 CameraDriver::getFarPoint(Vec3f* out) {  // differs: float register allocation
+f32 CameraDriver::getFarPoint(Vec3f* out) {
     Vec3f p;
     Vec3f dir;
     Vec3f up;
@@ -86,9 +85,6 @@ f32 CameraDriver::getFarPoint(Vec3f* out) {  // differs: float register allocati
     Vec3f_add(out, &p, &d);
     return k;
 }
-#else
-INCLUDE_ASM("src/seg2/camera_driver", getFarPoint__12CameraDriverP5Vec3f);
-#endif
 
 #ifdef NON_MATCHING
 void CameraDriver::setViewAngle(f32 angle) {  // differs: float register allocation

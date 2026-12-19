@@ -7,6 +7,7 @@
 #include "common.h"
 #include "types/vector.h"
 
+struct OdbRecord;
 class GolModelBase;
 class GolModelEntity;
 class GolModelMaterialTable;
@@ -66,7 +67,7 @@ struct ObjectDesc {
     /* 0xAC */ GameObject* tail;
     /* 0xB0 */ GameObject* cur;
     /* 0xB4 */ u32 index;    // in the database
-    /* 0xB8 */ char (*parts)[0x30];
+    /* 0xB8 */ OdbRecord* parts;
 
     ObjectDesc();
     ~ObjectDesc();

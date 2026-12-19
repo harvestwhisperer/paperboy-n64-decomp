@@ -78,8 +78,6 @@ isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,
 stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
 stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
 stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-attachListener__9SfxPlayer,src/main/sfx_player,2,GameMusic::vfunc11 (W6) is declared without the listener argument
-startup__9SfxPlayer,src/main/sfx_player,3,draft: the voice array new (cookie) written by hand
 destroyCamera__11N64PlatformP9N64Camera,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
 destroySkeleton__11N64PlatformP11N64Skeleton,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
 createSkeleton__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
@@ -138,7 +136,6 @@ Obb_Intersect,src/seg2/world_object,3,unverified draft of the OBB separating-axi
 update__13SoundFrontEndl,src/main/sound_front_end,1,this and arg in s0/s1 swapped
 freeAll__11ScriptCache,src/seg2/script_cache,1,head loaded into a0 then copied; calls _._14CompiledScript (_._14CompiledScript)
 remove__16ObjectRecordListP12ObjectRecord,src/seg2/object_record_list,1,matches; delete calls _._12ObjectRecord (still _._12ObjectRecord)
-removeAll__16ObjectRecordList,src/seg2/object_record_list,1,matches; delete calls _._12ObjectRecord (still _._12ObjectRecord)
 releaseObb__17GameObjectManagerP14ObjectBehavior,src/seg2/game_object_manager,1,path arguments set in the other order; delete calls _._14ObjectBehavior (still _._14ObjectBehavior)
 followGround__14WorldCollisionP11GroundProbe,src/seg2/world_collision,2,saved registers shifted by one; frame 8 bytes larger
 rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1,src/seg2/world_collision,1,the copy of tri is scheduled after the call setup
@@ -220,8 +217,6 @@ loadSubscriptions__5RouteP14LevelSlotFlags,src/seg2/route,2,the load loop's poin
 statsFromSave__5RoutelP14LevelSlotFlags,src/seg2/route,1,the order of the counters' stores
 load__5RoutePCc,src/seg2/route,2,the path buffer's initialisation
 __5Route,src/seg2/route,1,the houses' construction loop and the stores around it
-contains__7ByteSetl,src/seg2/route,2,the search loop's layout
-indexOf__7ByteSetl,src/seg2/route,2,the search loop's layout
 alloc__7ByteSetl,src/seg2/route,1,the count's store and the size's mask
 endRound__10RoundClock,src/seg2/round_clock,1,the subtraction is scheduled before the getThreshold__5Routel call
 updateFrameRate__10RoundClock,src/seg2/round_clock,1,the table address is loaded earlier
@@ -267,9 +262,6 @@ hasRoomForSave__11PakSaveMenuP13PakFileSystem,src/seg2/pak_save_menu,1,the prolo
 readSave__11PakSaveMenuPl,src/seg2/pak_save_menu,2,the save image copy is a word loop in the ROM
 isPakReady__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's return paths
 init__11PakSaveMenu,src/seg2/pak_save_menu,1,"matches; constructs GamePakManager, whose local vtable copy waits for the TU's other users"
-offsetSubText__8RoundHud,src/seg2/ui_manager,1,the else value is loaded before the test instead of in its own branch
-getTimeValue__9UiManager,src/seg2/ui_manager,1,"matches; its ""TIME"" is updateIntro__9UiManagerUl's literal, which asm keeps"
-setTimeValue__9UiManagerl,src/seg2/ui_manager,1,"matches; its ""TIME"" is updateIntro__9UiManagerUl's literal, which asm keeps"
 render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
 playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)
 render__9UiCaption,src/seg2/ui_caption,2,the ROM reads the scale byte twice through two copies of the style pointer
@@ -294,7 +286,6 @@ setMap__12InputHandlerlPUsT2,src/seg2/input_handler,2,ROM computes i*8+this and 
 writeButtonMap__12InputHandlerP10InputEventUs,src/seg2/input_handler,1,addu operand order (ROM map + offset)
 readButtonMap__12InputHandlerP10InputEvent,src/seg2/input_handler,1,addu operand order (ROM map + offset)
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
-getFarPoint__12CameraDriverP5Vec3f,src/seg2/camera_driver,1,float register allocation
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
 init__11InputRouter,src/seg2/input_router,2,port loop counter/offset registers; flags set through a computed address (offset + this)
@@ -338,7 +329,6 @@ draw__12TextRendererPCcPvfff,src/seg2/text_renderer,3,unverified draft (0x11C vs
 drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,src/seg2/text_renderer,2,register allocation and the loop's length copy (0xBC vs 0xC0)
 getAdvance__12TextRendererc,src/seg2/text_renderer,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
-findElements__8RoundHud,src/seg2/ui_manager,1,"matches; its names are the literals at the head of .rodata (a header inline's), which asm keeps there"
 _._17GameObjectManager,src/seg2/game_object_manager,1,"matches, but as the key function it makes the compiler emit the vtable and an out-of-line index() the ROM lacks"
 release__14ScriptedObject,src/seg2/scripted_object,2,the actions loop shape
 sendNear__14ScriptedObject,src/seg2/scripted_object,3,the message temporaries' layout
@@ -448,7 +438,6 @@ UiCmd_NextLevelN,src/seg2/ui_commands,3,"draft: the search loop is laid out diff
 UiCmd_PrevLevelN,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x104 vs 0xF4)"
 UiCmd_OpenSoundMenu,src/seg2/ui_commands,2,"registers and load order; ""SND""/""SDSW"" are literals of earlier helpers in the ROM"
 UiCmd_ShowControls,src/seg2/ui_commands,3,"draft: the layout switch and loop differ (0x198 vs 0x1A0)"
-UiCmd_OpenLevelEntry,src/seg2/ui_commands,2,"the name table is kept in another register; one instruction fewer"
 UiCmd_FillAngleSliders,src/seg2/ui_commands,2,"the settings pointer is loaded later; registers"
 UiCmd_SelectSnd,src/seg2/ui_commands,1,"matches; ""SND"" is a literal OpenSoundMenu (asm) uses first"
 UiCmd_SaveGame,src/seg2/ui_commands,2,"the mode tests branch the other way; the ROM keeps the menu in a1"
@@ -475,24 +464,10 @@ render__14UiRoundResults,src/seg3/ui_round_results,3,"draft: the ROM inlines dra
 advance__14UiRoundResultsl,src/seg3/ui_round_results,3,"draft: the ROM inlines animateMedal (0xFC vs 0x17C)"
 animateMedal__14UiRoundResultsl,src/seg3/ui_round_results,1,"matches; ""SBBE""/""SBSR""/""SBGD"" are drawLevelResults's literals (parked)"
 drawPoints__14UiRoundResults,src/seg3/ui_round_results,1,"matches; ""DUMY"" and ""You got %d points"" are literals of earlier parked functions"
-drawCameraMode__8RoundHud,src/seg2/ui_manager,1,"matches; ""CAMERA CONTROL MODE"" is a literal of draw__8RoundHud (asm), which uses it first"
-draw__8RoundHud,src/seg2/ui_manager,3,"draft: register allocation throughout; the trick texts' arguments differ (0x37C vs 0x374)"
-updateTimeWarning__8RoundHud,src/seg2/ui_manager,3,"draft: the sound choice is laid out differently (0xB0 vs 0xCC)"
-drawTime__8RoundHudP12TextRendererP12Unk_800C3A18,src/seg2/ui_manager,3,"draft: the scale and colour logic differ (0x1C4 vs 0x1F8)"
-drawCrashQuip__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/ui_manager,2,"the subscriber count is loaded before the score in ours"
-drawScore__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/ui_manager,3,"draft: the medal and grade switches differ (0x660 vs 0x6B4)"
-drawPapers__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/ui_manager,2,"the icon position and the blink counter are scheduled differently"
-drawPowerUp__8RoundHudP15ObjectNameTable,src/seg2/ui_manager,3,"draft: register allocation throughout (0x458 vs 0x450)"
-drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager,src/seg2/ui_manager,1,"two lui in the other order"
-setBar__8RoundHudScScPCc,src/seg2/ui_manager,3,"draft: the palette fill loop differs (0x1C0 vs 0x1B4)"
-drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager,src/seg2/ui_manager,3,"draft: the three draws are not merged as in the ROM"
-draw__9UiManager,src/seg2/ui_manager,1,"gCameraRig and gUiManager load in the other order"
-buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,3,"draft: the factory switch and the part loop differ (0x44C vs 0x46C)"
-updateResult__9UiManager,src/seg2/ui_manager,3,"draft: the attract tests are laid out differently"
-updateIntro__9UiManagerUl,src/seg2/ui_manager,3,"draft: register allocation throughout"
-handleAction__9UiManagerUl,src/seg2/ui_manager,3,"draft: the focus moves are shared in the ROM"
-placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,src/seg2/ui_manager,3,"draft: the matrix product is scheduled differently (0x19C vs 0x188)"
-showLevelSelect__9UiManager,src/seg2/ui_manager,3,"draft: the ROM inlines more of the level tests (0x33C vs 0x46C)"
+draw__8RoundHud,src/seg2/round_hud,1,"$f0/$f2 swapped in the y of the first ""SUB"" draw"
+drawScore__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/round_hud,1,$s6/$s7 (the level's kind and info) swapped
+buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,1,$s1/$s3 (the script's base name and the directory stack) swapped
+showLevelSelect__9UiManager,src/seg2/ui_manager,1,saved registers numbered differently
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
 setup__11TrailEffectlP10GameObjectP12EffectRecord,src/seg2/trail_effect,2,the record pointer is not copied for the material-set load; the 5.0f load is hoisted above the 1.0f one (pool order differs)

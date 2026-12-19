@@ -43,7 +43,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D9508	UiCmd_SetSfxVolume	100	0	0	order	shared gUiCommandHandlers	0	1		no
 800D956C	UiCmd_CountdownToDemo	192	0	0	order	shared gUiCommandHandlers	1	1		no
 800D962C	UiCmd_ResetAttract	44	0	0	order	shared gUiCommandHandlers	0	1		no
-800D9658	UiCmd_ResetIdleTimer	20	0	0	order	shared gUiCommandHandlers	0	0		no
+800D9658	resetIdleTimer__17UiCommandRegistry	20	0	0	order	shared gUiCommandHandlers	0	0		no
 800D966C	func_800D966C	20	0	0	order	shared gUiCommandHandlers	0	1		no
 800D9680	UiCmd_PlayCreditsMusic	64	1	1	order	shared gUiCommandHandlers	0	1		ro-no
 800D96C0	UiCmd_PlayTallyMusic	64	1	1	order	shared gUiCommandHandlers	0	1		ro-no

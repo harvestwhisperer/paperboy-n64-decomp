@@ -621,20 +621,14 @@ void UiCmd_ToggleCheatList() {
     }
 }
 
-#ifdef NON_MATCHING
-// differs: the name table is kept in another register; one instruction fewer
-// Moves the focus to the level entry "LE<n>E" of the list "LBX1"'s selection.
+// Moves the focus to the level entry "LE<n>" of the list "LBX1"'s selection.
 void UiCmd_OpenLevelEntry() {
-    char name[16];
+    char name[8];
     ObjectNameTable* names = gObjectNameTable;
-    sprintf(name, "LE%dE", ((UiScrollList*)names->find("LBX1"))->selected + 1);
-    gUiManager->moveFocus((UiElement*)names->find(name));
+    sprintf(name, "LE%d", ((UiScrollList*)names->find("LBX1"))->selected + 1);
+    UiManager* ui = gUiManager;
+    ui->moveFocus((UiElement*)names->find(name));
 }
-#else
-INCLUDE_ASM("src/seg2/ui_commands", UiCmd_OpenLevelEntry);
-#endif
-
-INCLUDE_RODATA("src/seg2/ui_commands", D_800B60B4);
 
 // Returns from the Controller Pak screens to the screen pak_save_menu was opened from.
 void UiCmd_ShowPakScreen() {
@@ -913,7 +907,7 @@ void UiCmd_ResetAttract(s32) {
     sub->unk164 = 0;
 }
 
-void UiCmd_ResetIdleTimer(s32) {
+void UiCommandRegistry::resetIdleTimer() {
     gGameSubContext->unk5BC = 30000;
 }
 
@@ -1011,3 +1005,10 @@ UiCommandRegistry::~UiCommandRegistry() {
 UiCommandRegistry::UiCommandRegistry() : count(0) {
     gUiCommandRegistry = this;
 }
+
+// The linker filled the rest of the word after the TU's last literal ("LE%d") with junk.
+#if defined(VERSION_PAL)
+RODATA_JUNK("0x00, 0x00, 0x00");
+#else
+RODATA_JUNK("0x45, 0x00, 0x00");
+#endif
