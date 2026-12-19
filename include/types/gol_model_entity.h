@@ -1,9 +1,6 @@
 #ifndef GOL_MODEL_ENTITY_H
 #define GOL_MODEL_ENTITY_H
 
-// The vtable is still asm (INCLUDE_RODATA in gol_model_entity): this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/gol_oriented_entity.h"
 #include "types/gol_model_base.h"

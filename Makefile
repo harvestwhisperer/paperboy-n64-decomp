@@ -75,8 +75,10 @@ O3_SRCS := \
     src/main/gol_file_source.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_img_file.cpp \
+    src/main/gol_model_entity.cpp \
     src/main/gol_name_table.cpp \
     src/main/gol_surface.cpp \
+    src/main/input_device.cpp \
     src/main/input_event_queue.cpp \
     src/main/mus_audio_driver.cpp \
     src/main/mus_sound_voice.cpp \

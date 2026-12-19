@@ -791,7 +791,7 @@ segments:
       - [0x76D64, databin, pad/main_80076164]
       - [0x76D70, .data, src/main/input_event_queue]
       - [0x76D74, databin, pad/main_80076174]
-      - [0x76D80, data, src/main/input_device]
+      - [0x76D80, .data, src/main/input_device]
       - [0x76F80, .data, src/main/string_hash_table]
       - [0x76F84, databin, pad/main_80076384]
       - [0x76F90, .data, src/main/gol_stream]
