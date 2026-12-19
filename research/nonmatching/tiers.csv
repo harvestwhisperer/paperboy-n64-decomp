@@ -76,17 +76,7 @@ freeAll__11ScriptCache,src/seg2/script_cache,1,head loaded into a0 then copied; 
 followGround__14WorldCollisionP11GroundProbe,src/seg2/world_collision,2,saved registers shifted by one; frame 8 bytes larger
 rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1,src/seg2/world_collision,1,the copy of tri is scheduled after the call setup
 liftToGround__14WorldCollisionP5Vec3f,src/seg2/world_collision,2,z + 4 / z - 96 computed before the memset of the temporaries
-collideNeighbors__13CollisionBandP10GameObject,src/seg2/collision_grid,2,saved registers and loop layout differ
-findTouching__13CollisionBandP5Vec3ffP10GameObject,src/seg2/collision_grid,2,loop layout and register allocation differ
-resortObject__13CollisionBandP10GameObjectl,src/seg2/collision_grid,2,the link pointers are kept in other registers; loop layout differs
-unlink__13CollisionBandP10GameObject,src/seg2/collision_grid,1,register allocation in the first unlink
-findNearest__13CollisionBandP10GameObjectPFP10GameObject_lf,src/seg2/collision_grid,2,loop layout differs (the accept/advance loops)
-Collision_PushApart,src/seg2/collision_grid,2,scheduling of the push vectors; frame size
-Collision_Separate,src/seg2/collision_grid,2,register allocation; the copies of the positions
-Collision_SeparateSpheres,src/seg2/collision_grid,3,draft: control flow of the kind swap and the push; the player field 0x270 read raw
-handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4,src/seg2/collision_grid,3,draft: branch layout of the hit messages; flag bit 16 tested with lhu; player and description fields read raw
-updateObject__13CollisionGridP10GameObjectl,src/seg2/collision_grid,1,band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
-findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf,src/seg2/collision_grid,2,register allocation; the distance helper
+Collision_PushApart,src/seg2/collision_grid,2,the ROM keeps &va in $s2 though nothing uses it again and has 16 more bytes of frame
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
 pickNext__10HeadlineDbPcPl,src/seg2/headline_db,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch
 enterCheat__10CheatCodesPCcT1,src/seg2/cheat_codes,2,the entered-check loop adds 4 to its offset giv instead of using it as the displacement

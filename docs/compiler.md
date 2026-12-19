@@ -1210,3 +1210,16 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `o->copyPosition(&p)` (an accessor) against `p = o->pos`: the assignment leaves `&p` in a pseudo of its own that later uses share and
   loop.c hoists (`render__6Player`).
 - A `u8` local kept in memory (`sb` to the stack, `lbu` after a call) has its address taken by an inlined helper (`advance__6Playerl`).
+- A branch on a real bitfield (`return bits->onGround;` in an inline accessor) with two equal arms: after the arms are merged the branch and
+  the `andi` go, the `lw` and the `srl` stay. With `(flags >> 6) & 1` all four go. Equal arms also keep a value alive past the block
+  (`handleContact__13CollisionGrid...`: `GameObject`'s flag accessors).
+- `a || b` before a call with `return` in between flags and labels: `if (a) return; if (b) return;` leaves no label, so the arguments
+  still in `$a0`..`$a2` are not set again for the first call (`Collision_Separate`).
+- Two copies of the same statements at the ends of both arms (`next(prev)->x = obj; ...`), cross-jumped into the second, share the link
+  pointer with their arm; written once after the `if` they build it again (`resortObject__13CollisionBand...`).
+- `lw $v0; j top; addu $s1, $s0` before a top-tested loop's label and again at its bottom: the fetch is written before the loop and as the
+  body's last statement (`n = next(cur); while (1) { if (n == NULL) break; ...; cur = n; n = next(cur); }`, `findTouching__13CollisionBand...`).
+- `(i * 24 + this) + 8` for `&bands[i]` in one call and `this + (i * 24 + 8)` in the next: the first call is an inlined wrapper method
+  (`resort`, `updateObject__13CollisionGrid...`).
+- A parameter pair swapped between two saved registers of a long function by one reference: `do { f(...); } while (0)` around the last call
+  (`handleContact__13CollisionGrid...`).
