@@ -3515,6 +3515,7 @@ D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after
 gInputEventQueueHeapId,data,,80076170,80076220,,src/main/input_event_queue,global,tentative,s32 heap id for Unk_80004458 buffers
 gIdentityCodeMap,data,,80076180,80076230,,src/main/input_device,,tentative,
 gStringHashTableHeapId,data,,80076380,80076430,,src/main/string_hash_table,global,tentative,s32 heap id for Unk_80004668 (reset to -1 on free)
+D_80076384,data,,80076384,80076434,,pad/main_80076384,,auto,linker padding after string_hash_table's .data
 gGolStreamErrorMessages,data,,80076390,80076440,,src/main/gol_stream,global,tentative,error message table (GolStream::errorMessage)
 gGolStreamArchives,data,,800763F8,800764A8,,src/main/gol_stream,global,tentative,archive array (GolStream::setArchives)
 gGolStreamArchiveCount,data,,800763FC,800764AC,,src/main/gol_stream,global,tentative,archive count

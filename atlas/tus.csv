@@ -1067,3 +1067,4 @@ pad/seg2_8012900C,pad,,,split,linker padding after player's .data
 pad/main_80074124,pad,,,split,linker padding after mus_music_bank's .data
 pad/main_80074118,pad,,,split,linker padding after mus_audio_driver's .data
 pad/main_80005564,pad,,,split,linker padding after srb_reader's .rodata
+pad/main_80076384,pad,,,split,linker padding after string_hash_table's .data

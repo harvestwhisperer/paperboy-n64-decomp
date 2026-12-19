@@ -9151,7 +9151,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (483) ----
+// ---- .data (484) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9290,6 +9290,7 @@ D_80076164 = 0x80076164;
 gInputEventQueueHeapId = 0x80076170;
 gIdentityCodeMap = 0x80076180;
 gStringHashTableHeapId = 0x80076380;
+D_80076384 = 0x80076384;
 gGolStreamErrorMessages = 0x80076390;
 gGolStreamArchives = 0x800763F8;
 gGolStreamArchiveCount = 0x800763FC;

@@ -19,7 +19,6 @@ Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a ma
 Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
-getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
 loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15

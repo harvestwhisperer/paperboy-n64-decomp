@@ -1236,3 +1236,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   expression, with the same instructions (`computeForListener__11SoundSourceP13SoundListener`).
 - Which of two accumulators gets the lower saved register can hang on the order of their final uses: the stores after the loop set
   their live lengths (`update__11SoundSourceP13SoundListener`).
+- A copy in the delay slot of a `beqz $s0` whose source is `$s0` (`addu $v1, $s0`): the copy is set before the test (`e = chain; if (e !=
+  NULL)`; cse tests the original); set inside the block, reorg takes another instruction (`getStats__15StringHashTable...`).
+- A call's result copied to its saved register before the next call's arguments, and masked later (`addu $s1, $v0; ...; andi $a1, $s1,
+  0xFFFF`): the `u16` loop counter itself holds the count (`i = readInt(); ... allocate(i); while (--i != 0xFFFF)`, `SfxBank_ReadSrb`).
+- `li $v0, N` instead of the other case constants' `$a3` in a `switch` inside a loop: loop.c hoisted all constants but the last. It
+  stops when 61 - 3 * (already moved) is below the loop's instruction count (`cc1pln64 -dL`), so the count before flow is
+  readable from the ROM (`SfxRegistry_ReadSpb`: at least 50, the draft has 42).

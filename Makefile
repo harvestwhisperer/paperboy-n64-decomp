@@ -82,6 +82,7 @@ O3_SRCS := \
     src/main/n64_tiled_surface_set.cpp \
     src/main/sfx_player.cpp \
     src/main/sound_source.cpp \
+    src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/controller_pak_menu.cpp \
