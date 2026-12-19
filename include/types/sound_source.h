@@ -1,9 +1,6 @@
 #ifndef SOUND_SOURCE_H
 #define SOUND_SOURCE_H
 
-// Interface only: sound_source keeps the vtable as asm, so its functions keep their ROM order.
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/audio_driver.h"

@@ -1229,3 +1229,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   followed in the source, and loads of the same group stop right after it (`init__14MusAudioDriverl`).
 - An argument copied after its `NULL` test and the next load (`beqz $a1; lw $v1, 0x6C($a0); ...; addu $a2, $a1`): a second local set
   after the tests (a cast to a derived class) (`destroySoundBank__14MusAudioDriverP12MusSoundBank`).
+- A second `mtc1 $zero` for a 0.0 the function already has in a register: the arms of the `if` before it compute a value each (`pan =
+  x * -0.7f; else pan = x * 0.7f;`, merged by cross-jumping later); with a constant chosen in the arms cse carries the first zero
+  over (`computeWithoutListener__11SoundSource`).
+- An inlined dot product in steps (`d = a->x * b->x; d += ...; d += ...; return d;`) schedules and allocates differently from one
+  expression, with the same instructions (`computeForListener__11SoundSourceP13SoundListener`).
+- Which of two accumulators gets the lower saved register can hang on the order of their final uses: the stores after the loop set
+  their live lengths (`update__11SoundSourceP13SoundListener`).
