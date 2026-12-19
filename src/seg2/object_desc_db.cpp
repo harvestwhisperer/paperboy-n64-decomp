@@ -61,7 +61,7 @@ void ObjectDescDb::remove(ObjectDesc* desc) {
 }
 
 // The object of the description `name` whose unk64 is `key`.
-GameObject* ObjectDescDb::findObject(const char* name, s8 key) {
+GameObject* ObjectDescDb::findObject(const char* name, s32 key) {
     for (u32 i = 0; i < capacity; i++) {
         if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
             GameObject* obj = descs[i]->head;
@@ -69,7 +69,7 @@ GameObject* ObjectDescDb::findObject(const char* name, s8 key) {
                 if (obj == NULL) {
                     break;
                 }
-                if (obj->unk64 == key) {
+                if (obj->unk64 == (s8)key) {
                     return obj;
                 }
                 obj = obj->next;
