@@ -19,8 +19,6 @@ load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in
 getExtents__8TrackObjP5Vec3f,src/seg2/track_obj,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 Collision_PushApart,src/seg2/collision_grid,1,a comparison whose two arms were the same left &va in $s2 and depth in $f18; nothing else differs
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
-setName__10ObjectDescPCc,src/seg2/object_desc,2,loop rotated and index strength-reduced; the ROM tests at the top
-__10ObjectDesc,src/seg2/object_desc,2,names[] clearing loop shape (member array construction)
 func_800F4D48,src/seg2/object_desc_db,2,the ROM allocates a 0x18-byte frame
 getObject__12ObjectDescDbPCcl,src/seg2/object_desc_db,2,inner loop rotated; the ROM tests a copy of n at the top
 Str_CopyLower,src/seg2/object_desc_db,2,the ROM turns the tail call into a jump to the top

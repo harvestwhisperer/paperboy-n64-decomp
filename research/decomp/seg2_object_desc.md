@@ -12,8 +12,11 @@
   constructor `__10ObjectDesc`); `OdbFile` gets `count` (0x10) and its members
   (`include/types/odb_file.h`); `TokenList` (token_list's) gets its constructor
   (`__9TokenList`, 8 bytes), `clear__9TokenList` and its destructor declared.
-- The tail (`func_800F4AC4` empty, the deleting destructor `_._10ObjectDesc`, the constructor
-  `__10ObjectDesc`) looks like a `#pragma implementation` inline tail (reverse definition order).
+- Built `-O3`: every function is in the deferred tail, the source in the reverse of the ROM order, `ObjectDesc`'s
+  constructor first. Matches whole.
+- `ObjectDesc::names` is an array of three `ObjectDesc_Names` (a variant's two part names) whose constructor clears
+  both, the down-counting outer loop being the compiler's array construction. The constructor's fields are member
+  initialisers: 45 assignments would be over `-O3`'s limit on insns created and keep it in place.
 - Versions: none.
 
 ## Functions (ROM order)
@@ -22,7 +25,7 @@
 | `setName__7OdbFilePCc` | `OdbFile`: copy the name | game_object_manager | matching | |
 | `allocTable__7OdbFile` | make the byte table | odb_reader | matching | |
 | `allocRecords__7OdbFileUl` | allocate `count` records | odb_reader | matching | |
-| `release__7OdbFile` | release table and records | game_object_manager | NON_MATCHING tier 1: needs `_._9TokenList` | |
+| `release__7OdbFile` | release table and records | game_object_manager | matching | |
 | `__7OdbFile` | `OdbFile` constructor | game_object_manager | matching | |
 | `mark__10ObjectDesc` | mark the description and, recursively, its parts | ldb_reader, track_obj_manager | matching | |
 | `nextObject__10ObjectDesc` | next object of the list, in turn | scripted_object, player | matching | |
@@ -31,11 +34,11 @@
 | `func_800F491C` | allocate `unk18` | none | matching | |
 | `allocParts__10ObjectDescl` | allocate the part names (0x30 each) | none | matching | |
 | `setSpawnName__10ObjectDescPCc`/`49D8`/`49F4` | copy strings into `unk9E`/`unk10`/`unk8` | ocb_reader | matching | |
-| `setName__10ObjectDescPCc` | set the name; empty resource names take it | ocb_reader | NON_MATCHING tier 2: loop shape | |
+| `setName__10ObjectDescPCc` | set the name; empty resource names take it | ocb_reader | matching | |
 | `func_800F4A8C` | free `unk18` | object_desc_db | matching | |
 | `func_800F4AC4` | empty | object_desc_db | matching | |
 | `_._10ObjectDesc` | `ObjectDesc` deleting destructor | object_desc_db | matching (as `_._10ObjectDesc`, aliased) | `_._10ObjectDesc` |
-| `__10ObjectDesc` | `ObjectDesc` constructor | object_desc_db | NON_MATCHING tier 2: the names[] loop | |
+| `__10ObjectDesc` | `ObjectDesc` constructor | object_desc_db | matching | |
 
 ## Open questions
 - `ObjectDesc`'s fields between 0x5C and 0x94 (only the constructor writes most of them here).

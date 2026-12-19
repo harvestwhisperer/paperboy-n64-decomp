@@ -12,7 +12,7 @@
 #include "src/seg2/track_obj_manager.h"
 
 // Loads the resources `parts` asks for (bits 0-15, the same bits in flags), named by the
-// description's names[variant][part] (else its own name), and makes the entity.
+// description's names[variant].name[part] (else its own name), and makes the entity.
 #ifdef NON_MATCHING
 s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // differs: saved registers assigned in another order
     TrackObjManager* mgr = gTrackObjManager;
@@ -23,7 +23,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
     Vec3f up2;
 
     if (desc != NULL) {
-        Name8_ToBaseName(name, desc->names[(u8)variant][(u8)part]);
+        Name8_ToBaseName(name, desc->names[(u8)variant].name[(u8)part]);
         if (name[0] == '\0') {
             Name8_ToBaseName(name, desc);
         }
@@ -45,7 +45,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
     }
     if (parts & 0x20) {
         if (flags & 0x2000) {
-            setAnims(mgr->acquireAnims(desc->names[0][(u8)part], desc->flags & 0x8000));
+            setAnims(mgr->acquireAnims(desc->names[0].name[(u8)part], desc->flags & 0x8000));
         } else {
             setAnims(mgr->acquireAnims(name, desc->flags & 0x8000));
         }
@@ -126,7 +126,7 @@ void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
     char name[8];
 
     if (desc != NULL) {
-        Name8_ToBaseName(name, desc->names[(u8)variant][(u8)part]);
+        Name8_ToBaseName(name, desc->names[(u8)variant].name[(u8)part]);
     }
     if (flags & 4) {
         mgr->releaseTextures(name, textures);
@@ -139,7 +139,7 @@ void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
     }
     if (flags & 0x20) {
         if (flags & 0x2000) {
-            mgr->releaseAnims(desc->names[0][(u8)part], anims);
+            mgr->releaseAnims(desc->names[0].name[(u8)part], anims);
         } else {
             mgr->releaseAnims(name, anims);
         }

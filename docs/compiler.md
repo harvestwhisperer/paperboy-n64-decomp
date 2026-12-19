@@ -1418,3 +1418,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   elements of rectangles (`f32 box[4]`), written and read there; the spill slots' order gave the variables declared at the top (`start`, `scaleX`,
   `scaleY`, `tileX1`). The last 224 were one thing: the same far register (`$f14`) for every x difference, `$f0` for every y one, is one `dx` and one
   `dy` for the whole function.
+- An outer loop counting 2, 1, 0, -1 beside a pointer that goes up (`addiu $a1, $zero, 2; addiu $a3, $zero, -1; ...; bne $a1, $a3`)
+  is the compiler's construction of a member array: the element has a constructor of its own (its body the inner loop), the stores
+  before it are member initialisers (`__10ObjectDesc`, `ObjectDesc_Names`).
+- `names[i].isEmpty()` through an inline method keeps the loop top-tested, the element's address summed for the test and stepped
+  apart for the body (`setName__10ObjectDescPCc`).

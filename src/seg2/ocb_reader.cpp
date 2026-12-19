@@ -38,22 +38,22 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     desc->setName((char*)nextString(p));
                     break;
                 case OCB_Model0:
-                    Name8_Copy(desc->names[0][0], (char*)nextString(p));
+                    Name8_Copy(desc->names[0].name[0], (char*)nextString(p));
                     break;
                 case OCB_Model0b:
-                    Name8_Copy(desc->names[0][1], (char*)nextString(p));
+                    Name8_Copy(desc->names[0].name[1], (char*)nextString(p));
                     break;
                 case OCB_Model1:
-                    Name8_Copy(desc->names[1][0], (char*)nextString(p));
+                    Name8_Copy(desc->names[1].name[0], (char*)nextString(p));
                     break;
                 case OCB_Model1b:
-                    Name8_Copy(desc->names[1][1], (char*)nextString(p));
+                    Name8_Copy(desc->names[1].name[1], (char*)nextString(p));
                     break;
                 case OCB_Model2:
-                    Name8_Copy(desc->names[2][0], (char*)nextString(p));
+                    Name8_Copy(desc->names[2].name[0], (char*)nextString(p));
                     break;
                 case OCB_Model2b:
-                    Name8_Copy(desc->names[2][1], (char*)nextString(p));
+                    Name8_Copy(desc->names[2].name[1], (char*)nextString(p));
                     break;
                 case OCB_Kind:
                     switch (parser.nextToken()) {

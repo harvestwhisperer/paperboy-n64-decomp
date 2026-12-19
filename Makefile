@@ -123,6 +123,7 @@ O3_SRCS := \
     src/seg2/level_info.cpp \
     src/seg2/level_table.cpp \
     src/seg2/obb_loader.cpp \
+    src/seg2/object_desc.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
     src/seg2/paper_state.cpp \

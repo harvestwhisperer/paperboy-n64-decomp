@@ -36,10 +36,10 @@ void CollideObject::release() {
 
     if (carried != NULL) {
         if (desc->unk90 != 0) {
-            Name8_ToBaseName(name, desc->names[0][0]);
-            Name8_Copy(desc->names[0][0], "COLLIDE");
+            Name8_ToBaseName(name, desc->names[0].name[0]);
+            Name8_Copy(desc->names[0].name[0], "COLLIDE");
             carried->release();
-            Name8_ToBaseName(desc->names[0][0], name);
+            Name8_ToBaseName(desc->names[0].name[0], name);
         } else {
             carried->release();
         }
