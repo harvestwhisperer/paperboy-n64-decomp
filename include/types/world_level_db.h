@@ -10,7 +10,7 @@ class WorldLevelDb : public LevelDb {
   public:
     /* 0x48 */ GameObjectManager* unk48;
     /* 0x4C */ u8 pad4C[0x20];
-    /* 0x6C */ char unk6C[9];
+    /* 0x6C */ char unk6C[8];
 
     virtual void* createObject(ObjectRecord* arg, s32 a2);
     void clear();
@@ -22,5 +22,6 @@ class WorldLevelDb : public LevelDb {
     virtual void* getWorld();
     static WorldLevelDb* getInstance();
 };
+SIZE_ASSERT(WorldLevelDb, 0x74);
 
 #endif

@@ -11,7 +11,7 @@ class UiLevelDb : public LevelDb {
   public:
     /* 0x48 */ void* unk48;
     /* 0x4C */ char name[0x20];
-    /* 0x6C */ char unk6C[9];
+    /* 0x6C */ char unk6C[8];
 
     void loadHudDb();
     virtual void* createObject(ObjectRecord* arg, s32 a2);
@@ -24,5 +24,6 @@ class UiLevelDb : public LevelDb {
     virtual void* getWorld();
     static UiLevelDb* getInstance();
 };
+SIZE_ASSERT(UiLevelDb, 0x74);
 
 #endif
