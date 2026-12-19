@@ -8,7 +8,7 @@
   (the world, world's `update__5Worldl`); the movie's model events use the tracks through the
   movie set (movie_set).
 - Strings: `""`, ".mab".
-- Data owned: `.rodata` `""`, ".mab", `D_8012D020` (local vtable copy of `GolMaterialAnimTextParser`),
+- Data owned: `.rodata` `""`, ".mab", `_vt.25GolMaterialAnimTextParser` (local vtable copy of `GolMaterialAnimTextParser`),
   `_vt.12MaterialAnim` (the vtable); `.data` `gMaterialAnimHeapId` (heap id, setter `MaterialAnim_SetHeapId`).
 - Types: `MaterialAnim` (`include/types/material_anim.h`, extended), `GolMaterialAnimTextParser`
   (`include/types/gol_text_parser.h`).
@@ -27,9 +27,9 @@
 | `release__12MaterialAnim` | `vfunc3`: free | matching | |
 | `_._12MaterialAnim` | destructor | matching | `_._12MaterialAnim` |
 | `__12MaterialAnim` | constructor | matching | `__12MaterialAnim` |
-| `func_80147DC4` | the text parser's implicit destructor (local copy) | matching (compiler-made) | `_._12Unk_8012D020` (static) |
+| `_._25GolMaterialAnimTextParser` | the text parser's implicit destructor (local copy) | matching (compiler-made) | `_._12Unk_8012D020` (static) |
 | `getKeyCount__12MaterialAnim`…`isLoaded__12MaterialAnim` | accessors | matching | |
 
 ## Reported to the coordinator
 - Renames (the compiler's local copies, in the object under these names already):
-  `D_8012D020 -> _vt.25GolMaterialAnimTextParser`, `func_80147DC4 -> _._25GolMaterialAnimTextParser` (static).
+  `_vt.25GolMaterialAnimTextParser -> _vt.25GolMaterialAnimTextParser`, `_._25GolMaterialAnimTextParser -> _._25GolMaterialAnimTextParser` (static).

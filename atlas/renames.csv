@@ -10468,3 +10468,8 @@ date,old,new,reason
 2026-12-19,gPreNmiThread,sPreNmiThread,file-local static of n64_render_context
 2026-12-19,gPreNmiThreadStack,sPreNmiThreadStack,file-local static of n64_render_context
 2026-12-19,gPreNmiScClient,sPreNmiScClient,file-local static of n64_render_context
+2026-12-19,D_8012CA50,_vt.21GolMovieSetTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,func_80142DC0,_._21GolMovieSetTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,D_8012D020,_vt.25GolMaterialAnimTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,func_80147DC4,_._25GolMaterialAnimTextParser,compiler's local copy (the class is defined in this TU)
+2026-12-19,drawInfoPanel__9LevelSignP9UiElementSc,drawInfoPanel__9LevelSignP9UiElementl,the index is an s32

@@ -38,7 +38,7 @@
 | `drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol` | counts, "LEVEL COMPLETE!" | slot 27 | matching | |
 | `drawScore__9LevelSignP11LevelRecord` | "SCORE"/"TOTAL" (unused) | none | matching | |
 | `render__9LevelSign` | slot 27: draws the sign | vtable | matching | |
-| `drawInfoPanel__9LevelSignP9UiElementSc` | the info panel (link 5) | slot 27 | matching | |
+| `drawInfoPanel__9LevelSignP9UiElementl` | the info panel (link 5) | slot 27 | matching | |
 | `advance__9LevelSignl` | slot 26: arrows, timers, turn end, idle animation | vtable | matching | |
 | `focusIn__9LevelSign` | slot 60: focus | vtable | matching | |
 | `select__9LevelSign` | slot 62: starts the level | vtable | matching | |
@@ -59,5 +59,5 @@
 
 ## Reported to the coordinator
 - Layout: `GameSubContext` 0x15C `u8`; `countLevelFlags__14GameSubContextUc` returns `s8`.
-- Rename: `drawInfoPanel__9LevelSignP9UiElementSc -> drawInfoPanel__9LevelSignP9UiElementl`: the index is an `s32`
+- Rename: `drawInfoPanel__9LevelSignP9UiElementl -> drawInfoPanel__9LevelSignP9UiElementl`: the index is an `s32`
   (the caller passes it unextended); the header keeps the atlas name through an asm label until then.

@@ -10,7 +10,7 @@
   every event start/stop (the cinema sets it to its player). Used by cinema_state (`PBOY.CDB` /
   `PGRL.CDB`).
 - Strings: `""`, ".cdb".
-- Data owned: `.rodata` `""`, ".cdb", `D_8012CA50` (local vtable copy of the text parser
+- Data owned: `.rodata` `""`, ".cdb", `_vt.21GolMovieSetTextParser` (local vtable copy of the text parser
   `GolMovieSetTextParser`), `_vt.11GolMovieSet` (the vtable), 1.0f; `.data` `gMovieSetHeapId` (heap id, setter
   `MovieSet_SetHeapId`).
 - Types: `GolMovieSet` (`include/types/gol_movie_set.h`), `GolMovieSetTextParser` (a leaf text parser,
@@ -34,7 +34,7 @@
 | `reset__11GolMovieSet` | clear | matching | |
 | `_._11GolMovieSet` | destructor | matching | `_._11GolMovieSet` |
 | `__11GolMovieSet` | constructor | matching | `__11GolMovieSet` |
-| `func_80142DC0` | the text parser's implicit destructor (local copy) | matching (compiler-made) | `_._12Unk_8012CA50` (static) |
+| `_._21GolMovieSetTextParser` | the text parser's implicit destructor (local copy) | matching (compiler-made) | `_._12Unk_8012CA50` (static) |
 | `getWorld__11GolMovieSetUl`…`isLoaded__11GolMovieSet` | accessors (world, world count, listener, movie by name/index, movie count, loaded) | matching | |
 
 ## Open questions
@@ -45,7 +45,7 @@
 - Class: the vtable is `_vt.11GolMovieSet`, so by the rule the class is `GolMovieSet` (pass 5 named it
   `GolMovieSet` after its constructor).
 - Renames (the compiler's local copies, in the object under these names already):
-  `D_8012CA50 -> _vt.21GolMovieSetTextParser`, `func_80142DC0 -> _._21GolMovieSetTextParser` (static).
+  `_vt.21GolMovieSetTextParser -> _vt.21GolMovieSetTextParser`, `_._21GolMovieSetTextParser -> _._21GolMovieSetTextParser` (static).
 - `World::vfunc6() -> vfunc6(GolRenderDevice*, const char*, s32, f32)` (W2's class; the ROM
   passes device, name, binary, 1.0f); added `World::setAspect__5Worldf(f32)`.
 - Needed from W2: `World` 0xA4..0xEB as six `GolNameTable`s (models 0xB0, jointed models

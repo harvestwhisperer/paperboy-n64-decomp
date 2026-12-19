@@ -946,13 +946,13 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A pointer copied in the first block, the copy used only in a later arm (`lw $s1, g; ...; addu $s0, $s1`): `T* a = g; T* b = a;` on
   consecutive lines, one for each arm. cse only exchanges a copy with the load right before it; with a statement between
   them the copy disappears. The scheduler moves it down, past calls too (`drawHousesToHit__12UiLevelIntroP9LevelInfo`,
-  `drawInfoPanel__9LevelSignP9UiElementSc`).
+  `drawInfoPanel__9LevelSignP9UiElementl`).
 - A loop's guard and first instructions in both arms of an `if` (`bnez $a1; ...; beqz n, end; j loop`) is an outer test of
   both: `if (p != NULL || n != 0) { if (p != NULL) f(p); for (...) ... }` (`draw__5MovieP15GolRenderDeviceUl`).
 - One use of a constant too few for its saved register: uses inside a loop count more, and a `do ... while (0)` is one
   (`render__12UiLevelIntro`).
 - `s4`/`s0` for `(u8)index` computed once against computed at each use: `u8 l = index;` for some of the uses and `(u8)index` for
-  the others; cse does not join the two (`pressDown__9LevelSign`, `select__9LevelSign`, `drawInfoPanel__9LevelSignP9UiElementSc`).
+  the others; cse does not join the two (`pressDown__9LevelSign`, `select__9LevelSign`, `drawInfoPanel__9LevelSignP9UiElementl`).
 - A value tested and then dead, but in a saved register (`addu $s1, $v0; beqz $s1`): the variable is used again later for
   something else (`next = getLink(...)`, then `next = element("TBOX")`) (`drawArrows__9LevelSign`, `pressRight__9LevelSign`,
   `pressLeft__9LevelSign`, `render__9LevelSign`).

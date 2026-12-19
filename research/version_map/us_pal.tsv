@@ -5605,7 +5605,7 @@ seg3	80137AD0	drawMedal__9LevelSign	80137CE0	drawMedal__9LevelSign	same	1.000	19
 seg3	80137DD4	drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol	80137FE4	drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol	same	1.000	231	231	asm/us/nonmatchings/src/seg3/level_sign/drawCounts__12Unk_8012AC58P12Unk_8004A6ACP12Unk_800CAFA0P12Unk_800CDEF0l.s
 seg3	80138170	drawScore__9LevelSignP11LevelRecord	80138380	drawScore__9LevelSignP11LevelRecord	same	1.000	108	108	asm/us/nonmatchings/src/seg3/level_sign/drawScore__12Unk_8012AC58P12Unk_800CAFA0.s
 seg3	80138320	render__9LevelSign	80138530	render__9LevelSign	same	1.000	245	245	asm/us/nonmatchings/src/seg3/level_sign/render__12Unk_8012AC58.s
-seg3	801386F4	drawInfoPanel__9LevelSignP9UiElementSc	80138904	drawInfoPanel__9LevelSignP9UiElementSc	same	1.000	325	325	asm/us/nonmatchings/src/seg3/level_sign/drawInfoPanel__12Unk_8012AC58P12Unk_800B7570Sc.s
+seg3	801386F4	drawInfoPanel__9LevelSignP9UiElementl	80138904	drawInfoPanel__9LevelSignP9UiElementl	same	1.000	325	325	asm/us/nonmatchings/src/seg3/level_sign/drawInfoPanel__12Unk_8012AC58P12Unk_800B7570Sc.s
 seg3	80138C08	advance__9LevelSignl	80138E18	advance__9LevelSignl	same	1.000	228	228	asm/us/nonmatchings/src/seg3/level_sign/advance__12Unk_8012AC58l.s
 seg3	80138F98	focusIn__9LevelSign	801391A8	focusIn__9LevelSign	same	1.000	77	77	asm/us/nonmatchings/src/seg3/level_sign/focusIn__12Unk_8012AC58.s
 seg3	801390CC	select__9LevelSign	801392DC	select__9LevelSign	same	1.000	102	102	asm/us/nonmatchings/src/seg3/level_sign/select__12Unk_8012AC58.s
@@ -5880,7 +5880,7 @@ seg3	80142C0C	readWorldNames__11GolMovieSetP13GolFileParser	80142E1C	readWorldNa
 seg3	80142D18	reset__11GolMovieSet	80142F28	reset__11GolMovieSet	same	1.000	9	9	asm/us/nonmatchings/src/seg3/movie_set/reset__12Unk_8012CB00.s
 seg3	80142D3C	_._11GolMovieSet	80142F4C	_._11GolMovieSet	same	1.000	18	18	asm/us/nonmatchings/src/seg3/movie_set/_._11GolMovieSet.s
 seg3	80142D84	__11GolMovieSet	80142F94	__11GolMovieSet	same	1.000	15	15	asm/us/nonmatchings/src/seg3/movie_set/__11GolMovieSet.s
-seg3	80142DC0	func_80142DC0	80142FD0	func_80142DC0	same	1.000	7	7	asm/us/nonmatchings/src/seg3/movie_set/func_80142DC0.s
+seg3	80142DC0	_._21GolMovieSetTextParser	80142FD0	_._21GolMovieSetTextParser	same	1.000	7	7	asm/us/nonmatchings/src/seg3/movie_set/_._21GolMovieSetTextParser.s
 seg3	80142DDC	getWorld__11GolMovieSetUl	80142FEC	getWorld__11GolMovieSetUl	same	1.000	6	6	asm/us/nonmatchings/src/seg3/movie_set/getWorld__12Unk_8012CB00Ul.s
 seg3	80142DF4	getWorldCount__11GolMovieSet	80143004	getWorldCount__11GolMovieSet	same	1.000	3	3	asm/us/nonmatchings/src/seg3/movie_set/getWorldCount__12Unk_8012CB00.s
 seg3	80142E00	setListener__11GolMovieSetP13MovieListener	80143010	setListener__11GolMovieSetP13MovieListener	same	1.000	2	2	asm/us/nonmatchings/src/seg3/movie_set/setListener__12Unk_8012CB00P12Unk_8013F998.s
@@ -5975,7 +5975,7 @@ seg3	80147C70	update__12MaterialAniml	80147E80	update__12MaterialAniml	same	1.00
 seg3	80147CF8	release__12MaterialAnim	80147F08	release__12MaterialAnim	same	1.000	22	22	asm/us/nonmatchings/src/seg3/material_anim/release__12Unk_8012D0D0.s
 seg3	80147D50	_._12MaterialAnim	80147F60	_._12MaterialAnim	same	1.000	20	20	asm/us/nonmatchings/src/seg3/material_anim/_._12MaterialAnim.s
 seg3	80147DA0	__12MaterialAnim	80147FB0	__12MaterialAnim	same	1.000	9	9	asm/us/nonmatchings/src/seg3/material_anim/__12MaterialAnim.s
-seg3	80147DC4	func_80147DC4	80147FD4	func_80147DC4	same	1.000	7	7	asm/us/nonmatchings/src/seg3/material_anim/func_80147DC4.s
+seg3	80147DC4	_._25GolMaterialAnimTextParser	80147FD4	_._25GolMaterialAnimTextParser	same	1.000	7	7	asm/us/nonmatchings/src/seg3/material_anim/_._25GolMaterialAnimTextParser.s
 seg3	80147DE0	getKeyCount__12MaterialAnim	80147FF0	getKeyCount__12MaterialAnim	same	1.000	3	3	asm/us/nonmatchings/src/seg3/material_anim/getKeyCount__12Unk_8012D0D0.s
 seg3	80147DEC	getKeys__12MaterialAnim	80147FFC	getKeys__12MaterialAnim	same	1.000	3	3	asm/us/nonmatchings/src/seg3/material_anim/getKeys__12Unk_8012D0D0.s
 seg3	80147DF8	getTrack__12MaterialAnimUl	80148008	getTrack__12MaterialAnimUl	same	1.000	6	6	asm/us/nonmatchings/src/seg3/material_anim/getTrack__12Unk_8012D0D0Ul.s

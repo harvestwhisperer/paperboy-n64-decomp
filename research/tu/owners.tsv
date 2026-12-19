@@ -3503,7 +3503,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012CA34	D_8012CA34	rodata	src/seg3/movie	ref	src/seg3/movie
 8012CA40	D_8012CA40	rodata	src/seg3/movie_set	ref	src/seg3/movie_set
 8012CA44	D_8012CA44	rodata	src/seg3/movie_set	ref	src/seg3/movie_set
-8012CA50	D_8012CA50	rodata	src/seg3/movie_set	ref	src/seg3/movie_set
+8012CA50	_vt.21GolMovieSetTextParser	rodata	src/seg3/movie_set	ref	src/seg3/movie_set
 8012CB00	_vt.11GolMovieSet	rodata	src/seg3/movie_set	ref	src/seg3/movie_set
 8012CB20	D_8012CB20	rodata	src/seg3/movie_set	ref	src/seg3/movie_set
 8012CB30	_vt.19MoviePlacementEvent	rodata	src/seg3/movie_placement_event	ref	src/seg3/movie_placement_event
@@ -3542,7 +3542,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012D000	D_8012D000	rodata	src/seg3/directional_light	ref	src/seg3/directional_light
 8012D010	D_8012D010	rodata	src/seg3/material_anim	ref	src/seg3/material_anim
 8012D014	D_8012D014	rodata	src/seg3/material_anim	ref	src/seg3/material_anim
-8012D020	D_8012D020	rodata	src/seg3/material_anim	ref	src/seg3/material_anim
+8012D020	_vt.25GolMaterialAnimTextParser	rodata	src/seg3/material_anim	ref	src/seg3/material_anim
 8012D0D0	_vt.12MaterialAnim	rodata	src/seg3/material_anim	ref	src/seg3/material_anim
 8012D0F0	D_8012D0F0	rodata	src/seg3/material_anim_track	ref	src/seg3/material_anim_track
 801481A0	gCinemaSceneHeapId	data	src/seg3/cinema_scene	ref	src/seg3/cinema_scene
