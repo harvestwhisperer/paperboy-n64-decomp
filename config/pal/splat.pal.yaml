@@ -1420,7 +1420,7 @@ segments:
       - [0xEDEA4, databin, pad/seg2_801258C4]
       - [0xEDEB0, .data, src/seg2/game_state]
       - [0xEDEC0, data, src/seg2/cinema_state]
-      - [0xEDED0, data, src/seg2/obb_loader]
+      - [0xEDED0, .data, src/seg2/obb_loader]
       - [0xEF890, data, src/seg2/track_obj_manager]
       - [0xEF8C0, .data, src/seg2/demo_recording]
       - [0xEF8C4, databin, pad/seg2_801272E4]

@@ -6,11 +6,9 @@
 
 extern "C" {
 // The keyword parser's tables: first-letter index, ready flag, the 0x21C keywords.
-extern u32 gObbKeywordIndex[];
+extern u32 gObbKeywordIndex[27];
 extern s32 gObbKeywordsReady;
 extern GolKeywordParser_Entry gObbKeywords[0x21C];
-// ".OBB" (asm: it lies after the TU's string tables).
-extern char D_800B3ED8[];
 
 void* func_800C6318(void* p);
 void* func_800C6320(void* p);
@@ -20,6 +18,10 @@ void* func_800C6338(void* p);
 const char* Obb_FindKeywordName(s32 value, const char* name);
 struct CompiledScript;
 void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser);
+class ByteSet;
+// ByteSet::setAt as Obb_Load calls it: the value is passed on as it is, not narrowed to the s8 of
+// the method's declaration.
+void ByteSet_SetAt(ByteSet* set, s32 v, s8 i) asm("setAt__7ByteSetScSc");
 class ObjectBehavior;
 void Obb_Load(ObjectBehavior* obj, const char* name);
 }

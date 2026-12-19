@@ -1415,7 +1415,7 @@ segments:
       - [0xEDCA4, databin, pad/seg2_801258C4]
       - [0xEDCB0, .data, src/seg2/game_state]
       - [0xEDCC0, data, src/seg2/cinema_state]
-      - [0xEDCD0, data, src/seg2/obb_loader]
+      - [0xEDCD0, .data, src/seg2/obb_loader]
       - [0xEF690, data, src/seg2/track_obj_manager]
       - [0xEF6C0, .data, src/seg2/demo_recording]
       - [0xEF6C4, databin, pad/seg2_801272E4]

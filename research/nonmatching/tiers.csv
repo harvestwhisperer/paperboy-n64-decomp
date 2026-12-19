@@ -250,7 +250,6 @@ farthestInGroup__14ScriptedObjectUl,src/seg2/scripted_object,2,vector copies
 randomInGroup__14ScriptedObjectUl,src/seg2/scripted_object,2,the random index
 unload__10LevelTable,src/seg2/level_table,1,the ROM passes 0 in $a1 to finish__5Route (declared without arguments)
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
-Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
 runFrame__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
