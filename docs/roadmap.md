@@ -527,7 +527,11 @@ Open from phase 6:
   throughout: most of the 25 TUs this pass completed (201 -> 226) came out whole with that flag
   - [ ] From pass 13: `RouteMap` 0x648 `Vec2f`, `pad0`/`pad64` `s32`; `GameSubContext` 0x15C `u8`, 0x188 `f32`,
     0x18C/0x198/0x1A4 `Vec3f`; `countLevelFlags` returns `s8`; route_map's free functions as `RouteMap` methods
-- [ ] Later passes: the 308 drafts (phase 10), `-O3` with the source in its natural order first (`pass13.md`)
+- [x] Pass 14: the TUs in `-O3` order (4 workers, `research/decomp/pass14.md`): 5,369 / 5,539 matched (96.9%), 170
+  drafts, 250 of 331 game TUs fully matched. The script interpreter, the player, the world, houses and route, the
+  input router and `N64Model` match whole; all 23 TUs of the pass are built `-O3`
+  - [ ] From pass 14: `setAt__7ByteSetScSc` -> `setAt__7ByteSetlSc`
+- [ ] Later passes: the 170 drafts (phase 10), `-O3` with the source in its natural order first (`pass14.md`)
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

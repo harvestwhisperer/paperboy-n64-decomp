@@ -10,6 +10,57 @@ stand in `-O3` order (pass 13's list), then the ones to check for it.
 | C | seg2 `input_router` (10), `input_handler` (4), main `sfx_player` (8), `n64_model` (9) |
 | D | seg3 `ui_scroll_list`, `menu_name_entry`, `particle_emitter`, `sound_menu_slider`, `particle_effect_set` (1 each), `world` (4); then seg2 `obb_loader` (1), `chase_camera` (6), `player` (10): is each `-O3`? |
 
+## Result
+5,231 -> 5,369 matched functions, 308 -> 170 drafts, 250 of 331 game TUs fully matched (four cuts added TUs). Every TU
+in the table below (23) is built `-O3` and matches whole, in both versions; no target is left with a draft.
+
+| Worker | TUs (drafts matched) |
+|---|---|
+| A (34) | `scripted_object` (26, the 3,418-instruction interpreter included), `object_record` (8), cut into `object_group` and `object_record` |
+| B (47) | `house` (was `house_events`; 3, and 6 of route's), `route` (9), `byte_set` (1), `path` (13), `tutorial` (6), `level_table` (9), `level_info` |
+| C (31) | `input_router` (10), `input_handler` (4), `sfx_player` (8), `n64_model` (9) |
+| D (26) | `ui_scroll_list`, `menu_name_entry`, `particle_emitter`, `sound_menu_slider`, `particle_effect_set` (1 each), `world` (4), `obb_loader` (1), `chase_camera` (6), `player` (10) |
+
+- **A constructor before its destructor does not rule `-O3` out** (`player`, `chase_camera`, `obb_loader`): it is too large to
+  defer. No TU examined so far contradicts `-O3`.
+- **Cuts without a pad**, all 16-aligned: `house`/`route`/`byte_set`, `level_table`/`level_info`, `object_group`/
+  `object_record`, `level_record`/`flag_mask`. The sign is large functions after the end of a tail. `byte_set` is the
+  weakest: nothing in the code contradicts keeping it in `route`.
+- `FlagMask` (coordinator): `LevelRecord::setFlag`/`testFlag` were never called on a `LevelRecord`; with ldb_reader's and
+  game_object_manager's copies of the reader they are one class. `LevelRecord`'s word at 4 is the score.
+- Data now in its owner: the camera and menu input maps, `gGameObjectManager`, `gObjectDescDb`, `gRoute`, the `.OBB`
+  keyword table, the trick table, the camera's handling table, the tutorial's texts.
+
+### Behaviour the drafts had wrong
+| Function | Draft | ROM |
+|---|---|---|
+| `interpret__14ScriptedObjectPUc`, ELSEIF | acts as "or" | false after a true branch |
+| same, SEND / SENDCHILD | own children / the whole group | the other way round |
+| same, LoopTime, LoopCount | the first argument is the timer's index | the first is dropped, the second is index and value |
+| same, GETLEFT, GETFRONT | always `break` | fall through into TIG and BONUS when the condition is false |
+| `getNodeDistance__4PathUlPf` | leaves `*out` alone past the last point | stores 0 |
+| `crash__6PlayerP10GameObject` | shows its word unless flag 31 | unless flag 7 (`isPassThrough`) |
+| `advance__6Playerl` | scores and clears the style time for kinds 0x95, 0x98, 0x9B, 0x9E | keeps it |
+
+### Open
+- `do { } while (0)` around one statement gives the ROM's registers in `processEvents__11InputRouter`,
+  `removeItem__12UiScrollListSc` and `shoot__6PlayerP5Vec3fT1PCc`; what the original had there is unknown.
+- `setAt__7ByteSetScSc` should be `setAt__7ByteSetlSc` (`Obb_Load` passes the value unnarrowed): until it is renamed,
+  `obb_loader.h` declares `ByteSet_SetAt` with the old name as its asm label.
+- `D_800BBA20` in `path` (-1.5, 1, -0.25) has no reference. 0x80128730..0x8012873F (zeros between `gRoute` and
+  `gTricks`) has no known owner; it is in route's pad.
+- Local copies of getters that were probably in-class: `Input_getEntry` (`InputManager::getEntry`), `sfx_player`'s on `SfxVoice`.
+
+### Tools
+- `atlas.py reconcile` looks names up whole (minutes -> 2 s) and leaves C++ spellings in the notes alone; `tu-rename` also
+  rewrites `O3_SRCS`; `premerge.sh` resolves the Makefile and `renames.csv`; `seed_worktree.sh` builds both versions at once.
+
+### Next targets
+The 170 drafts are in 81 TUs, all still built `-O2`, except `route_map`. Where a class has both, the destructor stands right
+before the constructor, as in `-O3`'s tail (`game_settings` has functions between them). By drafts: `collision_grid` 11, `gol_animated_entity` 9, `cheat_codes`, `trail`, `bsp_tree`,
+`ldb_reader`, `particle_system` 6 each, `round_clock` 5. Nearest the ROM: `round_clock`, `input_event_queue`, `region`,
+`effect_resource_list`, `round_hud`, and the 1-draft TUs at `diff` 10 or less (`nm_rank.py`).
+
 ## Brief (each worker)
 
 Goal: your TUs built `-O3` with the source in its natural order, matching whole. The method that worked in pass 13:

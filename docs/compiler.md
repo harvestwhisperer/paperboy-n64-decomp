@@ -1125,7 +1125,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `load__10LevelTablePCc`).
 - `-O3` TU boundaries without a pad: large functions standing after a tail's end (a constructor) start a new object; a
   small function called with `jal` by functions written after it is in another object; objects start on 16
-  (`house_events`/`route`/`byte_set`, `level_table`/`level_info`).
+  (`house`/`route`/`byte_set`, `level_table`/`level_info`).
 - A loop that does not turn `slots[i]` into a moving pointer (`sll; addu; lw 0(v0)`) though the address is set in it: the
   pointer is a local of the function that a later loop sets too, unused there (the ROM keeps that loop empty)
   (`restoreSaved__5RouteUcP14LevelSlotFlags`).
