@@ -87,9 +87,9 @@
   methods themselves are inlined under `-O3`, `index()` is `indexOf`. With that `makeObject` fell from 170 differing
   instructions to 11.
 - Five functions stay in place only because they pass the inline limit, which fixes how much their source inlines:
-  `makeCollideObject__17GameObjectManagerP12ObjectRecord` (an accessor for the record's description), `startObjects`, `slamNearby` (accessors, a distance
-  helper), `initRegions__17GameObjectManagerP10GameObjectUlP14ObjectBehavior`, `isInGameMode` (`return 1`/`return 0`). The accessors are a choice that fits the size, not evidence.
-- "ODB" lies before "COLLIDE" in `.rodata`: `getOdb` and `releaseOdb` are defined before `makeCollideObject__17GameObjectManagerP12ObjectRecord`.
+  `makeCollideObject` (an accessor for the record's description), `startObjects`, `slamNearby` (accessors, a distance
+  helper), `initRegions`, `isInGameMode` (`return 1`/`return 0`). The accessors are a choice that fits the size, not evidence.
+- "ODB" lies before "COLLIDE" in `.rodata`: `getOdb` and `releaseOdb` are defined before `makeCollideObject`.
 - `makeObject`: the resource name's test indexes `names` with the `s32` variant, its read with a `(u8)` cast (the ROM
   keeps two shifts of the variant).
 - `DispatchMessage()` and `set` added to `dispatch_message.h`.

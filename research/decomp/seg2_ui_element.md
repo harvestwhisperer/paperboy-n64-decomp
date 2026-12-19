@@ -20,8 +20,8 @@
   block's `hidden` and colour) and `nextOption__19ObjectRecord_Props2` (Props2's option index) are methods of the
   properties block, not of the element: every caller passes a block (`obj->props`,
   `rec->props`) in `$a0`.
-- Emission: built `-O3` (`O3_SRCS`), so the source is in reverse ROM order: every function but `getLink__10GameObject` is
-  small enough to inline, is deferred and comes out after the vtable in reverse. `getLink__10GameObject`, over the
+- Emission: built `-O3` (`O3_SRCS`), so the source is in reverse ROM order: every function but `getLink` is
+  small enough to inline, is deferred and comes out after the vtable in reverse. `getLink`, over the
   limit, comes first in both. Its accessor helpers (`kindOf`, `linkName`, ...) match the ROM only in its
   size: without them it is inlined into its callers.
 - Versions: identical code.

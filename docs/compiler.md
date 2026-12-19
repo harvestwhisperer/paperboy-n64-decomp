@@ -1011,7 +1011,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `s4`/`s0` for `(u8)index` computed once against computed at each use: `u8 l = index;` for some of the uses and `(u8)index` for
   the others; cse does not join the two (`pressDown__9LevelSign`, `select__9LevelSign`, `drawInfoPanel__9LevelSignP9UiElementl`).
 - A value tested and then dead, but in a saved register (`addu $s1, $v0; beqz $s1`): the variable is used again later for
-  something else (`next = getLink__10GameObject(...)`, then `next = element("TBOX")`) (`drawArrows__9LevelSign`, `pressRight__9LevelSign`,
+  something else (`next = getLink(...)`, then `next = element("TBOX")`) (`drawArrows__9LevelSign`, `pressRight__9LevelSign`,
   `pressLeft__9LevelSign`, `render__9LevelSign`).
 - `table[(u8)(i - 1)]` with the index computed before the table is loaded is an inline getter taking a `u8`
   (`drawArrows__9LevelSign`).

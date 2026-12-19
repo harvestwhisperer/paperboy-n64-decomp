@@ -58,6 +58,7 @@ REWRITE_EXT = {".c", ".cpp", ".h", ".hpp", ".inc", ".md", ".txt", ".s", ".csv", 
 # `.` (`_._4Heap`, `_vt.4Heap`) and `$` besides identifier characters.
 NAME = r"[A-Za-z_.$][A-Za-z0-9_.$]*"
 WORD = r"(?<![A-Za-z0-9_.$]){}(?![A-Za-z0-9_.$])"
+PLACEHOLDER_NAME = re.compile(r"(?:func|D|jtbl)_")
 NAME_RUN = re.compile(r"[A-Za-z0-9_.$]+")
 OBJECT_NAME = re.compile(r"(?<![A-Za-z0-9_.$])[A-Za-z0-9_]+(?=\.[A-Za-z_])")
 
@@ -325,11 +326,14 @@ def word_sub(pairs: dict[str, str]):
     return sub
 
 
-def rewrite_tree(pairs: list[tuple[str, str]]) -> int:
+def rewrite_tree(pairs: list[tuple[str, str]], keep_prose: bool = False) -> int:
     """Rewrite old names to new across the tree. In C/C++ files a rename to a linker-only name
     (a placeholder becoming its mangled name) touches only string literals and INCLUDE_ASM lines:
-    the C++ spelling of the method or vtable stays as the compiler wants it."""
+    the C++ spelling of the method or vtable stays as the compiler wants it. `keep_prose` leaves
+    such spellings (`getLink`) alone in the .md files too, placeholders (`func_<vram>`) excepted."""
     everywhere = word_sub(dict(pairs))
+    prose = word_sub({o: n for o, n in pairs if not linker_only(n) or linker_only(o)
+                      or PLACEHOLDER_NAME.match(o)}) if keep_prose else everywhere
     plain = word_sub({o: n for o, n in pairs if not linker_only(n) or linker_only(o)})
     linker = word_sub({o: n for o, n in pairs if linker_only(n) and not linker_only(o)})
     changed = 0
@@ -348,7 +352,7 @@ def rewrite_tree(pairs: list[tuple[str, str]]) -> int:
                 new = C_STRING.sub(lambda m: linker(m.group(0)), new)
                 new = C_ASM_LINE.sub(lambda m: linker(m.group(0)), new)
             else:
-                new = everywhere(text)
+                new = prose(text) if p.suffix == ".md" else everywhere(text)
             if new != text:
                 p.write_text(new)
                 changed += 1
@@ -530,7 +534,7 @@ def cmd_reconcile() -> int:
     # A name given to another symbol later (a -> b, then c -> a) is live again: leave it alone.
     live = {r["name"] for r in read_csv(SYMBOLS, SYM_FIELDS)}
     final = {k: v for k, v in final.items() if k not in live}
-    n = rewrite_tree(list(final.items()))
+    n = rewrite_tree(list(final.items()), keep_prose=True)
     print(f"reconcile: {len(final)} journaled rename(s); rewrote {n} file(s)")
     return 0
 
