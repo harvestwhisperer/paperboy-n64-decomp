@@ -187,16 +187,16 @@ D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,,auto,
 jtbl_800016B0,rodata,,800016B0,800016B0,,src/main/gol_img_file,,auto,
 _vt.10GolImgFile,rodata,,80001728,80001728,0x50,src/main/gol_img_file,,tentative,
 D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
-D_80001800,rodata,,80001800,80001800,,src/main/gol_animated_entity,,auto,
-D_80001804,rodata,,80001804,80001804,,src/main/gol_animated_entity,,auto,
-D_80001808,rodata,,80001808,80001808,,src/main/gol_animated_entity,,auto,
-D_8000180C,rodata,,8000180C,8000180C,,src/main/gol_animated_entity,,auto,
+D_80001800,rodata,,80001800,80001800,,src/main/gol_animated_entity,literal,auto,
+D_80001804,rodata,,80001804,80001804,,src/main/gol_animated_entity,literal,auto,
+D_80001808,rodata,,80001808,80001808,,src/main/gol_animated_entity,literal,auto,
+D_8000180C,rodata,,8000180C,8000180C,,src/main/gol_animated_entity,literal,auto,
 D_80001810,rodata,,80001810,80001810,,src/main/gol_animated_entity,literal,auto,1.0f (Unk_80001820::vfunc4)
 D_80001814,rodata,,80001814,80001814,,src/main/gol_animated_entity,literal,auto,-1.0f (Unk_80001820::vfunc4)
-D_80001818,rodata,,80001818,80001818,,src/main/gol_animated_entity,,auto,
+D_80001818,rodata,,80001818,80001818,,src/main/gol_animated_entity,literal,auto,
 _vt.17GolAnimatedEntity,rodata,,80001820,80001820,,src/main/gol_animated_entity,,tentative,
-D_800018E8,rodata,,800018E8,800018E8,,src/main/gol_animated_entity,,auto,
-D_800018EC,rodata,,800018EC,800018EC,,src/main/gol_animated_entity,,auto,
+D_800018E8,rodata,,800018E8,800018E8,,src/main/gol_animated_entity,literal,auto,
+D_800018EC,rodata,,800018EC,800018EC,,src/main/gol_animated_entity,literal,auto,
 D_800018F0,rodata,,800018F0,800018F0,,src/main/gol_animated_entity,literal,auto,-1.0f (func_8001FF48)
 D_800018F4,rodata,,800018F4,800018F4,,src/main/gol_animated_entity,literal,auto,1.0f (func_8001FFC8)
 D_800018F8,rodata,,800018F8,800018F8,,pad/main_800018F8,,auto,linker padding after tu_1F7F0's .rodata
@@ -478,10 +478,10 @@ D_80003D34,rodata,,80003D34,80003D34,,src/main/sound_source,literal,auto,
 D_80003D38,rodata,,80003D38,80003D38,,pad/main_80003D38,,auto,linker padding after tu_3D640's .rodata
 _vt.14NullSoundVoice,rodata,,80003D40,80003D40,,src/main/null_sound_voice,,tentative,object start after linker junk (tools/sect_junk.py)
 D_80003D88,rodata,,80003D88,80003D88,,pad/main_80003D88,,auto,linker padding after tu_3DE00's .rodata
-D_80003D90,rodata,,80003D90,80003D90,,src/main/mus_audio_driver,,auto,
-D_80003D9C,rodata,,80003D9C,80003D9C,,src/main/mus_audio_driver,,auto,
-D_80003DA0,rodata,,80003DA0,80003DA0,,src/main/mus_audio_driver,,auto,
-D_80003DB0,rodata,,80003DB0,80003DB0,,src/main/mus_audio_driver,,auto,
+D_80003D90,rodata,,80003D90,80003D90,,src/main/mus_audio_driver,literal,auto,
+D_80003D9C,rodata,,80003D9C,80003D9C,,src/main/mus_audio_driver,literal,auto,
+D_80003DA0,rodata,,80003DA0,80003DA0,,src/main/mus_audio_driver,literal,auto,
+D_80003DB0,rodata,,80003DB0,80003DB0,,src/main/mus_audio_driver,static,auto,local copy of _vt.7GolFile (the compiler emits it in each TU that constructs one)
 _vt.14MusAudioDriver,rodata,,80003E38,80003E38,,src/main/mus_audio_driver,,tentative,
 D_80003EB0,rodata,,80003EB0,80003EB0,,src/main/mus_music_bank,literal,auto,string .mbk
 D_80003EB8,rodata,,80003EB8,80003EB8,,src/main/mus_music_bank,literal,auto,empty string
@@ -2356,7 +2356,7 @@ createMusicBank__14MusAudioDriver,func,,8003DB54,8003DB84,,src/main/mus_audio_dr
 MusAudioDriver_Clear,func,,8003DBD4,8003DC04,,src/main/mus_audio_driver,,tentative,
 _._14MusAudioDriver,func,,8003DC20,8003DC50,,src/main/mus_audio_driver,,tentative,
 __14MusAudioDriver,func,,8003DC68,8003DC98,,src/main/mus_audio_driver,,tentative,
-func_8003DCA4,func,,8003DCA4,8003DCD4,,src/main/mus_audio_driver,,auto,
+func_8003DCA4,func,,8003DCA4,8003DCD4,,src/main/mus_audio_driver,static,auto,local copy of GolFile's implicit destructor (_._7GolFile)
 MusAudioDriver_IsPaused,func,,8003DCC0,8003DCF0,,src/main/mus_audio_driver,,tentative,
 MusAudioDriver_GetChannelCount,func,,8003DCCC,8003DCFC,,src/main/mus_audio_driver,,tentative,
 MusAudioDriver_SetScheduler,func,,8003DCD8,8003DD08,,src/main/mus_audio_driver,,tentative,
@@ -3499,6 +3499,7 @@ gAudioThreadStarted,data,,800740D0,80074180,,src/main/mus_audio_driver,,tentativ
 gAudioSyncReplyMsg,data,,800740D4,80074184,,src/main/mus_audio_driver,,tentative,
 gAudioSyncRequestMsg,data,,800740F4,800741A4,,src/main/mus_audio_driver,,tentative,
 gAudioDriverHeapId,data,,80074114,800741C4,,src/main/mus_audio_driver,,tentative,
+D_80074118,data,,80074118,800741C8,,pad/main_80074118,,auto,linker padding after mus_audio_driver's .data
 gMusicBankHeapId,data,,80074120,800741D0,,src/main/mus_music_bank,,tentative,
 D_80074124,data,,80074124,800741D4,,pad/main_80074124,,auto,linker padding after mus_music_bank's .data
 gSongHeapId,data,,80074130,800741E0,,src/main/mus_song,global,tentative,heap id for songs (func_8003E42C sets it)
@@ -3673,13 +3674,13 @@ sPreNmiThread,bss,,800ADB70,800ADC20,,src/main/n64_render_context,static,tentati
 sPreNmiThreadStack,bss,,800ADD20,800ADDD0,,src/main/n64_render_context,static,tentative,
 sPreNmiScClient,bss,,800AE120,800AE1D0,,src/main/n64_render_context,static,tentative,
 D_800AE128,bss,,800AE128,800AE1D8,,pad/main_800AE128,,auto,linker padding after n64_render_context's .bss
-gAudioScClient,bss,,800AE130,800AE1E0,,src/main/mus_audio_driver,,tentative,
-gAudioThreadMQ,bss,,800AE140,800AE1F0,,src/main/mus_audio_driver,,tentative,
-gAudioThreadMsgBuf,bss,,800AE160,800AE210,,src/main/mus_audio_driver,,tentative,
-gAudioSyncMQ,bss,,800AE1A0,800AE250,,src/main/mus_audio_driver,,tentative,
-gAudioSyncMsgBuf,bss,,800AE1B8,800AE268,,src/main/mus_audio_driver,,tentative,
-gAudioThread,bss,,800AE1C0,800AE270,,src/main/mus_audio_driver,,tentative,
-gAudioThreadStack,bss,,800AE370,800AE420,,src/main/mus_audio_driver,,tentative,
+gAudioScClient,bss,,800AE130,800AE1E0,,src/main/mus_audio_driver,static,tentative,
+gAudioThreadMQ,bss,,800AE140,800AE1F0,,src/main/mus_audio_driver,static,tentative,
+gAudioThreadMsgBuf,bss,,800AE160,800AE210,,src/main/mus_audio_driver,static,tentative,
+gAudioSyncMQ,bss,,800AE1A0,800AE250,,src/main/mus_audio_driver,static,tentative,
+gAudioSyncMsgBuf,bss,,800AE1B8,800AE268,,src/main/mus_audio_driver,static,tentative,
+gAudioThread,bss,,800AE1C0,800AE270,,src/main/mus_audio_driver,static,tentative,
+gAudioThreadStack,bss,,800AE370,800AE420,,src/main/mus_audio_driver,static,tentative,
 gJamNameBuffer,bss,,800AE770,800AE820,,src/main/gol_file_source,,tentative,
 gJamLineBuffer,bss,,800AE780,800AE830,,src/main/gol_file_source,,tentative,
 gContRequestMQ,bss,,800AE7C0,800AE870,,src/main/n64_controller_system,,tentative,

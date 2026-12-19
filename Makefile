@@ -72,6 +72,7 @@ O3_SRCS := \
     src/main/game_main.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
+    src/main/mus_audio_driver.cpp \
     src/main/n64_app.cpp \
     src/main/n64_model.cpp \
     src/main/n64_platform.cpp \

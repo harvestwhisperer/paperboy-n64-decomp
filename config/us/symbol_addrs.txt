@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (482) ----
+// ---- .data (483) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9274,6 +9274,7 @@ gAudioThreadStarted = 0x800740D0;
 gAudioSyncReplyMsg = 0x800740D4;
 gAudioSyncRequestMsg = 0x800740F4;
 gAudioDriverHeapId = 0x80074114;
+D_80074118 = 0x80074118;
 gMusicBankHeapId = 0x80074120;
 D_80074124 = 0x80074124;
 gSongHeapId = 0x80074130;
@@ -9634,7 +9635,7 @@ gWorldHeapId = 0x80148350;
 D_80148354 = 0x80148354;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (87) ----
+// ---- .bss: static (94) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9657,6 +9658,13 @@ sPreNmiMsgBuf = 0x800ADB30;
 sPreNmiThread = 0x800ADB70;
 sPreNmiThreadStack = 0x800ADD20;
 sPreNmiScClient = 0x800AE120;
+gAudioScClient = 0x800AE130;
+gAudioThreadMQ = 0x800AE140;
+gAudioThreadMsgBuf = 0x800AE160;
+gAudioSyncMQ = 0x800AE1A0;
+gAudioSyncMsgBuf = 0x800AE1B8;
+gAudioThread = 0x800AE1C0;
+gAudioThreadStack = 0x800AE370;
 plr_player = 0x800AE890; // size:0x14
 max_channels = 0x800AE8A4; // size:0x4
 mus_voices = 0x800AE8A8; // size:0x4
@@ -9750,20 +9758,13 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (30) ----
+// ---- .bss: static or common not known yet (23) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gN64Platform = 0x80079460;
 D_800864A8 = 0x800864A8;
 D_8008CA38 = 0x8008CA38;
 D_800AE128 = 0x800AE128;
-gAudioScClient = 0x800AE130;
-gAudioThreadMQ = 0x800AE140;
-gAudioThreadMsgBuf = 0x800AE160;
-gAudioSyncMQ = 0x800AE1A0;
-gAudioSyncMsgBuf = 0x800AE1B8;
-gAudioThread = 0x800AE1C0;
-gAudioThreadStack = 0x800AE370;
 gJamNameBuffer = 0x800AE770;
 gJamLineBuffer = 0x800AE780;
 gContRequestMQ = 0x800AE7C0;

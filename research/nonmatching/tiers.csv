@@ -7,9 +7,6 @@ poll__19N64ControllerSysteml,src/main/n64_controller_system,2,device loop streng
 onInput__16ControllerDevicelll,src/main/controller_device,1,value and index in t0/a0 (ROM: a0/a1)
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
-init__14MusAudioDriverl,src/main/mus_audio_driver,1,four config loads are scheduled after two more stores
-destroyMusicBank__14MusAudioDriverP12MusMusicBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
-destroySoundBank__14MusAudioDriverP12MusSoundBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
 computeWithoutListener__11SoundSource,src/main/sound_source,2,the zero constant lives in one callee-saved register; the ROM reloads it after the pan
 computeForListener__11SoundSourceP13SoundListener,src/main/sound_source,2,one more callee-saved register; same zero-constant reuse as computeWithoutListener__11SoundSource
 update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumPan initialised from the zero in another order
@@ -157,6 +154,5 @@ update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four inst
 reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)
 Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
-func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused
 N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

@@ -1222,3 +1222,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `poseSkeleton__17GolAnimatedEntityl`).
 - A stack argument loaded where it is used, then copied (`sw $v0, 0xA8($s0); addu $v1, $v0`) and tested: the test reads the field
   just stored (`unkA8 = a4; ... if (unkA8 == 0)`, `playAnim__17GolAnimatedEntityllflll`).
+- An implicit destructor copy (`_._7GolFile`) between a class's accessors and its constructor, and its vtable ahead of the
+  class's own: the header of the copied class is included after the accessors' definitions (`mus_audio_driver`).
+- Constant stores to consecutive fields: the ones sharing `$v0` keep their source order, stores of registers and zeros are
+  free and sink below them in source order. A constant in its own register (`li $s5, 1`) stays next to the `li` it
+  followed in the source, and loads of the same group stop right after it (`init__14MusAudioDriverl`).
+- An argument copied after its `NULL` test and the next load (`beqz $a1; lw $v1, 0x6C($a0); ...; addu $a2, $a1`): a second local set
+  after the tests (a cast to a derived class) (`destroySoundBank__14MusAudioDriverP12MusSoundBank`).
