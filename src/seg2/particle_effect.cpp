@@ -18,47 +18,15 @@
 #include "src/seg2/chase_camera.h"
 #include "src/seg2/text_renderer.h"
 
+static inline ParticleSystem* systemOf(void* handle) {
+    return (ParticleSystem*)((Unk_800CAA20*)handle)->unk3C;
+}
+
 static inline void addOffset(Vec3f* v, EffectRecordVec3* o) {
     v->x += o->x;
     v->y += o->y;
     v->z += o->z;
 }
-
-#ifdef NON_MATCHING
-// differs: the two vector addresses of the offset add swap v0/v1
-s32 ParticleEffect::update(s32 dt) {
-    if (next != NULL) {
-        next->update(dt);
-    }
-    if (unk1C != 0) {
-        Unk_800CAA20* handle = (Unk_800CAA20*)obj;
-        if (handle != NULL) {
-            if (enabled != 0) {
-                u32 period = ((ParticleEffectRecord*)record)->unk40;
-                if (period != 0) {
-                    for (elapsed += dt; period < elapsed; elapsed -= period) {
-                        emit(0, NULL, -1);
-                    }
-                } else {
-                    elapsed = 0;
-                }
-            }
-            ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->update(dt);
-            if (unk60 != 0) {
-                Vec3f pos;
-                owner->getPosition(&pos);
-                addOffset(&pos, &offset);
-                ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->steerTowards(dt, unk64, unk68, &pos);
-            }
-        } else {
-            takeResource(gEffectResources->lists[2].claimAny(this));
-        }
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM("src/seg2/particle_effect", update__14ParticleEffectl);
-#endif
 
 static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->x = a->y * b->z - a->z * b->y;
@@ -78,10 +46,129 @@ static inline void vec3_addTo(Vec3f* v, Vec3f* d) {
     v->z += d->z;
 }
 
+// -256..255 from the shared random table (name_utils).
+static inline s32 randomSpread() {
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    return (gRandTable[gRandIndex] & 0x1FF) - 0x100;
+}
+
+void ParticleEffect::setWidth(f32 v) {
+    unk20 = v;
+}
+
+void ParticleEffect::setHeight(f32 v) {
+    unk28 = v;
+}
+
+f32 ParticleEffect::getWidth() {
+    return unk20;
+}
+
+f32 ParticleEffect::getHeight() {
+    return unk28;
+}
+
+void ParticleEffect::enable() {
+    enabled = 1;
+}
+
+void ParticleEffect::disable() {
+    enabled = 0;
+}
+
+ParticleEffect::ParticleEffect() {
+    elapsed = 0;
+    enabled = 0;
+}
+
+ParticleEffect::~ParticleEffect() {
+}
+
+void ParticleEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
+    ParticleEffectRecord* rec = (ParticleEffectRecord*)record;
+
+    unk20 = rec->unk28;
+    unk24 = rec->unk2C;
+    unk28 = rec->unk30;
+    unk2C = rec->unk34;
+    unk30 = rec->unk38;
+    unk34 = rec->unk3C;
+    unk38 = rec->unk48;
+    unk60 = rec->unk80;
+    unk64 = rec->unk84;
+    unk68 = rec->unk88;
+    offset = rec->unk74;
+    Effect::setup(type, owner, record);
+}
+
+void ParticleEffect::release() {
+    Effect::release();
+}
+
+s32 ParticleEffect::draw() {
+    Effect::draw();
+    if (unk1C != 0 && obj != 0) {
+        systemOf(obj)->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
+    }
+    return 0;
+}
+
+void ParticleEffect::activate() {
+    Effect::activate();
+}
+
+void ParticleEffect::deactivate() {
+    Effect::deactivate();
+}
+
+void ParticleEffect::takeResource(Unk_800CAA20* handle) {
+    GolTextureSet* textures;
+
+    Effect::takeResource(handle);
+    textures = (GolTextureSet*)record->unkC;
+    GolMaterial* m = (GolMaterial*)textures->getTexture(0);
+    ParticleSystem* system = (ParticleSystem*)handle->unk3C;
+    system->setShapeAndMaterial(m, unk20, unk28, unk24, unk2C, unk30, (Vec3f*)&unk38);
+}
+
+void ParticleEffect::releaseResource() {
+    Effect::releaseResource();
+}
+
+s32 ParticleEffect::update(s32 dt) {
+    if (next != NULL) {
+        next->update(dt);
+    }
+    if (unk1C != 0) {
+        Unk_800CAA20* handle = (Unk_800CAA20*)obj;
+        if (handle != NULL) {
+            if (enabled != 0) {
+                u32 period = ((ParticleEffectRecord*)record)->unk40;
+                if (period != 0) {
+                    for (elapsed += dt; period < elapsed; elapsed -= period) {
+                        emit(0, NULL, -1);
+                    }
+                } else {
+                    elapsed = 0;
+                }
+            }
+            systemOf(obj)->update(dt);
+            if (unk60 != 0) {
+                Vec3f pos;
+                owner->getPosition(&pos);
+                addOffset(&pos, &offset);
+                systemOf(obj)->steerTowards(dt, unk64, unk68, &pos);
+            }
+        } else {
+            takeResource(gEffectResources->lists[2].claimAny(this));
+        }
+    }
+    return 0;
+}
+
 // Writes `str` in particles, one per character, centred on the owner and running along the
 // camera's right-hand side (`arg` is the object to emit from; NULL: the owner).
-#ifdef NON_MATCHING
-void ParticleEffect::emitText(const char* str, s32 arg) {  // differs: the character is sign-extended for getAdvance (the ROM passes the byte as loaded) and the loop test is laid out differently
+void ParticleEffect::emitText(const char* str, s32 arg) {
     ChaseCamera* cam = gChaseCamera;
     Vec3f fwd;
     Vec3f up;
@@ -105,7 +192,7 @@ void ParticleEffect::emitText(const char* str, s32 arg) {  // differs: the chara
     pos.x = 0.0f;
     vec3_addTo(&pos, &step);
     while (*str != '\0') {
-        u8 ch = *str;
+        s32 ch = *str;
 
         emit(arg, &pos, ch);
         gTextRenderer->scale = 1.0f;
@@ -114,22 +201,12 @@ void ParticleEffect::emitText(const char* str, s32 arg) {  // differs: the chara
         vec3_addTo(&pos, &step);
     }
 }
-#else
-INCLUDE_ASM("src/seg2/particle_effect", emitText__14ParticleEffectPCcl);
-#endif
-
-// -256..255 from the shared random table (name_utils).
-static inline s32 randomSpread() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
-    return (gRandTable[gRandIndex] & 0x1FF) - 0x100;
-}
 
 // Emits the record's count of particles from `arg` (an object; NULL: the owner): at its
 // position plus the record's offset (in its frame) and `pos` if given, moving with the record's
 // velocity (in its frame) spread at random. A character other than -1 sets the particle's
 // material to the text renderer's glyph; a space emits nothing.
-#ifdef NON_MATCHING
-void ParticleEffect::emit(s32 arg, Vec3f* pos, s32 ch) {  // differs: the count test (compared with -1 after the decrement) and the glyph's character sign-extended
+void ParticleEffect::emit(s32 arg, Vec3f* pos, s32 ch) {
     GameObject* src = (GameObject*)arg;
     ParticleEffectRecord* rec;
     s32 n;
@@ -142,7 +219,11 @@ void ParticleEffect::emit(s32 arg, Vec3f* pos, s32 ch) {  // differs: the count 
     if (unk1C == 0 || obj == NULL) {
         return;
     }
-    while (n-- != 0) {
+    while (1) {
+        s32 left = n--;
+        if (left == 0) {
+            break;
+        }
         EffectRecordVec3 off;
         Vec3f at;
         Vec3f fwd;
@@ -179,107 +260,14 @@ void ParticleEffect::emit(s32 arg, Vec3f* pos, s32 ch) {  // differs: the count 
         if (pos != NULL) {
             vec3_addTo(&at, pos);
         }
-        ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->width = unk20 * 32.0f;
-        ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->height = unk28 * 32.0f;
+        systemOf(obj)->width = unk20 * 32.0f;
+        systemOf(obj)->height = unk28 * 32.0f;
         if (ch != ' ') {
-            p = ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->spawn(&at, &vel, 1000);
+            p = systemOf(obj)->spawn(&at, &vel, 1000);
             if (ch != -1) {
                 // the glyph image's first material
                 p->unk3C = **(GolMaterial***)((u8*)gTextRenderer->getGlyphImage(ch) + 8);
             }
         }
     }
-}
-#else
-INCLUDE_ASM("src/seg2/particle_effect", emit__14ParticleEffectlP5Vec3fl);
-#endif
-
-void ParticleEffect::releaseResource() {
-    Effect::releaseResource();
-}
-
-#ifdef NON_MATCHING
-// differs: the arguments are loaded in another order, leaving the jal delay slot empty in the ROM
-void ParticleEffect::takeResource(Unk_800CAA20* handle) {
-    GolTextureSet* textures;
-
-    Effect::takeResource(handle);
-    textures = (GolTextureSet*)record->unkC;
-    ((ParticleSystem*)handle->unk3C)->setShapeAndMaterial((GolMaterial*)textures->getTexture(0), unk20, unk28, unk24, unk2C, unk30, (Vec3f*)&unk38);
-}
-#else
-INCLUDE_ASM("src/seg2/particle_effect", takeResource__14ParticleEffectP12Unk_800CAA20);
-#endif
-
-void ParticleEffect::deactivate() {
-    Effect::deactivate();
-}
-
-void ParticleEffect::activate() {
-    Effect::activate();
-}
-
-s32 ParticleEffect::draw() {
-    Effect::draw();
-    if (unk1C != 0 && obj != 0) {
-        ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
-    }
-    return 0;
-}
-
-void ParticleEffect::release() {
-    Effect::release();
-}
-
-void ParticleEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
-    ParticleEffectRecord* rec = (ParticleEffectRecord*)record;
-
-    unk20 = rec->unk28;
-    unk24 = rec->unk2C;
-    unk28 = rec->unk30;
-    unk2C = rec->unk34;
-    unk30 = rec->unk38;
-    unk34 = rec->unk3C;
-    unk38 = rec->unk48;
-    unk60 = rec->unk80;
-    unk64 = rec->unk84;
-    unk68 = rec->unk88;
-    offset = rec->unk74;
-    Effect::setup(type, owner, record);
-}
-
-INCLUDE_RODATA("src/seg2/particle_effect", _vt.14ParticleEffect);
-
-
-ParticleEffect::~ParticleEffect() {
-}
-
-
-ParticleEffect::ParticleEffect() {
-    elapsed = 0;
-    enabled = 0;
-}
-
-void ParticleEffect::disable() {
-    enabled = 0;
-}
-
-void ParticleEffect::enable() {
-    enabled = 1;
-}
-
-f32 ParticleEffect::getHeight() {
-    return unk28;
-}
-
-f32 ParticleEffect::getWidth() {
-    return unk20;
-}
-
-void ParticleEffect::setHeight(f32 v) {
-    unk28 = v;
-}
-
-void ParticleEffect::setWidth(f32 v) {
-    unk20 = v;
 }

@@ -41,8 +41,6 @@ loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15
 claimSlot__18EffectResourceListP6EffectUl,src/seg2/effect_resource_list,1,the gEffectMaster load is scheduled before the slot address
 claimAny__18EffectResourceListP6Effect,src/seg2/effect_resource_list,2,the branch: count - 1 sits in the delay slot of a bnez
-update__14ParticleEffectl,src/seg2/particle_effect,1,the two vector addresses of the offset add swap v0/v1
-takeResource__14ParticleEffectP12Unk_800CAA20,src/seg2/particle_effect,2,arguments loaded in another order; the ROM leaves the jal delay slot empty
 setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 enter__12PreGameState,src/seg2/pregame_state,1,"keeps levelName's address in $s0 across the call; the ROM recomputes it (same in every game state's vfunc3)"
 enter__13FrontEndState,src/seg2/front_end_state,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
@@ -146,8 +144,6 @@ showLevelSelect__9UiManager,src/seg2/ui_manager,1,saved registers numbered diffe
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
 setup__11TrailEffectlP10GameObjectP12EffectRecord,src/seg2/trail_effect,2,the record pointer is not copied for the material-set load; the 5.0f load is hoisted above the 1.0f one (pool order differs)
-emitText__14ParticleEffectPCcl,src/seg2/particle_effect,2,the character is sign-extended for getAdvance__12TextRendererc (the ROM passes the loaded byte: the parameter looks like plain char); the loop test is laid out differently
-emit__14ParticleEffectlP5Vec3fl,src/seg2/particle_effect,2,the count loop compares with -1 after the decrement (the ROM tests a copy); the glyph's character is sign-extended (the ROM passes the low byte)
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
 update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ
 update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time step on the stack and uses one more saved float (frame 0x18 larger); allocation and scheduling differ
