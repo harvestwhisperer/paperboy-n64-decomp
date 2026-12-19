@@ -623,7 +623,7 @@ void PakSaveMenu::buildSaveImage() {
             for (u32 j = 0; j < 32; j++) {
                 PakSaveMenu_SaveSlot* to = &route->slots[j];
                 to->flag30 = slots[j].unkBit30;
-                to->flag31 = *(s32*)&slots[j] >> 31;
+                to->flag31 = slots[j].unkBit31;
             }
             routes++;
         } else {

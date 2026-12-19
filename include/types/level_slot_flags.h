@@ -5,7 +5,7 @@
 
 /* One of LevelSlotFlags's 32 slots: two flags on top of a 30-bit value. */
 struct LevelSlotFlags_Slot {
-    u32 unkBit31 : 1;
+    s32 unkBit31 : 1;
     s32 unkBit30 : 1;
     u32 unkBits : 30;
 };

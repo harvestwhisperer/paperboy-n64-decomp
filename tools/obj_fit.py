@@ -90,7 +90,8 @@ def scan(vers: list[str]) -> list[dict]:
 
 def apply(found: list[dict]) -> int:
     """A pad row (every version: piece start + the object's size) and TU after each section that
-    ends before its piece; an existing row there gets the missing versions' addresses."""
+    ends before its piece; an existing row there gets the missing versions' addresses. A section that
+    ends early in some versions only, or with another size, is reported and left alone."""
     ref = atlas.VERSIONS[0]
     rows = atlas.read_csv(atlas.SYMBOLS, atlas.SYM_FIELDS)
     tus = atlas.read_csv(atlas.TUS, atlas.TU_FIELDS)
@@ -101,8 +102,15 @@ def apply(found: list[dict]) -> int:
         span = d["end"] - d["start"]
         if d["size"] is not None and d["size"] < span and span - d["size"] < 16 and d["end"] % 16 == 0:
             sizes.setdefault((d["tu"], d["sect"]), d["size"])
+    per: dict[tuple[str, str], dict[str, int]] = {}
+    for d in found:
+        per.setdefault((d["tu"], d["sect"]), {})[d["ver"]] = d["size"]
     n = 0
     for (tu, sect), size in sorted(sizes.items()):
+        if per[tu, sect] != {v: size for v in atlas.VERSIONS if (tu, sect) in starts[v]}:
+            print(f"{tu} {sect}: ends early in {', '.join(per[tu, sect])} only, or not at the same size; "
+                  "add the pad rows by hand (pad/<seg>_<ver>_<vram>)")
+            continue
         e = {v: starts[v][(tu, sect)][0] + size for v in atlas.VERSIONS if (tu, sect) in starts[v]}
         if ref not in e:
             continue
@@ -142,7 +150,7 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
     vers = atlas.VERSIONS if a.version == "all" else [a.version]
-    found = scan(vers)
+    found = scan(atlas.VERSIONS if a.apply else vers)
     for d in found:
         got = "no object (run make)" if d["size"] is None else f"object 0x{d['size']:X}"
         print(f"{d['ver']:4} {d['tu']:24} {d['sect']:7} piece {d['start']:08X}-{d['end']:08X} "
