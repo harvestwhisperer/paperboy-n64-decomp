@@ -6,5 +6,5 @@ no | getSubscriberCount__11LevelRecord | 800CAF14 | 0x34 | - | - | game_sub_cont
 no | countMarked__11LevelRecord | 800CAF48 | 0x34 | - | - | - | - | level_slot_flags | 0 | - | - | -
 no | _._11LevelRecord | 800CAF7C | 0x24 | - | - | game_sub_context:2 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj demo_recording game_settings
 open ro:- da:- | __11LevelRecord | 800CAFA0 | 0xA0 | - | - | game_sub_context:2 | - | level_slot_flags | 1: NONE || Map: On | - | - | -
-open ro:- da:- | setFlag__11LevelRecordll | 800CB040 | 0x40 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | testFlag__11LevelRecordl | 800CB080 | 0x1C | - | - | ldb_reader:5 game_object_manager:5 | - | - | 0 | - | - | -
+open ro:- da:- | setFlag__8FlagMaskll | 800CB040 | 0x40 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | testFlag__8FlagMaskl | 800CB080 | 0x1C | - | - | ldb_reader:5 game_object_manager:5 | - | - | 0 | - | - | -

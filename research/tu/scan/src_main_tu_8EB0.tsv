@@ -2,7 +2,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800082B0	__14GameSubContext	396					2	0		start
 8000843C	resetProgress__14GameSubContext	380	0	0	ok	-	1	0		no
 800085B8	init__14GameSubContext	372	0	0	align	-	2	0		no
-8000872C	getScoreTotal__14GameSubContextl	288	0	0	shared D_80000770	-	0	0		no
+8000872C	getScoreTotal__14GameSubContext	288	0	0	shared D_80000770	-	0	0		no
 8000884C	takeDamage__14GameSubContextl	236	0	0	shared D_80000770	-	1	0		no
 80008938	updateUnlockedLevels__14GameSubContext	592	0	0	shared D_8000075C	-	0	0		no
 80008B88	resetUnlockedLevels__14GameSubContext	68	0	0	shared D_8000075C	-	0	0		no

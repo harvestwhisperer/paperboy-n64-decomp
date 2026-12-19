@@ -263,7 +263,7 @@ Purpose: one derived game-object class. All functions but 0x800F5514 are in vtab
 (base: game_object).
 No cut. Rejected: 0x800F54F0 and 0x800F55A0 are vtable methods.
 
-## src/seg2/house_events — cut at 0x800F7A40 (likely)
+## src/seg2/house — cut at 0x800F7A40 (likely)
 Purpose:
 - 0x800F55C0–0x800F7A3C: the delivery/score message system. Strings "NICE", "DELIVERY",
   "PSYCHO! %d FT.", "LONG! %d FT", "levels\". Singleton gRoute (dtor 0x800F7924, ctor
@@ -310,7 +310,7 @@ were settled by their vtables or callback tables alone, with only spot reads of 
 src/seg2/menu_input	handleEvent__11PlayerInputlUl	proven	open+; rodata junk pad 0x800B57E8 (us "d..Spli", pal stale word) right after vtable _vt.9MenuInput and the next object's rodata at 0x800B57F0; no cross calls; vtables _vt.9MenuInput/_vt.11PlayerInput on separate sides
 src/seg2/object_table	freeAll__14ObjectBehavior	likely	sections silent; vtable _vt.11ObjectTable class (object list) wholly before, the model-data holder used by obb_loader after; no calls inside the TU at all; different field layouts and callers
 src/seg2/world_collision	ObjectGroup_BuildAll	proven	open+; side 1 floats end at 0x800B8670 and own gWorldCollision, whose external users (chase_camera, driving_motion..wander_motion, player) are exactly side 1's callers; singleton dtor/ctor closes side 1; no cross calls
-src/seg2/house_events	_._7ByteSet	likely	sections silent; byte-set class never called from the TU (only object_table, obb_loader); follows the singleton dtor/ctor that closes the main class; sibling class in its own tiny TU token_list
+src/seg2/house	_._7ByteSet	likely	sections silent; byte-set class never called from the TU (only object_table, obb_loader); follows the singleton dtor/ctor that closes the main class; sibling class in its own tiny TU token_list
 ```
 
 ## purpose
@@ -339,7 +339,7 @@ src/seg2/game_object_manager	track-object manager ("TrackObj"), vtable _vt.17Gam
 src/seg2/object_desc	scene-node records: small named record and 0xBC-byte linked node record
 src/seg2/object_desc_db	singleton manager of object_desc nodes with name lookup
 src/seg2/billboard_object	derived game-object class, vtable _vt.15BillboardObject
-src/seg2/house_events	delivery/score message system singleton gRoute ("PSYCHO! %d FT.") | byte-set helper class; cut at 0x800F7A40
+src/seg2/house	delivery/score message system singleton gRoute ("PSYCHO! %d FT.") | byte-set helper class; cut at 0x800F7A40
 src/seg2/game_object	base game-object class, vtable _vt.10GameObject (inherited by ~30 vtables)
 ```
 

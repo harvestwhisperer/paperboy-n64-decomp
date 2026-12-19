@@ -26,15 +26,15 @@ no | joinObjects__5House | 800F6898 | 0xDC | - | joinAll__5Route | - | setSubscr
 no | func_800F6974 | 800F6974 | 0x8 | - | load__5RoutePCc | - | - | - | 0 | - | - | -
 no | _._5House | 800F697C | 0x50 | - | _._5Route | - | - | _op_vdel heap_pool_global | 0 | - | - | -
 no | __5House | 800F69CC | 0x64 | - | __5Route | - | - | - | 0 | - | - | -
-open ro:- da:- | updateStats__5Route | 800F6A30 | 0x170 | - | finish__5Route subscribeFirst__5RouteUc saveSubscriptions__5RouteP14LevelSlotFlags loadSubscriptions__5RouteP14LevelSlotFlags | level_table:5 round_clock:2 headline_list:1 route_map:1 game_object_manager:2 scripted_object:1 | - | - | 0 | - | - | -
+open ro:- da:- | updateStats__5Route | 800F6A30 | 0x170 | - | finish__5Routel subscribeFirst__5RouteUc saveSubscriptions__5RouteP14LevelSlotFlags loadSubscriptions__5RouteP14LevelSlotFlags | level_table:5 round_clock:2 headline_list:1 route_map:1 game_object_manager:2 scripted_object:1 | - | - | 0 | - | - | -
 open ro:- da:- | restoreSaved__5RouteUcP14LevelSlotFlags | 800F6BA0 | 0x1D4 | - | initFromSave__5RouteP14LevelSlotFlagsl | - | - | - | 0 | -; shared 1 | - | -
-no | finish__5Route | 800F6D74 | 0x150 | - | - | level_table:1 | updateStats__5Route addSubscriber__5Route hasSubscriber__5Route | - | 0 | -; shared 1 | - | -
+no | finish__5Routel | 800F6D74 | 0x150 | - | - | level_table:1 | updateStats__5Route addSubscriber__5Route hasSubscriber__5Route | - | 0 | -; shared 1 | - | -
 no | setThreshold__5RoutelSc | 800F6EC4 | 0xC | - | - | udb_reader:1 | - | - | 0 | - | - | -
 open ro:- da:- | getThreshold__5Routel | 800F6ED0 | 0x10 | - | - | round_clock:1 | - | - | 0 | - | - | -
 open ro:- da:- | indexOf__5RouteP5House | 800F6EE0 | 0x58 | - | Route_HouseIndex | - | - | - | 0 | - | - | -
 no | findHouse__5RoutePCcl | 800F6F38 | 0xA0 | - | - | game_object_manager:1 | hasKey__5HousePCcl | - | 0 | - | - | -
-no | addSubscriber__5Route | 800F6FD8 | 0x7C | - | finish__5Route | - | setSubscriber__5HouseUl | - | 0 | -; shared 1 | - | -
-no | hasSubscriber__5Route | 800F7054 | 0x54 | - | finish__5Route | - | - | - | 0 | - | - | -
+no | addSubscriber__5Route | 800F6FD8 | 0x7C | - | finish__5Routel | - | setSubscriber__5HouseUl | - | 0 | -; shared 1 | - | -
+no | hasSubscriber__5Route | 800F7054 | 0x54 | - | finish__5Routel | - | - | - | 0 | - | - | -
 no | hideNotToday__5Route | 800F70A8 | 0x6C | - | joinAll__5Route | - | - | house_events | 0 | - | - | -
 no | subscribeFirst__5RouteUc | 800F7114 | 0xA8 | - | loadSubscriptions__5RouteP14LevelSlotFlags | - | setSubscriber__5HouseUl updateStats__5Route | - | 0 | - | - | -
 no | saveSubscriptions__5RouteP14LevelSlotFlags | 800F71BC | 0xC0 | - | - | level_table:1 | updateStats__5Route | game_sub_context | 0 | -; shared 1 | - | -

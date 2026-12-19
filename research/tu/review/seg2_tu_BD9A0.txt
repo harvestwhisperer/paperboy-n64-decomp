@@ -1,4 +1,4 @@
-# src/seg2/house_events  us rom BD9A0-BE2F0  vram 800F55C0-800F5F10  7 functions
+# src/seg2/house  us rom BD9A0-BE2F0  vram 800F55C0-800F5F10  7 functions
 # rodata: 17 labels 800B8AC0-800B8B60
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | addObject__5HouseP14ScriptedObject | 800F55C0 | 0x148 | - | - | route:1 | - | _op_vdel _op_vnew string scripted_object | 0 | -; shared 1 | - | -

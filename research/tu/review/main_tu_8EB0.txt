@@ -5,7 +5,7 @@
 START | __14GameSubContext | 800082B0 | 0x18C | - | - | pak_note_name:1 | resetLives__14GameSubContext resetHealth__14GameSubContext | - | 2: TITLES || NULL | -; shared 1 | - | -
 no | resetProgress__14GameSubContext | 8000843C | 0x17C | - | - | game_session:1 pak_save_menu:2 | updateUnlockedLevels__14GameSubContext resetUnlockedLevels__14GameSubContext | _op_vdel _op_vnew level_record game_settings headline_db | 1: PLAYER | -; shared 2 | - | -
 no | init__14GameSubContext | 800085B8 | 0x174 | - | - | pak_note_name:1 | - | _op_vnew gol_stream rom_file heap_pool_global level_record game_settings | 2: \\GameData\\nothing.txt | - | - | -
-no | getScoreTotal__14GameSubContextl | 8000872C | 0x120 | - | - | level_table:1 | - | level_record | 0 | -; shared 1 | - | -
+no | getScoreTotal__14GameSubContext | 8000872C | 0x120 | - | - | level_table:1 | - | level_record | 0 | -; shared 1 | - | -
 no | takeDamage__14GameSubContextl | 8000884C | 0xEC | - | - | scripted_object:1 player:1 driving_motion:1 | killPlayer__14GameSubContext | music_player ui_manager player | 1 | -; shared 4 | - | -
 no | updateUnlockedLevels__14GameSubContext | 80008938 | 0x250 | - | resetProgress__14GameSubContext | game_session_frame:1 front_end_state:1 ui_commands:1 cheat_codes:1 | - | level_record level_table | 0 | -; shared 2 | - | -
 no | resetUnlockedLevels__14GameSubContext | 80008B88 | 0x44 | - | resetProgress__14GameSubContext | cheat_codes:1 | - | - | 0 | - | - | -

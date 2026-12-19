@@ -476,7 +476,8 @@ pad/seg2_800CAB8C,pad,92F6C-92F70,9309C-930A0,split,linker padding: junk bytes
 src/seg2/dispatch_entity,game,92F70-92FD0,930A0-93100,split,pad
 src/seg2/level_db,game,92FD0-932BC,93100-933EC,split,review
 pad/seg2_800CAEDC,pad,932BC-932C0,933EC-933F0,split,linker padding: junk bytes
-src/seg2/level_record,game,932C0-9347C,933F0-935AC,split,pad
+src/seg2/level_record,game,932C0-93420,933F0-93550,split,pad
+src/seg2/flag_mask,game,93420-9347C,93550-935AC,split,pad-less cut: another class after LevelRecord's constructor; 16-aligned
 pad/seg2_800CB09C,pad,9347C-93480,935AC-935B0,split,linker padding: junk bytes
 src/seg2/demo_recording,game,93480-93B5C,935B0-93C8C,split,pad
 pad/seg2_800CB77C,pad,93B5C-93B60,93C8C-93C90,split,linker padding: junk bytes
@@ -572,7 +573,7 @@ src/seg2/object_desc_db,game,BCFA0-BD778,BD1A0-BD978,split,pad
 pad/seg2_800F5398,pad,BD778-BD780,BD978-BD980,split,linker padding: junk bytes
 src/seg2/billboard_object,game,BD780-BD99C,BD980-BDB9C,split,pad
 pad/seg2_800F55BC,pad,BD99C-BD9A0,BDB9C-BDBA0,split,linker padding: junk bytes
-src/seg2/house_events,game,BD9A0-BEE10,BDBA0-BF010,split,pad; House (-O3)
+src/seg2/house,game,BD9A0-BEE10,BDBA0-BF010,split,pad; House (-O3)
 src/seg2/route,game,BEE10-BFE20,BF010-C0020,split,"pad-less cut: -O3 order (updateStats, restoreSaved, finish in place, then the reversed tail); 16-aligned"
 src/seg2/byte_set,game,BFE20-BFF48,C0020-C0148,split,pad-less cut: the Route constructor ends the tail before it; 16-aligned
 pad/seg2_800F7B68,pad,BFF48-BFF50,C0148-C0150,split,linker padding: junk bytes

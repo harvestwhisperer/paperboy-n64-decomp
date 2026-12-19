@@ -106,7 +106,7 @@ boundary	section	label	tu	words	where
 800B8770	rodata	_vt.17GameObjectManager	src/seg2/game_object_manager	800D4CF8/800F23D0	end
 800B88D0	rodata	D_800B8770	src/seg2/object_desc	776C0028/776C0000	end
 800B8AC0	rodata	D_800B8AB8	src/seg2/billboard_object	800D72E8/80101060	end
-800B8B60	rodata	D_800B8B58	src/seg2/house_events	800F9BF0/428C0000	end
+800B8B60	rodata	D_800B8B58	src/seg2/house	800F9BF0/428C0000	end
 800B8B70	rodata	D_800B8B68	src/seg2/route	000F9A84/000FE2EB	end
 800B9720	rodata	D_800B9710	src/seg2/pulsing_object	00000000/80101060	end
 800BA890	rodata	D_800BA884	src/seg2/player	4A554D42/41800000	end

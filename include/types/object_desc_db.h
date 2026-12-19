@@ -17,7 +17,7 @@ class ObjectDescDb {
     ObjectDesc* add();
     void func_800F4D48() asm("func_800F4D48");
     void remove(ObjectDesc* desc);
-    GameObject* findObject(const char* name, s32 key) asm("findObject__12ObjectDescDbPCcSc");
+    GameObject* findObject(const char* name, s32 key);
     GameObject* getObject(const char* name, s32 n);
     s32 getKind(const char* name);
     s32 contains(const char* name);

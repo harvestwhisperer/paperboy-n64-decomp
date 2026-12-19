@@ -65,7 +65,7 @@ src/seg2/game_object_manager func_800F1FA0 coarse pad
 src/seg2/object_desc func_800F46C0 coarse pad
 src/seg2/object_desc_db func_800F4BC0 coarse pad
 src/seg2/billboard_object func_800F53A0 coarse pad
-src/seg2/house_events func_800F55C0 coarse pad
+src/seg2/house func_800F55C0 coarse pad
 src/seg2/game_object func_800F7B70 coarse pad
 src/seg2/tu_C2E50 func_800FAA70 coarse pad
 src/seg2/scripted_object func_800FAB20 coarse pad

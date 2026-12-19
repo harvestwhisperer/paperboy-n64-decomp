@@ -26,7 +26,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F69CC	__5House	100	0	0	-	-	0	0		no
 800F6A30	updateStats__5Route	368	1	1	-	-	0	0		open
 800F6BA0	restoreSaved__5RouteUcP14LevelSlotFlags	468	1	1	-	-	0	0		open
-800F6D74	finish__5Route	336	0	0	-	-	0	0		no
+800F6D74	finish__5Routel	336	0	0	-	-	0	0		no
 800F6EC4	setThreshold__5RoutelSc	12	0	0	-	-	0	0		no
 800F6ED0	getThreshold__5Routel	16	1	1	-	-	0	0		open
 800F6EE0	indexOf__5RouteP5House	88	1	1	-	-	0	0		open

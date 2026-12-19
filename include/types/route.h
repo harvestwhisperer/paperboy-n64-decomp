@@ -21,7 +21,7 @@ SIZE_ASSERT(HouseKey, 0xC);
 struct House {
     /* 0x00 */ s32 subscriber;
     /* 0x04 */ s32 delivered;
-    /* 0x08 */ s32 bonus;        // the paper went in (house_events's perfect)
+    /* 0x08 */ s32 bonus;        // the paper went in (house's perfect)
     /* 0x0C */ s32 damaged;
     /* 0x10 */ s32 inUse;
     /* 0x14 */ Vec3f unk14;
@@ -94,7 +94,7 @@ struct Route {
     ~Route();
     void updateStats();
     void restoreSaved(u8 n, LevelSlotFlags* save);
-    void finish(s32 unused) asm("finish__5Route");
+    void finish(s32 unused);
     void setThreshold(s32 i, s8 value);
     s8 getThreshold(s32 i);
     u32 indexOf(House* house);

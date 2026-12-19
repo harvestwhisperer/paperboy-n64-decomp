@@ -2,6 +2,7 @@
 #include "types/track_obj.h"
 #include "types/scripted_object.h"
 #include "types/game_object_manager.h"
+#include "types/flag_mask.h"
 #include "types/game_object.h"
 #include "types/object_behavior.h"
 #include "types/game.h"
@@ -176,9 +177,10 @@ void GameObjectManager::initGroupDefs(GameObject* obj, u32 mask, ObjectBehavior*
         obj->allocGroupDefs(obb->groupCount);
         mask = 0xFFFFFFFF;
     }
-    GameObjectManager_FlagReader flags(&mask);
+    FlagMask flags;
+    flags.start(&mask);
     for (i = 0; i < obj->getGroupDefCount(); i++) {
-        if (flags.testFlag(flags.next++)) {
+        if (flags.testNext()) {
             obj->getGroupDef(i)->copyFrom(obb->getGroup(i));
         } else {
             obj->getGroupDef(i)->copyNumber(obb->getGroup(i));
@@ -196,9 +198,10 @@ void GameObjectManager::initValues(GameObject* obj, u32 mask, ObjectBehavior* ob
         obj->allocValues(obb->varCount);
         mask = 0xFFFFFFFF;
     }
-    GameObjectManager_FlagReader flags(&mask);
+    FlagMask flags;
+    flags.start(&mask);
     for (i = 0; i < obj->getValueCount(); i++) {
-        if (flags.testFlag(flags.next++)) {
+        if (flags.testNext()) {
             obj->setValue(i, obb->getVariableKey(i));
         }
         if (obj->isInstanced()) {
@@ -216,9 +219,10 @@ void GameObjectManager::initPaths(GameObject* obj, u32 mask, ObjectBehavior* obb
         obj->allocPaths(obb->pathCount);
         mask = 0xFFFFFFFF;
     }
-    GameObjectManager_FlagReader flags(&mask);
+    FlagMask flags;
+    flags.start(&mask);
     for (i = 0; i < obj->getPathCount(); i++) {
-        if (flags.testFlag(flags.next++)) {
+        if (flags.testNext()) {
             obj->getPath(i)->copy(obb->getPath(i));
         } else {
             obj->getPath(i)->func_80113060(obb->getPath(i));
@@ -321,9 +325,10 @@ void GameObjectManager::initRegions(GameObject* obj, u32 mask, ObjectBehavior* o
         obj->allocRegions(regionCount(obb));
         mask = 0xFFFFFFFF;
     }
-    GameObjectManager_FlagReader flags(&mask);
+    FlagMask flags;
+    flags.start(&mask);
     for (i = 0; i < obj->getRegionCount(); i++) {
-        if (flags.testFlag(flags.next++)) {
+        if (flags.testNext()) {
             obj->getRegion(i)->copy(obb->getRegion(i));
         } else {
             obj->getRegion(i)->copyAttached(obb->getRegion(i));

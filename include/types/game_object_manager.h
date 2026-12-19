@@ -11,24 +11,6 @@ class ObjectBehavior;
 
 #define UNK_800B8730_MAX_NAMES 200
 
-// The holder setup's flag reader (GameObjectManager::initRegions, initPaths, initValues,
-// initGroupDefs): a flag word read bit by bit from `next`. It has LevelRecord's first words (the
-// word's address at 4), and its test is LevelRecord::testFlag.
-struct GameObjectManager_FlagReader {
-    /* 0x0 */ s32 unk0;
-    /* 0x4 */ u32* bits;
-    /* 0x8 */ s32 next;
-    /* 0xC */ s32 unkC;
-
-    GameObjectManager_FlagReader(u32* word) {
-        next = 0;
-        unkC = 0;
-        bits = word;
-    }
-    s32 testFlag(s32 bit) asm("testFlag__11LevelRecordl");
-};
-SIZE_ASSERT(GameObjectManager_FlagReader, 0x10);
-
 // game_object_manager: the round's object manager (one instance, gGameObjectManager; the game session's unk34).
 // It makes the game objects of the track objects (makeObject), keeps them in its list
 // (ObjectTable) and runs them each frame, and shares the `.OBB` holders (ObjectBehavior) and

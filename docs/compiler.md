@@ -1144,6 +1144,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `if (x == N) { short } else { long }` against `if (x != N) { long } else { short }`: the same instructions, but the second
   drops a later `addu $a0, $s0` that the label of the first keeps (`runTimedStep__8Tutorialll`).
 - An argument passed without its mask or sign extension (`lw $a2, 8($a1)`) where the callee extends it: the parameter is
-  an `s32` the callee casts (`findObject__12ObjectDescDbPCcSc`).
+  an `s32` the callee casts (`findObject__12ObjectDescDbPCcl`).
 - The literals of a global pointer array open the TU's `.rodata`, after any "NULL" of a header
   (`gTutorialTexts`): a piece before them that ends in text belongs to the next TU.

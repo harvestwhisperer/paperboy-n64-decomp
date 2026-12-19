@@ -70,7 +70,7 @@
 - `matchesDifficulty__17GameObjectManagerP10GameObject` tests the difficulty (`GameSettings::difficulty`), not a game mode;
   `isInGameMode` is "takes part in this round".
 - `GameObjectManager_FlagReader` (`include/types/game_object_manager.h`): the 16-byte reader of a
-  holder mask; its test is `testFlag__11LevelRecordl` (an asm label on the struct's method):
+  holder mask; its test is `testFlag__8FlagMaskl` (an asm label on the struct's method):
   LevelRecord begins with the same words (the flag word's address at 4). The real class may be a
   bit-array base of LevelRecord whose method pass 7 named after LevelRecord.
 - `CameraDriver::getFarPoint` returns the far distance (f32, `$f0` used by `update`); its draft

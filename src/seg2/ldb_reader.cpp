@@ -11,7 +11,7 @@
 #include "types/game.h"
 #include "types/level_db.h"
 #include "types/ui_command_registry.h"
-#include "types/ldb_mask.h"
+#include "types/flag_mask.h"
 #include "src/main/name_utils.h"
 #include "src/seg2/object_record_list.h"
 #include "src/seg2/player.h"
@@ -26,19 +26,6 @@ INCLUDE_RODATA("src/seg2/ldb_reader", D_800B22F0);
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();
     return parser->stringValue;
-}
-
-// Whether the next entry of a `[n] [mask]` list is masked out: the records' flag-word reader
-// (LevelRecord::testFlag over `mask`, bit `next`, counting up).
-static inline s32 isSkipped(LdbMask* mask) {
-    return ((LevelRecord*)mask)->testFlag(mask->next++);
-}
-
-// Starts a mask reader over `bits`.
-static inline void initMask(LdbMask* mask, u32* bits) {
-    mask->next = 0;
-    mask->unkC = 0;
-    mask->bits = bits;
 }
 
 #ifdef NON_MATCHING
@@ -295,7 +282,7 @@ void Ldb_ReadPropsHidden(ObjectRecord* rec, GolFileParser* parser) {
 // Absolute), flags until its closure (Unk42, then Closed or Open), its type (PathType0, Polyline,
 // Spline with a tension, PathType3) and `[nodes]` flag and position each.
 void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the closure loop and type switch lay out differently, one instruction short
-    LdbMask bits;
+    FlagMask flags;
     u32 mask;
     Vec3f v;
     parser->expectToken(TOKEN_OPEN_BRACKET);
@@ -307,9 +294,9 @@ void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec) {  // differs: the 
     rec->masks[0] = mask;
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    initMask(&bits, &mask);
+    flags.start(&mask);
     for (u32 i = 0; i < count; i++) {
-        if (isSkipped(&bits)) {
+        if (flags.testNext()) {
             continue;
         }
         Path* path = &rec->getItems()[i];
@@ -379,7 +366,7 @@ INCLUDE_ASM("src/seg2/ldb_reader", Ldb_ReadPaths);
 // Reads the record's spheres: `[n] [mask]`, then per unmasked sphere its anchoring (Relative or
 // Absolute), radius and position.
 void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
-    LdbMask bits;
+    FlagMask flags;
     u32 mask;
     Vec3f v;
     parser->expectToken(TOKEN_OPEN_BRACKET);
@@ -391,9 +378,9 @@ void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
     rec->masks[1] = mask;
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    initMask(&bits, &mask);
+    flags.start(&mask);
     for (u32 i = 0; i < count; i++) {
-        if (isSkipped(&bits)) {
+        if (flags.testNext()) {
             continue;
         }
         Region* sphere = &rec->getSpheres()[i];
@@ -416,7 +403,7 @@ void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec) {
 
 // Reads the record's data blocks: `[n] [mask]`, then per unmasked block a name and `[size]` ints.
 void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
-    LdbMask bits;
+    FlagMask flags;
     u32 mask;
     char name[8];
     parser->expectToken(TOKEN_OPEN_BRACKET);
@@ -428,9 +415,9 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
     rec->masks[2] = mask;
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    initMask(&bits, &mask);
+    flags.start(&mask);
     for (u32 i = 0; i < count; i++) {
-        if (isSkipped(&bits)) {
+        if (flags.testNext()) {
             continue;
         }
         u32 j = 0;
@@ -454,7 +441,7 @@ void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec) {
 #ifdef NON_MATCHING
 // The values block (`[n] [mask]`, an int per unmasked value; Ldb_ReadValues, inlined).
 static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
-    LdbMask bits;
+    FlagMask flags;
     u32 mask;
     parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
@@ -465,9 +452,9 @@ static inline void readValues(GolFileParser* parser, ObjectRecord* rec) {
     rec->masks[3] = mask;
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    initMask(&bits, &mask);
+    flags.start(&mask);
     for (u32 i = 0; i < count; i++) {
-        if (isSkipped(&bits)) {
+        if (flags.testNext()) {
             continue;
         }
         rec->getValues()[i] = parser->readInt();
@@ -867,7 +854,7 @@ void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section) {
 
 // Reads the record's values: `[n] [mask]`, an int per unmasked value.
 void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
-    LdbMask bits;
+    FlagMask flags;
     u32 mask;
     parser->expectToken(TOKEN_OPEN_BRACKET);
     u32 count = parser->readInt();
@@ -878,9 +865,9 @@ void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
     rec->masks[3] = mask;
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
-    initMask(&bits, &mask);
+    flags.start(&mask);
     for (u32 i = 0; i < count; i++) {
-        if (isSkipped(&bits)) {
+        if (flags.testNext()) {
             continue;
         }
         rec->getValues()[i] = parser->readInt();

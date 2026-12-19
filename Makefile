@@ -83,7 +83,7 @@ O3_SRCS := \
     src/seg2/byte_set.cpp \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
-    src/seg2/house_events.cpp \
+    src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \
     src/seg2/level_info.cpp \

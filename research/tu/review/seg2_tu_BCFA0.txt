@@ -3,7 +3,7 @@
 START | add__12ObjectDescDb | 800F4BC0 | 0x188 | - | - | game_session:1 ocb_reader:1 route_map:2 text_renderer:1 | - | _op_vdel _op_vnew libc string heap_pool_global object_desc | 0 | -; shared 1 | - | -
 no | func_800F4D48 | 800F4D48 | 0xC | - | - | ldb_reader:1 | - | - | 0 | - | - | -
 no | remove__12ObjectDescDbP10ObjectDesc | 800F4D54 | 0x64 | - | removeAll__12ObjectDescDb | - | - | object_desc | 0 | - | - | -
-no | findObject__12ObjectDescDbPCcSc | 800F4DB8 | 0xB8 | - | - | object_record:1 route:1 | - | name_utils | 0 | - | - | -
+no | findObject__12ObjectDescDbPCcl | 800F4DB8 | 0xB8 | - | - | object_record:1 route:1 | - | name_utils | 0 | - | - | -
 open ro:- da:- | getObject__12ObjectDescDbPCcl | 800F4E70 | 0xB4 | - | - | route_map:4 | - | name_utils | 0 | - | - | -
 no | getKind__12ObjectDescDbPCc | 800F4F24 | 0x90 | - | - | - | - | name_utils | 0 | - | - | -
 no | contains__12ObjectDescDbPCc | 800F4FB4 | 0x80 | - | - | object_record:1 | - | name_utils | 0 | - | - | -

@@ -30,7 +30,7 @@ SIZE_ASSERT(LevelHighScore, 0x18);
 class LevelRecord {
   public:
     /* 0x000 */ s32 unk0;
-    /* 0x004 */ u32* unk4; // a flag word: bit n is setFlag/testFlag's flag n
+    /* 0x004 */ s32 unk4; // the score (LevelTable::storeResults)
     /* 0x008 */ s32 unk8;
     /* 0x00C */ s32 unkC;
     /* 0x010 */ s32 unk10;
@@ -56,8 +56,6 @@ class LevelRecord {
     s32 countMarked();
     ~LevelRecord();
     LevelRecord();
-    void setFlag(s32 bit, s32 set);
-    s32 testFlag(s32 bit);
 };
 SIZE_ASSERT(LevelRecord, 0x144);
 
@@ -323,7 +321,7 @@ class GameSubContext {
 
     void resetProgress();
     void init();
-    u32 getScoreTotal() asm("getScoreTotal__14GameSubContextl");
+    u32 getScoreTotal();
     void takeDamage(s32);
     void updateUnlockedLevels();
     void resetUnlockedLevels();

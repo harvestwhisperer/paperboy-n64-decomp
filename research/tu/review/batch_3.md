@@ -260,7 +260,7 @@ Purpose: a settings/map object. It has a flag set at +0xB8 (level_slot_flags hel
 slots ("Map: On"). Ctor is `__11LevelRecord`, then come the bit set/test accessors.
 - Rejected `__11LevelRecord` (`open`): it builds the +0xB8 flag set that `countSubscribers__11LevelRecord`..`countMarked__11LevelRecord`
   read.
-  Rejected `setFlag__11LevelRecordll` and `testFlag__11LevelRecordl` (`open`): the trailing class-body accessors. One object.
+  Rejected `setFlag__8FlagMaskll` and `testFlag__8FlagMaskl` (`open`): the trailing class-body accessors. One object.
 
 ### src/seg2/demo_recording
 Purpose: the DMB scene-data container (singleton `gDemoRecording`), filled by bbb_reader's ".DMB" loader.

@@ -2,7 +2,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F4BC0	add__12ObjectDescDb	392					0	0		start
 800F4D48	func_800F4D48	12	0	0	-	-	0	0		no
 800F4D54	remove__12ObjectDescDbP10ObjectDesc	100	0	0	-	-	0	0		no
-800F4DB8	findObject__12ObjectDescDbPCcSc	184	0	0	-	-	0	0		no
+800F4DB8	findObject__12ObjectDescDbPCcl	184	0	0	-	-	0	0		no
 800F4E70	getObject__12ObjectDescDbPCcl	180	1	1	-	-	0	0		open
 800F4F24	getKind__12ObjectDescDbPCc	144	0	0	-	-	0	0		no
 800F4FB4	contains__12ObjectDescDbPCc	128	0	0	-	-	0	0		no

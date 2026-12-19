@@ -5,7 +5,7 @@
   (`House`, 0x54 bytes), `count` of them on the route in `order`, and the
   statistics made from them when `dirty` (total, subscribers, delivered, delivered
   subscribers, damaged; `subPct` delivered subscribers in percent, `pct` subscribers in
-  percent). At the end of a route (`finish__5Route`) houses become subscribers' by the
+  percent). At the end of a route (`finish__5Routel`) houses become subscribers' by the
   `thresholds`; subscriptions are saved/loaded through a word table (bit 30, bit 31 marks
   the word). `load__5RoutePCc` reads `levels\<name>.scb` (through pgb_scb_reader's
   `Scb_Read`). A house: subscriber, delivered, bonus, damaged, in use, two object lists

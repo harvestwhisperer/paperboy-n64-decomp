@@ -100,7 +100,7 @@ src/main/mus_audio_driver func_8003D240 split junk
 src/main/mus_music_bank func_8003DCE0 split review
 src/main/sound_front_end func_8004B460 split pad
 src/main/music_player func_8004B770 split junk
-src/seg2/house_events func_800F55C0 split pad
+src/seg2/house func_800F55C0 split pad
 src/seg2/route updateStats__5Route split -O3 order
 src/seg2/byte_set _._7ByteSet split -O3 order
 src/main/sound_source func_8003CA40 split pad

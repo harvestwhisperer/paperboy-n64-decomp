@@ -755,7 +755,7 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 | 0x77 | Hidden | int | `setHidden` |
 
 A masked list is `[n] [mask] {` items `}`: item i is read only when bit i of the mask is clear
-(`LdbMask`, `LevelRecord::testFlag`); the mask is also kept in `ObjectRecord::masks[0..3]` and the
+(`FlagMask::testFlag`); the mask is also kept in `ObjectRecord::masks[0..3]` and the
 skipped entries come from the object's script (`setupPaths`/`setupValues`... in makeObject). Most
 lists are fully masked (`Values [2] [-1] { }`: 4,427 of 4,449).
 

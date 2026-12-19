@@ -10482,3 +10482,9 @@ date,old,new,reason
 2026-12-19,sDefaultListenerForward,D_800054D0,a pooled constant aggregate: the C writes the literal
 2026-12-19,sDefaultListenerUp,D_800054DC,a pooled constant aggregate: the C writes the literal
 2026-12-19,gPathUp,D_800BBA2C,"a constant initialiser of Path::rotateAbout (a literal), not a variable"
+2026-12-19,findObject__12ObjectDescDbPCcSc,findObject__12ObjectDescDbPCcl,takes the key as an s32 and narrows it
+2026-12-19,finish__5Route,finish__5Routel,takes an argument it ignores
+2026-12-19,getScoreTotal__14GameSubContextl,getScoreTotal__14GameSubContext,takes no argument
+2026-12-19,setFlag__11LevelRecordll,setFlag__8FlagMaskll,"called on ldb_reader's and game_object_manager's flag readers, never on a LevelRecord"
+2026-12-19,testFlag__11LevelRecordl,testFlag__8FlagMaskl,"called on ldb_reader's and game_object_manager's flag readers, never on a LevelRecord"
+2026-12-19,src/seg2/house_events,src/seg2/house,the whole House class

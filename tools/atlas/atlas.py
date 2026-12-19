@@ -627,7 +627,8 @@ def cmd_tu_rename(items: list[tuple[str, str, str]]) -> int:
         r["tu"] = m.get(r["tu"], r["tu"])
     write_csv(SYMBOLS, SYM_FIELDS, rows)
     files = [*sorted((ROOT / "config").glob("*/splat.*.yaml")), *sorted((ROOT / "research/tu").glob("*.spec")),
-             *sorted((ROOT / "docs").glob("*.md")), ATLAS / "README.md", ROOT / "CLAUDE.md", ROOT / "README.md"]
+             *sorted((ROOT / "docs").glob("*.md")), ATLAS / "README.md", ROOT / "CLAUDE.md", ROOT / "README.md",
+             ROOT / "Makefile"]  # O3_SRCS
     changed = 0
     for p in files:
         if not p.exists():

@@ -1,4 +1,4 @@
-# src/seg2/house_events — the houses of the route: objects, deliveries, scores
+# src/seg2/house — the houses of the route: objects, deliveries, scores
 
 ## Summary
 - Purpose: members of `House` (route's 0x54-byte slot, one per house:
@@ -45,5 +45,5 @@ All 32 match.
 - `GameObject::unkCC` (R1) is a `u16` (the days an object is shown).
 - New declarations: `gPerfectTimeBonus`/`gDeliveryTimeBonus` (game_settings.h), `flashHighlight__8RoundHud` (ui_manager.h),
   `Unk_800B49A4::addSeconds__10RoundClockl(sound, level)`.
-- Pass 14: the file should be `src/seg2/house`; `findObject__12ObjectDescDbPCcSc` takes an `s32`
+- Pass 14: the file should be `src/seg2/house`; `findObject__12ObjectDescDbPCcl` takes an `s32`
   (`findObject__12ObjectDescDbPCcl`; it has an asm label until then).

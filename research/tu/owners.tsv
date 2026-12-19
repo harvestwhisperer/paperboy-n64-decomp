@@ -711,7 +711,7 @@ us_vram	name	section	tu	basis	referenced_by
 8006AAFC	gArchiveName	data	src/main/pak_note_name	ref	src/main/pak_note_name
 8006AB00	gCameraFar	data	src/main/pak_note_name	ref	src/main/pak_note_name src/seg2/level_table
 8006AB04	gGameContextPtr	data	src/main/pak_note_name	ref	src/main/pak_note_name src/main/game_close_archives src/seg2/game_session_frame src/seg2/game_session src/seg2/debug_text src/seg2/game_state_machine src/seg2/game_state src/seg2/cinema_state src/seg2/level_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/track_obj_manager src/seg2/level_table src/seg2/camera_rig src/seg2/input_router src/seg2/player_input src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/game_object_manager src/seg2/pulsing_object src/seg2/player src/seg2/text_renderer src/seg2/bsp_world_object src/seg2/world_object_factory src/seg2/anim_world_object src/seg2/static_world_object src/seg2/billboard_world_object src/seg2/model_effect src/seg2/particle_effect src/seg2/effect_database src/seg2/trail_effect src/seg3/ui_level_intro src/seg3/ui_title_screen src/seg3/ui_round_results src/seg3/menu_text_scroller
-8006AB10	gGameSubContext	data	src/main/pak_note_name	ref	src/main/headline_page src/main/sound_front_end src/main/pak_note_name src/main/game_sub_context src/seg2/game_session_frame src/seg2/game_session src/seg2/game_session_clock src/seg2/game_state_machine src/seg2/cinema_state src/seg2/level_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/udb_reader src/seg2/track_obj_manager src/seg2/level_table src/seg2/game_settings src/seg2/round_clock src/seg2/ui_level_db src/seg2/camera_driver src/seg2/chase_camera src/seg2/input_router src/seg2/menu_input src/seg2/player_input src/seg2/ui_commands src/seg2/headline_db src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/cheat_codes src/seg2/collision_grid src/seg2/house_events src/seg2/route src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/collectable src/seg2/driving_motion src/seg2/text_renderer src/seg3/ui_level_intro src/seg3/ui_title_screen src/seg3/ui_round_results src/seg3/level_sign
+8006AB10	gGameSubContext	data	src/main/pak_note_name	ref	src/main/headline_page src/main/sound_front_end src/main/pak_note_name src/main/game_sub_context src/seg2/game_session_frame src/seg2/game_session src/seg2/game_session_clock src/seg2/game_state_machine src/seg2/cinema_state src/seg2/level_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/udb_reader src/seg2/track_obj_manager src/seg2/level_table src/seg2/game_settings src/seg2/round_clock src/seg2/ui_level_db src/seg2/camera_driver src/seg2/chase_camera src/seg2/input_router src/seg2/menu_input src/seg2/player_input src/seg2/ui_commands src/seg2/headline_db src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/cheat_codes src/seg2/collision_grid src/seg2/house src/seg2/route src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/collectable src/seg2/driving_motion src/seg2/text_renderer src/seg3/ui_level_intro src/seg3/ui_title_screen src/seg3/ui_round_results src/seg3/level_sign
 8006AB20	gGameMusic	data	src/main/game_music	ref	src/main/sound_front_end src/main/music_player src/main/sfx_set src/main/sfx_player src/main/game_music src/seg2/cinema_state
 8006AB30	SMALLROOM_PARAMS_N	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
 8006AB98	BIGROOM_PARAMS_N	data	lib/n_audio/src/n_drvrNew	ref	lib/n_audio/src/n_drvrNew
@@ -2038,23 +2038,23 @@ us_vram	name	section	tu	basis	referenced_by
 800B8770	D_800B8770	rodata	src/seg2/object_desc	edge	
 800B88D0	_vt.15BillboardObject	rodata	src/seg2/billboard_object	ref	src/seg2/billboard_object
 800B8AB8	D_800B8AB8	rodata	src/seg2/billboard_object	ref	src/seg2/billboard_object
-800B8AC0	D_800B8AC0	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8AC8	D_800B8AC8	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8AD4	D_800B8AD4	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8AE4	D_800B8AE4	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8AF4	D_800B8AF4	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B04	D_800B8B04	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B14	D_800B8B14	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B20	D_800B8B20	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B2C	D_800B8B2C	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B38	D_800B8B38	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B40	D_800B8B40	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B44	D_800B8B44	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B48	D_800B8B48	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B4C	D_800B8B4C	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B50	D_800B8B50	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B54	D_800B8B54	rodata	src/seg2/house_events	ref	src/seg2/house_events
-800B8B58	D_800B8B58	rodata	src/seg2/house_events	ref	src/seg2/house_events
+800B8AC0	D_800B8AC0	rodata	src/seg2/house	ref	src/seg2/house
+800B8AC8	D_800B8AC8	rodata	src/seg2/house	ref	src/seg2/house
+800B8AD4	D_800B8AD4	rodata	src/seg2/house	ref	src/seg2/house
+800B8AE4	D_800B8AE4	rodata	src/seg2/house	ref	src/seg2/house
+800B8AF4	D_800B8AF4	rodata	src/seg2/house	ref	src/seg2/house
+800B8B04	D_800B8B04	rodata	src/seg2/house	ref	src/seg2/house
+800B8B14	D_800B8B14	rodata	src/seg2/house	ref	src/seg2/house
+800B8B20	D_800B8B20	rodata	src/seg2/house	ref	src/seg2/house
+800B8B2C	D_800B8B2C	rodata	src/seg2/house	ref	src/seg2/house
+800B8B38	D_800B8B38	rodata	src/seg2/house	ref	src/seg2/house
+800B8B40	D_800B8B40	rodata	src/seg2/house	ref	src/seg2/house
+800B8B44	D_800B8B44	rodata	src/seg2/house	ref	src/seg2/house
+800B8B48	D_800B8B48	rodata	src/seg2/house	ref	src/seg2/house
+800B8B4C	D_800B8B4C	rodata	src/seg2/house	ref	src/seg2/house
+800B8B50	D_800B8B50	rodata	src/seg2/house	ref	src/seg2/house
+800B8B54	D_800B8B54	rodata	src/seg2/house	ref	src/seg2/house
+800B8B58	D_800B8B58	rodata	src/seg2/house	ref	src/seg2/house
 800B8B60	D_800B8B60	rodata	src/seg2/route	ref	src/seg2/route
 800B8B68	D_800B8B68	rodata	src/seg2/route	ref	src/seg2/route
 800B8B70	D_800B8B70	rodata	src/seg2/game_object	ref	src/seg2/game_object
@@ -2825,17 +2825,17 @@ us_vram	name	section	tu	basis	referenced_by
 80127310	gObjectNameTable	data	src/seg2/object_name_table	ref	src/seg2/game_session_frame src/seg2/level_state src/seg2/front_end_state src/seg2/track_obj_manager src/seg2/object_name_table src/seg2/game_settings src/seg2/ui_commands src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/controller_pak_menu src/seg2/ui_element src/seg2/cheat_codes src/seg2/tutorial src/seg2/game_object src/seg2/player src/seg3/ui_scroll_list src/seg3/ui_level_intro src/seg3/ui_round_results src/seg3/menu_name_entry src/seg3/sound_menu_slider src/seg3/level_sign
 80127314	gObjectNameTableAlt	data	src/seg2/object_name_table	ref	src/seg2/object_name_table
 80127320	gIdList	data	src/seg2/id_list	ref	src/seg2/id_list
-80127330	gLevelTable	data	src/seg2/level_table	ref	src/main/game_sub_context src/seg2/game_session_frame src/seg2/cinema_state src/seg2/level_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/udb_reader src/seg2/track_obj_manager src/seg2/level_table src/seg2/round_clock src/seg2/ui_level_db src/seg2/chase_camera src/seg2/ui_commands src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/collision_grid src/seg2/house_events src/seg2/route src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/driving_motion src/seg3/ui_level_intro src/seg3/ui_round_results src/seg3/level_sign
+80127330	gLevelTable	data	src/seg2/level_table	ref	src/main/game_sub_context src/seg2/game_session_frame src/seg2/cinema_state src/seg2/level_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/udb_reader src/seg2/track_obj_manager src/seg2/level_table src/seg2/round_clock src/seg2/ui_level_db src/seg2/chase_camera src/seg2/ui_commands src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/collision_grid src/seg2/house src/seg2/route src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/driving_motion src/seg3/ui_level_intro src/seg3/ui_round_results src/seg3/level_sign
 80127334	gLevelPrerequisites	data	src/seg2/level_table	ref	src/seg2/level_table
 801273A4	gLevelFarClip	data	src/seg2/level_table	ref	src/seg2/level_table
 80127414	gLevelHudTypes	data	src/seg2/level_table	ref	src/seg2/level_table
 80127490	gSecondsPerSubscriber	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/round_clock
-80127494	gPerfectTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/house_events
-80127498	gDeliveryTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/house_events
+80127494	gPerfectTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/house
+80127498	gDeliveryTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/udb_reader src/seg2/house
 801274A0	gGameSettings	data	src/seg2/game_settings	ref	src/main/music_player src/main/game_sub_context src/seg2/game_session_frame src/seg2/game_session src/seg2/cinema_state src/seg2/level_table src/seg2/game_settings src/seg2/chase_camera src/seg2/ui_commands src/seg2/headline_list src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/ui_option_item src/seg2/ui_model_item src/seg2/tutorial src/seg2/game_object_manager src/seg2/scripted_object src/seg2/player src/seg2/driving_motion src/seg2/text_renderer src/seg2/model_effect src/seg3/ui_round_results src/seg3/menu_name_entry src/seg3/level_sign
 801274A4	gLevelZoomOverrides	data	src/seg2/game_settings	ref	src/seg2/game_settings
 801274C0	gWorldLevelDb	data	src/seg2/world_level_db	ref	src/seg2/world_level_db src/seg3/ui_title_screen
-801274D0	gRoundClock	data	src/seg2/round_clock	ref	src/main/game_sub_context src/seg2/game_session_frame src/seg2/cinema_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/level_table src/seg2/round_clock src/seg2/chase_camera src/seg2/player_input src/seg2/ui_manager src/seg2/route_map src/seg2/tutorial src/seg2/game_object_manager src/seg2/house_events src/seg2/scripted_object src/seg2/pulsing_object src/seg2/player src/seg2/driving_motion
+801274D0	gRoundClock	data	src/seg2/round_clock	ref	src/main/game_sub_context src/seg2/game_session_frame src/seg2/cinema_state src/seg2/pregame_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/level_table src/seg2/round_clock src/seg2/chase_camera src/seg2/player_input src/seg2/ui_manager src/seg2/route_map src/seg2/tutorial src/seg2/game_object_manager src/seg2/house src/seg2/scripted_object src/seg2/pulsing_object src/seg2/player src/seg2/driving_motion
 801274D8	gFrameTimeIndex	data	src/seg2/round_clock	ref	src/seg2/round_clock
 801274DC	gLastFrameTime	data	src/seg2/round_clock	ref	src/seg2/round_clock
 801274E0	gSpanTimerTotal	data	src/seg2/round_clock	ref	src/seg2/round_clock
@@ -2887,7 +2887,7 @@ us_vram	name	section	tu	basis	referenced_by
 80127970	gUiCommandRegistry	data	src/seg2/ui_commands	ref	src/seg2/ldb_reader src/seg2/ui_command_item src/seg2/ui_commands src/seg2/ui_manager src/seg2/controller_pak_menu src/seg2/ui_option_item src/seg2/ui_model_item src/seg2/ui_caption src/seg3/ui_level_intro src/seg3/ui_round_results src/seg3/ui_vertical_slider src/seg3/menu_text_scroller src/seg3/sound_menu_slider src/seg3/level_sign
 80127974	gUiCommandHandlers	data	src/seg2/ui_commands	ref	src/seg2/ui_commands
 80127AC0	gGeneralHeadlinesOnly	data	src/seg2/headline_db	ref	src/seg2/game_session_frame src/seg2/game_session src/seg2/headline_db
-80127AD0	gRoundHud	data	src/seg2/ui_manager	ref	src/main/game_sub_context src/seg2/level_table src/seg2/ui_manager src/seg2/house_events
+80127AD0	gRoundHud	data	src/seg2/ui_manager	ref	src/main/game_sub_context src/seg2/level_table src/seg2/ui_manager src/seg2/house
 80127AD4	sLastClockSecond	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 80127AD8	gCrashQuips	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 80127B28	sLowPaperBlink	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
@@ -2897,7 +2897,7 @@ us_vram	name	section	tu	basis	referenced_by
 80127B78	gLevelActionTable	data	src/seg2/ui_manager	inside	
 80127BCC	gPreGameActionTable	data	src/seg2/ui_manager	inside	
 80127BE4	gFrontEndActionTable	data	src/seg2/ui_manager	inside	
-80128010	gUiManager	data	src/seg2/ui_manager	ref	src/seg2/game_session_frame src/seg2/cinema_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/track_obj_manager src/seg2/ui_level_db src/seg2/chase_camera src/seg2/menu_input src/seg2/ui_command_item src/seg2/ui_commands src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/controller_pak_menu src/seg2/ui_element src/seg2/cheat_codes src/seg2/ui_option_item src/seg2/tutorial src/seg2/house_events src/seg2/scripted_object src/seg2/player src/seg3/ui_scroll_list src/seg3/ui_title_screen src/seg3/ui_round_results src/seg3/menu_text_scroller src/seg3/menu_name_entry src/seg3/level_sign
+80128010	gUiManager	data	src/seg2/ui_manager	ref	src/seg2/game_session_frame src/seg2/cinema_state src/seg2/front_end_state src/seg2/memcard_state src/seg2/paper_state src/seg2/track_obj_manager src/seg2/ui_level_db src/seg2/chase_camera src/seg2/menu_input src/seg2/ui_command_item src/seg2/ui_commands src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/controller_pak_menu src/seg2/ui_element src/seg2/cheat_codes src/seg2/ui_option_item src/seg2/tutorial src/seg2/house src/seg2/scripted_object src/seg2/player src/seg3/ui_scroll_list src/seg3/ui_title_screen src/seg3/ui_round_results src/seg3/menu_text_scroller src/seg3/menu_name_entry src/seg3/level_sign
 80128014	gFrontEndActions	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 80128018	gLevelActions	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 8012801C	gCinemaActions	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
@@ -2928,11 +2928,11 @@ us_vram	name	section	tu	basis	referenced_by
 801286D4	gObjectRecordHeap	data	src/seg2/object_record_list	ref	src/main/pak_note_name src/seg2/object_record_list
 801286E0	gGameObjectManager	data	src/seg2/player	ref	src/seg2/track_obj_manager src/seg2/level_table src/seg2/world_level_db src/seg2/round_clock src/seg2/chase_camera src/seg2/route_map src/seg2/game_object_manager src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/anim_world_object src/seg3/ui_title_screen
 80128710	gObjectDescDb	data	src/seg2/player	ref	src/seg2/ldb_reader src/seg2/ocb_reader src/seg2/level_table src/seg2/world_level_db src/seg2/ui_level_db src/seg2/ui_manager src/seg2/route_map src/seg2/object_record src/seg2/game_object_manager src/seg2/object_desc src/seg2/object_desc_db src/seg2/route src/seg2/game_object src/seg2/scripted_object src/seg2/player src/seg2/text_renderer src/seg2/effect_database src/seg3/ui_scroll_list
-80128720	gRoute	data	src/seg2/player	ref	src/seg2/pgb_scb_reader src/seg2/udb_reader src/seg2/level_table src/seg2/round_clock src/seg2/headline_list src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/game_object_manager src/seg2/house_events src/seg2/route src/seg2/scripted_object src/seg2/player src/seg3/level_sign
+80128720	gRoute	data	src/seg2/player	ref	src/seg2/pgb_scb_reader src/seg2/udb_reader src/seg2/level_table src/seg2/round_clock src/seg2/headline_list src/seg2/ui_manager src/seg2/route_map src/seg2/pak_save_menu src/seg2/game_object_manager src/seg2/house src/seg2/route src/seg2/scripted_object src/seg2/player src/seg3/level_sign
 80128740	gTricks	data	src/seg2/player	ref	src/seg2/player
 80128FD0	gTrickCount	data	src/seg2/player	ref	src/seg2/player
 80128FD4	gRidingSoundDelay	data	src/seg2/player	ref	src/seg2/player
-80128FD8	gPlayer	data	src/seg2/player	ref	src/main/sfx_voice src/main/sfx_player src/main/game_sub_context src/seg2/game_session_frame src/seg2/game_session src/seg2/round_clock src/seg2/chase_camera src/seg2/camera_input src/seg2/ui_manager src/seg2/route_map src/seg2/tutorial src/seg2/object_table src/seg2/collision_grid src/seg2/game_object_manager src/seg2/house_events src/seg2/route src/seg2/scripted_object src/seg2/player src/seg2/collectable src/seg2/driving_motion src/seg2/falling_motion src/seg2/slide_motion src/seg2/homing_motion src/seg2/model_effect
+80128FD8	gPlayer	data	src/seg2/player	ref	src/main/sfx_voice src/main/sfx_player src/main/game_sub_context src/seg2/game_session_frame src/seg2/game_session src/seg2/round_clock src/seg2/chase_camera src/seg2/camera_input src/seg2/ui_manager src/seg2/route_map src/seg2/tutorial src/seg2/object_table src/seg2/collision_grid src/seg2/game_object_manager src/seg2/house src/seg2/route src/seg2/scripted_object src/seg2/player src/seg2/collectable src/seg2/driving_motion src/seg2/falling_motion src/seg2/slide_motion src/seg2/homing_motion src/seg2/model_effect
 80128FDC	D_80128FDC	data	src/seg2/player	ref	src/seg2/player
 80128FE8	D_80128FE8	data	src/seg2/player	ref	src/seg2/player
 80128FF4	D_80128FF4	data	src/seg2/player	ref	src/seg2/player

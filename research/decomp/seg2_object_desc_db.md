@@ -17,7 +17,7 @@
 | `add__12ObjectDescDb` | add a description | game_session, ocb_reader, route_map, text_renderer | matching | |
 | `func_800F4D48` | empty | ldb_reader | NON_MATCHING tier 2: the ROM has a 0x18 frame | |
 | `remove__12ObjectDescDbP10ObjectDesc` | remove and delete a description | `removeAll__12ObjectDescDb` | matching | |
-| `findObject__12ObjectDescDbPCcSc` | object of a description with `unk64 == key` | object_record, route | matching | |
+| `findObject__12ObjectDescDbPCcl` | object of a description with `unk64 == key` | object_record, route | matching | |
 | `getObject__12ObjectDescDbPCcl` | `n`th object of a description | route_map | NON_MATCHING tier 2: inner loop shape | |
 | `getKind__12ObjectDescDbPCc` | `kind` of a description | none | matching | |
 | `contains__12ObjectDescDbPCc` | is there a description `name` | object_record | matching | |

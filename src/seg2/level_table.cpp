@@ -515,7 +515,7 @@ void LevelTable::storeResults() {
     GameSubContext* sub = subContext();
     LevelRecord* e = recordAt(sub, (u8)sub->levelIndex);
 
-    e->unk4 = (u32*)getTotalScore();
+    e->unk4 = getTotalScore();
     put(&e->unk8, func_800CDD34());
     put(&e->unkC, func_800CDD28());
     put(&e->unk10, func_800CDD1C());

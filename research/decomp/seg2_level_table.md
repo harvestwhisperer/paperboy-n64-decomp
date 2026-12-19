@@ -37,5 +37,5 @@ limit of 72.
   `_._10LevelTable -> _._10LevelTable`, `__9LevelInfo -> __9LevelInfo`,
   `_._9LevelInfo -> _._9LevelInfo`; S2's `__7LevelDb -> __7LevelDb`,
   `_._7LevelDb -> _._7LevelDb`, `D_800B47B0 -> _vt.12Unk_800B47B0`.
-- Pass 14: `finish__5Route -> finish__5Routel`, `getScoreTotal__14GameSubContextl -> getScoreTotal__14GameSubContext`
+- Pass 14: `finish__5Routel -> finish__5Routel`, `getScoreTotal__14GameSubContext -> getScoreTotal__14GameSubContext`
   (both have asm labels until then).

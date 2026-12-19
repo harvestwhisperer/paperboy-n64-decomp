@@ -5,7 +5,7 @@
   state (`unk0`/`unk4`, `advanceState__14GameSubContext` advances), 0x1C route/level entries (`unk98`,
   `LevelRecord`, 0x144 bytes each, bit flags at 0x13C, a rating at 0x140), which levels are
   open (`unk24[]`, recomputed by `updateUnlockedLevels__14GameSubContext` from the level table `gLevelTable`), the score
-  total (`getScoreTotal__14GameSubContextl`), lives/health (`unkFE`/`unkFF`, shown with `IHLT` via
+  total (`getScoreTotal__14GameSubContext`), lives/health (`unkFE`/`unkFF`, shown with `IHLT` via
   `setBar__8RoundHudUlUlPCc`), the title-sequence name (`unk1B0`: `TITLES`, `GAMEEND` after the last
   level), and the helper objects it creates (`unk9C`..`unkAC`). `init__14GameSubContext` reads up to 12
   bytes from `\GameData\nothing.txt` into `unk140` (slashes become dashes).
