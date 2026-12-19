@@ -8,18 +8,20 @@
 extern "C" {
 #endif
 s32 PlayerInput_IsHeld(s32 code);
+extern const u32 sDoublePressWindows[2];
 extern ControlAction gControlActions[9];
-extern ControllerButton gControllerButtons[];
+extern ControllerButton gControllerButtons[10];
 extern u8 gLayoutSlotGlyphs[16];
 extern u16 gButtonLayoutA[16];
 extern u16 gButtonLayoutB[16];
 extern u16 gButtonLayoutC[16];
 extern u16 gButtonLayoutD[16];
+extern u16 gPlayerInputStickMap[4];
 extern u16* gButtonLayout;
 extern u16* gStickLayout;
 // The axis buttons and maps game_session gives the player and menu input handlers.
-extern AxisButtonPair gPlayerInputAuxAxes[];
-extern AxisButtonPair gPlayerInputPadAxes[];
+extern AxisButtonPair gPlayerInputAuxAxes[4];
+extern AxisButtonPair gPlayerInputPadAxes[4];
 extern AxisButtonPair gMenuInputAuxAxes[];
 extern AxisButtonPair gMenuInputPadAxes[];
 extern InputHandler_Maps gMenuInputMaps[];

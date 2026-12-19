@@ -14,11 +14,12 @@
   `SpanTimer_Now`..`SpanTimer_Reset` are free span timers on `osGetTime` (`gSpanTimerTotal`..`E8`).
 - Strings: none. Floats: 1.0 (reset), 2^32 and 0.001 (update), 15e6, 30, 0.5, 1.5 (frame rate),
   1.0 (constructor), then two junk words (`pad/` after the object).
-- Data owned: `.data` `gRoundClock` (the instance; the word after it is 15), `gFrameTimeIndex`
-  (frame index), `gLastFrameTime` (last frame time), `gSpanTimerTotal`..`gSpanTimerCount` (span timers),
-  `gFrameTimes` (15 frame times); `extern` while stubs remain.
-- Types: `RoundClock`, `TimedEvent` in `include/types/round_clock.h` (`#pragma interface`;
-  the event's in-class constructor, destructor and copy are emitted at the end of this TU).
+- Data owned (defined in the C): `gRoundClock` (the instance), `D_801274D4` (15, read by nothing), `gFrameTimeIndex`,
+  `gLastFrameTime`, the span timers (`gSpanTimerTotal`..`gSpanTimerCount`), `gFrameTimes` (15 frame times); `pad/seg2_80127528`
+  after it.
+- Built `-O3`, whole. `TimedEvent`'s members are ordinary functions, first in the source. `reset` is in place because
+  it reads the level's kind through an inline getter (221 insns created, limit 216).
+- Types: `RoundClock`, `TimedEvent` in `include/types/round_clock.h`.
   Pass 3's forward-declared `Unk_800B49A4` is this class: `D_800B49A4` is the constructor's 1.0f,
   not a vtable.
 - Versions: identical.
@@ -27,22 +28,22 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `reset__10RoundClock` | reset for the current level | game_session | matching | |
-| `endRound__10RoundClock` | end of the round | game_sub_context, update | NON_MATCHING tier 1 | |
+| `endRound__10RoundClock` | end of the round | game_sub_context, update | matching | |
 | `update__10RoundClockUl` | per-frame update | game_session_frame | matching | |
-| `updateFrameRate__10RoundClock` | frame rate | game_session_frame | NON_MATCHING tier 1 | |
+| `updateFrameRate__10RoundClock` | frame rate | game_session_frame | matching | |
 | `reschedule__10RoundClockP10TimedEventl` | reschedule an event | scripted_object | matching | |
-| `SpanTimer_Now`..`SpanTimer_Reset` | span timers (free functions) | none | matching except `SpanTimer_End` (tier 1) | |
+| `SpanTimer_Now`..`SpanTimer_Reset` | span timers (free functions) | none | matching | |
 | `addSecondsWhileRunning__10RoundClockl` | add seconds while running | scripted_object, player | matching | |
 | `onRoundEnd__10RoundClock`, `CF5C0`, `CF5FC`, `CF708` | empty | | matching | |
 | `warnLastSeconds__10RoundClock`, `warnThirtySeconds__10RoundClock` | player warnings 0xA1 / 0xD8 | update | matching | |
 | `stop__10RoundClock` | stop | | matching | |
 | `func_800CF644` | stop the clock (limit = time taken) | end of round, game_session_clock | matching | |
 | `unqueue__10RoundClockP10TimedEvent` | unqueue an event | | matching | |
-| `fireDueEvents__10RoundClockUl` | fire due events | update | NON_MATCHING tier 1 | |
+| `fireDueEvents__10RoundClockUl` | fire due events | update | matching | |
 | `cancel__10RoundClockP10TimedEvent`, `CF8A8`, `CF8DC`, `CF9B0`, `CF9CC` | cancel, find, queue, alloc, free | scripted_object | matching | |
 | `endSlowTime__10RoundClock`, `startSlowTime__10RoundClockUl` | end / start slow time | player | matching | |
 | `addSeconds__10RoundClockl`, `addSubscriberTime__10RoundClock` | add seconds; add per gRoute unkB05 | house_events, game_session | matching | |
-| `setPaused__10RoundClockl` | set GameSubContext::unk5CC and gInputRouter | many | NON_MATCHING tier 1 | |
+| `setPaused__10RoundClockl` | set GameSubContext::unk5CC and gInputRouter | many | matching | |
 | `isPaused__10RoundClock` | get unk5CC (static) | many | matching | |
 | `_._10RoundClock` | destructor | game_session | matching (alias) | `_._10RoundClock` |
 | `__10RoundClock` | constructor | game_session | matching | `__10RoundClock` |

@@ -135,7 +135,7 @@ void ObjectRecord::setVariantOnce(u8 v) {
     }
 }
 
-void ObjectRecord::setId(u8 v) {
+void ObjectRecord::setId(s32 v) {
     id = v;
 }
 

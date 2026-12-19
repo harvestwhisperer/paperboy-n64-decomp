@@ -3513,6 +3513,7 @@ D_80076154,data,,80076154,80076204,,pad/main_80076154,,auto,linker padding after
 gBinParserErrorFormat,data,,80076160,80076210,,src/main/gol_bin_parser,global,tentative,parseError's message prefix format
 D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after tu_40D10's .data
 gInputEventQueueHeapId,data,,80076170,80076220,,src/main/input_event_queue,global,tentative,s32 heap id for Unk_80004458 buffers
+D_80076174,data,,80076174,80076224,,pad/main_80076174,,auto,linker padding after input_event_queue's .data
 gIdentityCodeMap,data,,80076180,80076230,,src/main/input_device,,tentative,
 gStringHashTableHeapId,data,,80076380,80076430,,src/main/string_hash_table,global,tentative,s32 heap id for Unk_80004668 (reset to -1 on free)
 D_80076384,data,,80076384,80076434,,pad/main_80076384,,auto,linker padding after string_hash_table's .data
@@ -3900,12 +3901,12 @@ jtbl_800B20E8,rodata,,800B20E8,800B21A8,,src/seg2/edb_reader,,auto,
 jtbl_800B2150,rodata,,800B2150,800B2210,,src/seg2/edb_reader,,auto,
 jtbl_800B21C0,rodata,,800B21C0,800B2280,,src/seg2/edb_reader,,auto,
 jtbl_800B2248,rodata,,800B2248,800B2308,,src/seg2/edb_reader,,auto,
-D_800B22F0,rodata,,800B22F0,800B23B0,,,,auto,
-jtbl_800B22F8,rodata,,800B22F8,800B23B8,,src/seg2/ldb_reader,,auto,
+D_800B22F0,rodata,,800B22F0,800B23B0,,src/seg2/ldb_reader,literal,auto,"an unused ""NULL"""
+jtbl_800B22F8,rodata,,800B22F8,800B23B8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2318,rodata,,800B2318,800B23D8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2330,rodata,,800B2330,800B23F0,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2348,rodata,,800B2348,800B2408,,src/seg2/ldb_reader,literal,auto,
-jtbl_800B2360,rodata,,800B2360,800B2420,,src/seg2/ldb_reader,,auto,
+jtbl_800B2360,rodata,,800B2360,800B2420,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B24E0,rodata,,800B24E0,800B25A0,,src/seg2/ldb_reader,,auto,
 D_800B26A0,rodata,,800B26A0,800B2760,,src/seg2/obb_loader,literal,auto,
 D_800B27C8,rodata,,800B27C8,800B2888,,src/seg2/obb_loader,literal,auto,
@@ -4313,7 +4314,7 @@ D_800B613C,rodata,,800B613C,800B61FC,,src/seg2/headline_db,literal,auto,
 jtbl_800B6150,rodata,,800B6150,800B6210,,src/seg2/headline_db,,auto,
 D_800B616C,rodata,,800B616C,800B622C,,src/seg2/headline_db,literal,auto,
 D_800B6178,rodata,,800B6178,800B6238,,src/seg2/headline_db,literal,auto,
-D_800B6190,rodata,,800B6190,800B6250,,src/seg2/round_hud,,auto,object start before the first referenced label
+D_800B6190,rodata,,800B6190,800B6250,,src/seg2/round_hud,literal,auto,"an unused ""NULL"""
 D_800B6198,rodata,,800B6198,800B6258,,src/seg2/round_hud,literal,auto,
 D_800B61A0,rodata,,800B61A0,800B6260,,src/seg2/round_hud,literal,auto,
 D_800B61A4,rodata,,800B61A4,800B6264,,src/seg2/round_hud,literal,auto,
@@ -4680,7 +4681,7 @@ D_800B756C,rodata,,800B756C,800B766C,,src/seg2/ui_element,literal,auto,
 _vt.9UiElement,rodata,,800B7570,800B7670,,src/seg2/ui_element,,tentative,
 D_800B77D8,rodata,,800B77D8,800B78D8,,src/seg2/ui_element,literal,auto,
 D_800B77DC,rodata,,800B77DC,800B78DC,,src/seg2/ui_element,literal,auto,
-D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/cheat_codes,,auto,object start before the first referenced label
+D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/cheat_codes,literal,auto,"an unused ""NULL"""
 D_800B77E8,rodata,,800B77E8,800B78E8,,src/seg2/cheat_codes,literal,auto,
 D_800B77F0,rodata,,800B77F0,800B78F0,,src/seg2/cheat_codes,literal,auto,
 D_800B77F8,rodata,,800B77F8,800B78F8,,src/seg2/cheat_codes,literal,auto,
@@ -6762,12 +6763,12 @@ release__8Tutorial,func,,800EAD7C,800EAF7C,,src/seg2/tutorial,,named,
 start__8Tutoriall,func,,800EAD84,800EAF84,,src/seg2/tutorial,,named,
 _._8Tutorial,func,,800EADA4,800EAFA4,,src/seg2/tutorial,,named,
 __8Tutorial,func,,800EADD0,800EAFD0,,src/seg2/tutorial,,named,
-findEntry__14CompiledScriptlPl,func,,800EADF0,800EAFF0,,src/seg2/script_cache,,tentative,
-getCode__14CompiledScriptPl,func,,800EAE40,800EB040,,src/seg2/script_cache,,tentative,
-_._14CompiledScript,func,,800EAE58,800EB058,,src/seg2/script_cache,,tentative,
-__14CompiledScript,func,,800EAE7C,800EB07C,,src/seg2/script_cache,,tentative,
-freeCode__14CompiledScript,func,,800EAE9C,800EB09C,,src/seg2/script_cache,,tentative,
-allocCode__14CompiledScriptUl,func,,800EAEE4,800EB0E4,,src/seg2/script_cache,,tentative,
+findEntry__14CompiledScriptlPl,func,,800EADF0,800EAFF0,,src/seg2/compiled_script,,tentative,
+getCode__14CompiledScriptPl,func,,800EAE40,800EB040,,src/seg2/compiled_script,,tentative,
+_._14CompiledScript,func,,800EAE58,800EB058,,src/seg2/compiled_script,,tentative,
+__14CompiledScript,func,,800EAE7C,800EB07C,,src/seg2/compiled_script,,tentative,
+freeCode__14CompiledScript,func,,800EAE9C,800EB09C,,src/seg2/compiled_script,,tentative,
+allocCode__14CompiledScriptUl,func,,800EAEE4,800EB0E4,,src/seg2/compiled_script,,tentative,
 freeAll__11ScriptCache,func,,800EAF40,800EB140,,src/seg2/script_cache,,tentative,
 getExpressions__11ScriptCachePCcUl,func,,800EB098,800EB298,,src/seg2/script_cache,,tentative,
 getTriggerScripts__11ScriptCachePCcUl,func,,800EB19C,800EB39C,,src/seg2/script_cache,,tentative,
@@ -8304,12 +8305,14 @@ gLevelZoomOverrides,data,,801274A4,801276A4,,src/seg2/game_settings,,tentative,
 gWorldLevelDb,data,,801274C0,801276C0,0x4,src/seg2/world_level_db,global,tentative,
 D_801274C4,data,,801274C4,801276C4,,pad/seg2_801274C4,,auto,linker padding after tu_96EA0's .data
 gRoundClock,data,,801274D0,801276D0,,src/seg2/round_clock,,tentative,
+D_801274D4,data,,801274D4,801276D4,,src/seg2/round_clock,,auto,15; nothing refers to it
 gFrameTimeIndex,data,,801274D8,801276D8,,src/seg2/round_clock,,tentative,
 gLastFrameTime,data,,801274DC,801276DC,,src/seg2/round_clock,,tentative,
 gSpanTimerTotal,data,,801274E0,801276E0,,src/seg2/round_clock,,tentative,
 gSpanTimerCurrent,data,,801274E4,801276E4,,src/seg2/round_clock,,tentative,
 gSpanTimerCount,data,,801274E8,801276E8,,src/seg2/round_clock,,tentative,
 gFrameTimes,data,,801274EC,801276EC,,src/seg2/round_clock,,tentative,
+D_80127528,data,,80127528,80127728,,pad/seg2_80127528,,auto,linker padding after round_clock's .data
 gUiLevelDb,data,,80127530,80127730,0x4,src/seg2/ui_level_db,global,tentative,
 D_80127534,data,,80127534,80127734,,pad/seg2_80127534,,auto,linker padding after tu_98090's .data
 gChaseCameraZoomPresets,data,,80127540,80127740,,src/seg2/chase_camera,,tentative,Unk_800B4F90_Params[7]: the bike's handling per gear
@@ -8348,6 +8351,7 @@ gPlayerInputAuxAxes,data,,801278F8,80127AF8,,src/seg2/player_input,,tentative,
 gPlayerInputPadAxes,data,,80127918,80127B18,,src/seg2/player_input,,tentative,
 gButtonLayout,data,,80127938,80127B38,,src/seg2/player_input,,tentative,
 gStickLayout,data,,8012793C,80127B3C,,src/seg2/player_input,,tentative,
+D_80127940,data,,80127940,80127B40,,pad/seg2_80127940,,auto,linker padding after player_input's .data (0x10 zero bytes)
 gHeadlineDb,data,,80127950,80127B50,,src/seg2/ui_commands,,tentative,
 gPakSaveMenu,data,,80127954,80127B54,,src/seg2/ui_commands,,tentative,
 gNextLevelIndex,data,,80127958,80127B58,,src/seg2/ui_commands,,tentative,
@@ -8361,7 +8365,10 @@ gGeneralHeadlinesOnly,data,,80127AC0,80127CC0,,src/seg2/headline_db,,tentative,
 gRoundHud,data,,80127AD0,80127CD0,,src/seg2/round_hud,,tentative,
 sLastClockSecond,data,,80127AD4,80127CD4,,src/seg2/round_hud,,tentative,
 gCrashQuips,data,,80127AD8,80127CD8,,src/seg2/round_hud,,tentative,
+D_80127B18,data,,80127B18,80127D18,,src/seg2/round_hud,,auto,1; nothing refers to it
+D_80127B1C,data,,80127B1C,80127D1C,,src/seg2/round_hud,,auto,"""00000001""; nothing refers to it"
 sLowPaperBlink,data,,80127B28,80127D28,,src/seg2/round_hud,,tentative,
+D_80127B2C,data,,80127B2C,80127D2C,,pad/seg2_80127B2C,,auto,linker padding after round_hud's .data
 gPakCheckActionTable,data,,80127B30,80127D30,,src/seg2/ui_manager,,tentative,
 gCinemaActionTable,data,,80127B48,80127D48,,src/seg2/ui_manager,,tentative,
 gPaperActionTable,data,,80127B60,80127D60,,src/seg2/ui_manager,,tentative,
@@ -8395,6 +8402,7 @@ gCheatCodes,data,,80128620,80128830,,src/seg2/cheat_codes,,tentative,
 gTutorial,data,,80128630,80128840,,src/seg2/tutorial,,tentative,
 gTutorialTexts,data,,80128634,80128844,,src/seg2/tutorial,,named,
 gScriptCache,data,,80128690,801288A0,,src/seg2/script_cache,,tentative,
+D_80128694,data,,80128694,801288A4,,pad/seg2_80128694,,auto,linker padding after script_cache's .data
 sSeparateDepth,data,,801286A0,801288B0,,src/seg2/collision_grid,,tentative,
 gWorldCollision,data,,801286B0,801288C0,,src/seg2/world_collision,,tentative,
 gObjectRecordList,data,,801286D0,801288E0,,src/seg2/object_record_list,,tentative,

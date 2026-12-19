@@ -22,25 +22,22 @@
 - Data owned: `.rodata` `sDoublePressWindows` (two words, 300 and 175: the double-press windows; the code
   uses them as immediates), the jump tables of `handleEvent__11PlayerInputlUl`, the floats of `PlayerInput_IsHeld`,
   `_vt.11PlayerInput` (compiled; atlas name `_vt.11PlayerInput` until the rename), then 0x18 bytes of
-  linker junk (`pad/seg2_800B5948`). `.data` `gMenuInputAxisMap`...`gStickLayout` (asm while
-  `PlayerInput_IsHeld` is a draft).
+  linker junk (`pad/seg2_800B5948`). `.data` `gControlActions`..`gStickLayout`, defined in the C, then `pad/seg2_80127940`.
 - Types: `PlayerInput`, `ButtonState` (time, 18 down flags, 18 change times),
   `ControlAction`, `ControllerButton` (`include/types/player_input.h`); the base
   `InputHandler` (`include/types/input_handler.h`, input_handler's: stand-in definition), the camera
   `ChaseCamera` (`include/types/chase_camera.h`, chase_camera's: stand-in).
 - Versions: identical.
-- Emission: ordinary functions in ROM order, the vtable after them (its key function is
-  `vfunc5`, declared first). The `ButtonState` members and `replayChanges__11PlayerInputUl`/
-  `snapshot__11PlayerInputUl` are inline in the original (inlined into `handleEvent__11PlayerInputlUl`, `vfunc1`, `vfunc2`
-  and emitted at the end of `.text`): here each is a `static inline` helper plus the
-  emitted function.
+- Built `-O3`, whole: `handleEvent`, `processEvents` and `PlayerInput_IsHeld` in place, the rest a tail in reverse source
+  order. `handleEvent` and `reset` inline the `ButtonState` members, `snapshot` and `replayChanges`, which stand before
+  them in the source; `replayChanges` calls `handleEvent`.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `handleEvent__11PlayerInputlUl` | handle one event (see above) | `vfunc3`, `replayChanges__11PlayerInputUl` | matching | `HandleEvent` |
 | `processEvents__11PlayerInput` | `vfunc3`: feed the queued (or recorded) events to `handleEvent__11PlayerInputlUl` | vtable | matching | |
-| `PlayerInput_IsHeld` | is the input mapped to `code` held (buttons, then stick past 0.25) | `Player::updateArrows__6Player`, `readInputs__6Player` | NON_MATCHING tier 1 | |
+| `PlayerInput_IsHeld` | is the input mapped to `code` held (buttons, then stick past 0.25) | `Player::updateArrows__6Player`, `readInputs__6Player` | matching | |
 | `findLayoutSlot__11PlayerInputUs` | slot of a code in the current layout | text_renderer | matching | |
 | `selectLayout__11PlayerInput` | select the layout `gButtonLayout` | game_session, ui_commands | matching | |
 | `getButton__11PlayerInputUs`, `getButtonCode__11PlayerInputl` | controller button entry / code | ui_commands | matching | |
@@ -60,8 +57,6 @@
 - `gLayoutSlotGlyphs` (16 bytes: 6, 5, 4, 3, 0..., 2, 1) is read by text_renderer only.
 
 ## Reported to the coordinator
-- Renames: `_vt.11PlayerInput -> _vt.11PlayerInput` (auto; the vtable, compiled here; the alias at the
-  end of the `.cpp` goes with the rename).
 - New stand-in classes for other owners: `InputHandler` (input_handler), `ChaseCamera` (chase_camera,
   with `setBlendRate__12CameraDriverf` of camera_driver), `src/seg2/chase_camera.h` (`gChaseCamera`).
 - `tools/obj_fit.py --apply` skips junk of 0x10 bytes or more; the 0x18-byte pad after this

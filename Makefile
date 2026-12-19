@@ -69,6 +69,15 @@ CFLAGS  := -quiet -G0 -O2
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
     src/main/gol_animated_entity.cpp \
+    src/main/input_event_queue.cpp \
+    src/seg2/player_input.cpp \
+    src/seg2/region.cpp \
+    src/seg2/script_cache.cpp \
+    src/seg2/compiled_script.cpp \
+    src/seg2/round_hud.cpp \
+    src/seg2/ldb_reader.cpp \
+    src/seg2/cheat_codes.cpp \
+    src/seg2/round_clock.cpp \
     src/main/game_main.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \

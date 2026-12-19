@@ -16,12 +16,12 @@ void Ldb_ReadPropsHidden(ObjectRecord* rec, GolFileParser* parser);
 void Ldb_ReadPaths(GolFileParser* parser, ObjectRecord* rec);
 void Ldb_ReadSpheres(GolFileParser* parser, ObjectRecord* rec);
 void Ldb_ReadDataBlocks(GolFileParser* parser, ObjectRecord* rec);
-void Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s32* count);
+s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s32* count);
 void Ldb_ReadCommand(GolFileParser* parser);
 void Ldb_ReadColors(GolFileParser* parser);
 void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section);
 void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec);
-void Ldb_SkipRecords(GolFileParser* parser);
+void Ldb_SkipRecords(ObjectDescDb* db, LevelDb* section, GolFileParser* parser);
 }
 
 #endif
