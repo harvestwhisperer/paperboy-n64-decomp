@@ -1056,6 +1056,8 @@ pad/seg2_801294DC,pad,,,split,linker padding after text_renderer's .data
 pad/seg2_800BC328,pad,,,split,linker padding after text_renderer's .rodata
 pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
 pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)
+pad/seg2_us_800B6988,pad,,,split,linker padding after ui_manager's .rodata (us only)
+pad/seg2_us_801282A8,pad,,,split,linker padding after ui_manager's .data (us only)
 pad/seg3_80129DEC,pad,,,split,linker padding after screen_fade's .rodata
 pad/seg2_8012770C,pad,,,split,linker padding after input_router's .data
 pad/main_80076D54,pad,,,split,linker padding after sfx_player's .data
@@ -1103,3 +1105,4 @@ pad/seg2_800B1E18,pad,,,split,linker padding after front_end_state's .rodata
 pad/seg2_800B1CF8,pad,,,split,linker padding after level_state's .rodata
 pad/seg2_800B1EA8,pad,,,split,linker padding after memcard_state's .rodata
 pad/seg2_801258E8,pad,,,split,linker padding after cinema_state's .data
+pad/seg2_801295F4,pad,,,split,linker padding after ui_manager's .bss

@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3166) ----
+// ---- .rodata (3167) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -7453,6 +7453,7 @@ jtbl_800B68F8 = 0x800B68F8;
 D_800B6948 = 0x800B6948;
 D_800B694C = 0x800B694C;
 _vt.9UiManager = 0x800B6950;
+D_800B6988 = 0x800B6988;
 D_800B6990 = 0x800B6990;
 D_800B6998 = 0x800B6998;
 D_800B699C = 0x800B699C;
@@ -9162,7 +9163,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (512) ----
+// ---- .data (513) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9571,6 +9572,7 @@ gLastScreenName = 0x80128030;
 gDemoScreenIndex = 0x80128230;
 gDemoScreens = 0x80128234;
 sHintIdleTime = 0x801282A4;
+D_801282A8 = 0x801282A8;
 gRouteMap = 0x801282B0;
 sFastBlinkTime = 0x801282B4;
 sSlowBlinkTime = 0x801282B8;
@@ -9676,7 +9678,7 @@ gWorldHeapId = 0x80148350;
 D_80148354 = 0x80148354;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (103) ----
+// ---- .bss: static (104) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9773,6 +9775,7 @@ viRetraceMsg = 0x800B1480; // size:0x18
 viCounterMsg = 0x800B1498; // size:0x18
 __MotorDataBuf = 0x800B14B0; // size:0x100
 sSessionRunner = 0x801295E0;
+gScreenShownTime = 0x801295F0;
 sAddTimeText = 0x80129600; // size:0x10
 sScriptPoint = 0x80129610; // size:0xC
 D_80129620 = 0x80129620;
@@ -9822,7 +9825,7 @@ D_800AE8F8 = 0x800AE8F8;
 D_800AE928 = 0x800AE928;
 D_800AE978 = 0x800AE978;
 D_801295E4 = 0x801295E4;
-gScreenShownTime = 0x801295F0;
+D_801295F4 = 0x801295F4;
 D_8012961C = 0x8012961C;
 
 // ---- RSP microcode (textbin labels) (3) ----

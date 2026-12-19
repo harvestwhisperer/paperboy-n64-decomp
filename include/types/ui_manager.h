@@ -1,9 +1,6 @@
 #ifndef UI_MANAGER_H
 #define UI_MANAGER_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_manager): this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/object_table.h"
 #include "types/vector.h"

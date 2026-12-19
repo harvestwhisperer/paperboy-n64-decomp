@@ -23,12 +23,10 @@ summary below was written for both.
     name (`findElements__8RoundHud`).
 - Strings: the HUD names ("DUMY", "PUF", "IHLT", "IBOS", "SUB", "SCOR", "TIME") lead `.rodata`
   before the first function's floats, so they are a header inline's literals reused by
-  `findElements__8RoundHud`; "NULL" (`D_800B6190`) and "NULL"/"MCB0"/"ECIN" (`D_800B6530`, between
-  `pulseIhlt__8RoundHud`'s float and `draw__9UiManager`'s strings) are unreferenced literals of header
-  inlines; "CAMERA CONTROL MODE", "A NEW CONTROLLER PAK%CHAS BEEN DETECTED", "DEMO", the level
+  `findElements__8RoundHud`; "NULL" (`D_800B6190`, `D_800B6530`) is an unreferenced literal of a header
+  inline; "MCB0", "ECIN", "SPNP".. are the action tables'; "CAMERA CONTROL MODE", "A NEW CONTROLLER PAK%CHAS BEEN DETECTED", "DEMO", the level
   screens "LV1".."LV12", "FI1".."FI3", "BN1".."BN12", "OPSC" (`D_800B6590`), "NEIG", "SPNP".
-- Data owned: `.rodata` above, jump tables, the vtable `_vt.9UiManager` (kept asm:
-  `#pragma interface` in `ui_manager.h`); `.data` `gRoundHud`, `sLastClockSecond`, `gCrashQuips`
+- Data owned: `.rodata` above, jump tables, the vtable `_vt.9UiManager`; `.data` `gRoundHud`, `sLastClockSecond`, `gCrashQuips`
   (hint strings), `gUiManager`..`gLastScreenName` (instance, action-table pointers, last screen name),
   `gDemoScreenIndex`/`gDemoScreens` (demo screens); `.bss` `gScreenShownTime`.
 - Types: `include/types/ui_manager.h` (`UiManager`, `UiManager_Action`,
@@ -38,11 +36,15 @@ summary below was written for both.
   constructor zeroes it), the action tables end with 112 instead of 110 (`UI_ACTIONS_END`).
 
 ## Functions (ROM order)
+Built `-O3`, whole. In place: `draw` to `showLevelSelect`; the tail, `setTrickScore` to `getInstance`, is in reverse source order.
+Source order: `draw`, `setHudCamera`, `buildElements` (they call what is defined later), the tail from `getInstance` back to
+`findElement`, `showScreen`, `updateResult`, `updateIntro`, `update`, `findResult`, the tail from `setup` back to
+`setTrickScore`, then `handleAction` to `showLevelSelect` (they inline `hideScreen`, `moveFocus`, `isLevelPlayable`).
 | Function | What | Status |
 |---|---|---|
 | `draw__9UiManager` | vfunc5: elements, HUD, "A NEW CONTROLLER PAK...", "DEMO" | matching |
 | `setHudCamera__9UiManager` | camera for the HUD (`camPos`/`camForward`/`camUp`/`camFar`, fixed window) | matching |
-| `buildElements__9UiManagerP12ObjectRecordl` | build an element tree from a description | NON_MATCHING tier 1: $s1/$s3 swapped |
+| `buildElements__9UiManagerP12ObjectRecordl` | build an element tree from a description | matching |
 | `showScreen__9UiManagerPCc` | show a screen by name | matching |
 | `updateResult__9UiManager` | per-frame result (attract screens, demo cycling) | matching |
 | `updateIntro__9UiManagerUl` | round intro sequence | matching |
@@ -51,7 +53,7 @@ summary below was written for both.
 | `handleAction__9UiManagerUl` | pad action dispatch | matching |
 | `enterScreen__9UiManagerP9UiElement` | go to a screen, remembering the way back | matching |
 | `placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f` | place an element in another object's frame (UiManager method, asm label; no callers) | matching |
-| `showLevelSelect__9UiManager` | back to level select, focusing the next level | NON_MATCHING tier 1: saved registers numbered differently |
+| `showLevelSelect__9UiManager` | back to level select, focusing the next level | matching |
 | `setTrickScore__9UiManagerPCc` | trick score text, 3/2/1 s by difficulty | matching |
 | `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isLevelPlayable__9UiManagerUc`, `returnToLevelSelect__9UiManager`, `startObjects__9UiManager`, `getHouseCount__9UiManagerPCc`..`showScreenById__9UiManagerl`, `destroyElements__9UiManager`..`destroyElement__9UiManagerP10GameObject` | | matching |
 | `getTimeValue__9UiManager`, `setTimeValue__9UiManagerl` | "TIME" element's value | matching |
@@ -63,11 +65,18 @@ summary below was written for both.
 | `__9UiManager` | constructor | matching |
 | `setResult__9UiManagerl`..`getInstance__9UiManager`, pal `func_pal_800DFCAC`/`DFCB8` | accessors | matching |
 
+## Wording that the ROM decides
+- `hideChain`/`showChain` are recursive: `hideScreenElements` is `hideChain(screen)`, `reshowScreen` `showChain(screen)` and the first
+  focus, `hideScreen` inlines the former, every screen change one of them. The loops the ROM repeats are those two functions,
+  inlined one level, with the recursive call left as a `jal`.
+- `showScreen` and `update` are in place by their RTL size: globals and fields are read through accessors
+  (`findElement`, `setScreenShown`, `GameObject_IsActive`, `clearTrick`, `isScreenShown`, `gameState()`).
+- `showLevelSelect`: one `index` and one `info` for all their uses, and the fall back to the round's own level written out in the arm
+  of the playable level too (merged later): the registers follow from the reference counts.
+- `buildElements`: `setupScript()` at the end of both arms of the file test.
+
 ## Open questions
-- The factories need the subclasses' headers (ui_background_item, ui_command_item, controller_pak_menu, ui_option_item, ui_model_item,
-  ui_caption and seg3), which their owners write.
-- Literal placement: the HUD names come from a header inline; a whole-TU match needs that
-  header and the order of the inline tail (the accessors).
+- "TIME"'s block type is not known (`getTimeValue`, `setTimeValue` read a word at 0x54).
 
 ## Reported to the coordinator
 - Pass 8: renames `resetBar__8RoundHudPCc -> resetBar__8RoundHudPCc`, `placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f ->

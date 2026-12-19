@@ -9685,7 +9685,7 @@ gWorldHeapId = 0x80148560;
 D_80148354 = 0x80148564;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (103) ----
+// ---- .bss: static (104) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
 sErrorText = 0x80079410;
@@ -9782,6 +9782,7 @@ viRetraceMsg = 0x800B1530; // size:0x18
 viCounterMsg = 0x800B1548; // size:0x18
 __MotorDataBuf = 0x800B1560; // size:0x100
 sSessionRunner = 0x801297F0;
+gScreenShownTime = 0x80129800;
 sAddTimeText = 0x80129810; // size:0x10
 sScriptPoint = 0x80129820; // size:0xC
 D_80129620 = 0x80129830;
@@ -9831,7 +9832,7 @@ D_800AE8F8 = 0x800AE9A8;
 D_800AE928 = 0x800AE9D8;
 D_800AE978 = 0x800AEA28;
 D_801295E4 = 0x801297F4;
-gScreenShownTime = 0x80129800;
+D_801295F4 = 0x80129804;
 D_8012961C = 0x8012982C;
 
 // ---- RSP microcode (textbin labels) (3) ----

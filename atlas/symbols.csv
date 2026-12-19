@@ -4502,6 +4502,7 @@ jtbl_800B68F8,rodata,,800B68F8,800B69F0,,src/seg2/ui_manager,,auto,
 D_800B6948,rodata,,800B6948,800B6A40,,src/seg2/ui_manager,literal,auto,
 D_800B694C,rodata,,800B694C,800B6A44,,src/seg2/ui_manager,,auto,
 _vt.9UiManager,rodata,,800B6950,800B6A48,,src/seg2/ui_manager,,tentative,
+D_800B6988,rodata,,800B6988,,,pad/seg2_us_800B6988,,auto,linker padding after ui_manager's .rodata (pal: none)
 D_800B6990,rodata,,800B6990,800B6A80,,src/seg2/route_map,,auto,object start before the first referenced label
 D_800B6998,rodata,,800B6998,800B6A88,,src/seg2/route_map,literal,auto,
 D_800B699C,rodata,,800B699C,800B6A8C,,src/seg2/route_map,literal,auto,
@@ -8390,24 +8391,25 @@ D_80127B18,data,,80127B18,80127D18,,src/seg2/round_hud,,auto,1; nothing refers t
 D_80127B1C,data,,80127B1C,80127D1C,,src/seg2/round_hud,,auto,"""00000001""; nothing refers to it"
 sLowPaperBlink,data,,80127B28,80127D28,,src/seg2/round_hud,,tentative,
 D_80127B2C,data,,80127B2C,80127D2C,,pad/seg2_80127B2C,,auto,linker padding after round_hud's .data
-gPakCheckActionTable,data,,80127B30,80127D30,,src/seg2/ui_manager,,tentative,
-gCinemaActionTable,data,,80127B48,80127D48,,src/seg2/ui_manager,,tentative,
-gPaperActionTable,data,,80127B60,80127D60,,src/seg2/ui_manager,,tentative,
-gLevelActionTable,data,,80127B78,80127D78,,src/seg2/ui_manager,,tentative,
-gPreGameActionTable,data,,80127BCC,80127DCC,,src/seg2/ui_manager,,tentative,
-gFrontEndActionTable,data,,80127BE4,80127DE4,,src/seg2/ui_manager,,tentative,
+gPakCheckActionTable,data,,80127B30,80127D30,,src/seg2/ui_manager,static,tentative,
+gCinemaActionTable,data,,80127B48,80127D48,,src/seg2/ui_manager,static,tentative,
+gPaperActionTable,data,,80127B60,80127D60,,src/seg2/ui_manager,static,tentative,
+gLevelActionTable,data,,80127B78,80127D78,,src/seg2/ui_manager,static,tentative,
+gPreGameActionTable,data,,80127BCC,80127DCC,,src/seg2/ui_manager,static,tentative,
+gFrontEndActionTable,data,,80127BE4,80127DE4,,src/seg2/ui_manager,static,tentative,
 gUiManager,data,,80128010,80128228,,src/seg2/ui_manager,,tentative,
-gFrontEndActions,data,,80128014,8012822C,,src/seg2/ui_manager,,tentative,
-gLevelActions,data,,80128018,80128230,,src/seg2/ui_manager,,tentative,
-gCinemaActions,data,,8012801C,80128234,,src/seg2/ui_manager,,tentative,
-gPreGameActions,data,,80128020,80128238,,src/seg2/ui_manager,,tentative,
-gPaperActions,data,,80128024,8012823C,,src/seg2/ui_manager,,tentative,
-gPakCheckActions,data,,80128028,80128240,,src/seg2/ui_manager,,tentative,
-sDemoPulse,data,,8012802C,80128244,,src/seg2/ui_manager,,tentative,
-gLastScreenName,data,,80128030,80128248,,src/seg2/ui_manager,,tentative,
-gDemoScreenIndex,data,,80128230,80128448,,src/seg2/ui_manager,,tentative,
-gDemoScreens,data,,80128234,8012844C,,src/seg2/ui_manager,,tentative,
-sHintIdleTime,data,,801282A4,801284BC,,src/seg2/ui_manager,,tentative,
+gFrontEndActions,data,,80128014,8012822C,,src/seg2/ui_manager,static,tentative,
+gLevelActions,data,,80128018,80128230,,src/seg2/ui_manager,static,tentative,
+gCinemaActions,data,,8012801C,80128234,,src/seg2/ui_manager,static,tentative,
+gPreGameActions,data,,80128020,80128238,,src/seg2/ui_manager,static,tentative,
+gPaperActions,data,,80128024,8012823C,,src/seg2/ui_manager,static,tentative,
+gPakCheckActions,data,,80128028,80128240,,src/seg2/ui_manager,static,tentative,
+sDemoPulse,data,,8012802C,80128244,,src/seg2/ui_manager,static,tentative,
+gLastScreenName,data,,80128030,80128248,,src/seg2/ui_manager,static,tentative,
+gDemoScreenIndex,data,,80128230,80128448,,src/seg2/ui_manager,static,tentative,
+gDemoScreens,data,,80128234,8012844C,,src/seg2/ui_manager,static,tentative,
+sHintIdleTime,data,,801282A4,801284BC,,src/seg2/ui_manager,static,tentative,
+D_801282A8,data,,801282A8,,,pad/seg2_us_801282A8,,auto,linker padding after ui_manager's .data (pal: none)
 gRouteMap,data,,801282B0,801284C0,,src/seg2/route_map,,tentative,
 sFastBlinkTime,data,,801282B4,801284C4,,src/seg2/route_map,,tentative,
 sSlowBlinkTime,data,,801282B8,801284C8,,src/seg2/route_map,,tentative,
@@ -8482,7 +8484,8 @@ gParticleSystemHeapId,data,,801295D0,801297E0,,src/seg2/particle_system,global,t
 D_801295D4,data,,801295D4,801297E4,,pad/seg2_801295D4,,auto,linker padding after particle_system's .data
 sSessionRunner,bss,,801295E0,801297F0,,src/seg2/game_state_machine,static,tentative,the current state's scene object (func_800BFF50)
 D_801295E4,bss,,801295E4,801297F4,,pad/seg2_801295E4,,auto,linker padding after tu_88330's .bss
-gScreenShownTime,bss,,801295F0,80129800,,src/seg2/ui_manager,,tentative,
+gScreenShownTime,bss,,801295F0,80129800,,src/seg2/ui_manager,static,tentative,
+D_801295F4,bss,,801295F4,80129804,,pad/seg2_801295F4,,auto,linker padding after ui_manager's .bss
 sAddTimeText,bss,,80129600,80129810,0x10,src/seg2/scripted_object,static,tentative,
 sScriptPoint,bss,,80129610,80129820,0xC,src/seg2/scripted_object,static,tentative,
 D_8012961C,bss,,8012961C,8012982C,,pad/seg2_8012961C,,auto,linker padding after scripted_object's .bss

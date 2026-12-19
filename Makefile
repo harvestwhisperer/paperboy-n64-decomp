@@ -154,6 +154,7 @@ O3_SRCS := \
     src/seg2/ui_command_item.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
+    src/seg2/ui_manager.cpp \
     src/seg2/ui_model_item.cpp \
     src/seg2/ui_option_item.cpp \
     src/seg2/wander_motion.cpp \
