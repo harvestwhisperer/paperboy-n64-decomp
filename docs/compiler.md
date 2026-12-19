@@ -1323,3 +1323,22 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
 - The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
   struct (`Collision_PushApart`, the two speeds).
+- `addiu $v0, $sp, N`; `lwc1 4($v0)`, `lwc1 8($v0)` beside values still in registers, for the first of two vectors just computed and summed: a
+  `Vec3f*` local set to it in that block (`Vec3f* part = &a; vec3_scaleTo(&a, ...); vec3_scaleTo(&b, ...); vec3_sum(&out, part, &b);`); set at
+  the top of the function it is not the same (`update__16StrictPathMotionl`, `update__11ChaseMotionl`, three blends).
+- A literal loaded after a call and before a branch, into a saved register though no call follows while it is in use: a local set before the call. The
+  scheduler may move a register's load past a call if the register already crosses one (`f32 gravity = -16.0f;` at the top,
+  `update__12HomingMotionl`).
+- `mul.s $f6, $f6, $f26` with the literal first: cse puts a constant second, so it was not one at that point: a local set in an earlier block, which got no
+  register and was rebuilt from its literal at its use (`f32 gravity = -16.0f; ... vel.z += gravity * t;`, `update__11ChaseMotionl`).
+- `mov.s $f20, $f22` with `$f22` = 0.0 near the top, `$f22` later holding something else: the zero belongs to a variable initialised to 0.0 (`reach`), the
+  literal zeros after it use its register, and a second variable set to 0.0 is the copy (`update__11ChaseMotionl`).
+- `1.0 - w * w * w` with the 1.0 loaded again though `w` was set to 1.0 before, and `w` in one saved register throughout: one variable for every step
+  (the weight, then the distance ratio, then the weight again) (`update__11ChaseMotionl`).
+- `addiu $a1, $sp, N` built again at each of two `vec3_normalize(v, &n)` calls of one block: they are inside an inline helper that takes `&n`
+  (`vec3_project(&part, v, normal, &n)`, `update__15AnimationMotionl`); written in place the address is kept in a saved register. The same
+  for `&dir` in `update__12WanderMotionl`.
+- A stack store that sinks below the load of a flags word (`lw $v0, 0x94($v0); ...; beqz $v0; swc1 $f2`): the flag is read through the
+  bitfield accessor (`obj->keepsSoundVolume()`), not `(flags >> 9) & 1` (`update__13FallingMotionl`).
+- Vector code written with helpers (`vec3_cross`, `vec3_scaleTo`, `vec3_add`, `vec3_sum`, `vec3_dot`) in the order of the ROM's loads gives the schedule
+  at once; `if (probe.ground.z > pos.z)` loads the ground first (the nine motion classes).
