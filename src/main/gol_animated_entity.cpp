@@ -383,7 +383,8 @@ s32 GolAnimatedEntity::isFinished() {
 }
 
 #ifdef NON_MATCHING
-void GolAnimatedEntity::testFrustum(Vec3f* point, GolWorldEntity_FrustumResult* result) {  // differs: the radius copy is scheduled differently
+void GolAnimatedEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* result) {  // differs: the radius copy is scheduled differently
+    Vec3f* point = (Vec3f*)frustum->near.header;
     Vec3f pos;
 
     getCenter(&pos);
@@ -412,10 +413,10 @@ void GolAnimatedEntity::testFrustum(Vec3f* point, GolWorldEntity_FrustumResult* 
         updateBounds(i);
         getCenter(&pos);
     }
-    result->result = Frustum_TestSphere((FrustumData*)point, &pos, getRadius());
+    result->result = Frustum_TestSphere(frustum, &pos, getRadius());
 }
 #else
-INCLUDE_ASM("src/main/gol_animated_entity", testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult);
+INCLUDE_ASM("src/main/gol_animated_entity", testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult);
 #endif
 
 #ifdef NON_MATCHING

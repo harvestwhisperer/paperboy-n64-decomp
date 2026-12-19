@@ -8,7 +8,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8001FAD4	getRotationAt__17GolAnimatedEntityllllPf	128	0	0	shared _vt.17GolAnimatedEntity	-	0	0		no
 8001FB54	getOffsetAt__17GolAnimatedEntityllllP5Vec3f	128	0	0	shared _vt.17GolAnimatedEntity	-	0	0		no
 8001FBD4	isFinished__17GolAnimatedEntity	124	0	0	shared _vt.17GolAnimatedEntity	-	0	0		no
-8001FC50	testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult	300	1	1	shared _vt.17GolAnimatedEntity	-	2	0		ro-no
+8001FC50	testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult	300	1	1	shared _vt.17GolAnimatedEntity	-	2	0		ro-no
 8001FD7C	setAnimAt__17GolAnimatedEntityll	316	0	0	shared _vt.17GolAnimatedEntity	-	1	0		no
 8001FEB8	setAnim__17GolAnimatedEntityl	28	0	0	shared _vt.17GolAnimatedEntity	-	0	0		no
 8001FED4	attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef	40	0	0	shared _vt.17GolAnimatedEntity	-	0	0		no

@@ -10493,3 +10493,4 @@ date,old,new,reason
 2026-12-19,calcHeading__11ChaseCamera,calcHeading__11ChaseCameral,"takes the frame time, unused"
 2026-12-19,sChaseCameraUp,D_800B4E0C,a pooled constant: the C writes the literal
 2026-12-19,setAt__7ByteSetScSc,setAt__7ByteSetlSc,Obb_Load passes the value unnarrowed
+2026-12-19,testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult,overrides GolWorldEntity::testFrustum(FrustumData*): its vtable slot

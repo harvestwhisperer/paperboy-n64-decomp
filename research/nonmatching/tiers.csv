@@ -21,7 +21,7 @@ playAnim__17GolAnimatedEntityllflll,src/main/gol_animated_entity,1,the ROM loads
 updateBounds__17GolAnimatedEntityl,src/main/gol_animated_entity,1,one multiply's register order
 getEndRotation__17GolAnimatedEntitylllPf,src/main/gol_animated_entity,1,instruction order of the track address
 getEndOffset__17GolAnimatedEntitylllP5Vec3f,src/main/gol_animated_entity,1,instruction order of the track address
-testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,src/main/gol_animated_entity,1,the radius copy (mov.s) is scheduled differently
+testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult,src/main/gol_animated_entity,1,the radius copy (mov.s) is scheduled differently
 setAnimAt__17GolAnimatedEntityll,src/main/gol_animated_entity,1,loop registers and the animIndex store order
 attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop

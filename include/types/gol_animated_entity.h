@@ -34,7 +34,7 @@ struct GolAnimatedEntity : GolModelEntity {
     /* 0xCC */ f32 blendRate;
 
     void update(s32 dt);
-    void testFrustum(Vec3f* point, GolWorldEntity_FrustumResult* result);
+    void testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* result);
     void updateBounds(s32 index);
     void reset();
     GolSkeletonBase* getSkeleton(s32 index);

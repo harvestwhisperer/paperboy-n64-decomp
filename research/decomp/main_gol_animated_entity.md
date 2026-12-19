@@ -28,7 +28,7 @@
 | `getEndRotation__17GolAnimatedEntitylllPf`/`getEndOffset__17GolAnimatedEntitylllP5Vec3f` | rotation/offset of part p at an animation's last frame | NON_MATCHING tier 1 | |
 | `getRotationAt__17GolAnimatedEntityllllPf`/`getOffsetAt__17GolAnimatedEntityllllP5Vec3f` | the same at a frame | matching | |
 | `isFinished__17GolAnimatedEntity` | finished (non-looping, at the end) | matching | |
-| `testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult` | slot 6: frustum test (like `GolModelEntity::vfunc6`) | NON_MATCHING tier 1 | |
+| `testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult` | slot 6: frustum test (like `GolModelEntity::vfunc6`) | NON_MATCHING tier 1 | |
 | `setAnimAt__17GolAnimatedEntityll` | set animation now, from a frame | NON_MATCHING tier 1 | |
 | `setAnim__17GolAnimatedEntityl` | set animation from frame 0 | matching | |
 | `attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef`/`attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef` | set skeleton, set, radius (and model) of every slot | NON_MATCHING tier 2 | |
@@ -40,7 +40,7 @@
 | `getAnimTable__17GolAnimatedEntityl`, `getSkeleton__17GolAnimatedEntityl` (slot 23), `hasWrapped__17GolAnimatedEntity`…`setTime__17GolAnimatedEntityf` | accessors: set, skeleton, time/speed/blend, flags | matching | |
 
 ## TU boundary
-- The vtable sits between the float literals of `updateBounds__17GolAnimatedEntityl` and those of `testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult`.
+- The vtable sits between the float literals of `updateBounds__17GolAnimatedEntityl` and those of `testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult`.
   GCC emits a vtable after the TU's ordinary functions, so either a TU ends after
   `updateBounds__17GolAnimatedEntityl` or everything from `getEndRotation__17GolAnimatedEntitylllPf` on is deferred inline bodies.
 - Pass 3: no cut. `updateBounds__17GolAnimatedEntityl` ends at us 0x205DC (pal 0x205EC) and `getEndRotation__17GolAnimatedEntitylllPf` starts

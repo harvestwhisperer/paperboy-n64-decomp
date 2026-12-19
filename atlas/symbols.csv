@@ -1437,7 +1437,7 @@ getEndOffset__17GolAnimatedEntitylllP5Vec3f,func,,8001FA58,8001FA68,,src/main/go
 getRotationAt__17GolAnimatedEntityllllPf,func,,8001FAD4,8001FAE4,,src/main/gol_animated_entity,,tentative,
 getOffsetAt__17GolAnimatedEntityllllP5Vec3f,func,,8001FB54,8001FB64,,src/main/gol_animated_entity,,tentative,
 isFinished__17GolAnimatedEntity,func,,8001FBD4,8001FBE4,,src/main/gol_animated_entity,,tentative,
-testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,func,,8001FC50,8001FC60,,src/main/gol_animated_entity,,tentative,
+testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult,func,,8001FC50,8001FC60,,src/main/gol_animated_entity,,tentative,
 setAnimAt__17GolAnimatedEntityll,func,,8001FD7C,8001FD8C,,src/main/gol_animated_entity,,tentative,
 setAnim__17GolAnimatedEntityl,func,,8001FEB8,8001FEC8,,src/main/gol_animated_entity,,tentative,
 attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,func,,8001FED4,8001FEE4,,src/main/gol_animated_entity,,tentative,
