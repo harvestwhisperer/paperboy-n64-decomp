@@ -18,10 +18,6 @@ void* func_800C6338(void* p);
 const char* Obb_FindKeywordName(s32 value, const char* name);
 struct CompiledScript;
 void Obb_CompileScript(CompiledScript* obj, GolFileParser* parser);
-class ByteSet;
-// ByteSet::setAt as Obb_Load calls it: the value is passed on as it is, not narrowed to the s8 of
-// the method's declaration.
-void ByteSet_SetAt(ByteSet* set, s32 v, s8 i) asm("setAt__7ByteSetScSc");
 class ObjectBehavior;
 void Obb_Load(ObjectBehavior* obj, const char* name);
 }

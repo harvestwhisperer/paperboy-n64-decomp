@@ -45,8 +45,6 @@ in the table below (23) is built `-O3` and matches whole, in both versions; no t
 ### Open
 - `do { } while (0)` around one statement gives the ROM's registers in `processEvents__11InputRouter`,
   `removeItem__12UiScrollListSc` and `shoot__6PlayerP5Vec3fT1PCc`; what the original had there is unknown.
-- `setAt__7ByteSetScSc` should be `setAt__7ByteSetlSc` (`Obb_Load` passes the value unnarrowed): until it is renamed,
-  `obb_loader.h` declares `ByteSet_SetAt` with the old name as its asm label.
 - `D_800BBA20` in `path` (-1.5, 1, -0.25) has no reference. 0x80128730..0x8012873F (zeros between `gRoute` and
   `gTricks`) has no known owner; it is in route's pad.
 - Local copies of getters that were probably in-class: `Input_getEntry` (`InputManager::getEntry`), `sfx_player`'s on `SfxVoice`.

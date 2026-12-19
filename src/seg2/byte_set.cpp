@@ -6,7 +6,7 @@ void ByteSet::alloc(s32 n) {
     items = new s8[count];
 }
 
-void ByteSet::setAt(s8 v, s8 i) {
+void ByteSet::setAt(s32 v, s8 i) {
     items[i] = v;
 }
 

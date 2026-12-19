@@ -58,5 +58,5 @@ no | __7ByteSet | 800F7A64 | 0x10 | - | - | object_table:1 | - | - | 0 | - | - |
 no | clear__7ByteSet | 800F7A74 | 0x38 | - | - | object_table:1 | - | _op_vdel | 0 | - | - | -
 no | contains__7ByteSetl | 800F7AAC | 0x3C | - | - | object_table:1 | - | - | 0 | - | - | -
 no | indexOf__7ByteSetl | 800F7AE8 | 0x38 | - | - | object_table:1 | - | - | 0 | - | - | -
-open ro:- da:- | setAt__7ByteSetScSc | 800F7B20 | 0x18 | - | - | obb_loader:1 | - | - | 0 | - | - | 1: token_list
+open ro:- da:- | setAt__7ByteSetlSc | 800F7B20 | 0x18 | - | - | obb_loader:1 | - | - | 0 | - | - | 1: token_list
 no | alloc__7ByteSetl | 800F7B38 | 0x30 | - | - | obb_loader:1 | - | _op_vnew | 0 | - | - | -

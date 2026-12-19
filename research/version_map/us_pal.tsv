@@ -4120,7 +4120,7 @@ seg2	800F7A64	__7ByteSet	800F7C64	__7ByteSet	same	1.000	4	4	asm/us/nonmatchings/
 seg2	800F7A74	clear__7ByteSet	800F7C74	clear__7ByteSet	same	1.000	14	14	asm/us/nonmatchings/src/seg2/route/clear__12Unk_800F7A64.s
 seg2	800F7AAC	contains__7ByteSetl	800F7CAC	contains__7ByteSetl	same	1.000	15	15	asm/us/nonmatchings/src/seg2/route/contains__12Unk_800F7A64l.s
 seg2	800F7AE8	indexOf__7ByteSetl	800F7CE8	indexOf__7ByteSetl	same	1.000	14	14	asm/us/nonmatchings/src/seg2/route/indexOf__12Unk_800F7A64l.s
-seg2	800F7B20	setAt__7ByteSetScSc	800F7D20	setAt__7ByteSetScSc	same	1.000	6	6	asm/us/nonmatchings/src/seg2/route/setAt__12Unk_800F7A64ScSc.s
+seg2	800F7B20	setAt__7ByteSetlSc	800F7D20	setAt__7ByteSetlSc	same	1.000	6	6	asm/us/nonmatchings/src/seg2/route/setAt__12Unk_800F7A64ScSc.s
 seg2	800F7B38	alloc__7ByteSetl	800F7D38	alloc__7ByteSetl	same	1.000	12	12	asm/us/nonmatchings/src/seg2/route/alloc__12Unk_800F7A64l.s
 seg2	800F7B70	release__10GameObject	800F7D70	release__10GameObject	same	1.000	148	148	asm/us/nonmatchings/src/seg2/game_object/release__12Unk_800B8BC8.s
 seg2	800F7DC0	testCollision__10GameObjectP10GameObjectPfP5Vec3fT3	800F7FC0	testCollision__10GameObjectP10GameObjectPfP5Vec3fT3	same	1.000	108	108	asm/us/nonmatchings/src/seg2/game_object/testCollision__12Unk_800B8BC8P12Unk_800B8BC8PfP5Vec3fT3.s

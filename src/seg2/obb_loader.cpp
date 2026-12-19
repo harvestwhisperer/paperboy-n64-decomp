@@ -818,7 +818,7 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {
                 for (u32 i = 0; i < count; i++) {
                     token = parser.nextToken();
                     obj->varNames[i] = (s32)Obb_FindKeywordName(token, "VAR_");
-                    ByteSet_SetAt(obj->varIds, token, i);
+                    obj->varIds->setAt(token, i);
                     obj->varValues[i] = parser.readInt();
                 }
                 break;
@@ -891,10 +891,10 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {
         obj->allocVariables(2);
         obj->varIds->alloc(2);
         obj->varNames[0] = (s32) "VAR_ATTITUDE";
-        ByteSet_SetAt(obj->varIds, OBB_VAR_ATTITUDE, 0);
+        obj->varIds->setAt(OBB_VAR_ATTITUDE, 0);
         obj->varValues[0] = 0x32;
         obj->varNames[1] = (s32) "VAR_SUBSCRIBING";
-        ByteSet_SetAt(obj->varIds, OBB_VAR_SUBSCRIBING, 1);
+        obj->varIds->setAt(OBB_VAR_SUBSCRIBING, 1);
         obj->varValues[1] = 0;
     }
 }

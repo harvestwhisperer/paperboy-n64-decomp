@@ -10492,3 +10492,4 @@ date,old,new,reason
 2026-12-19,func_800C63A8,getExtension__9ObbParser,ObbParser's getExtension slot
 2026-12-19,calcHeading__11ChaseCamera,calcHeading__11ChaseCameral,"takes the frame time, unused"
 2026-12-19,sChaseCameraUp,D_800B4E0C,a pooled constant: the C writes the literal
+2026-12-19,setAt__7ByteSetScSc,setAt__7ByteSetlSc,Obb_Load passes the value unnarrowed

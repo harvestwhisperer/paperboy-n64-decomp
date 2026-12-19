@@ -130,7 +130,7 @@ struct ByteSet {
     void clear();
     s32 contains(s32 v); // object_table passes its s32 on unchanged
     s32 indexOf(s32 v);
-    void setAt(s8 v, s8 i);
+    void setAt(s32 v, s8 i);
     void alloc(s32 n);
 };
 SIZE_ASSERT(ByteSet, 0x8);

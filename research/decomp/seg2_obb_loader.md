@@ -31,8 +31,6 @@
 | `_._9ObbParser` | implicit destructor (calls `_._13GolFileParser`) | vtable | matching | `_._9ObbParser` |
 
 ## Reported to the coordinator
-- `ByteSet::setAt(s8 v, s8 i)` (route) should take an `s32` value (`setAt__7ByteSetlSc`): `Obb_Load` passes it without
-  narrowing it, as `TokenList::setAt(s32, s8)` is called. Until then `obb_loader.h` declares the call as `ByteSet_SetAt`.
 - `getExtension__9ObbParser` is `ObbParser::getExtension` (it overrides `GolFileParser::getExtension`).
 
 ## Open questions

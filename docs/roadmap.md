@@ -530,7 +530,6 @@ Open from phase 6:
 - [x] Pass 14: the TUs in `-O3` order (4 workers, `research/decomp/pass14.md`): 5,369 / 5,539 matched (96.9%), 170
   drafts, 250 of 331 game TUs fully matched. The script interpreter, the player, the world, houses and route, the
   input router and `N64Model` match whole; all 23 TUs of the pass are built `-O3`
-  - [ ] From pass 14: `setAt__7ByteSetScSc` -> `setAt__7ByteSetlSc`
 - [ ] Later passes: the 170 drafts (phase 10), `-O3` with the source in its natural order first (`pass14.md`)
 
 ## 8. Identification

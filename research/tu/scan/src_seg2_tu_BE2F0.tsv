@@ -56,5 +56,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F7A74	clear__7ByteSet	56	0	0	-	-	0	0		no
 800F7AAC	contains__7ByteSetl	60	0	0	-	-	0	0		no
 800F7AE8	indexOf__7ByteSetl	56	0	0	-	-	0	0		no
-800F7B20	setAt__7ByteSetScSc	24	1	1	-	-	0	0		open
+800F7B20	setAt__7ByteSetlSc	24	1	1	-	-	0	0		open
 800F7B38	alloc__7ByteSetl		0	0	-	-	0	0		no
