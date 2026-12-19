@@ -12,30 +12,35 @@
   (house_events adds), keys (description name + `unk64` of the object, joined by
   `joinObjects__5House`), a name. `isShownToday__5Housel` is the "shown today" test house_events's
   `hideNotToday__5House` has inlined.
-- Also `ByteSet`, a set of bytes (count + array; used by object_table), at the end
-  (`_._7ByteSet`..`alloc__7ByteSetl`): the review's possible cut before `_._7ByteSet` has no
-  new evidence here (no data of its own, no pad).
-- Strings: "levels\\" (in `load__5RoutePCc`'s asm), ".scb" (`D_800B8B68`, `INCLUDE_RODATA`,
-  named from C as `extern`; the junk after it stays in the stub).
+- `House`'s own functions are in house_events (one TU with them, pass 14); `ByteSet` (a set of bytes:
+  count + array, used by object_table) is `src/seg2/byte_set`.
+- Strings: "levels\\", ".scb" (in `load__5RoutePCc`), then linker junk (`RODATA_JUNK`).
 - Types: `include/types/route.h` (route, house, key, byte set).
 - Versions: none.
 
+## Structure
+Pass 4's TU (59 functions: House, Route, ByteSet) was three `-O3` objects, not one. An `-O3` object is its large
+functions in source order, then the small ones reversed:
+- `updateStats`, `restoreSaved` and `finish` (92, 117, 84 instructions) stand between `__5House` and the small
+  `setThreshold`: they begin an object. One tail cannot go around them.
+- The House part before them is the tail of house_events: its large functions inline `removeObject`, `removeChild`,
+  `isShownToday`, and compiled together they give the ROM's order at once.
+- `ByteSet`'s 7 functions come after the Route constructor, the end of a tail (the constructor is written first). In one
+  object they would stand first in Route's source, which no code contradicts; the sibling `TokenList` with the same
+  functions in the same order is an object of its own, and the cut falls on 16.
+Both cuts are 16-aligned, like every object, so they left no pad.
+
 ## Functions (ROM order)
-41 matching, 18 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv`). The destructors
-`_._5House`, `_._5Route`, `_._7ByteSet` build under their mangled names with
-aliases (renames pending in the atlas notes).
+All 27 match, and the 7 of byte_set.
 
 | Function | What |
 |---|---|
-| `Route_HouseIndex` | route index of a house (free function) |
-| `hasKey__5HousePCcl` | house has key |
-| `isShownToday__5Housel`, `isShownOnDay__5Housel` | shown-today tests |
-| `isHouseObject__5HouseP14ScriptedObject`..`func_800F6974` | house: first object, name, subscriber, messages 0x4C/0x4D/0x49 (damaged, player vfunc43 0x29), player sound 0xF0, rank, variables, materials, empty, remove, keys, release, join |
-| `_._5House`, `__5House` | house destructor, constructor |
 | `updateStats__5Route`..`statsFromSave__5RoutelP14LevelSlotFlags` | route statistics, end of route, thresholds, searches, subscriptions save/load |
 | `leaveHouse__5RouteP14ScriptedObject`..`load__5RoutePCc` | object leaves/joins a house, new house, house by index, remove, count, release, join all, read `.scb` |
 | `_._5Route`, `__5Route` | route destructor, constructor |
-| `_._7ByteSet`..`alloc__7ByteSetl` | byte set |
+
+`restoreSaved` and `subscribeFirst` end in a loop over the houses whose body (the slot's address, `getHouse(i)`) has no
+effect; the ROM keeps the empty loops.
 
 ## Reported to the coordinator
 - Renames: `_._5House -> _._5House`, `_._5Route -> _._5Route`,

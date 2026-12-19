@@ -150,16 +150,6 @@ findScriptEffect__14ScriptedObjectSc,src/seg2/scripted_object,2,the search loop'
 nearestPathPointIndex__14ScriptedObjectUlP5Vec3f,src/seg2/scripted_object,2,the loop's shape (the ROM tests the masked index at the top)
 nearestPathPoint__14ScriptedObjectUl,src/seg2/scripted_object,2,the position copy
 readArg__14ScriptedObjectPPUcPUc,src/seg2/scripted_object,2,the switch's layout
-updateStats__5Route,src/seg2/route,1,the order of the counters' stores
-restoreSaved__5RouteUcP14LevelSlotFlags,src/seg2/route,2,the save-table loop and the empty count loop
-indexOf__5RouteP5House,src/seg2/route,1,the index register at the return
-subscribeFirst__5RouteUc,src/seg2/route,2,the empty loop after the subscriptions
-saveSubscriptions__5RouteP14LevelSlotFlags,src/seg2/route,2,the save words' bit packing
-loadSubscriptions__5RouteP14LevelSlotFlags,src/seg2/route,2,the load loop's pointers
-statsFromSave__5RoutelP14LevelSlotFlags,src/seg2/route,1,the order of the counters' stores
-load__5RoutePCc,src/seg2/route,2,the path buffer's initialisation
-__5Route,src/seg2/route,1,the houses' construction loop and the stores around it
-alloc__7ByteSetl,src/seg2/byte_set,1,the count's store and the size's mask
 endRound__10RoundClock,src/seg2/round_clock,1,the subtraction is scheduled before the getThreshold__5Routel call
 updateFrameRate__10RoundClock,src/seg2/round_clock,1,the table address is loaded earlier
 SpanTimer_End,src/seg2/round_clock,1,two adds in the other order

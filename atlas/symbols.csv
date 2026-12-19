@@ -4804,8 +4804,8 @@ D_800B8B50,rodata,,800B8B50,800B8C50,,src/seg2/house_events,literal,auto,
 D_800B8B54,rodata,,800B8B54,800B8C54,,src/seg2/house_events,literal,auto,
 D_800B8B58,rodata,,800B8B58,800B8C58,,src/seg2/house_events,literal,auto,
 D_800B8B5C,rodata,,800B8B5C,800B8C5C,,pad/seg2_800B8B5C,,auto,linker padding after tu_BD9A0's .rodata
-D_800B8B60,rodata,,800B8B60,800B8C60,,src/seg2/route,,auto,
-D_800B8B68,rodata,,800B8B68,800B8C68,,src/seg2/route,,auto,
+D_800B8B60,rodata,,800B8B60,800B8C60,,src/seg2/route,literal,auto,
+D_800B8B68,rodata,,800B8B68,800B8C68,,src/seg2/route,literal,auto,
 D_800B8B70,rodata,,800B8B70,800B8C70,,src/seg2/game_object,literal,auto,
 D_800B8B7C,rodata,,800B8B7C,800B8C7C,,src/seg2/game_object,literal,auto,
 D_800B8B84,rodata,,800B8B84,800B8C84,,src/seg2/game_object,literal,auto,""""" (Unk_800B8BC8::vfunc22)"

@@ -1,30 +1,13 @@
 #include "common.h"
 #include "types/route.h"
 
-ByteSet::~ByteSet() {
+void ByteSet::alloc(s32 n) {
+    count = n;
+    items = new s8[count];
 }
 
-ByteSet::ByteSet() {
-    count = 0;
-    items = NULL;
-}
-
-void ByteSet::clear() {
-    count = 0;
-    if (items != NULL) {
-        delete[] items;
-        items = NULL;
-    }
-}
-
-// Whether `v` is in the set.
-s32 ByteSet::contains(s32 v) {
-    for (s32 i = 0; i < count; i++) {
-        if (items[i] == v) {
-            return TRUE;
-        }
-    }
-    return FALSE;
+void ByteSet::setAt(s8 v, s8 i) {
+    items[i] = v;
 }
 
 // The index of `v` (count if absent).
@@ -38,15 +21,28 @@ s32 ByteSet::indexOf(s32 v) {
     return i;
 }
 
-void ByteSet::setAt(s8 v, s8 i) {
-    items[i] = v;
+// Whether `v` is in the set.
+s32 ByteSet::contains(s32 v) {
+    for (s32 i = 0; i < count; i++) {
+        if (items[i] == v) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
-#ifdef NON_MATCHING
-void ByteSet::alloc(s32 n) {  // differs: the count's store and the size's mask
-    count = n;
-    items = new s8[(u8)n];
+void ByteSet::clear() {
+    count = 0;
+    if (items != NULL) {
+        delete[] items;
+        items = NULL;
+    }
 }
-#else
-INCLUDE_ASM("src/seg2/byte_set", alloc__7ByteSetl);
-#endif
+
+ByteSet::ByteSet() {
+    count = 0;
+    items = NULL;
+}
+
+ByteSet::~ByteSet() {
+}
