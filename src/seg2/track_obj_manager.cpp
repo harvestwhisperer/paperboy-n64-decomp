@@ -3,7 +3,7 @@
 #include "types/track_obj.h"
 #include "types/trail.h"
 #include "types/particle_system.h"
-#include "types/gol_model_entity.h"
+#include "types/gol_bsp_model_entity.h"
 #include "types/n64_texture_set.h"
 #include "types/n64_material_set.h"
 #include "types/n64_model.h"

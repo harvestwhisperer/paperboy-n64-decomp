@@ -77,20 +77,4 @@ struct GolModelEntity : public GolOrientedEntity {
     s32 hasModel();
 };
 
-// A model entity GolRenderDevice::drawSortedModel draws: it adds an object per model slot that
-// cullFrustum tests against the frustum. Its vtable (_vt.17GolBspModelEntity) and constructor are in
-// gol_bsp_model_entity, so its placeholder name would be Unk_800BCB00.
-struct GolBspModelEntity : public GolModelEntity {
-    /* 0x84 */ void* unk84[N_ANIM_SLOTS];
-
-    GolBspModelEntity();
-    void draw(GolRenderDevice* dev);
-    void reset();
-    virtual void setModelTree(GolModelBase* model, void* node, f32 radius);
-
-    void mirrorWithTrees();
-    void setFirstSlot(GolModelBase* model, void* node, f32 radius);
-    void* getTree(s32 index);
-};
-
 #endif

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/gol_texture.h"
 #include "types/gol_name_table.h"
-#include "types/gol_model_entity.h"
+#include "types/gol_bsp_model_entity.h"
 #include "types/vector.h"
 
 class GolFileParser;

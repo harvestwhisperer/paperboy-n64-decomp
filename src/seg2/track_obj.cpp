@@ -1,5 +1,6 @@
 #include "common.h"
 #pragma implementation "track_obj.h"
+#include "types/gol_bsp_model_entity.h"
 #include "types/track_obj.h"
 #include "types/track_obj_manager.h"
 #include "types/gol_animated_entity.h"

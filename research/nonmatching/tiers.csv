@@ -10,7 +10,6 @@ tri_contains_point,src/main/math,2,branch layout of the inside tests (result reg
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
-setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 enter__12PreGameState,src/seg2/pregame_state,1,"keeps levelName's address in $s0 across the call; the ROM recomputes it (same in every game state's vfunc3)"
 enter__13FrontEndState,src/seg2/front_end_state,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
 enter__10LevelState,src/seg2/level_state,2,"levelName's address not kept in a saved register (the ROM keeps it: one saved register more); strcpy(sub->unk110, \"LV1\") inlined (the ROM calls strcpy)"

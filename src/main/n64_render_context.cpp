@@ -5,7 +5,7 @@
 #include "PR/ucode.h"
 #include "types/render/gol_render_device.h"
 #include "types/render/draw_state.h"
-#include "types/gol_model_entity.h"
+#include "types/gol_bsp_model_entity.h"
 #include "types/scene/gol_billboard.h"
 #include "types/scene/n64_billboard.h"
 #include "types/camera/n64_camera.h"
