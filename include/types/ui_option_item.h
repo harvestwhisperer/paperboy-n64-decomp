@@ -1,10 +1,6 @@
 #ifndef UI_OPTION_ITEM_H
 #define UI_OPTION_ITEM_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_option_item): compiled, it would follow literals that
-// come after it in the ROM. This keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_command_item.h"
 

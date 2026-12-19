@@ -4239,6 +4239,7 @@ D_800B5BDC,rodata,,800B5BDC,800B5C9C,,src/seg2/ui_command_item,,auto,
 D_800B5BE4,rodata,,800B5BE4,800B5CA4,,src/seg2/ui_command_item,,auto,
 D_800B5BE8,rodata,,800B5BE8,800B5CA8,,src/seg2/ui_command_item,,auto,
 _vt.13UiCommandItem,rodata,,800B5BF0,800B5CB0,,src/seg2/ui_command_item,,tentative,
+D_800B5E58,rodata,,800B5E58,800B5F18,,pad/seg2_800B5E58,,auto,linker padding after ui_command_item's .rodata
 D_800B5E60,rodata,,800B5E60,800B5F20,,src/seg2/ui_commands,,auto,object start before the first referenced label
 D_800B5E68,rodata,,800B5E68,800B5F28,,src/seg2/ui_commands,literal,auto,MCB0 (pakMenu)
 D_800B5E70,rodata,,800B5E70,800B5F30,,src/seg2/ui_commands,literal,auto,

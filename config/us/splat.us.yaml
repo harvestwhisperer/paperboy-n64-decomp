@@ -975,6 +975,7 @@ segments:
       - [0x7DD28, rodatabin, pad/seg2_800B5948]
       - [0x7DD40, .rodata, src/seg2/ui_background_item]
       - [0x7DFB0, .rodata, src/seg2/ui_command_item]
+      - [0x7E238, rodatabin, pad/seg2_800B5E58]
       - [0x7E240, .rodata, src/seg2/ui_commands]
       - [0x7E49C, rodatabin, pad/seg2_800B60BC]
       - [0x7E4A0, .rodata, src/seg2/headline_list]

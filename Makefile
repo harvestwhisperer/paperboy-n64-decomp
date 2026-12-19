@@ -129,8 +129,12 @@ O3_SRCS := \
     src/seg2/trail.cpp \
     src/seg2/trail_effect.cpp \
     src/seg2/tutorial.cpp \
+    src/seg2/ui_caption.cpp \
+    src/seg2/ui_command_item.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
+    src/seg2/ui_model_item.cpp \
+    src/seg2/ui_option_item.cpp \
     src/seg2/world_collision.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \

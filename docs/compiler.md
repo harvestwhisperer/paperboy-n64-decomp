@@ -1336,3 +1336,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   of an inlined helper's result): `strcpy(buf, readString(&file))` with the helper returning the parser's string. An inlined call among the
   arguments makes the others pseudos of their own, which cse shares and loop.c hoists; a helper that takes `buf` and copies inside
   substitutes the address (`Headline_LoadPage`).
+- `x->colour = a == b ? 5 : 1;` loads the 1 before the branch or keeps the value in a register of its own, and moves every later register;
+  `if (a == b) x->colour = 5; else x->colour = 1;` gives the ROM's `j` over `li 1` and one merged store (`render` of `UiOptionItem`,
+  `UiCommandItem`, `UiCaption`).
+- `text->font = 0;` at the end of both arms against once after the `if`: the same code (reorg copies it into the jump's delay slot), one reference
+  less (`render__11UiModelItem`).
+- A vtable after the literals of a function small enough for `-O3`'s tail: the function was in place, so it read its globals and fields through
+  accessors (`render__13UiCommandItem`: 220 insns created against a limit of 216).
+- A dead `lw` of a field between a failed call and the next `case` label: `s32 kind = list->kind; list->kind = kind;` (`pickNext__10HeadlineDbPcPl`).

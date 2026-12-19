@@ -10,14 +10,14 @@
   which runs its command only for an item whose description kind (`desc->unk64`) is 2.
 - Strings: "NULL" (`D_800B5BD0`, a header's inline literal), "NGN", "Name: "; floats 1.0, 0.1.
   The item named "NGN" (the high-score name entry) draws "Name: " before its text.
-- Types: `UiCommandItem` (`include/types/ui_command_item.h`, now `#pragma interface`: the vtable
-  stays an `INCLUDE_RODATA` after the literals, every body is ordinary in ROM order); field 0x184
-  named `focused`.
+- Types: `UiCommandItem` (`include/types/ui_command_item.h`).
+- Built `-O3`: `render` in place (its literals come before the vtable; accessors take it over the limit), the rest is the
+  tail in reverse source order. Whole.
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `render__13UiCommandItem` | draws the caption, colour 5 while it has the focus | NON_MATCHING tier 1: `this`/text drawer and the float constants swap registers |
+| `render__13UiCommandItem` | draws the caption, colour 5 while it has the focus | matching |
 | `focusIn__13UiCommandItem`, `select`, `pressDown`, `pressUp`, `pressLeft`, `pressRight`, `focusOut` | as above | matching |
 | `_._13UiCommandItem`, `__13UiCommandItem`, `release`, `advance`, `reset` | | matching |
 | `func_800D797C`..`func_800D7994`, `release{Up,Down,Left,Right}` | empty | matching |

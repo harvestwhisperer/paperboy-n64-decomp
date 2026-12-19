@@ -1,10 +1,6 @@
 #ifndef UI_COMMAND_ITEM_H
 #define UI_COMMAND_ITEM_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_command_item, after the float literals): this keeps the
-// compiler from emitting it, so every body is ordinary, in ROM order.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 
