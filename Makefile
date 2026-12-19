@@ -88,6 +88,7 @@ O3_SRCS := \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
     src/seg2/bsp_tree.cpp \
+    src/seg2/animation_motion.cpp \
     src/seg2/attached_motion.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/chase_camera.cpp \
@@ -119,6 +120,7 @@ O3_SRCS := \
     src/seg2/route_map.cpp \
     src/seg2/script_cache.cpp \
     src/seg2/scripted_object.cpp \
+    src/seg2/slide_motion.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \
     src/seg2/trail.cpp \

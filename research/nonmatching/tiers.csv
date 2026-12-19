@@ -54,7 +54,6 @@ setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; t
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
 update__11ChaseMotionl,src/seg2/chase_motion,3,unverified draft (0xAB8 vs 0xAF4)
 __13DrivingMotion,src/seg2/driving_motion,1,the player is loaded before the float literals
-update__11SlideMotionl,src/seg2/slide_motion,2,an extra saved float register and one instruction (0x498 vs 0x494)
 update__13ForwardMotionl,src/seg2/forward_motion,3,unverified draft (0x470 vs 0x494)
 update__13FallingMotionl,src/seg2/falling_motion,3,unverified draft (0x4E8 vs 0x4FC)
 update__16StrictPathMotionl,src/seg2/strict_path_motion,3,unverified draft (0x698 vs 0x6DC)
@@ -76,7 +75,6 @@ showLevelSelect__9UiManager,src/seg2/ui_manager,1,saved registers numbered diffe
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
-update__15AnimationMotionl,src/seg2/animation_motion,2,one saved register fewer (the ROM uses $fp) and two instructions short: register allocation and scheduling differ
 update__12HomingMotionl,src/seg2/homing_motion,3,draft: the ROM keeps the time step on the stack and uses one more saved float (frame 0x18 larger); allocation and scheduling differ
 update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four instructions short and scheduled differently from the wobble update on
 reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)

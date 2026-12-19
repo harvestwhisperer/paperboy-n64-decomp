@@ -9,10 +9,67 @@
 #include "src/main/math.h"
 #include "ids/tokens/obb.h"
 
-#ifdef NON_MATCHING
+static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+static inline void vec3_add(Vec3f* v, Vec3f* d) {
+    v->x += d->x;
+    v->y += d->y;
+    v->z += d->z;
+}
+
+static inline void vec3_sub(Vec3f* v, Vec3f* d) {
+    v->x -= d->x;
+    v->y -= d->y;
+    v->z -= d->z;
+}
+
+static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+SlideMotion::SlideMotion() {
+    kind = 0x35;
+    obj = NULL;
+}
+
+SlideMotion::~SlideMotion() {
+}
+
+// Clears the probe; the effect is key 0x42, if the object has it.
+void SlideMotion::begin() {
+    probe.reset();
+    if (obj->hasVar(OBB_VAR_SPITEFFECT)) {
+        effect = obj->getVar(OBB_VAR_SPITEFFECT);
+    } else {
+        effect = -1;
+    }
+}
+
 // Falls and bounces: gravity, then on the ground the velocity loses its part into the ground
 // (and the direction its part along the normal, for objects with flags bit 9) and 5%.
-void SlideMotion::update(s32 dt) {  // differs: unverified draft
+void SlideMotion::update(s32 dt) {
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
@@ -27,7 +84,6 @@ void SlideMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f along;
     f32 speed;
     f32 t;
-    f32 d;
     s32 landed;
 
     if (dt == 0) {
@@ -40,51 +96,29 @@ void SlideMotion::update(s32 dt) {  // differs: unverified draft
     obj->getOrientation(&dir, &up);
     pos = obj->pos;
     obj->getMotion(&vel, &speed);
-    gravity.x *= t;
-    gravity.y *= t;
-    gravity.z *= t;
-    vel.x += gravity.x;
-    vel.y += gravity.y;
-    vel.z += gravity.z;
-    side.x = dir.y * up.z - dir.z * up.y;
-    side.y = dir.z * up.x - dir.x * up.z;
-    side.z = dir.x * up.y - dir.y * up.x;
-    step.x = vel.x * t;
-    step.y = vel.y * t;
-    step.z = vel.z * t;
-    next.x = pos.x + step.x;
-    next.y = pos.y + step.y;
-    next.z = pos.z + step.z;
+    vec3_cross(&side, &dir, &up);
+    vec3_scale(&gravity, t);
+    vec3_add(&vel, &gravity);
+    vec3_scaleTo(&step, &vel, t);
+    vec3_sum(&next, &pos, &step);
     probe.pos = next;
     gWorldCollision->followGround(&probe);
     landed = FALSE;
-    if (next.z < probe.ground.z || obj->followsGround()) {
+    if (probe.ground.z > next.z || obj->followsGround()) {
         next.z = probe.ground.z;
         normal = probe.normal;
         if ((obj->flags >> 9) & 1) {
             up = probe.normal;
             vec3_normalize(&up, &n);
-            d = dir.x * n.x + dir.y * n.y + dir.z * n.z;
-            along.x = n.x * d;
-            along.y = n.y * d;
-            along.z = n.z * d;
-            dir.x -= along.x;
-            dir.y -= along.y;
-            dir.z -= along.z;
+            vec3_scaleTo(&along, &n, vec3_dot(&dir, &n));
+            vec3_sub(&dir, &along);
         }
-        if (normal.x * vel.x + normal.y * vel.y + normal.z * vel.z < 0.0f) {
+        if (vec3_dot(&normal, &vel) < 0.0f) {
             vec3_normalize(&normal, &n);
-            d = vel.x * n.x + vel.y * n.y + vel.z * n.z;
-            lost.x = n.x * d;
-            lost.y = n.y * d;
-            lost.z = n.z * d;
-            vel.x -= lost.x;
-            vel.y -= lost.y;
-            vel.z -= lost.z;
+            vec3_scaleTo(&lost, &n, vec3_dot(&vel, &n));
+            vec3_sub(&vel, &lost);
         }
-        vel.x *= 0.95f;
-        vel.y *= 0.95f;
-        vel.z *= 0.95f;
+        vec3_scale(&vel, 0.95f);
         if (normal.z > 0.45f) {
             landed = TRUE;
         }
@@ -99,28 +133,6 @@ void SlideMotion::update(s32 dt) {  // differs: unverified draft
         }
     }
     if (effect != -1) {
-        // The player as the ScriptedObject it derives from (worker R3's class).
         ((ParticleEffect*)gPlayer->findScriptEffect(effect))->emit((s32)obj, NULL, -1);
     }
-}
-#else
-INCLUDE_ASM("src/seg2/slide_motion", update__11SlideMotionl);
-#endif
-
-// Clears the probe; the effect is key 0x42, if the object has it.
-void SlideMotion::begin() {
-    probe.reset();
-    if (obj->hasVar(OBB_VAR_SPITEFFECT)) {
-        effect = obj->getVar(OBB_VAR_SPITEFFECT);
-    } else {
-        effect = -1;
-    }
-}
-
-SlideMotion::~SlideMotion() {
-}
-
-SlideMotion::SlideMotion() {
-    kind = 0x35;
-    obj = NULL;
 }
