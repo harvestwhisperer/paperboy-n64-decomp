@@ -97,6 +97,7 @@ O3_SRCS := \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
     src/seg2/game_object_manager.cpp \
+    src/seg2/game_settings.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \

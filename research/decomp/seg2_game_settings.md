@@ -10,21 +10,22 @@
   ("PLAYER"), `unk18` (0/1: which animations `applyCharacterAnims__12GameSettings`/`blendCharacterAnims__12GameSettings` give the "BY" and
   "BYWV" UI models), a per-level byte with overrides in `gLevelZoomOverrides[0x1C]` (-1: none), and
   `unk1D` (overridden by `gCheatCodes`'s flags 0x268..0x274 in `getThrowAngle__12GameSettings`).
-- Strings: "NULL" (head of `.rodata`, used by no function: a header's inline literal, kept as a
-  stub), "PLAYER" (a `static inline` helper defined before every function, so it comes ahead of
-  "BY"), "BY", "BYWV" (literals of `applyCharacterAnims__12GameSettings`), the three `.UDB` paths.
+- Strings: "NULL" (head of `.rodata`, used by no function: a header's inline literal), "PLAYER" (the constructor's, defined ahead of `applyCharacterAnims`), "BY", "BYWV" (literals of `applyCharacterAnims__12GameSettings`), the three `.UDB` paths.
 - Data owned: `.rodata` above; `.data` `gSecondsPerSubscriber`, `gPerfectTimeBonus`, `gDeliveryTimeBonus` (words the
   `.UDB` reader `Udb_Read` sets), `gGameSettings` (the instance), `gLevelZoomOverrides` (s8[0x1C], the
-  per-level overrides). `extern` while stubs remain.
+  per-level overrides). `D_8012749C` (0) is a word
+  between them that nothing refers to.
 - Types: `GameSettings`, `RoundSummary` (its 0x14-byte member at 0x90), `Unk_800CE8FC` (only an
   empty destructor) in `include/types/game_settings.h`, included by `game.h`.
 - Versions: identical.
 
 ## Functions (ROM order)
+Built `-O3`, whole: the two character functions are in place, all the others are the tail in reverse source order
+(`getCameraZoom`, `setCameraZoom`, the constructor, ... first in the source, `setSfxVolume` last).
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `applyCharacterAnims__12GameSettings` | in game mode 1: sets the animation 0xBD (`unk18` 0) or 0xBF (1) on the "BY" and "BYWV" UI objects' models | game_sub_context, pak_save_menu | matching (`setModelAnim` helper: `GameObject::obj` as `AnimWorldObject`, its `data` token list) | |
-| `blendCharacterAnims__12GameSettings` | the same with 0xC0/0xBD (0xBE/0xBF), also setting the blend animation and flags of the model | ui_option_item | NON_MATCHING tier 1: the anim index is masked into `$a2` before the entity loads (`blendTo` as in menu_name_entry) | |
+| `blendCharacterAnims__12GameSettings` | the same with 0xC0/0xBD (0xBE/0xBF), also setting the blend animation and flags of the model | ui_option_item | matching (one `s32 anim` for the function, set from the `u8` of `indexOf`) | |
 | `setSfxVolume__12GameSettingsUc` | sets the sound effects' volume | ui_commands, pak_save_menu | matching | |
 | `setMusicVolume__12GameSettingsUc` | sets the music's volume | ui_commands, pak_save_menu | matching | |
 | `getThrowAngle__12GameSettings` | `unk1D` or the value a `gCheatCodes` flag forces | ui_commands, pak_save_menu, player, model_effect | matching | |
@@ -40,8 +41,9 @@
 | `getCameraZoom__12GameSettingsSc` | gets it | chase_camera, ui_manager, pak_save_menu | matching | |
 
 ## Open questions
-- `_._12Unk_800CE8FC` can't be `RoundSummary`'s destructor: the constructor builds that member, and
-  `~GameSettings` would then call it.
+- `_._12Unk_800CE8FC` stands between `setName` and `__12RoundSummary`, so its source place is right after `RoundSummary`'s
+  constructor: it is probably `RoundSummary::~RoundSummary()`. Under `-O3` `~GameSettings` inlines an empty destructor, so
+  nothing calls it (proposed: `_._12RoundSummary`, and the stand-in class goes).
 - `gCheatCodes` is an `CheatCodes` (its constructor in cheat_codes stores `this` there), so
   `Unk_80128620` (game.h) is that class.
 

@@ -9154,7 +9154,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (498) ----
+// ---- .data (499) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9466,6 +9466,7 @@ D_80127484 = 0x80127484;
 gSecondsPerSubscriber = 0x80127490;
 gPerfectTimeBonus = 0x80127494;
 gDeliveryTimeBonus = 0x80127498;
+D_8012749C = 0x8012749C;
 gGameSettings = 0x801274A0;
 gLevelZoomOverrides = 0x801274A4;
 gWorldLevelDb = 0x801274C0; // size:0x4

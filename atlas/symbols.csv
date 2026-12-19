@@ -8301,6 +8301,7 @@ D_80127484,data,,80127484,80127684,,pad/seg2_80127484,,auto,linker padding after
 gSecondsPerSubscriber,data,,80127490,80127690,,src/seg2/game_settings,,tentative,
 gPerfectTimeBonus,data,,80127494,80127694,,src/seg2/game_settings,,tentative,
 gDeliveryTimeBonus,data,,80127498,80127698,,src/seg2/game_settings,,tentative,
+D_8012749C,data,,8012749C,8012769C,,src/seg2/game_settings,,auto,no reference in the code
 gGameSettings,data,,801274A0,801276A0,,src/seg2/game_settings,,tentative,
 gLevelZoomOverrides,data,,801274A4,801276A4,,src/seg2/game_settings,,tentative,
 gWorldLevelDb,data,,801274C0,801276C0,0x4,src/seg2/world_level_db,global,tentative,
