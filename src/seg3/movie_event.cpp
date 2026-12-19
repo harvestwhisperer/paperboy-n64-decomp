@@ -2,11 +2,6 @@
 #include "types/movie_event.h"
 #include "src/seg3/movie_event.h"
 
-// The drafts' destructor is the key function and emits the vtable itself.
-#ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg3/movie_event", _vt.10MovieEvent);
-#endif
-
 // qsort order of event pointers by end time.
 int MovieEvent_CompareEnd(const void* a, const void* b) {
     u32 ea = (*(MovieEvent**)a)->end;
@@ -65,23 +60,13 @@ void MovieEvent::clear() {
     active = FALSE;
 }
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (_._10MovieEvent)
 MovieEvent::~MovieEvent() {
     clear();
 }
-#else
-INCLUDE_ASM("src/seg3/movie_event", _._10MovieEvent);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; needs its atlas name (__10MovieEvent; its vtable _vt.10MovieEvent)
 MovieEvent::MovieEvent() {
     clear();
 }
-#else
-INCLUDE_ASM("src/seg3/movie_event", __10MovieEvent);
-#endif
 
 s32 MovieEvent::isActive() {
     return active;

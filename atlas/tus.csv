@@ -783,7 +783,8 @@ pad/seg3_8014024C,pad,10857C-108580,10878C-108790,split,linker padding: junk byt
 src/seg3/movie_light_event,game,108580-108958,108790-108B68,split,pad
 pad/seg3_80140628,pad,108958-108960,108B68-108B70,split,linker padding: junk bytes
 src/seg3/movie_event,game,108960-108B60,108B70-108D70,split,pad
-src/seg3/movie,game,108B60-10A650,108D70-10A860,split,junk
+src/seg3/movie_ambient_event,game,108B60-108F10,108D70-109120,split,junk
+src/seg3/movie,game,108F10-10A650,109120-10A860,split,junk
 src/seg3/movie_set,game,10A650-10B1A4,10A860-10B3B4,split,junk
 pad/seg3_80142E74,pad,10B1A4-10B1B0,10B3B4-10B3C0,split,linker padding: junk bytes
 src/seg3/movie_placement_event,game,10B1B0-10B520,10B3C0-10B730,split,pad
@@ -1026,3 +1027,5 @@ pad/seg3_80148314,pad,,,split,linker padding after ui_round_results's .data
 pad/seg3_8012C524,pad,,,split,linker padding after ui_round_results's .rodata
 pad/main_8006F62C,pad,,,split,linker padding after gol_font_base's .data
 pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
+pad/seg3_8012C998,pad,,,split,linker padding after movie_event's .rodata
+pad/seg3_8012C958,pad,,,split,linker padding after movie_light_event's .rodata

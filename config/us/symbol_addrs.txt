@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3145) ----
+// ---- .rodata (3147) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -9085,7 +9085,9 @@ _vt.16MovieCameraEvent = 0x8012C898;
 D_8012C8D0 = 0x8012C8D0;
 jtbl_8012C8D8 = 0x8012C8D8;
 _vt.15MovieLightEvent = 0x8012C920;
+D_8012C958 = 0x8012C958;
 _vt.10MovieEvent = 0x8012C960;
+D_8012C998 = 0x8012C998;
 D_8012C9A0 = 0x8012C9A0;
 _vt.17MovieAmbientEvent = 0x8012C9A8;
 D_8012C9E0 = 0x8012C9E0;

@@ -75,11 +75,6 @@ void MovieCameraEvent::begin(Movie* movie, MovieListener* listener) {
     }
 }
 
-#ifndef NON_MATCHING
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/movie_camera_event", _vt.16MovieCameraEvent);
-#endif
-
 MovieCameraEvent::MovieCameraEvent() {
     camera = NULL;
     cameraName[0] = '\0';
@@ -90,11 +85,3 @@ MovieCameraEvent::MovieCameraEvent() {
 GolCameraBase* MovieCameraEvent::getCamera() {
     return camera;
 }
-
-#ifdef NON_MATCHING
-// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._16MovieCameraEvent)
-MovieCameraEvent::~MovieCameraEvent() {
-}
-#else
-INCLUDE_ASM("src/seg3/movie_camera_event", _._16MovieCameraEvent);
-#endif

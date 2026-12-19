@@ -7,112 +7,11 @@
 #include "types/movie_light_event.h"
 #include "types/gol_file_parser.h"
 #include "types/render/gol_render_device.h"
-#include "types/surface/color.h"
 #include "src/main/operator_new.h"
 #include "src/main/game_main.h"
 #include "src/seg3/movie_event.h"
 #include "src/seg3/movie.h"
 #include "ids/tokens/cdb.h"
-
-// Reads the event: `Ambient name { Start start Duration duration Color r g b Flicker on off }`
-// (the flicker times in frames of 1/30 s).
-#ifdef NON_MATCHING
-// differs: the duration and the 33.33 literal are set up one call later (scheduling)
-void MovieAmbientEvent::read(GolFileParser* p) {
-    ColorRGBA c;
-    u32 duration = 0;
-    f32 frameMs;
-    u32 token;
-
-    movie = NULL;
-    onTime = 0;
-    offTime = 0;
-    countdown = 0;
-    flags = 0;
-    p->expectToken(CDB_Ambient);
-    frameMs = 33.333328f;
-    p->nextToken();
-    strncpy(name, (char*)p->stringValue, 8);
-    p->expectToken(TOKEN_OPEN_BRACE);
-    while ((token = p->nextToken()) != TOKEN_CLOSE_BRACE) {
-        switch (token) {
-            case CDB_Start:
-                start = p->readInt();
-                break;
-            case CDB_Duration:
-                duration = p->readInt();
-                break;
-            case CDB_Color:
-                c.r = p->readInt();
-                c.g = p->readInt();
-                c.b = p->readInt();
-                c.a = 0xFF;
-                color.set(*(PackedColor*)&c);
-                break;
-            case CDB_Flicker:
-                onTime = (s32)(p->readInt() * frameMs);
-                offTime = (s32)(p->readInt() * frameMs);
-                flags |= 1;
-                break;
-        }
-    }
-    end = start + duration;
-}
-#else
-INCLUDE_ASM("src/seg3/movie", read__17MovieAmbientEventP13GolFileParser);
-#endif
-
-#ifndef NON_MATCHING
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/movie", _vt.17MovieAmbientEvent);
-#endif
-
-void MovieAmbientEvent::update(s32 dt) {
-    if (flags & 1) {
-        if (countdown < (u32)dt) {
-            if (flags & 2) {
-                flags &= ~2;
-                countdown = offTime;
-                movie->removeAmbient(&color);
-            } else {
-                flags |= 2;
-                countdown = onTime;
-                movie->setAmbient(&color);
-            }
-        } else {
-            countdown -= dt;
-        }
-    }
-    MovieEvent::update(dt);
-}
-
-void MovieAmbientEvent::stop(Movie* movie, MovieListener* listener) {
-    movie->removeAmbient(&color);
-    MovieEvent::stop(movie, listener);
-    if (listener != NULL) {
-        listener->onAmbientStop(movie, this, this);
-    }
-    this->movie = NULL;
-}
-
-void MovieAmbientEvent::begin(Movie* movie, MovieListener* listener) {
-    countdown = onTime;
-    flags |= 2;
-    movie->setAmbient(&color);
-    MovieEvent::begin(movie, listener);
-    if (listener != NULL) {
-        listener->onAmbientStart(movie, this, this);
-    }
-    this->movie = movie;
-}
-
-#ifdef NON_MATCHING
-// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._17MovieAmbientEvent)
-MovieAmbientEvent::~MovieAmbientEvent() {
-}
-#else
-INCLUDE_ASM("src/seg3/movie", _._17MovieAmbientEvent);
-#endif
 
 // Reads a movie: `{ Camera cameras Model models Placement ... Ambient ambients Light lights
 // Rate rate Duration length }`, then sorts its events by start and by end time.

@@ -348,10 +348,6 @@ removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next i
 render__12UiLevelIntro,src/seg3/ui_level_intro,1,s3/s4 swapped (this and the constant 1)
 drawHousesToHit__12UiLevelIntroP9LevelInfo,src/seg3/ui_level_intro,2,the ROM keeps a second copy of the text drawer (one more saved register)
 drawGoalAndTargets__12UiLevelIntro,src/seg3/ui_level_intro,1,"matches; shares ""%d"" with drawHousesToHit__12UiLevelIntroP9LevelInfo (asm)"
-_._16MovieCameraEvent,src/seg3/movie_camera_event,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._16MovieCameraEvent)
-_._15MovieLightEvent,src/seg3/movie_light_event,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._15MovieLightEvent)
-_._17MovieAmbientEvent,src/seg3/movie,2,the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._17MovieAmbientEvent)
-read__17MovieAmbientEventP13GolFileParser,src/seg3/movie,1,the duration and the 33.33 literal are set up one call later (scheduling)
 draw__5MovieP15GolRenderDeviceUl,src/seg3/movie,2,the ROM tests the ambient colour with bnez and copies the light loop's guard into both paths
 load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl,src/seg3/movie_set,1,matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50 for D_8012CA50, _._12Unk_8012CA50 for func_80142DC0)
 readMovies__11GolMovieSetP13GolFileParser,src/seg3/movie_set,2,"the loop is rotated here and its counter is set up earlier; its """" literal is load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl's (asm)"
@@ -360,8 +356,6 @@ load__12MaterialAnimP15GolRenderDevicePCcl,src/seg3/material_anim,1,matches; the
 readKeys__12MaterialAnimP15GolRenderDeviceP13GolFileParser,src/seg3/material_anim,2,"s4/s5 swapped, the assert's zero arguments; its """" literal is load__12MaterialAnimP15GolRenderDevicePCcl's (asm)"
 readTracks__12MaterialAnimP13GolFileParser,src/seg3/material_anim,3,"draft: the token checks and the loop are laid out differently; its """" literal is load__12MaterialAnimP15GolRenderDevicePCcl's (asm)"
 _._12MaterialAnim,src/seg3/material_anim,1,matches; compiled it is the key function and emits _vt.12MaterialAnim (stub in the same #else)
-_._10MovieEvent,src/seg3/movie_event,1,matches; compiled it is the key function and emits _vt.10MovieEvent out of the ROM's .rodata order
-__10MovieEvent,src/seg3/movie_event,1,matches; parked with the destructor (the vtable stub stays until the vtable is placed)
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"

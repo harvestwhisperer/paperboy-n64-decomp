@@ -55,10 +55,6 @@ void MovieLightEvent::read(GolFileParser* p) {
     end = start + duration;
 }
 
-#ifndef NON_MATCHING
-INCLUDE_RODATA("src/seg3/movie_light_event", _vt.15MovieLightEvent);
-#endif
-
 void MovieLightEvent::update(s32 dt) {
     if (flags & 1) {
         if (countdown < (u32)dt) {
@@ -97,11 +93,3 @@ void MovieLightEvent::begin(Movie* movie, MovieListener* listener) {
     }
     this->movie = movie;
 }
-
-#ifdef NON_MATCHING
-// differs: the ROM's is the implicit destructor (no vptr store); needs its atlas name (_._15MovieLightEvent)
-MovieLightEvent::~MovieLightEvent() {
-}
-#else
-INCLUDE_ASM("src/seg3/movie_light_event", _._15MovieLightEvent);
-#endif
