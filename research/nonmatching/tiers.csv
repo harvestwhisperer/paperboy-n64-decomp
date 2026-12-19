@@ -25,8 +25,6 @@ testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,src/main/
 setAnimAt__17GolAnimatedEntityll,src/main/gol_animated_entity,1,loop registers and the animIndex store order
 attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
-computeMaxDlSize__8N64ModelP17N64Model_NodeList,src/main/n64_model,1,register allocation (count and pointers swap registers)
-computeDlSize__8N64ModellUl,src/main/n64_model,1,register allocation (count and pointer swap registers)
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
@@ -53,13 +51,6 @@ enter__12MemCardState,src/seg2/memcard_state,2,"levelName's address kept in a sa
 enter__10PaperState,src/seg2/paper_state,2,"one more saved register (a stack address kept in a register); gTrackObjManager loaded before the colour's bytes are stored"
 startLevel__11GameSession,src/seg2/game_session_frame,2,"levelName's address kept in a saved register (one more saved register, frame 0xC0)"
 GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
-drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase,src/main/n64_model,2,"the 0x10000000 case constant is hoisted out of the loop (s5), and the delay slots follow"
-buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase,src/main/n64_model,2,"register allocation (this, m and the &gfx copy) and the vertex command's schedule"
-buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps override and dt (as a shifted word) on the stack, ds in fp"
-buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
-buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
-buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
-buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode,src/main/n64_model,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments

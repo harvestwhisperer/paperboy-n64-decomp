@@ -1106,3 +1106,16 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`li $v1, 0; ...; sltiu $v1; beql $v1`); `&&` of the two calls adds a second flag (`setSoundVolume__9SfxPlayer...`).
 - `Vec3f v = { 0.0f, 0.0f, 1.0f };` after the call that comes before it in the ROM (`memset(&pos, ...)` first) is a declaration in the
   middle of the block (`updateListener__9SfxPlayer`).
+- Two registers swapped between a pointer that walks a command list and a counter: the pointer is stepped in each `case`
+  (`n += 1; p++; break;`, `default: p++; break;`), cross-jumped into one `addiu` later. The doubled references raise its
+  priority, and they also decide which case constants are hoisted (`computeDlSize__8N64ModellUl`,
+  `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase`, all of `n64_model`'s list walkers).
+- `cmd & 0xFFFF` in the same register in every case (`$a3`), computed first in each: one `index` variable for all the cases
+  (`buildDisplayList__8N64Model...`).
+- `addu $s1, $s0` after `&gfx` was passed to a call, then `lw $v0, 0($s1)` in the loop: the code in the loop uses the local
+  `gfx` itself (`gfx++`) and loop.c hoists its address; a `Gfx**` variable or an inline helper gives other registers.
+- The order in which a gbi macro's operands and its `gfx++` come out follows which of them are locals: slot, count and vertex
+  pointer as locals before `gSPVertex(gfx++, ...)` (`buildDisplayList__8N64Model...`).
+- `andi $v0; addu $t2, $v0` for a value that is used and then counted up: a second variable (`n = slot;`) for the loop.
+- A `-O3` size limit on the uid (3 * 8 * (8 + arguments)) is reached with few instructions to spare: `for (u32 i = 0; ...)` creates one
+  insn less than `u32 i; ... for (i = 0; ...)` and moved `computeMaxDlSize__8N64ModelP17N64Model_NodeList` (240) to the tail.

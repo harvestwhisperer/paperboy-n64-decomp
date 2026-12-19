@@ -345,11 +345,11 @@ D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/n64_material_set,literal,auto,"""
 _vt.14N64MaterialSet,rodata,,80002BC8,80002BC8,,src/main/n64_material_set,,tentative,_vt.12Unk_80002BC8 (tu_2F430 emits it; aliased there until renamed)
 D_80002C28,rodata,,80002C28,80002C28,,src/main/n64_material_set,static,auto,local copy of _vt.12Unk_80002C28 (the compiler emits it in each TU that constructs one)
 D_80002C38,rodata,,80002C38,80002C38,,pad/main_80002C38,,auto,linker padding after tu_2F430's .rodata
-D_80002C40,rodata,,80002C40,80002C40,,src/main/n64_model,,auto,""""" of tu_2F750's asserts (a stub: the ROM puts it before earlier functions' float literals)"
-D_80002C44,rodata,,80002C44,80002C44,,src/main/n64_model,,auto,
-D_80002C48,rodata,,80002C48,80002C48,,src/main/n64_model,,auto,
-D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/n64_model,,auto,
-D_80002C50,rodata,,80002C50,80002C50,,src/main/n64_model,,auto,
+D_80002C40,rodata,,80002C40,80002C40,,src/main/n64_model,literal,auto,
+D_80002C44,rodata,,80002C44,80002C44,,src/main/n64_model,literal,auto,
+D_80002C48,rodata,,80002C48,80002C48,,src/main/n64_model,literal,auto,
+D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/n64_model,literal,auto,
+D_80002C50,rodata,,80002C50,80002C50,,src/main/n64_model,literal,auto,
 _vt.8N64Model,rodata,,80002C58,80002C58,,src/main/n64_model,,tentative,_vt.12Unk_80002C58 (tu_2F750 emits it; aliased there until renamed)
 D_80002CE8,rodata,,80002CE8,80002CE8,,pad/main_80002CE8,,auto,linker padding after tu_2F750's .rodata
 D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/n64_palette,literal,auto,empty string

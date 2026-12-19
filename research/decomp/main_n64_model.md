@@ -17,10 +17,12 @@
   projection matrix per bone), skinned and scrolled (`buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff`), one BSP node's run
   (`buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode`, `SortedTreeNode::first/count`). `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` runs the command list on
   the render context instead (software path: `transformVertices__16N64RenderContextlUll` etc.).
-- Data owned: `.rodata` `""` (`D_80002C40`, kept as a stub: the ROM has it before the float
-  literals 127/32 of `buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff`/`buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff`, which C cannot reproduce while those are
-  earlier functions), the literals, `_vt.8N64Model` (17 slots; the 18th-looking word in us
-  is junk, pal has the same layout: `pad/main_80002CE8`).
+- Data owned: `.rodata` the asserts' `""`, the literals 127/32 of the two scrolled builders, `_vt.8N64Model` (17 slots;
+  the 18th-looking word in us is junk, pal has the same layout: `pad/main_80002CE8`).
+- Built `-O3`, whole: the six builders in place, `drawTransformed` to `getDlSize` the reversed tail. The asserts' `""`
+  comes first because the constructor, `load`, `create` and the vertex readers stand before the builders in the source.
+- `buildSkinnedDisplayListScrolled` reserves `dlSize` commands only; `buildDisplayListScrolled` adds four per vertex for its
+  `gSPModifyVertex` commands. The ROM's own omission.
 - Types: `N64Model` (`vertices` is an `N64VertexArray`, the base of all four vertex arrays), `N64Model_NodeList` in
   `include/types/n64_model.h`; `SortedTreeNode::first/count`, `DrawCallback_Batch::material`
   (`include/types/render/gol_render_device.h`).
@@ -29,21 +31,21 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase` | display list of the command list, with matrix `m` | NON_MATCHING tier 2 (registers, schedule) |
-| `buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff` | the same with the texture scrolled by (s, t) | NON_MATCHING tier 3 (registers, frame) |
-| `buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase` | skinned: bone commands load bone matrices | NON_MATCHING tier 2 |
-| `buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase` | skinned, a second (projection) matrix per bone | NON_MATCHING tier 2 |
-| `buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff` | skinned and scrolled | NON_MATCHING tier 3 |
-| `buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode` | one BSP node's run of the command list | NON_MATCHING tier 2 |
-| `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` | runs the command list on the render context | NON_MATCHING tier 2 (a case constant hoisted) |
-| `computeMaxDlSize__8N64ModelP17N64Model_NodeList` | largest display-list size over a set's used entries | NON_MATCHING tier 1 |
-| `computeDlSize__8N64ModellUl` | display-list size of the command list | NON_MATCHING tier 1 |
+| `buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase` | display list of the command list, with matrix `m` | matching |
+| `buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff` | the same with the texture scrolled by (s, t) | matching |
+| `buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase` | skinned: bone commands load bone matrices | matching |
+| `buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase` | skinned, a second (projection) matrix per bone | matching |
+| `buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff` | skinned and scrolled | matching |
+| `buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode` | one BSP node's run of the command list | matching |
+| `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` | runs the command list on the render context | matching |
+| `computeMaxDlSize__8N64ModelP17N64Model_NodeList` | largest display-list size over a set's used entries | matching |
+| `computeDlSize__8N64ModellUl` | display-list size of the command list | matching |
 | `readLitVertices__8N64ModelP13GolFileParser`/`readColorVertices__8N64ModelP13GolFileParser`/`readTexVertices__8N64ModelP13GolFileParser` | slots 6/5/4: read a vertex array | matching |
 | `free__8N64Model` | slot 10: free the vertex array, then the base's | matching |
 | `create__8N64ModelP15GolRenderDeviceUsllUlUl` | slot 9: set up an empty model (materials, vertex array of `type`, faces, commands) | matching |
 | `load__8N64ModelP15GolRenderDevicePCcl` | slot 8: load, then bounds and `dlSize` | matching |
-| `_._8N64Model` | destructor | NON_MATCHING tier 1 (matches; rename pending) |
-| `__8N64Model` | constructor | matching (asm label) |
+| `_._8N64Model` | destructor | matching |
+| `__8N64Model` | constructor | matching |
 | `getVertices__8N64Model`/`getMaxDlSize__8N64Model`/`getDlSize__8N64Model` | accessors | matching |
 
 ## Reported to the coordinator
