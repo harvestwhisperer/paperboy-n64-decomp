@@ -1081,3 +1081,4 @@ pad/main_80076174,pad,,,split,linker padding after input_event_queue's .data
 pad/seg2_80128694,pad,,,split,linker padding after script_cache's .data
 pad/seg2_801295A4,pad,,,split,linker padding after bsp_tree's .data
 pad/seg2_801286C4,pad,,,split,linker padding after object_record's .data
+pad/seg2_800B1D68,pad,,,split,linker padding after pregame_state's .rodata

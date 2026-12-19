@@ -8,13 +8,13 @@
 - Types: `include/types/pre_game_state.h`.
 
 ## Functions (ROM order)
-| Function | What | Status |
-|---|---|---|
-| `enter__12PreGameState` | `vfunc3` | NON_MATCHING tier 1: levelName's address kept in $s0 |
-| `draw__12PreGameState`, `update__12PreGameStatel` | `vfunc5` empty, `vfunc6` the base's | matching |
-| `exit__12PreGameState` | `vfunc4` | matching |
-| `_._12PreGameState`, `__12PreGameState` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+Built `-O3`, whole. Source order: constructor, destructor, `enter`, then `exit`, `update`, `draw` (the tail, reversed).
+| Function | What |
+|---|---|
+| `enter__12PreGameState` | makes the five objects, loads the databases, shows the screen |
+| `draw__12PreGameState`, `update__12PreGameStatel` | empty; the base's |
+| `exit__12PreGameState` | deletes the objects |
+| `_._12PreGameState`, `__12PreGameState` | destructor, constructor |
 
-## Reported to the coordinator
-- Renames: `_vt.12PreGameState -> _vt.12PreGameState`, `__12PreGameState -> __12PreGameState`,
-  `_._12PreGameState -> _._12PreGameState`.
+`enter`: the level's name goes through an inline helper (`getLevelName`), so `levelName`'s address is built at each use; the
+draft stored the database's name in `UiLevelDb::name` (the directory), the ROM in `unk6C` (what `setName` sets).

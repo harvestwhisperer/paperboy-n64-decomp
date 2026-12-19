@@ -20,9 +20,25 @@
 #include "src/seg2/route_map.h"
 #include "src/seg2/text_renderer.h"
 
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+PreGameState::PreGameState() {
+    ui = NULL;
+    ldb = NULL;
+    unk18 = NULL;
+    unk1C = NULL;
+    names = NULL;
+    prepareSeg3();
+}
+
+PreGameState::~PreGameState() {
+}
+
 // Starts the pre-game screen: the UI, the level's name, "PREGAME.LDB", screen "NEIG".
-#ifdef NON_MATCHING
-void PreGameState::enter() {  // differs: keeps levelName's address in $s0 (the ROM recomputes it)
+void PreGameState::enter() {
     char name[16];
     char levelName[8];
     char dbName[8];
@@ -32,8 +48,9 @@ void PreGameState::enter() {  // differs: keeps levelName's address in $s0 (the 
     ui = new UiManager;
     ui->setup();
     ui->saveCamera();
-    LevelInfo* level = gLevelTable->levels[gGameContextPtr->unk54.levelIndex];
-    Name8_ToBaseName(levelName, level->name);
+    GameSubContext* sub = &gGameContextPtr->unk54;
+    LevelInfo* level = gLevelTable->levels[sub->levelIndex];
+    getLevelName(level, levelName);
     Name8_ToString(name, levelName);
     strcpy(gGameSubContext->unk17C, name);
     unk18 = new UiCommandRegistry;
@@ -41,7 +58,7 @@ void PreGameState::enter() {  // differs: keeps levelName's address in $s0 (the 
     ldb = new UiLevelDb;
     ldb->load("UI", "PREGAME.LDB");
     Name8_Copy(dbName, "PREGAME");
-    Name8_ToBaseName(ldb->name, dbName);
+    Name8_ToBaseName(ldb->unk6C, dbName);
     ui->usePreGameActions();
     ui->startObjects();
     unk1C = new TextRenderer;
@@ -56,16 +73,6 @@ void PreGameState::enter() {  // differs: keeps levelName's address in $s0 (the 
     ui->unk70 = 1;
     ui->saveCamera();
 }
-#else
-INCLUDE_ASM("src/seg2/pregame_state", enter__12PreGameState);
-#endif
-
-void PreGameState::draw() {
-}
-
-void PreGameState::update(s32 dt) {
-    GameState::update(dt);
-}
 
 void PreGameState::exit() {
     ldb->clear();
@@ -79,16 +86,9 @@ void PreGameState::exit() {
     GameState::exit();
 }
 
-INCLUDE_RODATA("src/seg2/pregame_state", _vt.12PreGameState);
-
-PreGameState::~PreGameState() {
+void PreGameState::update(s32 dt) {
+    GameState::update(dt);
 }
 
-PreGameState::PreGameState() {
-    ui = NULL;
-    ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    names = NULL;
-    prepareSeg3();
+void PreGameState::draw() {
 }

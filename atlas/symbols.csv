@@ -3861,6 +3861,7 @@ D_800B1D04,rodata,,800B1D04,800B1DC4,,src/seg2/pregame_state,,auto,
 D_800B1D10,rodata,,800B1D10,800B1DD0,,src/seg2/pregame_state,,auto,
 D_800B1D18,rodata,,800B1D18,800B1DD8,,src/seg2/pregame_state,,auto,
 _vt.12PreGameState,rodata,,800B1D20,800B1DE0,,src/seg2/pregame_state,,tentative,
+D_800B1D68,rodata,,800B1D68,800B1E28,,pad/seg2_800B1D68,,auto,linker padding after pregame_state's .rodata
 D_800B1D70,rodata,,800B1D70,800B1E30,,src/seg2/front_end_state,,auto,
 D_800B1D74,rodata,,800B1D74,800B1E34,,src/seg2/front_end_state,,auto,
 D_800B1D7C,rodata,,800B1D7C,800B1E3C,,src/seg2/front_end_state,,auto,

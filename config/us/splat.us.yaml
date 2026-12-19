@@ -915,6 +915,7 @@ segments:
       - [0x79F70, .rodata, src/seg2/cinema_state]
       - [0x7A070, .rodata, src/seg2/level_state]
       - [0x7A0E0, .rodata, src/seg2/pregame_state]
+      - [0x7A148, rodatabin, pad/seg2_800B1D68]
       - [0x7A150, .rodata, src/seg2/front_end_state]
       - [0x7A200, .rodata, src/seg2/memcard_state]
       - [0x7A290, .rodata, src/seg2/paper_state]

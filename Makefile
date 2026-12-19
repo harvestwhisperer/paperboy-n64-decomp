@@ -111,6 +111,7 @@ O3_SRCS := \
     src/seg2/path.cpp \
     src/seg2/player.cpp \
     src/seg2/player_input.cpp \
+    src/seg2/pregame_state.cpp \
     src/seg2/region.cpp \
     src/seg2/round_clock.cpp \
     src/seg2/round_hud.cpp \
