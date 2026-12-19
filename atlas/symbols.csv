@@ -601,9 +601,9 @@ jtbl_80005280,rodata,,80005280,80005280,,src/main/pak_file_system,,auto,
 jtbl_800052B0,rodata,,800052B0,800052B0,,src/main/pak_file_system,,auto,
 D_800052DC,rodata,,800052DC,800052DC,,pad/main_800052DC,,auto,linker padding after tu_4A000's .rodata
 _vt.16GolKeywordParser,rodata,,800052E0,800052E0,,src/main/gol_keyword_parser,,tentative,
-jtbl_80005390,rodata,,80005390,80005390,,src/main/headline_lists,,auto,
-jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/headline_lists,,auto,
-jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/headline_lists,,auto,
+jtbl_80005390,rodata,,80005390,80005390,,src/main/headline_lists,literal,auto,
+jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/headline_lists,literal,auto,
+jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/headline_lists,literal,auto,
 D_80005410,rodata,,80005410,80005410,,src/main/heap_pool,literal,auto,""""" passed to __assert"
 D_80005414,rodata,,80005414,80005414,,pad/main_80005414,,auto,linker padding after tu_4B7D0's .rodata
 D_80005420,rodata,,80005420,80005420,,src/main/sound_front_end,literal,auto,string General

@@ -8,99 +8,160 @@
 #include "src/seg2/headline_db.h"
 #include "ids/tokens/hdb.h"
 
-#ifdef NON_MATCHING
-// Reads a name token into an 8-character name.
-static inline void readName(GolFileParser* file, char* name) {
-    file->nextToken();
-    Name8_Copy(name, (char*)file->stringValue);
+// Reads the next token as a string (a virtual call: the parser is reached through a pointer).
+static inline u8* nextString(GolFileParser* parser) {
+    parser->nextToken();
+    return parser->stringValue;
 }
 
-// Maps the condition keywords Perfect..NotEasy to 1..10 and Always to 0; whether LevelFlag (11)
-// is accepted depends on the entry kind. Returns -1 for any other token.
-static inline s32 keyIndex(s32 tok, s32 with11) {
-    if (tok >= HDB_Perfect && tok <= HDB_NotEasy) {
-        return tok - (HDB_Perfect - 1);
-    }
-    if (tok == HDB_LevelFlag && with11) {
-        return 11;
-    }
-    if (tok == HDB_Always) {
-        return 0;
-    }
-    return -1;
-}
-
-// One list entry: a kind token, then its operands.
-static inline void readEntry(GolBinParser* file, HeadlineEntry* e) {
-    s32 key;
-    e->kind = file->GolBinParser::nextToken();
-    switch (e->kind) {
-        case HDB_Intro:
-        case HDB_Event:
-        case HDB_Ordered:
-        case HDB_Random:
-        case HDB_Random2:
-            e->value = file->readInt();
-            key = keyIndex(file->GolBinParser::nextToken(), FALSE);
-            if (key >= 0) {
-                e->key = key;
-            }
-            break;
-        case HDB_Conditional:
-            key = keyIndex(file->GolBinParser::nextToken(), TRUE);
-            if (key >= 0) {
-                e->key = key;
-                e->value = file->readInt();
-            }
-            e->value2 = file->readInt();
-            break;
-    }
-}
-
-// One named list: name, entry count, the entries.
-static inline void readList(GolBinParser* file, char* name) {
-    ::readName(file, name);
-    file->GolBinParser::nextToken();
-    s32 n = file->readInt();
-    HeadlineList* list = gHeadlineDb->addList(name, n & 0xFF);
-    for (u8 j = 0; j < (u8)n; j++) {
-        readEntry(file, list->getEntry(j));
-    }
+static inline void setKey(HeadlineEntry* entry, s32 key) {
+    entry->key = key;
 }
 
 // Loads a file of named lists into gHeadlineDb's table: Lists starts a counted block of
-// "{ List list }" items; a bare List reads one list, entering the block's loop body.
-void Headline_LoadLists(const char* path) {  // differs: draft; the key switches and loop layout
-    GolBinParser file;
+// "{ List list }" items; a bare List reads one list, entering the block's loop body. An entry is a
+// kind and its operands: a value and a condition key, or a key (with a value) and the key's operand.
+void Headline_LoadLists(const char* path) {
+    GolBinParser parser;
     char name[8];
-    u8 count = 0;
-    u32 i = 0;
-    file.selectDriver(path);
-    for (;;) {
-        s32 tok = file.nextToken();
-        if (tok == 0) {
-            break;
-        }
-        switch (tok) {
+    u8 count;
+    u32 i;
+    u32 token;
+
+    parser.selectDriver(path);
+    count = 0;
+    i = 0;
+    GolBinParser* p = &parser;
+    while ((token = parser.nextToken()) != 0) {
+        switch (token) {
             case HDB_Lists:
-                file.expectToken(TOKEN_OPEN_BRACKET);
-                count = file.readInt();
-                file.expectToken(TOKEN_CLOSE_BRACKET);
-                file.expectToken(TOKEN_OPEN_BRACE);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                count = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 for (i = 0; i < count; i++) {
-                    file.expectToken(TOKEN_OPEN_BRACE);
-                    if (file.nextToken() != TOKEN_CLOSE_BRACE) {
-                        case HDB_List:
-                            readList(&file, name);
+                    p->expectToken(TOKEN_OPEN_BRACE);
+                    if (p->GolBinParser::nextToken() != TOKEN_CLOSE_BRACE) {
+            case HDB_List:
+                        nextString(p);
+                        Name8_Copy(name, (char*)parser.stringValue);
+                        p->GolBinParser::nextToken();
+                        u8 n = p->readInt();
+                        HeadlineList* list = gHeadlineDb->addList(name, n);
+                        for (u8 j = 0; j < n; j++) {
+                            HeadlineEntry* entry;
+                            do {
+                                do {
+                                    entry = list->getEntry(j);
+                                    entry->kind = parser.nextToken();
+                                } while (0);
+                            } while (0);
+                            switch (entry->kind) {
+                                case HDB_Intro:
+                                case HDB_Event:
+                                case HDB_Ordered:
+                                case HDB_Random:
+                                case HDB_Random2:
+                                    entry->value = parser.readInt();
+                                    switch (parser.nextToken()) {
+                                    case HDB_Perfect:
+                                        setKey(entry, 1);
+                                        break;
+                                    case HDB_Medal:
+                                        setKey(entry, 2);
+                                        break;
+                                    case HDB_Medium:
+                                        setKey(entry, 3);
+                                        break;
+                                    case HDB_Hard:
+                                        setKey(entry, 4);
+                                        break;
+                                    case HDB_Boy:
+                                        setKey(entry, 5);
+                                        break;
+                                    case HDB_Girl:
+                                        setKey(entry, 6);
+                                        break;
+                                    case 0x37:
+                                        setKey(entry, 7);
+                                        break;
+                                    case 0x38:
+                                        setKey(entry, 8);
+                                        break;
+                                    case HDB_FewSubscribers:
+                                        setKey(entry, 9);
+                                        break;
+                                    case HDB_NotEasy:
+                                        setKey(entry, 10);
+                                        break;
+                                    case HDB_Always:
+                                        setKey(entry, 0);
+                                        break;
+                                    }
+                                    break;
+                                case HDB_Conditional:
+                                    switch (parser.nextToken()) {
+                                    case HDB_Perfect:
+                                        setKey(entry, 1);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_Medal:
+                                        setKey(entry, 2);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_LevelFlag:
+                                        setKey(entry, 11);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_Medium:
+                                        setKey(entry, 3);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_Hard:
+                                        setKey(entry, 4);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_Boy:
+                                        setKey(entry, 5);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_Girl:
+                                        setKey(entry, 6);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case 0x37:
+                                        setKey(entry, 7);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case 0x38:
+                                        setKey(entry, 8);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_FewSubscribers:
+                                        setKey(entry, 9);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_NotEasy:
+                                        setKey(entry, 10);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    case HDB_Always:
+                                        setKey(entry, 0);
+                                        entry->value = parser.readInt();
+                                        break;
+                                    }
+                                    entry->value2 = parser.readInt();
+                                    break;
+                                case HDB_General:
+                                    break;
+                            }
+                        }
                     }
-                    file.expectToken(TOKEN_CLOSE_BRACE);
+                    parser.expectToken(TOKEN_CLOSE_BRACE);
                 }
-                file.expectToken(TOKEN_CLOSE_BRACE);
+                parser.expectToken(TOKEN_CLOSE_BRACE);
                 break;
         }
     }
-    file.close();
+    parser.close();
 }
-#else
-INCLUDE_ASM("src/main/headline_lists", Headline_LoadLists);
-#endif
