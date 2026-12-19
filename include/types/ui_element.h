@@ -1,10 +1,6 @@
 #ifndef UI_ELEMENT_H
 #define UI_ELEMENT_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_element, between the strings and the float literals):
-// this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/scripted_object.h"
 #include "types/unk_800F1B78_props.h"

@@ -12,8 +12,7 @@
 - Strings: `D_800B7540` ("NULL", "OPMM", "SCD", "CCD", "SND", "END": no reference; literals of
   inline members of headers this TU includes, like the "NULL" at the head of ui_manager's
   `.rodata`), " END" (end-of-list marker in a record's text), "EB1", the delimiters " \n".
-- Data owned: `.rodata` the vtable `_vt.9UiElement` (kept asm: `#pragma interface` in
-  `ui_element.h`), floats 0.5 and 1.5 (`drawTextLines__9UiElementPCcf`, after the vtable).
+- Data owned: `.rodata` the vtable `_vt.9UiElement` (compiled), floats 0.5 and 1.5 (`drawTextLines__9UiElementPCcf`, after the vtable).
 - Types: `include/types/ui_element.h`; the properties block (`GameObject::props`) is
   `ObjectRecord_Props` (`unk_800F1B78_props.h`). The element kind is `ObjectDesc::unk64`
   (`desc`); the model's animation ids are `((AnimWorldObject*)obj)->data`, token_list's
@@ -21,25 +20,29 @@
   block's `hidden` and colour) and `nextOption__19ObjectRecord_Props2` (Props2's option index) are methods of the
   properties block, not of the element: every caller passes a block (`obj->props`,
   `rec->props`) in `$a0`.
+- Emission: built `-O3` (`O3_SRCS`), so the source is in reverse ROM order: every function but `getLink` is
+  small enough to inline, is deferred and comes out after the vtable in reverse. `getLink`, over the
+  limit, comes first in both. Its accessor helpers (`kindOf`, `linkName`, ...) match the ROM only in its
+  size: without them it is inlined into its callers.
 - Versions: identical code.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `getLink__9UiElementl` | link `slot` (lazy lookup by name); a kind-3 element that ends a list goes "back" to the screen manager's previous screen | ui_manager, subclasses | matching | `UiElement::getLink__10GameObject` (tentative) |
-| `drawTextLines__9UiElementPCcf` | write text line by line (split at ' '/'\n'), centred | subclasses | NON_MATCHING tier 1: matches, layout | |
-| `setCallerName__9UiElementPCc` | set the name at 0x150 (not "EB1") | ui_manager | NON_MATCHING tier 1: matches, layout | |
-| `showAll__9UiElement` | show this element and the ones after it | subclasses | NON_MATCHING tier 1 | |
-| `hideAll__9UiElement` | hide them | subclasses | NON_MATCHING tier 1 | |
+| `drawTextLines__9UiElementPCcf` | write text line by line (split at ' '/'\n'), centred | subclasses | matching | |
+| `setCallerName__9UiElementPCc` | set the name at 0x150 (not "EB1") | ui_manager | matching | |
+| `showAll__9UiElement` | show this element and the ones after it | subclasses | matching | |
+| `hideAll__9UiElement` | hide them | subclasses | matching | |
 | `setStartPos__19ObjectRecord_Props4P5Vec3f`, `getStartPos__19ObjectRecord_Props4P5Vec3f` | set/get the Vec3f at 0x7C | | matching | |
 | `setHidden__18ObjectRecord_Propsl` | set 0x50 | | matching | |
 | `setColor__18ObjectRecord_PropsPUc` | set the four bytes at 0x4B (a colour) | | matching | |
 | `getProps__9UiElement` | the record | ui_manager | matching | |
-| `isListItem__9UiElement` | whether links[8] is a kind-8 element | | NON_MATCHING tier 2 | |
+| `isListItem__9UiElement` | whether links[8] is a kind-8 element | | matching | |
 | `isList__9UiElement` | whether this is a kind-8 element | ui_manager | matching | |
 | `nextOption__19ObjectRecord_Props2` | step the byte counter 0x55 modulo 0x54 | | matching | |
 | `clearLinks__9UiElement` | clear the links | | matching | |
-| `_._9UiElement` | destructor | vtable, subclasses | NON_MATCHING tier 1: matches, needs names | `_._9UiElement` |
+| `_._9UiElement` | destructor | vtable, subclasses | matching | `_._9UiElement` |
 | `__9UiElement` | constructor | subclasses | matching (asm label) | `__9UiElement` |
 | `render__9UiElement` | vfunc27: `GameObject::vfunc27` (skips ScriptedObject's) | vtable | matching | |
 | `playAnim__9UiElementl` | play the animation with id `id`, if the model has it | | matching | |
@@ -51,8 +54,6 @@
 - The pure virtuals' meanings (focus in/out, actions 0..17 of `UiManager::handleAction__9UiManagerUl`).
 - `GameObject` 0x4B..0x55 lie inside its collision_grid_link member at 0x38 (constructor
   `__17CollisionGridLink`); that member's layout decides their names.
-- Matching the whole TU (the vtable compiled) needs the bodies from `drawTextLines__9UiElementPCcf` on to be
-  inline in reverse order (its floats follow the vtable), which needs every one of them to match.
 
 ## Reported to the coordinator
 - Renames: `_vt.9UiElement _vt.9UiElement`, `_._9UiElement _._9UiElement`,

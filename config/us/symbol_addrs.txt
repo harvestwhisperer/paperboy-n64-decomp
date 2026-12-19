@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3148) ----
+// ---- .rodata (3150) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8191,6 +8191,7 @@ D_800BBA90 = 0x800BBA90;
 D_800BBA94 = 0x800BBA94;
 _vt.6Visual = 0x800BBAA0;
 D_800BBAD0 = 0x800BBAD0;
+D_800BBAD8 = 0x800BBAD8;
 D_800BBB18 = 0x800BBB18;
 D_800BBB1C = 0x800BBB1C;
 D_800BBB20 = 0x800BBB20;
@@ -8397,6 +8398,7 @@ D_800BC318 = 0x800BC318;
 D_800BC31C = 0x800BC31C;
 D_800BC320 = 0x800BC320;
 D_800BC324 = 0x800BC324;
+D_800BC328 = 0x800BC328;
 _vt.14BspWorldObject = 0x800BC330;
 _vt.17HiddenWorldObject = 0x800BC390;
 _vt.18WorldObjectFactory = 0x800BC3F0;
@@ -9144,7 +9146,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (468) ----
+// ---- .data (471) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9536,7 +9538,9 @@ gScreenTableEntries = 0x801282C0;
 gScreenTable = 0x80128480;
 gScreenEntries = 0x80128484;
 sPakPollTime = 0x80128490;
+D_80128494 = 0x80128494;
 sPakMessageTime = 0x801284A0;
+D_801284A4 = 0x801284A4;
 gCheatTable = 0x801284B0;
 gCheatCodes = 0x80128620;
 gTutorial = 0x80128630;
@@ -9570,6 +9574,7 @@ gTextColorNames = 0x80129064;
 gMainFontGlyphs = 0x80129080;
 gTitleFontGlyphs = 0x801291F4;
 gPaperFontGlyphs = 0x80129368;
+D_801294DC = 0x801294DC;
 gWorldObjectFactory = 0x801294E0;
 D_801294E4 = 0x801294E4;
 gEffectMaster = 0x80129570;

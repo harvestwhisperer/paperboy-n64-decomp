@@ -12,59 +12,58 @@
 - Strings: "NULL" (`D_800B6F50`, a header inline's literal), "PBOY.1", "MCLG", "M2LG", "SGF0",
   "LV1", "LGF1", "Paperboy"/"SGB4" (`buildSaveImage__11PakSaveMenu`'s save header).
 - Data owned: `.rodata` the strings, `jtbl_800B6F78` (`handleResult__11PakSaveMenul`), `jtbl_800B7078`
-  (`pollPak__11PakSaveMenul`), the local vtable copies `D_800B7090` (`_vt.12Unk_800B7090`) and
-  `D_800B7128` (`_vt.12Unk_800B7128`); `.data` `sPakPollTime` (the poll timer).
+  (`pollPak__11PakSaveMenul`), the local vtable copies `D_800B7090` (`_vt.12GameSaveFile`) and
+  `D_800B7128` (`_vt.14GamePakManager`); `.data` `sPakPollTime` (the poll timer).
 - Types: `PakSaveMenu`, `PakSaveMenu_Save` (`include/types/game.h`), `GameSaveFile`,
   `GamePakManager` (`include/types/game_save_file.h`, `game_pak_manager.h`).
-- Versions: identical code.
+- Versions: `pal`'s `handleResult` has two more codes, 0x6E and 0x6F: if the pak is not ready they set
+  `UiManager::unk12C`. Its jump table is 8 bytes longer, so only pal has padding after `.rodata`
+  (`pad/seg2_pal_800B7248`).
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `askDeleteSave__11PakSaveMenu` | delete the save file first (modes 4/5) | NON_MATCHING tier 2 |
-| `handleResult__11PakSaveMenul` | handle a screen's result code | NON_MATCHING tier 3 |
-| `isPakUnreadable__11PakSaveMenu` | pak has files but no readable save | NON_MATCHING tier 2 |
-| `isPakFull__11PakSaveMenu` | pak too full (free pages < 12 or 16 files) | NON_MATCHING tier 2 |
-| `wasPakSwapped__11PakSaveMenu` | pak swapped (status 10) | NON_MATCHING tier 2 |
-| `startMode__11PakSaveMenu` | open the screen that starts the mode | NON_MATCHING tier 2 |
-| `loadGame__11PakSaveMenu` | load the game, go to "LV1" | NON_MATCHING tier 2 |
-| `saveGame__11PakSaveMenu`, `startSave__11PakSaveMenu` | save the game (modes 5, 4) | NON_MATCHING tier 2 |
-| `buildSaveImage__11PakSaveMenu` | build the save image (`PakSaveMenu_Save`): options, entered cheats, each level's progress, high scores with their names pooled (ten at most), magic 12345 | NON_MATCHING tier 3 |
-| `applySaveImage__11PakSaveMenu` | apply a loaded save image (re-enters the cheats and calls their functions, marks the route map dirty) | NON_MATCHING tier 3 |
-| `touchPak__11PakSaveMenu` | touch the pak, return 1 | NON_MATCHING tier 1 |
-| `checkPakForMenu__11PakSaveMenu`, `checkPakForLoad__11PakSaveMenu`, `checkPakForSave__11PakSaveMenu` | check the pak before mode 1 / 2-3 / 5 | NON_MATCHING tier 2 |
-| `pollPak__11PakSaveMenul` | while busy, poll the pak every 500 ms, restart on a change | NON_MATCHING tier 2 |
+| `askDeleteSave__11PakSaveMenu` | delete the save file first (modes 4/5) | matching |
+| `handleResult__11PakSaveMenul` | handle a screen's result code | matching |
+| `isPakUnreadable__11PakSaveMenu` | pak has files but no readable save | matching |
+| `isPakFull__11PakSaveMenu` | pak too full (free pages < 12 or 16 files) | matching |
+| `wasPakSwapped__11PakSaveMenu` | pak swapped (status 10) | matching |
+| `startMode__11PakSaveMenu` | open the screen that starts the mode | matching |
+| `loadGame__11PakSaveMenu` | load the game, go to "LV1" | matching |
+| `saveGame__11PakSaveMenu`, `startSave__11PakSaveMenu` | save the game (modes 5, 4) | matching |
+| `buildSaveImage__11PakSaveMenu` | build the save image (`PakSaveMenu_Save`): options, entered cheats, each level's progress, high scores with their names pooled (ten at most), magic 12345 | matching |
+| `applySaveImage__11PakSaveMenu` | apply a loaded save image (re-enters the cheats and calls their functions, marks the route map dirty) | matching |
+| `touchPak__11PakSaveMenu` | touch the pak, return 1 | matching |
+| `checkPakForMenu__11PakSaveMenu`, `checkPakForLoad__11PakSaveMenu`, `checkPakForSave__11PakSaveMenu` | check the pak before mode 1 / 2-3 / 5 | matching |
+| `pollPak__11PakSaveMenul` | while busy, poll the pak every 500 ms, restart on a change | matching |
 | `rereadPak__11PakSaveMenu` | re-read the first pak | matching |
-| `rereadPakStatus__11PakSaveMenu` | re-read it and remember its status | NON_MATCHING tier 2 |
+| `rereadPakStatus__11PakSaveMenu` | re-read it and remember its status | matching |
 | `getPak__11PakSaveMenu` | the first controller's pak file system | matching |
 | `getPort__11PakSaveMenu` | the first controller's port | matching |
 | `isPal__11PakSaveMenu` | `osTvType == OS_TV_PAL` | matching |
-| `hasRoomForSave__11PakSaveMenuP13PakFileSystem` | room for the save file (13 pages) | NON_MATCHING tier 1 |
-| `readSave__11PakSaveMenuPl` | read the save file; whether its magic is 12345 | NON_MATCHING tier 2 |
-| `isPakReady__11PakSaveMenu` | `pakReady` | NON_MATCHING tier 2 |
+| `hasRoomForSave__11PakSaveMenuP13PakFileSystem` | room for the save file (13 pages) | matching |
+| `readSave__11PakSaveMenuPl` | read the save file; whether its magic is 12345 | matching |
+| `isPakReady__11PakSaveMenu` | `pakReady` | matching |
 | `notePakChange__11PakSaveMenul`, `ackPakChange__11PakSaveMenu` | unkC1C flag | matching |
 | `shutdown__11PakSaveMenu` | shut down and delete the pak manager | matching |
-| `init__11PakSaveMenu` | make the pak manager, reset the state | NON_MATCHING tier 1 (matches; layout) |
+| `init__11PakSaveMenu` | make the pak manager, reset the state | matching |
 | `setReturnScreen__11PakSaveMenuPCc` | set the screen to return to | matching |
 | `_._11PakSaveMenu`, `__11PakSaveMenu` | destructor, constructor | matching |
-| `func_800E69BC`, `func_800E69D8` | local copies of `_._12GameSaveFile`, `_._14GamePakManager` | NON_MATCHING tier 1: compiler-made; the class definitions emit them under the compiler's names |
+| `func_800E69BC`, `func_800E69D8` | local copies of `_._12GameSaveFile`, `_._14GamePakManager` | matching |
 
 ## Open questions
-- Whole-TU matching: once the users of the local classes match, the compiler emits both local
-  vtables and implicit destructors; `D_800B7090`/`D_800B7128` and `func_800E69BC`/`func_800E69D8`
-  then become scope `static` "local copy" rows.
+- The whole TU matches at `-O2` (one unused "NULL" stays a stub). It was probably built `-O3` like its neighbours:
+  `getPort` to the constructor are in reverse order, and `firstPort`, `pakReady` and `setScreen` repeat later
+  methods. At `-O3` with that order `wasPakSwapped`, `rereadPak` and `touchPak` are deferred too, which the ROM does
+  not do; `touchPak` (8 instructions, an unused `FileInfo`) would need code that compiles to nothing.
 - The save image (`PakSaveMenu_Save`, `include/types/game.h`, 0xB0C bytes): name, volumes, zoom,
   difficulty, character, 20 entered cheats, 12 route levels' slot flags (`LevelSlotFlags`' two
   top bits per slot), 18 other levels' three `LevelInfo` bytes, 28 x 5 high scores (score + index
   into ten pooled 14-byte names), the screen name, throw angle, `GameSettings::unk20`,
   `GameSubContext::unk24`, `RoundSummary` field by field, `LevelRecord::unk13C`/`unk140`,
-  `GameSubContext::unk94`, magic. "SGB4" follows "Paperboy" in `.rodata` but no code uses it (a
-  literal of code compiled out?).
+  `GameSubContext::unk94`, magic. "SGB4" follows "Paperboy" in `.rodata` but no code uses it (an
+  unused local here).
 
 ## Reported to the coordinator
-- `Unk_801274A0` needs s32 fields at 0xA4 and 0xA8 (`loadGame__11PakSaveMenu` writes them through a raw
-  offset until then).
-- `PakFileSystem::vfunc3`/`SaveFileSystem::vfunc3` return `s32` (the state, or `vfunc2()` when it
-  is 0; `startMode__11PakSaveMenu` tests the result); pak_file_system's inline definition changed to match (still
-  matching).
-- `InputRouter`: declared `s32 hasRumblePak__11InputRouter()`.
+- `LevelSlotFlags_Slot::unkBit31` is probably `s32`: `buildSaveImage` extends it with `sra`. With that change the us
+  build still matches; until then the function reads it through a cast.

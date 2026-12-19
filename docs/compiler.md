@@ -962,3 +962,67 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`drawMedal__9LevelSign`).
 - A literal the ROM hoists out of a loop one call earlier than a local set at the same place is the literal itself in the loop
   (`read__17MovieAmbientEventP13GolFileParser`).
+- `if (a && f()) {} else { body }` around calls, or `if (!a || !f()) { body }` inside a loop, builds a flag
+  register; `if (!a) { body } else if (!f()) { body }` with the body written twice is cross-jumped into the
+  ROM's plain branches, and the doubled references also move the body's variables to lower saved registers
+  (`readNotes__17ControllerPakMenuP13PakFileSystem`).
+- A constant stored in one arm of a loop's `if` that the ROM keeps in a saved register (`li $s5, 5` before
+  the loop, frame 8 bytes larger) is a local set before the loop (`render__17ControllerPakMenu`).
+- Two globals read at the top through `static inline` getters, used in a first arm through the loaded
+  registers and afterwards through saved copies (`addu $s4, $a0` / `addu $s5, $s0` around the branch):
+  locals set from the getters, in the ROM's load order (`deleteNote__17ControllerPakMenu`).
+- `-O3` again (`ui_element`): the function written first is in place when it is too large to inline. Besides
+  the instruction limit there is one on the number of insns ever created (`cc1pln64 -O3 -dr`, highest uid):
+  3 * 8 * (8 + arguments), 240 for a method with one argument. Accessor inlines raise it without changing the
+  code, so a function the ROM has in place although it is small read its fields through accessors
+  (`getLink__9UiElementl`).
+- `-O3` is not ruled out by tiny functions between larger ones: everything from the first of them on may be the
+  deferred tail (`controller_pak_menu`: `focusIn` to the destructor, with `select`, `pressUp`, `pressDown` before the
+  constructor). A large function that repeats a small later one (`deleteNote`, `hideDeleteButtons`) inlined it. What does
+  not fit is a small function before a large one that cannot be deferred (`touchPak`, 8 instructions, in
+  pak_save_menu, which matches at `-O2` with the repeated bodies as `static inline` helpers).
+- `x->kind == 8` as `xori; beqz` before a constant result is an inlined `return kind == 8;`
+  (`isListItem__9UiElement`); written in place it is `li; beq`.
+- `e->f(); while ((e = e->next()) != NULL) e->f();` merges the two calls and keeps the argument's copy in the
+  loop branch's delay slot; a `do`/`while` sets it in the call's (`showAll__9UiElement`).
+- `if (a) { if (b()) return f(); } ...`-style checks inlined into several callers: one early return per test
+  (`if (!dev) return FALSE; if (!dev->pakInit()) return FALSE; return x == 0;`) with the tested pointer read
+  through a `static inline` getter gave all of pak_save_menu's callers at once.
+- A loop inlined from another method that is also emitted on its own, with no guard where the argument is a
+  local array (`if (str != NULL)` folded), is an `-O3` sign (`draw` in `drawFormatted`, `text_renderer`).
+- A value rebuilt from memory at each use in a register nothing else needs (`lui $a3; addiu $a3; lbu $a2,
+  0($a3)`), and block copies that start at `$a3` instead of `$t0`: a variable initialised from a constant that
+  got no register, reloaded from its constant in `.rodata` (`char suffix[1] = { 'A' };` as the first local,
+  `TextRenderer_Init`). A 1-byte constant between string literals is such an initialiser.
+- A statement before the declarations (`text->factory = g;` then `const char* names[64] = { ... };`) runs
+  before the tables are copied; locals keep their place in the frame (`TextRenderer_Init`).
+- A load whose value nothing uses is `s32 c = o->x; o->x = c;`: cse drops the store, the load stays
+  (`drawFormatted__12TextRendererPCcPvfffl`).
+- An element address computed again after a call that stands in one arm of an `if` (`andi; sll; addu`
+  repeated): the arms are an `if`/`else` (or two `return`s of an inline helper); `x = NULL; if (a) x = f();`
+  lets cse carry the address over the skipped block (`findFontMaterial` in `TextRenderer_Init`).
+- `if (a) { long } else { short }` in a loop puts the short arm after the long one with no label before the
+  long one, so reload keeps a spilled value in its register into it; `if (!a) { short; continue; }` reloads it.
+- `line[n] = ' '; line[n + 1] = '\0'; n++;` is `addiu $v0, $s2, 1; addu $s2, $v0`; `line[n++] = ' ';
+  line[n] = '\0';` adds to `$s2` itself.
+- `w /= 10.0f; return w * scale;` keeps the quotient in `w`'s register (`div.s $f4, $f4`); one expression does
+  not (`getAdvance__12TextRendererc`).
+- A fourth saved register order: `s16 i; const char* s = p; s16 len = strlen(s);`, walking the copy instead of
+  the parameter, moves `this` behind the other parameters (`drawClipped`, `drawAtObject`).
+- A `switch` whose cases share tails the ROM keeps in the last copy, with `j end; addu $v0, $zero, $zero` after
+  most: every case ends in `break` and the function in one `return 0;` (the delay slot takes it from there).
+  `return 0;` in each case keeps the first copies (`handleResult__11PakSaveMenul`).
+- `u32 pages = 123;` after a call in the source moves past the call's argument setup but still before the call
+  (`hasRoomForSave__11PakSaveMenuP13PakFileSystem`, `isPakFull__11PakSaveMenu`).
+- A local object's destructor call repeated with `addu $a0, $s1` in some arms and `addiu $a0, $sp, N` in others: those
+  arms `return` (`askDeleteSave__11PakSaveMenu`).
+- `memcpy(&local, bytes, sizeof(local))` from a byte array tests the alignment at run time and has both copy loops;
+  a struct assignment through a cast has one (`readSave__11PakSaveMenuPl`).
+- An array element's address built as `(index + frame) + offset`, sharing the frame's base register with another local,
+  is an argument of an inline call (arguments expand as sums): `setEntryName(rec, k, names[n])`
+  (`applySaveImage__11PakSaveMenu`). Through an accessor (`scoreAt(&image, i, k)`) the base is also computed in place
+  instead of hoisted (`buildSaveImage__11PakSaveMenu`).
+- The order in which a loop's induction variables are stepped is the order of the pointers' declarations in its body
+  (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
+- `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
+  build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
