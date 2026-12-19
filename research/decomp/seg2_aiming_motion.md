@@ -8,6 +8,7 @@
   `pad/` piece).
 - Types: `AimingMotion` (`include/types/aiming_motion.h`).
 - Versions: identical.
+- Built `-O3`, whole: `update` in place, the rest in the tail in reverse source order (the constructor after the destructor).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |

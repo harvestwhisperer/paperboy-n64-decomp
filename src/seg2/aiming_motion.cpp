@@ -51,12 +51,8 @@ void AimingMotion::update(s32 dt) {
     obj->moveTo(&pos, 1);
 }
 
-AimingMotion::~AimingMotion() {
-}
-
-AimingMotion::AimingMotion() {
-    kind = 0x2C;
-    obj = NULL;
+void AimingMotion::setParam(MotionState_Arg target) {
+    this->target = (GolWorldEntity*)target.p;
 }
 
 // Stops the object where it faces.
@@ -68,6 +64,10 @@ void AimingMotion::begin() {
     obj->setMotion(&dir, 0.0f);
 }
 
-void AimingMotion::setParam(MotionState_Arg target) {
-    this->target = (GolWorldEntity*)target.p;
+AimingMotion::AimingMotion() {
+    kind = 0x2C;
+    obj = NULL;
+}
+
+AimingMotion::~AimingMotion() {
 }

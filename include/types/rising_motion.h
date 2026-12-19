@@ -1,7 +1,6 @@
 #ifndef RISING_MOTION_H
 #define RISING_MOTION_H
 
-#pragma interface
 
 #include "common.h"
 #include "types/motion_state.h"

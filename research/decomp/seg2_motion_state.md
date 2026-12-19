@@ -9,6 +9,7 @@
 - Data owned: `.rodata` `_vt.11MotionState` (vtable, compiled; the junk after it is `pad/seg2_800BB238`).
 - Types: `MotionState` (`include/types/motion_state.h`).
 - Versions: identical.
+- Built `-O3`, whole: every function is in the tail, in reverse source order.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |

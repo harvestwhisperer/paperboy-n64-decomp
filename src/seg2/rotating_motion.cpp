@@ -1,20 +1,15 @@
 #include "common.h"
-#pragma implementation "rotating_motion.h"
 #include "types/rotating_motion.h"
 #include "types/scripted_object.h"
 #include "src/main/math.h"
 #include "ids/tokens/obb.h"
 
-RotatingMotion::~RotatingMotion() {
-}
-
-// The inline tail, emitted after the vtable (and its literals after it) in reverse order.
-inline void RotatingMotion::setRotSpeed(f32 rate) {
+void RotatingMotion::setRotSpeed(f32 rate) {
     this->rate = rate;
 }
 
 // Starts from the object's direction; the rate is key 0x33 (in sixteenths of pi) or 2 pi.
-inline void RotatingMotion::begin() {
+void RotatingMotion::begin() {
     Vec3f dir;
     Vec3f up;
 
@@ -29,7 +24,7 @@ inline void RotatingMotion::begin() {
 }
 
 // Turns the start direction about the vertical by the angle so far.
-inline void RotatingMotion::update(s32 dt) {
+void RotatingMotion::update(s32 dt) {
     Vec3f dir;
     Vec3f axis;
 
@@ -48,8 +43,11 @@ inline void RotatingMotion::update(s32 dt) {
     obj->turnTo(&dir, &axis);
 }
 
-inline RotatingMotion::RotatingMotion() {
+RotatingMotion::RotatingMotion() {
     kind = 0x2B;
     obj = NULL;
     rate = 1.0f;
+}
+
+RotatingMotion::~RotatingMotion() {
 }

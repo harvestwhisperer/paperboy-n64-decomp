@@ -96,6 +96,7 @@ O3_SRCS := \
     src/main/sound_source.cpp \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
+    src/seg2/aiming_motion.cpp \
     src/seg2/animation_motion.cpp \
     src/seg2/attached_motion.cpp \
     src/seg2/bsp_tree.cpp \
@@ -111,12 +112,14 @@ O3_SRCS := \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
     src/seg2/falling_motion.cpp \
+    src/seg2/flee_motion.cpp \
     src/seg2/forward_motion.cpp \
     src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
     src/seg2/gol_bsp_model_entity.cpp \
+    src/seg2/goto_motion.cpp \
     src/seg2/headline_db.cpp \
     src/seg2/headline_list.cpp \
     src/seg2/homing_motion.cpp \
@@ -126,6 +129,7 @@ O3_SRCS := \
     src/seg2/ldb_reader.cpp \
     src/seg2/level_info.cpp \
     src/seg2/level_table.cpp \
+    src/seg2/motion_state.cpp \
     src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
@@ -137,6 +141,8 @@ O3_SRCS := \
     src/seg2/player_input.cpp \
     src/seg2/pregame_state.cpp \
     src/seg2/region.cpp \
+    src/seg2/rising_motion.cpp \
+    src/seg2/rotating_motion.cpp \
     src/seg2/round_clock.cpp \
     src/seg2/round_hud.cpp \
     src/seg2/route.cpp \

@@ -43,7 +43,16 @@ void GotoMotion::update(s32 dt) {
     obj->moveTo(&pos, 1);
 }
 
-GotoMotion::~GotoMotion() {
+void GotoMotion::setSpeed(f32 speed) {
+    this->speed = speed;
+}
+
+void GotoMotion::setParam(MotionState_Arg from) {
+    this->from = (GolWorldEntity*)from.p;
+}
+
+void GotoMotion::begin() {
+    probe.reset();
 }
 
 GotoMotion::GotoMotion() {
@@ -51,14 +60,5 @@ GotoMotion::GotoMotion() {
     obj = NULL;
 }
 
-void GotoMotion::begin() {
-    probe.reset();
-}
-
-void GotoMotion::setParam(MotionState_Arg from) {
-    this->from = (GolWorldEntity*)from.p;
-}
-
-void GotoMotion::setSpeed(f32 speed) {
-    this->speed = speed;
+GotoMotion::~GotoMotion() {
 }

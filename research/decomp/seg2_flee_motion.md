@@ -5,6 +5,7 @@
   virtuals of its own: its constructor and destructor store `ChaseMotion`'s vtable.
 - Types: `FleeMotion` (`include/types/flee_motion.h`).
 - Versions: identical.
+- Built `-O3`, whole: both functions are the tail (the constructor after the destructor).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
