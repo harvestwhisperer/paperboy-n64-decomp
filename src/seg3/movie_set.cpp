@@ -4,17 +4,74 @@
 #include "types/material_anim.h"
 #include "types/material_anim_track.h"
 #include "types/app.h"
-#include "types/gol_bin_parser.h"
-#include "types/gol_text_parser.h"
 #include "src/main/operator_new.h"
 #include "src/main/game_main.h"
 #include "src/seg3/movie_set.h"
 #include "ids/tokens/cdb.h"
 
+// The heap id the movie sets allocate with.
+s32 gMovieSetHeapId = -1;
+
+s32 GolMovieSet::isLoaded() {
+    return platform != NULL;
+}
+
+u32 GolMovieSet::getMovieCount() {
+    return movieCount;
+}
+
+Movie* GolMovieSet::getMovie(u32 i) {
+    return &movies[i];
+}
+
+// The movie named `name`.
+Movie* GolMovieSet::findMovie(const char* name) {
+    if (entries == NULL) {
+        return NULL;
+    }
+    return (Movie*)findByName(name);
+}
+
+MovieListener* GolMovieSet::getListener() {
+    return listener;
+}
+
+void GolMovieSet::setListener(MovieListener* l) {
+    listener = l;
+}
+
+u32 GolMovieSet::getWorldCount() {
+    return worldCount;
+}
+
+N64Scene* GolMovieSet::getWorld(u32 i) {
+    return worlds[i];
+}
+
+#include "types/gol_bin_parser.h"
+#include "types/gol_text_parser.h"
+
+GolMovieSet::GolMovieSet() {
+    reset();
+}
+
+GolMovieSet::~GolMovieSet() {
+    clear();
+}
+
+void GolMovieSet::reset() {
+    listener = NULL;
+    platform = NULL;
+    device = NULL;
+    worldCount = 0;
+    worlds = NULL;
+    worldNames = NULL;
+    movieCount = 0;
+    movies = NULL;
+}
+
 // Loads a movie set from `path` (`.cdb`; text when not `binary`): the worlds' names (Worlds)
 // and the movies (Movie); then makes and loads the worlds and finds the movies' models in them.
-#ifdef NON_MATCHING
-// differs: matches; the text parser's local vtable copy and implicit destructor need their atlas names (_vt.12Unk_8012CA50, _._12Unk_8012CA50)
 void GolMovieSet::load(N64Platform* platform, GolRenderDevice* device, const char* path, s32 binary) {
     GolFileParser* p;
     u32 token;
@@ -58,12 +115,60 @@ void GolMovieSet::load(N64Platform* platform, GolRenderDevice* device, const cha
         movies[i].findModels();
     }
 }
-#else
-INCLUDE_RODATA("src/seg3/movie_set", D_8012CA40);
-INCLUDE_ASM("src/seg3/movie_set", load__11GolMovieSetP11N64PlatformP15GolRenderDevicePCcl);
-INCLUDE_RODATA("src/seg3/movie_set", D_8012CA50);
-INCLUDE_RODATA("src/seg3/movie_set", _vt.11GolMovieSet);
-#endif
+
+// Reads the worlds' names: `[ name ... ]`.
+void GolMovieSet::readWorldNames(GolFileParser* p) {
+    u32 i;
+
+    worldCount = p->beginArray();
+    Heap_PushId(gMovieSetHeapId);
+    worlds = new N64Scene*[worldCount];
+    worldNames = new char[worldCount][9];
+    Heap_PopId();
+    if (worlds == NULL || worldNames == NULL) {
+        __assert("", 0, 0, 0);
+    }
+    for (i = 0; i < worldCount; i++) {
+        char* n;
+        p->nextToken();
+        strncpy(worldNames[i], (char*)p->stringValue, 8);
+        n = (char*)(i * sizeof(*worldNames) + (u32)worldNames);
+        n[8] = '\0';
+    }
+    p->expectToken(TOKEN_CLOSE_BRACE);
+}
+
+// Makes the worlds (through the platform) and loads them by name.
+void GolMovieSet::loadWorlds(s32 binary) {
+    u32 i;
+
+    if (worldNames != NULL) {
+        for (i = 0; i < worldCount; i++) {
+            worlds[i] = platform->createScene();
+            worlds[i]->load(device, worldNames[i], binary, 1.0f);
+        }
+    }
+}
+
+static inline void* findIn(GolNameTable* t, const char* name) {
+    if (t->entries == NULL) {
+        return NULL;
+    }
+    return t->findByName(name);
+}
+
+// The camera named `name` in any world.
+GolCameraBase* GolMovieSet::findCamera(const char* name) {
+    u32 i;
+
+    for (i = 0; i < worldCount; i++) {
+        GolCameraBase* r = (GolCameraBase*)findIn(&worlds[i]->cameraNames, name);
+        if (r != NULL) {
+            return r;
+        }
+    }
+    return NULL;
+}
 
 // Frees the worlds (through the platform) and the movies.
 void GolMovieSet::clear() {
@@ -100,10 +205,7 @@ void GolMovieSet::clear() {
 }
 
 // Reads the movies: `[ Movie name movie ... ]`, each named in the set's name table.
-#ifdef NON_MATCHING
-// differs: the loop is rotated here and its counter is set up earlier; its "" literal is load's (asm)
 void GolMovieSet::readMovies(GolFileParser* p) {
-    char name[8];
     u32 i;
 
     movieCount = p->beginArray();
@@ -111,11 +213,12 @@ void GolMovieSet::readMovies(GolFileParser* p) {
     Heap_PushId(gMovieSetHeapId);
     movies = new Movie[movieCount];
     Heap_PopId();
-    i = 0;
     if (movies == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (; i < movieCount; i++) {
+    for (i = 0; i < movieCount; i++) {
+        char name[8];
+
         p->expectToken(CDB_Movie);
         p->nextToken();
         strncpy(name, (char*)p->stringValue, 8);
@@ -124,48 +227,13 @@ void GolMovieSet::readMovies(GolFileParser* p) {
     }
     p->expectToken(TOKEN_CLOSE_BRACE);
 }
-#else
-INCLUDE_ASM("src/seg3/movie_set", readMovies__11GolMovieSetP13GolFileParser);
-#endif
 
-void MovieSet_SetHeapId(s32 heap) {
-    gMovieSetHeapId = heap;
-}
-
-void GolMovieSet::setAspect(f32 x) {
+// The model named `name` in any world.
+void* GolMovieSet::findModel(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        worlds[i]->setAspect(x);
-    }
-}
-
-// Track `track` of `.maf` resource `maf` of world `world`.
-MaterialAnimTrack* GolMovieSet::getMafTrack(u32 world, u32 maf, u32 track) {
-    return &worlds[world]->getMaf(maf)->tracks[track];
-}
-
-MaterialAnim* GolMovieSet::getMaf(u32 world, u32 maf) {
-    return worlds[world]->getMaf(maf);
-}
-
-N64Billboard* GolMovieSet::getBillboard(u32 world, u32 billboard) {
-    return worlds[world]->getBillboard(billboard);
-}
-
-static inline void* findIn(GolNameTable* t, const char* name) {
-    if (t->entries == NULL) {
-        return NULL;
-    }
-    return t->findByName(name);
-}
-
-// The bsp model named `name` in any world.
-void* GolMovieSet::findBspModel(const char* name) {
-    u32 i;
-
-    for (i = 0; i < worldCount; i++) {
-        void* r = findIn(&worlds[i]->unkA0Names, name);
+        void* r = findIn(&worlds[i]->entityNames, name);
         if (r != NULL) {
             return r;
         }
@@ -186,12 +254,12 @@ void* GolMovieSet::findJointedModel(const char* name) {
     return NULL;
 }
 
-// The model named `name` in any world.
-void* GolMovieSet::findModel(const char* name) {
+// The bsp model named `name` in any world.
+void* GolMovieSet::findBspModel(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        void* r = findIn(&worlds[i]->entityNames, name);
+        void* r = findIn(&worlds[i]->unkA0Names, name);
         if (r != NULL) {
             return r;
         }
@@ -199,113 +267,27 @@ void* GolMovieSet::findModel(const char* name) {
     return NULL;
 }
 
-// The camera named `name` in any world.
-GolCameraBase* GolMovieSet::findCamera(const char* name) {
+N64Billboard* GolMovieSet::getBillboard(u32 world, u32 billboard) {
+    return worlds[world]->getBillboard(billboard);
+}
+
+MaterialAnim* GolMovieSet::getMaf(u32 world, u32 maf) {
+    return worlds[world]->getMaf(maf);
+}
+
+// Track `track` of `.maf` resource `maf` of world `world`.
+MaterialAnimTrack* GolMovieSet::getMafTrack(u32 world, u32 maf, u32 track) {
+    return &worlds[world]->getMaf(maf)->tracks[track];
+}
+
+void GolMovieSet::setAspect(f32 x) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        GolCameraBase* r = (GolCameraBase*)findIn(&worlds[i]->cameraNames, name);
-        if (r != NULL) {
-            return r;
-        }
-    }
-    return NULL;
-}
-
-// Makes the worlds (through the platform) and loads them by name.
-void GolMovieSet::loadWorlds(s32 binary) {
-    u32 i;
-
-    if (worldNames != NULL) {
-        for (i = 0; i < worldCount; i++) {
-            worlds[i] = platform->createScene();
-            worlds[i]->load(device, worldNames[i], binary, 1.0f);
-        }
+        worlds[i]->setAspect(x);
     }
 }
 
-// Reads the worlds' names: `[ name ... ]`.
-#ifdef NON_MATCHING
-// differs: matches; its "" literal is load's (asm)
-void GolMovieSet::readWorldNames(GolFileParser* p) {
-    u32 i;
-
-    worldCount = p->beginArray();
-    Heap_PushId(gMovieSetHeapId);
-    worlds = new N64Scene*[worldCount];
-    worldNames = new char[worldCount][9];
-    Heap_PopId();
-    if (worlds == NULL || worldNames == NULL) {
-        __assert("", 0, 0, 0);
-    }
-    for (i = 0; i < worldCount; i++) {
-        char* n;
-        p->nextToken();
-        strncpy(worldNames[i], (char*)p->stringValue, 8);
-        n = (char*)(i * sizeof(*worldNames) + (u32)worldNames);
-        n[8] = '\0';
-    }
-    p->expectToken(TOKEN_CLOSE_BRACE);
-}
-#else
-INCLUDE_ASM("src/seg3/movie_set", readWorldNames__11GolMovieSetP13GolFileParser);
-#endif
-
-void GolMovieSet::reset() {
-    listener = NULL;
-    platform = NULL;
-    device = NULL;
-    worldCount = 0;
-    worlds = NULL;
-    worldNames = NULL;
-    movieCount = 0;
-    movies = NULL;
-}
-
-GolMovieSet::~GolMovieSet() {
-    clear();
-}
-
-GolMovieSet::GolMovieSet() {
-    reset();
-}
-
-#ifndef NON_MATCHING
-INCLUDE_ASM("src/seg3/movie_set", func_80142DC0);
-#endif
-
-N64Scene* GolMovieSet::getWorld(u32 i) {
-    return worlds[i];
-}
-
-u32 GolMovieSet::getWorldCount() {
-    return worldCount;
-}
-
-void GolMovieSet::setListener(MovieListener* l) {
-    listener = l;
-}
-
-MovieListener* GolMovieSet::getListener() {
-    return listener;
-}
-
-// The movie named `name`.
-Movie* GolMovieSet::findMovie(const char* name) {
-    if (entries == NULL) {
-        return NULL;
-    }
-    return (Movie*)findByName(name);
-}
-
-Movie* GolMovieSet::getMovie(u32 i) {
-    return &movies[i];
-}
-
-u32 GolMovieSet::getMovieCount() {
-    return movieCount;
-}
-
-s32 GolMovieSet::isLoaded() {
-    return platform != NULL;
+void MovieSet_SetHeapId(s32 heap) {
+    gMovieSetHeapId = heap;
 }

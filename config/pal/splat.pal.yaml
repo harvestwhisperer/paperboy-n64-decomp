@@ -1616,11 +1616,13 @@ segments:
       - [0x1107D0, data, src/seg3/ui_title_screen]
       - [0x1107E0, .data, src/seg3/ui_round_results]
       - [0x110854, databin, pad/seg3_80148314]
-      - [0x110860, data, src/seg3/movie_model_event]
+      - [0x110860, .data, src/seg3/movie_model_event]
+      - [0x110864, databin, pad/seg3_80148324]
       - [0x110870, data, src/seg3/movie]
-      - [0x110880, data, src/seg3/movie_set]
+      - [0x110880, .data, src/seg3/movie_set]
+      - [0x110884, databin, pad/seg3_80148344]
       - [0x110890, data, src/seg3/world]
-      - [0x1108A0, data, src/seg3/material_anim]
+      - [0x1108A0, .data, src/seg3/material_anim]
 
   # LJAM file archive ("game.jam")
   - name: jam

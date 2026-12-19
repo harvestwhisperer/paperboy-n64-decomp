@@ -9756,8 +9756,10 @@ gResultsStep,data,,801482A0,801484B0,,src/seg3/ui_round_results,,tentative,
 sSecretCodes,data,,801482A4,801484B4,,src/seg3/ui_round_results,,tentative,
 D_80148314,data,,80148314,80148524,,pad/seg3_80148314,,auto,linker padding after ui_round_results's .data
 gMovieModelEventHeapId,data,,80148320,80148530,,src/seg3/movie_model_event,,tentative,
+D_80148324,data,,80148324,80148534,,pad/seg3_80148324,,auto,linker padding after movie_model_event's .data
 gMovieHeapId,data,,80148330,80148540,,src/seg3/movie,,tentative,
 gMovieSetHeapId,data,,80148340,80148550,,src/seg3/movie_set,,tentative,
+D_80148344,data,,80148344,80148554,,pad/seg3_80148344,,auto,linker padding after movie_set's .data
 gWorldHeapId,data,,80148350,80148560,,src/seg3/world,,tentative,
 gMaterialAnimHeapId,data,,80148360,80148570,,src/seg3/material_anim,,tentative,
 seg3_VRAM_END,segsym,,80148370,80148580,,,,named,"end of seg3 in RAM, where the heap starts (func_8000FF88)"

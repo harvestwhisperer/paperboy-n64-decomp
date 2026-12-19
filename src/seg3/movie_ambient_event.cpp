@@ -5,6 +5,45 @@
 #include "types/surface/color.h"
 #include "ids/tokens/cdb.h"
 
+void MovieAmbientEvent::begin(Movie* movie, MovieListener* listener) {
+    countdown = onTime;
+    flags |= 2;
+    movie->setAmbient(&color);
+    MovieEvent::begin(movie, listener);
+    if (listener != NULL) {
+        listener->onAmbientStart(movie, this, this);
+    }
+    this->movie = movie;
+}
+
+void MovieAmbientEvent::stop(Movie* movie, MovieListener* listener) {
+    movie->removeAmbient(&color);
+    MovieEvent::stop(movie, listener);
+    if (listener != NULL) {
+        listener->onAmbientStop(movie, this, this);
+    }
+    this->movie = NULL;
+}
+
+void MovieAmbientEvent::update(s32 dt) {
+    if (flags & 1) {
+        if (countdown < (u32)dt) {
+            if (flags & 2) {
+                flags &= ~2;
+                countdown = offTime;
+                movie->removeAmbient(&color);
+            } else {
+                flags |= 2;
+                countdown = onTime;
+                movie->setAmbient(&color);
+            }
+        } else {
+            countdown -= dt;
+        }
+    }
+    MovieEvent::update(dt);
+}
+
 // Reads the event: `Ambient name { Start start Duration duration Color r g b Flicker on off }`
 // (the flicker times in frames of 1/30 s).
 void MovieAmbientEvent::read(GolFileParser* p) {
@@ -44,43 +83,4 @@ void MovieAmbientEvent::read(GolFileParser* p) {
         }
     }
     end = start + duration;
-}
-
-void MovieAmbientEvent::update(s32 dt) {
-    if (flags & 1) {
-        if (countdown < (u32)dt) {
-            if (flags & 2) {
-                flags &= ~2;
-                countdown = offTime;
-                movie->removeAmbient(&color);
-            } else {
-                flags |= 2;
-                countdown = onTime;
-                movie->setAmbient(&color);
-            }
-        } else {
-            countdown -= dt;
-        }
-    }
-    MovieEvent::update(dt);
-}
-
-void MovieAmbientEvent::stop(Movie* movie, MovieListener* listener) {
-    movie->removeAmbient(&color);
-    MovieEvent::stop(movie, listener);
-    if (listener != NULL) {
-        listener->onAmbientStop(movie, this, this);
-    }
-    this->movie = NULL;
-}
-
-void MovieAmbientEvent::begin(Movie* movie, MovieListener* listener) {
-    countdown = onTime;
-    flags |= 2;
-    movie->setAmbient(&color);
-    MovieEvent::begin(movie, listener);
-    if (listener != NULL) {
-        listener->onAmbientStart(movie, this, this);
-    }
-    this->movie = movie;
 }

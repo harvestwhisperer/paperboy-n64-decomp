@@ -9143,7 +9143,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (460) ----
+// ---- .data (462) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9600,8 +9600,10 @@ gResultsStep = 0x801482A0;
 sSecretCodes = 0x801482A4;
 D_80148314 = 0x80148314;
 gMovieModelEventHeapId = 0x80148320;
+D_80148324 = 0x80148324;
 gMovieHeapId = 0x80148330;
 gMovieSetHeapId = 0x80148340;
+D_80148344 = 0x80148344;
 gWorldHeapId = 0x80148350;
 gMaterialAnimHeapId = 0x80148360;
 

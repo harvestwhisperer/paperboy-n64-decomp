@@ -1,9 +1,6 @@
 #ifndef MATERIAL_ANIM_H
 #define MATERIAL_ANIM_H
 
-// The vtable stays asm (D_8012D0D0) while the destructor keeps its placeholder.
-#pragma interface
-
 #include "common.h"
 
 class GolRenderDevice;
@@ -23,7 +20,7 @@ class MaterialAnim {
     /* 0x10 */ // vtable
 
     MaterialAnim();
-    virtual ~MaterialAnim();                                                              // func_80147D50
+    virtual ~MaterialAnim();
     virtual void load(GolRenderDevice* device, const char* name, s32 useBinaryParser); // loads `name`
     virtual void release();                                           // frees
 

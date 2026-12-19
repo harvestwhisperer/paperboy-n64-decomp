@@ -1029,3 +1029,5 @@ pad/main_8006F62C,pad,,,split,linker padding after gol_font_base's .data
 pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
 pad/seg3_8012C998,pad,,,split,linker padding after movie_event's .rodata
 pad/seg3_8012C958,pad,,,split,linker padding after movie_light_event's .rodata
+pad/seg3_80148324,pad,,,split,linker padding after movie_model_event's .data
+pad/seg3_80148344,pad,,,split,linker padding after movie_set's .data

@@ -7,6 +7,54 @@
 #include "src/main/game_main.h"
 #include "ids/tokens/cdb.h"
 
+GolCameraBase* MovieCameraEvent::getCamera() {
+    return camera;
+}
+
+MovieCameraEvent::MovieCameraEvent() {
+    camera = NULL;
+    cameraName[0] = '\0';
+    set = NULL;
+    anim = -1;
+}
+
+void MovieCameraEvent::begin(Movie* movie, MovieListener* listener) {
+    char msg[0x40];
+
+    if (set != NULL) {
+        if (camera == NULL) {
+            if ((camera = set->findCamera(cameraName)) == NULL) {
+                strncpy(msg, cameraName, 8);
+                msg[8] = '\0';
+                strcat(msg, ": Unable to find named camera");
+                __assert("", 0, 0, 0);
+            }
+        }
+        movie->pushCamera(camera);
+        if (anim >= 0 && camera->sceneTarget != NULL) {
+            ((GolAnimatedEntity*)camera->sceneTarget)->setAnim(anim);
+        }
+        MovieEvent::begin(movie, listener);
+        if (listener != NULL) {
+            listener->onCameraStart(movie, this, this);
+        }
+    }
+}
+
+void MovieCameraEvent::stop(Movie* movie, MovieListener* listener) {
+    if (camera != NULL) {
+        movie->removeCamera(camera);
+        MovieEvent::stop(movie, listener);
+        if (listener != NULL) {
+            listener->onCameraStop(movie, this, this);
+        }
+    }
+}
+
+void MovieCameraEvent::update(s32) {
+    camera->snapToTarget();
+}
+
 // Reads the event: `Camera name { CameraName camera Start start Duration duration Anim
 // animation }`.
 void MovieCameraEvent::read(GolMovieSet* set, GolFileParser* p) {
@@ -36,52 +84,4 @@ void MovieCameraEvent::read(GolMovieSet* set, GolFileParser* p) {
         }
     }
     end = start + duration;
-}
-
-void MovieCameraEvent::update(s32) {
-    camera->snapToTarget();
-}
-
-void MovieCameraEvent::stop(Movie* movie, MovieListener* listener) {
-    if (camera != NULL) {
-        movie->removeCamera(camera);
-        MovieEvent::stop(movie, listener);
-        if (listener != NULL) {
-            listener->onCameraStop(movie, this, this);
-        }
-    }
-}
-
-void MovieCameraEvent::begin(Movie* movie, MovieListener* listener) {
-    char msg[0x40];
-
-    if (set != NULL) {
-        if (camera == NULL) {
-            if ((camera = set->findCamera(cameraName)) == NULL) {
-                strncpy(msg, cameraName, 8);
-                msg[8] = '\0';
-                strcat(msg, ": Unable to find named camera");
-                __assert("", 0, 0, 0);
-            }
-        }
-        movie->pushCamera(camera);
-        if (anim >= 0 && camera->sceneTarget != NULL) {
-            ((GolAnimatedEntity*)camera->sceneTarget)->setAnim(anim);
-        }
-        MovieEvent::begin(movie, listener);
-        if (listener != NULL) {
-            listener->onCameraStart(movie, this, this);
-        }
-    }
-}
-
-MovieCameraEvent::MovieCameraEvent() {
-    camera = NULL;
-    cameraName[0] = '\0';
-    set = NULL;
-    anim = -1;
-}
-
-GolCameraBase* MovieCameraEvent::getCamera() {
-    return camera;
 }

@@ -1,9 +1,6 @@
 #ifndef GOL_MOVIE_SET_H
 #define GOL_MOVIE_SET_H
 
-// The vtable stays asm (D_8012CB00) while the destructor keeps its placeholder.
-#pragma interface
-
 #include "common.h"
 #include "types/gol_name_table.h"
 #include "types/gol_camera_base.h"

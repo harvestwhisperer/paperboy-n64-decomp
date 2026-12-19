@@ -5,6 +5,45 @@
 #include "types/surface/color.h"
 #include "ids/tokens/cdb.h"
 
+void MovieLightEvent::begin(Movie* movie, MovieListener* listener) {
+    countdown = onTime;
+    flags |= 2;
+    movie->addLight(&light);
+    MovieEvent::begin(movie, listener);
+    if (listener != NULL) {
+        listener->onLightStart(movie, this, this);
+    }
+    this->movie = movie;
+}
+
+void MovieLightEvent::stop(Movie* movie, MovieListener* listener) {
+    movie->removeLight(&light);
+    MovieEvent::stop(movie, listener);
+    if (listener != NULL) {
+        listener->onLightStop(movie, this, this);
+    }
+    this->movie = NULL;
+}
+
+void MovieLightEvent::update(s32 dt) {
+    if (flags & 1) {
+        if (countdown < (u32)dt) {
+            if (flags & 2) {
+                flags &= ~2;
+                countdown = offTime;
+                movie->removeLight(&light);
+            } else {
+                flags |= 2;
+                countdown = onTime;
+                movie->addLight(&light);
+            }
+        } else {
+            countdown -= dt;
+        }
+    }
+    MovieEvent::update(dt);
+}
+
 // Reads the event: `Light name { Start start Duration duration Color r g b Direction x y z
 // Flicker on off }` (the flicker times in frames of 1/30 s).
 void MovieLightEvent::read(GolFileParser* p) {
@@ -53,43 +92,4 @@ void MovieLightEvent::read(GolFileParser* p) {
         }
     }
     end = start + duration;
-}
-
-void MovieLightEvent::update(s32 dt) {
-    if (flags & 1) {
-        if (countdown < (u32)dt) {
-            if (flags & 2) {
-                flags &= ~2;
-                countdown = offTime;
-                movie->removeLight(&light);
-            } else {
-                flags |= 2;
-                countdown = onTime;
-                movie->addLight(&light);
-            }
-        } else {
-            countdown -= dt;
-        }
-    }
-    MovieEvent::update(dt);
-}
-
-void MovieLightEvent::stop(Movie* movie, MovieListener* listener) {
-    movie->removeLight(&light);
-    MovieEvent::stop(movie, listener);
-    if (listener != NULL) {
-        listener->onLightStop(movie, this, this);
-    }
-    this->movie = NULL;
-}
-
-void MovieLightEvent::begin(Movie* movie, MovieListener* listener) {
-    countdown = onTime;
-    flags |= 2;
-    movie->addLight(&light);
-    MovieEvent::begin(movie, listener);
-    if (listener != NULL) {
-        listener->onLightStart(movie, this, this);
-    }
-    this->movie = movie;
 }
