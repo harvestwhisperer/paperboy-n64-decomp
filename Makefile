@@ -68,7 +68,6 @@ CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
-    src/seg2/camera_driver.cpp \
     src/main/controller_device.cpp \
     src/main/game_main.cpp \
     src/main/gol_animated_entity.cpp \
@@ -99,6 +98,7 @@ O3_SRCS := \
     src/seg2/attached_motion.cpp \
     src/seg2/bsp_tree.cpp \
     src/seg2/byte_set.cpp \
+    src/seg2/camera_driver.cpp \
     src/seg2/camera_rig.cpp \
     src/seg2/chase_camera.cpp \
     src/seg2/chase_motion.cpp \
@@ -125,6 +125,7 @@ O3_SRCS := \
     src/seg2/ldb_reader.cpp \
     src/seg2/level_info.cpp \
     src/seg2/level_table.cpp \
+    src/seg2/model_effect.cpp \
     src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \

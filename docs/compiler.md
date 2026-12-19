@@ -1431,3 +1431,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   loop.c steps the converted address (`drawQuad__12N64Billboard...`).
 - Two zeros (`v`, `s`) declared after a call's statement and not before it free the order of that call's `this` against the macro before it
   (`drawQuad__12N64Billboard...`): registers right and two pairs of instructions swapped, move the neighbouring initialisers first.
+- Degrees to radians as a double: the game's constant is `0.017453292519944444` (3.14159265359 / 180), two bits off `0.017453292519943295`
+  (`update__11ModelEffectl`); only the `.rodata` shows it.
