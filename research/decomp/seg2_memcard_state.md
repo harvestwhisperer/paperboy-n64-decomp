@@ -8,14 +8,16 @@
 - Types: `include/types/mem_card_state.h`.
 
 ## Functions (ROM order)
-| Function | What | Status |
-|---|---|---|
-| `enter__12MemCardState` | `vfunc3` | NON_MATCHING tier 2: levelName's address in a saved register |
-| `update__12MemCardStatel` | `vfunc6` | matching |
-| `MemCardState_Leave` | leave for state 1 (or 6, 5 as in game_state_machine) | matching |
-| `draw__12MemCardState`, `exit__12MemCardState` | `vfunc5`, `vfunc4` | matching |
-| `_._12MemCardState`, `__12MemCardState` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+Built `-O3`, whole. Source order: constructor, destructor, `enter`, then `exit`, `draw`, `MemCardState_Leave`, `update` (the tail,
+reversed).
+| Function | What |
+|---|---|
+| `enter__12MemCardState` | makes the objects, loads the database, picks the screen or the next state |
+| `update__12MemCardStatel`, `draw__12MemCardState` | the base's; empty |
+| `MemCardState_Leave` | leave for state 1 (or 6, 5 as in game_state_machine) |
+| `exit__12MemCardState` | deletes the objects |
+| `_._12MemCardState`, `__12MemCardState` | destructor, constructor |
 
-## Reported to the coordinator
-- Renames: `_vt.12MemCardState -> _vt.12MemCardState`, `__12MemCardState -> __12MemCardState`,
-  `_._12MemCardState -> _._12MemCardState`.
+`enter`: as in pregame_state (`getLevelName`, the database's name in `UiLevelDb::unk6C`; the draft wrote it over the directory);
+`load` is called in both arms of the test of `GameContext::unk10`; `gPakSaveMenu` is read once into a local after the controller
+test; `gTrackObjManager` through an inline getter.

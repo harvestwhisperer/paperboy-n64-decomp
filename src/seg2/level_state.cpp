@@ -27,12 +27,48 @@
 #include "src/seg2/game_object.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg2/level_state", D_800B1C90);
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+// Names the screen the front end opens next.
+static inline void setScreen(GameSubContext* sub, const char* name) {
+    strcpy(sub->unk110, name);
+}
+
+static inline TrackObjManager* trackObjs() {
+    return gTrackObjManager;
+}
+
+s32 LevelState::usesSeg3() {
+    return 0;
+}
+
+s32 LevelState::loadsLevelData() {
+    return 1;
+}
+
+s32 LevelState::isInGame() {
+    return 1;
+}
+
+LevelState::LevelState() {
+    ui = NULL;
+    ldb = NULL;
+    unk18 = NULL;
+    unk1C = NULL;
+    names = NULL;
+    unk24 = NULL;
+    prepareSeg3();
+}
+
+LevelState::~LevelState() {
+}
 
 // Starts a level: the UI, "MT.LDB" (".LDF" from the development build's files), the level's
 // background colour.
-#ifdef NON_MATCHING
-void LevelState::enter() {  // differs: levelName's address not kept in a saved register (the ROM keeps it)
+void LevelState::enter() {
     char levelName[8];
     char name[16];
 
@@ -44,17 +80,21 @@ void LevelState::enter() {  // differs: levelName's address not kept in a saved 
     LevelTable* table = gLevelTable;
     GameSubContext* sub = &game->unk54;
     LevelInfo* level = table->levels[sub->levelIndex];
-    Name8_ToBaseName(levelName, level->name);
+    getLevelName(level, levelName);
     Name8_ToString(name, levelName);
     strcpy(game->unk54.unk17C, name);
     gInputRouter->setDeadZone(1.0f);
     unk18 = new UiCommandRegistry;
     unk18->clearFlag();
     ldb = new UiLevelDb;
-    ldb->load("UI", gGameContextPtr->unk10 ? "MT.LDB" : "MT.LDF");
+    if (gGameContextPtr->unk10) {
+        ldb->load("UI", "MT.LDB");
+    } else {
+        ldb->load("UI", "MT.LDF");
+    }
     char dbName[8];
     Name8_Copy(dbName, "MT");
-    Name8_ToBaseName(ldb->name, dbName);
+    Name8_ToBaseName(ldb->unk6C, dbName);
     ui->useLevelActions();
     ui->startObjects();
     unk1C = new TextRenderer;
@@ -62,15 +102,16 @@ void LevelState::enter() {  // differs: levelName's address not kept in a saved 
     ui->setTimeValue(0);
     gHeadlineDb->unk84 = 0;
     if (sub->unk12C != 0) {
-        strcpy(sub->unk110, "LV1");
+        setScreen(sub, "LV1");
         sub->unk12C = 0;
     }
+    RouteMap* map = gRouteMap;
     s32 kind = level->kind;
     s32 index = sub->levelIndex;
     if (kind == 2 || kind == 4) {
-        gRouteMap->collectMarkers(kind);
+        map->collectMarkers(kind);
     } else if (index == 0x18) {
-        gRouteMap->placeHersHouse(kind);
+        map->placeHersHouse(kind);
     }
     ui->unk74 = 1;
     gRouteMap->loadLevelMap();
@@ -80,14 +121,21 @@ void LevelState::enter() {  // differs: levelName's address not kept in a saved 
     }
     sub->unk5DC = (u32)level;
     gObjectNameTable->find("BG")->setVertexColors(&level->bgColor1, 4);
-    gTrackObjManager->setClearColor(*(ColorRGBA*)&level->bgColor1);
+    trackObjs()->setClearColor(*(ColorRGBA*)&level->bgColor1);
     table->beginRoundSummary();
     sub->unk5F0 = 0;
     gGameSession->unk88 = 1;
 }
-#else
-INCLUDE_ASM("src/seg2/level_state", enter__10LevelState);
-#endif
+
+void LevelState::update(s32 dt) {
+    GameState::update(dt);
+    if (unk24 != NULL) {
+        unk24->update(dt);
+    }
+}
+
+void LevelState::draw() {
+}
 
 void LevelState::exit() {
     gInputRouter->setDeadZone(1.0f);
@@ -111,41 +159,4 @@ void LevelState::exit() {
     delete unk1C;
     delete names;
     GameState::exit();
-}
-
-void LevelState::draw() {
-}
-
-void LevelState::update(s32 dt) {
-    GameState::update(dt);
-    if (unk24 != NULL) {
-        unk24->update(dt);
-    }
-}
-
-INCLUDE_RODATA("src/seg2/level_state", _vt.10LevelState);
-
-LevelState::~LevelState() {
-}
-
-LevelState::LevelState() {
-    ui = NULL;
-    ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    names = NULL;
-    unk24 = NULL;
-    prepareSeg3();
-}
-
-s32 LevelState::isInGame() {
-    return 1;
-}
-
-s32 LevelState::loadsLevelData() {
-    return 1;
-}
-
-s32 LevelState::usesSeg3() {
-    return 0;
 }

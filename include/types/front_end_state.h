@@ -1,8 +1,6 @@
 #ifndef FRONT_END_STATE_H
 #define FRONT_END_STATE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/game_state.h"
 

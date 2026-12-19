@@ -82,17 +82,164 @@
 #include "ultra_gu.h"
 #include "ids/tokens/obb.h"
 
-INCLUDE_RODATA("src/seg2/ui_manager", D_800B6530);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
-INCLUDE_RODATA("src/seg2/ui_manager", D_800B6548);
+// The action tables: a result code, the element that gives it.
+static UiManager_Action gPakCheckActionTable[] = {
+    { 2, "MCB0", NULL },
+    { UI_ACTIONS_END, NULL, NULL },
+};
 
-INCLUDE_RODATA("src/seg2/ui_manager", D_800B6580);
+static UiManager_Action gCinemaActionTable[] = {
+    { 63, "ECIN", NULL },
+    { UI_ACTIONS_END, NULL, NULL },
+};
 
-INCLUDE_RODATA("src/seg2/ui_manager", D_800B6588);
+static UiManager_Action gPaperActionTable[] = {
+    { 35, "SPNP", NULL },
+    { UI_ACTIONS_END, NULL, NULL },
+};
 
-INCLUDE_RODATA("src/seg2/ui_manager", D_800B6590);
+static UiManager_Action gLevelActionTable[] = {
+    { 34, "PARD", NULL },
+    { 33, "PARG", NULL },
+    { 48, "PAEL", NULL },
+    { 36, "PAGM", NULL },
+    { 37, "PAGA", NULL },
+    { 52, "TUDY", NULL },
+    { UI_ACTIONS_END, NULL, NULL },
+};
 
-INCLUDE_RODATA("src/seg2/ui_manager", D_800B661C);
+static UiManager_Action gPreGameActionTable[] = {
+    { 32, "NEIG", NULL },
+    { UI_ACTIONS_END, NULL, NULL },
+};
+
+static UiManager_Action gFrontEndActionTable[] = {
+    { 2, "TOP", NULL },
+    { 4, "TT1", NULL },
+    { 5, "LV1", NULL },
+    { 6, "LV2", NULL },
+    { 7, "LV3", NULL },
+    { 8, "LV4", NULL },
+    { 9, "LV5", NULL },
+    { 12, "LV6", NULL },
+    { 10, "LV7", NULL },
+    { 11, "LV8", NULL },
+    { 14, "LV9", NULL },
+    { 13, "LV10", NULL },
+    { 15, "LV11", NULL },
+    { 16, "LV12", NULL },
+    { 17, "FI1", NULL },
+    { 18, "FI2", NULL },
+    { 19, "FI3", NULL },
+    { 20, "BN1", NULL },
+    { 21, "BN2", NULL },
+    { 22, "BN3", NULL },
+    { 23, "BN4", NULL },
+    { 24, "BN5", NULL },
+    { 27, "BN6", NULL },
+    { 25, "BN7", NULL },
+    { 26, "BN8", NULL },
+    { 29, "BN9", NULL },
+    { 28, "BN10", NULL },
+    { 30, "BN11", NULL },
+    { 31, "BN12", NULL },
+    { 32, "NEIG", NULL },
+    { 41, "LV4", NULL },
+    { 2, "LV5", NULL },
+    { 43, "OPSC", NULL },
+    { 38, "SBTY", NULL },
+    { 40, "SND", NULL },
+    { 44, "OPMM", NULL },
+    { 45, "CCD", NULL },
+    { 46, "SCD", NULL },
+    { 47, "GMWM", NULL },
+    { 49, "DID1", NULL },
+    { 50, "DID2", NULL },
+    { 51, "DID3", NULL },
+    { 54, "MCLG", NULL },
+    { 55, "M2LG", NULL },
+    { 57, "SGC2", NULL },
+    { 58, "SGC3", NULL },
+    { 59, "SGD3", NULL },
+    { 60, "SGE1", NULL },
+    { 61, "SGE2", NULL },
+    { 62, "SGG0", NULL },
+    { 65, "GMQ", NULL },
+    { 67, "SGM1", NULL },
+    { 68, "Q1YE", NULL },
+    { 69, "SGJ1", NULL },
+    { 70, "NMC0", NULL },
+    { 71, "NMD2", NULL },
+    { 72, "NCE0", NULL },
+    { 73, "SE0", NULL },
+    { 74, "Q1NO", NULL },
+    { 81, "AA00", NULL },
+    { 82, "AA02", NULL },
+    { 83, "AI00", NULL },
+    { 84, "AF00", NULL },
+    { 85, "AD02", NULL },
+    { 86, "AC00", NULL },
+    { 87, "BI00", NULL },
+    { 88, "BA02", NULL },
+    { 89, "BF00", NULL },
+    { 90, "BJ02", NULL },
+    { 91, "BJ00", NULL },
+    { 92, "CI00", NULL },
+    { 93, "CA02", NULL },
+    { 94, "CF00", NULL },
+    { 95, "FA03", NULL },
+    { 96, "FA00", NULL },
+    { 97, "DA02", NULL },
+    { 98, "DE00", NULL },
+    { 99, "EA02", NULL },
+    { 100, "EF00", NULL },
+    { 101, "EI00", NULL },
+    { 102, "DJ00", NULL },
+    { 103, "EK00", NULL },
+    { 104, "EJ00", NULL },
+    { 105, "EL00", NULL },
+    { 106, "Q2NO", NULL },
+    { 107, "DI00", NULL },
+    { 108, "DC05", NULL },
+    { 109, "DC00", NULL },
+#if defined(VERSION_PAL)
+    { 110, "MMMC", NULL },
+    { 111, "GMMC", NULL },
+#endif
+    { UI_ACTIONS_END, NULL, NULL },
+};
+
+UiManager* gUiManager = NULL;
+
+// The action tables in use (UiManager::actionCounts[0..5]).
+static UiManager_Action* gFrontEndActions = gFrontEndActionTable;
+static UiManager_Action* gLevelActions = gLevelActionTable;
+static UiManager_Action* gCinemaActions = gCinemaActionTable;
+static UiManager_Action* gPreGameActions = gPreGameActionTable;
+static UiManager_Action* gPaperActions = gPaperActionTable;
+static UiManager_Action* gPakCheckActions = gPakCheckActionTable;
+// The pulse of "DEMO".
+static u8 sDemoPulse = 0;
+// The name of the screen shown last.
+static char gLastScreenName[0x200] = "";
+// The screens attract mode shows, one after the other.
+static s32 gDemoScreenIndex = 0;
+static const char* gDemoScreens[28] = {
+    "FI1", "FI2", "FI3", "TT1", "LV1", "LV2", "LV3",
+    "LV4", "LV5", "LV6", "LV7", "LV8", "LV9", "LV10",
+    "LV11", "LV12", "BN1", "BN2", "BN3", "BN4", "BN5",
+    "BN6", "BN7", "BN8", "BN9", "BN10", "BN11", "BN12",
+};
+// Time (ms) since the last hint in hint mode.
+static s32 sHintIdleTime = 0;
+
+// GameSubContext::unk178 when the screen was shown.
+static s32 gScreenShownTime;
 
 // vfunc5: draws the shown elements with the HUD camera (without the depth buffer in a level
 // state), the round's HUD, "A NEW CONTROLLER PAK%CHAS BEEN DETECTED" and the pulsing "DEMO",
@@ -184,8 +331,6 @@ void UiManager::setHudCamera() {
     dev->applyCamera();
 }
 
-#ifdef NON_MATCHING
-// differs: $s1/$s3 (the script's base name and the directory stack) swapped
 // Builds the UI element of record `desc` by its description's kind (the factories), sets it up
 // from the record (place, script "OBF\\<name>.OBB"), then its parts' elements as its children,
 // recursively; the record is used up.
@@ -274,8 +419,10 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
             if (GolStream::findFile(file) != 8) {
                 so->newScript();
                 Obb_Load(so->script, base);
+                so->setupScript();
+            } else {
+                so->setupScript();
             }
-            so->setupScript();
             dirs->pop();
         } else {
             so->setupScript();
@@ -304,18 +451,383 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
     gObjectRecordList->remove(desc);
     return e;
 }
-#else
-INCLUDE_ASM("src/seg2/ui_manager", buildElements__9UiManagerP12ObjectRecordl);
+
+UiManager* UiManager::getInstance() {
+    return gUiManager;
+}
+
+UiElement* UiManager::getScreen() {
+    return screen;
+}
+
+UiElement* UiManager::getFocus() {
+    return focus;
+}
+
+void UiManager::setFocus(UiElement* e) {
+    focus = e;
+}
+
+void UiManager::func_800DFC8C(f32 value) {
+    unk68 = value;
+}
+
+void UiManager::func_800DFC84(s32 value) {
+    unkB8 = value;
+}
+
+void UiManager::func_800DFC7C(s32 value) {
+    unkB0 = value;
+}
+
+void UiManager::setScreenShown(s32 value) {
+    unk70 = value;
+}
+
+void UiManager::setPaused(s32 value) {
+    unkB4 = value;
+}
+
+void UiManager::func_800DFC64(s32 value) {
+    unk6C = value;
+}
+
+void UiManager::func_800DFC5C(s32 value) {
+    unk60 = value;
+}
+
+void UiManager::func_800DFC54(s32 value) {
+    unkBC = value;
+}
+
+void UiManager::setPrevFocus(UiElement* e) {
+    prevFocus = e;
+}
+
+void UiManager::setPrevScreen(UiElement* e) {
+    prevScreen = e;
+}
+
+void UiManager::setIntroRunning(s32 value) {
+    unk74 = value;
+}
+
+void UiManager::setIntroStep(s32 value) {
+    unk78 = value;
+}
+
+void UiManager::setMapShown(s32 value) {
+    unkC4 = value;
+}
+
+void UiManager::setScoreNoteShown(s32 value) {
+    unkC8 = value;
+}
+
+void UiManager::setScoreNoteTitle(const char* text) {
+    strcpy(unkCC, text);
+    unkC8 = 1;
+}
+
+void UiManager::setScoreNoteText(const char* text) {
+    strcpy(unkD6, text);
+    unkC8 = 1;
+}
+
+void UiManager::clearTrick() {
+    timer = 0;
+}
+
+void UiManager::setKeptFocus(UiElement* e) {
+    unk5C = e;
+}
+
+f32 UiManager::func_800DFBA8() {
+    return unk68;
+}
+
+s32 UiManager::isTrickShown() {
+    return timer > 0;
+}
+
+s32 UiManager::isScreenShown() {
+    return unk70;
+}
+
+s32 UiManager::isPaused() {
+    return unkB4;
+}
+
+s32 UiManager::func_800DFB78() {
+    return unk60;
+}
+
+s32 UiManager::func_800DFB6C() {
+    return unkBC;
+}
+
+UiElement* UiManager::getPrevFocus() {
+    return prevFocus;
+}
+
+UiElement* UiManager::getPrevScreen() {
+    return prevScreen;
+}
+
+s32 UiManager::func_800DFB48() {
+    return unk6C;
+}
+
+s32 UiManager::isIntroRunning() {
+    return unk74;
+}
+
+char* UiManager::getTrickName() {
+    return unk80;
+}
+
+char* UiManager::getTrickPoints() {
+    return unk9E;
+}
+
+char* UiManager::getTrickScore() {
+    return unkAA;
+}
+
+s32 UiManager::getIntroStep() {
+    return unk78;
+}
+
+s32 UiManager::isMapShown() {
+    return unkC4;
+}
+
+s32 UiManager::isScoreNoteShown() {
+    return unkC8;
+}
+
+char* UiManager::getScoreNoteTitle() {
+    return unkCC;
+}
+
+char* UiManager::getScoreNoteText() {
+    return unkD6;
+}
+
+UiElement* UiManager::getKeptFocus() {
+    return unk5C;
+}
+
+void UiManager::setResult(s32 value) {
+    result = value;
+}
+
+#if defined(VERSION_PAL)
+void UiManager::func_pal_800DFCB8(s32 value) {
+    unk12C = value;
+}
 #endif
 
-// Shows the screen whose first element is named `name` and focuses it.
-void UiManager::showScreen(const char* name) {
-    UiElement* e;
-    gScreenShownTime = gGameSubContext->unk178;
-    strcpy(gLastScreenName, name);
-    e = (UiElement*)names->find(name);
-    focus = e;
-    screen = e;
+#if defined(VERSION_PAL)
+s32 UiManager::func_pal_800DFCAC() {
+    return unk12C;
+}
+#endif
+
+UiManager::UiManager() {
+    gUiManager = this;
+    unk20 = 0;
+    actionCounts[0] = 0;
+    actionCounts[1] = 0;
+    actionCounts[2] = 0;
+    actionCounts[3] = 0;
+    actionCounts[5] = 0;
+    unk5C = NULL;
+    unkC8 = 0;
+    unk80[0] = '\0';
+    unk9E[0] = '\0';
+    unkAA[0] = '\0';
+#if defined(VERSION_PAL)
+    timer = 1000;
+    unk12C = 0;
+#else
+    timer = 1000;
+#endif
+}
+
+UiManager::~UiManager() {
+    gUiManager = NULL;
+}
+
+// Saves the HUD camera's orientation, far clip and position.
+void UiManager::saveCamera() {
+    N64Camera* camera = gCameraRig->unkC;
+    camera->node->getForwardUp(&camForward.x, &camUp.x);
+    camFar = camera->farClip;
+    camera->node->getPosition(&camPos.x);
+}
+
+// Makes a command button (ui_command_item); its model is variant 0 for record `desc`.
+UiElement* UiManager::makeCommandItem(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, 0);
+    UiCommandItem* e = new UiCommandItem;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes the scrolling caption list (ui_scroll_list) for record `desc`.
+UiElement* UiManager::makeCaptionList(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiScrollList* e = new UiScrollList;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes the level intro (ui_level_intro) for record `desc`.
+UiElement* UiManager::makeLevelIntro(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiLevelIntro* e = new UiLevelIntro;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes the results screen (ui_round_results) for record `desc`.
+UiElement* UiManager::makeResults(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiRoundResults* e = new UiRoundResults;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes a caption (ui_caption) for record `desc`.
+UiElement* UiManager::makeCaption(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiCaption* e = new UiCaption;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes the Controller Pak menu (controller_pak_menu) for record `desc`.
+UiElement* UiManager::makePakMenu(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    ControllerPakMenu* e = new ControllerPakMenu;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes the title screen's camera flight (ui_title_screen) for record `desc`.
+UiElement* UiManager::makeTitleFlight(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiTitleScreen* e = new UiTitleScreen;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes scrolling lines (MenuTextScroller) for `desc`.
+UiElement* UiManager::makeScrollLines(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    MenuTextScroller* e = new MenuTextScroller;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes a backdrop element (ui_background_item) for record `desc`.
+UiElement* UiManager::func_800DF504(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    Unk_800B5968* e = new Unk_800B5968;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes a level sign (LevelSign) for `desc`.
+UiElement* UiManager::makeLevelSign(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    LevelSign* e = new LevelSign;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes an option item (ui_option_item) for record `desc`.
+UiElement* UiManager::makeOptionItem(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiOptionItem* e = new UiOptionItem;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes a sound slider (SoundMenuSlider) for `desc`.
+UiElement* UiManager::makeSoundSlider(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    SoundMenuSlider* e = new SoundMenuSlider;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes a slider (UiVerticalSlider) for `desc`.
+UiElement* UiManager::makeSlider(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    UiVerticalSlider* e = new UiVerticalSlider;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
+    return e;
+}
+
+// Makes a name-entry field or key (MenuNameEntry) for `desc`.
+UiElement* UiManager::makeNameEntry(ObjectRecord* desc) {
+    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
+    MenuNameEntry* e = new MenuNameEntry;
+    e->GameObject::setWorldObject(model);
+    addElement(desc, e);
+    return e;
+}
+
+// Registers an element under its record's name, hidden.
+void UiManager::addElement(ObjectRecord* desc, UiElement* e) {
+    if (desc->props != NULL) {
+        gObjectNameTable->add(desc->props->names[0], e);
+        e->disappear();
+    }
+}
+
+// Makes a model item (ui_model_item) for record `desc`.
+UiElement* UiManager::makeModelItem(ObjectRecord* desc) {
+    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
+    UiModelItem* e = new UiModelItem;
+    e->GameObject::setWorldObject(obj);
+    addElement(desc, e);
+    return e;
+}
+
+// Deletes element `e`.
+void UiManager::destroyElement(GameObject* e) {
+    e->desc->removeObject(e);
+    e->release();
+    delete e;
+}
+
+void UiManager::showElement(UiElement* e) {
+    e->focusOut();
+    if (e->props->hidden != 0) {
+        e->disappear();
+    } else {
+        e->appear();
+    }
+}
+
+// Shows `e`, the elements after it and their groups.
+void UiManager::showChain(UiElement* e) {
     for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
         e->focusOut();
         if (e->props->hidden != 0) {
@@ -331,9 +843,53 @@ void UiManager::showScreen(const char* name) {
             UiScrollList_Relayout(e);
         }
     }
+}
+
+// Shows the screen's elements again and focuses its first.
+void UiManager::reshowScreen() {
+    showChain(screen);
     screen->focusIn();
+}
+
+void UiManager::hideElement(GameObject* e) {
+    e->disappear();
+}
+
+// Hides `e`, the elements after it and their groups.
+void UiManager::hideChain(UiElement* e) {
+    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
+        e->disappear();
+        UiElement* child = e->getLink(UI_LINK_CHILD);
+        if (child != NULL) {
+            hideChain(child);
+        }
+    }
+}
+
+// Hides the shown screen's elements.
+void UiManager::hideScreenElements() {
+    hideChain(screen);
+}
+
+GameObject* UiManager::findElement(const char* name) {
+    return names->find(name);
+}
+
+static inline GameSubContext* subContext() {
+    return gGameSubContext;
+}
+
+// Shows the screen whose first element is named `name` and focuses it.
+void UiManager::showScreen(const char* name) {
+    UiElement* e;
+    gScreenShownTime = subContext()->unk178;
+    strcpy(gLastScreenName, name);
+    e = (UiElement*)findElement(name);
+    focus = e;
+    screen = e;
+    reshowScreen();
     unk40->setMode(0);
-    unk70 = 1;
+    setScreenShown(TRUE);
 }
 
 // The frame's result code (UiManager::result, cleared); remembers the focused element's name.
@@ -368,24 +924,24 @@ s32 UiManager::updateResult() {
         case 6:
             break;
         case 4:
-            if (stricmp(gLastScreenName, D_800B6580) == 0 && gScreenShownTime == 0) {
+            if (stricmp(gLastScreenName, "NEIG") == 0 && gScreenShownTime == 0) {
                 return 0x20;
             }
-            if (stricmp(gLastScreenName, D_800B6580) == 0 && gScreenShownTime == 2) {
+            if (stricmp(gLastScreenName, "NEIG") == 0 && gScreenShownTime == 2) {
                 return 0x20;
             }
-            if (stricmp(gLastScreenName, D_800B6580) == 0 && gScreenShownTime == 7) {
+            if (stricmp(gLastScreenName, "NEIG") == 0 && gScreenShownTime == 7) {
                 return 0x20;
             }
             break;
         case 3:
-            if (stricmp(gLastScreenName, D_800B6548) == 0) {
+            if (stricmp(gLastScreenName, "SPNP") == 0) {
                 return 0x23;
             }
             break;
         case 1:
-            stricmp(gLastScreenName, D_800B6588);
-            if (stricmp(gLastScreenName, D_800B661C) == 0 && gScreenShownTime == 2) {
+            stricmp(gLastScreenName, "TOP");
+            if (stricmp(gLastScreenName, "SBTY") == 0 && gScreenShownTime == 2) {
                 return 0x26;
             }
             if (gScreenShownTime == 5) {
@@ -509,30 +1065,37 @@ void UiManager::updateIntro(u32 dt) {
     }
 }
 
+static inline RouteMap* routeMap() {
+    return gRouteMap;
+}
+
+static inline s32 gameState() {
+    return subContext()->getState();
+}
+
+// Whether the game is in a state that has the route map: the pre-game screen or a level.
+static inline s32 showsRouteMap() {
+    return gameState() == 4 || gameState() == 5;
+}
+
 // vfunc4: updates the shown elements, the timer, the result screen and the round's intro.
 void UiManager::update(s32 dt) {
     u32 i;
     for (i = 0; i < count; i++) {
         GameObject* e = items[i];
-        if (e->flags & 1) {
+        if (e->GameObject_IsActive()) {
             e->advance(dt);
         }
     }
     if (dt < timer) {
         timer -= dt;
     } else {
-        timer = 0;
+        clearTrick();
     }
-    s32 round = FALSE;
-    if (gGameSubContext->getState() == 4) {
-        round = TRUE;
-    } else if (gGameSubContext->getState() == 5) {
-        round = TRUE;
+    if (showsRouteMap()) {
+        routeMap()->update(dt);
     }
-    if (round) {
-        gRouteMap->update(dt);
-    }
-    if (unk70 == 0) {
+    if (!isScreenShown()) {
         updateIntro(dt);
     }
 }
@@ -574,6 +1137,314 @@ s32 UiManager::findResult(UiElement* e) {
     return 0;
 }
 
+void UiManager::setup() {
+    unk7C = -750;
+    InputRouter* d = gInputRouter;
+    bindWorld();
+    unk6C = -1;
+    screen = NULL;
+    focus = NULL;
+    prevFocus = NULL;
+    prevScreen = NULL;
+    unk60 = 0;
+    unk64 = 0;
+    unk68 = 0;
+    unk70 = 0;
+    unkB0 = 0;
+    unkB4 = 0;
+    unkBC = 1;
+    unkB8 = 0;
+    unkC0 = 0;
+    unk74 = 0;
+    unk78 = 0;
+    unkC4 = 0;
+    unk40 = d;
+    names = gObjectNameTable;
+    hud = new RoundHud;
+    hud->initHouseCount();
+}
+
+// Chooses the action table D_80128014.
+void UiManager::useFrontEndActions() {
+    UiManager_Action* a = gFrontEndActions;
+    s32 n = 0;
+    UiManager_Action* entry = a;
+    while (TRUE) {
+        s32 result = a->result;
+        a++;
+        if (result == UI_ACTIONS_END) {
+            break;
+        }
+        n++;
+        entry->element = (UiElement*)names->find(entry->name);
+        entry++;
+    }
+    actionCounts[0] = n;
+    actionCounts[1] = 0;
+    actionCounts[2] = 0;
+    actionCounts[3] = 0;
+    actionCounts[4] = 0;
+    result = 0;
+}
+
+// Chooses the action table D_80128018.
+void UiManager::useLevelActions() {
+    UiManager_Action* a = gLevelActions;
+    s32 n = 0;
+    UiManager_Action* entry = a;
+    while (TRUE) {
+        s32 result = a->result;
+        a++;
+        if (result == UI_ACTIONS_END) {
+            break;
+        }
+        n++;
+        entry->element = (UiElement*)names->find(entry->name);
+        entry++;
+    }
+    actionCounts[0] = 0;
+    actionCounts[1] = n;
+    actionCounts[2] = 0;
+    actionCounts[3] = 0;
+    actionCounts[4] = 0;
+    result = 0;
+}
+
+// Chooses the action table D_8012801C.
+void UiManager::useCinemaActions() {
+    UiManager_Action* a = gCinemaActions;
+    s32 n = 0;
+    UiManager_Action* entry = a;
+    while (TRUE) {
+        s32 result = a->result;
+        a++;
+        if (result == UI_ACTIONS_END) {
+            break;
+        }
+        n++;
+        entry->element = (UiElement*)names->find(entry->name);
+        entry++;
+    }
+    actionCounts[3] = n;
+    actionCounts[0] = 0;
+    actionCounts[1] = 0;
+    actionCounts[2] = 0;
+    actionCounts[4] = 0;
+    actionCounts[5] = 0;
+    result = 0;
+}
+
+// Chooses the action table D_80128028.
+void UiManager::usePakCheckActions() {
+    UiManager_Action* a = gPakCheckActions;
+    s32 n = 0;
+    UiManager_Action* entry = a;
+    while (TRUE) {
+        s32 result = a->result;
+        a++;
+        if (result == UI_ACTIONS_END) {
+            break;
+        }
+        n++;
+        entry->element = (UiElement*)names->find(entry->name);
+        entry++;
+    }
+    actionCounts[5] = n;
+    actionCounts[0] = 0;
+    actionCounts[1] = 0;
+    actionCounts[2] = 0;
+    actionCounts[4] = 0;
+    result = 0;
+}
+
+// Chooses the action table D_80128020.
+void UiManager::usePreGameActions() {
+    UiManager_Action* a = gPreGameActions;
+    s32 n = 0;
+    UiManager_Action* entry = a;
+    while (TRUE) {
+        s32 result = a->result;
+        a++;
+        if (result == UI_ACTIONS_END) {
+            break;
+        }
+        n++;
+        entry->element = (UiElement*)names->find(entry->name);
+        entry++;
+    }
+    actionCounts[2] = n;
+    actionCounts[0] = 0;
+    actionCounts[1] = 0;
+    actionCounts[3] = 0;
+    actionCounts[4] = 0;
+    actionCounts[5] = 0;
+    result = 0;
+}
+
+// Chooses the action table D_80128024.
+void UiManager::usePaperActions() {
+    UiManager_Action* a = gPaperActions;
+    s32 n = 0;
+    UiManager_Action* entry = a;
+    while (TRUE) {
+        s32 result = a->result;
+        a++;
+        if (result == UI_ACTIONS_END) {
+            break;
+        }
+        n++;
+        entry->element = (UiElement*)names->find(entry->name);
+        entry++;
+    }
+    actionCounts[4] = n;
+    actionCounts[0] = 0;
+    actionCounts[1] = 0;
+    actionCounts[2] = 0;
+    actionCounts[3] = 0;
+    actionCounts[5] = 0;
+    result = 0;
+}
+
+// Deletes the elements and the HUD.
+void UiManager::destroyElements() {
+    u32 i;
+    for (i = 0; i < count; i++) {
+        GameObject* e = items[i];
+        e->desc->removeObject(e);
+        e->release();
+        delete e;
+    }
+    delete[] items;
+    clearItems();
+    hud->release();
+    delete hud;
+}
+
+// Shows screen `id` of screen_table's table.
+void UiManager::showScreenById(s32 id) {
+    showScreen(gScreenTable->getScreenName(id));
+}
+
+// Hides the shown screen.
+void UiManager::hideScreen() {
+    hideScreenElements();
+    screen = NULL;
+    unk70 = 0;
+    unk40->setMode(1);
+}
+
+// Moves the focus to `e`.
+void UiManager::moveFocus(UiElement* e) {
+    focus->focusOut();
+    e->focusIn();
+    focus = e;
+}
+
+void UiManager::enterScreenByName(const char* name) {
+    enterScreen((UiElement*)gObjectNameTable->find(name));
+}
+
+UiElement* UiManager::getList(UiElement* e) {
+    return e->getLink(UI_LINK_LIST);
+}
+
+UiElement* UiManager::getChild(UiElement* e) {
+    return e->getLink(UI_LINK_CHILD);
+}
+
+u32 UiManager::getHouseCount(const char* level) {
+    return gRoute->getCount();
+}
+
+// vfunc6.
+void UiManager::startObjects() {
+    u32 i = 0;
+    while (i < count) {
+        GameObject* e = items[i];
+        i++;
+        e->startObject();
+    }
+    if (gGameSubContext->getState() == 5) {
+        hud->findElements();
+    }
+}
+
+// TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
+void UiManager::setTimeValue(s32 value) {
+    ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->rowSpacing = value;
+}
+
+// TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
+s32 UiManager::getTimeValue() {
+    return ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->rowSpacing;
+}
+
+// Goes back to the level select, focusing the element the manager kept (unk5C).
+void UiManager::returnToLevelSelect() {
+    UiElement* keep = gUiManager->unk5C;
+    hideScreen();
+    showScreen("LV1");
+    moveFocus(keep);
+}
+
+static inline LevelTable* levelTable() {
+    return gLevelTable;
+}
+
+// Whether level `level` can be played (unlocked, reached and available).
+s32 UiManager::isLevelPlayable(u8 level) {
+    LevelTable* levels = levelTable();
+    GameSubContext* sub = gGameSubContext;
+    s32 ok = levels->isAllowedAtDifficulty(level) != 0;
+    if (sub->unk24[level] == 0) {
+        ok = FALSE;
+    }
+    if (!levels->isLevelOpen(level)) {
+        ok = FALSE;
+    }
+    return ok;
+}
+
+void UiManager::setTrickName(const char* text) {
+    if (text == NULL) {
+        unk80[0] = '\0';
+        return;
+    }
+    strcpy(unk80, text);
+    timer = 3000;
+}
+
+void UiManager::setTrickPoints(const char* text) {
+    if (text == NULL) {
+        unk9E[0] = '\0';
+        return;
+    }
+    gRoundHud->offsetSubText();
+    strcpy(unk9E, text);
+    timer = 3000;
+}
+
+// Shows a trick's score text, for 3/2/1 s by difficulty (NULL: none).
+void UiManager::setTrickScore(const char* text) {
+    if (text == NULL) {
+        unkAA[0] = '\0';
+        return;
+    }
+    strcpy(unkAA, text);
+    switch (gGameSettings->difficulty) {
+    case 0:
+        timer = 3000;
+        break;
+    case 1:
+        timer = 2000;
+        break;
+    case 2:
+        timer = 1000;
+        break;
+    }
+    gRoundHud->offsetScoreText();
+}
+
 // Moves the focus to link `slot` of the focused element, if it has one.
 static inline s32 focusLink(UiManager* ui, s32 slot) {
     UiElement* next = ui->focus->getLink(slot);
@@ -591,14 +1462,14 @@ static inline s32 focusLink(UiManager* ui, s32 slot) {
 // result code; link 2 enters the back screen), 19 goes back (link 10, the "back" command 0x59,
 // or the screen it came from), the others are the element's release and extra actions.
 void UiManager::handleAction(u32 action) {
-    UiElement* e;
+    UiElement* next;
     gUiCommandRegistry->resetIdleTimer();
     switch (action) {
     case 5: {
         s32 moved;
         if (focus->isListItem()) {
-            e = focus->getLink(UI_LINK_LIST);
-            moved = e->pressUp();
+            next = focus->getLink(UI_LINK_LIST);
+            moved = next->pressUp();
         } else {
             moved = focus->pressUp();
         }
@@ -613,8 +1484,8 @@ void UiManager::handleAction(u32 action) {
     case 7: {
         s32 moved;
         if (focus->isListItem()) {
-            e = focus->getLink(UI_LINK_LIST);
-            moved = e->pressDown();
+            next = focus->getLink(UI_LINK_LIST);
+            moved = next->pressDown();
         } else {
             moved = focus->pressDown();
         }
@@ -657,7 +1528,7 @@ void UiManager::handleAction(u32 action) {
     case 0: {
         focus->select();
         result = findResult(focus);
-        UiElement* next = focus->getLink(UI_LINK_SELECT);
+        next = focus->getLink(UI_LINK_SELECT);
         if (next != NULL) {
             enterScreen(next);
             next->playSound(0xFF);
@@ -671,29 +1542,17 @@ void UiManager::handleAction(u32 action) {
 #if defined(VERSION_PAL)
         unk12C = 0;
 #endif
-        UiElement* back = focus->getLink(UI_LINK_BACK);
-        if (back != NULL) {
-            enterScreen(back);
-            back->playSound(0xFF);
+        next = focus->getLink(UI_LINK_BACK);
+        if (next != NULL) {
+            enterScreen(next);
+            next->playSound(0xFF);
             break;
         }
         UiCommandRegistry* events = gUiCommandRegistry;
         if (events->run(focus->getProps()->names[UI_LINK_NAME], UI_EVENT_BACK, 0) == 0) {
-            UiManager* ui = gUiManager;
-            UiElement* screen = ui->screen;
-            char* back = screen->unk150;
+            char* back = gUiManager->screen->unk150;
             if (back[0] != '\0') {
-                UiManager* self = ui;
-                for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-                    e->disappear();
-                    UiElement* child = e->getLink(UI_LINK_CHILD);
-                    if (child != NULL) {
-                        self->hideChain(child);
-                    }
-                }
-                self->screen = NULL;
-                self->unk70 = 0;
-                self->unk40->setMode(1);
+                gUiManager->hideScreen();
                 gUiManager->showScreen(back);
             }
         }
@@ -704,38 +1563,17 @@ void UiManager::handleAction(u32 action) {
 
 // Leaves the shown screen for `next`, remembering the way back.
 void UiManager::enterScreen(UiElement* next) {
-    UiElement* e;
     next->setCallerName(screen->props->names[0]);
     prevFocus = focus;
     prevScreen = screen;
     if (next->desc->objectClass == 3) {
         ((MenuNameEntry*)next)->setName("");
     }
-    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->disappear();
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            hideChain(child);
-        }
-    }
-    e = next;
+    hideScreenElements();
+    UiElement* e = next;
     focus = e;
     screen = e;
-    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->focusOut();
-        if (e->props->hidden != 0) {
-            e->disappear();
-        } else {
-            e->appear();
-        }
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            showChain(child);
-        }
-        if (e->isList()) {
-            UiScrollList_Relayout(e);
-        }
-    }
+    showChain(e);
     screen->focusIn();
 }
 
@@ -765,32 +1603,12 @@ void UiManager::placeAtPlayer(UiElement* e, GameObject* anchor, Vec3f offset) {
     e->obj->obj->entity->setRotation(&rot);
 }
 
-static inline void moveFocusTo(UiManager* ui, UiElement* e) {
-    ui->focus->focusOut();
-    e->focusIn();
-    ui->focus = e;
+// Whether the level has at least three flags, and more than when it was picked from the menu.
+static inline s32 gotNewCoins(GameSubContext* sub) {
+    return (s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3 &&
+           (s8)sub->countLevelFlags((u8)sub->levelIndex) > sub->unk15C;
 }
 
-static inline LevelTable* levelTable() {
-    return gLevelTable;
-}
-
-// isLevelPlayable, inlined.
-static inline s32 levelPlayable(u8 level) {
-    LevelTable* levels = levelTable();
-    GameSubContext* sub = gGameSubContext;
-    s32 ok = levels->isAllowedAtDifficulty(level) != 0;
-    if (sub->unk24[level] == 0) {
-        ok = FALSE;
-    }
-    if (!levels->isLevelOpen(level)) {
-        ok = FALSE;
-    }
-    return ok;
-}
-
-#ifdef NON_MATCHING
-// differs: saved registers numbered differently
 // Back to the level select ("OPSC") after a round: hides the shown screen and focuses the next
 // level's sign: the one whose coins opened a bonus level (sound 0xFC), the level the round
 // opened (gNextLevelName, sound 0xFC), the next one in the chain if it is open and its target
@@ -801,62 +1619,54 @@ void UiManager::showLevelSelect() {
     sub->unk178 = 5;
     LevelTable* levels = gLevelTable;
     UiElement* sign = (UiElement*)gObjectNameTable->find(sub->unk110);
-    for (UiElement* e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->disappear();
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            hideChain(child);
-        }
-    }
-    screen = NULL;
-    unk70 = 0;
-    unk40->setMode(1);
+    hideScreen();
     showScreen("LV1");
     if (sign->getLink(UI_LINK_DOWN) != NULL) {
-        s32 coins = FALSE;
-        if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
-            coins = sub->unk15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
-        }
-        if (coins) {
+        if (gotNewCoins(sub)) {
             sign = sign->getLink(UI_LINK_DOWN);
             sign->playSound(0xFC);
             sub->unk5F8 = 0;
-            moveFocusTo(this, sign);
+            moveFocus(sign);
             return;
         }
     }
     if (sign->getLink(UI_LINK_UP) != NULL) {
         sub->unk5F8 = 0;
         sign = sign->getLink(UI_LINK_UP);
-        moveFocusTo(this, sign);
+        moveFocus(sign);
         return;
     }
     UiElement* right = sign->getLink(UI_LINK_RIGHT);
     if (right != NULL) {
-        s32 playable = levelPlayable(gNextLevelIndex);
+        s32 index = gNextLevelIndex;
+        s32 playable = isLevelPlayable(index);
         if (playable && D_8012795C == 0) {
             sign = (UiElement*)gObjectNameTable->find(gNextLevelName);
             sign->playSound(0xFC);
             sub->unk5F8 = 0;
-            moveFocusTo(this, sign);
+            moveFocus(sign);
             return;
         }
         Name8_Copy(name, ((ObjectRecord_Props4*)right->props)->level);
-        s32 index = levels->findIndex(name);
+        index = levels->findIndex(name);
         LevelInfo* info = levels->find(name);
-        playable = levelPlayable(index);
+        playable = isLevelPlayable(index);
         if (playable) {
             if (!levels->isTargetReached(index) && info->kind != 7) {
                 sub->unk5F8 = 0;
-                moveFocusTo(this, right);
+                moveFocus(right);
                 return;
             }
+            sign = (UiElement*)gObjectNameTable->find(sub->unk110);
+            moveFocus(sign);
+            return;
         } else {
             sign = (UiElement*)gObjectNameTable->find(sub->unk110);
             Name8_Copy(name, ((ObjectRecord_Props4*)sign->props)->level);
-            if (levels->find(name)->kind == 7) {
+            info = levels->find(name);
+            if (info->kind == 7) {
                 sign = (UiElement*)gObjectNameTable->find(sub->unk110);
-                moveFocusTo(this, sign);
+                moveFocus(sign);
                 return;
             }
             sign = sign->getLink(UI_LINK_LEFT);
@@ -865,789 +1675,13 @@ void UiManager::showLevelSelect() {
             info = levels->find(name);
             if (levels->isTargetReached(prev) || info->kind == 7) {
                 sign = (UiElement*)gObjectNameTable->find(sub->unk110);
-                moveFocusTo(this, sign);
+                moveFocus(sign);
                 return;
             }
-            moveFocusTo(this, sign);
+            moveFocus(sign);
             return;
         }
     }
     sign = (UiElement*)gObjectNameTable->find(sub->unk110);
-    moveFocusTo(this, sign);
-}
-#else
-INCLUDE_ASM("src/seg2/ui_manager", showLevelSelect__9UiManager);
-#endif
-
-// Shows a trick's score text, for 3/2/1 s by difficulty (NULL: none).
-void UiManager::setTrickScore(const char* text) {
-    if (text == NULL) {
-        unkAA[0] = '\0';
-        return;
-    }
-    strcpy(unkAA, text);
-    switch (gGameSettings->difficulty) {
-    case 0:
-        timer = 3000;
-        break;
-    case 1:
-        timer = 2000;
-        break;
-    case 2:
-        timer = 1000;
-        break;
-    }
-    gRoundHud->offsetScoreText();
-}
-
-void UiManager::setTrickPoints(const char* text) {
-    if (text == NULL) {
-        unk9E[0] = '\0';
-        return;
-    }
-    gRoundHud->offsetSubText();
-    strcpy(unk9E, text);
-    timer = 3000;
-}
-
-void UiManager::setTrickName(const char* text) {
-    if (text == NULL) {
-        unk80[0] = '\0';
-        return;
-    }
-    strcpy(unk80, text);
-    timer = 3000;
-}
-
-// Whether level `level` can be played (unlocked, reached and available).
-s32 UiManager::isLevelPlayable(u8 level) {
-    LevelTable* levels = levelTable();
-    GameSubContext* sub = gGameSubContext;
-    s32 ok = levels->isAllowedAtDifficulty(level) != 0;
-    if (sub->unk24[level] == 0) {
-        ok = FALSE;
-    }
-    if (!levels->isLevelOpen(level)) {
-        ok = FALSE;
-    }
-    return ok;
-}
-
-// Goes back to the level select, focusing the element the manager kept (unk5C).
-void UiManager::returnToLevelSelect() {
-    UiElement* e;
-    UiElement* keep = gUiManager->unk5C;
-    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->disappear();
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            hideChain(child);
-        }
-    }
-    screen = NULL;
-    unk70 = 0;
-    unk40->setMode(1);
-    showScreen(D_800B6590);
-    focus->focusOut();
-    keep->focusIn();
-    focus = keep;
-}
-
-// TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
-s32 UiManager::getTimeValue() {
-    return ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->rowSpacing;
-}
-
-// TIME's block type is not known: a word at 0x54 (types 3, 5 and 6 have one; read as 3).
-void UiManager::setTimeValue(s32 value) {
-    ((ObjectRecord_Props3*)gObjectNameTable->find("TIME")->props)->rowSpacing = value;
-}
-
-// vfunc6.
-void UiManager::startObjects() {
-    u32 i = 0;
-    while (i < count) {
-        GameObject* e = items[i];
-        i++;
-        e->startObject();
-    }
-    if (gGameSubContext->getState() == 5) {
-        hud->findElements();
-    }
-}
-
-u32 UiManager::getHouseCount(const char* level) {
-    return gRoute->getCount();
-}
-
-UiElement* UiManager::getChild(UiElement* e) {
-    return e->getLink(UI_LINK_CHILD);
-}
-
-UiElement* UiManager::getList(UiElement* e) {
-    return e->getLink(UI_LINK_LIST);
-}
-
-void UiManager::enterScreenByName(const char* name) {
-    enterScreen((UiElement*)gObjectNameTable->find(name));
-}
-
-// Moves the focus to `e`.
-void UiManager::moveFocus(UiElement* e) {
-    focus->focusOut();
-    e->focusIn();
-    focus = e;
-}
-
-// Hides the shown screen.
-void UiManager::hideScreen() {
-    UiElement* e;
-    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->disappear();
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            hideChain(child);
-        }
-    }
-    screen = NULL;
-    unk70 = 0;
-    unk40->setMode(1);
-}
-
-// Shows screen `id` of screen_table's table.
-void UiManager::showScreenById(s32 id) {
-    showScreen(gScreenTable->getScreenName(id));
-}
-
-// Deletes the elements and the HUD.
-void UiManager::destroyElements() {
-    u32 i;
-    for (i = 0; i < count; i++) {
-        GameObject* e = items[i];
-        e->desc->removeObject(e);
-        e->release();
-        delete e;
-    }
-    delete[] items;
-    clearItems();
-    hud->release();
-    delete hud;
-}
-
-// Chooses the action table D_80128024.
-void UiManager::usePaperActions() {
-    UiManager_Action* a = gPaperActions;
-    s32 n = 0;
-    UiManager_Action* entry = a;
-    while (TRUE) {
-        s32 result = a->result;
-        a++;
-        if (result == UI_ACTIONS_END) {
-            break;
-        }
-        n++;
-        entry->element = (UiElement*)names->find(entry->name);
-        entry++;
-    }
-    actionCounts[4] = n;
-    actionCounts[0] = 0;
-    actionCounts[1] = 0;
-    actionCounts[2] = 0;
-    actionCounts[3] = 0;
-    actionCounts[5] = 0;
-    result = 0;
-}
-
-// Chooses the action table D_80128020.
-void UiManager::usePreGameActions() {
-    UiManager_Action* a = gPreGameActions;
-    s32 n = 0;
-    UiManager_Action* entry = a;
-    while (TRUE) {
-        s32 result = a->result;
-        a++;
-        if (result == UI_ACTIONS_END) {
-            break;
-        }
-        n++;
-        entry->element = (UiElement*)names->find(entry->name);
-        entry++;
-    }
-    actionCounts[2] = n;
-    actionCounts[0] = 0;
-    actionCounts[1] = 0;
-    actionCounts[3] = 0;
-    actionCounts[4] = 0;
-    actionCounts[5] = 0;
-    result = 0;
-}
-
-// Chooses the action table D_80128028.
-void UiManager::usePakCheckActions() {
-    UiManager_Action* a = gPakCheckActions;
-    s32 n = 0;
-    UiManager_Action* entry = a;
-    while (TRUE) {
-        s32 result = a->result;
-        a++;
-        if (result == UI_ACTIONS_END) {
-            break;
-        }
-        n++;
-        entry->element = (UiElement*)names->find(entry->name);
-        entry++;
-    }
-    actionCounts[5] = n;
-    actionCounts[0] = 0;
-    actionCounts[1] = 0;
-    actionCounts[2] = 0;
-    actionCounts[4] = 0;
-    result = 0;
-}
-
-// Chooses the action table D_8012801C.
-void UiManager::useCinemaActions() {
-    UiManager_Action* a = gCinemaActions;
-    s32 n = 0;
-    UiManager_Action* entry = a;
-    while (TRUE) {
-        s32 result = a->result;
-        a++;
-        if (result == UI_ACTIONS_END) {
-            break;
-        }
-        n++;
-        entry->element = (UiElement*)names->find(entry->name);
-        entry++;
-    }
-    actionCounts[3] = n;
-    actionCounts[0] = 0;
-    actionCounts[1] = 0;
-    actionCounts[2] = 0;
-    actionCounts[4] = 0;
-    actionCounts[5] = 0;
-    result = 0;
-}
-
-// Chooses the action table D_80128018.
-void UiManager::useLevelActions() {
-    UiManager_Action* a = gLevelActions;
-    s32 n = 0;
-    UiManager_Action* entry = a;
-    while (TRUE) {
-        s32 result = a->result;
-        a++;
-        if (result == UI_ACTIONS_END) {
-            break;
-        }
-        n++;
-        entry->element = (UiElement*)names->find(entry->name);
-        entry++;
-    }
-    actionCounts[0] = 0;
-    actionCounts[1] = n;
-    actionCounts[2] = 0;
-    actionCounts[3] = 0;
-    actionCounts[4] = 0;
-    result = 0;
-}
-
-// Chooses the action table D_80128014.
-void UiManager::useFrontEndActions() {
-    UiManager_Action* a = gFrontEndActions;
-    s32 n = 0;
-    UiManager_Action* entry = a;
-    while (TRUE) {
-        s32 result = a->result;
-        a++;
-        if (result == UI_ACTIONS_END) {
-            break;
-        }
-        n++;
-        entry->element = (UiElement*)names->find(entry->name);
-        entry++;
-    }
-    actionCounts[0] = n;
-    actionCounts[1] = 0;
-    actionCounts[2] = 0;
-    actionCounts[3] = 0;
-    actionCounts[4] = 0;
-    result = 0;
-}
-
-void UiManager::setup() {
-    unk7C = -750;
-    InputRouter* d = gInputRouter;
-    bindWorld();
-    unk6C = -1;
-    screen = NULL;
-    focus = NULL;
-    prevFocus = NULL;
-    prevScreen = NULL;
-    unk60 = 0;
-    unk64 = 0;
-    unk68 = 0;
-    unk70 = 0;
-    unkB0 = 0;
-    unkB4 = 0;
-    unkBC = 1;
-    unkB8 = 0;
-    unkC0 = 0;
-    unk74 = 0;
-    unk78 = 0;
-    unkC4 = 0;
-    unk40 = d;
-    names = gObjectNameTable;
-    hud = new RoundHud;
-    hud->initHouseCount();
-}
-
-GameObject* UiManager::findElement(const char* name) {
-    return names->find(name);
-}
-
-// Hides the shown screen's elements.
-void UiManager::hideScreenElements() {
-    UiElement* e;
-    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->disappear();
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            hideChain(child);
-        }
-    }
-}
-
-// Hides `e`, the elements after it and their groups.
-void UiManager::hideChain(UiElement* e) {
-    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->disappear();
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            hideChain(child);
-        }
-    }
-}
-
-void UiManager::hideElement(GameObject* e) {
-    e->disappear();
-}
-
-// Shows the screen's elements again and focuses its first.
-void UiManager::reshowScreen() {
-    UiElement* e;
-    for (e = screen; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->focusOut();
-        if (e->props->hidden != 0) {
-            e->disappear();
-        } else {
-            e->appear();
-        }
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            showChain(child);
-        }
-        if (e->isList()) {
-            UiScrollList_Relayout(e);
-        }
-    }
-    screen->focusIn();
-}
-
-// Shows `e`, the elements after it and their groups.
-void UiManager::showChain(UiElement* e) {
-    for (; e != NULL; e = e->getLink(UI_LINK_NEXT)) {
-        e->focusOut();
-        if (e->props->hidden != 0) {
-            e->disappear();
-        } else {
-            e->appear();
-        }
-        UiElement* child = e->getLink(UI_LINK_CHILD);
-        if (child != NULL) {
-            showChain(child);
-        }
-        if (e->isList()) {
-            UiScrollList_Relayout(e);
-        }
-    }
-}
-
-void UiManager::showElement(UiElement* e) {
-    e->focusOut();
-    if (e->props->hidden != 0) {
-        e->disappear();
-    } else {
-        e->appear();
-    }
-}
-
-// Deletes element `e`.
-void UiManager::destroyElement(GameObject* e) {
-    e->desc->removeObject(e);
-    e->release();
-    delete e;
-}
-
-// Registers an element under its record's name, hidden (addElement, inlined).
-static inline void registerElement(ObjectRecord* desc, UiElement* e) {
-    if (desc->props != NULL) {
-        gObjectNameTable->add(desc->props->names[0], e);
-        e->disappear();
-    }
-}
-
-// Makes a model item (ui_model_item) for record `desc`.
-UiElement* UiManager::makeModelItem(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiModelItem* e = new UiModelItem;
-    e->GameObject::setWorldObject(obj);
-    registerElement(desc, e);
-    return e;
-}
-
-// Registers an element under its record's name, hidden.
-void UiManager::addElement(ObjectRecord* desc, UiElement* e) {
-    registerElement(desc, e);
-}
-
-// Makes a name-entry field or key (MenuNameEntry) for `desc`.
-UiElement* UiManager::makeNameEntry(ObjectRecord* desc) {
-    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
-    MenuNameEntry* e = new MenuNameEntry;
-    e->GameObject::setWorldObject(model);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes a slider (UiVerticalSlider) for `desc`.
-UiElement* UiManager::makeSlider(ObjectRecord* desc) {
-    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
-    UiVerticalSlider* e = new UiVerticalSlider;
-    e->GameObject::setWorldObject(model);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes a sound slider (SoundMenuSlider) for `desc`.
-UiElement* UiManager::makeSoundSlider(ObjectRecord* desc) {
-    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
-    SoundMenuSlider* e = new SoundMenuSlider;
-    e->GameObject::setWorldObject(model);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes an option item (ui_option_item) for record `desc`.
-UiElement* UiManager::makeOptionItem(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiOptionItem* e = new UiOptionItem;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes a level sign (LevelSign) for `desc`.
-UiElement* UiManager::makeLevelSign(ObjectRecord* desc) {
-    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
-    LevelSign* e = new LevelSign;
-    e->GameObject::setWorldObject(model);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes a backdrop element (ui_background_item) for record `desc`.
-UiElement* UiManager::func_800DF504(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    Unk_800B5968* e = new Unk_800B5968;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes scrolling lines (MenuTextScroller) for `desc`.
-UiElement* UiManager::makeScrollLines(ObjectRecord* desc) {
-    WorldObject* model = unk18->createAnim(desc->desc, desc->variant);
-    MenuTextScroller* e = new MenuTextScroller;
-    e->GameObject::setWorldObject(model);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes the title screen's camera flight (ui_title_screen) for record `desc`.
-UiElement* UiManager::makeTitleFlight(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiTitleScreen* e = new UiTitleScreen;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes the Controller Pak menu (controller_pak_menu) for record `desc`.
-UiElement* UiManager::makePakMenu(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    ControllerPakMenu* e = new ControllerPakMenu;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes a caption (ui_caption) for record `desc`.
-UiElement* UiManager::makeCaption(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiCaption* e = new UiCaption;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes the results screen (ui_round_results) for record `desc`.
-UiElement* UiManager::makeResults(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiRoundResults* e = new UiRoundResults;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes the level intro (ui_level_intro) for record `desc`.
-UiElement* UiManager::makeLevelIntro(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiLevelIntro* e = new UiLevelIntro;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes the scrolling caption list (ui_scroll_list) for record `desc`.
-UiElement* UiManager::makeCaptionList(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, desc->variant);
-    UiScrollList* e = new UiScrollList;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Makes a command button (ui_command_item); its model is variant 0 for record `desc`.
-UiElement* UiManager::makeCommandItem(ObjectRecord* desc) {
-    WorldObject* obj = unk18->createAnim(desc->desc, 0);
-    UiCommandItem* e = new UiCommandItem;
-    e->GameObject::setWorldObject(obj);
-    addElement(desc, e);
-    return e;
-}
-
-// Saves the HUD camera's orientation, far clip and position.
-void UiManager::saveCamera() {
-    N64Camera* camera = gCameraRig->unkC;
-    camera->node->getForwardUp(&camForward.x, &camUp.x);
-    camFar = camera->farClip;
-    camera->node->getPosition(&camPos.x);
-}
-
-INCLUDE_RODATA("src/seg2/ui_manager", _vt.9UiManager);
-
-UiManager::~UiManager() {
-    gUiManager = NULL;
-}
-
-UiManager::UiManager() {
-    gUiManager = this;
-    unk20 = 0;
-    actionCounts[0] = 0;
-    actionCounts[1] = 0;
-    actionCounts[2] = 0;
-    actionCounts[3] = 0;
-    actionCounts[5] = 0;
-    unk5C = NULL;
-    unkC8 = 0;
-    unk80[0] = '\0';
-    unk9E[0] = '\0';
-    unkAA[0] = '\0';
-#if defined(VERSION_PAL)
-    timer = 1000;
-    unk12C = 0;
-#else
-    timer = 1000;
-#endif
-}
-
-#if defined(VERSION_PAL)
-s32 UiManager::func_pal_800DFCAC() {
-    return unk12C;
-}
-
-void UiManager::func_pal_800DFCB8(s32 value) {
-    unk12C = value;
-}
-
-#endif
-void UiManager::setResult(s32 value) {
-    result = value;
-}
-
-UiElement* UiManager::getKeptFocus() {
-    return unk5C;
-}
-
-char* UiManager::getScoreNoteText() {
-    return unkD6;
-}
-
-char* UiManager::getScoreNoteTitle() {
-    return unkCC;
-}
-
-s32 UiManager::isScoreNoteShown() {
-    return unkC8;
-}
-
-s32 UiManager::isMapShown() {
-    return unkC4;
-}
-
-s32 UiManager::getIntroStep() {
-    return unk78;
-}
-
-char* UiManager::getTrickScore() {
-    return unkAA;
-}
-
-char* UiManager::getTrickPoints() {
-    return unk9E;
-}
-
-char* UiManager::getTrickName() {
-    return unk80;
-}
-
-s32 UiManager::isIntroRunning() {
-    return unk74;
-}
-
-s32 UiManager::func_800DFB48() {
-    return unk6C;
-}
-
-UiElement* UiManager::getPrevScreen() {
-    return prevScreen;
-}
-
-UiElement* UiManager::getPrevFocus() {
-    return prevFocus;
-}
-
-s32 UiManager::func_800DFB6C() {
-    return unkBC;
-}
-
-s32 UiManager::func_800DFB78() {
-    return unk60;
-}
-
-s32 UiManager::isPaused() {
-    return unkB4;
-}
-
-s32 UiManager::isScreenShown() {
-    return unk70;
-}
-
-s32 UiManager::isTrickShown() {
-    return timer > 0;
-}
-
-f32 UiManager::func_800DFBA8() {
-    return unk68;
-}
-
-void UiManager::setKeptFocus(UiElement* e) {
-    unk5C = e;
-}
-
-void UiManager::clearTrick() {
-    timer = 0;
-}
-
-void UiManager::setScoreNoteText(const char* text) {
-    strcpy(unkD6, text);
-    unkC8 = 1;
-}
-
-void UiManager::setScoreNoteTitle(const char* text) {
-    strcpy(unkCC, text);
-    unkC8 = 1;
-}
-
-void UiManager::setScoreNoteShown(s32 value) {
-    unkC8 = value;
-}
-
-void UiManager::setMapShown(s32 value) {
-    unkC4 = value;
-}
-
-void UiManager::setIntroStep(s32 value) {
-    unk78 = value;
-}
-
-void UiManager::setIntroRunning(s32 value) {
-    unk74 = value;
-}
-
-void UiManager::setPrevScreen(UiElement* e) {
-    prevScreen = e;
-}
-
-void UiManager::setPrevFocus(UiElement* e) {
-    prevFocus = e;
-}
-
-void UiManager::func_800DFC54(s32 value) {
-    unkBC = value;
-}
-
-void UiManager::func_800DFC5C(s32 value) {
-    unk60 = value;
-}
-
-void UiManager::func_800DFC64(s32 value) {
-    unk6C = value;
-}
-
-void UiManager::setPaused(s32 value) {
-    unkB4 = value;
-}
-
-void UiManager::setScreenShown(s32 value) {
-    unk70 = value;
-}
-
-void UiManager::func_800DFC7C(s32 value) {
-    unkB0 = value;
-}
-
-void UiManager::func_800DFC84(s32 value) {
-    unkB8 = value;
-}
-
-void UiManager::func_800DFC8C(f32 value) {
-    unk68 = value;
-}
-
-void UiManager::setFocus(UiElement* e) {
-    focus = e;
-}
-
-UiElement* UiManager::getFocus() {
-    return focus;
-}
-
-UiElement* UiManager::getScreen() {
-    return screen;
-}
-
-UiManager* UiManager::getInstance() {
-    return gUiManager;
+    moveFocus(sign);
 }

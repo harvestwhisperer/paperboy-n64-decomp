@@ -1,15 +1,14 @@
 # src/seg2/game_session_frame — the game session's frame (GameSession, part 1)
 
 ## Summary
-- Purpose: first part of the game session `GameSession` (vtable in game_session): `vfunc13`
+- Purpose: first part of the game session `GameSession` (its vtable is this TU's): `vfunc13`
   (runFrame__11GameSession: the pause menu, "PARG"/"PAGA"/"PAGM" UI items, "TUDY") and `vfunc14`
   (update__11GameSession: the session's per-frame work, a 110-case switch on the UI's commands,
   "Map: On/Off", "Arrows: On/Off", "SBTY", "SPNP", "TITLES"), the level start
   (startLevel__11GameSession) and accessors.
 - Strings: "NULL" first (D_800B1700, used by no function here: a header's inline literal),
   "PARG", "PAGA", "PAGM", "TUDY", "TOP", "NMC0", "NMD0", ....
-- Data: `.rodata` jtbl_800B1780 runs to 0x800B1938 in us: its last two words were split off
-  as `D_800B1930` (us only; game_session's `.rodata` starts 8-aligned at its vtable, 0x800B1938).
+- Data: `.rodata` jtbl_800B1780, then the vtable `_vt.11GameSession` (0x800B1938..0x800B19D0).
   `.data` `gSelectedLevel`: one 0 word, then 12 bytes of junk (code).
 
 ## Functions (ROM order)
@@ -30,8 +29,7 @@ order.
   `GameSubContext::pad15C` is the picked level's flag count (`countLevelFlags`); `RouteMap::pad64` the
   pause menu's map flag ("Map: On").
 - `gSelectedLevel` is read as a byte (`lbu` of its low byte) by `countLevelFlags`/`isLevelOpen`.
-- `D_800B1930` (us) is inside `jtbl_800B1780`; the row stays because game_session's `.rodata` starts 8-aligned right after
-  the table and `tools/sect_split.py` reads that from it. `D_800B1700` is a `const` row: seg2's load address.
+- `D_800B1700` is a `const` row: seg2's load address.
 - `GameSubContext::pad15C` is a `u8` (`update` stores it with `sb`; the three readers cast it): the picked level's flag
   count. `GameSubContext::unkFC` is read signed (`lb`, `blez`) in `runFrame`.
 

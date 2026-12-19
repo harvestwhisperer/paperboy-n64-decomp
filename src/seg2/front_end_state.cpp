@@ -24,12 +24,31 @@
 #include "src/seg2/screen_table.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg2/front_end_state", D_800B1D70);
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+static inline TrackObjManager* trackObjs() {
+    return gTrackObjManager;
+}
+
+FrontEndState::FrontEndState() {
+    ui = NULL;
+    ldb = NULL;
+    unk18 = NULL;
+    unk1C = NULL;
+    names = NULL;
+    unk24 = NULL;
+    prepareSeg3();
+}
+
+FrontEndState::~FrontEndState() {
+}
 
 // Starts the front end: black background, the UI, "UI.LDB" (".LDF" from the development
 // build's files), then the screen GameSubContext::unk178 names.
-#ifdef NON_MATCHING
-void FrontEndState::enter() {  // differs: levelName's address kept in a saved register; ldb reloaded
+void FrontEndState::enter() {
     char name[16];
     char levelName[8];
     ColorRGBA black;
@@ -39,21 +58,25 @@ void FrontEndState::enter() {  // differs: levelName's address kept in a saved r
     black.g = 0;
     black.b = 0;
     black.a = 0xFF;
-    gTrackObjManager->setClearColor(black);
+    trackObjs()->setClearColor(black);
     names = new ObjectNameTable;
     ui = new UiManager;
     ui->setup();
     GameSubContext* sub = &gGameContextPtr->unk54;
-    Name8_ToBaseName(levelName, gLevelTable->levels[sub->levelIndex]->name);
+    getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
     gUiManager->unkB4 = 0;
     unk18 = new UiCommandRegistry;
     unk18->clearFlag();
     ldb = new UiLevelDb;
-    ldb->load("UI", gGameContextPtr->unk10 ? "UI.LDB" : "UI.LDF");
+    if (gGameContextPtr->unk10) {
+        ldb->load("UI", "UI.LDB");
+    } else {
+        ldb->load("UI", "UI.LDF");
+    }
     char dbName[8];
     Name8_Copy(dbName, "UI");
-    Name8_ToBaseName(ldb->name, dbName);
+    Name8_ToBaseName(ldb->unk6C, dbName);
     gInputRouter->setDeadZone(2.0f);
     ui->useFrontEndActions();
     ui->startObjects();
@@ -63,7 +86,6 @@ void FrontEndState::enter() {  // differs: levelName's address kept in a saved r
     TextRenderer_Init(unk1C, 1, 3);
     gRoundClock->setPaused(1);
     switch (sub->unk178) {
-        case 2:
         case 3:
             gRouteMap->applyLevelPlacement();
             gRouteMap->loadNeighborhoodMap();
@@ -85,6 +107,11 @@ void FrontEndState::enter() {  // differs: levelName's address kept in a saved r
             ui->moveFocus((UiElement*)gObjectNameTable->find(gGameSubContext->unk110));
             UiCmd_PlayMainUiMusic(0);
             break;
+        case 2:
+            gRouteMap->applyLevelPlacement();
+            gRouteMap->loadNeighborhoodMap();
+            ui->showScreen("SBTY");
+            break;
         case 4:
             ui->showScreen("CRED");
             break;
@@ -105,16 +132,6 @@ void FrontEndState::enter() {  // differs: levelName's address kept in a saved r
     UiCmd_ResetAttract(0);
     sub->updateUnlockedLevels();
 }
-#else
-INCLUDE_ASM("src/seg2/front_end_state", enter__13FrontEndState);
-#endif
-
-void FrontEndState::draw() {
-}
-
-void FrontEndState::update(s32 dt) {
-    GameState::update(dt);
-}
 
 void FrontEndState::exit() {
     gInputRouter->setDeadZone(1.0f);
@@ -131,19 +148,9 @@ void FrontEndState::exit() {
     GameState::exit();
 }
 
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/front_end_state", _vt.13FrontEndState);
-
-FrontEndState::~FrontEndState() {
+void FrontEndState::update(s32 dt) {
+    GameState::update(dt);
 }
 
-FrontEndState::FrontEndState() {
-    ui = NULL;
-    ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    names = NULL;
-    unk24 = NULL;
-    prepareSeg3();
+void FrontEndState::draw() {
 }

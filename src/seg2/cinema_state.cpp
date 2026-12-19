@@ -34,11 +34,50 @@
 #include "src/seg2/track_obj_manager.h"
 #include "ids/songs.h"
 
+// The index of the movie playing.
+s32 gCinemaMovieIndex = 0;
+// Whether the next "TITLES" starts at its first movie rather than the fourth.
+s32 gCinemaSkip = 1;
+
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+static inline AudioDriver* gameMusic() {
+    return gGameMusic;
+}
+
+static inline TrackObjManager* trackObjs() {
+    return gTrackObjManager;
+}
+
+s32 CinemaState_GetMovieIndex(void) {
+    return gCinemaMovieIndex;
+}
+
+// Clears the state, makes seg3 ready and creates the movie set and seg3's cinema player.
+CinemaState::CinemaState() {
+    ui = NULL;
+    ldb = NULL;
+    unk18 = NULL;
+    unk1C = NULL;
+    names = NULL;
+    prepareSeg3();
+    unk230 = 0;
+    movies = new GolMovieSet;
+    player = new CinemaScene;
+}
+
+CinemaState::~CinemaState() {
+    delete player;
+    delete movies;
+}
+
 // Loads the movie set of the cinema named in the game context ("MOVIES\\<cinema>": the boy's
 // or the girl's), seg3's cinema player for it, and the cinema's UI ("CINEMA.LDB", screen
 // "ECIN"); starts the first movie ("TITLES" starts at movie 3 unless skipping was asked for).
-#ifdef NON_MATCHING
-void CinemaState::enter() {  // differs: levelName's address kept in a saved register, so every later one shifts
+void CinemaState::enter() {
     GameSubContext* sub = gGameSubContext;
     GameSettings* settings = gGameSettings;
     char name[16];
@@ -48,7 +87,7 @@ void CinemaState::enter() {  // differs: levelName's address kept in a saved reg
     char dbName[8];
 
     GameState::enter();
-    Name8_ToBaseName(levelName, gLevelTable->levels[sub->levelIndex]->name);
+    getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
     strcpy(gGameSubContext->unk17C, name);
     N64App* app = gGameContextPtr->unk48;
@@ -68,7 +107,7 @@ void CinemaState::enter() {  // differs: levelName's address kept in a saved reg
     if (movies->movieCount == 0) {
         __assert("", 0, 0, 0);
     }
-    player->load(platform, dev, gGameMusic, movies, sceneName, 1);
+    player->load(platform, dev, gameMusic(), movies, sceneName, 1);
     gCinemaMovieIndex = 0;
     movies->listener = player;
     if (strcmp(cinema, "TITLES") == 0) {
@@ -88,9 +127,13 @@ void CinemaState::enter() {  // differs: levelName's address kept in a saved reg
     unk18 = new UiCommandRegistry;
     unk18->clearFlag();
     ldb = new UiLevelDb;
-    ldb->load("UI", gGameContextPtr->unk10 ? "CINEMA.LDB" : "CINEMA.LDF");
+    if (gGameContextPtr->unk10) {
+        ldb->load("UI", "CINEMA.LDB");
+    } else {
+        ldb->load("UI", "CINEMA.LDF");
+    }
     Name8_Copy(dbName, "CINEMA");
-    Name8_ToBaseName(ldb->name, dbName);
+    Name8_ToBaseName(ldb->unk6C, dbName);
     ui->useCinemaActions();
     ui->startObjects();
     unk1C = new TextRenderer;
@@ -100,38 +143,20 @@ void CinemaState::enter() {  // differs: levelName's address kept in a saved reg
     ColorRGBA black;
     memset(&black, 0, 4);
     black.a = 0xFF;
-    gTrackObjManager->setClearColor(black);
+    trackObjs()->setClearColor(black);
     sub->unk5C8 = 0;
     gMusicPlayer->stop();
     playEndingMusic();
     UiCmd_ResetAttract(0);
     unk234 = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/cinema_state", enter__11CinemaState);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BC0);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BC4);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BCC);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BD0);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BDC);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BE8);
-
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1BF0);
-#endif
 
 // Plays the movies one after another (skipping is allowed past the first two of "TITLES";
 // "TITLES" starts its music at movies 2 and 3). After the last one: in attract mode, the next
 // of the nine cinemas (boy's and girl's endings alternately), back to the state that was left
 // after the ninth; "TITLES" played to its end loops from movie 4 with the attract countdown;
 // otherwise the game returns to the state that was left.
-#ifdef NON_MATCHING
-void CinemaState::update(s32 dt) {  // differs: one saved register fewer (the ROM keeps gGameSettings in two), so the registers shift
+void CinemaState::update(s32 dt) {
     GameState::update(dt);
     movie->advance(dt);
     player->update(dt);
@@ -173,9 +198,11 @@ void CinemaState::update(s32 dt) {  // differs: one saved register fewer (the RO
         "TITLES", "FTONE", "FTONE", "FTTWO", "FTTWO", "FTTHREE", "FTTHREE", "GAMEEND", "GAMEEND",
     };
     GameSettings* settings = gGameSettings;
+    GameSettings* s = settings;
     if (sub->unk1C != 0) {
-        u32 next = sub->unk5E0 + 1;
+        u32 next = sub->unk5E0;
 
+        next++;
         if (next >= 9) {
             next = 0;
             sub->unk100 = 1;
@@ -183,7 +210,6 @@ void CinemaState::update(s32 dt) {  // differs: one saved register fewer (the RO
             sub->unk1C = 0;
             settings->setGirl(next);
         } else {
-            GameSettings* s = settings;
             sub->unk100 = 1;
             strcpy(sub->unk1B0, cinemas[next]);
             sub->setNextState(6);
@@ -210,30 +236,6 @@ void CinemaState::update(s32 dt) {  // differs: one saved register fewer (the RO
         sub->unk5B0 = 0;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/cinema_state", update__11CinemaStatel);
-#endif
-
-// Draws a frame of the movie.
-void CinemaState::draw() {
-    s32 ctx = gGameContextPtr->unk48->unk78;
-    movie->draw((GolRenderDevice*)ctx, unk230);
-    player->drawEffectsLate((GolRenderDevice*)ctx);
-    player->drawEffects((GolRenderDevice*)ctx);
-    player->drawScreen((GolRenderDevice*)ctx);
-}
-
-void CinemaState::exit() {
-    ldb->clear();
-    delete ldb;
-    delete unk18;
-    ui->destroyElements();
-    delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
-    delete names;
-    GameState::exit();
-}
 
 // Starts the music of the ending cinemas ("FTONE".."GAMEEND": tracks 0x20..0x23).
 void CinemaState::playEndingMusic() {
@@ -259,28 +261,23 @@ void CinemaState::playEndingMusic() {
     }
 }
 
-INCLUDE_RODATA("src/seg2/cinema_state", D_800B1C18);
-
-INCLUDE_RODATA("src/seg2/cinema_state", _vt.11CinemaState);
-
-CinemaState::~CinemaState() {
-    delete player;
-    delete movies;
+void CinemaState::exit() {
+    ldb->clear();
+    delete ldb;
+    delete unk18;
+    ui->destroyElements();
+    delete ui;
+    TextRenderer_Release(unk1C);
+    delete unk1C;
+    delete names;
+    GameState::exit();
 }
 
-// Clears the state, makes seg3 ready and creates the movie set and seg3's cinema player.
-CinemaState::CinemaState() {
-    ui = NULL;
-    ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    names = NULL;
-    prepareSeg3();
-    unk230 = 0;
-    movies = new GolMovieSet;
-    player = new CinemaScene;
-}
-
-s32 CinemaState_GetMovieIndex(void) {
-    return gCinemaMovieIndex;
+// Draws a frame of the movie.
+void CinemaState::draw() {
+    s32 ctx = gGameContextPtr->unk48->unk78;
+    movie->draw((GolRenderDevice*)ctx, unk230);
+    player->drawEffectsLate((GolRenderDevice*)ctx);
+    player->drawEffects((GolRenderDevice*)ctx);
+    player->drawScreen((GolRenderDevice*)ctx);
 }

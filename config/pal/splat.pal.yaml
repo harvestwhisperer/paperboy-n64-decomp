@@ -915,7 +915,9 @@ segments:
     bss_size: 0xB0
     subsegments:
       - [0x79B90, .rodata, src/seg2/game_session_frame]
-      - [0x79DD0, .rodata, src/seg2/game_session]
+      - [0x79E68, rodatabin, pad/seg2_pal_800B1A88]
+      - [0x79E70, .rodata, src/seg2/game_session]
+      - [0x79F74, rodatabin, pad/seg2_800B1AD4]
       - [0x79F80, .rodata, src/seg2/debug_text]
       - [0x79F94, rodatabin, pad/seg2_800B1AF4]
       - [0x79FA0, .rodata, src/seg2/session_runner]
@@ -924,11 +926,15 @@ segments:
       - [0x79FE0, .rodata, src/seg2/game_state]
       - [0x7A028, rodatabin, pad/seg2_800B1B88]
       - [0x7A030, .rodata, src/seg2/cinema_state]
+      - [0x7A128, rodatabin, pad/seg2_800B1C88]
       - [0x7A130, .rodata, src/seg2/level_state]
+      - [0x7A198, rodatabin, pad/seg2_800B1CF8]
       - [0x7A1A0, .rodata, src/seg2/pregame_state]
       - [0x7A208, rodatabin, pad/seg2_800B1D68]
       - [0x7A210, .rodata, src/seg2/front_end_state]
+      - [0x7A2B8, rodatabin, pad/seg2_800B1E18]
       - [0x7A2C0, .rodata, src/seg2/memcard_state]
+      - [0x7A348, rodatabin, pad/seg2_800B1EA8]
       - [0x7A350, .rodata, src/seg2/paper_state]
       - [0x7A3D0, .rodata, src/seg2/bbb_reader]
       - [0x7A3D4, rodatabin, pad/seg2_800B1F34]
@@ -1442,13 +1448,15 @@ segments:
       - [0xEDE58, textbin, pad/seg2_80125878]
       - [0xEDE60, .data, src/seg2/game_session_frame]
       - [0xEDE64, databin, pad/seg2_80125884]
-      - [0xEDE70, data, src/seg2/game_session]
+      - [0xEDE70, .data, src/seg2/game_session]
+      - [0xEDE84, databin, pad/seg2_801258A4]
       - [0xEDE90, .data, src/seg2/debug_text]
       - [0xEDE94, databin, pad/seg2_801258B4]
       - [0xEDEA0, .data, src/seg2/session_runner]
       - [0xEDEA4, databin, pad/seg2_801258C4]
       - [0xEDEB0, .data, src/seg2/game_state]
-      - [0xEDEC0, data, src/seg2/cinema_state]
+      - [0xEDEC0, .data, src/seg2/cinema_state]
+      - [0xEDEC8, databin, pad/seg2_801258E8]
       - [0xEDED0, .data, src/seg2/obb_loader]
       - [0xEF890, data, src/seg2/track_obj_manager]
       - [0xEF8C0, .data, src/seg2/demo_recording]
@@ -1485,7 +1493,7 @@ segments:
       - [0xF00A4, databin, pad/seg2_80127AC4]
       - [0xF00B0, .data, src/seg2/round_hud]
       - [0xF010C, databin, pad/seg2_80127B2C]
-      - [0xF0110, data, src/seg2/ui_manager]
+      - [0xF0110, .data, src/seg2/ui_manager]
       - [0xF08A0, data, src/seg2/route_map]
       - [0xF08B0, data, src/seg2/screen_table]
       - [0xF0A80, .data, src/seg2/pak_save_menu]
@@ -1540,7 +1548,8 @@ segments:
       - [0xF1BC4, databin, pad/seg2_801295D4]
       - { start: 0xF1BD0, type: .bss, vram: 0x801297F0, name: src/seg2/game_state_machine }
       - { start: 0xF1BD0, type: bss, vram: 0x801297F4, name: pad/seg2_801295E4 }
-      - { start: 0xF1BD0, type: bss, vram: 0x80129800, name: src/seg2/ui_manager }
+      - { start: 0xF1BD0, type: .bss, vram: 0x80129800, name: src/seg2/ui_manager }
+      - { start: 0xF1BD0, type: bss, vram: 0x80129804, name: pad/seg2_801295F4 }
       - { start: 0xF1BD0, type: .bss, vram: 0x80129810, name: src/seg2/scripted_object }
       - { start: 0xF1BD0, type: bss, vram: 0x8012982C, name: pad/seg2_8012961C }
       - { start: 0xF1BD0, type: .bss, vram: 0x80129830, name: src/seg2/player }

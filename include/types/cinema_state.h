@@ -1,8 +1,6 @@
 #ifndef CINEMA_STATE_H
 #define CINEMA_STATE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/game_state.h"
 
