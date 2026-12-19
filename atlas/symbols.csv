@@ -399,7 +399,7 @@ D_800031B0,rodata,,800031B0,800031B0,,src/main/n64_billboard,literal,auto,
 D_800031B4,rodata,,800031B4,800031B4,,src/main/n64_billboard,literal,auto,
 D_800031B8,rodata,,800031B8,800031B8,,src/main/n64_billboard,literal,auto,
 D_800031BC,rodata,,800031BC,800031BC,,src/main/n64_billboard,,auto,
-_vt.12N64Billboard,rodata,,800031C0,800031C0,,src/main/n64_platform,,tentative,local copy of the vtable of a GolBillboard subclass (vfunc20 = func_80037FD0)
+_vt.12N64Billboard,rodata,,800031C0,800031C0,,src/main/n64_billboard,,tentative,vfunc20 = setImage
 D_80003270,rodata,,80003270,80003270,,src/main/n64_platform,literal,auto,""""""
 _vt.11N64Platform,rodata,,80003278,80003278,,src/main/n64_platform,,tentative,
 D_80003360,rodata,,80003360,80003360,,src/main/n64_platform,static,auto,local copy of _vt.12Unk_80000BF8 (the compiler emits it in each TU that constructs one)
@@ -3482,6 +3482,7 @@ gBillboardQuads2,data,,80072E80,80072F30,,src/main/n64_billboard,,tentative,
 gBillboardQuads3,data,,80073280,80073330,,src/main/n64_billboard,,tentative,
 gBillboardQuads4,data,,80073880,80073930,,src/main/n64_billboard,,tentative,
 gPlatformHeapId,data,,80074080,80074130,,src/main/n64_platform,,tentative,
+D_80074084,data,,80074084,80074134,,pad/main_80074084,,auto,linker padding after n64_platform's .data
 gTextureSetHeapId,data,,80074090,80074140,,src/main/n64_texture_set,global,tentative,heap id for Unk_800034F8's textures (-1)
 D_80074094,data,,80074094,80074144,,pad/main_80074094,,auto,linker padding after tu_3A620's .data
 gN64TextureHeapId,data,,800740A0,80074150,,src/main/n64_texture,global,tentative,s32 heap id for Unk_800037A8 buffers

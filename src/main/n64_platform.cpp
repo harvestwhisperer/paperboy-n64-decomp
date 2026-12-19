@@ -17,8 +17,7 @@
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
 
-// N64Billboard's vtable: n64_billboard emits it (its key function), at the end of its .rodata.
-INCLUDE_RODATA("src/main/n64_platform", _vt.12N64Billboard);
+s32 gPlatformHeapId = -1;
 
 void N64Platform_SetHeapId(s32 heapId) {
     gPlatformHeapId = heapId;
@@ -262,30 +261,7 @@ N64Scene* N64Platform::createScene() {
     return obj;
 }
 
-#ifndef NON_MATCHING
-__asm__(".pushsection .rodata\n    .balign 8\n.popsection\n"); // the vtable's alignment (the compiler's .align 3)
-INCLUDE_RODATA("src/main/n64_platform", _vt.11N64Platform);
-#endif
-
-#ifdef NON_MATCHING
 // The draw state the platform embeds.
-// differs: none; it is the key function, so it emits the vtable and the implicit destructors,
-// which gen_c --check cannot see as defined while _vt.12N64Billboard (n64_billboard's) is a stub here
 N64DrawState* N64Platform::getDrawState() {
     return &this->drawState;
 }
-#else
-INCLUDE_ASM("src/main/n64_platform", getDrawState__11N64Platform);
-#endif
-
-#ifndef NON_MATCHING
-INCLUDE_RODATA("src/main/n64_platform", D_80003360);
-#endif
-
-#ifndef NON_MATCHING
-INCLUDE_ASM("src/main/n64_platform", _._11N64Platform);
-#endif
-
-#ifndef NON_MATCHING
-INCLUDE_ASM("src/main/n64_platform", func_8003947C);
-#endif

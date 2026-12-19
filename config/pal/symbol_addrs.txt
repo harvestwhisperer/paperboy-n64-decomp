@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (460) ----
+// ---- .data (461) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9259,6 +9259,7 @@ gBillboardQuads2 = 0x80072F30;
 gBillboardQuads3 = 0x80073330;
 gBillboardQuads4 = 0x80073930;
 gPlatformHeapId = 0x80074130;
+D_80074084 = 0x80074134;
 gTextureSetHeapId = 0x80074140;
 D_80074094 = 0x80074144;
 gN64TextureHeapId = 0x80074150;

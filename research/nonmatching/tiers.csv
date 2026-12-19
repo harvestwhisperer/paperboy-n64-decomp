@@ -64,11 +64,6 @@ isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,
 stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
 stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
 stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-destroyCamera__11N64PlatformP9N64Camera,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-destroySkeleton__11N64PlatformP11N64Skeleton,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-createSkeleton__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-createCamera__11N64Platform,src/main/n64_platform,1,code matches; the TU emits the vtable only once all 27 slots are C++
-getDrawState__11N64Platform,src/main/n64_platform,1,"code matches; the key function: defining it emits the vtable and implicit destructors, which wait for _vt.12N64Billboard to leave the TU (gen_c --check)"
 _._11N64Skeleton,src/main/n64_skeleton,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
 __11N64Skeleton,src/main/n64_skeleton,1,code matches; parked with the destructor
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
