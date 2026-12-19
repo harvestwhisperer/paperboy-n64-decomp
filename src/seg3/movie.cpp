@@ -13,6 +13,9 @@
 #include "src/seg3/movie.h"
 #include "ids/tokens/cdb.h"
 
+// The heap id the movies allocate their events with.
+s32 gMovieHeapId = -1;
+
 Movie::Movie() {
     clear();
 }
@@ -346,8 +349,6 @@ void Movie::setViewport(Viewport* vp) {
 
 // Draws the movie through `camera` of the camera stack (clamped to the top), with the ambient
 // colour and the lights.
-#ifdef NON_MATCHING
-// differs: the ROM also has the light loop's guard in the path without an ambient colour
 void Movie::draw(GolRenderDevice* dev, u32 camera) {
     MovieEvent* e;
     u32 i;
@@ -364,11 +365,13 @@ void Movie::draw(GolRenderDevice* dev, u32 camera) {
         dev->vfunc59(4);
     }
     dev->clearLights();
-    if (ambient != NULL) {
-        dev->setAmbientLight((ColorRGBA*)ambient);
-    }
-    for (i = 0; i < activeLightCount; i++) {
-        dev->addLight((DirectionalLight*)activeLights[i]);
+    if (ambient != NULL || activeLightCount != 0) {
+        if (ambient != NULL) {
+            dev->setAmbientLight((ColorRGBA*)ambient);
+        }
+        for (i = 0; i < activeLightCount; i++) {
+            dev->addLight((DirectionalLight*)activeLights[i]);
+        }
     }
     e = running;
     while (1) {
@@ -387,9 +390,6 @@ void Movie::draw(GolRenderDevice* dev, u32 camera) {
         e = e->next;
     }
 }
-#else
-INCLUDE_ASM("src/seg3/movie", draw__5MovieP15GolRenderDeviceUl);
-#endif
 
 // Updates the running events by `frames` frames.
 void Movie::updateEvents(s32 frames) {
