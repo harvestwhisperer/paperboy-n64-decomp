@@ -28,43 +28,37 @@
 - Strings: the trick names (`.rodata` head, referenced from `.data` `gTricks`), the rating
   names, "gopapr", "FX*" effect names, "SHAD", "TAR", "GIarrow", "SCPGIRL", "OW", "CRASH",
   "KAPOW", "SMACK", "+%d", "%d".
-- Data owned: `.rodata` from `D_800B9CD0` (its real start is `0x800B9CC0`, "NULL": the piece
-  boundary with tu_CA7B0 cuts "CHEATER" in two, see below) to `D_800BA884`; the vtable
-  `_vt.6Player` (asm). `.data` `gGameObjectManager`..`D_80129000` (`gTricks` the trick table,
-  `gTrickCount` its count 137, `gRidingSoundDelay` the riding-sound countdown, `gPlayer` the
-  player). `.bss` `D_80129620`.
+- Data owned: `.rodata` from `0x800B9CC0` (an unused "NULL", then the strings of the trick table) to
+  `D_800BA884`, the vtable `_vt.6Player` among them; `.data` `gTricks` (137 tricks), `gTrickCount`,
+  `gRidingSoundDelay` (the riding-sound countdown), `gPlayer`, four ground points (`D_80128FDC`..`D_80129000`);
+  `.bss` `D_80129620`, the pose's name for the score display. All compiled.
 - Types: `Player`, `TrickCounter`, `Trick`
-  (`include/types/player.h`, `#pragma interface`); stand-ins for other owners' classes:
+  (`include/types/player.h`); stand-ins for other owners' classes:
   `GameObject` (game_object), `ScriptedObject` (scripted_object), `GroundProbe` (world_collision, the six wheel
   and contact probes at 0x260..0x47C), `ChaseCamera` (chase_camera, the camera).
 - Versions: identical.
-- Emission (from the `.rodata` order): the original is `#pragma implementation` for the
-  player's header: the ordinary functions run to `openSounds__6Player`, then the vtable, then the
-  inline functions defined in the `.cpp` (`func_80105D48`..`func_80107500`, emitted in reverse
-  order of definition: their strings sit among the ordinary functions' literals, their floats
-  after the vtable), then the header's in-class accessors (`startJump__12TrickCounter`..`get__6Player`).
-  Here every function is ordinary, in ROM order, with the vtable as `INCLUDE_RODATA` (the
-  header's `#pragma interface` keeps the compiler from emitting it) and the late functions'
-  strings as `INCLUDE_RODATA` labels. The ctor stores the vtable through an alias
-  `_vt.6Player = _vt.6Player`.
+- Emission: built `-O3` (`O3_SRCS`): the nineteen large functions (`addTurns__12TrickCounterff` to `openSounds__6Player`,
+  the constructor among them) in place, the other 151 after the vtable in reverse source order. The source
+  starts with the accessors (`get__6Player` first), the `TrickCounter` members and the press and release setters.
+  `getGroundSound` and `playSound` are in place only because they read through getters.
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
 | `addTurns__12TrickCounterff` | Tricks: add angle changes, count quarter turns | matching |
-| `award__12TrickCounter` | Tricks: award the trick | NON_MATCHING tier 2 (loop layout) |
-| `startObject__6Player` | `vfunc28`: round start (paper objects, counts, settings 0x43..0x4A) | NON_MATCHING tier 3 |
-| `advance__6Playerl` | `vfunc26(dt)`: the update: cheat jump/turbo, riding animation speed, music tempo, paper count as the bike's alpha (key 0x37), throw behaviour, style time (animations 0x94..0x9D) scored and rated, ramp smoke, stun and aim timers, the route camera on easy odd levels, throw-button edges | NON_MATCHING tier 3 (pass 8) |
+| `award__12TrickCounter` | Tricks: award the trick | matching |
+| `startObject__6Player` | `vfunc28`: round start (paper objects, counts, settings 0x43..0x4A) | matching |
+| `advance__6Playerl` | `vfunc26(dt)`: the update: cheat jump/turbo, riding animation speed, music tempo, paper count as the bike's alpha (key 0x37), throw behaviour, style time (animations 0x94..0x9D) scored and rated, ramp smoke, stun and aim timers, the route camera on easy odd levels, throw-button edges | matching |
 | `updateArrows__6Player` | throw arrows from the throw buttons | matching |
 | `readInputs__6Player` | read the held inputs | matching |
 | `__6Player` | constructor | matching |
-| `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper object (new from the database, or the player's cached kind 0x1E0 restored), aimed by the throw angle, doubled for long throws, lifted toward the ground ahead | NON_MATCHING tier 2 (pass 8) |
-| `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (0 stop clock + stun, 1 quake, 2 papers, 3 marker, 4/5 0x1BC, 6 end stun, 7 level heading, 8 riding behaviour from the held actions, 9-11 damage, 12 ground effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house, 16 ride, 17 crash, 18 settle on four ground points `D_80128FDC`..`D_80129000`, 19 damage 20) | NON_MATCHING tier 3 (pass 8) |
-| `findAimTarget__6Player` | the aimed object | NON_MATCHING tier 3 |
-| `placeShadow__6Playerl` | the shadow | NON_MATCHING tier 3 |
+| `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper object (new from the database, or the player's cached kind 0x1E0 restored), aimed by the throw angle, doubled for long throws, lifted toward the ground ahead | matching |
+| `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (0 stop clock + stun, 1 quake, 2 papers, 3 marker, 4/5 0x1BC, 6 end stun, 7 level heading, 8 riding behaviour from the held actions, 9-11 damage, 12 ground effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house, 16 ride, 17 crash, 18 settle on four ground points `D_80128FDC`..`D_80129000`, 19 damage 20) | matching |
+| `findAimTarget__6Player` | the aimed object | matching |
+| `placeShadow__6Playerl` | the shadow | matching |
 | `perform__6PlayerlUc` | `vfunc58`: kind 0x48 starts a jump | matching |
-| `render__6Player` | `vfunc27`: draws the player and its markers: arrows ("RRAR") over the nearest house's objects (delivery levels) or toward it (scored levels), the style trick's name/points (`TrickCounter::func_80107500` inlined), the aim marker, the shadow without z-buffer, half-transparent while stunned | NON_MATCHING tier 3 (pass 8) |
-| `crash__6PlayerP10GameObject` | `vfunc54`: crash words | NON_MATCHING tier 3 |
+| `render__6Player` | `vfunc27`: draws the player and its markers: arrows ("RRAR") over the nearest house's objects (delivery levels) or toward it (scored levels), the style trick's name/points (`TrickCounter::func_80107500` inlined), the aim marker, the shadow without z-buffer, half-transparent while stunned | matching |
+| `crash__6PlayerP10GameObject` | `vfunc54`: crash words | matching |
 | `updateRiding__6Player` | riding animation and sound | matching |
 | `getGroundSound__6Player` | riding sound by ground kind | matching |
 | `rightIfFlipped__6Player` | right the player when upside down | matching |
@@ -72,26 +66,23 @@
 | `openSounds__6Player` | `vfunc22`: model name "SCPGIRL" | matching |
 | `func_80105D48`..`bump__6PlayerP10GameObject` | contact, end pause, ramp test, effects, arrows | matching |
 | `isFast__6Player`..`stun__6Playerl` | speed test, can-throw, anim phase (`Model_SwitchAnim`, free), action pairs, marker, target filters, stop, quake, stun | matching |
-| `pickUpBundle__6Playerl` | pick up a bundle | NON_MATCHING tier 1 (the slot kept in `$a2`) |
+| `pickUpBundle__6Playerl` | pick up a bundle | matching |
 | `takePowerup__6Playerl`..`pressAccelerate__6Player` | power-up, single actions | matching |
-| `_._6Player` | destructor | NON_MATCHING (matches; needs `_._6Player` and the base's `_._14ScriptedObject`) |
+| `_._6Player` | destructor | matching |
 | `release__6Player`..`func_80107500` | `vfunc24`, `vfunc60`, `vfunc57`, Tricks HUD | matching |
-| `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset (inline) and constructor (inline): C in the header | matching: free functions declared with the members' linker names (`src/seg2/player.h`); the header's bodies themselves can only be emitted here with `#pragma implementation "player.h"`, which also emits the vtable (so every function after `openSounds__6Player` would have to become the inline tail) |
+| `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset and constructor | matching |
 | `func_80107604`..`get__6Player` | accessors (and two statics: `gPlayer != NULL`, `gPlayer`) | matching |
 
+## Behaviour the drafts had wrong (pass 14)
+- `crash__6PlayerP10GameObject` shows its word unless flag 7 is set (`isPassThrough`), not flag 31.
+- `advance__6Playerl`: animation kinds 0x95, 0x98, 0x9B and 0x9E (between the pose and its end) keep the style time; the
+  draft scored and cleared it there. Kinds 0xA3, 0xA5, 0xA7, 0xA9 clear it, any other kind scores it.
+
 ## Open questions
-- The `.rodata` piece starts at `0x800B9CD0` ("TER", the tail of "CHEATER"); the TU's real
-  start is `0x800B9CC0` ("NULL", "WAY", "CHEATER" belong to this TU's trick table, and tu_CA7B0's
-  vtable `_vt.12Unk_800B9AE0` ends at `0x800B9CC0`). Moving the cut needs a `D_800B9CC0` row (`tu`
-  player) and `tools/sect_split.py`; not done (it changes tu_CA7B0's piece).
 - `vfunc33`/`vfunc34` take a position and one float (an angle?); `Effect_Owner` (pass 3)
   declares `vfunc33(Vec3f*, Vec3f*)`.
 
 ## Reported to the coordinator
-- Renames: `_vt.6Player -> _vt.6Player`, `__6Player -> __6Player`,
-  `_._6Player -> _._6Player`, `__12TrickCounter -> __12TrickCounter`,
-  `startJump__12TrickCounter -> startJump__12TrickCounter` (all auto). Suggest the class be
-  `Player` (its vtable) before those renames.
 - Fields of other owners' structs used through `FIELD()` in drafts: `Unk_80128620` 0x238,
   0x260, 0x264, 0x278, 0x280; `Unk_801274A0` 0x4, 0x18; `gRoundClock` 0x34; `RouteMap`
   (`gRouteMap`) 0x60; `GameSubContext::unk5DC` -> 0x24; `ChaseCamera` 0x2B4, 0x448..0x454;

@@ -1053,3 +1053,4 @@ pad/seg3_8012A778,pad,,,split,linker padding after menu_name_entry's .rodata
 pad/seg3_801481D4,pad,,,split,linker padding after particle_effect_set's .data
 pad/seg3_80148354,pad,,,split,linker padding after world's .data
 pad/seg2_800B5288,pad,,,split,linker padding after chase_camera's .rodata
+pad/seg2_8012900C,pad,,,split,linker padding after player's .data

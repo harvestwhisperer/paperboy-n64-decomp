@@ -7840,7 +7840,7 @@ D_800B9714 = 0x800B9714;
 _vt.12Unk_800B9720 = 0x800B9720;
 _vt.12Unk_800B9900 = 0x800B9900;
 _vt.12Unk_800B9AE0 = 0x800B9AE0;
-D_800B9CD0 = 0x800B9CD0;
+D_800B9CC0 = 0x800B9CC0;
 D_800B9CDC = 0x800B9CDC;
 D_800BA364 = 0x800BA364;
 D_800BA368 = 0x800BA368;
@@ -9149,7 +9149,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (476) ----
+// ---- .data (477) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9567,6 +9567,7 @@ D_80128FDC = 0x80128FDC;
 D_80128FE8 = 0x80128FE8;
 D_80128FF4 = 0x80128FF4;
 D_80129000 = 0x80129000;
+D_8012900C = 0x8012900C;
 sDrivingClampedLen = 0x80129010;
 gMotionStateFactory = 0x80129020;
 D_80129024 = 0x80129024;
@@ -9627,7 +9628,7 @@ gWorldHeapId = 0x80148350;
 D_80148354 = 0x80148354;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (84) ----
+// ---- .bss: static (85) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9708,6 +9709,7 @@ viRetraceMsg = 0x800B1480; // size:0x18
 viCounterMsg = 0x800B1498; // size:0x18
 __MotorDataBuf = 0x800B14B0; // size:0x100
 sSessionRunner = 0x801295E0;
+D_80129620 = 0x80129620;
 sRayDelta = 0x80129650; // size:0xC
 sEdge0 = 0x80129660; // size:0xC
 sEdge1 = 0x80129670; // size:0xC
@@ -9740,7 +9742,7 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (32) ----
+// ---- .bss: static or common not known yet (31) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gN64Platform = 0x80079460;
@@ -9772,7 +9774,6 @@ D_801295E4 = 0x801295E4;
 gScreenShownTime = 0x801295F0;
 sAddTimeText = 0x80129600;
 sScriptPoint = 0x80129610;
-D_80129620 = 0x80129620;
 
 // ---- RSP microcode (textbin labels) (3) ----
 rspbootTextStart = 0x8004E4A0;

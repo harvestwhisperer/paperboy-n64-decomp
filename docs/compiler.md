@@ -1083,3 +1083,37 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
 - `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
   build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
+- A constructor before the destructor does not rule `-O3` out: the constructor is too large to defer and stays in place, the
+  destructor is in the tail (`player`, `chase_camera`), or the destructor is implicit and comes out with the vtable (`obb_loader`).
+  Check the calls: a deferred function is called (`jal`) by those in front of it in
+  the source and inlined into those behind it, so the calls and the inlined copies place every function.
+- The `-O3` limit again: more than 8 * (8 + parameters, `this` included) RTL instructions, or uids over three times that, keeps it in
+  place. Which wording does it: a getter per global (`playSound__6Playerl`), `gTable[g].field` for every field instead of a row
+  pointer (`applyZoomPreset__11ChaseCameral`), a vector helper instead of the sum written out (`pushOutOf__11ChaseCameraP10GameObject`).
+- Two pseudos with the same short life whose order is off by one reference: a variable declared once at the top of the function and
+  used by each of its loops (`i`, `desc`) adds up the references of all of them (`build__5World`); a variable reused for a later,
+  unrelated pointer counts those references too, even where combine folds them away (`props`, `finishEntry__13MenuNameEntry`).
+- `do { x; } while (0)` around a statement counts its references twice and can leave the code as it is (`removeItem__12UiScrollListSc`, `shoot`).
+- `s32 sound = a == 0 || b == 0;` materialises the flag with two references to `sound` fewer than the `if`s (`render__15SoundMenuSlider`).
+- `m = e->over[i]; if (m != NULL) t->start(m, ...); else t->start(e->anim[i], ...);` is cross-jumped into one call, and `m`, set once, is
+  scheduled early (a pseudo set twice is not): the instructions of an unrelated chain before it move (`bindEntityTracks`).
+- `T* s = getter(o); s->f(...)` with an inlined `f` that uses `this` after a call: the load goes to `$a0` and is copied to the saved
+  register in the delay slot (`setUpCamera__5WorldUlP13GolCameraBase`).
+- `&parser` passed to a chain of calls: one saved register for the later ones but `addiu $a0, $sp, N` for the first of each block: the
+  first call is a statement macro (`do { parser.expectToken(x); } while (0)`), whose loop notes end the cse block (`Obb_Load`).
+- A 1 (or an address) hoisted out of an inner loop but not out of the outer one is the parameter of an inlined setter (`setGlobal(p, 1)`): a
+  user variable only leaves a loop that uses it in one block (`Obb_Load`, `Path::global`).
+- Strings a function refers to inside another object's string table: the table is this TU's C++, with its names as literals
+  (`"VAR_ATTITUDE"` in `gObbKeywords`). Splat's "object start before the first label" rows can cut such a table in two.
+- `table[i].field` in a search loop, with one body local, keeps the address in one register and the loop top-tested; a pointer stepped
+  beside `i` is strength-reduced to another base (`award__12TrickCounter`).
+- A local vector read through a register (`addiu $v0, $sp, 0x50; lwc1 4($v0)`) beside one read off `$sp`: the first is the local of an
+  inlined function that passes it to another inlined one (`out = a * s + b * t` built on `out = a + b * s`;
+  `updateView__11ChaseCameral`). Slots behind a freed block that stay unused are such a local, too.
+- `dir = (Vec3f){ 0.0f, 0.0f, 1.0f };` gives the pooled constant's block copy into a variable used before (`updateView`).
+- `x = a; x = x * k1 * k2;` keeps the result in `x`'s register; one expression gives it to the first free one (`shoot__6PlayerP5Vec3fT1PCc`).
+- `ab = a * b; ab *= k; r = c * c - a * a - b * b; r /= ab;` (`Math_TriangleAngle`): which of the steps are statements decides the schedule,
+  out of line and inlined; when one form matches only the function itself, try the others on both.
+- `o->copyPosition(&p)` (an accessor) against `p = o->pos`: the assignment leaves `&p` in a pseudo of its own that later uses share and
+  loop.c hoists (`render__6Player`).
+- A `u8` local kept in memory (`sb` to the stack, `lbu` after a call) has its address taken by an inlined helper (`advance__6Playerl`).

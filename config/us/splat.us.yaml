@@ -1003,7 +1003,7 @@ segments:
       - [0x81B00, .rodata, src/seg2/tu_CA5E0]
       - [0x81CE0, .rodata, src/seg2/tu_CA700]
       - [0x81EC0, .rodata, src/seg2/tu_CA7B0]
-      - [0x820B0, .rodata, src/seg2/player]
+      - [0x820A0, .rodata, src/seg2/player]
       - [0x82C68, rodatabin, pad/seg2_800BA888]
       - [0x82C70, .rodata, src/seg2/collectable]
       - [0x82E50, .rodata, src/seg2/tu_D01A0]
@@ -1461,7 +1461,8 @@ segments:
       - [0xF0AC4, databin, pad/seg2_801286E4]
       - [0xF0AF0, data, src/seg2/object_desc_db]
       - [0xF0B00, data, src/seg2/route]
-      - [0xF0B20, data, src/seg2/player]
+      - [0xF0B20, .data, src/seg2/player]
+      - [0xF13EC, databin, pad/seg2_8012900C]
       - [0xF13F0, data, src/seg2/driving_motion]
       - [0xF1400, .data, src/seg2/motion_state_factory]
       - [0xF1404, databin, pad/seg2_80129024]
@@ -1489,7 +1490,7 @@ segments:
       - { start: 0xF19C0, type: bss, vram: 0x801295E4, name: pad/seg2_801295E4 }
       - { start: 0xF19C0, type: bss, vram: 0x801295F0, name: src/seg2/ui_manager }
       - { start: 0xF19C0, type: bss, vram: 0x80129600, name: src/seg2/scripted_object }
-      - { start: 0xF19C0, type: bss, vram: 0x80129620, name: src/seg2/player }
+      - { start: 0xF19C0, type: .bss, vram: 0x80129620, name: src/seg2/player }
       - { start: 0xF19C0, type: .bss, vram: 0x80129650, name: src/seg2/gol_bounding_volume }
 
   - name: seg3
