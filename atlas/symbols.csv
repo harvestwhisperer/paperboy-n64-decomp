@@ -3478,6 +3478,7 @@ gGfxSubmitEnabled,data,,80072C28,80072CD8,,src/main/n64_render_context,,tentativ
 gDisplayListSize,data,,80072C2C,80072CDC,,src/main/n64_render_context,,tentative,
 gOrthoMtx,data,,80072C30,80072CE0,,src/main/n64_render_context,,tentative,
 gSkeletonHeapId,data,,80072C70,80072D20,,src/main/n64_skeleton,global,tentative,s32 heap id for Unk_80003140 nodes
+D_80072C74,data,,80072C74,80072D24,,pad/main_80072C74,,auto,linker padding after n64_skeleton's .data
 gBillboardQuads1,data,,80072C80,80072D30,,src/main/n64_billboard,,tentative,
 gBillboardQuads2,data,,80072E80,80072F30,,src/main/n64_billboard,,tentative,
 gBillboardQuads3,data,,80073280,80073330,,src/main/n64_billboard,,tentative,

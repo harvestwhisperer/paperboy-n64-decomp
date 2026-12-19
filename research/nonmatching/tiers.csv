@@ -39,10 +39,6 @@ Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is ro
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
 Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
-buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx,src/main/n64_skeleton,2,world matrix indexed through a pointer (node + 0x50) where the ROM indexes node + i*16 + j*8; parent test laid out the other way
-buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf,src/main/n64_skeleton,2,same shapes as buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx; 3 instructions short
-pose__11N64SkeletonP5Mat4f,src/main/n64_skeleton,2,the parentless arm is laid out last in the ROM (bnez + j)
-allocTransforms__11N64Skeleton,src/main/n64_skeleton,1,"code matches; its """" literal (D_80003130) leads the .rodata, before buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx's"
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
 shutdown__9SfxPlayer,src/main/sfx_player,3,draft: the voice array delete (cookie) written by hand
@@ -53,8 +49,6 @@ isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,
 stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
 stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
 stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-_._11N64Skeleton,src/main/n64_skeleton,1,"code matches; compiled, it becomes the key function and the vtable (INCLUDE_RODATA) is emitted twice: needs the TU's emission order"
-__11N64Skeleton,src/main/n64_skeleton,1,code matches; parked with the destructor
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
 loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15

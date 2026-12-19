@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (461) ----
+// ---- .data (462) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9254,6 +9254,7 @@ gGfxSubmitEnabled = 0x80072CD8;
 gDisplayListSize = 0x80072CDC;
 gOrthoMtx = 0x80072CE0;
 gSkeletonHeapId = 0x80072D20;
+D_80072C74 = 0x80072D24;
 gBillboardQuads1 = 0x80072D30;
 gBillboardQuads2 = 0x80072F30;
 gBillboardQuads3 = 0x80073330;

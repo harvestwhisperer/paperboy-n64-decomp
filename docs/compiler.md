@@ -919,3 +919,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   at the top, even when set later (`emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl`).
 - Two functions with the same body, one in place and one in the `-O3` tail: both call a third that is inlined, and the
   one with fewer arguments is over its limit (`enableZBuffer__16N64RenderContext`, `disableZBuffer__16N64RenderContextl`).
+- `if (p == NULL) f(a, x, c); else f(a, p->m, c);` is cross-jumped into one call and loads `p` straight into the argument
+  register (`lw $a1; bnez $a1`); a local or `?:` for the argument tests another register (`pose__11N64SkeletonP5Mat4f`).
+- The `-O3` limit counts the RTL before optimisation, so it dates the getters: a function the ROM has in place that counts
+  a few too few reads fields through inline getters (each adds one or two) (`buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx`,
+  `setZBufferEnabled__16N64RenderContextl`). The same code either way; the place in the TU tells.

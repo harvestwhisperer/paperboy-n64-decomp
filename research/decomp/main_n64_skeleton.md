@@ -11,37 +11,36 @@
   `N64Platform::vfunc6` (`n64_platform`) creates it, `vfunc19` destroys it.
 - Strings: `""` (`__assert`).
 - Data owned: `.rodata` `""`, two `65536.0f`, the vtable, two `1.0f`. `.data` `gSkeletonHeapId`
-  (heap id, `-1`; stays asm).
+  (heap id, `-1`), then padding (`pad/main_80072C74`).
 - Types: `GolSkeletonBase` and `N64Skeleton` in `include/types/scene/n64_skeleton.h`;
   `mat4_mul_affine` declared in `src/main/math.h`.
 - Versions: identical.
-- Emission: everything is ordinary in source order; the destructor is declared first, so it is
-  the key function and the compiler emits no vtable here while the destructor stays asm. The
-  vtable stub sits between `vfunc10` and `vfunc9` (whose `1.0f` literals follow it).
+- Emission: built `-O3` (`O3_SRCS`), the whole TU is C++. `buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx` and `buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf` are
+  over the inlining limit and come out in place; the rest follows in reverse source order after the vtable,
+  `poseAffine__11N64SkeletonPf`'s two `1.0f` with it. `""` leads the `.rodata` because `allocTransforms__11N64Skeleton` is parsed first.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx` | world matrices from `root`, one `Mtx` per node | `n64_render_context` | NON_MATCHING tier 2 | |
-| `buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf` | same, root applied after scaling each node's translation | `n64_render_context` | NON_MATCHING tier 2 | |
+| `buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx` | world matrices from `root`, one `Mtx` per node | `n64_render_context` | matching | |
+| `buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf` | same, root applied after scaling each node's translation | `n64_render_context` | matching | |
 | `N64Skeleton_SetHeapId` | set the heap id | `pak_note_name` | matching | |
 | `indexOf__11N64SkeletonP12GolTransform` | `vfunc8`: index of a node | vtable | matching | |
 | `func_80037C4C` | `vfunc12`: empty | vtable | matching | |
 | `getNodeMatrix__11N64SkeletonlPf` | `vfunc11`: a node's world matrix as 4×3 | vtable | matching | |
-| `pose__11N64SkeletonP5Mat4f` | `vfunc10`: world matrices from a 4×4 root | vtable | NON_MATCHING tier 2 | |
+| `pose__11N64SkeletonP5Mat4f` | `vfunc10`: world matrices from a 4×4 root | vtable | matching | |
 | `poseAffine__11N64SkeletonPf` | `vfunc9`: 4×3 root (identity if NULL) → `vfunc10` | vtable | matching | |
 | `getTransform__11N64Skeletonl` | `vfunc7`: node by index | vtable | matching | |
-| `allocTransforms__11N64Skeleton` | `vfunc4`: allocate the nodes | vtable | NON_MATCHING tier 1 (literal order) | |
+| `allocTransforms__11N64Skeleton` | `vfunc4`: allocate the nodes | vtable | matching | |
 | `clear__11N64Skeleton` | `vfunc3`: free the nodes, then the base's `vfunc3` | vtable | matching | |
-| `_._11N64Skeleton` | destructor (the key function) | vtable | matching (`#pragma interface` in the header keeps the vtable an `INCLUDE_RODATA`) | |
+| `_._11N64Skeleton` | destructor (the key function) | vtable | matching | |
 | `__11N64Skeleton` | constructor | `n64_platform`, `n64_scene` | matching | |
 | `getNodes__11N64Skeleton` | the node array | | matching | |
 
 ## Open questions
-- Pass 3: `GolTransform`'s matrices are `Mat4f local` (0x10) and `Mat4f world` (0x50); the
-  inner loops of `buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx` now index `node + i*16 + j*8 + 0x50` as the ROM does. What is
-  left: the ROM keeps `&node->local`/`&node->world` as induction pointers and loads the parent
-  straight into the argument register (`bnez` to the `+0x50` arm, the root arm behind a `j`).
+- Pass 13: the two callers of the parent test are one inline helper with a call in each arm, cross-jumped; `buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx`
+  counts 92 RTL instructions only with its getters (`getNodes__11N64Skeleton`, the parent), which puts it over the limit for three
+  arguments, as the ROM has it.
 - Is `GolSkeletonBase` the same class as `GolTiledSurfaceSet` (`gol_render_device.h`, the entries of
   `GolRenderDevice`'s resource lists)? Both are a `GolNameTable` with words at 0xC/0x10.
 

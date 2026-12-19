@@ -1029,3 +1029,4 @@ pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
 pad/main_80074084,pad,,,split,linker padding after n64_platform's .data
 pad/main_800AE128,pad,,,split,linker padding after n64_render_context's .bss
 pad/main_80003128,pad,,,split,linker padding after n64_render_context's .rodata
+pad/main_80072C74,pad,,,split,linker padding after n64_skeleton's .data
