@@ -45,6 +45,48 @@
 #include "ids/tokens/scb.h"
 #include "ids/tokens/obb.h"
 
+// The squared distance between two points.
+static inline f32 vec3_distSq(Vec3f* a, Vec3f* b) {
+    f32 dx = a->x - b->x;
+    f32 dy = a->y - b->y;
+    f32 dz = a->z - b->z;
+    return dx * dx + dy * dy + dz * dz;
+}
+
+static inline ObjectNameTable* itemNames() {
+    return gObjectNameTable;
+}
+
+static inline GameSubContext* subContext() {
+    return gGameSubContext;
+}
+
+// The camera node's forward and up vectors.
+static inline void getForwardUp(N64Camera* camera, Vec3f* fwd, Vec3f* up) {
+    camera->node->getForwardUp((f32*)fwd, (f32*)up);
+}
+
+static inline void setForwardUp(N64Camera* camera, Vec3f* fwd, Vec3f* up) {
+    camera->node->setForwardUp((f32*)fwd, (f32*)up);
+}
+
+static inline void expectCloseBrace(GolFileParser* parser) {
+    parser->expectToken(TOKEN_CLOSE_BRACE);
+}
+
+static inline s32 levelOf(GameSubContext* sub) {
+    return sub->levelIndex;
+}
+
+// A level's name without its extension.
+static inline void levelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+static inline N64Camera* screenCamera() {
+    return gCameraRig->unkC;
+}
+
 // The render device (N64App::unk78).
 static inline GolRenderDevice* renderDevice() {
     return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
@@ -56,56 +98,85 @@ static inline f32 mapAngle(GameSubContext* sub) {
 }
 
 // The houses' offset on the map screen (RouteMap 0x648, 0x64C).
-static inline f32* mapOffset(RouteMap* map) {
-    return (f32*)&map->pad647[1];
-}
+#define MAP_OFFSET(map) ((Vec2f*)&(map)->pad647[1])
 
-// The house slots of the current level's progress record.
-static inline LevelSlotFlags_Slot* houseSlots() {
+// The current level's progress record.
+static inline LevelRecord* levelRecord() {
     char name[8];
     Name8_Copy(name, gGameSubContext->unk17C);
-    return gGameSubContext->unk98[gLevelTable->findIndex(name)].slots.slots;
+    return &gGameSubContext->unk98[gLevelTable->findIndex(name)];
 }
 
+// An unused "NULL" of a header's inline function.
 INCLUDE_RODATA("src/seg2/route_map", D_800B6990);
 
-#ifdef NON_MATCHING
+RouteMap::RouteMap() {
+    gRouteMap = this;
+    unk54 = 1;
+    unk58 = 1;
+    unk4C = 1;
+    unk50 = 1;
+    unk4 = NULL;
+    unk8 = NULL;
+    playerMarkX = 0.0f;
+    playerMarkY = 0.0f;
+    playerMarkZ = 0.0f;
+    unk3C = NULL;
+    unk44 = 0;
+    unk48 = 0;
+    nearest = -1;
+}
+
+RouteMap::~RouteMap() {
+    gRouteMap = NULL;
+}
+
+// The level's placement in the sub-context: the map camera's eye, the houses' place, the map screen's eye.
+static inline Vec3f* mapEye(GameSubContext* sub) {
+    return (Vec3f*)&sub->unk18C;
+}
+
+static inline Vec3f* mapPlace(GameSubContext* sub) {
+    return (Vec3f*)&sub->unk1A4;
+}
+
+static inline Vec3f* screenEye(GameSubContext* sub) {
+    return (Vec3f*)sub->pad198;
+}
+
 // The houses' states from the level's progress record (slot flag 30): with `start`, into unk70
 // and shown, then the route's subscriber counts; else into unkE8 and shown.
-void RouteMap::loadHouseStates(s32 start) {  // differs: register allocation of the two loops
-    LevelSlotFlags_Slot* slots = houseSlots();
+void RouteMap::loadHouseStates(s32 start) {
+    char name[8];
+    Name8_Copy(name, gGameSubContext->unk17C);
+    LevelRecord* rec = &gGameSubContext->unk98[gLevelTable->findIndex(name)];
     s32 n = count;
     s32 i;
-    s32 v;
+    LevelSlotFlags_Slot* slots;
     if (start) {
-        for (i = 0; i < n; i++) {
-            v = slots[i].unkBit30;
-            unk70[i] = v;
-            shown[i] = v;
+        slots = rec->slots.slots;
+        s32 k;
+        for (k = 0; k < n; k++) {
+            shown[k] = unk70[k] = slots[k].unkBit30;
         }
         Route* route = gRoute;
         route->updateStats();
         Route* r = gRoute;
         shownCount = route->subscribers;
         r->updateStats();
+        unk644 = r->deliveredSubs;
         unk645 = 0;
         unk646 = 0;
-        unk644 = r->deliveredSubs;
         return;
     }
+    slots = rec->slots.slots;
     for (i = 0; i < n; i++) {
-        v = slots[i].unkBit30;
-        unkE8[i] = v;
-        shown[i] = v;
+        shown[i] = unkE8[i] = slots[i].unkBit30;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", loadHouseStates__8RouteMapl);
-#endif
 
-#ifdef NON_MATCHING
 // Draws the map model (unk8) with the map camera, turned by the map's angle about its up axis.
-void RouteMap::drawMap() {  // differs: matches; parked with its 1.0f literal, which lies in the D_800B6990 stub
+void RouteMap::drawMap() {
     Vec3f axis;
     Vec3f dir;
     Vec3f rotated;
@@ -122,25 +193,16 @@ void RouteMap::drawMap() {  // differs: matches; parked with its 1.0f literal, w
     renderDevice()->drawModel(obj->obj->entity);
     obj->obj->entity->setOrientation(&dir, &up);
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawMap__8RouteMap);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", sMapCameraUp);
-
-#ifdef NON_MATCHING
 // Points the screen camera straight down at the map (GameSubContext 0x18C), far clip 3000.
-void setMapCamera(void) {  // differs: the two globals load in swapped registers
+void setMapCamera(void) {
     Vec3f eye;
     Vec3f target;
-    Vec3f up;
-    GolRenderDevice* device;
-    N64Camera* camera;
-    camera = gCameraRig->unkC;
-    device = renderDevice();
+    GolRenderDevice* device = renderDevice();
+    N64Camera* camera = screenCamera();
     memset(&target, 0, sizeof(target));
-    up = sMapCameraUp;
-    eye = *(Vec3f*)&gGameSubContext->unk18C;
+    Vec3f up = { 1.0f, 0.0f, 0.0f };
+    eye = *mapEye(subContext());
     target.x = eye.x;
     target.y = eye.y;
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
@@ -149,15 +211,21 @@ void setMapCamera(void) {  // differs: the two globals load in swapped registers
     device->setCamera(camera);
     device->applyCamera();
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", setMapCamera);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", sMapCameraEye);
+// Points the screen camera at the map model from its fixed place, far clip 3000.
+static inline void aimScreenCamera() {
+    Vec3f eye = { 500.0f, -600.0f, 2300.0f };
+    Vec3f target = { 500.0f, -600.0f, 0.0f };
+    Vec3f up = { 1.0f, 0.0f, 0.0f };
+    GolRenderDevice* device = renderDevice();
+    N64Camera* camera = gCameraRig->unkC;
+    camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
+    camera->farClip = 3000.0f;
+    camera->flags |= 2;
+    device->setCamera(camera);
+    device->applyCamera();
+}
 
-INCLUDE_RODATA("src/seg2/route_map", sMapCameraTarget);
-
-#ifdef NON_MATCHING
 // Whether a house still waits for its paper: a subscriber not delivered to and not hit.
 static inline s32 isWaiting(House* h) {
     s32 r = FALSE;
@@ -174,7 +242,7 @@ static inline s32 isWaiting(House* h) {
 }
 
 // The nearest house to `pos` that still waits for its paper (map->nearest, -1 if none).
-void updateNearest(RouteMap* map, Vec3f* pos) {  // differs: loop layout and registers, one instruction short
+void updateNearest(RouteMap* map, Vec3f* pos) {
     s32 i = 0;
     u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
     if (n == 0) {
@@ -186,10 +254,7 @@ void updateNearest(RouteMap* map, Vec3f* pos) {  // differs: loop layout and reg
     House* h = route->getHouse(0);
     for (s32 k = 0; k < (s32)n; k++) {
         if (isWaiting(h)) {
-            f32 dx = pos->x - map->houses[i].x;
-            f32 dy = pos->y - map->houses[i].y;
-            f32 dz = pos->z - map->houses[i].z;
-            f32 d = dx * dx + dy * dy + dz * dz;
+            f32 d = vec3_distSq(pos, &map->houses[i]);
             if (d < best && isWaiting(h)) {
                 best = d;
                 map->nearest = i;
@@ -201,11 +266,7 @@ void updateNearest(RouteMap* map, Vec3f* pos) {  // differs: loop layout and reg
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", updateNearest);
-#endif
 
-#ifdef NON_MATCHING
 // The heading of a vector in the xy plane (atan of y/x, by quadrant).
 static inline f32 heading(f32 x, f32 y) {
     if (x == 0.0f) {
@@ -222,7 +283,8 @@ static inline f32 heading(f32 x, f32 y) {
 
 // Draws the "RRAR" arrow at the screen's corner, pointing from the player to the nearest house
 // relative to the camera's heading.
-void drawArrow(RouteMap* map, GolRenderDevice* device) {  // differs: frame layout and scheduling, 3 instructions short
+void drawArrow(RouteMap* map, GolRenderDevice* device) {
+    Vec3f axis;
     Vec3f dir;
     Vec3f up;
     Vec3f pos;
@@ -230,33 +292,30 @@ void drawArrow(RouteMap* map, GolRenderDevice* device) {  // differs: frame layo
     Vec3f axes;
     Vec3f rotated;
     Vec3f axisUp;
-    Vec3f corner;
     gPlayer->getOrientation(&dir, &up);
     pos = gPlayer->pos;
-    if (dir.x != 0.0f) {
-        f32 x = dir.x;
-        if (!(x > 0.0f)) {
-            x = -x;
-        }
-        atanf(dir.y / x);
-    }
+    heading(dir.x, dir.y); // the player's; not used
     gCameraRig->unk8->node->getForward((f32*)&dir);
-    f32 camHeading = heading(dir.x, dir.y);
+    f32 angle = heading(dir.x, dir.y);
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;
     if (map->nearest != -1) {
         target.x = map->houses[map->nearest].x;
-        dir.x = target.x - pos.x;
         target.y = map->houses[map->nearest].y;
-        dir.y = target.y - pos.y;
         target.z = map->houses[map->nearest].z;
+        dir.x = target.x - pos.x;
+        dir.y = target.y - pos.y;
         dir.z = target.z - pos.z;
         f32 houseHeading = heading(dir.x, dir.y);
+        angle = angle - houseHeading - 1.5707964f;
+        axis.x = 0.0f;
+        axis.y = 0.0f;
+        axis.z = 1.0f;
         GameObject* arrow = gObjectNameTable->find("RRAR");
-        corner = D_800B69D0;
+        Vec3f corner = { -10.0f, -8.0f, 0.0f };
         arrow->obj->obj->entity->getAxes(&axes, &axisUp);
-        vec3_rotate_axis_angle(&axes, &rotated, &axisUp, (camHeading - houseHeading) - 1.5707964f);
+        vec3_rotate_axis_angle(&axes, &rotated, &axisUp, angle);
         f32 scale = arrow->getScale();
         arrow->appear();
         arrow->moveTo(&corner, 1);
@@ -268,90 +327,54 @@ void drawArrow(RouteMap* map, GolRenderDevice* device) {  // differs: frame layo
         arrow->disappear();
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawArrow);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B69D0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69DC);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69E0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69E4);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69E8);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69EC);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69F0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69F4);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69F8);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B69FC);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6A00);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6A04);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6A08);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6A0C);
-
-#ifdef NON_MATCHING
 // Draws each house's marker on the mini map as a quad of two screen triangles: grey for a house
 // not on the route (bonus levels), green for a subscriber still waiting, blue for one served;
 // subscribers and served houses only while GameSubContext 0x5E4 / 0x5E8 allow.
-void drawMarkers(RouteMap* map, s32 running) {  // differs: frame layout; 15 instructions short; drawScreenTriangle passes a fifth argument (0) in the ROM
+void drawMarkers(RouteMap* map, s32 running) {
     Vec3f screen;
+    Vec2f st;
     ScreenVertex v[4];
-    ColorRGBA grey;
-    ColorRGBA green;
-    ColorRGBA blue;
-    Vec3f offset;
-    Vec3f world;
-    Vec3f axis;
-    Vec3f up;
     House* house = NULL;
-    blue = D_800B6A00;
-    green = D_800B6A04;
-    grey = D_800B6A08;
+    s32 debug = FALSE; // marks the houses with an "x"
+    ColorRGBA blue = { 0, 0, 0xFF, 0xFF };
+    ColorRGBA green = { 0, 0xFF, 0, 0xFF };
+    ColorRGBA grey = { 0x5A, 0x5A, 0x5A, 0xFF };
+    Vec3f offset;
+    s32 onRoute;
+    Route* route;
+    TextRenderer* text;
     GolRenderDevice* device = renderDevice();
-    TextRenderer* text = gTextRenderer;
-    s32 onRoute = TRUE;
+    text = gTextRenderer;
+    onRoute = TRUE;
     gTextRenderer->unkC = 1;
     GameSubContext* sub = gGameSubContext;
     text->scale = 0.6f;
     s32 kind = gLevelTable->levels[sub->levelIndex]->kind;
-    Route* route = gRoute;
+    route = gRoute;
     if (kind == 2 || kind == 4 || sub->levelIndex == 0x18) {
         onRoute = FALSE;
     }
-    for (s32 k = 0; k < 4; k++) {
-        v[k].s = 0.0f;
-        v[k].t = 0.0f;
-    }
-    world = sMapCameraEye;
-    axis = sMapCameraTarget;
-    up = sMapCameraUp;
-    N64Camera* camera = gCameraRig->unkC;
-    GolRenderDevice* dev = renderDevice();
-    camera->lookAt((f32*)&world, (f32*)&axis, (f32*)&up);
-    camera->farClip = 3000.0f;
-    camera->flags |= 2;
-    dev->setCamera(camera);
-    dev->applyCamera();
+    st.x = 0.0f;
+    st.y = 0.0f;
+    *(Vec2f*)&v[0].s = st;
+    *(Vec2f*)&v[1].s = st;
+    *(Vec2f*)&v[2].s = st;
+    *(Vec2f*)&v[3].s = st;
+    aimScreenCamera();
     offset = *(Vec3f*)&sub->unk1A4;
     for (s32 i = 0; i < map->count; i++) {
+        Vec3f world;
+        Vec3f axis;
         memset(&world, 0, sizeof(world));
         s32 show = TRUE;
         if (onRoute) {
             house = route->getHouse(i);
         }
         N64Camera* cam = gCameraRig->unkC;
-        screen = map->houses[i];
+        screen.x = map->houses[i].x;
+        screen.y = map->houses[i].y;
+        screen.z = map->houses[i].z;
         axis.x = 0.0f;
         axis.y = 0.0f;
         axis.z = 1.0f;
@@ -372,7 +395,7 @@ void drawMarkers(RouteMap* map, s32 running) {  // differs: frame layout; 15 ins
         v[3].x = screen.x + (f32)map->unk24 * 0.5f;
         v[3].y = screen.y + (f32)map->unk28 * 0.5f;
         v[3].z = 1.0f;
-        ColorRGBA* color;
+        ColorRGBA* color = &grey;
         s32 blink = FALSE;
         if (onRoute) {
             if (house->subscriber != 0) {
@@ -387,7 +410,6 @@ void drawMarkers(RouteMap* map, s32 running) {  // differs: frame layout; 15 ins
                     color = &green;
                 }
             } else {
-                color = &grey;
                 show = sub->unk5E4;
             }
         } else {
@@ -398,11 +420,14 @@ void drawMarkers(RouteMap* map, s32 running) {  // differs: frame layout; 15 ins
         v[2].color = *color;
         v[3].color = *color;
         if ((onRoute || map->shown[i] != 0) && show) {
-            s32 debug = FALSE;
             if (!blink || map->unk40 != 0) {
-                device->drawScreenTriangle(&v[0], &v[1], &v[2], NULL);
-                device->drawScreenTriangle(&v[1], &v[3], &v[2], NULL);
-                debug = FALSE;
+                // Two nested macros in the original: their loops decide which variables get registers.
+                do {
+                    do {
+                        device->drawScreenTriangle(&v[0], &v[1], &v[2], NULL);
+                        device->drawScreenTriangle(&v[1], &v[3], &v[2], NULL);
+                    } while (0);
+                } while (0);
             }
             if (debug) {
                 map->toMapFrame(&screen, &screen);
@@ -412,31 +437,20 @@ void drawMarkers(RouteMap* map, s32 running) {  // differs: frame layout; 15 ins
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawMarkers);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6A30);
-
-#ifdef NON_MATCHING
 // Draws "TEXT" over the map screen, then again for each damaged subscriber.
-void drawMarkerText(RouteMap* map) {  // differs: the route and the sub-context load into swapped saved registers
+void drawMarkerText(RouteMap* map) {
     Vec3f screen;
-    Vec3f eye;
-    Vec3f target;
-    Vec3f up;
+    memset(&screen, 0, sizeof(screen));
+    Vec3f eye = { 500.0f, -600.0f, 2300.0f };
+    Vec3f target = { 500.0f, -600.0f, 0.0f };
+    Vec3f up = { 1.0f, 0.0f, 0.0f };
     Vec3f offset;
     Vec3f world;
-    memset(&screen, 0, sizeof(screen));
-    eye = sMapCameraEye;
-    target = sMapCameraTarget;
-    up = sMapCameraUp;
-    TextRenderer* text = gTextRenderer;
-    Route* route;
-    GameSubContext* sub;
-    sub = gGameSubContext;
     N64Camera* camera = gCameraRig->unkC;
-    route = gRoute;
+    TextRenderer* text = gTextRenderer;
+    Route* route = gRoute;
+    GameSubContext* sub = gGameSubContext;
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
     camera->farClip = 3000.0f;
     camera->flags |= 2;
@@ -464,57 +478,50 @@ void drawMarkerText(RouteMap* map) {  // differs: the route and the sub-context 
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawMarkerText);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6A44);
-
-#ifdef NON_MATCHING
 // Draws the mini map: the map model with the screen camera, the player's arrow (a screen triangle
 // turned by the player's heading, a quarter turn more in levels 0x15 and 0x16) and, in levels
 // with a route or bonus houses, the markers.
-void drawMiniMap(RouteMap* map) {  // differs: frame layout; 15 instructions short
+void drawMiniMap(RouteMap* map) {
     Vec3f screen;
-    ColorRGBA blue;
-    ColorRGBA white;
-    f32 st[2];
-    ScreenVertex v[3];
+    ColorRGBA blue = { 0, 0, 0xFF, 0xFF };
+    ColorRGBA white = { 0xFF, 0xFF, 0xFF, 0xFF };
+    Vec2f st;
+    ScreenVertex v[4];
     Vec3f dir;
     Vec3f up;
     Vec3f pos;
     Vec3f axis;
     Vec3f offset;
-    blue = D_800B6A00;
-    white = D_800B6A44;
-    memset(st, 0, sizeof(st));
+    memset(&st, 0, sizeof(st));
     memset(&offset, 0, sizeof(offset));
-    GameSubContext* sub = gGameSubContext;
-    Player* player = gPlayer;
     GolRenderDevice* device = renderDevice();
     N64Camera* camera = gCameraRig->unkC;
+    GameSubContext* sub = gGameSubContext;
+    Player* player = gPlayer;
     WorldObject* obj = map->unk4->obj;
-    setScreenCamera();
+    setScreenCamera(map);
     renderDevice()->drawModel(obj->obj->entity);
-    for (s32 k = 0; k < 3; k++) {
-        v[k].s = st[0];
-        v[k].t = st[1];
-    }
+    *(Vec2f*)&v[0].s = st;
+    *(Vec2f*)&v[1].s = st;
+    *(Vec2f*)&v[2].s = st;
+    *(Vec2f*)&v[3].s = st;
     player->getOrientation(&dir, &up);
     pos = player->pos;
     axis.x = 0.0f;
     axis.y = 0.0f;
     axis.z = 1.0f;
+    f32 turn = mapAngle(sub);
     offset = *(Vec3f*)&sub->unk1A4;
     pos.x += offset.x;
     pos.y += offset.y;
-    vec3_rotate_axis_angle(&pos, &pos, &axis, mapAngle(sub));
+    vec3_rotate_axis_angle(&pos, &pos, &axis, turn);
     camera->worldToScreen((f32*)&pos, (f32*)&screen);
-    map->func_800E38A8();
+    map->func_800E38A8(&screen, &screen);
     v[0].color = white;
     v[1].color = white;
     v[2].color = white;
-    v[0].color = blue;
+    v[3].color = blue;
     v[0].x = -map->unk1C;
     v[0].y = map->unk20;
     v[0].z = 0.0f;
@@ -525,10 +532,7 @@ void drawMiniMap(RouteMap* map) {  // differs: frame layout; 15 instructions sho
     v[2].y = map->unk20;
     v[2].z = 0.0f;
     f32 angle = heading(dir.x, dir.y);
-    s32 turned = FALSE;
-    if (sub->levelIndex == 0x15 || sub->levelIndex == 0x16) {
-        turned = TRUE;
-    }
+    s32 turned = levelOf(sub) == 0x15 || levelOf(sub) == 0x16;
     if (turned) {
         angle -= 1.5707964f;
     }
@@ -542,17 +546,14 @@ void drawMiniMap(RouteMap* map) {  // differs: frame layout; 15 instructions sho
     v[0].y += screen.y;
     v[1].x += screen.x;
     v[1].y += screen.y;
-    v[2].y += screen.y;
     v[2].x += screen.x;
+    v[2].y += screen.y;
     device->drawScreenTriangle(&v[0], &v[1], &v[2], NULL);
     s32 kind = gLevelTable->levels[sub->levelIndex]->kind;
-    if (kind == 2 || kind == 0 || kind == 4 || sub->levelIndex == 0x18) {
+    if (kind == 2 || kind == 4 || kind == 0 || sub->levelIndex == 0x18) {
         drawMarkers(map, gRoundClock->running);
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawMiniMap);
-#endif
 
 // Draws the map's legend: the "SBNO", "SBHP", "SBAN" and "PAPR" icons with "NON SUBSCRIBER",
 // "HAPPY", "ANGRY" and "DELIVERED".
@@ -596,10 +597,9 @@ void drawLegend(void) {
     text->unkC = 1;
 }
 
-#ifdef NON_MATCHING
 // Draws the houses on the map screen ("SBHP" shown, "SBNO" not; shown ones blink while unk44 or
 // unk48 is set), then the player's icon.
-void drawHouses(RouteMap* map) {  // differs: frame layout and scheduling, 3 instructions longer
+void drawHouses(RouteMap* map) {
     Vec3f screen;
     Vec3f eye;
     Vec3f axis;
@@ -626,8 +626,8 @@ void drawHouses(RouteMap* map) {  // differs: frame layout and scheduling, 3 ins
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
     camera->farClip = 3000.0f;
     camera->flags |= 2;
-    camera->node->getForwardUp((f32*)&fwd, (f32*)&fup);
-    camera->node->setForwardUp((f32*)&fwd, (f32*)&fup);
+    getForwardUp(camera, &fwd, &fup);
+    setForwardUp(camera, &fwd, &fup);
     camera->flags |= 1;
     eye2 = *(Vec3f*)sub->pad198;
     LevelTable* table = gLevelTable;
@@ -637,9 +637,14 @@ void drawHouses(RouteMap* map) {  // differs: frame layout and scheduling, 3 ins
     }
     gUiManager->getHouseCount(sub->unk17C);
     for (s32 i = 0; i < n; i++) {
-        GameObject* icon = names->find(map->shown[i] ? "SBHP" : "SBNO");
-        world.x = map->houses[i].x + mapOffset(map)[0];
-        world.y = map->houses[i].y + mapOffset(map)[1];
+        GameObject* icon;
+        if (map->shown[i]) {
+            icon = names->find("SBHP");
+        } else {
+            icon = names->find("SBNO");
+        }
+        world.x = map->houses[i].x + MAP_OFFSET(map)->x;
+        world.y = map->houses[i].y + MAP_OFFSET(map)->y;
         world.z = map->houses[i].z;
         camera->update();
         camera->worldToScreen((f32*)&world, (f32*)&screen);
@@ -667,31 +672,30 @@ void drawHouses(RouteMap* map) {  // differs: frame layout and scheduling, 3 ins
     }
     drawPlayerIcon(map, table, camera);
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawHouses);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6AD8);
-
-#ifdef NON_MATCHING
 // Draws the player's face ("BFAC" boy, "GFAC" girl) on the map screen while unk58 blinks on,
 // except in kind-7 levels.
-void drawPlayerIcon(RouteMap* map, LevelTable* table, N64Camera* camera) {  // differs: frame layout and scheduling, 2 instructions short
+void drawPlayerIcon(RouteMap* map, LevelTable* table, N64Camera* camera) {
     Vec3f screen;
     Vec3f world;
-    Vec3f axis;
-    Vec3f eye;
     GameSubContext* sub = gGameSubContext;
     if (table->levels[sub->levelIndex]->kind != 7) {
-        world.x = map->playerMarkX + mapOffset(map)[0];
-        world.y = map->playerMarkY + mapOffset(map)[1];
+        world.x = map->playerMarkX + MAP_OFFSET(map)->x;
+        world.y = map->playerMarkY + MAP_OFFSET(map)->y;
         world.z = map->playerMarkZ;
         camera->worldToScreen((f32*)&world, (f32*)&screen);
         map->toMapFrame(&screen, &screen);
-        axis = D_800B6AD8;
-        eye = *(Vec3f*)sub->pad198;
-        vec3_rotate_axis_angle(&screen, &screen, &axis, mapAngle(gGameSubContext));
-        GameObject* face = gObjectNameTable->find(gGameSettings->unk18 == 0 ? "BFAC" : "GFAC");
+        Vec3f axis = { 0.0f, 0.0f, 1.0f };
+        f32 angle = mapAngle(gGameSubContext);
+        Vec3f eye = *(Vec3f*)sub->pad198;
+        vec3_rotate_axis_angle(&screen, &screen, &axis, angle);
+        GameObject* face;
+        ObjectNameTable* names = itemNames();
+        if (gGameSettings->unk18 == 0) {
+            face = names->find("BFAC");
+        } else {
+            face = names->find("GFAC");
+        }
         if (map->unk58 != 0) {
             screen.z += 1.375f;
             face->appear();
@@ -701,14 +705,129 @@ void drawPlayerIcon(RouteMap* map, LevelTable* table, N64Camera* camera) {  // d
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", drawPlayerIcon);
-#endif
 
-#ifdef NON_MATCHING
+// unkE8: each house's subscriber flag (slot flag 30) from the level's progress record.
+void RouteMap::loadSubscriberStates() {
+    LevelRecord* rec = levelRecord();
+    u8 n = count;
+    LevelSlotFlags_Slot* slots = rec->slots.slots;
+    for (s32 i = 0; i < n; i++) {
+        unkE8[i] = slots[i].unkBit30;
+    }
+}
+
+// Draws the map's model (unk4) with the screen camera.
+void drawMapModel(RouteMap* map) {
+    WorldObject* obj = map->unk4->obj;
+    setScreenCamera(map);
+    GolRenderDevice* device = renderDevice();
+    GolModelEntity* e = obj->obj->entity;
+    device->drawModel(e);
+}
+
+// Points the screen camera at the map model from its fixed place, far clip 3000.
+void setScreenCamera(RouteMap* map) {
+    aimScreenCamera();
+}
+
+// Gives the render device the screen camera back.
+void resetCamera(void) {
+    GolRenderDevice* device = renderDevice();
+    device->setCamera(gCameraRig->unkC);
+    device->applyCamera();
+}
+
+void RouteMap::drawModel() {
+    unk8->render();
+}
+
+// Collects the game objects that mark houses (flag bit 5 and variable 0x41).
+void RouteMap::collectMarkers(s32 arg) {
+    GameObjectManager* mgr = gGameObjectManager;
+    s32 n = 0;
+    markerCount = 0;
+    for (s32 i = 0; i < (s32)mgr->getCount(); i++) {
+        GameObject* obj = mgr->getItem(i);
+        if (((u32)obj->flags >> 5) & 1) {
+            if (((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS)) {
+                markers[n] = (ScriptedObject*)obj;
+                n++;
+            }
+        }
+    }
+    markerCount = n;
+    count = markerCount;
+}
+
+// The shown house nearest `pos`.
+void RouteMap::findNearestShown(Vec3f* pos) {
+    s32 r = -1;
+    nearest = r;
+    if (markerCount != 0) {
+        f32 best = 1000000.0f;
+        for (s32 i = 0; i < markerCount; i++) {
+            r = markers[i]->getVar(OBB_VAR_BONUS);
+            if ((s8)r != 0) {
+                f32 d = vec3_distSq(pos, &houses[i]);
+                if (d < best) {
+                    best = d;
+                    nearest = i;
+                }
+            }
+        }
+    }
+}
+
+// The nearest house's position (zero if none) and index.
+s32 RouteMap::getNearestHouse(Vec3f* out) {
+    if (nearest != -1) {
+        out->x = houses[nearest].x;
+        out->y = houses[nearest].y;
+        out->z = houses[nearest].z;
+    } else {
+        out->z = 0.0f;
+        out->y = 0.0f;
+        out->x = 0.0f;
+    }
+    return nearest;
+}
+
+// Draws the arrow to the nearest house.
+void drawPointer(RouteMap* map) {
+    drawArrow(map, renderDevice());
+}
+
+// Draws the map, the player's place on it and the houses.
+void RouteMap::drawScreen() {
+    Vec3f screen;
+    drawMap();
+    gCameraRig->unkC->worldToScreen(&playerMarkX, (f32*)&screen);
+    toMapFrame(&screen, &screen);
+    gUiManager->setHudCamera();
+    drawHouses(this);
+    gUiManager->setHudCamera();
+}
+
+// A point of the map screen (relative to the origin) in the map's frame.
+void RouteMap::toMapFrame(Vec3f* in, Vec3f* out) {
+    out->x = (in->x - (f32)originX) / (f32)originX;
+    out->y = -((in->y - (f32)originY) / (f32)originY);
+    out->x *= 16.0f;
+    out->y *= 12.0f;
+    out->z = 0.0f;
+    out->x *= 0.64f;
+    out->y *= 0.66f;
+}
+
+void RouteMap::func_800E38A8(Vec3f* in, Vec3f* out) {
+}
+
+void RouteMap_Release(RouteMap* map) {
+}
+
 // Clears the map for a level: the houses and their states, the markers, the screen layout
 // (origin at the screen's centre; marker sizes by the screen width).
-void RouteMap_Init(RouteMap* map) {  // differs: 4 instructions short: the house loop and the layout stores are scheduled differently
+void RouteMap_Init(RouteMap* map) {
     s32 i;
     *(s32*)map->pad0 = 0;
     map->unk68 = 0;
@@ -736,7 +855,6 @@ void RouteMap_Init(RouteMap* map) {  // differs: 4 instructions short: the house
     map->unk646 = 0;
     map->unk2D = 0;
     map->originY = height >> 1;
-    u32 size;
     if (map->originX * 2 <= 320) {
         map->unkC = 40;
         map->unkE = 100;
@@ -746,92 +864,41 @@ void RouteMap_Init(RouteMap* map) {  // differs: 4 instructions short: the house
         map->unk16 = 200;
         map->unk18 = 7;
         map->unk1A = 20;
-        size = 3;
+        map->unk24 = 3;
+        map->unk28 = 3;
+        map->unk1C = 2.0f;
+        map->unk20 = 5.0f;
     } else {
+        map->unkC = 80;
         map->unkE = 200;
         map->unk10 = 220;
         map->unk12 = 320;
+        map->unk14 = 80;
         map->unk16 = 400;
         map->unk18 = 7;
         map->unk1A = 20;
-        size = 7;
-        map->unkC = 80;
-        map->unk14 = 80;
+        map->unk24 = 7;
+        map->unk28 = 7;
+        map->unk1C = 2.0f;
+        map->unk20 = 5.0f;
     }
-    map->unk24 = size;
-    map->unk28 = size;
-    map->unk1C = 2.0f;
-    map->unk20 = 5.0f;
-    mapOffset(map)[0] = 0.0f;
-    mapOffset(map)[1] = 0.0f;
+    MAP_OFFSET(map)->x = 0.0f;
+    MAP_OFFSET(map)->y = 0.0f;
     map->markerCount = 0;
     for (i = 49; i >= 0; i--) {
         map->markers[i] = NULL;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", RouteMap_Init);
-#endif
-
-#ifdef NON_MATCHING
-// The track directory of a level's map: bonus levels (the B in the second letter) use their
-// track's (STBASIC for SBZOO and any other).
-static inline const char* mapTrackName(char* name) {
-    if (strcmp(name, "STBASIC") == 0 || strcmp(name, "DTBASIC") == 0 || strcmp(name, "HTMADSCI") == 0 ||
-        strcmp(name, "STCONS") == 0 || strcmp(name, "TTBASIC") == 0 || strcmp(name, "WTRIVER") == 0 ||
-        strcmp(name, "STALIEN") == 0 || strcmp(name, "TTJUNK") == 0 || strcmp(name, "STZOO") == 0 ||
-        strcmp(name, "WTRIVER") == 0 || strcmp(name, "HTGRAVE") == 0 || strcmp(name, "DTISLAND") == 0 ||
-        strcmp(name, "SBBASIC") == 0 || strcmp(name, "STTUTOR") == 0 || strcmp(name, "WTPARK") == 0) {
-        return name;
-    }
-    if (strcmp(name, "DBBASIC") == 0) {
-        return "DTBASIC";
-    }
-    if (strcmp(name, "HBMADSCI") == 0) {
-        return "HTMADSCI";
-    }
-    if (strcmp(name, "SBCONS") == 0) {
-        return "STCONS";
-    }
-    if (strcmp(name, "TBBASIC") == 0) {
-        return "TTBASIC";
-    }
-    if (strcmp(name, "WBPARK") == 0) {
-        return "WTPARK";
-    }
-    if (strcmp(name, "SBALIEN") == 0) {
-        return "STALIEN";
-    }
-    if (strcmp(name, "TBJUNK") == 0) {
-        return "TTJUNK";
-    }
-    if (strcmp(name, "SBZOO") == 0) {
-        return "STBASIC";
-    }
-    if (strcmp(name, "WBRIVER") == 0) {
-        return "WTRIVER";
-    }
-    if (strcmp(name, "HBGRAVE") == 0) {
-        return "HTGRAVE";
-    }
-    if (strcmp(name, "DBISLAND") == 0) {
-        return "DTISLAND";
-    }
-    if (strcmp(name, "WBPARK") == 0) {
-        return "WTPARK";
-    }
-    return "STBASIC";
-}
 
 // Makes the level map object ("igmap", kind 8) from the level's track directory
 // (`GAMEDATA\TRACKS\<track>`), hidden, never culled.
-void RouteMap::loadLevelMap() {  // differs: the name tests are laid out differently, 12 instructions short
+void RouteMap::loadLevelMap() {
     char name[8];
     char base[8];
     char level[0x10];
     char dir[0x50];
     char objName[0x20];
-    Name8_ToBaseName(base, gLevelTable->levels[gGameSubContext->levelIndex]->name);
+    levelName(gLevelTable->levels[gGameSubContext->levelIndex], base);
     Name8_ToString(level, base);
     ObjectDesc* desc = gObjectDescDb->add();
     Name8_Copy(name, "igmap");
@@ -843,7 +910,39 @@ void RouteMap::loadLevelMap() {  // differs: the name tests are laid out differe
     desc->passThrough = 1;
     char* upper = strupr(level);
     strcpy(dir, "GAMEDATA\\TRACKS\\");
-    strcat(dir, mapTrackName(upper));
+    if (strcmp(upper, "STBASIC") == 0 || strcmp(upper, "DTBASIC") == 0 || strcmp(upper, "HTMADSCI") == 0 ||
+        strcmp(upper, "STCONS") == 0 || strcmp(upper, "TTBASIC") == 0 || strcmp(upper, "WTRIVER") == 0 ||
+        strcmp(upper, "STALIEN") == 0 || strcmp(upper, "TTJUNK") == 0 || strcmp(upper, "STZOO") == 0 ||
+        strcmp(upper, "WTRIVER") == 0 || strcmp(upper, "HTGRAVE") == 0 || strcmp(upper, "DTISLAND") == 0 ||
+        strcmp(upper, "SBBASIC") == 0 || strcmp(upper, "STTUTOR") == 0 || strcmp(upper, "WTPARK") == 0) {
+        strcat(dir, level);
+    } else if (strcmp(upper, "DBBASIC") == 0) {
+        strcat(dir, "DTBASIC");
+    } else if (strcmp(upper, "HBMADSCI") == 0) {
+        strcat(dir, "HTMADSCI");
+    } else if (strcmp(upper, "SBCONS") == 0) {
+        strcat(dir, "STCONS");
+    } else if (strcmp(upper, "TBBASIC") == 0) {
+        strcat(dir, "TTBASIC");
+    } else if (strcmp(upper, "WBPARK") == 0) {
+        strcat(dir, "WTPARK");
+    } else if (strcmp(upper, "SBALIEN") == 0) {
+        strcat(dir, "STALIEN");
+    } else if (strcmp(upper, "TBJUNK") == 0) {
+        strcat(dir, "TTJUNK");
+    } else if (strcmp(upper, "SBZOO") == 0) {
+        strcat(dir, "STBASIC");
+    } else if (strcmp(upper, "WBRIVER") == 0) {
+        strcat(dir, "WTRIVER");
+    } else if (strcmp(upper, "HBGRAVE") == 0) {
+        strcat(dir, "HTGRAVE");
+    } else if (strcmp(upper, "DBISLAND") == 0) {
+        strcat(dir, "DTISLAND");
+    } else if (strcmp(upper, "WBPARK") == 0) {
+        strcat(dir, "WTPARK");
+    } else {
+        strcat(dir, "STBASIC");
+    }
     Name8_ToString(objName, name);
     GolStream::setCurrentDir(dir);
     unk4 = gGameObjectManager->makeObject(rec, 0);
@@ -851,117 +950,17 @@ void RouteMap::loadLevelMap() {  // differs: the name tests are laid out differe
     GolStream::setCurrentDir("GAMEDATA");
     unk4->obj->obj->entity->animRadius[0] = 1e37f;
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", loadLevelMap__8RouteMap);
-#endif
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B10);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B24);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B2C);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B34);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B40);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B48);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B50);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B58);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B60);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B68);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B70);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B78);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B84);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B8C);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B94);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6B9C);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BA4);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BB0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BB8);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BC0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BC8);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BD0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BD8);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BE0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BE8);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BF0);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6BFC);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C08);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C0C);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C14);
-
-#ifdef NON_MATCHING
-// The neighbourhood map's track directory: bonus levels use their track's.
-static inline void neighborhoodDir(char* dir, char* name) {
-    if (strcmp(name, "DTBASIC") == 0 || strcmp(name, "HTMADSCI") == 0 || strcmp(name, "TTBASIC") == 0 ||
-        strcmp(name, "STBASIC") == 0 || strcmp(name, "STCONS") == 0 || strcmp(name, "TTJUNK") == 0 ||
-        strcmp(name, "STZOO") == 0 || strcmp(name, "STALIEN") == 0 || strcmp(name, "WTRIVER") == 0 ||
-        strcmp(name, "HTGRAVE") == 0 || strcmp(name, "DTISLAND") == 0 || strcmp(name, "SBBASIC") == 0 ||
-        strcmp(name, "STTUTOR") == 0 || strcmp(name, "WTPARK") == 0) {
-        return;
-    }
-    if (strcmp(name, "DBBASIC") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\DTBASIC");
-    } else if (strcmp(name, "HBMADSCI") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\HTMADSCI");
-    } else if (strcmp(name, "TBBASIC") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\TTBASIC");
-    } else if (strcmp(name, "DBISLAND") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\DTISLAND");
-    } else if (strcmp(name, "SBBASIC") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\STBASIC");
-    } else if (strcmp(name, "SBCONS") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\STCONS");
-    } else if (strcmp(name, "TBJUNK") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\TTJUNK");
-    } else if (strcmp(name, "SBZOO") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\STBASIC");
-    } else if (strcmp(name, "SBALIEN") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\STALIEN");
-    } else if (strcmp(name, "WBRIVER") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\WTRIVER");
-    } else if (strcmp(name, "HBGRAVE") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\HTGRAVE");
-    } else if (strcmp(name, "WBPARK") == 0) {
-        strcpy(dir, "GAMEDATA\\TRACKS\\WTPARK");
-    }
-}
 
 // In a level of kind 0: makes the neighbourhood map object ("nhmap", kind 8) from the level's
 // track directory, hidden, never culled.
-void RouteMap::loadNeighborhoodMap() {  // differs: the path copies are larger (0x200 bytes more); string tests laid out differently
+void RouteMap::loadNeighborhoodMap() {
     char name[8];
     char base[8];
     char dir[0x50];
     char level[0x10];
     char objName[0x20];
     LevelInfo* info = gLevelTable->levels[gGameSubContext->levelIndex];
-    Name8_ToBaseName(base, info->name);
+    levelName(info, base);
     Name8_ToString(level, base);
     if (info->kind == 0) {
         ObjectDesc* desc = gObjectDescDb->add();
@@ -969,7 +968,42 @@ void RouteMap::loadNeighborhoodMap() {  // differs: the path copies are larger (
         strcpy(dir, "GAMEDATA\\TRACKS\\");
         strcat(dir, level);
         Name8_Copy(name, "nhmap");
-        neighborhoodDir(dir, strupr(level));
+        char* upper = strupr(level);
+        s32 known = strcmp(upper, "DTBASIC") == 0 || strcmp(upper, "HTMADSCI") == 0 || strcmp(upper, "TTBASIC") == 0 ||
+            strcmp(upper, "STBASIC") == 0 || strcmp(upper, "STCONS") == 0 || strcmp(upper, "TTJUNK") == 0 ||
+            strcmp(upper, "STZOO") == 0 || strcmp(upper, "STALIEN") == 0 || strcmp(upper, "WTRIVER") == 0 ||
+            strcmp(upper, "HTGRAVE") == 0 || strcmp(upper, "DTISLAND") == 0 || strcmp(upper, "SBBASIC") == 0 ||
+            strcmp(upper, "STTUTOR") == 0 || strcmp(upper, "WTPARK") == 0;
+        if (!known) {
+            Name8_Copy(name, "nhmap");
+            if (strcmp(upper, "DBBASIC") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\DTBASIC");
+            } else if (strcmp(upper, "HBMADSCI") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\HTMADSCI");
+            } else if (strcmp(upper, "TBBASIC") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\TTBASIC");
+            } else if (strcmp(upper, "DBISLAND") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\DTISLAND");
+            } else if (strcmp(upper, "SBBASIC") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\STBASIC");
+            } else if (strcmp(upper, "SBCONS") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\STCONS");
+            } else if (strcmp(upper, "TBJUNK") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\TTJUNK");
+            } else if (strcmp(upper, "SBZOO") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\STBASIC");
+            } else if (strcmp(upper, "SBALIEN") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\STALIEN");
+            } else if (strcmp(upper, "WBRIVER") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\WTRIVER");
+            } else if (strcmp(upper, "HBGRAVE") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\HTGRAVE");
+            } else if (strcmp(upper, "WBPARK") == 0) {
+                strcpy(dir, "GAMEDATA\\TRACKS\\WTPARK");
+            } else {
+                strcpy(dir, "GAMEDATA\\TRACKS\\STBASIC");
+            }
+        }
         Name8_Copy(desc->name, name);
         Name8_ToBaseName(desc->names[0][0], desc);
         ObjectRecord* rec = gObjectRecordList->add(desc);
@@ -983,31 +1017,52 @@ void RouteMap::loadNeighborhoodMap() {  // differs: the path copies are larger (
         GolStream::setCurrentDir("GAMEDATA");
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", loadNeighborhoodMap__8RouteMap);
-#endif
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C48);
+// Places the one house of the "HVhers3" object.
+void RouteMap::placeHersHouse(s32 arg) {
+    char name[8];
+    ObjectDescDb* db = gObjectDescDb;
+    Name8_Copy(name, "HVhers3");
+    GameObject* obj = db->getObject(name, 0);
+    unk3C = obj;
+    if (obj != NULL) {
+        houses[0] = obj->pos;
+        shown[0] = 1;
+        count = 1;
+    }
+}
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C60);
+// Takes the markers' positions and shows the houses whose marker has key 0x41 set to 1.
+void RouteMap::updateMarkers() {
+    s32 i;
+    for (i = 0; i < markerCount; i++) {
+        ScriptedObject* marker = markers[i];
+        marker->getPosition(&houses[i]);
+        s8 on = marker->getVar(OBB_VAR_BONUS);
+        if (on == 1) {
+            shown[i] = on;
+        } else {
+            shown[i] = 0;
+        }
+    }
+}
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C7C);
+// Reads the PlayerMark vector of `LEVELS\<level>.scb` into unk30..unk38.
+void readScbFloats(RouteMap* map) {
+    char path[0x20];
+    GolStream::setCurrentDir("GameData");
+    GolBinParser parser;
+    char* level = gGameSubContext->unk17C;
+    sprintf(path, "LEVELS\\%s.scb", level);
+    parser.selectDriver(path);
+    if (parser.nextToken() == SCB_PlayerMark) {
+        map->playerMarkX = parser.readFloat();
+        map->playerMarkY = parser.readFloat();
+        map->playerMarkZ = parser.readFloat();
+    }
+    parser.close();
+}
 
-INCLUDE_RODATA("src/seg2/route_map", D_800B6C94);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6CAC);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6CC4);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6CDC);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6CF4);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6D0C);
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6D24);
-
-#ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();
@@ -1016,13 +1071,19 @@ static inline u8* nextString(GolFileParser* parser) {
 
 // Reads the level's `.scb` (GameData `LEVELS\<level>.scb`): the PlayerMark vector, then the
 // houses: per house a name, `[n]` n ints and its Position.
-void readScb(RouteMap* map) {  // differs: loop layout, 5 instructions short
+void readScb(RouteMap* map) {
+    Vec3f mark;
     char path[0x20];
     map->count = gUiManager->getHouseCount(gGameSubContext->unk17C);
     GolStream::setCurrentDir("GameData");
     GolBinParser parser;
-    sprintf(path, "LEVELS\\%s.scb", gGameSubContext->unk17C);
-    parser.selectDriver(path);
+    char* p = path;
+    char* level = gGameSubContext->unk17C;
+    sprintf(p, "LEVELS\\%s.scb", level);
+    mark.x = 0.0f;
+    mark.y = 0.0f;
+    mark.z = 0.0f;
+    parser.selectDriver(p);
     if (parser.nextToken() == SCB_PlayerMark) {
         map->playerMarkX = parser.readFloat();
         map->playerMarkY = parser.readFloat();
@@ -1052,81 +1113,27 @@ void readScb(RouteMap* map) {  // differs: loop layout, 5 instructions short
             parser.expectToken(TOKEN_CLOSE_BRACE);
         }
     }
-    parser.expectToken(TOKEN_CLOSE_BRACE);
+    expectCloseBrace(&parser);
     parser.close();
     map->count = count;
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", readScb);
-#endif
 
-#ifdef NON_MATCHING
 // Takes the level's placement from the start object (GameSubContext::unk110's props): the map
 // camera's eye (0x18C) and angle (0x188), 0x1A4, the houses' offset and the map screen eye
 // (0x198).
-void RouteMap::applyLevelPlacement() {  // differs: saved registers swapped, one instruction short
+void RouteMap::applyLevelPlacement() {
     Vec3f v;
-    f32 offset[2];
-    ObjectRecord_Props4* props =
-        (ObjectRecord_Props4*)gObjectNameTable->find(gGameSubContext->unk110)->props;
+    Vec2f offset;
+    ObjectRecord_Props4* props = (ObjectRecord_Props4*)itemNames()->find(subContext()->unk110)->props;
     props->getStartPos(&v);
-    *(Vec3f*)&gGameSubContext->unk18C = v;
-    *(f32*)&gGameSubContext->unk188 = props->unk88.x;
+    *mapEye(subContext()) = v;
+    ((Vec2f*)&subContext()->unk188)->x = props->unk88.x;
     v = props->unk94;
-    *(Vec3f*)&gGameSubContext->unk1A4 = v;
-    offset[0] = props->unk88.y;
-    offset[1] = props->unk88.z;
-    mapOffset(this)[0] = offset[0];
-    mapOffset(this)[1] = offset[1];
+    *mapPlace(subContext()) = v;
+    offset = *(Vec2f*)&props->unk88.y;
+    *MAP_OFFSET(this) = offset;
     v = *(Vec3f*)&props->unkA4;
-    *(Vec3f*)gGameSubContext->pad198 = v;
-}
-#else
-INCLUDE_ASM("src/seg2/route_map", applyLevelPlacement__8RouteMap);
-#endif
-
-// "HVhers3"'s house (RouteMap::placeHersHouse, inlined).
-static inline void placeHers(RouteMap* map) {
-    char name[8];
-    ObjectDescDb* db = gObjectDescDb;
-    Name8_Copy(name, "HVhers3");
-    GameObject* obj = db->getObject(name, 0);
-    map->unk3C = obj;
-    if (obj != NULL) {
-        map->houses[0] = obj->pos;
-        map->shown[0] = 1;
-        map->count = 1;
-    }
-}
-
-// readScbFloats, inlined.
-static inline void readScbHeader(RouteMap* map) {
-    char path[0x20];
-    GolStream::setCurrentDir("GameData");
-    GolBinParser parser;
-    char* level = gGameSubContext->unk17C;
-    sprintf(path, "LEVELS\\%s.scb", level);
-    parser.selectDriver(path);
-    if (parser.nextToken() == SCB_PlayerMark) {
-        map->playerMarkX = parser.readFloat();
-        map->playerMarkY = parser.readFloat();
-        map->playerMarkZ = parser.readFloat();
-    }
-    parser.close();
-}
-
-// The markers' positions and states (RouteMap::updateMarkers, inlined).
-static inline void takeMarkers(RouteMap* map) {
-    for (s32 i = 0; i < map->markerCount; i++) {
-        ScriptedObject* marker = map->markers[i];
-        marker->getPosition(&map->houses[i]);
-        s8 on = marker->getVar(OBB_VAR_BONUS);
-        if (on == 1) {
-            map->shown[i] = on;
-        } else {
-            map->shown[i] = 0;
-        }
-    }
+    *screenEye(subContext()) = v;
 }
 
 // Loads the level's houses: in levels of kind 2 and 4 the markers' positions, in level 0x18
@@ -1136,11 +1143,11 @@ void RouteMap::loadHouses() {
     u32 level = sub->levelIndex;
     s32 kind = gLevelTable->levels[level]->kind;
     if (kind == 2 || kind == 4) {
-        readScbHeader(this);
-        takeMarkers(this);
+        readScbFloats(this);
+        updateMarkers();
     } else if (level == 0x18) {
-        readScbHeader(this);
-        placeHers(this);
+        readScbFloats(this);
+        placeHersHouse(0);
     } else {
         readScb(this);
     }
@@ -1151,172 +1158,25 @@ void RouteMap::loadHouses() {
     *(s32*)pad0 = 1;
 }
 
-#ifdef NON_MATCHING
-// Takes the markers' positions and states (variable 0x41), then the nearest shown marker to the
-// player (RouteMap::updateMarkers and findNearestShown, inlined).
-void updateMarkerKeys(RouteMap* map) {  // differs: loop layout, 3 instructions short
-    Vec3f pos;
-    takeMarkers(map);
-    pos = gPlayer->pos;
-    map->nearest = -1;
-    if (map->markerCount != 0) {
-        f32 best = 1000000.0f;
-        for (s32 i = 0; i < map->markerCount; i++) {
-            if (map->markers[i]->getVar(OBB_VAR_BONUS) != 0) {
-                f32 dx = pos.x - map->houses[i].x;
-                f32 dy = pos.y - map->houses[i].y;
-                f32 dz = pos.z - map->houses[i].z;
-                f32 d = dx * dx + dy * dy + dz * dz;
-                if (d < best) {
-                    best = d;
-                    map->nearest = i;
-                }
-            }
-        }
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/route_map", updateMarkerKeys);
-#endif
-
-#ifdef NON_MATCHING
-// Per frame: in a level (state 5) the markers (kinds 2 and 4), "HVhers3" (level 0x18) or the
-// nearest house (kind 0); in the front end and the level map (states 1, 4) the blinks.
-void RouteMap::update(u32 dt) {  // differs: branch layout, 4 instructions longer
-    GameSubContext* sub = gGameSubContext;
-    u32 level = sub->levelIndex;
-    LevelInfo* info = gLevelTable->levels[level];
-    if (sub->getState() != 5) {
-        s32 menu = FALSE;
-        if (sub->getState() == 1 || sub->getState() == 4) {
-            menu = TRUE;
-        }
-        if (menu && info->kind == 0) {
-            updateBlinks(dt);
-        }
-        return;
-    }
-    s32 kind = info->kind;
-    if (kind == 2 || kind == 4) {
-        updateMarkerKeys(this);
-    }
-    if (level == 0x18) {
-        GameObject* obj = (GameObject*)unk3C;
-        if (obj != NULL) {
-            houses[0] = obj->pos;
-        } else {
-            placeHers(this);
-        }
-        if (unk60 != 0) {
-            nearest = -1;
-            if (shown[0] != 0) {
-                nearest = 0;
-            }
-        }
-    } else if (kind == 0) {
-        checkNearHouse(this, dt);
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/route_map", update__8RouteMapUl);
-#endif
-
-#ifdef NON_MATCHING
-// Every 100 ms flips the fast blink (unk40); while the round runs, finds the house nearest the
-// player and, in the tutorial, starts step 9 (or 7) within 40 units of it.
-void checkNearHouse(RouteMap* map, s32 dt) {  // differs: 4 instructions short: the distance test and tutorial steps lay out differently
-    Vec3f pos;
-    sFastBlinkTime += dt;
-    if (sFastBlinkTime >= 100) {
-        sFastBlinkTime = 0;
-        map->unk40 = map->unk40 == 0;
-    }
-    GameSettings* settings = gGameSettings;
-    if (gUiManager->unk74 == 0 && gRoundClock->running != 0 && gUiManager->unkB4 == 0) {
-        pos = gPlayer->pos;
-        updateNearest(map, &pos);
-        if (settings->unkA8 != 0 && map->nearest != -1) {
-            f32 dx = pos.x - map->houses[map->nearest].x;
-            f32 dy = pos.y - map->houses[map->nearest].y;
-            f32 dz = pos.z - map->houses[map->nearest].z;
-            if (!(dx * dx + dy * dy + dz * dz > 1600.0f)) {
-                if (settings->unkB0 == 0) {
-                    gTutorial->startStep(9);
-                } else if (settings->unkAC == 0) {
-                    gTutorial->startStep(7);
-                }
-            }
-        }
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/route_map", checkNearHouse);
-#endif
-
-// Counts the houses shown.
-void RouteMap::countShownHouses() {
-    u8 i;
-    shownCount = 0;
-    for (i = 0; i < count; i++) {
-        if (shown[i] != 0) {
-            shownCount++;
+// Counts the houses with unk70 1 and unkE8 0 (in unk68).
+void RouteMap::countLostSubscribers() {
+    u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
+    u32 i;
+    for (i = 0; i < n; i++) {
+        if (unk70[i] == 1 && unkE8[i] == 0) {
+            unk68++;
         }
     }
 }
 
-// unk4F8: whether each house is a damaged subscriber.
-void RouteMap::markLostSubscribers() {
-    Route* route = gRoute;
-    for (u32 i = 0; i < count; i++) {
-        House* h = route->getHouse(i);
-        s32 lost = FALSE;
-        if (h->damaged != 0) {
-            lost = h->subscriber != 0;
+// Counts the houses with unk70 0 and unkE8 1 (in unk6C).
+void RouteMap::countNewSubscribers() {
+    u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
+    u32 i;
+    for (i = 0; i < n; i++) {
+        if (unk70[i] == 0 && unkE8[i] == 1) {
+            unk6C++;
         }
-        if (lost) {
-            unk4F8[i] = 1;
-        } else {
-            unk4F8[i] = 0;
-        }
-    }
-}
-
-// unk480: each house's delivery: 1 hit (bonus), 2 not delivered, 0 delivered.
-void RouteMap::markDeliveries() {
-    Route* route = gRoute;
-    for (u32 i = 0; i < count; i++) {
-        House* h = route->getHouse(i);
-        if (h->bonus != 0) {
-            unk480[i] = 1;
-        } else if (h->delivered != 0) {
-            unk480[i] = 0;
-        } else {
-            unk480[i] = 2;
-        }
-    }
-}
-
-
-// Every 500 ms: the blinking markers; each blink on plays the "NEIG" object's sound 0xEA.
-void RouteMap::updateBlinks(s32 dt) {
-    sSlowBlinkTime += dt;
-    if (sSlowBlinkTime >= 500) {
-        if (unk44 != 0) {
-            unk4C = unk4C == 0;
-            if (unk4C != 0) {
-                gObjectNameTable->find("NEIG")->playSound(0xEA);
-            }
-        }
-        if (unk48 != 0) {
-            unk50 = unk50 == 0;
-            if (unk50 != 0) {
-                gObjectNameTable->find("NEIG")->playSound(0xEA);
-            }
-        }
-        if (unk54 != 0) {
-            unk58 = unk58 == 0;
-        }
-        sSlowBlinkTime = 0;
     }
 }
 
@@ -1345,238 +1205,127 @@ void findHersHouse(RouteMap* map) {
     }
 }
 
-// Counts the houses with unk70 0 and unkE8 1 (in unk6C).
-void RouteMap::countNewSubscribers() {
-    u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
-    u32 i;
-    for (i = 0; i < n; i++) {
-        if (unk70[i] == 0 && unkE8[i] == 1) {
-            unk6C++;
-        }
-    }
-}
-
-// Counts the houses with unk70 1 and unkE8 0 (in unk68).
-void RouteMap::countLostSubscribers() {
-    u32 n = gUiManager->getHouseCount(gGameSubContext->unk17C);
-    u32 i;
-    for (i = 0; i < n; i++) {
-        if (unk70[i] == 1 && unkE8[i] == 0) {
-            unk68++;
-        }
-    }
-}
-
-// Reads the PlayerMark vector of `LEVELS\<level>.scb` into unk30..unk38.
-void readScbFloats(RouteMap* map) {
-    char path[0x20];
-    GolStream::setCurrentDir("GameData");
-    GolBinParser parser;
-    char* level = gGameSubContext->unk17C;
-    sprintf(path, "LEVELS\\%s.scb", level);
-    parser.selectDriver(path);
-    if (parser.nextToken() == SCB_PlayerMark) {
-        map->playerMarkX = parser.readFloat();
-        map->playerMarkY = parser.readFloat();
-        map->playerMarkZ = parser.readFloat();
-    }
-    parser.close();
-}
-
-// Takes the markers' positions and shows the houses whose marker has key 0x41 set to 1.
-void RouteMap::updateMarkers() {
-    s32 i;
-    for (i = 0; i < markerCount; i++) {
-        ScriptedObject* marker = markers[i];
-        marker->getPosition(&houses[i]);
-        s8 on = marker->getVar(OBB_VAR_BONUS);
-        if (on == 1) {
-            shown[i] = on;
-        } else {
-            shown[i] = 0;
-        }
-    }
-}
-
-// Places the one house of the "HVhers3" object.
-void RouteMap::placeHersHouse(s32 arg) {
-    char name[8];
-    ObjectDescDb* db = gObjectDescDb;
-    Name8_Copy(name, "HVhers3");
-    GameObject* obj = db->getObject(name, 0);
-    unk3C = obj;
-    if (obj != NULL) {
-        houses[0] = obj->pos;
-        shown[0] = 1;
-        count = 1;
-    }
-}
-
-void RouteMap_Release(RouteMap* map) {
-}
-
-void RouteMap::func_800E38A8() {
-}
-
-// A point of the map screen (relative to the origin) in the map's frame.
-void RouteMap::toMapFrame(Vec3f* in, Vec3f* out) {
-    out->x = (in->x - (f32)originX) / (f32)originX;
-    out->y = -((in->y - (f32)originY) / (f32)originY);
-    out->x *= 16.0f;
-    out->y *= 12.0f;
-    out->z = 0.0f;
-    out->x *= 0.64f;
-    out->y *= 0.66f;
-}
-
-// Draws the map, the player's place on it and the houses.
-void RouteMap::drawScreen() {
-    Vec3f screen;
-    drawMap();
-    gCameraRig->unkC->worldToScreen(&playerMarkX, (f32*)&screen);
-    toMapFrame(&screen, &screen);
-    gUiManager->setHudCamera();
-    drawHouses(this);
-    gUiManager->setHudCamera();
-}
-
-// Draws the arrow to the nearest house.
-void drawPointer(RouteMap* map) {
-    drawArrow(map, renderDevice());
-}
-
-// The nearest house's position (zero if none) and index.
-s32 RouteMap::getNearestHouse(Vec3f* out) {
-    if (nearest != -1) {
-        out->x = houses[nearest].x;
-        out->y = houses[nearest].y;
-        out->z = houses[nearest].z;
-    } else {
-        out->z = 0.0f;
-        out->y = 0.0f;
-        out->x = 0.0f;
-    }
-    return nearest;
-}
-
 #ifdef NON_MATCHING
-// differs: registers: the loop's index, offset and pointer in other saved registers
-// The shown house nearest `pos`.
-void RouteMap::findNearestShown(Vec3f* pos) {
-    s32 i;
-    f32 best;
-    nearest = -1;
-    if (markerCount != 0) {
-        best = 1000000.0f;
-        for (i = 0; i < markerCount; i++) {
-            if (markers[i]->getVar(OBB_VAR_BONUS) != 0) {
-                f32 dx = pos->x - houses[i].x;
-                f32 dy = pos->y - houses[i].y;
-                f32 dz = pos->z - houses[i].z;
-                f32 d = dx * dx + dy * dy + dz * dz;
-                if (d < best) {
-                    best = d;
-                    nearest = i;
+// Takes the markers' positions and states (variable 0x41), then the nearest shown marker to the
+// player (RouteMap::updateMarkers and findNearestShown, inlined).
+void updateMarkerKeys(RouteMap* map) {  // differs: the -1 of findNearestShown and the marker count load in swapped registers and order
+    Vec3f pos;
+    map->updateMarkers();
+    pos = gPlayer->pos;
+    map->findNearestShown(&pos);
+}
+#else
+INCLUDE_ASM("src/seg2/route_map", updateMarkerKeys);
+#endif
+
+// Per frame: in a level (state 5) the markers (kinds 2 and 4), "HVhers3" (level 0x18) or the
+// nearest house (kind 0); in the front end and the level map (states 1, 4) the blinks.
+void RouteMap::update(u32 dt) {
+    GameSubContext* sub = gGameSubContext;
+    u32 level = sub->levelIndex;
+    LevelInfo* info = gLevelTable->levels[level];
+    if (sub->getState() == 5) {
+        if (info->kind == 2 || info->kind == 4) {
+            updateMarkerKeys(this);
+        } else if (level == 0x18) {
+            findHersHouse(this);
+        } else if (info->kind == 0) {
+            checkNearHouse(this, dt);
+        }
+    } else {
+        if ((sub->getState() == 1 || sub->getState() == 4) && info->kind == 0) {
+            updateBlinks(dt);
+        }
+    }
+}
+
+// Every 100 ms flips the fast blink (unk40); while the round runs, finds the house nearest the
+// player and, in the tutorial, starts step 9 (or 7) within 40 units of it.
+void checkNearHouse(RouteMap* map, s32 dt) {
+    Vec3f pos;
+    sFastBlinkTime += dt;
+    if (sFastBlinkTime >= 100) {
+        sFastBlinkTime = 0;
+        map->unk40 = map->unk40 == 0;
+    }
+    GameSettings* settings = gGameSettings;
+    if (gUiManager->unk74 == 0 && gRoundClock->running != 0 && gUiManager->unkB4 == 0) {
+        pos = gPlayer->pos;
+        updateNearest(map, &pos);
+        if (settings->unkA8 != 0 && map->nearest != -1) {
+            if (!(vec3_distSq(&pos, &map->houses[map->nearest]) > 1600.0f)) {
+                if (settings->unkB0 == 0) {
+                    gTutorial->startStep(9);
+                } else if (settings->unkAC == 0) {
+                    gTutorial->startStep(7);
                 }
             }
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", findNearestShown__8RouteMapP5Vec3f);
-#endif
 
-// Collects the game objects that mark houses (flag bit 5 and variable 0x41).
-void RouteMap::collectMarkers(s32 arg) {
-    GameObjectManager* mgr = gGameObjectManager;
-    s32 n = 0;
-    markerCount = 0;
-    for (s32 i = 0; i < (s32)mgr->getCount(); i++) {
-        GameObject* obj = mgr->getItem(i);
-        if (((u32)obj->flags >> 5) & 1) {
-            if (((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS)) {
-                markers[n] = (ScriptedObject*)obj;
-                n++;
+// Every 500 ms: the blinking markers; each blink on plays the "NEIG" object's sound 0xEA.
+void RouteMap::updateBlinks(s32 dt) {
+    sSlowBlinkTime += dt;
+    if (sSlowBlinkTime >= 500) {
+        if (unk44 != 0) {
+            unk4C = unk4C == 0;
+            if (unk4C != 0) {
+                gObjectNameTable->find("NEIG")->playSound(0xEA);
             }
         }
-    }
-    markerCount = n;
-    count = markerCount;
-}
-
-void RouteMap::drawModel() {
-    unk8->render();
-}
-
-// Gives the render device the screen camera back.
-void resetCamera(void) {
-    GolRenderDevice* device = renderDevice();
-    device->setCamera(gCameraRig->unkC);
-    device->applyCamera();
-}
-
-INCLUDE_RODATA("src/seg2/route_map", D_800B6D94);
-
-#ifdef NON_MATCHING
-// Points the screen camera at the map model from its fixed place, far clip 3000.
-void setScreenCamera(void) {  // differs: matches; parked with its 3000.0f literal (in the D_800B6D94 stub)
-    Vec3f eye = sMapCameraEye;
-    Vec3f target = sMapCameraTarget;
-    Vec3f up = sMapCameraUp;
-    N64Camera* camera = gCameraRig->unkC;
-    GolRenderDevice* device = renderDevice();
-    camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
-    camera->farClip = 3000.0f;
-    camera->flags |= 2;
-    device->setCamera(camera);
-    device->applyCamera();
-}
-#else
-INCLUDE_ASM("src/seg2/route_map", setScreenCamera);
-#endif
-
-#ifdef NON_MATCHING
-// Draws the map's model (unk4) with the screen camera.
-void drawMapModel(RouteMap* map) {  // differs: the device is loaded into $a0, not $a2
-    WorldObject* obj = map->unk4->obj;
-    setScreenCamera();
-    GolRenderDevice* device = renderDevice();
-    device->drawModel(obj->obj->entity);
-}
-#else
-INCLUDE_ASM("src/seg2/route_map", drawMapModel);
-#endif
-
-// unkE8: each house's subscriber flag (slot flag 30) from the level's progress record.
-void RouteMap::loadSubscriberStates() {
-    LevelSlotFlags_Slot* slots = houseSlots();
-    u8 n = count;
-    for (s32 i = 0; i < n; i++) {
-        unkE8[i] = slots[i].unkBit30;
+        if (unk48 != 0) {
+            unk50 = unk50 == 0;
+            if (unk50 != 0) {
+                gObjectNameTable->find("NEIG")->playSound(0xEA);
+            }
+        }
+        if (unk54 != 0) {
+            unk58 = unk58 == 0;
+        }
+        sSlowBlinkTime = 0;
     }
 }
 
-#ifdef NON_MATCHING
-RouteMap::~RouteMap() {
-    gRouteMap = NULL;
+// unk480: each house's delivery: 1 hit (bonus), 2 not delivered, 0 delivered.
+void RouteMap::markDeliveries() {
+    Route* route = gRoute;
+    for (u32 i = 0; i < count; i++) {
+        House* h = route->getHouse(i);
+        if (h->bonus != 0) {
+            unk480[i] = 1;
+        } else if (h->delivered != 0) {
+            unk480[i] = 0;
+        } else {
+            unk480[i] = 2;
+        }
+    }
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", _._8RouteMap);
-#endif
 
-RouteMap::RouteMap() {
-    gRouteMap = this;
-    unk54 = 1;
-    unk58 = 1;
-    unk4C = 1;
-    unk50 = 1;
-    unk4 = NULL;
-    unk8 = NULL;
-    playerMarkX = 0.0f;
-    playerMarkY = 0.0f;
-    playerMarkZ = 0.0f;
-    unk3C = NULL;
-    unk44 = 0;
-    unk48 = 0;
-    nearest = -1;
+// unk4F8: whether each house is a damaged subscriber.
+void RouteMap::markLostSubscribers() {
+    Route* route = gRoute;
+    for (u32 i = 0; i < count; i++) {
+        House* h = route->getHouse(i);
+        s32 lost = FALSE;
+        if (h->damaged != 0) {
+            lost = h->subscriber != 0;
+        }
+        if (lost) {
+            unk4F8[i] = 1;
+        } else {
+            unk4F8[i] = 0;
+        }
+    }
+}
+
+// Counts the houses shown.
+void RouteMap::countShownHouses() {
+    u8 i;
+    shownCount = 0;
+    for (i = 0; i < count; i++) {
+        if (shown[i] != 0) {
+            shownCount++;
+        }
+    }
 }

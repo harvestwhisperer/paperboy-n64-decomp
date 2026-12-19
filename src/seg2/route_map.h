@@ -12,12 +12,6 @@ void RouteMap_Release(RouteMap*);
 extern RouteMap* gRouteMap;
 extern s32 sFastBlinkTime; // the 100 ms blink timer
 extern s32 sSlowBlinkTime; // the 500 ms blink timer
-// The map camera's up vector, and the screen camera's eye and target (map model view).
-extern Vec3f sMapCameraUp;
-extern Vec3f sMapCameraEye;
-extern Vec3f sMapCameraTarget;
-extern Vec3f D_800B69D0; // the arrow's screen corner
-extern Vec3f D_800B6AD8; // the map screen's axis (0, 0, 1)
 class LevelTable;
 class N64Camera;
 class GolRenderDevice;
@@ -31,13 +25,8 @@ void findHersHouse(RouteMap* map);
 void readScbFloats(RouteMap* map);
 void drawPointer(RouteMap* map);
 void resetCamera(void);
-void setScreenCamera(void);
+void setScreenCamera(RouteMap* map);
 void drawMapModel(RouteMap* map);
-// The mini map's marker colours: blue, green, grey; the player arrow's white.
-extern ColorRGBA D_800B6A00;
-extern ColorRGBA D_800B6A04;
-extern ColorRGBA D_800B6A08;
-extern ColorRGBA D_800B6A44;
 void drawMarkers(RouteMap* map, s32 running);
 void drawMarkerText(RouteMap* map);
 void drawMiniMap(RouteMap* map);

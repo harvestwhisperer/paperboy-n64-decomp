@@ -941,3 +941,19 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - An index cast in one of two uses (`names[variant]` with an `s32`, then `names[(u8)variant]`) is computed twice until after
   register allocation: the variable stays in its own register and the second shift becomes a copy (`addu $v0, $v1, $zero`,
   `makeObject__17GameObjectManagerP12ObjectRecordl`).
+- Constant aggregates (`Vec3f up = { 1.0f, 0.0f, 0.0f };`, a colour) are pooled per TU: equal ones share one label, placed where the first is
+  parsed. A vector several functions copy from one label needs no shared variable (`route_map`).
+- A variable's loop depth weighs its references in the allocator (`cc1pln64 -dl -dg`: "used N times across M insns", priority
+  `floor(log2 N) * N / M`). When the ROM keeps a value used twice in a register and spills one used more, compute the
+  references it needs: each extra one per use is one more loop around the uses, a macro's `do { } while (0)` (`drawMarkers`, two).
+- A flag that is always 0, tested through `$t3` loaded just before (`addu $t3, $zero, $zero; beqz $t3`): one variable set once outside the
+  loop, spilled and replaced by its constant (`drawMarkers`, `debug`).
+- A variable first set to a constant and later reused for a call's result is allocated after the block's temporaries, so it
+  takes `$v1` (`s32 r = -1; nearest = r; ... r = getVar(); if ((s8)r != 0)`, `findNearestShown__8RouteMapP5Vec3f`).
+- An element's address the ROM puts in a register before reading its three floats (`addu $v0, $s2, $s3; addiu $v0, 0x160; lwc1 0($v0)`)
+  comes from an inline helper taking the address (`vec3_distSq(pos, &houses[i])`, `updateNearest`, `checkNearHouse`); written in
+  place the floats are read off the base (`lwc1 0x160($s0)`).
+- A struct's float member stored through a cast to `f32*` invalidates every loaded global for cse; through a cast to a struct
+  (`((Vec2f*)&p->field)->x`) it does not (`applyLevelPlacement__8RouteMap`: one load of the global for three stores).
+- `if (a) f(x, "A"); else f(x, "B");` with `x` read through an inline getter into a local loads it once into `$v1` and copies it in the branch's delay
+  slot (`drawPlayerIcon`).
