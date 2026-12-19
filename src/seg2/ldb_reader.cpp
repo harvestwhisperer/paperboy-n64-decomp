@@ -820,8 +820,6 @@ void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {  // differ
 INCLUDE_ASM("src/seg2/ldb_reader", Ldb_Read);
 #endif
 
-INCLUDE_RODATA("src/seg2/ldb_reader", D_800B26A0);
-
 #ifdef NON_MATCHING
 // Reads the UI's colours: `[n] {` red, green, blue each (alpha 0).
 void Ldb_ReadColors(GolFileParser* parser) {  // differs: the colour copy and loop layout, 4 instructions short

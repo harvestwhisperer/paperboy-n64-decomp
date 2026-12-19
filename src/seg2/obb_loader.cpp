@@ -16,7 +16,7 @@
 #include "src/main/name_utils.h"
 #include "ids/tokens/obb.h"
 
-INCLUDE_RODATA("src/seg2/obb_loader", D_800B27C0);
+INCLUDE_RODATA("src/seg2/obb_loader", D_800B26A0);
 
 INCLUDE_RODATA("src/seg2/obb_loader", D_800B27C8);
 

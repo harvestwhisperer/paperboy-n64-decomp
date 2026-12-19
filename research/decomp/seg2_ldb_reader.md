@@ -20,8 +20,7 @@
   (0x77).
 - The lists (paths, spheres, data blocks, values) start with `[n] [mask]`: a set mask bit skips
   that entry (`LdbMask`, read with `LevelRecord::testFlag`).
-- Strings: "NULL" (head, a header's inline literal), the keyword names of `.data`'s table
-  (`D_800B26A0`, "Variables".."VAR_ALWAYSACTIVE", stub).
+- Strings: "NULL" (head, a header's inline literal).
 - Types: `LdbMask` (`include/types/ldb_mask.h`); the properties blocks are
   `ObjectRecord_Props1..7`.
 - Versions: identical.
