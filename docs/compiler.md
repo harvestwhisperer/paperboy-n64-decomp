@@ -1337,3 +1337,22 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   top, the others in their blocks (`Edb_Read`).
 - A 0.0 passed in an integer register from a reloaded member (`mfc1 $a2, $f4`), a later 0.0 stored as `sw $zero`: the argument is a local set to
   0.0 in the block before the `if` (`speed = 0.0f;`), where cse replaced it; the literal at both places shares a saved float (`reset__13DrivingMotion`).
+- Stack slots of vectors tell inline functions from blocks: all locals of an inline function, nested ones included, are one slot of 16 bytes
+  a vector; a block's own vectors are 12 each and split a freed run 16 at a time, so a run of n of them has room for fewer. Work the
+  ROM's offsets through with both sizes before guessing at unused variables (`update__13DrivingMotionl`: `vec3_addScaled`'s product
+  and `vec3_project`'s unit vector are inline locals, the route clamp's five are a macro's).
+- A literal in a saved register that already holds a spilled variable (`lwc1 $f30, 0.99`): a local set to the constant, spilled and rebuilt at its use.
+  Where it is set shows elsewhere: its insn exists during the first scheduling and is deleted later, so moving the
+  declaration moved an unrelated reload 13 instructions (`f32 drag = 0.99f;` after `yaw *= steer;`, `update__13DrivingMotionl`).
+- A member loaded again right after it was stored (`swc1 $f4, 0x1C($s3); lwc1 $f0, 0x1C($s3)`): the store is at the end of both arms of an `if`, with the
+  whole sum written in each (`lean = target * k + lean * (1.0f - k);` twice), cross-jumped later; a `DEBUG_ASSERT` between does not
+  do it (`update__13DrivingMotionl`).
+- A spilled float computed in the spill register (`lwc1 $f30, a; mul.s $f30, $f30, $f0; swc1 $f30`) is set in two steps (`steer = x; steer *= y;`); in one
+  step the sum is made in a scratch register (`update__13DrivingMotionl`).
+- `$f0`-based sums moved into the variable at the end (`add.s $f0; mov.s $f4, $f0`): the value goes through an inline `absf`/`minf` (`top = absf(vec3_dot(a, b))`).
+- `neg; add` with both operands read off `$sp` for `a + b * -1.0f`: written per component on the locals themselves (a macro); an inline helper reads
+  `y` and `z` through a pointer (`VEC3_OFFSET`, `update__13DrivingMotionl`).
+- `x = full; x = -(a) * full + full;` with a copy of the old value gives `add.s $x, $tmp, $x`; `x = -(a) * x + x` swaps the operands
+  (`update__13DrivingMotionl`, `top`).
+- A flag's zero set before three calls that come earlier in the source than the test (`addu $s1, $zero, $zero` ... `jal; jal; jal; jal isFast`): `r = !a() && !b;` after
+  them; the scheduler moves the set of a register that crosses calls anyway (`update__13DrivingMotionl`, `crashes`).

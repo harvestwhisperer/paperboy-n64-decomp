@@ -27,6 +27,11 @@
 #include "ids/sounds.h"
 #include "ids/tokens/obb.h"
 
+f32 sDrivingClampedLen = 0.0f;
+// Two values nothing refers to.
+f32 D_80129014 = 1.0f;
+f32 D_80129018 = 1.0f;
+
 void DrivingMotion::getSafePos(Vec3f* out) {
     *out = unk7C;
 }
@@ -201,6 +206,64 @@ void DrivingMotion::reset() {
 // Words of GroundSurface (world_collision's) that its header does not have yet (reported).
 #define SURFACE_F32(s, off) (*(f32*)((u8*)(s) + (off)))
 
+static inline f32 absf(f32 x) {
+    if (x < 0.0f) {
+        return -x;
+    }
+    return x;
+}
+
+static inline f32 minf(f32 a, f32 b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+
+static inline void vec3_clear(Vec3f* v) {
+    v->z = 0.0f;
+    v->y = 0.0f;
+    v->x = 0.0f;
+}
+
+static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void vec3_scaled(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+// out = a + b * s
+#define VEC3_OFFSET(out, a, b, s) \
+    out.x = a.x + b.x * s;        \
+    out.y = a.y + b.y * s;        \
+    out.z = a.z + b.z * s
+
+// out = a + b * s, the product in a vector of its own.
+static inline void vec3_addScaled(Vec3f* out, Vec3f* a, Vec3f* b, f32 s) {
+    Vec3f d;
+
+    vec3_scaled(&d, b, s);
+    vec3_sum(out, a, &d);
+}
+
 static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->x = a->y * b->z - a->z * b->y;
     out->y = a->z * b->x - a->x * b->z;
@@ -215,32 +278,23 @@ static inline f32 vec3_length(Vec3f* v) {
     return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
-// out = n * dot(v, n), the part of `v` along the unit vector `n`.
-static inline void vec3_project(Vec3f* out, Vec3f* v, Vec3f* n) {
-    f32 d = vec3_dot(v, n);
+// out = the part of `v` along `axis`.
+static inline void vec3_project(Vec3f* out, Vec3f* v, Vec3f* axis) {
+    Vec3f n;
 
-    out->x = n->x * d;
-    out->y = n->y * d;
-    out->z = n->z * d;
+    vec3_normalize(axis, &n);
+    vec3_scaled(out, &n, vec3_dot(v, &n));
 }
 
-static inline void vec3_addScaled(Vec3f* v, Vec3f* d, f32 s) {
-    v->x += d->x * s;
-    v->y += d->y * s;
-    v->z += d->z * s;
-}
-
-static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
-    out->x = a->x - b->x;
-    out->y = a->y - b->y;
-    out->z = a->z - b->z;
+static inline s32 Driving_isState33(Player* p) {
+    return p->state == 0x33;
 }
 
 static inline s32 Driving_noTarget(Player* p) {
     return p->unk1A4 == 0 && p->unk1A0 == 0;
 }
 
-static inline s32 Driving_throwing(Player* p) {
+static inline s32 Driving_posing(Player* p) {
     return p->unk184 | p->unk188 | p->unk18C | p->unk190;
 }
 
@@ -248,104 +302,67 @@ static inline s32 Driving_turning(Player* p) {
     return p->unk164 != 0 || p->unk168 != 0;
 }
 
-// Keeps `p` (flat) within `max` units of the route line: the player's route point (0x50C) along
+static inline s32 Driving_pitchHeld(Player* p) {
+    return (p->unk16C != 0 || p->unk170 != 0) && Driving_noTarget(p);
+}
+
+static inline s32 Driving_pedalling(Player* p) {
+    return p->unk154 != 0 && p->unk158 == 0;
+}
+
+static inline s32 Driving_coasting(Player* p) {
+    return p->unk154 == 0 && p->unk178 == 0;
+}
+
+static inline s32 Driving_hasTargets(Player* p) {
+    return p->unk1A0 != 0 && p->unk1A4 != 0;
+}
+
+static inline s32 Driving_landed(Player* p, s32 wasDown) {
+    return !wasDown && p->unk198 != 0 && p->unk19C != 0;
+}
+
+static inline s32 Driving_onGround(Player* p) {
+    return p->unk19C != 0 && p->unk198 != 0;
+}
+
+// Keeps `p` (flat) within `limit` units of the route line: the player's route point (0x50C) along
 // the route's direction (0x500).
-static inline void Driving_clampToRoute(Player* pl, Vec3f* p, f32 max) {
-    Vec3f dir = pl->unk500;
-    Vec3f point = pl->unk50C;
-    Vec3f d;
-    Vec3f along;
-    Vec3f off;
-
-    point.z = 0.0f;
-    dir.z = 0.0f;
-    vec3_diff(&d, p, &point);
-    vec3_project(&along, &d, &dir);
-    vec3_diff(&off, &d, &along);
-    sDrivingClampedLen = vec3_length(&off);
-    if (sDrivingClampedLen > max) {
-        sDrivingClampedLen = max;
-        vec3_normalize(&off, &off);
-        p->x = point.x + along.x + off.x * sDrivingClampedLen;
-        p->y = point.y + along.y + off.y * sDrivingClampedLen;
-        p->z = point.z + along.z + off.z * sDrivingClampedLen;
+#define CLAMP_TO_ROUTE(p, limit)                                      \
+    {                                                                 \
+        Vec3f routeDir;                                               \
+        Vec3f routePoint;                                             \
+        Vec3f off;                                                    \
+        Vec3f part;                                                   \
+        Vec3f d;                                                      \
+                                                                      \
+        routeDir = player->unk500;                                    \
+        routePoint = player->unk50C;                                  \
+        routePoint.z = 0.0f;                                          \
+        routeDir.z = 0.0f;                                            \
+        vec3_diff(&d, p, &routePoint);                                \
+        vec3_scaled(&part, &routeDir, vec3_dot(&d, &routeDir));       \
+        off.x = d.x - part.x;                                         \
+        off.y = d.y - part.y;                                         \
+        off.z = 0.0f;                                                 \
+        sDrivingClampedLen = vec3_length(&off);                       \
+        if (sDrivingClampedLen > limit) {                             \
+            sDrivingClampedLen = limit;                               \
+            vec3_normalize(&off, &off);                               \
+            vec3_scale(&off, sDrivingClampedLen);                     \
+            vec3_sum(p, &routePoint, &part);                          \
+            vec3_sum(p, p, &off);                                     \
+        }                                                             \
     }
+
+static inline s32 Driving_scores(Player* p, s32 wasDown) {
+    return (!wasDown && p->unk198 != 0 && p->unk19C != 0) || p->unk1CC != 0;
 }
 
-// A wall ray from `from` to `to`: a deadly surface (0x20; kind 0x33 also costs 25) resets the
-// player (TRUE); a wall steeper than `steep` pushes the points back out of it (front, back, `to`
-// by 1.1 times the depth) and takes the velocity's part into it away.
-static inline s32 Driving_wallRay(DrivingMotion* m, GameSubContext* sub, Vec3f* from, Vec3f* to, f32 steep,
-                                  Vec3f* front, Vec3f* back, Vec3f* dir, Vec3f* vel, s32 fromFront, Vec3f* next) {
-    GolTriangle tri;
-    Vec3f hit;
-    Vec3f normal;
-    Vec3f pen;
-    Vec3f n;
-    Vec3f push;
-    GroundSurface* surface = NULL;
-
-    normal.z = 0.0f;
-    normal.y = 0.0f;
-    normal.x = 0.0f;
-    if (!gWorldCollision->rayCast(from, to, &tri, &hit, &normal, (s32*)&surface)) {
-        return FALSE;
-    }
-    if (surface != NULL && surface->unk20 != 0) {
-        if (surface->kind == 0x33) {
-            sub->takeDamage(25);
-        }
-        m->unk3C = 1;
-        m->reset();
-        return TRUE;
-    }
-    if (normal.z < steep) {
-        vec3_diff(&pen, &hit, to);
-        if (vec3_dot(&normal, &pen) >= 0.0f) {
-            vec3_normalize(&normal, &n);
-            vec3_project(&push, &pen, &n);
-            push.x *= 1.1f;
-            push.y *= 1.1f;
-            push.z *= 1.1f;
-            vec3_addScaled(front, &push, 1.0f);
-            vec3_addScaled(back, &push, 1.0f);
-            vec3_addScaled(to, &push, 1.0f);
-            vec3_diff(dir, front, back);
-            vec3_normalize(dir, dir);
-            if (fromFront) {
-                *next = *front;
-                vec3_addScaled(next, dir, -2.0f);
-            } else {
-                *next = *back;
-                vec3_addScaled(next, dir, 1.0f);
-            }
-            vec3_normalize(&normal, &n);
-            vec3_project(&push, vel, &n);
-            vel->x -= push.x;
-            vel->y -= push.y;
-            vel->z -= push.z;
-        }
-    }
-    return FALSE;
-}
-
-// Hitting a wall head on (the wheel's ground faces along the heading): stops level against it,
-// respawns if the timer allows, and crashes into it.
-static inline void Driving_hitWall(DrivingMotion* m, Player* player, Vec3f* dir, Vec3f* up, Vec3f* side,
-                                   Vec3f* pos, Vec3f* vel, GroundProbe* probe) {
-    dir->z = 0.0f;
-    vec3_normalize(dir, dir);
-    vel->z = 0.0f;
-    vel->y = 0.0f;
-    vel->x = 0.0f;
-    vec3_cross(dir, up, side);
-    player->unk234 = NULL;
-    m->obj->setMotion(vel, 0.0f);
-    m->obj->turnTo(dir, up);
-    m->obj->moveTo(pos, 1);
-    m->respawn();
-    player->crash(m->obj);
-    player->setTargetPoint(&probe->ground);
+// Whether a wheel's ground is a place to respawn at (not water or the like: kinds 0x2D, 0x2E, 0x33).
+static inline s32 Driving_isSafe(GroundProbe* probe) {
+    return probe->surface == NULL ||
+           (probe->surface->kind != 0x2D && probe->surface->kind != 0x33 && probe->surface->kind != 0x2E);
 }
 
 // vfunc4: drives the player. The stick steers (the turn buttons twice as hard) and pitches the
@@ -357,24 +374,26 @@ static inline void Driving_hitWall(DrivingMotion* m, Player* player, Vec3f* dir,
 // follow the ground, which sets the surface's factors and name; deadly ground or a fall upside
 // down resets it. Landing scores the jump's trick (TrickCounter) and plays its effects; the
 // bike leans into turns. The position is kept as the safe respawn point on safe ground.
-#ifdef NON_MATCHING
-void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written from the asm section by section, unverified
+void DrivingMotion::update(s32 dt) {
     Player* player = (Player*)obj;
-    GameSubContext* sub;
     Vec3f pos;
     Vec3f vel;
+    Vec3f along;
+    Vec3f slide;
+    Vec3f oldVel;
     Vec3f dir;
     Vec3f up;
-    Vec3f side;
-    Vec3f vertical;
-    Vec3f pos0;
-    Vec3f dir0;
+    Vec3f move;
     Vec3f next;
     Vec3f front;
+    Vec3f oldFront;
     Vec3f back;
-    Vec3f a;
-    Vec3f b;
-    Vec3f n;
+    Vec3f oldBack;
+    Vec3f head;
+    Vec3f oldDir;
+    Vec3f oldPos;
+    Vec3f vertical;
+    Vec3f side;
     f32 speed;
     f32 steer;
     f32 pitchIn;
@@ -384,14 +403,9 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     f32 pitch;
     s32 level;
     s32 followRoute;
-    s32 wasAirborne;
-    s32 wasDown;
-    s32 frontFound;
-    s32 onA;
-    s32 onB;
-    s32 onC;
+    GameSubContext* sub;
 
-    if (player->state == 0x33) {
+    if (Driving_isState33(player)) {
         unkA0 = 0;
     } else {
         unkA0 += dt;
@@ -404,24 +418,26 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
         (level == 1 || level == 3 || level == 5 || level == 7 || level == 9)) {
         followRoute = TRUE;
     }
-    steer = player->unk1D0 * unk44;
+    steer = player->unk1D0;
+    steer *= unk44;
+    pitchIn = player->unk1D4;
+    pitchIn *= unk44;
     fdt = dt;
-    pitchIn = player->unk1D4 * unk44;
     t = fdt * 0.001f;
+    yaw = unkC * t;
     obj->getOrientation(&dir, &up);
     pos = obj->pos;
     obj->getMotion(&vel, &speed);
-    pos0 = pos;
-    yaw = unkC * t * steer;
+    oldPos = pos;
+    oldVel = vel;
+    yaw *= steer;
+    f32 drag = 0.99f;
     if (gRoundClock->unk38 != 0) {
-        GroundSurface* s;
-
         if (unk6C != 0) {
             reset();
             return;
         }
-        s = probes2[0]->surface;
-        if (s != NULL && (u32)(s->kind - 0x2D) < 2) {
+        if (probes2[0]->surface != NULL && (u32)(probes2[0]->surface->kind - 0x2D) < 2) {
             reset();
             return;
         }
@@ -434,46 +450,47 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     vertical.x = 0.0f;
     vertical.y = 0.0f;
     vertical.z = 1.0f;
-    back = pos;
-    vec3_addScaled(&back, &dir, -1.0f);
-    front = pos;
-    vec3_addScaled(&front, &dir, 2.0f);
-    dir0 = dir;
+    VEC3_OFFSET(oldBack, pos, dir, -1.0f);
+    VEC3_OFFSET(oldFront, pos, dir, 2.0f);
+    oldDir = dir;
     pitch = 0.0f;
-    if (!(Driving_noTarget(player) && Driving_throwing(player) == 0)) {
-        player->unk230 = 0.0f;
-    } else {
-        f32 target = 0.0f;
-        f32 rate;
+    if (Driving_noTarget(player) && Driving_posing(player) == 0) {
+        f32 target;
 
-        if ((pitchIn < 0.0f ? -pitchIn : pitchIn) > 0.1f) {
+        if (absf(pitchIn) > 0.1f) {
             target = -(pitchIn * 0.0078125f);
         } else {
-            b = vertical;
+            Vec3f cross;
+            Vec3f level;
+
+            target = 0.0f;
+            level = vertical;
             vec3_cross(&side, &dir, &up);
             vec3_normalize(&side, &side);
-            vec3_rotate_axis_angle(&b, &b, &side, -0.5235983f);
-            vec3_cross(&a, &b, &up);
-            vec3_rotate_axis_angle(&up, &up, &side, vec3_dot(&side, &a) * 0.5f);
+            vec3_rotate_axis_angle(&level, &level, &side, -0.5235983f);
+            vec3_cross(&cross, &level, &up);
+            vec3_rotate_axis_angle(&up, &up, &side, vec3_dot(&side, &cross) * 0.5f);
             vec3_cross(&side, &dir, &up);
             vec3_normalize(&side, &side);
             vec3_cross(&dir, &up, &side);
             vec3_normalize(&dir, &dir);
         }
-        rate = player->unk230;
-        if (rate < target) {
-            rate += t * 0.0078125f;
-            if (target < rate) {
-                rate = target;
+        pitch = player->unk230;
+        if (pitch < target) {
+            pitch += t * 0.0078125f;
+            if (pitch > target) {
+                pitch = target;
             }
-        } else if (target < rate) {
-            rate -= t * 0.0078125f;
-            if (rate < target) {
-                rate = target;
+        } else if (pitch > target) {
+            pitch -= t * 0.0078125f;
+            if (pitch < target) {
+                pitch = target;
             }
         }
-        player->unk230 = rate;
-        pitch = rate * fdt;
+        player->unk230 = pitch;
+        pitch *= fdt;
+    } else {
+        player->unk230 = 0.0f;
     }
     if (up.z > 0.0f) {
         up = vertical;
@@ -489,51 +506,48 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     vec3_normalize(&dir, &dir);
 
     // Speed along the heading: accelerate toward the ground's top speed, or brake.
-    vec3_normalize(&dir, &a);
-    vec3_project(&b, &vel, &a);
-    if (vec3_dot(&b, &dir) > 0.0f) {
-        speed = vec3_length(&b);
+    vec3_project(&along, &vel, &dir);
+    if (vec3_dot(&along, &dir) > 0.0f) {
+        speed = vec3_length(&along);
     } else {
-        speed = -vec3_length(&b);
+        speed = -vec3_length(&along);
     }
+    s32 pulled = FALSE;
     if (!Driving_noTarget(player)) {
         f32 grip = probes2[1]->normal.z;
-        s32 hard = FALSE;
+        f32 top;
 
         if (grip < 0.0f) {
             grip = 0.0f;
         }
         if (player->unk158 == 0) {
             CollideObject* rail = player->unk234;
-            f32 top;
 
             if (rail != NULL && rail->desc->unk70 == 0x32) {
-                Vec3f railDir;
                 Vec3f railUp;
-                Vec3f myDir;
+                Vec3f railDir;
                 Vec3f myUp;
-                f32 c;
+                Vec3f myDir;
+                Vec3f unused1;  // two vectors nothing uses: they set the frame
+                Vec3f unused2;
 
                 rail->getOrientation(&railDir, &railUp);
                 player->getOrientation(&myDir, &myUp);
                 railDir.z = 0.0f;
                 myDir.z = 0.0f;
-                if (railDir.x == 0.0f && railDir.y == 0.0f) {
+                if (vec3_isZero(&railDir)) {
                     railDir.x = 1.0f;
                 }
-                if (myDir.x == 0.0f && myDir.y == 0.0f && myDir.z == 0.0f) {
+                if (vec3_isZero(&myDir)) {
                     myDir.x = 1.0f;
                 }
                 vec3_normalize(&railDir, &railDir);
                 vec3_normalize(&myDir, &myDir);
-                c = vec3_dot(&railDir, &myDir);
-                if (c < 0.0f) {
-                    c = -c;
-                }
-                if (c < 0.707f) {
+                top = absf(vec3_dot(&railDir, &myDir));
+                if (top < 0.707f) {
                     top = 45.0f;
                     grip = 20.0f;
-                    hard = TRUE;
+                    pulled = TRUE;
                 } else {
                     top = 0.5f;
                     grip = 5.0f;
@@ -542,32 +556,33 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
                 if (dir.z > 0.866f) {
                     top = 0.0f;
                 } else if (dir.z > 0.5f) {
-                    top = unk10 * ((0.866f - dir.z) * 2.7322404f) * unk2C;
+                    top = unk10 * ((0.866f - dir.z) * 2.7322404f);
+                    top *= unk2C;
                 } else if (Driving_turning(player)) {
-                    top = unk2C * unk10;
-                    if (speed < top) {
-                        top = speed;
-                    }
+                    top = minf(speed, unk2C * unk10);
                 } else {
                     top = unk2C * unk10;
                 }
             } else {
                 top = unk2C * unk10;
             }
-            if (hard) {
+            if (pulled) {
                 if (speed < top) {
                     speed = top;
                 }
             } else {
                 if (player->unk154 == 0) {
-                    top = (-(pitchIn * 1.1111112f) * top + top) * 0.5f;
+                    f32 full = top;
+
+                    top = -(pitchIn * 1.1111112f) * full + full;
+                    top *= 0.5f;
                     if (top < 0.0f) {
                         top = 0.0f;
                     }
                 }
                 if (speed < top) {
                     speed += t * ((top - speed) * (unk14 * grip));
-                    if (top < speed) {
+                    if (speed > top) {
                         speed = top;
                     }
                 } else if (pitchIn > 0.0f) {
@@ -575,14 +590,16 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
                 }
             }
         } else {
+            f32 old = speed;
             f32 brake = t * (unk18 * grip);
 
-            if (speed > 0.0f) {
+            top = 0.0f;
+            if (speed > top) {
                 speed -= brake;
-            } else if (speed < 0.0f) {
+            } else if (speed < top) {
                 speed += brake;
             }
-            if (speed * speed < 0.0f) {
+            if (speed * old < 0.0f) {
                 speed = 0.0f;
             }
         }
@@ -592,49 +609,56 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     if (Driving_turning(player)) {
         yaw *= 2.0f;
     }
-    if ((player->unk16C != 0 || player->unk170 != 0) && Driving_noTarget(player)) {
+    if (Driving_pitchHeld(player)) {
         pitch *= 2.0f;
     }
     yaw *= Driving_noTarget(player) ? 1.2f : unk28;
     vec3_rotate_axis_angle(&dir, &dir, &side, pitch);
     vec3_rotate_axis_angle(&up, &up, &side, pitch);
-    if (Driving_throwing(player) == 0) {
-        vec3_rotate_axis_angle(&dir, &a, &vertical, yaw);
-        vec3_rotate_axis_angle(&side, &b, &vertical, yaw);
-        dir = a;
-        side = b;
+    if (Driving_posing(player) == 0) {
+        Vec3f newDir;
+        Vec3f newSide;
+
+        vec3_rotate_axis_angle(&dir, &newDir, &vertical, yaw);
+        vec3_rotate_axis_angle(&side, &newSide, &vertical, yaw);
+        dir = newDir;
+        side = newSide;
     }
     if (Driving_noTarget(player)) {
-        player->tricks.addTurns(pitch, Driving_throwing(player) != 0 ? 0.0f : yaw);
+        if (Driving_posing(player) != 0) {
+            player->tricks.addTurns(pitch, 0.0f);
+        } else {
+            player->tricks.addTurns(pitch, yaw);
+        }
     }
-    a = pos;
-    vec3_addScaled(&a, &up, 1.0f);
-    vec3_addScaled(&a, &up, 1.0f);
-    vec3_addScaled(&pos, &a, -1.0f);
+    Vec3f centre;
+    centre = pos;
+    vec3_sum(&centre, &centre, &up);
+    vec3_sum(&centre, &centre, &up);
+    vec3_diff(&pos, &pos, &centre);
     vec3_rotate_axis_angle(&pos, &pos, &side, pitch);
-    vec3_addScaled(&pos, &a, 1.0f);
+    vec3_sum(&pos, &pos, &centre);
 
     // On the ground: the velocity is the heading at `speed` plus a sideways slide the ground's
     // grip damps (playing the ground's effect while it slides).
-    if (player->unk19C != 0 && player->unk198 != 0) {
-        Vec3f along;
-        Vec3f slide;
+    if (Driving_onGround(player)) {
         f32 len;
         f32 damp;
         f32 thresh;
 
-        vec3_normalize(&dir, &a);
-        vec3_project(&along, &vel, &a);
-        slide.x = vel.x - along.x;
-        slide.y = vel.y - along.y;
-        slide.z = vel.z - along.z;
-        along.x = dir.x * speed;
-        along.y = dir.y * speed;
-        along.z = dir.z * speed;
-        b = probes2[0]->normal;
-        vec3_normalize(&b, &n);
-        vec3_project(&a, &slide, &n);
-        vec3_addScaled(&slide, &a, -1.0f);
+        vec3_project(&along, &vel, &dir);
+        vec3_diff(&slide, &vel, &along);
+        vec3_scaled(&along, &dir, speed);
+        {
+            Vec3f n;
+            Vec3f unit;
+            Vec3f part;
+
+            n = probes2[0]->normal;
+            vec3_normalize(&n, &unit);
+            vec3_scaled(&part, &unit, vec3_dot(&slide, &unit));
+            vec3_diff(&slide, &slide, &part);
+        }
         len = vec3_length(&slide);
         damp = unk38;
         thresh = unk34;
@@ -643,9 +667,7 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             damp *= 0.75f;
         }
         if (len < thresh) {
-            slide.z = 0.0f;
-            slide.y = 0.0f;
-            slide.x = 0.0f;
+            vec3_clear(&slide);
         } else {
             player->playEffect(surfaceName);
             if (thresh != 0.0f) {
@@ -655,125 +677,200 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
                 len = 0.0f;
             }
             vec3_normalize(&slide, &slide);
-            slide.x *= len;
-            slide.y *= len;
-            slide.z *= len;
+            vec3_scale(&slide, len);
         }
-        vel.x = slide.x + along.x;
-        vel.y = slide.y + along.y;
-        vel.z = slide.z + along.z;
+        vec3_sum(&vel, &slide, &along);
         speed = vec3_length(&vel);
     }
     // Pedalling in the air keeps some push along the flat heading.
-    if (Driving_noTarget(player) && player->unk154 != 0 && player->unk158 == 0) {
-        f32 flat = sqrtf(dir.x * dir.x + dir.y * dir.y);
+    if (Driving_noTarget(player)) {
+        if (Driving_pedalling(player)) {
+            Vec2f flat;
+            f32 len;
 
-        if (flat != 0.0f) {
-            f32 push = (unk10 - speed) * unk14 * flat * t * 0.25f;
+            flat.x = dir.x;
+            flat.y = dir.y;
+            len = sqrtf(flat.x * flat.x + flat.y * flat.y);
+            if (len != 0.0f) {
+                f32 push = (unk10 - speed) * unk14 * len * t * 0.25f;
 
-            if (push < 0.0f) {
-                push = 0.0f;
+                if (push < 0.0f) {
+                    push = 0.0f;
+                }
+                vel.x += push * flat.x;
+                vel.y += push * flat.y;
             }
-            vel.x += push * dir.x;
-            vel.y += push * dir.y;
         }
     }
 
     // Gravity and the move.
-    a.x = 0.0f;
-    a.y = 0.0f;
-    a.z = obj->getVar(OBB_VAR_GRAVITY);
+    Vec3f gravity;
+    gravity.x = 0.0f;
+    gravity.y = 0.0f;
+    gravity.z = obj->getVar(OBB_VAR_GRAVITY);
     if (gCheatCodes->moon != 0) {
-        a.z = a.z / 3.0f;
+        gravity.z /= 3.0f;
     }
-    vec3_addScaled(&vel, &a, t);
-    next = pos;
-    vec3_addScaled(&next, &vel, t);
+    vec3_scale(&gravity, t);
+    vec3_sum(&vel, &vel, &gravity);
+    vec3_scaled(&move, &vel, t);
+    vec3_sum(&next, &pos, &move);
     if (followRoute) {
-        Vec3f ahead = next;
-        f32 aheadZ;
-        f32 nextZ;
-
-        vec3_addScaled(&ahead, &dir, 4.0f);
-        aheadZ = ahead.z;
-        nextZ = next.z;
+        Vec3f ahead;
+        vec3_addScaled(&ahead, &next, &dir, 4.0f);
+        Vec3f oldAhead;
+        Vec3f oldNext;
+        oldAhead = ahead;
+        oldNext = next;
         ahead.z = 0.0f;
         next.z = 0.0f;
-        Driving_clampToRoute(player, &ahead, 12.0f);
-        Driving_clampToRoute(player, &next, 13.0f);
-        next.z = nextZ;
-        ahead.z = aheadZ;
+        CLAMP_TO_ROUTE(&ahead, 12.0f);
+        CLAMP_TO_ROUTE(&next, 13.0f);
+        ahead.z = oldAhead.z;
+        next.z = oldNext.z;
         vec3_diff(&dir, &ahead, &next);
         vec3_normalize(&dir, &dir);
     }
 
-    // Walls ahead and behind.
-    back = next;
-    vec3_addScaled(&back, &dir, -1.0f);
-    front = next;
-    vec3_addScaled(&front, &dir, 2.0f);
-    a = pos0;
-    b = front;
-    a.z += 0.5f;
-    b.z += 0.5f;
-    vec3_addScaled(&b, &dir, 0.75f);
-    if (Driving_wallRay(this, sub, &a, &b, 0.707f, &front, &back, &dir, &vel, TRUE, &next)) {
-        return;
+    // Walls ahead and behind: a deadly surface (0x20; kind 0x33 also costs 25) resets the player; a steep
+    // wall pushes the bike back out of it and takes the velocity's part into it away.
+    VEC3_OFFSET(front, next, dir, 2.0f);
+    VEC3_OFFSET(back, next, dir, -1.0f);
+    Vec3f hit;
+    GolTriangle tri;
+    Vec3f normal;
+    GroundSurface* surface;
+    Vec3f from;
+    Vec3f to;
+    vec3_clear(&normal);
+    from = oldPos;
+    to = front;
+    from.z += 0.5f;
+    to.z += 0.5f;
+    vec3_addScaled(&to, &to, &dir, 0.75f);
+    surface = NULL;
+    if (gWorldCollision->rayCast(&from, &to, &tri, &hit, &normal, (s32*)&surface)) {
+        if (surface != NULL && surface->unk20 != 0) {
+            if (surface->kind == 0x33) {
+                sub->takeDamage(25);
+            }
+            unk3C = 1;
+            reset();
+            return;
+        }
+        if (normal.z < 0.707f) {
+            Vec3f depth;
+
+            vec3_diff(&depth, &hit, &to);
+            if (vec3_dot(&normal, &depth) >= 0.0f) {
+                Vec3f push;
+
+                vec3_project(&push, &depth, &normal);
+                vec3_scale(&push, 1.1f);
+                vec3_sum(&front, &push, &front);
+                vec3_sum(&back, &push, &back);
+                vec3_sum(&to, &push, &to);
+                vec3_diff(&dir, &front, &back);
+                vec3_normalize(&dir, &dir);
+                vec3_addScaled(&next, &front, &dir, -2.0f);
+                {
+                    Vec3f into;
+                    vec3_project(&into, &vel, &normal);
+                    vec3_diff(&vel, &vel, &into);
+                }
+            }
+        }
     }
-    back = next;
-    vec3_addScaled(&back, &dir, -1.0f);
-    a = pos;
-    b = back;
-    vec3_addScaled(&a, &dir0, -0.75f);
-    a.z += 0.5f;
-    b.z += 0.5f;
-    vec3_addScaled(&b, &dir, -0.75f);
-    if (Driving_wallRay(this, sub, &a, &b, 0.3f, &front, &back, &dir, &vel, FALSE, &next)) {
-        return;
+    VEC3_OFFSET(back, next, dir, -1.0f);
+    Vec3f backHit;
+    Vec3f backFrom;
+    Vec3f backTo;
+    vec3_clear(&normal);
+    backFrom = pos;
+    backTo = back;
+    backFrom.z += 0.5f;
+    backTo.z += 0.5f;
+    vec3_addScaled(&backFrom, &backFrom, &oldDir, -0.75f);
+    vec3_addScaled(&backTo, &backTo, &dir, -0.75f);
+    surface = NULL;
+    if (gWorldCollision->rayCast(&backFrom, &backTo, &tri, &backHit, &normal, (s32*)&surface)) {
+        if (surface != NULL && surface->unk20 != 0) {
+            if (surface->kind == 0x33) {
+                sub->takeDamage(25);
+            }
+            unk3C = 1;
+            reset();
+            return;
+        }
+        if (normal.z < 0.3f) {
+            Vec3f depth;
+
+            vec3_diff(&depth, &backHit, &backTo);
+            if (vec3_dot(&normal, &depth) >= 0.0f) {
+                Vec3f push;
+
+                vec3_project(&push, &depth, &normal);
+                vec3_scale(&push, 1.1f);
+                vec3_sum(&back, &push, &back);
+                vec3_sum(&front, &push, &front);
+                vec3_sum(&backTo, &push, &backTo);
+                vec3_diff(&dir, &front, &back);
+                vec3_normalize(&dir, &dir);
+                vec3_addScaled(&next, &back, &dir, 1.0f);
+                {
+                    Vec3f into;
+                    vec3_project(&into, &vel, &normal);
+                    vec3_diff(&vel, &vel, &into);
+                }
+            }
+        }
     }
-    back = next;
-    vec3_addScaled(&back, &dir, -1.0f);
-    front = next;
-    vec3_addScaled(&front, &dir, 2.0f);
+    VEC3_OFFSET(front, next, dir, 2.0f);
+    VEC3_OFFSET(back, next, dir, -1.0f);
 
     // The front wheel.
-    wasAirborne = Driving_noTarget(player);
-    wasDown = player->unk198 != 0 && player->unk19C != 0;
-    frontFound = TRUE;
-    if (Driving_PickGround(&front, &a, probes[0], probes[3], &onA)) {
+    s32 wasAirborne = Driving_noTarget(player);
+    s32 wasDown = player->unk198 != 0 && player->unk19C != 0;
+    Vec3f frontGround;
+    s32 onFront;
+    s32 found;
+    if (Driving_PickGround(&front, &frontGround, probes[0], probes[3], &onFront)) {
+        found = TRUE;
         unk6C = 0;
     } else {
-        frontFound = FALSE;
+        found = FALSE;
         unk6C++;
     }
-    probes2[0] = onA ? probes[0] : probes[3];
-    if (front.z < a.z) {
-        GroundSurface* s;
+    if (onFront) {
+        probes2[0] = probes[0];
+    } else {
+        probes2[0] = probes[3];
+    }
+    if (frontGround.z > front.z) {
+        front = frontGround;
+        if (found) {
+            if (Driving_isSafe(probes2[0])) {
+                Vec2f moved;
 
-        front = a;
-        if (frontFound) {
-            s = probes2[0]->surface;
-            if (s == NULL || (s->kind != 0x2D && s->kind != 0x33 && s->kind != 0x2E)) {
-                f32 dx = pos.x - unk7C.x;
-                f32 dy = pos.y - unk7C.y;
-
+                moved.x = pos.x - unk7C.x;
+                moved.y = pos.y - unk7C.y;
                 if (unk94 != 0) {
-                    f32 ex = pos.x - unk88.x;
-                    f32 ey = pos.y - unk88.y;
+                    Vec2f past;
 
-                    if (ex * ex + ey * ey > 100.0f) {
+                    past.x = pos.x - unk88.x;
+                    past.y = pos.y - unk88.y;
+                    if (past.x * past.x + past.y * past.y > 100.0f) {
                         unk7C = unk88;
                         unk94 = 0;
                     }
-                } else if (dx * dx + dy * dy > 100.0f) {
+                } else if (moved.x * moved.x + moved.y * moved.y > 100.0f) {
                     unk94 = 1;
                     unk88 = pos;
                 }
             }
         }
-        s = probes2[0]->surface;
-        if (s != NULL && s->unk20 != 0) {
-            if (s->kind == 0x33) {
+        if (probes2[0]->surface != NULL && probes2[0]->surface->unk20 != 0) {
+            if (probes2[0]->surface->kind == 0x33) {
                 sub->takeDamage(25);
             }
             unk3C = 1;
@@ -781,23 +878,36 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             return;
         }
         if (player->unk1A0 == 0) {
+            Vec3f n;
             f32 c;
 
             n = probes2[0]->normal;
-            if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
+            if (vec3_isZero(&n)) {
                 n.z = 1.0f;
             }
             c = vec3_dot(&dir, &n);
             if (c > 0.996f && n.z > 0.707f && gGameSettings->difficulty != 0) {
-                if (up.x == 0.0f && up.y == 0.0f && up.z == 0.0f) {
+                // Head on: stops level against the wall, respawns if the timer allows, and crashes into it.
+                dir.z = 0.0f;
+                vec3_normalize(&dir, &dir);
+                n = probes2[0]->normal;
+                if (vec3_isZero(&up)) {
                     up.z = 1.0f;
                 }
-                Driving_hitWall(this, player, &dir, &up, &side, &pos, &vel, probes2[0]);
+                vec3_clear(&vel);
+                vec3_cross(&dir, &up, &side);
+                player->unk234 = NULL;
+                speed = 0.0f;
+                obj->setMotion(&vel, speed);
+                obj->turnTo(&dir, &up);
+                obj->moveTo(&pos, 1);
+                respawn();
+                player->crash(obj);
+                player->setTargetPoint(&probes2[0]->ground);
                 player->handleEvent(OBB_EV_Slam);
                 player->unk1B8 = 0;
                 return;
-            }
-            if (vel.z < -18.0f && c < -0.5f) {
+            } else if (vel.z < -18.0f && c < -0.5f) {
                 player->handleEvent(OBB_EV_LandFront);
             }
         }
@@ -810,34 +920,29 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     }
 
     // The back wheel: its ground sets the surface's factors.
-    Driving_PickGround(&back, &b, probes[1], probes[4], &onB);
-    if (back.z < b.z) {
-        GroundSurface* s;
-
-        back = b;
-        probes2[1] = onB ? probes[1] : probes[4];
-        s = probes2[1]->surface;
-        if (s == NULL) {
-            surfaceName[0] = '\0';
-            unk3C = 0;
-            unk2C = 1.0f;
-            unk30 = 1.0f;
-            unk28 = 1.0f;
-            unk34 = 12.0f;
-            unk38 = 60.0f;
+    Vec3f backGround;
+    s32 onBack;
+    Driving_PickGround(&back, &backGround, probes[1], probes[4], &onBack);
+    if (backGround.z > back.z) {
+        back = backGround;
+        if (onBack) {
+            probes2[1] = probes[1];
         } else {
+            probes2[1] = probes[4];
+        }
+        if (probes2[1]->surface != NULL) {
             if (player->isOnRamp()) {
                 unk2C = 1.0f;
                 unk30 = 1.0f;
             } else {
-                unk2C = SURFACE_F32(s, 0x4);
-                unk30 = SURFACE_F32(s, 0xC);
+                unk2C = SURFACE_F32(probes2[1]->surface, 0x4);
+                unk30 = SURFACE_F32(probes2[1]->surface, 0xC);
             }
-            unk28 = SURFACE_F32(s, 0x8);
-            unk34 = SURFACE_F32(s, 0x24);
-            unk38 = SURFACE_F32(s, 0x28);
-            Name8_ToBaseName(surfaceName, (u8*)s + 0x18);
-            unk3C |= s->unk20;
+            unk28 = SURFACE_F32(probes2[1]->surface, 0x8);
+            unk34 = SURFACE_F32(probes2[1]->surface, 0x24);
+            unk38 = SURFACE_F32(probes2[1]->surface, 0x28);
+            Name8_ToBaseName(surfaceName, (u8*)probes2[1]->surface + 0x18);
+            unk3C |= probes2[1]->surface->unk20;
             if (unk3C != 0) {
                 if (probes2[1]->surface->kind == 0x33) {
                     sub->takeDamage(25);
@@ -845,23 +950,42 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
                 reset();
                 return;
             }
+        } else {
+            surfaceName[0] = '\0';
+            unk3C = 0;
+            unk2C = 1.0f;
+            unk30 = 1.0f;
+            unk28 = 1.0f;
+            unk34 = 12.0f;
+            unk38 = 60.0f;
         }
         if (player->unk1A4 == 0) {
+            Vec3f n;
             f32 c;
 
             n = probes2[1]->normal;
-            if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
+            if (vec3_isZero(&n)) {
                 n.z = 1.0f;
             }
             c = vec3_dot(&dir, &n);
             if (c > 0.996f && n.z > 0.707f && gGameSettings->difficulty != 0) {
+                dir.z = 0.0f;
+                vec3_normalize(&dir, &dir);
                 up = probes2[1]->normal;
-                Driving_hitWall(this, player, &dir, &up, &side, &pos, &vel, probes2[1]);
+                vec3_clear(&vel);
+                vec3_cross(&dir, &up, &side);
+                player->unk234 = NULL;
+                speed = 0.0f;
+                obj->setMotion(&vel, speed);
+                obj->turnTo(&dir, &up);
+                obj->moveTo(&pos, 1);
+                respawn();
+                player->crash(obj);
+                player->setTargetPoint(&probes2[1]->ground);
                 player->handleEvent(OBB_EV_Slam);
                 player->unk1B8 = 0;
                 return;
-            }
-            if (vel.z < -18.0f && c > 0.5f) {
+            } else if (vel.z < -18.0f && c > 0.5f) {
                 player->handleEvent(OBB_EV_LandBack);
             }
         }
@@ -875,19 +999,16 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     vec3_diff(&dir, &front, &back);
     vec3_normalize(&dir, &dir);
     next = back;
-    vec3_addScaled(&next, &back, 1.0f);
-    vec3_addScaled(&next, &front, 1.0f);
-    next.x *= 0.33333334f;
-    next.y *= 0.33333334f;
-    next.z *= 0.33333334f;
-    a = next;
-    vec3_addScaled(&a, &up, 3.0f);
-    Driving_PickGround(&a, &b, probes[5], probes[5], &onC);
-    if (a.z < b.z && up.z < 0.0f) {
-        GroundSurface* s = probes[5]->surface;
-
-        if (s != NULL) {
-            unk3C = s->unk20;
+    vec3_sum(&next, &next, &back);
+    vec3_sum(&next, &next, &front);
+    vec3_scale(&next, 0.33333334f);
+    VEC3_OFFSET(head, next, up, 3.0f);
+    Vec3f headGround;
+    s32 onHead;
+    Driving_PickGround(&head, &headGround, probes[5], probes[5], &onHead);
+    if (headGround.z > head.z && up.z < 0.0f) {
+        if (probes[5]->surface != NULL) {
+            unk3C = probes[5]->surface->unk20;
             if (unk3C != 0) {
                 if (probes[5]->surface->kind == 0x33) {
                     sub->takeDamage(25);
@@ -898,13 +1019,12 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
         }
         if (!respawn()) {
             Vec3f at;
+            s32 crashes;
 
             dir.z = 0.0f;
             vec3_normalize(&dir, &dir);
             up = probes[5]->normal;
-            vel.z = 0.0f;
-            vel.y = 0.0f;
-            vel.x = 0.0f;
+            vec3_clear(&vel);
             vec3_cross(&dir, &up, &side);
             at = probes[5]->ground;
             at.z += 1.0f;
@@ -914,7 +1034,8 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             obj->turnTo(&dir, &up);
             obj->moveTo(&at, 1);
             player->setTargetPoint(&probes[5]->ground);
-            if (player->isFast() || player->isPassThrough()) {
+            crashes = !player->isFast() && !player->isPassThrough();
+            if (!crashes) {
                 return;
             }
         }
@@ -928,57 +1049,50 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     }
     pos = next;
     // On easy routes the heading stays within the route's direction.
-    if (Driving_throwing(player) == 0 && followRoute && !Driving_noTarget(player)) {
-        Vec3f route;
-        Vec3f h;
-        Vec3f rest;
-        f32 c;
+    if (Driving_posing(player) == 0) {
+        if (followRoute) {
+            if (!Driving_noTarget(player)) {
+                Vec3f route;
+                Vec3f heading;
+                Vec3f part;
+                Vec3f rest;
+                f32 c;
 
-        h = dir;
-        route = player->unk500;
-        vec3_normalize(&h, &h);
-        vec3_normalize(&route, &route);
-        c = vec3_dot(&h, &route);
-        if (c < 0.0f) {
-            c = -c;
+                heading = dir;
+                route = player->unk500;
+                vec3_normalize(&heading, &heading);
+                vec3_normalize(&route, &route);
+                c = vec3_dot(&heading, &route);
+                if (c < 0.0f) {
+                    c = -c;
+                }
+                vec3_scaled(&part, &route, c);
+                vec3_diff(&rest, &dir, &part);
+                if (vec3_length(&rest) > c) {
+                    vec3_normalize(&rest, &rest);
+                    vec3_scale(&rest, c);
+                }
+                vec3_sum(&dir, &part, &rest);
+            }
         }
-        a.x = route.x * c;
-        a.y = route.y * c;
-        a.z = route.z * c;
-        vec3_diff(&rest, &dir, &a);
-        if (c < vec3_length(&rest)) {
-            vec3_normalize(&rest, &rest);
-            rest.x *= c;
-            rest.y *= c;
-            rest.z *= c;
-        }
-        dir.x = a.x + rest.x;
-        dir.y = a.y + rest.y;
-        dir.z = a.z + rest.z;
     }
     // Over the ground's top speed both wheels drag on its grip.
-    if (player->unk1A0 != 0 && player->unk1A4 != 0) {
+    if (Driving_hasTargets(player)) {
         speed = vec3_length(&vel);
-        if (unk2C * unk10 < speed && !player->isOnRamp()) {
-            f32 f;
-
-            if (player->unk154 == 0 && player->unk178 == 0) {
-                vel.x *= 0.99f;
-                vel.y *= 0.99f;
-                vel.z *= 0.99f;
+        if (speed > unk2C * unk10 && !player->isOnRamp()) {
+            if (Driving_coasting(player)) {
+                vec3_scale(&vel, drag);
             }
-            f = 1.0f - (1.0f - unk30) * (1.0f - t);
-            vel.x *= f;
-            vel.y *= f;
-            vel.z *= f;
+            vec3_scale(&vel, 1.0f - (1.0f - unk30) * (1.0f - t));
         }
     }
     // Landing (hard 0x87, soft 0x88) and taking off (0x86).
-    if (!wasDown && player->unk198 != 0 && player->unk19C != 0) {
+    if (Driving_landed(player, wasDown)) {
+        Vec3f n;
         f32 v;
 
         n = probes2[0]->normal;
-        if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
+        if (vec3_isZero(&n)) {
             n.z = 1.0f;
         }
         v = vec3_dot(&vel, &n);
@@ -991,7 +1105,7 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
         player->handleEvent(OBB_EV_Launched);
     }
     // A landing (or a pending award) scores the jump's trick.
-    if ((!wasDown && player->unk198 != 0 && player->unk19C != 0) || player->unk1CC != 0) {
+    if (Driving_scores(player, wasDown)) {
         s32 points;
 
         player->unk1CC = 0;
@@ -1001,7 +1115,11 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
             ParticleEffect* fx;
 
             player->playSound(S_STUNT);
-            player->handleEvent(points >= 101 ? 0x4D : 0x4C);
+            if (points > 100) {
+                player->handleEvent(0x4D);
+            } else {
+                player->handleEvent(0x4C);
+            }
             Name8_Copy(name, "FXfont");
             fx = (ParticleEffect*)player->findEffect(name);
             if (fx != NULL) {
@@ -1025,33 +1143,33 @@ void DrivingMotion::update(s32 dt) {  // differs: draft (0x3270 bytes): written 
     }
     // Lean into the turn.
     {
+        Vec3f leaned;
         f32 target = steer * -0.45f;
-        f32 k;
 
         if (Driving_turning(player)) {
-            k = t * 3.0f;
+            f32 k = t * 3.0f;
+
             target = 0.0f;
+            lean = target * k + lean * (1.0f - k);
         } else {
-            k = t * 6.0f;
+            f32 k = t * 6.0f;
+
+            lean = target * k + lean * (1.0f - k);
         }
-        lean = target * k + lean * (1.0f - k);
         player->unk22C = lean;
-        vec3_rotate_axis_angle(&up, &b, &dir, lean);
-        if (dir.x == 0.0f && dir.y == 0.0f && dir.z == 0.0f) {
+        vec3_rotate_axis_angle(&up, &leaned, &dir, lean);
+        if (vec3_isZero(&dir)) {
             dir.x = 1.0f;
         }
-        if (b.x == 0.0f && b.y == 0.0f && b.z == 0.0f) {
-            b.z = 1.0f;
+        if (vec3_isZero(&leaned)) {
+            leaned.z = 1.0f;
         }
         player->unk234 = NULL;
         obj->setMotion(&vel, speed);
-        obj->turnTo(&dir, &b);
+        obj->turnTo(&dir, &leaned);
         obj->moveTo(&pos, 1);
     }
 }
-#else
-INCLUDE_ASM("src/seg2/driving_motion", update__13DrivingMotionl);
-#endif
 
 // Finds the ground under `pos` in the world (probeB) and, when the player has a second ground
 // (Player::unk234), in that too (probeA); `*onA` is set when the second is found and higher.
