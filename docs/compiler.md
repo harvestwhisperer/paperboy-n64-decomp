@@ -1418,3 +1418,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   elements of rectangles (`f32 box[4]`), written and read there; the spill slots' order gave the variables declared at the top (`start`, `scaleX`,
   `scaleY`, `tileX1`). The last 224 were one thing: the same far register (`$f14`) for every x difference, `$f0` for every y one, is one `dx` and one
   `dy` for the whole function.
+- The same registers for the loop variables of two different loop nests (`$a0`, `$a1`: bytes of the 4-bit loop, pixels of the other;
+  `$t3`: the row) are variables of the whole function (`blitRaw__10GolSurface...`).
+- Products that fall one register short of the ROM's (`$a2`, `$a1`, `$t0` for `$a3`, `$a2`, `$a1`): all prefer `LO`, the first allocated gets it
+  and is moved by reload to the next free register. Two with the same references and life are taken in the order of their pseudos: the one
+  that gets `LO` is a local declared before the others are computed (`dstRow`, `blitRaw__10GolSurface...`).
+- A row counter allocated before the row's end pointer (`$a0` against `$a2`) although the end lives only 7 instructions: the loops carry no
+  loop notes, as `goto` loops (`fill__10GolSurfaceUl`; `-dl` without loop weight: 16 references over 81 against 3 over 7).
+- `u8 mid = fill >> 8;` against `u32`: the narrow set is scheduled before the counter's zero (`fill__10GolSurfaceUl`).

@@ -10,13 +10,16 @@
   junk (`pad/main_800012C8`, added by `obj_fit`).
 - Types: `GolSurface`, `GolPaletteBase`, `GolRect` in `include/types/gol_surface.h`; the
   wrappers' prototypes in `src/main/gol_surface.h`.
-- Versions: identical.
+- Built `-O3`, whole: `fill` and `blitRaw` in place, the rest is the tail in reverse source order.
+- `fill`'s loops are written with labels: the row counter (`$a0`) is allocated before the row's end (`$a2`) in every case, which
+  fits the references counted without loop weight only (counter 16/81, end 3/7; with loops 28/81 against 7/7). Every `do`/`for`
+  wording tried gives the end the lower register. `blitRaw`'s loops are real ones.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `fill__10GolSurfaceUl` | `vfunc9`: fill with a pixel value | vtable | NON_MATCHING tier 1: row counter/end registers swapped | |
-| `blitRaw__10GolSurfacellPUclP7GolRect` | `vfunc11`: copy a rectangle from memory | vtable | NON_MATCHING tier 1: regalloc, address order | |
+| `fill__10GolSurfaceUl` | `vfunc9`: fill with a pixel value | vtable | matching | |
+| `blitRaw__10GolSurfacellPUclP7GolRect` | `vfunc11`: copy a rectangle from memory | vtable | matching | |
 | `blit__10GolSurfacellP10GolSurfaceP7GolRect` | `vfunc10`: copy from another surface (palette too) | vtable | matching | |
 | `copyFrontToBack__10GolSurfacePvssl`…`lock__10GolSurfacePPUcPll` | `vfunc13`…`vfunc2`: stubs, palette getter, lock/unlock | vtable | matching | |
 | `_._10GolSurface`, `__10GolSurface` | destructor, constructor | | matching | |

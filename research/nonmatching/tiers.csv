@@ -1,6 +1,4 @@
 function,tu,tier,differs
-fill__10GolSurfaceUl,src/main/gol_surface,1,row counter and row end swap registers
-blitRaw__10GolSurfacellPUclP7GolRect,src/main/gol_surface,1,register allocation; address order in the 4-bit loop
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
 SfxRegistry_ReadSpb,src/main/spb_reader,1,"one switch case constant in $a3 instead of $v0: the ROM's inner loop had 8 more instructions at loop.c's time"
