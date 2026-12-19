@@ -41,19 +41,24 @@ static inline u8 firstPort(PakSaveMenu* self) {
     return 0;
 }
 
+// The device on port i.
+static inline ControllerDevice* deviceAt(N64ControllerSystem* sys, s32 i) {
+    return sys->entries[i];
+}
+
 // Whether the first controller's pak is present and its file system is usable.
 static inline s32 pakReady(PakSaveMenu* self) {
     PakFileSystem* pak = self->getPak();
     N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
     self->rereadPak();
-    ControllerDevice* dev = sys->entries[0];
-    s32 ready;
-    if (dev == NULL || !dev->pakInit()) {
-        ready = FALSE;
-    } else {
-        ready = pak->state == 0;
+    ControllerDevice* dev = deviceAt(sys, 0);
+    if (dev == NULL) {
+        return FALSE;
     }
-    return ready;
+    if (!dev->pakInit()) {
+        return FALSE;
+    }
+    return pak->state == 0;
 }
 
 // Asks to delete the save file (modes 4 and 5) when it is there.
@@ -380,10 +385,10 @@ s32 PakSaveMenu::wasPakSwapped() {
         }
     }
     unkC20 = 0;
-    if (gInputRouter->hasRumblePak()) {
-        unkC1C = 0;
-    } else {
+    if (!gInputRouter->hasRumblePak()) {
         unkC1C = 1;
+    } else {
+        unkC1C = 0;
     }
 check:
     if (status == 10) {
@@ -517,11 +522,16 @@ void PakSaveMenu::saveGame() {
         ui->hideScreen();
         ui->showScreenById(0x2A);
     } else {
-        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0
-            && (buildSaveImage(), file.writeAt(0, save, SAVE_SIZE) == 0)) {
+        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0) {
+            buildSaveImage();
+            if (file.writeAt(0, save, SAVE_SIZE) == 0) {
             busy = 0;
             ui->hideScreen();
             ui->showScreenById(0x28);
+            } else {
+            ui->hideScreen();
+            ui->showScreenById(0x2B);
+            }
         } else {
             ui->hideScreen();
             ui->showScreenById(0x2B);
@@ -558,11 +568,16 @@ void PakSaveMenu::startSave() {
         ui->hideScreen();
         ui->showScreenById(0x2E);
     } else {
-        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0
-            && (buildSaveImage(), file.writeAt(0, save, SAVE_SIZE) == 0)) {
+        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0) {
+            buildSaveImage();
+            if (file.writeAt(0, save, SAVE_SIZE) == 0) {
             busy = 0;
             ui->hideScreen();
             ui->showScreenById(0x38);
+            } else {
+            ui->hideScreen();
+            ui->showScreenById(0x37);
+            }
         } else {
             ui->hideScreen();
             ui->showScreenById(0x37);
@@ -816,9 +831,8 @@ INCLUDE_ASM("src/seg2/pak_save_menu", applySaveImage__11PakSaveMenu);
 // differs: the return value is set before the frame is restored
 s32 PakSaveMenu::touchPak() {
     FileInfo info;
-    s32 r = 1;
     getPak();
-    return r;
+    return 1;
 }
 #else
 INCLUDE_ASM("src/seg2/pak_save_menu", touchPak__11PakSaveMenu);
@@ -828,25 +842,21 @@ INCLUDE_ASM("src/seg2/pak_save_menu", touchPak__11PakSaveMenu);
 #ifdef NON_MATCHING
 // differs: the pak check's branches
 void PakSaveMenu::checkPakForMenu() {
-    s32 next;
     mode = 1;
     gGameContextPtr->unk48->getControllerSystem();
     UiManager* ui = gUiManager;
     busy = 1;
     if (wasPakSwapped()) {
-        next = 1;
+        ui->showScreenById(1);
     } else if (isPakFull()) {
-        next = 4;
+        ui->showScreenById(4);
+    } else if (pakReady(this)) {
+        busy = 0;
+        ui->showScreenById(0xB);
     } else {
-        next = 0xB;
-        if (pakReady(this)) {
-            busy = 0;
-        } else {
-            unkC1C = 0;
-            next = 3;
-        }
+        unkC1C = 0;
+        ui->showScreenById(3);
     }
-    ui->showScreenById(next);
     rereadPakStatus();
 }
 #else
@@ -857,43 +867,40 @@ INCLUDE_ASM("src/seg2/pak_save_menu", checkPakForMenu__11PakSaveMenu);
 #ifdef NON_MATCHING
 // differs: the pak checks' branches (0x214 vs 0x234)
 void PakSaveMenu::checkPakForLoad() {
-    s32 next;
     busy = 1;
     UiManager* ui = gUiManager;
     if (mode == 2) {
         if (wasPakSwapped()) {
             ui->hideScreen();
-            next = 0x10;
+            ui->showScreenById(0x10);
         } else if (isPakUnreadable()) {
             ui->hideScreen();
-            next = 0x12;
-        } else if (!pakReady(this)) {
+            ui->showScreenById(0x12);
+        } else if (pakReady(this)) {
+            ui->hideScreen();
+            ui->showScreenById(0x19);
+        } else {
             busy = 0;
             unkC1C = 0;
             ui->hideScreen();
-            next = 0x13;
-        } else {
-            ui->hideScreen();
-            next = 0x19;
+            ui->showScreenById(0x13);
         }
-        ui->showScreenById(next);
     } else if (mode == 3) {
         if (wasPakSwapped()) {
             ui->hideScreen();
-            next = 0x1A;
+            ui->showScreenById(0x1A);
         } else if (isPakUnreadable()) {
             ui->hideScreen();
-            next = 0x1C;
-        } else if (!pakReady(this)) {
+            ui->showScreenById(0x1C);
+        } else if (pakReady(this)) {
+            ui->hideScreen();
+            ui->showScreenById(0x23);
+        } else {
             busy = 0;
             unkC1C = 0;
             ui->hideScreen();
-            next = 0x1D;
-        } else {
-            ui->hideScreen();
-            next = 0x23;
+            ui->showScreenById(0x1D);
         }
-        ui->showScreenById(next);
     }
     rereadPakStatus();
 }
@@ -905,26 +912,24 @@ INCLUDE_ASM("src/seg2/pak_save_menu", checkPakForLoad__11PakSaveMenu);
 #ifdef NON_MATCHING
 // differs: the pak check's branches
 void PakSaveMenu::checkPakForSave() {
-    s32 next;
     busy = 1;
     mode = 5;
     UiManager* ui = gUiManager;
     if (wasPakSwapped()) {
         ui->hideScreen();
-        next = 0x2D;
+        ui->showScreenById(0x2D);
     } else if (isPakFull()) {
         ui->hideScreen();
-        next = 0x2C;
-    } else if (!pakReady(this)) {
+        ui->showScreenById(0x2C);
+    } else if (pakReady(this)) {
+        ui->hideScreen();
+        ui->showScreenById(0x24);
+    } else {
         busy = 0;
         unkC1C = 0;
         ui->hideScreen();
-        next = 0x29;
-    } else {
-        ui->hideScreen();
-        next = 0x24;
+        ui->showScreenById(0x29);
     }
-    ui->showScreenById(next);
     rereadPakStatus();
 }
 #else
@@ -939,10 +944,7 @@ void PakSaveMenu::pollPak(s32 dt) {
         return;
     }
     PakFileSystem* pak = getPak();
-    if (sPakPollTime <= 500) {
-        sPakPollTime += dt;
-        return;
-    }
+    if (sPakPollTime > 500) {
     rereadPak();
     s32 changed = FALSE;
     if (pak->state == 0x13 || pak->state == 1) {
@@ -950,10 +952,10 @@ void PakSaveMenu::pollPak(s32 dt) {
     }
     if (changed) {
         if (pakReady(this) && pak->state == 0) {
-            if (gInputRouter->hasRumblePak()) {
-                unkC1C = 0;
-            } else {
+            if (!gInputRouter->hasRumblePak()) {
                 unkC1C = 1;
+            } else {
+                unkC1C = 0;
             }
         }
     }
@@ -977,6 +979,9 @@ void PakSaveMenu::pollPak(s32 dt) {
         }
     }
     sPakPollTime = 0;
+    } else {
+        sPakPollTime += dt;
+    }
 }
 #else
 INCLUDE_ASM("src/seg2/pak_save_menu", pollPak__11PakSaveMenul);
@@ -1012,10 +1017,10 @@ found:
         changed = TRUE;
     }
     if (changed) {
-        if (gInputRouter->hasRumblePak()) {
-            unkC1C = 0;
-        } else {
+        if (!gInputRouter->hasRumblePak()) {
             unkC1C = 1;
+        } else {
+            unkC1C = 0;
         }
     }
     lastStatus = pak->state;
@@ -1081,7 +1086,17 @@ INCLUDE_ASM("src/seg2/pak_save_menu", readSave__11PakSaveMenuPl);
 #ifdef NON_MATCHING
 // differs: the pak check's return paths
 s32 PakSaveMenu::isPakReady() {
-    return pakReady(this);
+    PakFileSystem* pak = getPak();
+    N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
+    rereadPak();
+    ControllerDevice* dev = deviceAt(sys, 0);
+    if (dev == NULL) {
+        return FALSE;
+    }
+    if (dev->pakInit()) {
+        return pak->state == 0;
+    }
+    return FALSE;
 }
 #else
 INCLUDE_ASM("src/seg2/pak_save_menu", isPakReady__11PakSaveMenu);
