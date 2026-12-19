@@ -77,7 +77,7 @@ class ObjectRecord {
     u8 getItemCount();
     void allocItems(u8 count);
     void setScript(const char* s);
-    void setId(u8 v);
+    void setId(s32 v) asm("setId__12ObjectRecordUc");
     void setVariantOnce(u8 v);
     void setName(const char* s);
     void setValue(s32 i, s8 v);
