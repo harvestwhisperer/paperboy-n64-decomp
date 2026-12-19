@@ -1418,3 +1418,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   elements of rectangles (`f32 box[4]`), written and read there; the spill slots' order gave the variables declared at the top (`start`, `scaleX`,
   `scaleY`, `tileX1`). The last 224 were one thing: the same far register (`$f14`) for every x difference, `$f0` for every y one, is one `dx` and one
   `dy` for the whole function.
+- `if (c) t = 0.0f; else { t = 1.0f; ... }` puts the zero in front of the branch (jump.c takes a lone assignment opening the `else` for a conditional
+  one); the ROM's `j` over the `else` had another statement first (`f32 term = k; t = 1.0f; t += term;`, `followTarget__12CameraDriverl`).

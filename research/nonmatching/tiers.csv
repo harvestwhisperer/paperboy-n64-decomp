@@ -25,8 +25,6 @@ func_800F4D48,src/seg2/object_desc_db,2,the ROM allocates a 0x18-byte frame
 getObject__12ObjectDescDbPCcl,src/seg2/object_desc_db,2,inner loop rotated; the ROM tests a copy of n at the top
 Str_CopyLower,src/seg2/object_desc_db,2,the ROM turns the tail call into a jump to the top
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
-followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
-setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
 create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
