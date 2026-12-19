@@ -18,8 +18,7 @@
   ("FXfont", "%d" of the description's `points`), "CHECKPOINT" (vfunc59 kind 10).
 - Free functions: `Script_GetQuadrant`, `Script_InterceptDir`, `Script_IsOnSide`, `Script_IsAhead` (vector
   tests and a bisected intercept direction used by the interpreter; Vec3f by value).
-- Strings: "FXfont" (compiled, `literal`), "%d" (`D_800B8FA0`) and "CHECKPOINT" (`D_800B92EC`)
-  stay `INCLUDE_RODATA` and are named from C until `interpret__14ScriptedObjectPUc` is C (it shares "%d").
+- Strings: "%d" (`interpret`, `addScore`), "CHECKPOINT" (`custom`), "FXfont" (`addScore`).
 - Data owned: `.rodata` the literals, `jtbl_800B8FA8` (the interpreter's), the vtable
   `_vt.14ScriptedObject`; `.bss` `sAddTimeText`, `sScriptPoint`.
 - Types: new `ScriptedObject`; first definitions (owners' names, for the merge) of
@@ -30,34 +29,33 @@
 - Versions: none seen.
 
 ## Functions (ROM order)
-Status: 62 matching, 29 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv`), 1 asm
-(`interpret__14ScriptedObjectPUc`, the interpreter, not attempted).
+Built `-O3` (pass 14): 91 of 92 match; `interpret__14ScriptedObjectPUc` is the draft.
 
 | Function | What | Status |
 |---|---|---|
-| `Script_GetQuadrant` | direction test (0..3) | tier 1 |
-| `Script_InterceptDir` | intercept direction | tier 2 |
+| `Script_GetQuadrant` | direction test (0..3) | matching |
+| `Script_InterceptDir` | intercept direction | matching |
 | `startObject__14ScriptedObject` | vfunc28: start (effects, 0x51, 0x4A, slot) | matching |
-| `setupScript__14ScriptedObject` | make timers and variables | tier 2 |
-| `release__14ScriptedObject` | vfunc24: release | tier 2 (needs `_._10TimedEvent`) |
-| `advance__14ScriptedObjectl` | vfunc26: frame update | tier 2 |
+| `setupScript__14ScriptedObject` | make timers and variables | matching |
+| `release__14ScriptedObject` | vfunc24: release | matching |
+| `advance__14ScriptedObjectl` | vfunc26: frame update | matching |
 | `checkRegions__14ScriptedObject` | sphere enter/leave messages | matching |
-| `sendNear__14ScriptedObject` | 0x33 to near objects | tier 3 (needs `_._15ObjectGroupIter`) |
-| `handleEvent__14ScriptedObjectl` | run the handler of a key | tier 2 |
+| `sendNear__14ScriptedObject` | 0x33 to near objects | matching |
+| `handleEvent__14ScriptedObjectl` | run the handler of a key | matching |
 | `interpret__14ScriptedObjectPUc` | the command interpreter (opcodes commented in the source) | NON_MATCHING tier 3 (pass 8: 0x3014 of 0x3568 bytes) |
-| `enterBehavior__14ScriptedObjectUc` | enter a state | tier 2 |
-| `nearestInGroupTo__14ScriptedObjectUlG5Vec3f`/`F434`/`F5D4` | nearest/nearest/farthest object of a group | tier 2 (iterator destructor name) |
-| `farthestPathPoint__14ScriptedObjectUl` | farthest point of a set | tier 2 |
+| `enterBehavior__14ScriptedObjectUc` | enter a state | matching |
+| `nearestInGroupTo__14ScriptedObjectUlG5Vec3f`/`F434`/`F5D4` | nearest/nearest/farthest object of a group | matching |
+| `farthestPathPoint__14ScriptedObjectUl` | farthest point of a set | matching |
 | `nearestRegionPoint__14ScriptedObjectUl`/`FFA20`/`FFB78` | sphere surface near/far/random point | matching |
-| `perform__14ScriptedObjectlUc` | vfunc58: push | tier 2 |
+| `perform__14ScriptedObjectlUc` | vfunc58: push | matching |
 | `shoot__14ScriptedObjectP5Vec3fT1PCc` | vfunc35: launch a child object | tier 3 |
-| `nextAnim__14ScriptedObject`/`0410` | vfunc36/37: next/previous animation | tier 1 |
-| `bounce__14ScriptedObjectP10GameObjectf` | bounce off an object | tier 2 |
-| `applyHouseMaterials__14ScriptedObject` | house materials by slot | tier 2 |
-| `setVarAt__14ScriptedObjectUll`..`setOdb__14ScriptedObjectP7OdbFile` | accessors, groups, points, arguments, messages | matching but those listed in tiers.csv |
-| `deleteScript__14ScriptedObject` | delete the script | tier 1 (needs `_._14ObjectBehavior`) |
-| `_._14ScriptedObject` | destructor | tier 1 (needs `_._14ScriptedObject`, `_._10GameObject`) |
-| `__14ScriptedObject` | constructor | tier 1 (needs `_vt.14ScriptedObject`) |
+| `nextAnim__14ScriptedObject`/`0410` | vfunc36/37: next/previous animation | matching |
+| `bounce__14ScriptedObjectP10GameObjectf` | bounce off an object | matching |
+| `applyHouseMaterials__14ScriptedObject` | house materials by slot | matching |
+| `setVarAt__14ScriptedObjectUll`..`setOdb__14ScriptedObjectP7OdbFile` | accessors, groups, points, arguments, messages | matching |
+| `deleteScript__14ScriptedObject` | delete the script | matching |
+| `_._14ScriptedObject` | destructor | matching |
+| `__14ScriptedObject` | constructor | matching |
 
 ## Open questions
 - `interpret__14ScriptedObjectPUc`: the interpreter; its opcodes are the vocabulary of the `.ODB`/script data.
@@ -92,3 +90,12 @@ Status: 62 matching, 29 `NON_MATCHING` (tiers in `research/nonmatching/tiers.csv
   stays the `D_800B8FA0` stub (shared).
 - 0x67 reads the difficulty's low byte (`lb 7`); 0x63/0x64's first argument is the timer as in
   0x62 (m2c read them otherwise; check when matching).
+
+## Pass 14: `-O3`
+- The tail runs from `setVarAt` to `setOdb` (the accessors first in the source), so the source order is: accessors, constructor,
+  destructor, `Script_*`, `reset`.., the events, `interpret`, `wake`.., the points and groups, `hasVar`.., `perform`, `shoot`,
+  the animation steps, `bounce`, then `findScriptEffect` to `setVarAt`.
+- `nextAnim`, `prevAnim`, `applyHouseMaterials` and `farthestPathPoint` are in place because they read fields through inline getters
+  (the world object, the entity's flags and table, the house's flags): written directly they count too few instructions.
+- GameObject's header accessors (`isRemoved`, `isFrozen`, `isInstanced`, `canPlaySounds`, `copyPosition`, `getPaths`..) and the
+  vector helpers (`vec3_distSq`, `vec3_scale`..) were inlined everywhere here.

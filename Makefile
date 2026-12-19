@@ -81,6 +81,7 @@ O3_SRCS := \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/route_map.cpp \
+    src/seg2/scripted_object.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \
     src/seg2/ui_commands.cpp \

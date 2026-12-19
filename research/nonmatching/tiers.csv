@@ -131,25 +131,6 @@ __10ObjectDesc,src/seg2/object_desc,2,names[] clearing loop shape (member array 
 func_800F4D48,src/seg2/object_desc_db,2,the ROM allocates a 0x18-byte frame
 getObject__12ObjectDescDbPCcl,src/seg2/object_desc_db,2,inner loop rotated; the ROM tests a copy of n at the top
 Str_CopyLower,src/seg2/object_desc_db,2,the ROM turns the tail call into a jump to the top
-Script_GetQuadrant,src/seg2/scripted_object,1,float registers of the three tests
-Script_InterceptDir,src/seg2/scripted_object,2,the ROM reads the offset through a pointer copy and schedules the bisection differently
-setupScript__14ScriptedObject,src/seg2/scripted_object,2,the timer array's construction loop and the copy loops' shape
-advance__14ScriptedObjectl,src/seg2/scripted_object,2,branch layout of the slow-motion and update tests
-handleEvent__14ScriptedObjectl,src/seg2/scripted_object,2,layout of the command search loops
-enterBehavior__14ScriptedObjectUc,src/seg2/scripted_object,2,the u8 state's register and the velocity copy
-farthestPathPoint__14ScriptedObjectUl,src/seg2/scripted_object,2,loop shape and the farthest point's copy
-perform__14ScriptedObjectlUc,src/seg2/scripted_object,2,case layout and the vector temporaries
-shoot__14ScriptedObjectP5Vec3fT1PCc,src/seg2/scripted_object,3,stack layout of the vector temporaries and the order of the sums
-nextAnim__14ScriptedObject,src/seg2/scripted_object,1,the animation count and index swap registers
-prevAnim__14ScriptedObject,src/seg2/scripted_object,1,the animation index's register
-bounce__14ScriptedObjectP10GameObjectf,src/seg2/scripted_object,2,the reflection's temporaries
-applyHouseMaterials__14ScriptedObject,src/seg2/scripted_object,2,branch layout of the house-table choice
-scaleParts__14ScriptedObjectf,src/seg2/scripted_object,1,the loop's registers
-makeGroups__14ScriptedObject,src/seg2/scripted_object,1,the null group's store is scheduled earlier
-findScriptEffect__14ScriptedObjectSc,src/seg2/scripted_object,2,the search loop's layout
-nearestPathPointIndex__14ScriptedObjectUlP5Vec3f,src/seg2/scripted_object,2,the loop's shape (the ROM tests the masked index at the top)
-nearestPathPoint__14ScriptedObjectUl,src/seg2/scripted_object,2,the position copy
-readArg__14ScriptedObjectPPUcPUc,src/seg2/scripted_object,2,the switch's layout
 addObject__5HouseP14ScriptedObject,src/seg2/house_events,2,search loop and array growth laid out differently
 addChild__5HouseP14ScriptedObject,src/seg2/house_events,2,search loop and array growth laid out differently
 hideNotToday__5House,src/seg2/house_events,2,the flag tests' branch layout
@@ -242,12 +223,6 @@ getNode__4PathUlP5Vec3f,src/seg2/path,2,branch layout of the zero-count cases (0
 getNodeDistance__4PathUlPf,src/seg2/path,2,the in-range store is laid out before the shared return
 update__16StrictPathMotionl,src/seg2/strict_path_motion,3,unverified draft (0x698 vs 0x6DC)
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
-release__14ScriptedObject,src/seg2/scripted_object,2,the actions loop shape
-sendNear__14ScriptedObject,src/seg2/scripted_object,3,the message temporaries' layout
-nearestInGroupTo__14ScriptedObjectUlG5Vec3f,src/seg2/scripted_object,2,vector copies
-nearestInGroup__14ScriptedObjectUl,src/seg2/scripted_object,2,vector copies
-farthestInGroup__14ScriptedObjectUl,src/seg2/scripted_object,2,vector copies
-randomInGroup__14ScriptedObjectUl,src/seg2/scripted_object,2,the random index
 unload__10LevelTable,src/seg2/level_table,1,the ROM passes 0 in $a1 to finish__5Route (declared without arguments)
 build__5World,src/seg3/world,2,register allocation (the index and the radius pointer) and stack slots; the bindings loop computes the slot's material table before the track
 setUpCamera__5WorldUlP13GolCameraBase,src/seg3/world,1,the animation set is loaded into its saved register directly; the ROM copies it from $a0

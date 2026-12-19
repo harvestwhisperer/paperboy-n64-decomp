@@ -1,9 +1,6 @@
 #ifndef SCRIPTED_OBJECT_H
 #define SCRIPTED_OBJECT_H
 
-// scripted_object holds the vtable (an INCLUDE_RODATA until its atlas name is given).
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/game_object.h"
