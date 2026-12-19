@@ -11,7 +11,7 @@ no | setDifficulty__12GameSettingsl | 800CE81C | 0x90 | - | - | game_session_fra
 no | setGirl__12GameSettingsl | 800CE8AC | 0x8 | - | - | game_session:1 cinema_state:1 game_sub_context:1 pak_save_menu:1 ui_option_item:1 menu_name_entry:1 | - | - | 0 | - | - | -
 no | _._12GameSettings | 800CE8B4 | 0x2C | - | - | game_sub_context:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
 ro-no ro:order da:- | setName__12GameSettingsPCc | 800CE8E0 | 0x1C | - | - | game_sub_context:1 pak_save_menu:1 menu_name_entry:1 | - | libc | 0 | - | - | 1: cheat_codes
-no | _._12Unk_800CE8FC | 800CE8FC | 0x24 | - | - | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
+no | _._12RoundSummary | 800CE8FC | 0x24 | - | - | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
 ro-no ro:order da:- | __12RoundSummary | 800CE920 | 0x24 | - | __12GameSettings | - | - | - | 0 | - | - | -
 no | clear__12RoundSummary | 800CE944 | 0x20 | - | __12GameSettings | game_sub_context:1 | - | - | 0 | - | - | -
 no | __12GameSettings | 800CE964 | 0xD8 | - | - | game_sub_context:1 | __12RoundSummary clear__12RoundSummary | - | 1: PLAYER | -; shared 1 | - | -

@@ -151,7 +151,7 @@ void GameSession::runFrame() {
             case 2: {
                 GameSettings* settings = gGameSettings;
                 unk4C->setMode(0);
-                if ((s8)gGameSubContext->unkFC > 0) {
+                if (gGameSubContext->unkFC > 0) {
                     switch (unk90) {
                         case 0:
                             if (canTogglePause(ui)) {
@@ -305,7 +305,7 @@ void GameSession::update() {
                     pickLevel = 1;
                     gSelectedLevel = index;
                     GameSubContext* s = gGameSubContext;
-                    *(u8*)&s->pad15C = s->countLevelFlags(gSelectedLevel);
+                    s->unk15C = s->countLevelFlags(gSelectedLevel);
                     s->setNextState(3);
                 }
             }

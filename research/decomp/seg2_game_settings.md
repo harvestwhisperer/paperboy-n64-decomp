@@ -33,7 +33,7 @@ Built `-O3`, whole: the two character functions are in place, all the others are
 | `setGirl__12GameSettingsl` | sets `unk18` | game_session, cinema_state, game_sub_context, ... | matching | |
 | `_._12GameSettings` | destructor (clears `gGameSettings`) | game_sub_context | matching | |
 | `setName__12GameSettingsPCc` | copies the player's name | game_sub_context, pak_save_menu, menu_name_entry | matching | |
-| `_._12Unk_800CE8FC` | an empty destructor of a class nothing else shows | none | matching (alias of `_._12Unk_800CE8FC`) | `_._12Unk_800CE8FC` |
+| `_._12RoundSummary` | an empty destructor of a class nothing else shows | none | matching (alias of `_._12RoundSummary`) | `_._12RoundSummary` |
 | `__12RoundSummary` | `RoundSummary`'s constructor | the constructor | matching | `__12RoundSummary` |
 | `clear__12RoundSummary` | clears an `RoundSummary` | constructor, game_sub_context | matching | |
 | `__12GameSettings` | constructor | game_sub_context | matching | |
@@ -41,13 +41,13 @@ Built `-O3`, whole: the two character functions are in place, all the others are
 | `getCameraZoom__12GameSettingsSc` | gets it | chase_camera, ui_manager, pak_save_menu | matching | |
 
 ## Open questions
-- `_._12Unk_800CE8FC` stands between `setName` and `__12RoundSummary`, so its source place is right after `RoundSummary`'s
+- `_._12RoundSummary` stands between `setName` and `__12RoundSummary`, so its source place is right after `RoundSummary`'s
   constructor: it is probably `RoundSummary::~RoundSummary()`. Under `-O3` `~GameSettings` inlines an empty destructor, so
   nothing calls it (proposed: `_._12RoundSummary`, and the stand-in class goes).
 - `gCheatCodes` is an `CheatCodes` (its constructor in cheat_codes stores `this` there), so
   `Unk_80128620` (game.h) is that class.
 
 ## Reported to the coordinator
-- Renames: `_._12Unk_800CE8FC -> _._12Unk_800CE8FC`, `__12RoundSummary -> __12RoundSummary` (auto).
+- Renames: `_._12RoundSummary -> _._12RoundSummary`, `__12RoundSummary -> __12RoundSummary` (auto).
 - `Unk_80128620` (game.h, unowned) gained `unk268`..`unk274` after its last field; it is
   `CheatCodes` (U2's cheat_codes).

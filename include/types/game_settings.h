@@ -3,12 +3,6 @@
 
 #include "common.h"
 
-// A class game_settings defines only an empty destructor of (_._12Unk_800CE8FC); nothing in the ROM
-// constructs or deletes one.
-struct Unk_800CE8FC {
-    ~Unk_800CE8FC();
-};
-
 // The 0x14-byte member at GameSettings::unk90 (built by __12RoundSummary, cleared by
 // clear).
 struct RoundSummary {
@@ -22,6 +16,7 @@ struct RoundSummary {
     /* 0x10 */ u8 unk10;
 
     RoundSummary();
+    ~RoundSummary();
     void clear();
 };
 SIZE_ASSERT(RoundSummary, 0x14);

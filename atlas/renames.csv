@@ -10507,3 +10507,31 @@ date,old,new,reason
 2026-12-19,updateFrame__6N64App,updateFrame__6N64AppPv,"runFrame__11GameSession passes it the session, which it ignores"
 2026-12-19,updateFrameRate__10RoundClock,updateFrameRate__10RoundClockl,"update__11GameSession passes it the elapsed time, which it ignores"
 2026-12-19,update__14MusAudioDriver,update__14MusAudioDriverl,takes the frame time SoundFrontEnd::update passes on (unused)
+2026-12-19,gContQueryMsg,sContQueryMsg,file-local static of n64_controller_system
+2026-12-19,gContReplyMsg,sContReplyMsg,file-local static of n64_controller_system
+2026-12-19,gPfsIsPlugMsg,sPfsIsPlugMsg,file-local static of n64_controller_system
+2026-12-19,gPfsInitPakMsg,sPfsInitPakMsg,file-local static of n64_controller_system
+2026-12-19,gPfsAllocateFileMsg,sPfsAllocateFileMsg,file-local static of n64_controller_system
+2026-12-19,gPfsFindFileMsg,sPfsFindFileMsg,file-local static of n64_controller_system
+2026-12-19,gPfsDeleteFileMsg,sPfsDeleteFileMsg,file-local static of n64_controller_system
+2026-12-19,gPfsReadWriteFileMsg,sPfsReadWriteFileMsg,file-local static of n64_controller_system
+2026-12-19,gPfsRepairIdMsg,sPfsRepairIdMsg,file-local static of n64_controller_system
+2026-12-19,gMotorInitMsg,sMotorInitMsg,file-local static of n64_controller_system
+2026-12-19,gMotorStartMsg,sMotorStartMsg,file-local static of n64_controller_system
+2026-12-19,gMotorStopMsg,sMotorStopMsg,file-local static of n64_controller_system
+2026-12-19,gMotorForceStopMsg,sMotorForceStopMsg,file-local static of n64_controller_system
+2026-12-19,gPfsNumFilesMsg,sPfsNumFilesMsg,file-local static of n64_controller_system
+2026-12-19,gPfsFileStateMsg,sPfsFileStateMsg,file-local static of n64_controller_system
+2026-12-19,gPfsFreeBlocksMsg,sPfsFreeBlocksMsg,file-local static of n64_controller_system
+2026-12-19,gContThreadStarted,sContThreadStarted,file-local static of n64_controller_system
+2026-12-19,gContReadCallback,sContReadCallback,file-local static of n64_controller_system
+2026-12-19,gContRequestMQ,sContRequestMQ,file-local static of n64_controller_system
+2026-12-19,gContRequestMsgBuf,sContRequestMsgBuf,file-local static of n64_controller_system
+2026-12-19,gContReplyMQ,sContReplyMQ,file-local static of n64_controller_system
+2026-12-19,gContReplyMsgBuf,sContReplyMsgBuf,file-local static of n64_controller_system
+2026-12-19,gContSiMQ,sContSiMQ,file-local static of n64_controller_system
+2026-12-19,gContSiMsgBuf,sContSiMsgBuf,file-local static of n64_controller_system
+2026-12-19,gContSpareMQ,sContSpareMQ,file-local static of n64_controller_system
+2026-12-19,gContSpareMsgBuf,sContSpareMsgBuf,file-local static of n64_controller_system
+2026-12-19,gContScClient,sContScClient,file-local static of n64_controller_system
+2026-12-19,_._12Unk_800CE8FC,_._12RoundSummary,"empty destructor right before the constructor of RoundSummary; -O3 inlines it, so nothing calls it"

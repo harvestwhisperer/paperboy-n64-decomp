@@ -104,7 +104,7 @@ RoundSummary::RoundSummary() {
 }
 
 // An empty destructor of a class the ROM shows nothing else of (no constructor, no callers).
-Unk_800CE8FC::~Unk_800CE8FC() {
+RoundSummary::~RoundSummary() {
 }
 
 void GameSettings::setName(const char* s) {

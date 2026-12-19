@@ -11,7 +11,7 @@
 - Built `-O3`: `ControllerSystem_ThreadMain`, `start`, `restart` in place, the rest is the tail in reverse source order;
   `start` inlines `startThread` and `refresh`, the constructor `init`, `tryInitAccessory` `pfsInitPak`. Whole.
 - Data owned: `jtbl_80004D60` (the request switch), `_vt.19N64ControllerSystem`; .data the request messages
-  (`OSScMsg`, code first), `gContThreadStarted`, `gContReadCallback`; .bss the request, reply and SI queues with their
+  (`OSScMsg`, code first), `sContThreadStarted`, `sContReadCallback`; .bss the request, reply and SI queues with their
   buffers, the scheduler client. All `static` (nothing else refers to them).
 - Types: `N64ControllerSystem` (`include/types/n64_controller_system.h`): asm labels for
   `startThread`/`refresh`/`setSched`; the argument blocks paperboy-n64 defined in its `.cpp` moved
@@ -28,7 +28,7 @@
 | `restart__19N64ControllerSystem` | disconnects all, re-queries, rebinds | matching | |
 | `ControllerSystem_ThreadMain` | the controller thread (`extern "C"`) | matching | `threadEntry` (tentative: paperboy-n64) |
 | `findOrDefault`, `findByPort` | `&devices[i]` | matching | |
-| `ControllerSystem_SetReadCallback` | sets `gContReadCallback` (`extern "C"`) | matching | `setEventCallback` (tentative: paperboy-n64) |
+| `ControllerSystem_SetReadCallback` | sets `sContReadCallback` (`extern "C"`) | matching | `setEventCallback` (tentative: paperboy-n64) |
 | `pfsFreeBlocks` .. `pfsIsPlug`, `motorForceStop__19N64ControllerSystemP5OSPfs` | post one request and wait | matching | |
 | `isAbsolute`, `isJoyport`, `getChangeCount` | status queries | matching | |
 | `poll__19N64ControllerSysteml` | updates each enabled device | matching (`enabled` is read through an inline getter taking the device) | |

@@ -4,34 +4,34 @@
 # bss: 9 labels 800AE7C0-800AE890
 # table _vt.19N64ControllerSystem (n64_controller_system, 9 ptrs): init__19N64ControllerSystem _._19N64ControllerSystem findByPort__19N64ControllerSysteml findOrDefault__19N64ControllerSysteml shutdown__19N64ControllerSystem restart__19N64ControllerSystem poll__19N64ControllerSysteml getChangeCount__19N64ControllerSystem  + elsewhere gol_stream:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | start__19N64ControllerSystem | 80046BC0 | 0x170 | - | - | n64_app:1 | ControllerSystem_ThreadMain | createmesgqueue createthread libc recvmesg sched sendmesg startthread controller_device | 1 | gContQueryMsg gContThreadStarted gContRequestMQ gContRequestMsgBuf gContReplyMQ gContReplyMsgBuf gContScClient | - | -
-ro-no ro:- da:shared gContQueryMsg | restart__19N64ControllerSystem | 80046D30 | 0x110 | - | - | tbl:_vt.19N64ControllerSystem | - | libc recvmesg sendmesg controller_device | 0 | gContQueryMsg gContRequestMQ gContReplyMQ | - | -
-ro-no ro:shared _vt.19N64ControllerSystem da:shared gContQueryMsg | ControllerSystem_ThreadMain | 80046E40 | 0x538 | - | start__19N64ControllerSystem startThread__19N64ControllerSystem | - | - | contquery contreaddata controller createmesgqueue libc motor pfsallocatefile pfsdeletefile pfsfilestate pfsfreeblocks pfsinitpak pfsisplug pfsnumfiles pfsreadwritefile pfsrepairid pfssearchfile recvmesg sendmesg seteventmesg | 1 | gContReadCallback gContRequestMQ gContSiMQ gContSiMsgBuf gContSpareMQ gContSpareMsgBuf | - | -
+START | start__19N64ControllerSystem | 80046BC0 | 0x170 | - | - | n64_app:1 | ControllerSystem_ThreadMain | createmesgqueue createthread libc recvmesg sched sendmesg startthread controller_device | 1 | sContQueryMsg sContThreadStarted sContRequestMQ sContRequestMsgBuf sContReplyMQ sContReplyMsgBuf sContScClient | - | -
+ro-no ro:- da:shared sContQueryMsg | restart__19N64ControllerSystem | 80046D30 | 0x110 | - | - | tbl:_vt.19N64ControllerSystem | - | libc recvmesg sendmesg controller_device | 0 | sContQueryMsg sContRequestMQ sContReplyMQ | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared sContQueryMsg | ControllerSystem_ThreadMain | 80046E40 | 0x538 | - | start__19N64ControllerSystem startThread__19N64ControllerSystem | - | - | contquery contreaddata controller createmesgqueue libc motor pfsallocatefile pfsdeletefile pfsfilestate pfsfreeblocks pfsinitpak pfsisplug pfsnumfiles pfsreadwritefile pfsrepairid pfssearchfile recvmesg sendmesg seteventmesg | 1 | sContReadCallback sContRequestMQ sContSiMQ sContSiMsgBuf sContSpareMQ sContSpareMsgBuf | - | -
 no | findOrDefault__19N64ControllerSysteml | 80047378 | 0x20 | - | - | tbl:_vt.19N64ControllerSystem | - | - | 0 | - | - | 1: n64_controller_system
 no | findByPort__19N64ControllerSysteml | 80047398 | 0x20 | - | - | tbl:_vt.19N64ControllerSystem | - | - | 0 | - | - | 1: n64_controller_system
-no | ControllerSystem_SetReadCallback | 800473B8 | 0xC | - | - | - | - | - | 0 | gContReadCallback | - | -
-no | pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl | 800473C4 | 0x64 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | gPfsFreeBlocksMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState | 80047428 | 0x68 | - | - | pak_file_system:2 | - | recvmesg sendmesg | 0 | gPfsFileStateMsg gContRequestMQ gContReplyMQ | - | -
-ro-no ro:shared _vt.19N64ControllerSystem da:shared gContQueryMsg | pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2 | 80047490 | 0x68 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | gPfsNumFilesMsg gContRequestMQ gContReplyMQ | - | -
-no | motorForceStop__19N64ControllerSystemP5OSPfs | 800474F8 | 0x60 | - | - | controller_device:1 | - | recvmesg sendmesg | 0 | gMotorForceStopMsg gContRequestMQ gContReplyMQ | - | -
-no | motorStop__19N64ControllerSystemP5OSPfs | 80047558 | 0x60 | - | - | controller_device:1 | - | recvmesg sendmesg | 0 | gMotorStopMsg gContRequestMQ gContReplyMQ | - | -
-no | motorStart__19N64ControllerSystemP5OSPfs | 800475B8 | 0x60 | - | - | controller_device:1 | - | recvmesg sendmesg | 0 | gMotorStartMsg gContRequestMQ gContReplyMQ | - | -
-no | motorInit__19N64ControllerSystemP5OSPfsl | 80047618 | 0x64 | - | tryInitAccessory__19N64ControllerSystemP5OSPfsl | controller_device:2 | - | recvmesg sendmesg | 0 | gMotorInitMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsRepairId__19N64ControllerSystemP5OSPfs | 8004767C | 0x60 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | gPfsRepairIdMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc | 800476DC | 0x80 | - | - | pak_save_file:2 | - | recvmesg sendmesg | 0 | gPfsReadWriteFileMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4 | 8004775C | 0x78 | - | - | pak_file_system:2 | - | recvmesg sendmesg | 0 | gPfsDeleteFileMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl | 800477D4 | 0x80 | - | - | pak_save_file:1 pak_file_system:1 | - | recvmesg sendmesg | 0 | gPfsFindFileMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl | 80047854 | 0x88 | - | - | pak_save_file:1 | - | recvmesg sendmesg | 0 | gPfsAllocateFileMsg gContRequestMQ gContReplyMQ | - | -
-no | tryInitAccessory__19N64ControllerSystemP5OSPfsl | 800478DC | 0xB0 | - | - | pak_save_menu:2 | motorInit__19N64ControllerSystemP5OSPfsl | recvmesg sendmesg | 0 | gPfsInitPakMsg gContRequestMQ gContReplyMQ | - | -
-no | pfsInitPak__19N64ControllerSystemP5OSPfsl | 8004798C | 0x64 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | gPfsInitPakMsg gContRequestMQ gContReplyMQ | - | -
-ro-no ro:shared _vt.19N64ControllerSystem da:shared gContQueryMsg | pfsIsPlug__19N64ControllerSystemPUc | 800479F0 | 0x60 | - | - | pak_manager:1 | - | recvmesg sendmesg | 0 | gPfsIsPlugMsg gContRequestMQ gContReplyMQ | - | -
-ro-no ro:shared _vt.19N64ControllerSystem da:shared gContQueryMsg | isAbsolute__19N64ControllerSysteml | 80047A50 | 0x14 | - | - | pak_file_system:1 | - | - | 0 | - | - | -
+no | ControllerSystem_SetReadCallback | 800473B8 | 0xC | - | - | - | - | - | 0 | sContReadCallback | - | -
+no | pfsFreeBlocks__19N64ControllerSystemP5OSPfsPl | 800473C4 | 0x64 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | sPfsFreeBlocksMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsFileState__19N64ControllerSystemP5OSPfslP10OSPfsState | 80047428 | 0x68 | - | - | pak_file_system:2 | - | recvmesg sendmesg | 0 | sPfsFileStateMsg sContRequestMQ sContReplyMQ | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared sContQueryMsg | pfsNumFiles__19N64ControllerSystemP5OSPfsPlT2 | 80047490 | 0x68 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | sPfsNumFilesMsg sContRequestMQ sContReplyMQ | - | -
+no | motorForceStop__19N64ControllerSystemP5OSPfs | 800474F8 | 0x60 | - | - | controller_device:1 | - | recvmesg sendmesg | 0 | sMotorForceStopMsg sContRequestMQ sContReplyMQ | - | -
+no | motorStop__19N64ControllerSystemP5OSPfs | 80047558 | 0x60 | - | - | controller_device:1 | - | recvmesg sendmesg | 0 | sMotorStopMsg sContRequestMQ sContReplyMQ | - | -
+no | motorStart__19N64ControllerSystemP5OSPfs | 800475B8 | 0x60 | - | - | controller_device:1 | - | recvmesg sendmesg | 0 | sMotorStartMsg sContRequestMQ sContReplyMQ | - | -
+no | motorInit__19N64ControllerSystemP5OSPfsl | 80047618 | 0x64 | - | tryInitAccessory__19N64ControllerSystemP5OSPfsl | controller_device:2 | - | recvmesg sendmesg | 0 | sMotorInitMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsRepairId__19N64ControllerSystemP5OSPfs | 8004767C | 0x60 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | sPfsRepairIdMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsReadWriteFile__19N64ControllerSystemP5OSPfslUcllPUc | 800476DC | 0x80 | - | - | pak_save_file:2 | - | recvmesg sendmesg | 0 | sPfsReadWriteFileMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsDeleteFile__19N64ControllerSystemP5OSPfsUsUlPUcT4 | 8004775C | 0x78 | - | - | pak_file_system:2 | - | recvmesg sendmesg | 0 | sPfsDeleteFileMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsFindFile__19N64ControllerSystemP5OSPfsUsUlPUcT4Pl | 800477D4 | 0x80 | - | - | pak_save_file:1 pak_file_system:1 | - | recvmesg sendmesg | 0 | sPfsFindFileMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsAllocateFile__19N64ControllerSystemP5OSPfsUsUlPUcT4lPl | 80047854 | 0x88 | - | - | pak_save_file:1 | - | recvmesg sendmesg | 0 | sPfsAllocateFileMsg sContRequestMQ sContReplyMQ | - | -
+no | tryInitAccessory__19N64ControllerSystemP5OSPfsl | 800478DC | 0xB0 | - | - | pak_save_menu:2 | motorInit__19N64ControllerSystemP5OSPfsl | recvmesg sendmesg | 0 | sPfsInitPakMsg sContRequestMQ sContReplyMQ | - | -
+no | pfsInitPak__19N64ControllerSystemP5OSPfsl | 8004798C | 0x64 | - | - | pak_file_system:1 | - | recvmesg sendmesg | 0 | sPfsInitPakMsg sContRequestMQ sContReplyMQ | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared sContQueryMsg | pfsIsPlug__19N64ControllerSystemPUc | 800479F0 | 0x60 | - | - | pak_manager:1 | - | recvmesg sendmesg | 0 | sPfsIsPlugMsg sContRequestMQ sContReplyMQ | - | -
+ro-no ro:shared _vt.19N64ControllerSystem da:shared sContQueryMsg | isAbsolute__19N64ControllerSysteml | 80047A50 | 0x14 | - | - | pak_file_system:1 | - | - | 0 | - | - | -
 no | isJoyport__19N64ControllerSysteml | 80047A64 | 0x14 | - | - | pak_file_system:1 pak_save_menu:4 | - | - | 0 | - | - | -
 no | getChangeCount__19N64ControllerSystem | 80047A78 | 0xC | - | - | tbl:_vt.19N64ControllerSystem | - | - | 0 | - | - | 2: level_table game_object
 no | poll__19N64ControllerSysteml | 80047A84 | 0x110 | - | - | tbl:_vt.19N64ControllerSystem n64_app:1 | - | - | 0 | - | - | -
 no | shutdown__19N64ControllerSystem | 80047B94 | 0x94 | - | _._19N64ControllerSystem | tbl:_vt.19N64ControllerSystem n64_app:1 | - | stopthread | 0 | - | - | -
-no | startThread__19N64ControllerSystem | 80047C28 | 0xCC | - | - | - | ControllerSystem_ThreadMain | createmesgqueue createthread libc sched startthread | 1 | gContThreadStarted gContRequestMQ gContRequestMsgBuf gContReplyMQ gContReplyMsgBuf gContScClient | - | -
-no | refresh__19N64ControllerSystem | 80047CF4 | 0x40 | - | - | - | - | recvmesg sendmesg | 0 | gContQueryMsg gContRequestMQ gContReplyMQ | - | -
+no | startThread__19N64ControllerSystem | 80047C28 | 0xCC | - | - | - | ControllerSystem_ThreadMain | createmesgqueue createthread libc sched startthread | 1 | sContThreadStarted sContRequestMQ sContRequestMsgBuf sContReplyMQ sContReplyMsgBuf sContScClient | - | -
+no | refresh__19N64ControllerSystem | 80047CF4 | 0x40 | - | - | - | - | recvmesg sendmesg | 0 | sContQueryMsg sContRequestMQ sContReplyMQ | - | -
 no | _._19N64ControllerSystem | 80047D34 | 0x90 | - | - | tbl:_vt.19N64ControllerSystem n64_app:1 | shutdown__19N64ControllerSystem | input_manager | 1 | - | - | -
 no | __19N64ControllerSystem | 80047DC4 | 0xA8 | - | - | n64_app:1 | - | libc input_manager controller_device | 1 | - | - | -
 no | init__19N64ControllerSystem | 80047E6C | 0x5C | - | - | tbl:_vt.19N64ControllerSystem | - | libc input_manager | 0 | - | - | -

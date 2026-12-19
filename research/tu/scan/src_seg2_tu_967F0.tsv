@@ -8,7 +8,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CE8AC	setGirl__12GameSettingsl	8	0	0	order	-	0	0		no
 800CE8B4	_._12GameSettings	44	0	0	order	-	0	0		no
 800CE8E0	setName__12GameSettingsPCc	28	1	1	order	-	0	0		ro-no
-800CE8FC	_._12Unk_800CE8FC	36	0	0	order	-	0	0		no
+800CE8FC	_._12RoundSummary	36	0	0	order	-	0	0		no
 800CE920	__12RoundSummary	36	1	1	order	-	0	0		ro-no
 800CE944	clear__12RoundSummary	32	0	0	order	-	0	0		no
 800CE964	__12GameSettings	216	0	0	order	-	1	0		no

@@ -385,7 +385,7 @@ class GameSubContext {
     /* 0x0F4 */ u8 unkF4;
     /* 0x0F5 */ u8 padF5[3];
     /* 0x0F8 */ u32 unkF8;
-    /* 0x0FC */ u8 unkFC;
+    /* 0x0FC */ s8 unkFC;
     /* 0x0FD */ u8 unkFD;
     /* 0x0FE */ s8 unkFE;
     /* 0x0FF */ s8 unkFF;
@@ -407,7 +407,7 @@ class GameSubContext {
     /* 0x140 */ u8 unk140[20]; // 0x140..0x154 (12 byte file read + padding)
     /* 0x154 */ u32 unk154;
     /* 0x158 */ u32 unk158;
-    /* 0x15C */ u32 pad15C;
+    /* 0x15C */ u8 unk15C; // countLevelFlags() of the level picked from the menu
     /* 0x160 */ u32 unk160;
     /* 0x164 */ u32 unk164;
     /* 0x168 */ u32 unk168;

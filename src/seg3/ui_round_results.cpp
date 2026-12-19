@@ -53,7 +53,7 @@ static inline s32 isHard(GameSettings* settings) {
 // Whether the round collected the level's last coins (three, more than it had before).
 static inline s32 gotAllCoins(UiRoundResults* r) {
     return (s8)r->sub->countLevelFlags((u8)r->sub->levelIndex) >= 3 &&
-           (s8)r->sub->countLevelFlags((u8)r->sub->levelIndex) > *(u8*)&r->sub->pad15C;
+           (s8)r->sub->countLevelFlags((u8)r->sub->levelIndex) > r->sub->unk15C;
 }
 
 inline void UiRoundResults::select() {

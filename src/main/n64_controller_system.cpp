@@ -3,37 +3,37 @@
 #include "src/main/n64_controller_system.h"
 
 // The requests to the controller thread, by code: 7 queries the controllers, 10 to 23 are the Controller Pak and Rumble Pak
-// calls. gContReplyMsg answers each.
-static OSScMsg gContQueryMsg = { 7 };
-static OSScMsg gContReplyMsg = { 0 };
-static OSScMsg gPfsIsPlugMsg = { 10 };
-static OSScMsg gPfsInitPakMsg = { 11 };
-static OSScMsg gPfsAllocateFileMsg = { 12 };
-static OSScMsg gPfsFindFileMsg = { 13 };
-static OSScMsg gPfsDeleteFileMsg = { 14 };
-static OSScMsg gPfsReadWriteFileMsg = { 15 };
-static OSScMsg gPfsRepairIdMsg = { 16 };
-static OSScMsg gMotorInitMsg = { 17 };
-static OSScMsg gMotorStartMsg = { 18 };
-static OSScMsg gMotorStopMsg = { 19 };
-static OSScMsg gMotorForceStopMsg = { 23 };
-static OSScMsg gPfsNumFilesMsg = { 20 };
-static OSScMsg gPfsFileStateMsg = { 21 };
-static OSScMsg gPfsFreeBlocksMsg = { 22 };
+// calls. sContReplyMsg answers each.
+static OSScMsg sContQueryMsg = { 7 };
+static OSScMsg sContReplyMsg = { 0 };
+static OSScMsg sPfsIsPlugMsg = { 10 };
+static OSScMsg sPfsInitPakMsg = { 11 };
+static OSScMsg sPfsAllocateFileMsg = { 12 };
+static OSScMsg sPfsFindFileMsg = { 13 };
+static OSScMsg sPfsDeleteFileMsg = { 14 };
+static OSScMsg sPfsReadWriteFileMsg = { 15 };
+static OSScMsg sPfsRepairIdMsg = { 16 };
+static OSScMsg sMotorInitMsg = { 17 };
+static OSScMsg sMotorStartMsg = { 18 };
+static OSScMsg sMotorStopMsg = { 19 };
+static OSScMsg sMotorForceStopMsg = { 23 };
+static OSScMsg sPfsNumFilesMsg = { 20 };
+static OSScMsg sPfsFileStateMsg = { 21 };
+static OSScMsg sPfsFreeBlocksMsg = { 22 };
 
-static s32 gContThreadStarted = 0;
-static void (*gContReadCallback)(void) = NULL;
+static s32 sContThreadStarted = 0;
+static void (*sContReadCallback)(void) = NULL;
 
 // The request queue (the scheduler's retrace messages arrive here too), the reply queue and the SI event queue.
-static OSMesgQueue gContRequestMQ;
-static OSMesg gContRequestMsgBuf[16];
-static OSMesgQueue gContReplyMQ;
-static OSMesg gContReplyMsgBuf[1];
-static OSMesgQueue gContSiMQ;
-static OSMesg gContSiMsgBuf[1];
-static OSMesgQueue gContSpareMQ;
-static OSMesg gContSpareMsgBuf[1];
-static OSScClient gContScClient;
+static OSMesgQueue sContRequestMQ;
+static OSMesg sContRequestMsgBuf[16];
+static OSMesgQueue sContReplyMQ;
+static OSMesg sContReplyMsgBuf[1];
+static OSMesgQueue sContSiMQ;
+static OSMesg sContSiMsgBuf[1];
+static OSMesgQueue sContSpareMQ;
+static OSMesg sContSpareMsgBuf[1];
+static OSScClient sContScClient;
 
 void N64ControllerSystem::setSched(OSSched* s) {
     this->sched = s;
@@ -58,18 +58,18 @@ N64ControllerSystem::~N64ControllerSystem() {
 }
 
 void N64ControllerSystem::refresh() {
-    osSendMesg(&gContRequestMQ, &gContQueryMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sContQueryMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
 }
 
 void N64ControllerSystem::startThread() {
-    memset(&gContScClient, 0, 8);
-    osCreateMesgQueue(&gContRequestMQ, gContRequestMsgBuf, 0x10);
-    osCreateMesgQueue(&gContReplyMQ, gContReplyMsgBuf, 1);
-    osScAddClient(sched, &gContScClient, &gContRequestMQ);
+    memset(&sContScClient, 0, 8);
+    osCreateMesgQueue(&sContRequestMQ, sContRequestMsgBuf, 0x10);
+    osCreateMesgQueue(&sContReplyMQ, sContReplyMsgBuf, 1);
+    osScAddClient(sched, &sContScClient, &sContRequestMQ);
     osCreateThread(&thread, 2, &ControllerSystem_ThreadMain, this, &stack[sizeof(stack)], 0x33);
     osStartThread(&thread);
-    gContThreadStarted = 1;
+    sContThreadStarted = 1;
 }
 
 s32 N64ControllerSystem::shutdown() {
@@ -136,8 +136,8 @@ s32 N64ControllerSystem::pfsIsPlug(u8* bitpattern) {
     PlugArgs msg;
     msg.bitpattern = bitpattern;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsIsPlugMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsIsPlugMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -147,8 +147,8 @@ s32 N64ControllerSystem::pfsInitPak(OSPfs* pfs, s32 controller_no) {
     msg.pfs = pfs;
     msg.controller_no = controller_no;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsInitPakMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsInitPakMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -175,8 +175,8 @@ s32 N64ControllerSystem::pfsAllocateFile(OSPfs* pfs, u16 cc, u32 gc, u8* gn, u8*
     msg.length = length;
     msg.file_no = file_no;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsAllocateFileMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsAllocateFileMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -190,8 +190,8 @@ s32 N64ControllerSystem::pfsFindFile(OSPfs* pfs, u16 cc, u32 gc, u8* gn, u8* en,
     msg.ext_name = en;
     msg.file_no = file_no;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsFindFileMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsFindFileMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -204,8 +204,8 @@ s32 N64ControllerSystem::pfsDeleteFile(OSPfs* pfs, u16 cc, u32 gc, u8* gn, u8* e
     msg.game_name = gn;
     msg.ext_name = en;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsDeleteFileMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsDeleteFileMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -219,8 +219,8 @@ s32 N64ControllerSystem::pfsReadWriteFile(OSPfs* pfs, s32 file_no, u8 flag, s32 
     msg.nbytes = nbytes;
     msg.data = data;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsReadWriteFileMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsReadWriteFileMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -229,8 +229,8 @@ s32 N64ControllerSystem::pfsRepairId(OSPfs* pfs) {
     RepairIdArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsRepairIdMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsRepairIdMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -240,8 +240,8 @@ s32 N64ControllerSystem::motorInit(OSPfs* pfs, s32 channel) {
     msg.pfs = pfs;
     msg.channel = channel;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gMotorInitMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sMotorInitMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -250,8 +250,8 @@ s32 N64ControllerSystem::motorStart(OSPfs* pfs) {
     MotorArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gMotorStartMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sMotorStartMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -260,8 +260,8 @@ s32 N64ControllerSystem::motorStop(OSPfs* pfs) {
     MotorArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gMotorStopMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sMotorStopMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -270,8 +270,8 @@ s32 N64ControllerSystem::motorForceStop(OSPfs* pfs) {
     MotorArgs msg;
     msg.pfs = pfs;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gMotorForceStopMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sMotorForceStopMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -282,8 +282,8 @@ s32 N64ControllerSystem::pfsNumFiles(OSPfs* pfs, s32* max_files, s32* files_used
     msg.max_files = max_files;
     msg.files_used = files_used;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsNumFilesMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsNumFilesMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -294,8 +294,8 @@ s32 N64ControllerSystem::pfsFileState(OSPfs* pfs, s32 file_no, OSPfsState* state
     msg.file_no = file_no;
     msg.state = state;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsFileStateMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsFileStateMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
@@ -305,14 +305,14 @@ s32 N64ControllerSystem::pfsFreeBlocks(OSPfs* pfs, s32* bytes_not_used) {
     msg.pfs = pfs;
     msg.bytes_not_used = bytes_not_used;
     msgArgs = &msg;
-    osSendMesg(&gContRequestMQ, &gPfsFreeBlocksMsg, 1);
-    osRecvMesg(&gContReplyMQ, NULL, 1);
+    osSendMesg(&sContRequestMQ, &sPfsFreeBlocksMsg, 1);
+    osRecvMesg(&sContReplyMQ, NULL, 1);
     msgArgs = NULL;
     return msg.out;
 }
 
 void ControllerSystem_SetReadCallback(void (*fn)(void)) {
-    gContReadCallback = fn;
+    sContReadCallback = fn;
 }
 
 ControllerDevice* N64ControllerSystem::findByPort(s32 i) {
@@ -363,19 +363,19 @@ void ControllerSystem_ThreadMain(void* arg) {
     u8 sp20;
     s32 i;
 
-    osCreateMesgQueue(&gContSpareMQ, gContSpareMsgBuf, 1);
-    osCreateMesgQueue(&gContSiMQ, gContSiMsgBuf, 1);
-    osSetEventMesg(5, &gContSiMQ, (OSMesg)1);
-    osContInit(&gContSiMQ, &sp20, this_->status);
+    osCreateMesgQueue(&sContSpareMQ, sContSpareMsgBuf, 1);
+    osCreateMesgQueue(&sContSiMQ, sContSiMsgBuf, 1);
+    osSetEventMesg(5, &sContSiMQ, (OSMesg)1);
+    osContInit(&sContSiMQ, &sp20, this_->status);
 
     while (1) {
-        osRecvMesg(&gContRequestMQ, &sp24, OS_MESG_BLOCK);
+        osRecvMesg(&sContRequestMQ, &sp24, OS_MESG_BLOCK);
         s16 type = *(s16*)sp24;
         switch (type) {
             case 1: {
                 if (this_->unk28 != 0) {
-                    osContStartQuery(&gContSiMQ);
-                    osRecvMesg(&gContSiMQ, NULL, OS_MESG_BLOCK);
+                    osContStartQuery(&sContSiMQ);
+                    osRecvMesg(&sContSiMQ, NULL, OS_MESG_BLOCK);
                     osContGetQuery(this_->status);
                     this_->changeCount = 0;
                     for (i = 0; i < 4; i++) {
@@ -383,12 +383,12 @@ void ControllerSystem_ThreadMain(void* arg) {
                             this_->changeCount++;
                         }
                     }
-                    osContStartReadData(&gContSiMQ);
-                    osRecvMesg(&gContSiMQ, NULL, OS_MESG_BLOCK);
+                    osContStartReadData(&sContSiMQ);
+                    osRecvMesg(&sContSiMQ, NULL, OS_MESG_BLOCK);
                     osContGetReadData(this_->pads[this_->writeIdx]);
                     this_->pollReady = 1;
-                    if (gContReadCallback != NULL) {
-                        ((void (*)())gContReadCallback)();
+                    if (sContReadCallback != NULL) {
+                        ((void (*)())sContReadCallback)();
                     }
                 }
                 break;
@@ -397,7 +397,7 @@ void ControllerSystem_ThreadMain(void* arg) {
                 for (i = 0; i < 4; i++) {
                     ControllerDevice* d = this_->entries[i];
                     if (d != NULL && d->pakPresent != 0) {
-                        osMotorInit(&gContSiMQ, &d->pfs, d->port);
+                        osMotorInit(&sContSiMQ, &d->pfs, d->port);
                         osMotorStop(&d->pfs);
                         osMotorStop(&d->pfs);
                         osMotorStop(&d->pfs);
@@ -407,8 +407,8 @@ void ControllerSystem_ThreadMain(void* arg) {
             }
             case 7: {
                 memset(this_->status, 0, sizeof(this_->status));
-                osContStartQuery(&gContSiMQ);
-                osRecvMesg(&gContSiMQ, NULL, OS_MESG_BLOCK);
+                osContStartQuery(&sContSiMQ);
+                osRecvMesg(&sContSiMQ, NULL, OS_MESG_BLOCK);
                 osContGetQuery(this_->status);
                 this_->count = 0;
                 for (i = 0; i < 4; i++) {
@@ -421,67 +421,67 @@ void ControllerSystem_ThreadMain(void* arg) {
                         }
                     }
                 }
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 10: {
                 PlugArgs* args = (PlugArgs*)this_->msgArgs;
-                args->out = osPfsIsPlug(&gContSiMQ, args->bitpattern);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                args->out = osPfsIsPlug(&sContSiMQ, args->bitpattern);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 11: {
                 InitPakArgs* args = (InitPakArgs*)this_->msgArgs;
-                args->out = osPfsInitPak(&gContSiMQ, args->pfs, args->controller_no);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                args->out = osPfsInitPak(&sContSiMQ, args->pfs, args->controller_no);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 12: {
                 AllocateFileArgs* args = (AllocateFileArgs*)this_->msgArgs;
                 args->out = osPfsAllocateFile(args->pfs, args->company_code, args->game_code, args->game_name, args->ext_name, args->length, args->file_no);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 13: {
                 FindFileArgs* args = (FindFileArgs*)this_->msgArgs;
                 args->out = osPfsFindFile(args->pfs, args->company_code, args->game_code, args->game_name, args->ext_name, args->file_no);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 14: {
                 DeleteFileArgs* args = (DeleteFileArgs*)this_->msgArgs;
                 args->out = osPfsDeleteFile(args->pfs, args->company_code, args->game_code, args->game_name, args->ext_name);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 15: {
                 ReadWriteFileArgs* args = (ReadWriteFileArgs*)this_->msgArgs;
                 args->out = osPfsReadWriteFile(args->pfs, args->file_no, args->flag, args->offset, args->nbytes, args->data);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 16: {
                 RepairIdArgs* args = (RepairIdArgs*)this_->msgArgs;
                 args->out = osPfsRepairId(args->pfs);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 17: {
                 MotorArgs* args = (MotorArgs*)this_->msgArgs;
-                args->out = osMotorInit(&gContSiMQ, args->pfs, args->channel);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                args->out = osMotorInit(&sContSiMQ, args->pfs, args->channel);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 18: {
                 MotorArgs* args = (MotorArgs*)this_->msgArgs;
                 args->out = osMotorStart(args->pfs);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 19: {
                 MotorArgs* args = (MotorArgs*)this_->msgArgs;
                 args->out = osMotorStop(args->pfs);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 23: {
@@ -489,25 +489,25 @@ void ControllerSystem_ThreadMain(void* arg) {
                 args->out = osMotorStop(args->pfs);
                 args->out = osMotorStop(args->pfs);
                 args->out = osMotorStop(args->pfs);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 20: {
                 NumFilesArgs* args = (NumFilesArgs*)this_->msgArgs;
                 args->out = osPfsNumFiles(args->pfs, args->max_files, args->files_used);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 21: {
                 FileStateArgs* args = (FileStateArgs*)this_->msgArgs;
                 args->out = osPfsFileState(args->pfs, args->file_no, args->state);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
             case 22: {
                 FreeBlocksArgs* args = (FreeBlocksArgs*)this_->msgArgs;
                 args->out = osPfsFreeBlocks(args->pfs, args->bytes_not_used);
-                osSendMesg(&gContReplyMQ, &gContReplyMsg, OS_MESG_BLOCK);
+                osSendMesg(&sContReplyMQ, &sContReplyMsg, OS_MESG_BLOCK);
                 break;
             }
         }

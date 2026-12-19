@@ -2977,7 +2977,7 @@ seg2	800CE81C	setDifficulty__12GameSettingsl	800CE94C	setDifficulty__12GameSetti
 seg2	800CE8AC	setGirl__12GameSettingsl	800CE9DC	setGirl__12GameSettingsl	same	1.000	2	2	asm/us/nonmatchings/src/seg2/game_settings/setGirl__12Unk_800CE964l.s
 seg2	800CE8B4	_._12GameSettings	800CE9E4	_._12GameSettings	same	1.000	11	11	asm/us/nonmatchings/src/seg2/game_settings/_._12GameSettings.s
 seg2	800CE8E0	setName__12GameSettingsPCc	800CEA10	setName__12GameSettingsPCc	same	1.000	7	7	asm/us/nonmatchings/src/seg2/game_settings/setName__12Unk_800CE964PCc.s
-seg2	800CE8FC	_._12Unk_800CE8FC	800CEA2C	_._12Unk_800CE8FC	same	1.000	9	9	asm/us/nonmatchings/src/seg2/game_settings/_._12Unk_800CE8FC.s
+seg2	800CE8FC	_._12RoundSummary	800CEA2C	_._12RoundSummary	same	1.000	9	9	asm/us/nonmatchings/src/seg2/game_settings/_._12Unk_800CE8FC.s
 seg2	800CE920	__12RoundSummary	800CEA50	__12RoundSummary	same	1.000	9	9	asm/us/nonmatchings/src/seg2/game_settings/__12RoundSummary.s
 seg2	800CE944	clear__12RoundSummary	800CEA74	clear__12RoundSummary	same	1.000	8	8	asm/us/nonmatchings/src/seg2/game_settings/clear__12Unk_800CE920.s
 seg2	800CE964	__12GameSettings	800CEA94	__12GameSettings	same	1.000	54	54	asm/us/nonmatchings/src/seg2/game_settings/__12GameSettings.s

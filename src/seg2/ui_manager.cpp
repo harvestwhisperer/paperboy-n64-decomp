@@ -815,7 +815,7 @@ void UiManager::showLevelSelect() {
     if (sign->getLink(UI_LINK_DOWN) != NULL) {
         s32 coins = FALSE;
         if ((s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3) {
-            coins = *(u8*)&sub->pad15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
+            coins = sub->unk15C < (s8)sub->countLevelFlags((u8)sub->levelIndex);
         }
         if (coins) {
             sign = sign->getLink(UI_LINK_DOWN);

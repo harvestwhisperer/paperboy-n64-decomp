@@ -63,7 +63,7 @@ static inline s32 isLocked(u8 level) {
 }
 
 static inline s32 beatenLevel(GameSubContext* sub) {
-    return (s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3 && (s8)sub->countLevelFlags((u8)sub->levelIndex) > *(u8*)&sub->pad15C;
+    return (s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3 && (s8)sub->countLevelFlags((u8)sub->levelIndex) > sub->unk15C;
 }
 
 // A UI element by name.
