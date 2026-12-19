@@ -218,9 +218,6 @@ resumeRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's 
 pauseRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
 startRumble__11InputRouterllf,src/seg2/input_router,2,the port's address is offset + this
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
-applyZoomPreset__11ChaseCameral,src/seg2/chase_camera,1,the table row address is computed into $v1 instead of $v0
-__11ChaseCamera,src/seg2/chase_camera,2,register allocation and store order of the zeroed vectors (same length)
-Math_TriangleAngle,src/seg2/chase_camera,1,float register allocation (the ROM computes a*b first)
 update__14AttachedMotionl,src/seg2/attached_motion,1,the last copy's two pointer chains load in the other order; the state bytes are read as u8 (R2's type) and cast
 update__11ChaseMotionl,src/seg2/chase_motion,3,unverified draft (0xAB8 vs 0xAF4)
 __13DrivingMotion,src/seg2/driving_motion,1,the player is loaded before the float literals
@@ -291,9 +288,6 @@ _._15ObjectGroupIter,src/seg2/object_record,2,the empty destructor is defined in
 __15ObjectGroupIter,src/seg2/object_record,2,the empty constructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
 _._11ObjectGroup,src/seg2/object_record,2,in-class destructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
 __11ObjectGroup,src/seg2/object_record,2,in-class constructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
-updateCamera__11ChaseCamerall,src/seg2/chase_camera,3,"draft: the ROM inlines attachToPlayer, updateSlope and stepSpring (0x5FC vs 0x768)"
-updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0x730 vs 0x720)"
-updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"
 N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 interpret__14ScriptedObjectPUc,src/seg2/scripted_object,3,"draft: every opcode written from the asm, unverified (0x3014 vs 0x3568)"
 func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)
