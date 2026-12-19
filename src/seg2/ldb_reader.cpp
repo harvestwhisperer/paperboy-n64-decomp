@@ -776,12 +776,11 @@ void Ldb_ReadCommand(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-#ifdef NON_MATCHING
 // Reads a `.LDB` level database into `section`: the UI colours and commands, the camera
 // placement, the level's names (SourceFile..TextureFile), records it skips (SkippedRecords) and
 // the object list (Objects, which ends the file). With `link`, links the object descriptions;
 // then hands each new record to the section (createObject, with `a3`).
-void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {  // differs: the record list and its end are in s1 and s2, the ROM has them the other way round
+void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {
     s32 done = FALSE;
     s32 objects = 0;
     GolBinParser parser;
@@ -836,11 +835,17 @@ void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {  // differ
     }
     list = gObjectRecordList;
     u32 end = list->count;
-    for (u32 i = first; i < end; i++) {
+    for (u32 i = first;; i++) {
+        s32 more;
+        do {
+            do {
+                more = i < end;
+            } while (0);
+        } while (0);
+        if (!more) {
+            break;
+        }
         ObjectRecord* rec = list->items[i];
         section->createObject(rec, a3);
     }
 }
-#else
-INCLUDE_ASM("src/seg2/ldb_reader", Ldb_Read);
-#endif
