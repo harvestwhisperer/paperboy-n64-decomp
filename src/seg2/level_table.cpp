@@ -22,77 +22,307 @@
 #include "src/seg2/tutorial.h"
 #include "src/seg2/player.h"
 
+LevelTable* gLevelTable = NULL;
+
+// The level that opens each level (isLevelOpen), -1 for none.
+s32 gLevelPrerequisites[28] = {
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 11, 11,
+    11, 11, 11, 11, -1, 18, 18, 18, 18, 18, 18, 18, 18, -1,
+};
+
+// Each level's far clip distance, set by LevelTable_InitFarClips.
+f32 gLevelFarClip[28] = { 0.0f };
+
+// Each level's display type (getHudType).
+s32 gLevelHudTypes[28] = {
+    8, 9, 4, 9, 4, 9, 5, 9, 8, 9, 2, 0, 9, 8,
+    9, 7, 9, 10, 0, 9, 4, 9, 6, 9, 3, 9, 1, 0,
+};
+
+// The base name of `name`.
+static inline void toBase(char* out, const char* name) {
+    Name8_ToBaseName(out, name);
+}
+
+static inline GameSubContext* subContext() {
+    return gGameSubContext;
+}
+
+// The settings' summary of the current round.
+static inline RoundSummary* roundSummary() {
+    return &gGameSettings->unk90;
+}
+
+static inline LevelRecord* recordAt(GameSubContext* sub, u32 i) {
+    return &sub->unk98[i];
+}
+
+static inline u32 currentLevel(GameSubContext* sub) {
+    return sub->levelIndex;
+}
+
+// The number of flags level `level` has.
+static inline s8 flagCount(GameSubContext* sub, u8 level) {
+    return sub->countLevelFlags(level);
+}
+
+// Stores a counter through its address.
+static inline void put(s32* p, s32 v) {
+    *p = v;
+}
+
+s32 LevelTable::getLastGrade() {
+    return unk64;
+}
+
+LevelTable* LevelTable_GetInstance(void) {
+    return gLevelTable;
+}
+
+GameObjectManager* LevelTable::getObjectManager() {
+    return unk48;
+}
+
+void* LevelTable::getWorld() {
+    return unk48;
+}
+
+LevelInfo* LevelTable::getLevel(s32 i) {
+    return levels[i];
+}
+
+s32 LevelTable::func_800CDD58() {
+    return unk5C;
+}
+
+s32 LevelTable::getGrade() {
+    return unk64;
+}
+
+s32 LevelTable::getScore() {
+    return unk68;
+}
+
+s32 LevelTable::func_800CDD34() {
+    return unk6C;
+}
+
+s32 LevelTable::func_800CDD28() {
+    return unk70;
+}
+
+s32 LevelTable::func_800CDD1C() {
+    return unk74;
+}
+
+s32 LevelTable::func_800CDD10() {
+    return unk78;
+}
+
+s32 LevelTable::func_800CDD04() {
+    return unk7C;
+}
+
+s32 LevelTable::func_800CDCF8() {
+    return unk80;
+}
+
+s32 LevelTable::func_800CDCEC() {
+    return unk84;
+}
+
+s32 LevelTable::func_800CDCE0() {
+    return unk88;
+}
+
+s32 LevelTable::getTotalScore() {
+    return unk68 + getExtraScore();
+}
+
+void LevelTable::func_800CDC98(s32 n) {
+    unk68 += n;
+    unk6C += n;
+}
+
+void LevelTable::func_800CDC7C(s32 n) {
+    unk68 += n;
+    unk70 += n;
+}
+
+void LevelTable::func_800CDC60(s32 n) {
+    unk68 += n;
+    unk74 += n;
+}
+
+void LevelTable::func_800CDC44(s32 n) {
+    unk68 += n;
+    unk78 += n;
+}
+
+void LevelTable::func_800CDC28(s32 n) {
+    unk68 += n;
+    unk7C += n;
+}
+
+void LevelTable::func_800CDC0C(s32 n) {
+    unk68 += n;
+    unk80 += n;
+}
+
+void LevelTable::func_800CDBF0(s32 n) {
+    unk68 += n;
+    unk84 += n;
+}
+
+void LevelTable::func_800CDBD4(s32 n) {
+    unk68 += n;
+    unk88 += n;
+}
+
+u32 LevelTable::getCount() {
+    return count;
+}
+
+LevelTable::LevelTable() {
+    unk48 = 0;
+    levels = NULL;
+    count = 0;
+    capacity = 0;
+    unk58 = 0;
+    unk5C = 0;
+    unk64 = 0;
+    unk8C = 0;
+    unk48 = 0;
+    gLevelTable = this;
+    for (u32 i = 0; i < 3; i++) {
+        unk90[i] = 0;
+    }
+}
+
+LevelTable::~LevelTable() {
+    gLevelTable = NULL;
+}
+
+// Appends a new level and returns it, growing the table by 32 entries when it is full.
+LevelInfo* LevelTable::addLevel() {
+    if (count == capacity) {
+        LevelInfo** old = levels;
+        levels = new LevelInfo*[count + 32];
+        if (count != 0) {
+            memcpy(levels, old, capacity * sizeof(LevelInfo*));
+            delete[] old;
+        }
+        capacity += 32;
+    }
+    LevelInfo* level = new LevelInfo;
+    levels[count] = level;
+    count++;
+    return level;
+}
+
+void* LevelTable::createObject(ObjectRecord* arg, s32 a2) {
+    return unk48->makeObject(arg, a2);
+}
+
+// Whether level `level` can be played at this difficulty: 0..11 always, 12..18 not on easy.
+s32 LevelTable::isAllowedAtDifficulty(u8 level) {
+    if (level < 0xC) {
+        return 1;
+    }
+    if (level < 0x13 && gGameSettings->difficulty == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+// Whether level `level` is unlocked by one of gCheatCodes's flags (all, 19 or 12 levels).
+s32 LevelTable::isUnlockedByCheat(u8 level) {
+    CheatCodes* c = gCheatCodes;
+
+    if (c->unk234 != 0) {
+        return level < 0x1C;
+    }
+    if (c->unk230 != 0) {
+        return level < 0x13;
+    }
+    if (c->unk22C != 0) {
+        return level < 0xC;
+    }
+    return 0;
+}
+
+// Level `level`'s gLevelFarClip value (45 while the cheat magoo is on), else 1023.
+f32 LevelTable::getFarClip(u8 level) {
+    if (level < 0x1C) {
+        if (gCheatCodes->magoo != 0) {
+            return 45.0f;
+        }
+        return gLevelFarClip[level];
+    }
+    return 1023.0f;
+}
+
 // The level's measure for its grade, kept in unk58: what is left of gRoute's count (kind 0)
 // or unk84 (kind 1).
-static inline s32 calc58(LevelTable* t) {
-    switch (t->levels[gGameSubContext->levelIndex]->kind) {
+s32 LevelTable::calcRemaining() {
+    switch (levels[gGameSubContext->levelIndex]->kind) {
         case 0: {
             Route* o = gRoute;
             s32 n;
             o->updateStats();
             n = o->subscribers;
             o->updateStats();
-            t->unk58 = n - o->deliveredSubs;
+            unk58 = n - o->deliveredSubs;
             break;
         }
         case 1:
-            t->unk58 = t->unk84;
+            unk58 = unk84;
             break;
     }
-    return t->unk58;
+    return unk58;
 }
 
-#ifdef NON_MATCHING
-#else
-INCLUDE_RODATA("src/seg2/level_table", D_800B4800);
-#endif
-
-#ifdef NON_MATCHING
 // Loads the levels of `path` (a LEVELS\*.UDB) and the current level's database
 // (levels\<name>.LDB, or .LDF from text), then resets the score.
-void LevelTable::load(const char* path) {  // differs: the frame is 0x18 bytes larger and saved registers differ
-    GameSubContext* sub = gGameSubContext;
+void LevelTable::load(const char* path) {
+    GameSubContext* sub = subContext();
     LevelInfo* level;
-    char* name;
-    char a[8];
-    char b[8];
-    char c[8];
-    char file[0x20];
+    char base[8];
+    char file[8];
+    char name[0x10];
 
     sub->getState();
     unk0 = gObjectDescDb;
     unk48 = gGameObjectManager;
     unk60 = new Route;
     Udb_Read(path, 1);
-    level = levels[sub->levelIndex];
+    level = getLevel(sub->levelIndex);
     if (sub->unk5EC != -1) {
         level->setStartSubscribers(sub->unk5EC);
     }
-    name = level->name;
-    Name8_ToBaseName(a, name);
-    if (gGameState->loadsLevelData() == 0) {
-        Name8_Copy(a, "Empty");
+    toBase(base, level->name);
+    GameState* state = gGameState;
+    if (state->loadsLevelData() == 0) {
+        Name8_Copy(base, "Empty");
     }
-    unk60->load(a);
+    unk60->load(base);
     unk60->loadSubscriptions(&sub->unk98[sub->levelIndex].slots);
-    Name8_ToBaseName(b, name);
-    Name8_ToString(c, b);
-    if (gGameState->loadsLevelData() == 0) {
-        strcpy(c, "Empty");
+    toBase(file, level->name);
+    Name8_ToString(name, file);
+    if (state->loadsLevelData() == 0) {
+        strcpy(name, "Empty");
     }
-    {
-        char path2[0x20] = "levels\\";
-        strcat(path2, c);
-        if (gGameContextPtr->unk10 != 0) {
-            strcat(path2, ".LDB");
-        } else {
-            strcat(path2, ".LDF");
-        }
-        Ldb_Read(path2, this, 0, 1);
+    char full[0x20] = "levels\\";
+    strcat(full, name);
+    if (gGameContextPtr->unk10 != 0) {
+        strcat(full, ".LDB");
+    } else {
+        strcat(full, ".LDF");
     }
+    Ldb_Read(full, this, 0, 1);
     unk60->joinAll();
     unk48->retireOutOfMode();
-    unk58 = unk5C = unk48->sumBonus();
+    unk5C = unk58 = unk48->sumBonus();
     unk68 = 0;
     unk6C = 0;
     unk70 = 0;
@@ -103,14 +333,10 @@ void LevelTable::load(const char* path) {  // differs: the frame is 0x18 bytes l
     unk84 = 0;
     unk88 = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/level_table", load__10LevelTablePCc);
-#endif
 
 // Unloads: in game mode 5 (unless unk168/unk164/unk5F0) keeps the level's slots, then frees the
 // level objects and the table.
-#ifdef NON_MATCHING
-void LevelTable::unload() {  // differs: the ROM passes 0 in $a1 to finish (declared without arguments)
+void LevelTable::unload() {
     GameSubContext* sub = gGameSubContext;
     u32 i;
 
@@ -124,7 +350,7 @@ void LevelTable::unload() {  // differs: the ROM passes 0 in $a1 to finish (decl
             RouteMap* t = gRouteMap;
             o->updateStats();
             s32 v = o->subPct;
-            t->pad0[0x2D] = v;
+            t->unk2D = v;
         }
     }
     unk60->clear();
@@ -140,16 +366,11 @@ void LevelTable::unload() {  // differs: the ROM passes 0 in $a1 to finish (decl
     }
     unk48 = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/level_table", unload__10LevelTable);
-#endif
 
-#ifdef NON_MATCHING
 // Whether level `level` is open: the first two and level 3 always; one with a prerequisite
 // (gLevelPrerequisites) once that one is open and finished; else by its kind.
-s32 LevelTable::isLevelOpen(u8 level) {  // differs: the kind tests are laid out differently
+s32 LevelTable::isLevelOpen(u8 level) {
     GameSubContext* sub = gGameSubContext;
-    s32 kind;
 
     if (sub->unk120 == 1) {
         return 1;
@@ -170,42 +391,38 @@ s32 LevelTable::isLevelOpen(u8 level) {  // differs: the kind tests are laid out
         }
         return r;
     }
-    kind = levels[level]->kind;
-    if ((u32)kind >= 7) {
-        if (kind != 7) {
-            return 1;
-        }
-    } else if (kind != 0) {
-        return (s8)sub->countLevelFlags(level - 1) > 2;
+    switch ((u32)levels[level]->kind) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            return (s8)sub->countLevelFlags(level - 1) > 2;
+        case 0:
+        case 7:
+            return sub->getScoreTotal() >= levels[level]->getUnlockScore();
     }
-    return sub->getScoreTotal() >= levels[level]->getUnlockScore();
+    return 1;
 }
-#else
-INCLUDE_ASM("src/seg2/level_table", isLevelOpen__10LevelTableUc);
-#endif
 
 // Adds the bonus of the level's kind to the score.
 void LevelTable::addKindBonus() {
-    switch (levels[gGameSubContext->levelIndex]->kind) {
+    switch (getLevel(gGameSubContext->levelIndex)->kind) {
         case 2:
-            unk68 += 250;
-            unk70 += 250;
+            func_800CDC7C(250);
             break;
         case 4:
-            unk68 += 250;
-            unk74 += 250;
+            func_800CDC60(250);
             break;
         case 7:
-            unk68 += 2500;
-            unk80 += 2500;
+            func_800CDC0C(2500);
             break;
         case 3:
-            unk68 += 1000;
-            unk7C += 1000;
+            func_800CDC28(1000);
             break;
         case 5:
-            unk68 += 500;
-            unk78 += 500;
+            func_800CDC44(500);
             break;
     }
     unk58 = unk48->sumBonus();
@@ -223,7 +440,7 @@ s32 LevelTable::isGoalMet() {
         case 4:
         case 5:
         case 7:
-            if (calc58(this) == 0) {
+            if (calcRemaining() == 0) {
                 return 1;
             }
             break;
@@ -238,14 +455,14 @@ s32 LevelTable::isGoalMet() {
 
 // The level's grade 0..3: its measure against the level's three thresholds.
 s32 LevelTable::calcGrade() {
-    LevelInfo* level = levels[gGameSubContext->levelIndex];
+    LevelInfo* level = getLevel(currentLevel(subContext()));
     s32 v = 0;
 
     switch (level->kind) {
         case 2:
         case 4:
         case 5:
-            v = unk5C - unk58;
+            v = func_800CDD58() - unk58;
             break;
         case 3:
         case 6:
@@ -257,7 +474,7 @@ s32 LevelTable::calcGrade() {
         case 7:
             return 0;
         case 1:
-            v = unk84;
+            v = func_800CDCEC();
             break;
     }
     if (v >= level->grade1) {
@@ -266,7 +483,10 @@ s32 LevelTable::calcGrade() {
     if (v >= level->grade2) {
         return 2;
     }
-    return v >= level->grade3;
+    if (v >= level->grade3) {
+        return 1;
+    }
+    return 0;
 }
 
 // Enters `score` with the player's name into the level's five best; whether it beats the best.
@@ -290,95 +510,82 @@ s32 LevelTable::enterHighScore(u32 score) {
     return best < score;
 }
 
-#ifdef NON_MATCHING
 // Stores the round's results in the level's record.
-void LevelTable::storeResults() {  // differs: gGameSubContext is reloaded earlier
-    GameSubContext* sub = gGameSubContext;
-    LevelRecord* e = &sub->unk98[(u8)sub->levelIndex];
+void LevelTable::storeResults() {
+    GameSubContext* sub = subContext();
+    LevelRecord* e = recordAt(sub, (u8)sub->levelIndex);
 
-    e->unk4 = (u32*)(unk68 + getExtraScore());
-    e->unk8 = unk6C;
-    e->unkC = unk70;
-    e->unk10 = unk74;
-    e->unk14 = unk78;
-    e->unk18 = unk7C;
-    e->unk1C = unk80;
-    e->unk20 = unk84;
-    e->unk24 = unk88;
+    e->unk4 = (u32*)getTotalScore();
+    put(&e->unk8, func_800CDD34());
+    put(&e->unkC, func_800CDD28());
+    put(&e->unk10, func_800CDD1C());
+    put(&e->unk14, func_800CDD10());
+    put(&e->unk18, func_800CDD04());
+    put(&e->unk1C, func_800CDCF8());
+    put(&e->unk20, func_800CDCEC());
+    put(&e->unk24, func_800CDCE0());
     e->unk28 = 0;
-    e->unk2C = calc58(this);
-    e->unk30 = unk5C;
-    e->unk0 = unk64;
+    e->unk2C = calcRemaining();
+    e->unk30 = func_800CDD58();
+    e->unk0 = getGrade();
     sub->unkF8 = gRoundClock->shown;
 }
-#else
-INCLUDE_ASM("src/seg2/level_table", storeResults__10LevelTable);
-#endif
 
-#ifdef NON_MATCHING
 // Fills the settings' level record (gGameSettings's unk90) for the current level.
-void LevelTable::beginRoundSummary() {  // differs: the record's stores are ordered differently
-    GameSubContext* sub = gGameSubContext;
-    RoundSummary* r = &gGameSettings->unk90;
-    u32 cur = sub->levelIndex;
+void LevelTable::beginRoundSummary() {
+    GameSubContext* sub = subContext();
+    RoundSummary* r = roundSummary();
+    u32 cur = currentLevel(sub);
     u8 index = cur;
-    LevelRecord* e;
 
-    r->unk0 = levels[index]->kind;
+    r->unk0 = getLevel(index)->kind;
     r->unk1 = cur;
     r->unk4 = 0;
-    e = &sub->unk98[index];
+    LevelRecord* e = recordAt(sub, index);
     r->unk2 = e->unk140;
+    r->unk3 = e->unk140;
     r->unk8 = 0;
     r->unkC = 0;
-    r->unk3 = e->unk140;
-    if ((s8)sub->countLevelFlags(index) == 1) {
+    if (flagCount(sub, index) == 1) {
         r->unk8 = 1;
     }
-    if ((s8)sub->countLevelFlags(index) == 2) {
+    if (flagCount(sub, index) == 2) {
         r->unkC = 1;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/level_table", beginRoundSummary__10LevelTable);
-#endif
 
-#ifdef NON_MATCHING
 // Updates the settings' level record after a round.
-void LevelTable::endRoundSummary() {  // differs: the record's flag tests are laid out differently
+void LevelTable::endRoundSummary() {
     GameSubContext* sub = gGameSubContext;
+    RoundSummary* r = &gGameSettings->unk90;
     u32 cur = sub->levelIndex;
     u8 index = cur;
-    RoundSummary* r = &gGameSettings->unk90;
-    Route* o;
-    s8 v;
 
-    r->unk0 = levels[index]->kind;
+    r->unk0 = getLevel(index)->kind;
     r->unk1 = cur;
-    o = gRoute;
-    o->updateStats();
-    r->unk10 = o->subPct;
+    Route* route = gRoute;
+    route->updateStats();
+    s32 pct = route->subPct;
+    r->unk10 = pct;
     if (r->unk8 == 0) {
-        v = sub->countLevelFlags(index);
-        if (v == 1) {
-            r->unk8 = v;
+        if ((s8)sub->countLevelFlags(index) == TRUE) {
+            r->unk8 = TRUE;
         }
     } else {
         r->unk8 = 0;
     }
-    if (r->unkC != 0) {
+    if (r->unkC == 0) {
+        if ((s8)sub->countLevelFlags(index) == 2) {
+            r->unkC = 1;
+        }
+    } else {
         r->unkC = 0;
-    } else if ((s8)sub->countLevelFlags(cur) == 2) {
-        r->unkC = 1;
     }
-    if (r->unk2 < unk64) {
+    if (getGrade() > r->unk2) {
         r->unk4 = 1;
-        r->unk2 = unk64;
+        r->unk2 = getGrade();
     }
 }
-#else
-INCLUDE_ASM("src/seg2/level_table", endRoundSummary__10LevelTable);
-#endif
 
 // Resets the per-level values of gLevelFarClip (levels 11, 18 and 27: 255).
 void LevelTable_InitFarClips(void) {
@@ -413,104 +620,69 @@ void LevelTable_InitFarClips(void) {
     gLevelFarClip[27] = 255.0f;
 }
 
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/level_table", _vt.10LevelTable);
-
-#ifdef NON_MATCHING
-// Whether level `level`'s count (its slots', else its own) reaches its target.
-s32 LevelTable::isTargetReached(u8 level) {  // differs: the two table addresses are summed in the other order
-    LevelRecord* e = (LevelRecord*)((u32)gGameSubContext->unk98 + level * sizeof(LevelRecord));
-    LevelInfo* l = gLevelTable->levels[level];
-    LevelSlotFlags* s = &e->slots;
-    u8 n;
-
-    if (s->unk0 == 0) {
-        n = l->startSubscribers;
-    } else {
-        n = s->countFlag30();
-    }
-    return n >= (u8)l->houseCount;
-}
-#else
-INCLUDE_ASM("src/seg2/level_table", isTargetReached__10LevelTableUc);
-#endif
-
-#ifdef NON_MATCHING
-// Whether the current level of game mode 5 counts (gRouteMap's unk60 set, not the first level).
-s32 LevelTable::isScoredLevel() {  // differs: gGameSubContext is loaded into s0 directly
-    GameSubContext* sub = gGameSubContext;
-    GameSettings* s = gGameSettings;
-    LevelInfo* level;
-    s32 kind;
-
-    if (sub->getState() != 5) {
-        return 0;
-    }
-    if (gRouteMap->unk60 == 0) {
-        return 0;
-    }
-    level = levels[sub->levelIndex];
-    if (sub->levelIndex == 0) {
-        return 0;
-    }
-    kind = level->kind;
-    if (kind == 7 || kind == 3) {
-        return 0;
-    }
-    if (kind == 1) {
-        return 0;
-    }
-    if (kind != 0) {
-        return 1;
-    }
-    if (s->difficulty != 0) {
-        return 1;
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM("src/seg2/level_table", isScoredLevel__10LevelTable);
-#endif
-
-s32 LevelTable::getHudType(u8 level) {
-    return gLevelHudTypes[level];
+s32 LevelTable::updateGrade() {
+    return unk64 = calcGrade();
 }
 
-void LevelTable::storeGoalMet() {
-    GameSettings* s = gGameSettings;
-    u8 index = gGameSubContext->levelIndex;
-
-    s->unk20[index] = isGoalMet();
-}
-
-// How many of the unk8C ids in unk90 GameSubContext::testLevelFlag accepts.
-s32 LevelTable::countAcceptedIds() {
-    u32 i = 0;
-    GameSubContext* sub = gGameSubContext;
-    s32 n = 0;
-    while (i < unk8C) {
-        if (sub->testLevelFlag(i)) {
-            n++;
+// The level called name, or NULL.
+LevelInfo* LevelTable::find(const char* name) {
+    LevelInfo* found = NULL;
+    for (u32 i = 0; i < count; i++) {
+        if (Name8_ICompare(name, levels[i]->name) == 0) {
+            found = levels[i];
+            break;
         }
-        i++;
     }
-    return n;
+    return found;
 }
 
-// The index of v in unk90, or -1.
-u32 LevelTable::findId(s32 v) {
-    for (u32 i = 0; i < unk8C; i++) {
-        if (unk90[i] == v) {
+// The index of the level called name, or -1.
+u32 LevelTable::findIndex(const char* name) {
+    for (u32 i = 0; i < count; i++) {
+        if (Name8_ICompare(name, levels[i]->name) == 0) {
             return i;
         }
     }
     return (u32)-1;
 }
 
-void LevelTable::addId(s32 v) {
-    unk90[unk8C] = v;
-    unk8C++;
+s32 LevelTable::getExtraScore() {
+    return 0;
+}
+
+// The current level's best score.
+s32 LevelTable::getBestScore() {
+    GameSubContext* sub = subContext();
+    return recordAt(sub, sub->levelIndex)->entries[0].unk0;
+}
+
+// qsort comparator of enterHighScore: entries by their first word, largest first.
+int LevelTable_CompareScores(const void* a, const void* b) {
+    u32 x = *(const u32*)a;
+    u32 y = *(const u32*)b;
+    if (x < y) {
+        return 1;
+    }
+    if (x == y) {
+        return 0;
+    }
+    return -1;
+}
+
+s32 LevelTable::getTotalBestScore() {
+    s32 sum = 0;
+    u32 i = 0;
+    LevelRecord* e = gGameSubContext->unk98;
+
+    while (1) {
+        if (i >= 0x1C) {
+            break;
+        }
+        i++;
+        sum += e->entries[0].unk0;
+        e++;
+    }
+    return sum;
 }
 
 // The sum of every level's best score.
@@ -530,266 +702,78 @@ s32 LevelTable::sumBestScores() {
     return sum;
 }
 
-s32 LevelTable::getTotalBestScore() {
-    s32 sum = 0;
-    u32 i = 0;
-    LevelRecord* e = gGameSubContext->unk98;
-
-    while (1) {
-        if (i >= 0x1C) {
-            break;
-        }
-        i++;
-        sum += e->entries[0].unk0;
-        e++;
-    }
-    return sum;
+void LevelTable::addId(s32 v) {
+    unk90[unk8C] = v;
+    unk8C++;
 }
 
-// qsort comparator of enterHighScore: entries by their first word, largest first.
-int LevelTable_CompareScores(const void* a, const void* b) {
-    u32 x = *(const u32*)a;
-    u32 y = *(const u32*)b;
-    if (x < y) {
-        return 1;
-    }
-    if (x == y) {
-        return 0;
-    }
-    return -1;
-}
-
-#ifdef NON_MATCHING
-// The current level's best score.
-s32 LevelTable::getBestScore() {  // differs: base and offset are added in the other order
-    GameSubContext* sub = gGameSubContext;
-    return ((LevelRecord*)((u32)sub->unk98 + sub->levelIndex * sizeof(LevelRecord)))->entries[0].unk0;
-}
-#else
-INCLUDE_ASM("src/seg2/level_table", getBestScore__10LevelTable);
-#endif
-
-s32 LevelTable::getExtraScore() {
-    return 0;
-}
-
-// The index of the level called name, or -1.
-u32 LevelTable::findIndex(const char* name) {
-    for (u32 i = 0; i < count; i++) {
-        if (Name8_ICompare(name, levels[i]->name) == 0) {
+// The index of v in unk90, or -1.
+u32 LevelTable::findId(s32 v) {
+    for (u32 i = 0; i < unk8C; i++) {
+        if (unk90[i] == v) {
             return i;
         }
     }
     return (u32)-1;
 }
 
-// The level called name, or NULL.
-LevelInfo* LevelTable::find(const char* name) {
-    LevelInfo* found = NULL;
-    for (u32 i = 0; i < count; i++) {
-        if (Name8_ICompare(name, levels[i]->name) == 0) {
-            found = levels[i];
-            break;
+// How many of the unk8C ids in unk90 GameSubContext::testLevelFlag accepts.
+s32 LevelTable::countAcceptedIds() {
+    u32 i = 0;
+    GameSubContext* sub = gGameSubContext;
+    s32 n = 0;
+    while (i < unk8C) {
+        if (sub->testLevelFlag(i)) {
+            n++;
         }
+        i++;
     }
-    return found;
+    return n;
 }
 
-s32 LevelTable::updateGrade() {
-    return unk64 = calcGrade();
+void LevelTable::storeGoalMet() {
+    GameSettings* s = gGameSettings;
+    u8 index = gGameSubContext->levelIndex;
+
+    s->unk20[index] = isGoalMet();
 }
 
-s32 LevelTable::calcRemaining() {
-    return calc58(this);
+s32 LevelTable::getHudType(u8 level) {
+    return gLevelHudTypes[level];
 }
 
-// Level `level`'s gLevelFarClip value (45 while the cheat magoo is on), else 1023.
-f32 LevelTable::getFarClip(u8 level) {
-    if (level < 0x1C) {
-        if (gCheatCodes->magoo != 0) {
-            return 45.0f;
-        }
-        return gLevelFarClip[level];
-    }
-    return 1023.0f;
-}
+// Whether the current level of game mode 5 counts (gRouteMap's unk60 set, not the first level).
+s32 LevelTable::isScoredLevel() {
+    GameSettings* s = gGameSettings;
+    GameSubContext* sub = subContext();
 
-// Whether level `level` is unlocked by one of gCheatCodes's flags (all, 19 or 12 levels).
-s32 LevelTable::isUnlockedByCheat(u8 level) {
-    CheatCodes* c = gCheatCodes;
-
-    if (c->unk234 != 0) {
-        return level < 0x1C;
+    if (sub->getState() != 5) {
+        return 0;
     }
-    if (c->unk230 != 0) {
-        return level < 0x13;
+    if (gRouteMap->unk60 == 0) {
+        return 0;
     }
-    if (c->unk22C != 0) {
-        return level < 0xC;
+    LevelInfo* level = levels[sub->levelIndex];
+    if (sub->levelIndex == 0) {
+        return 0;
     }
-    return 0;
-}
-
-// Whether level `level` can be played at this difficulty: 0..11 always, 12..18 not on easy.
-s32 LevelTable::isAllowedAtDifficulty(u8 level) {
-    if (level < 0xC) {
-        return 1;
-    }
-    if (level < 0x13 && gGameSettings->difficulty == 0) {
+    s32 kind = level->kind;
+    if (kind == 7 || kind == 3 || kind == 1 || (kind == 0 && s->difficulty == 0)) {
         return 0;
     }
     return 1;
 }
 
-void* LevelTable::createObject(ObjectRecord* arg, s32 a2) {
-    return unk48->makeObject(arg, a2);
-}
+// Whether level `level`'s count (its slots', else its own) reaches its target.
+s32 LevelTable::isTargetReached(u8 level) {
+    LevelSlotFlags* s = &gGameSubContext->unk98[level].slots;
+    LevelInfo* l = gLevelTable->getLevel(level);
+    u8 n;
 
-// Appends a new level and returns it, growing the table by 32 entries when it is full.
-LevelInfo* LevelTable::addLevel() {
-    if (count == capacity) {
-        LevelInfo** old = levels;
-        levels = new LevelInfo*[count + 32];
-        if (count != 0) {
-            memcpy(levels, old, capacity * sizeof(LevelInfo*));
-            delete[] old;
-        }
-        capacity += 32;
+    if (s->unk0 == 0) {
+        n = l->startSubscribers;
+    } else {
+        n = s->countFlag30();
     }
-    LevelInfo* level = new LevelInfo;
-    levels[count] = level;
-    count++;
-    return level;
-}
-
-LevelTable::~LevelTable() {
-    gLevelTable = NULL;
-}
-
-LevelTable::LevelTable() {
-    unk48 = 0;
-    levels = NULL;
-    count = 0;
-    capacity = 0;
-    unk58 = 0;
-    unk5C = 0;
-    unk64 = 0;
-    unk8C = 0;
-    unk48 = 0;
-    gLevelTable = this;
-    for (u32 i = 0; i < 3; i++) {
-        unk90[i] = 0;
-    }
-}
-
-u32 LevelTable::getCount() {
-    return count;
-}
-
-void LevelTable::func_800CDBD4(s32 n) {
-    unk68 += n;
-    unk88 += n;
-}
-
-void LevelTable::func_800CDBF0(s32 n) {
-    unk68 += n;
-    unk84 += n;
-}
-
-void LevelTable::func_800CDC0C(s32 n) {
-    unk68 += n;
-    unk80 += n;
-}
-
-void LevelTable::func_800CDC28(s32 n) {
-    unk68 += n;
-    unk7C += n;
-}
-
-void LevelTable::func_800CDC44(s32 n) {
-    unk68 += n;
-    unk78 += n;
-}
-
-void LevelTable::func_800CDC60(s32 n) {
-    unk68 += n;
-    unk74 += n;
-}
-
-void LevelTable::func_800CDC7C(s32 n) {
-    unk68 += n;
-    unk70 += n;
-}
-
-void LevelTable::func_800CDC98(s32 n) {
-    unk68 += n;
-    unk6C += n;
-}
-
-s32 LevelTable::getTotalScore() {
-    return unk68 + getExtraScore();
-}
-
-s32 LevelTable::func_800CDCE0() {
-    return unk88;
-}
-
-s32 LevelTable::func_800CDCEC() {
-    return unk84;
-}
-
-s32 LevelTable::func_800CDCF8() {
-    return unk80;
-}
-
-s32 LevelTable::func_800CDD04() {
-    return unk7C;
-}
-
-s32 LevelTable::func_800CDD10() {
-    return unk78;
-}
-
-s32 LevelTable::func_800CDD1C() {
-    return unk74;
-}
-
-s32 LevelTable::func_800CDD28() {
-    return unk70;
-}
-
-s32 LevelTable::func_800CDD34() {
-    return unk6C;
-}
-
-s32 LevelTable::getScore() {
-    return unk68;
-}
-
-s32 LevelTable::getGrade() {
-    return unk64;
-}
-
-s32 LevelTable::func_800CDD58() {
-    return unk5C;
-}
-
-LevelInfo* LevelTable::getLevel(s32 i) {
-    return levels[i];
-}
-
-void* LevelTable::getWorld() {
-    return unk48;
-}
-
-GameObjectManager* LevelTable::getObjectManager() {
-    return unk48;
-}
-
-LevelTable* LevelTable_GetInstance(void) {
-    return gLevelTable;
-}
-
-s32 LevelTable::getLastGrade() {
-    return unk64;
+    return n >= (u8)l->houseCount;
 }

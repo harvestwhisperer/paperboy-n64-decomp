@@ -1083,3 +1083,31 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
 - `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
   build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
+- A single pointer local set from a `static inline` getter of a global explains two registers for it (`lw $a1; ...; addu
+  $s3, $a0`): cse uses the getter's result in the first block and the local after it. Writing two locals gives the same
+  code, the getter also its RTL size (`beginRoundSummary__10LevelTable`, `isScoredLevel__10LevelTable`,
+  `load__10LevelTablePCc`).
+- `-O3` TU boundaries without a pad: large functions standing after a tail's end (a constructor) start a new object; a
+  small function called with `jal` by functions written after it is in another object; objects start on 16
+  (`house_events`/`route`/`byte_set`, `level_table`/`level_info`).
+- A loop that does not turn `slots[i]` into a moving pointer (`sll; addu; lw 0(v0)`) though the address is set in it: the
+  pointer is a local of the function that a later loop sets too, unused there (the ROM keeps that loop empty)
+  (`restoreSaved__5RouteUcP14LevelSlotFlags`).
+- `i = 0; slot = save->slots` set up after the loop's hoisted constants is an inline getter of the array
+  (`slotsOf(save)[i]`, `saveSubscriptions__5RouteP14LevelSlotFlags`); set before them, a pointer local.
+- A load of a global that stays behind a store through a pointer: that store goes through an `s32*` (an inline setter), not a struct
+  field; the scheduler lets a fixed-address load pass struct stores (`storeResults__10LevelTable`).
+- `mov.s $f6, $f2; c.lt.s $f6, $f8` for a distance made positive: an inline `if (x < 0.0f) return -x; return x;`; with
+  `x = -x` the copy is merged (`project__4PathPUcG5Vec3fP5Vec3fT3Pf`).
+- `addiu $v0, $sp, N` once for the first of two local vectors added by an inline helper, the second read off `$sp`: the
+  first is passed through a `Vec3f*` local (`getNodeDirection__4PathUcP5Vec3f`).
+- `u32 i = index;` beside a `u8 index`: the masked copy is reused across the call, the narrow one is masked again at each
+  use; which of the two a test or a sum takes decides the saved registers (`climbToNearestNode__4PathUcP5Vec3f`).
+- `(a & 0x10) || (a & 0x20)` kept as two tests: an inline helper returning `flags & bits`, called for each
+  (`testPowerslide__8Tutorial`, `testAnySpin__8Tutorial`; closes the open entry above).
+- `if (x == N) { short } else { long }` against `if (x != N) { long } else { short }`: the same instructions, but the second
+  drops a later `addu $a0, $s0` that the label of the first keeps (`runTimedStep__8Tutorialll`).
+- An argument passed without its mask or sign extension (`lw $a2, 8($a1)`) where the callee extends it: the parameter is
+  an `s32` the callee casts (`findObject__12ObjectDescDbPCcSc`).
+- The literals of a global pointer array open the TU's `.rodata`, after any "NULL" of a header
+  (`gTutorialTexts`): a piece before them that ends in text belongs to the next TU.

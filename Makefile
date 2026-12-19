@@ -83,6 +83,7 @@ O3_SRCS := \
     src/seg2/game_object_manager.cpp \
     src/seg2/house_events.cpp \
     src/seg2/level_info.cpp \
+    src/seg2/level_table.cpp \
     src/seg2/path.cpp \
     src/seg2/route.cpp \
     src/seg2/route_map.cpp \

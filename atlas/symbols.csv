@@ -3969,16 +3969,16 @@ D_800B47E0,rodata,,800B47E0,800B48A0,,src/seg2/directory_stack,literal,auto,"""\
 D_800B47E4,rodata,,800B47E4,800B48A4,,pad/seg2_800B47E4,,auto,linker padding after tu_93B60's .rodata
 D_800B47F0,rodata,,800B47F0,800B48B0,,src/seg2/object_name_table,literal,auto,"""NULL"""
 D_800B47F8,rodata,,800B47F8,800B48B8,,pad/seg2_800B47F8,,auto,linker padding after tu_94390's .rodata
-D_800B4800,rodata,,800B4800,800B48C0,,src/seg2/level_table,,auto,
-D_800B4808,rodata,,800B4808,800B48C8,,src/seg2/level_table,,auto,
-D_800B4810,rodata,,800B4810,800B48D0,,src/seg2/level_table,,auto,
-D_800B4818,rodata,,800B4818,800B48D8,,src/seg2/level_table,,auto,
-jtbl_800B4820,rodata,,800B4820,800B48E0,,src/seg2/level_table,,auto,
-jtbl_800B4838,rodata,,800B4838,800B48F8,,src/seg2/level_table,,auto,
-D_800B4858,rodata,,800B4858,800B4918,,src/seg2/level_table,,auto,
+D_800B4800,rodata,,800B4800,800B48C0,,src/seg2/level_table,literal,auto,
+D_800B4808,rodata,,800B4808,800B48C8,,src/seg2/level_table,literal,auto,
+D_800B4810,rodata,,800B4810,800B48D0,,src/seg2/level_table,literal,auto,
+D_800B4818,rodata,,800B4818,800B48D8,,src/seg2/level_table,literal,auto,
+jtbl_800B4820,rodata,,800B4820,800B48E0,,src/seg2/level_table,literal,auto,
+jtbl_800B4838,rodata,,800B4838,800B48F8,,src/seg2/level_table,literal,auto,
+D_800B4858,rodata,,800B4858,800B4918,,src/seg2/level_table,literal,auto,
 _vt.10LevelTable,rodata,,800B4860,800B4920,,src/seg2/level_table,,tentative,
-D_800B4878,rodata,,800B4878,800B4938,,src/seg2/level_table,,auto,
-D_800B487C,rodata,,800B487C,800B493C,,src/seg2/level_table,,auto,
+D_800B4878,rodata,,800B4878,800B4938,,src/seg2/level_table,literal,auto,
+D_800B487C,rodata,,800B487C,800B493C,,src/seg2/level_table,literal,auto,
 D_800B4880,rodata,,800B4880,800B4940,,src/seg2/long_name_table,,auto,
 D_800B4884,rodata,,800B4884,800B4944,,src/seg2/long_name_table,literal,auto,""": Duplicate name encountered"""
 _vt.13LongNameTable,rodata,,800B48A8,800B4968,,src/seg2/long_name_table,global,tentative,
@@ -8288,6 +8288,7 @@ gLevelTable,data,,80127330,80127530,,src/seg2/level_table,,tentative,
 gLevelPrerequisites,data,,80127334,80127534,,src/seg2/level_table,,tentative,
 gLevelFarClip,data,,801273A4,801275A4,,src/seg2/level_table,,tentative,
 gLevelHudTypes,data,,80127414,80127614,,src/seg2/level_table,,tentative,
+D_80127484,data,,80127484,80127684,,pad/seg2_80127484,,auto,linker padding after level_table's .data
 gSecondsPerSubscriber,data,,80127490,80127690,,src/seg2/game_settings,,tentative,
 gPerfectTimeBonus,data,,80127494,80127694,,src/seg2/game_settings,,tentative,
 gDeliveryTimeBonus,data,,80127498,80127698,,src/seg2/game_settings,,tentative,

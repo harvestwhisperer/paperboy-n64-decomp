@@ -1050,3 +1050,4 @@ pad/seg2_800BC328,pad,,,split,linker padding after text_renderer's .rodata
 pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
 pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)
 pad/seg3_80129DEC,pad,,,split,linker padding after screen_fade's .rodata
+pad/seg2_80127484,pad,,,split,linker padding after level_table's .data

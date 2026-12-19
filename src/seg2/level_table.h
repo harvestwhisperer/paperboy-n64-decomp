@@ -11,7 +11,7 @@ extern "C" {
 extern LevelTable* gLevelTable;
 extern s32 gLevelPrerequisites[28];
 extern f32 gLevelFarClip[28];
-extern s32 gLevelHudTypes[];
+extern s32 gLevelHudTypes[28];
 LevelTable* LevelTable_GetInstance(void);
 void LevelTable_InitFarClips(void);
 int LevelTable_CompareScores(const void* a, const void* b);

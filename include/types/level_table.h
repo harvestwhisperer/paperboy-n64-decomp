@@ -1,8 +1,6 @@
 #ifndef LEVEL_TABLE_H
 #define LEVEL_TABLE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/surface/color.h"
 #include "types/level_db.h"
