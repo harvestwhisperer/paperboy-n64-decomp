@@ -50,7 +50,7 @@ class PlayerInput : public InputHandler {
     u32 findLayoutSlot(u16 code);
     void selectLayout();
     ControllerButton* getButton(u16 i);
-    u16 getButtonCode(s32 i);
+    s32 getButtonCode(s32 i);
     char* getActionName(u16 id);
     u8 getSlotGlyph(u16 i);
     virtual void updateAnalog(s32 a1);

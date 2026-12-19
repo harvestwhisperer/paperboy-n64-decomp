@@ -12,7 +12,7 @@
   16x12, then 0.64/0.66). `readScbFloats` reads three floats from `LEVELS\<level>.scb`
   (GameData).
 - Strings: "RRAR", "DUMY", "x", "HVhers3", "GameData", "LEVELS\%s.scb", "NEIG", and the
-  table names of `loadLevelMap__8RouteMap`/`loadNeighborhoodMap__8RouteMap` (still asm).
+  track names of `loadLevelMap__8RouteMap`/`loadNeighborhoodMap__8RouteMap`.
 - Data owned: `.data` `gRouteMap` (the instance), `sFastBlinkTime`, `sSlowBlinkTime` (timers);
   `.rodata` literals (the compiled ones scope `literal`).
 - Types: `RouteMap` in `include/types/game.h` (layout from the constructor and the
@@ -24,26 +24,26 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
 
 | Function | What | Status | Proposed name |
 |---|---|---|---|
-| `loadHouseStates__8RouteMapl` | house states from the level's save slots (flag 30): with `start` into unk70/shown and the route's counts, else unkE8/shown | NON_MATCHING tier 1 | |
-| `drawMap__8RouteMap` | the map model (unk8) with the map camera, turned by GameSubContext 0x188 | NON_MATCHING tier 1 (matches; its 1.0f lies in the `D_800B6990` stub) | |
-| `setMapCamera` | screen camera looking down at GameSubContext 0x18C, far clip 3000 | NON_MATCHING tier 1 | |
-| `updateNearest` | nearest house still waiting for its paper | NON_MATCHING tier 2 | |
-| `drawArrow` | the "RRAR" arrow pointing to the nearest house, relative to the camera's heading | NON_MATCHING tier 3 | |
-| `drawMarkers` | mini map markers: screen-triangle quads, grey/green/blue by house state | NON_MATCHING tier 3 | |
-| `drawMarkerText` | "TEXT" for damaged subscribers (a debug leftover) | NON_MATCHING tier 1 | |
-| `drawMiniMap` | mini map: model, player arrow, markers (called by `RoundHud::drawMiniMap`) | NON_MATCHING tier 3 | `RouteMap::drawMiniMap` |
+| `loadHouseStates__8RouteMapl` | house states from the level's save slots (flag 30): with `start` into unk70/shown and the route's counts, else unkE8/shown | matching (pass 13) | |
+| `drawMap__8RouteMap` | the map model (unk8) with the map camera, turned by GameSubContext 0x188 | matching (pass 13) | |
+| `setMapCamera` | screen camera looking down at GameSubContext 0x18C, far clip 3000 | matching (pass 13) | |
+| `updateNearest` | nearest house still waiting for its paper | matching (pass 13) | |
+| `drawArrow` | the "RRAR" arrow pointing to the nearest house, relative to the camera's heading | matching (pass 13) | |
+| `drawMarkers` | mini map markers: screen-triangle quads, grey/green/blue by house state | matching (pass 13) | |
+| `drawMarkerText` | "TEXT" for damaged subscribers (a debug leftover) | matching (pass 13) | |
+| `drawMiniMap` | mini map: model, player arrow, markers (called by `RoundHud::drawMiniMap`) | matching (pass 13) | `RouteMap::drawMiniMap` |
 | `drawLegend` | legend icons "SBNO"/"SBHP"/"SBAN"/"PAPR" with "NON SUBSCRIBER", "HAPPY", "ANGRY", "DELIVERED" | matching (literals compiled) | |
-| `drawHouses` | house icons on the map screen, blinking, then `drawPlayerIcon` | NON_MATCHING tier 3 | |
-| `drawPlayerIcon` | "BFAC"/"GFAC" face while unk58 blinks | NON_MATCHING tier 3 | |
-| `RouteMap_Init` | clears the map, layout by screen width | NON_MATCHING tier 2 | |
-| `loadLevelMap__8RouteMap` | "igmap" object from `GAMEDATA\TRACKS\<track>` (bonus levels use their track) | NON_MATCHING tier 3 | |
-| `loadNeighborhoodMap__8RouteMap` | "nhmap" object in kind-0 levels | NON_MATCHING tier 3 | |
-| `readScb` | `LEVELS\<level>.scb`: floats, then per house a name, ints and position | NON_MATCHING tier 2 | |
-| `applyLevelPlacement__8RouteMap` | map placement from the start object's props (GameSubContext 0x188..0x1AC, RouteMap 0x648) | NON_MATCHING tier 2 | |
+| `drawHouses` | house icons on the map screen, blinking, then `drawPlayerIcon` | matching (pass 13) | |
+| `drawPlayerIcon` | "BFAC"/"GFAC" face while unk58 blinks | matching (pass 13) | |
+| `RouteMap_Init` | clears the map, layout by screen width | matching (pass 13) | |
+| `loadLevelMap__8RouteMap` | "igmap" object from `GAMEDATA\TRACKS\<track>` (bonus levels use their track) | matching (pass 13) | |
+| `loadNeighborhoodMap__8RouteMap` | "nhmap" object in kind-0 levels | matching (pass 13) | |
+| `readScb` | `LEVELS\<level>.scb`: floats, then per house a name, ints and position | matching (pass 13) | |
+| `applyLevelPlacement__8RouteMap` | map placement from the start object's props (GameSubContext 0x188..0x1AC, RouteMap 0x648) | matching (pass 13) | |
 | `loadHouses__8RouteMap` | houses by level kind, route from the save, states | matching (inlines `readScbFloats`, `placeHersHouse`, `updateMarkers`) | |
-| `updateMarkerKeys` | markers' states and nearest shown marker | NON_MATCHING tier 2 | |
-| `update__8RouteMapUl` | per frame by state and level kind | NON_MATCHING tier 2 | |
-| `checkNearHouse` | fast blink; nearest house; tutorial steps 9/7 within 40 units | NON_MATCHING tier 2 | |
+| `updateMarkerKeys` | markers' states and nearest shown marker | matching (pass 13) | |
+| `update__8RouteMapUl` | per frame by state and level kind | matching (pass 13) | |
+| `checkNearHouse` | fast blink; nearest house; tutorial steps 9/7 within 40 units | matching (pass 13) | |
 | `countShownHouses__8RouteMap` | counts the shown houses | matching | |
 | `markLostSubscribers__8RouteMap` | unk4F8: damaged subscribers | matching | `RouteMap::markLostSubscribers` (tentative) |
 | `markDeliveries__8RouteMap` | unk480: 1 hit, 2 missed, 0 delivered | matching | `RouteMap::markDeliveries` (tentative) |
@@ -58,14 +58,14 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
 | `drawScreen__8RouteMap` | map, player, houses | matching | |
 | `drawPointer` | `drawArrow(map, device)` | matching | |
 | `getNearestHouse__8RouteMapP5Vec3f` | nearest house's position | matching | |
-| `findNearestShown__8RouteMapP5Vec3f` | nearest shown marker | NON_MATCHING tier 1 | |
+| `findNearestShown__8RouteMapP5Vec3f` | nearest shown marker | matching (pass 13) | |
 | `collectMarkers__8RouteMapl` | collects the markers | matching | |
 | `drawModel__8RouteMap` | `unk8->render()` | matching | |
 | `resetCamera` | the device's camera back to the screen camera | matching | |
-| `setScreenCamera` | fixed screen camera at the map model | NON_MATCHING tier 1 (matches; its 3000.0f lies in the `D_800B6D94` stub) | |
-| `drawMapModel` | map model (unk4) with the screen camera | NON_MATCHING tier 1 | |
+| `setScreenCamera` | fixed screen camera at the map model | matching (pass 13) | |
+| `drawMapModel` | map model (unk4) with the screen camera | matching (pass 13) | |
 | `loadSubscriberStates__8RouteMap` | unkE8 from the save slots | matching | |
-| `_._8RouteMap`, `__8RouteMap` | destructor, constructor | NON_MATCHING / matching | |
+| `_._8RouteMap`, `__8RouteMap` | destructor, constructor | matching (pass 13) | |
 
 ## Open questions
 - `GolRenderDevice::drawScreenTriangle` takes a fifth argument (both mini map calls pass 0 on the
@@ -75,3 +75,22 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
   already do; typing them needs those TUs changed in the same commit.
 - `GameSubContext` 0x188 is a float (an angle for `vec3_rotate_axis_angle`) and 0x18C/0x1A4 hold Vec3f
   positions as this TU reads them; game.h has them as u32 / `GameSubContext_Sub`.
+
+## Pass 13: built `-O3`, 44 of 45 functions match, `.rodata` complete
+- The methods written twice (`placeHersHouse`, `updateMarkers`, `readScbFloats`, `findNearestShown`, `findHersHouse`) are
+  the methods themselves, inlined; the constant vectors are local initialisers, which the compiler shares across the TU
+  (the eye and target stand after `setMapCamera`'s literal because `aimScreenCamera`, inlined in `setScreenCamera` and
+  `drawMarkers`, is defined there).
+- `setMapCamera` and `applyLevelPlacement` stay in place only with getters (64 and 72 RTL instructions).
+- `setScreenCamera` and `func_800E38A8` take arguments they ignore (the map; two vectors). Most free functions here pass the map
+  as their first argument and are probably `RouteMap` methods.
+- `drawMarkers` draws a small "x" on each house when a local flag is set; it is always 0. Its two triangles stand two loops
+  deeper than the rest (two nested macros): with `cc1pln64 -dl -dg`, the references of the device and the two vertices
+  need a weight of 4 to come before `sub`, `onRoute` and `house` in the allocator's order, as in the ROM.
+- `drawArrow` computes the player's heading and drops it.
+- Parked: `updateMarkerKeys` (tier 1, 10 of 99 instructions). The inlined `findNearestShown` sets its -1 in `$v0` after the copy of
+  the player's position; the ROM has it in `$v1`, before the copy. The scheduler does that when the pointer to the copy is a
+  variable set twice (one such variant is down to a register swap), but no natural source with that was found.
+- Layout requests: `RouteMap` 0x648 is a `Vec2f` (the houses' offset; `ui_level_intro` reads it too), `pad0` and `pad64` are
+  `s32`; `GameSubContext` 0x188 is an `f32`, 0x18C, 0x198 and 0x1A4 are `Vec3f`.
+- The literal rows `sMapCameraUp`, `sMapCameraEye`, `sMapCameraTarget` should take `D_<vram>` names.

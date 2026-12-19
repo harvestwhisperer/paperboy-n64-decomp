@@ -49,40 +49,42 @@
 #include "types/camera/n64_camera.h"
 #include "types/effect_database.h"
 
+// An unused "NULL" of a header's inline function.
 INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4620);
 
-// The index of the resource file `path` in refs/items (by its first 12 characters), added
-// with no users when it is new.
-inline s32 TrackObjManager::index(const char* path) {
-    char key[16];
-    s32 v;
-    s32 i;
-
-    key[0] = '\0';
-    Str_AppendBounded(key, path, 12);
-    v = findByName(key);
-    i = v - 1;
-    if (v == 0) {
-        i = count;
-        refs[i] = 0;
-        items[i] = NULL;
-        count++;
-        addName(key, (void*)(i + 1));
-    }
-    return i;
+TrackObjManager* TrackObjManager::getInstance() {
+    return gTrackObjManager;
 }
 
-// The three functions stay asm together in the matching build: the first two are drafts, and
-// the house set names are the first one's literals.
-#ifdef NON_MATCHING
+s32 TrackObjManager::func_800CAB70() {
+    return unk14;
+}
+
+GolRenderDevice* TrackObjManager::getDevice() {
+    return device;
+}
+
+GolModelMaterialTable* TrackObjManager::getHouseTable(s32 i) {
+    return houseTables[i];
+}
+
+TrackObjManager::TrackObjManager() {
+    unk14 = 0;
+    count = 0;
+    gTrackObjManager = this;
+}
+
+TrackObjManager::~TrackObjManager() {
+    gTrackObjManager = NULL;
+}
+
 // Loads the house texture and material sets and makes their material tables.
-void TrackObjManager::loadHouseSets() {  // differs: i = 0 is scheduled before the device load
+void TrackObjManager::loadHouseSets() {
     ColorRGBA color;
     u32 i;
 
     binary = gGameContextPtr->unk10;
     factory = gGameContextPtr->unk48->unk6C;
-    i = 0;
     device = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
     color.r = 0x38;
     color.g = 0x48;
@@ -118,7 +120,7 @@ void TrackObjManager::loadHouseSets() {  // differs: i = 0 is scheduled before t
     houseTables[0]->alloc(device, 1);
     houseTables[1]->alloc(device, 1);
     houseTables[2]->alloc(device, 1);
-    for (; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         u32 j;
         for (j = 0; j < houseMaterials[i]->count; j++) {
             GolMaterial* material = houseMaterials[i]->getMaterial(j);
@@ -127,17 +129,23 @@ void TrackObjManager::loadHouseSets() {  // differs: i = 0 is scheduled before t
     }
 }
 
+// The track's name without its extension.
+static inline void trackName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->track);
+}
+
 // Makes the track's directory (GAMEDATA\TRACKS\<track>) the current one, then GAMEDATA.
-void TrackObjManager::enterTrackDir() {  // differs: &track is kept in s1 instead of rebuilt; registers
+void TrackObjManager::enterTrackDir() {
     char file[0x50];
     char dir[0x50];
     char track[8];
     char name[8];
     char unused[8];
-    LevelInfo* entry = gLevelTable->levels[gGameSubContext->levelIndex];
+    GameSubContext* sub = gGameSubContext;
+    LevelInfo* entry = gLevelTable->levels[sub->levelIndex];
 
     strcpy(dir, "GAMEDATA\\TRACKS\\");
-    Name8_ToBaseName(track, entry->track);
+    trackName(entry, track);
     Name8_ToString(name, track);
     strcat(dir, name);
     GolStream::setCurrentDir(dir);
@@ -147,7 +155,7 @@ void TrackObjManager::enterTrackDir() {  // differs: &track is kept in s1 instea
 }
 
 // Releases the house sets.
-void TrackObjManager::releaseHouseSets() {  // matches; kept with the two above
+void TrackObjManager::releaseHouseSets() {
     char nons[8];
     char subs[8];
     char delv[8];
@@ -176,21 +184,49 @@ void TrackObjManager::releaseHouseSets() {  // matches; kept with the two above
     factory = NULL;
     device = NULL;
 }
-#else
-INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4628);
 
-INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4630);
+void TrackObjManager::setClearColor(ColorRGBA color) {
+    device->setClearColor(&color);
+}
 
-INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4638);
+// Makes and loads a track object (the parts in `parts`) for part `part` of variant `variant`.
+TrackObj* TrackObjManager::makeTrackObj(ObjectDesc* desc, u8 variant, u8 part, s32 parts, s32 binary) {
+    if (desc != NULL) {
+        desc->mark();
+    }
+    cur = new TrackObj;
+    this->binary = binary;
+    cur->load(desc, variant, part, parts);
+    return cur;
+}
 
-INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4640);
+// Unloads a track object and deletes it.
+void TrackObjManager::deleteTrackObj(TrackObj* obj, ObjectDesc* desc, u8 variant, u8 part) {
+    cur = obj;
+    obj->unload(desc, variant, part);
+    delete obj;
+}
 
-INCLUDE_ASM("src/seg2/track_obj_manager", loadHouseSets__15TrackObjManager);
+// The index of the resource file `path` in refs/items (by its first 12 characters), added
+// with no users when it is new.
+s32 TrackObjManager::findResource(const char* path) {
+    char key[16];
+    s32 v;
+    s32 i;
 
-INCLUDE_ASM("src/seg2/track_obj_manager", enterTrackDir__15TrackObjManager);
-
-INCLUDE_ASM("src/seg2/track_obj_manager", releaseHouseSets__15TrackObjManager);
-#endif
+    key[0] = '\0';
+    Str_AppendBounded(key, path, 12);
+    v = findByName(key);
+    i = v - 1;
+    if (v == 0) {
+        i = count;
+        refs[i] = 0;
+        items[i] = NULL;
+        count++;
+        addName(key, (void*)(i + 1));
+    }
+    return i;
+}
 
 // The texture table `name`.TDB (.TDF), loaded by its first user; NULL without the file.
 N64TextureSet* TrackObjManager::acquireTextures(const char* name) {
@@ -205,7 +241,7 @@ N64TextureSet* TrackObjManager::acquireTextures(const char* name) {
     if (GolStream::findFile(path) == 8) {
         return NULL;
     }
-    i = index(path);
+    i = findResource(path);
     if (refs[i] == 0) {
         N64TextureSet* textures = factory->createTextureSet();
         textures->load(device, path, binary);
@@ -219,17 +255,19 @@ void TrackObjManager::releaseTextures(const char* name, N64TextureSet* textures)
     char path[16];
     s32 i;
 
-    if (textures != NULL) {
-        if (binary) {
-            Name8_MakeFileName(path, name, "TDB");
-        } else {
-            Name8_MakeFileName(path, name, "TDF");
-        }
-        i = index(path);
-        if (--refs[i] == 0) {
-            textures->clear();
-            factory->destroyTextureSet(textures);
-        }
+    if (textures == NULL) {
+        return;
+    }
+    if (binary) {
+        Name8_MakeFileName(path, name, "TDB");
+    } else {
+        Name8_MakeFileName(path, name, "TDF");
+    }
+    i = findResource(path);
+    refs[i]--;
+    if (refs[i] == 0) {
+        textures->clear();
+        factory->destroyTextureSet(textures);
     }
 }
 
@@ -243,7 +281,7 @@ N64MaterialSet* TrackObjManager::acquireMaterials(const char* name) {
     } else {
         Name8_MakeFileName(path, name, "MDF");
     }
-    i = index(path);
+    i = findResource(path);
     if (refs[i] == 0) {
         N64MaterialSet* materials = factory->createMaterialSet();
         materials->load(device, path, binary);
@@ -251,6 +289,23 @@ N64MaterialSet* TrackObjManager::acquireMaterials(const char* name) {
     }
     refs[i]++;
     return (N64MaterialSet*)items[i];
+}
+
+void TrackObjManager::releaseMaterials(const char* name, N64MaterialSet* materials) {
+    char path[16];
+    s32 i;
+
+    if (binary) {
+        Name8_MakeFileName(path, name, "MDB");
+    } else {
+        Name8_MakeFileName(path, name, "MDF");
+    }
+    i = findResource(path);
+    refs[i]--;
+    if (refs[i] == 0) {
+        materials->clear();
+        factory->destroyMaterialSet(materials);
+    }
 }
 
 // The skeleton `name`.SDB (.SDF); with `bbb`, also the data of `name`.BBB (.BBF).
@@ -264,7 +319,7 @@ GolSkeletonBase* TrackObjManager::acquireSkeleton(const char* name, void** bbb) 
         } else {
             Name8_MakeFileName(path, name, "BBF");
         }
-        i = index(path);
+        i = findResource(path);
         if (refs[i] == 0) {
             items[i] = Bbb_Read(name);
         }
@@ -276,7 +331,7 @@ GolSkeletonBase* TrackObjManager::acquireSkeleton(const char* name, void** bbb) 
     } else {
         Name8_MakeFileName(path, name, "SDF");
     }
-    i = index(path);
+    i = findResource(path);
     if (refs[i] == 0) {
         N64Skeleton* skeleton = factory->createSkeleton();
         skeleton->load(path, binary);
@@ -295,8 +350,9 @@ void TrackObjManager::releaseSkeleton(const char* name, GolSkeletonBase* skeleto
     } else {
         Name8_MakeFileName(path, name, "SDF");
     }
-    i = index(path);
-    if (--refs[i] == 0) {
+    i = findResource(path);
+    refs[i]--;
+    if (refs[i] == 0) {
         ((N64Skeleton*)skeleton)->clear();
         factory->destroySkeleton((N64Skeleton*)skeleton);
     }
@@ -306,8 +362,9 @@ void TrackObjManager::releaseSkeleton(const char* name, GolSkeletonBase* skeleto
         } else {
             Name8_MakeFileName(path, name, "BBF");
         }
-        i = index(path);
-        if (--refs[i] == 0) {
+        i = findResource(path);
+        refs[i]--;
+        if (refs[i] == 0) {
             delete[] (u8*)*bbb;
             *bbb = NULL;
         }
@@ -325,7 +382,7 @@ GolAnimationTable* TrackObjManager::acquireAnims(const char* name, s32 fullSize)
     } else {
         Name8_MakeFileName(path, name, "ADF");
     }
-    i = index(path);
+    i = findResource(path);
     if (refs[i] == 0) {
         GolAnimationTable* anims = (GolAnimationTable*)new u8[sizeof(GolAnimationTable)];
         GolAnimationTable tmp;
@@ -361,8 +418,9 @@ void TrackObjManager::releaseAnims(const char* name, GolAnimationTable* anims) {
     } else {
         Name8_MakeFileName(path, name, "ADF");
     }
-    i = index(path);
-    if (--refs[i] == 0) {
+    i = findResource(path);
+    refs[i]--;
+    if (refs[i] == 0) {
         anims->clear();
         anims->~GolAnimationTable();
         delete[] (u8*)anims;
@@ -379,7 +437,7 @@ BspTree* TrackObjManager::acquireBdb(const char* name) {
     } else {
         Name8_MakeFileName(path, name, "BDF");
     }
-    i = index(path);
+    i = findResource(path);
     if (refs[i] == 0) {
         BspTree* obj = factory->createBspTree();
         obj->load(path, binary);
@@ -387,6 +445,80 @@ BspTree* TrackObjManager::acquireBdb(const char* name) {
     }
     refs[i]++;
     return (BspTree*)items[i];
+}
+
+void TrackObjManager::releaseBdb(const char* name, BspTree* obj) {
+    char path[16];
+    s32 i;
+
+    if (binary) {
+        Name8_MakeFileName(path, name, "BDB");
+    } else {
+        Name8_MakeFileName(path, name, "BDF");
+    }
+    i = findResource(path);
+    refs[i]--;
+    if (refs[i] == 0) {
+        obj->release();
+        factory->destroyBspTree(obj);
+    }
+}
+
+GolModelMaterialTable* TrackObjManager::makeMaterialTable() {
+    GolModelMaterialTable* table = new GolModelMaterialTable;
+    table->alloc(device, cur->model->materialTable.count);
+    return table;
+}
+
+void TrackObjManager::deleteMaterialTable(GolModelMaterialTable* table) {
+    table->free();
+    delete table;
+}
+
+GolAnimatedEntity* TrackObjManager::makeAnimEntity() {
+    GolAnimatedEntity* e = new GolAnimatedEntity;
+    e->setupWithModel(cur->model, (N64Skeleton*)cur->skeleton, cur->anims, 1e37f);
+    return e;
+}
+
+void TrackObjManager::deleteAnimEntity(GolAnimatedEntity* e) {
+    e->reset();
+    delete e;
+}
+
+// An entity of the current object's model with its BSP tree (BDB).
+GolBspModelEntity* TrackObjManager::makeCulledEntity() {
+    GolBspModelEntity* e = new GolBspModelEntity;
+    e->setModelTree(cur->model, cur->unk30, 1e37f);
+    return e;
+}
+
+void TrackObjManager::deleteCulledEntity(GolBspModelEntity* e) {
+    e->reset();
+    delete e;
+}
+
+// A model entity of the current object's model, at 0.8 of its size unless `fullSize`.
+GolModelEntity* TrackObjManager::makeEntity(s32 fullSize) {
+    GolModelEntity* e = new GolModelEntity;
+    Vec3f size;
+
+    e->setModel(cur->model, 21904.0f);
+    size = cur->model->halfExtent;
+    if (!fullSize) {
+        Vec3f* v = &size;
+        f32 k = 0.8f;
+        v->x *= k;
+        v->y *= k;
+        v->z *= k;
+    }
+    e->setTarget(&size);
+    return e;
+}
+
+void TrackObjManager::deleteEntity(GolModelEntity* e) {
+    e->reset();
+    delete e;
 }
 
 // The model `name`.GDB (.GDF): shared through the cache, or a copy of its own.
@@ -400,7 +532,7 @@ N64Model* TrackObjManager::acquireModel(const char* name, s32 own) {
         Name8_MakeFileName(path, name, "GDF");
     }
     if (!own) {
-        i = index(path);
+        i = findResource(path);
         if (refs[i] == 0) {
             N64Model* model = factory->createModel();
             model->load(device, path, binary);
@@ -425,24 +557,40 @@ void TrackObjManager::releaseModel(const char* name, s32 own, N64Model* model) {
         Name8_MakeFileName(path, name, "GDF");
     }
     if (!own) {
-        i = index(path);
-        if (--refs[i] != 0) {
-            return;
+        i = findResource(path);
+        refs[i]--;
+        if (refs[i] == 0) {
+            model->free();
+            factory->destroyModel(model);
         }
+    } else {
+        model->free();
+        factory->destroyModel(model);
     }
-    model->free();
-    factory->destroyModel(model);
+}
+
+void TrackObjManager::func_800CA40C() {
+    switch (gGameSubContext->getState()) {
+        case 1:
+            device->beginScene(1);
+            break;
+        default:
+            device->beginScene(1);
+            break;
+    }
+}
+
+void TrackObjManager::func_800CA3E0() {
+    device->endScene();
 }
 
 // The frame: the current game state's world when it has level data and no UI screen covers it
 // (the backdrop, else the "BG" object through the rig's fixed camera; the cheat's extra pass, the
 // collision world object, the round's objects), then the state's and the UI's drawing.
-#ifdef NON_MATCHING
-void TrackObjManager::drawWorld() {  // differs: this and objects swap s4/s5
+void TrackObjManager::drawWorld() {
     D_801272B0 = 0;
     D_801272B4 = 0;
-    gGameSubContext->getState();
-    device->beginScene(1);
+    func_800CA40C();
     s32 inWorld = FALSE;
     GameState* state = gSessionRunner->child;
     GameObjectManager* objects = gGameObjectManager;
@@ -488,9 +636,9 @@ void TrackObjManager::drawWorld() {  // differs: this and objects swap s4/s5
     device->endScene();
     gGameContextPtr->unk48->swapBuffers();
 }
-#else
-INCLUDE_ASM("src/seg2/track_obj_manager", drawWorld__15TrackObjManager);
-#endif
+
+void TrackObjManager::func_800CA3D8() {
+}
 
 // The bounding volume `name`.BVB (.BVF).
 GolBoundingVolume* TrackObjManager::acquireBoundingVolume(const char* name) {
@@ -502,7 +650,7 @@ GolBoundingVolume* TrackObjManager::acquireBoundingVolume(const char* name) {
     } else {
         Name8_MakeFileName(path, name, "BVF");
     }
-    i = index(path);
+    i = findResource(path);
     if (refs[i] == 0) {
         GolBoundingVolume* volume = new GolBoundingVolume;
         volume->load(device, name, binary);
@@ -510,6 +658,32 @@ GolBoundingVolume* TrackObjManager::acquireBoundingVolume(const char* name) {
     }
     refs[i]++;
     return (GolBoundingVolume*)items[i];
+}
+
+void TrackObjManager::releaseBoundingVolume(const char* name, GolBoundingVolume* volume) {
+    char path[16];
+    s32 i;
+
+    if (binary) {
+        Name8_MakeFileName(path, name, "BVB");
+    } else {
+        Name8_MakeFileName(path, name, "BVF");
+    }
+    i = findResource(path);
+    refs[i]--;
+    if (refs[i] == 0 && volume != NULL) {
+        delete volume;
+    }
+}
+
+GolBoundedEntity* TrackObjManager::makeBounded() {
+    GolBoundedEntity* e = new GolBoundedEntity;
+    e->setVolume(cur->boundingVolume);
+    return e;
+}
+
+void TrackObjManager::deleteBounded(GolBoundedEntity* e) {
+    delete e;
 }
 
 // The billboard of an image's record in Master.EDB: its size from the record (marking it used),
@@ -536,215 +710,23 @@ GolBillboard* TrackObjManager::makeBillboard(const char* name) {
     return b;
 }
 
-// Deletes the current object's trail (the argument is not used).
-void TrackObjManager::deleteTrail(void* p) {
-    delete (Trail*)cur->unk3C;
-}
-
-Trail* TrackObjManager::makeTrail() {
-    return new Trail;
-}
-
-void TrackObjManager::deleteParticles(void* p) {
-    delete (ParticleSystem*)cur->unk3C;
+void TrackObjManager::deleteBillboard(GolBillboard* b) {
+    delete cur->billboard;
 }
 
 ParticleSystem* TrackObjManager::makeParticles() {
     return new ParticleSystem;
 }
 
-void TrackObjManager::deleteBillboard(GolBillboard* b) {
-    delete cur->billboard;
+void TrackObjManager::deleteParticles(void* p) {
+    delete (ParticleSystem*)cur->unk3C;
 }
 
-void TrackObjManager::deleteBounded(GolBoundedEntity* e) {
-    delete e;
+Trail* TrackObjManager::makeTrail() {
+    return new Trail;
 }
 
-GolBoundedEntity* TrackObjManager::makeBounded() {
-    GolBoundedEntity* e = new GolBoundedEntity;
-    e->setVolume(cur->boundingVolume);
-    return e;
+// Deletes the current object's trail (the argument is not used).
+void TrackObjManager::deleteTrail(void* p) {
+    delete (Trail*)cur->unk3C;
 }
-
-void TrackObjManager::releaseBoundingVolume(const char* name, GolBoundingVolume* volume) {
-    char path[16];
-    s32 i;
-
-    if (binary) {
-        Name8_MakeFileName(path, name, "BVB");
-    } else {
-        Name8_MakeFileName(path, name, "BVF");
-    }
-    i = index(path);
-    if (--refs[i] == 0 && volume != NULL) {
-        delete volume;
-    }
-}
-
-void TrackObjManager::func_800CA3D8() {
-}
-
-void TrackObjManager::func_800CA3E0() {
-    device->endScene();
-}
-
-#ifdef NON_MATCHING
-void TrackObjManager::func_800CA40C() {  // differs: device and its vtable in swapped registers
-    gGameSubContext->getState();
-    device->beginScene(1);
-}
-#else
-INCLUDE_ASM("src/seg2/track_obj_manager", func_800CA40C);
-#endif
-
-#ifndef NON_MATCHING
-// The vtable's alignment, which the compiler would emit with it.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/track_obj_manager", _vt.15TrackObjManager);
-#endif
-
-void TrackObjManager::deleteEntity(GolModelEntity* e) {
-    e->reset();
-    delete e;
-}
-
-// A model entity of the current object's model, at 0.8 of its size unless `fullSize`.
-GolModelEntity* TrackObjManager::makeEntity(s32 fullSize) {
-    GolModelEntity* e = new GolModelEntity;
-    Vec3f size;
-
-    e->setModel(cur->model, 21904.0f);
-    size = cur->model->halfExtent;
-    if (!fullSize) {
-        Vec3f* v = &size;
-        f32 k = 0.8f;
-        v->x *= k;
-        v->y *= k;
-        v->z *= k;
-    }
-    e->setTarget(&size);
-    return e;
-}
-
-void TrackObjManager::deleteCulledEntity(GolBspModelEntity* e) {
-    e->reset();
-    delete e;
-}
-
-// An entity of the current object's model with its BSP tree (BDB).
-GolBspModelEntity* TrackObjManager::makeCulledEntity() {
-    GolBspModelEntity* e = new GolBspModelEntity;
-    e->setModelTree(cur->model, cur->unk30, 1e37f);
-    return e;
-}
-
-void TrackObjManager::deleteAnimEntity(GolAnimatedEntity* e) {
-    e->reset();
-    delete e;
-}
-
-GolAnimatedEntity* TrackObjManager::makeAnimEntity() {
-    GolAnimatedEntity* e = new GolAnimatedEntity;
-    e->setupWithModel(cur->model, (N64Skeleton*)cur->skeleton, cur->anims, 1e37f);
-    return e;
-}
-
-void TrackObjManager::deleteMaterialTable(GolModelMaterialTable* table) {
-    table->free();
-    delete table;
-}
-
-GolModelMaterialTable* TrackObjManager::makeMaterialTable() {
-    GolModelMaterialTable* table = new GolModelMaterialTable;
-    table->alloc(device, cur->model->materialTable.count);
-    return table;
-}
-
-void TrackObjManager::releaseBdb(const char* name, BspTree* obj) {
-    char path[16];
-    s32 i;
-
-    if (binary) {
-        Name8_MakeFileName(path, name, "BDB");
-    } else {
-        Name8_MakeFileName(path, name, "BDF");
-    }
-    i = index(path);
-    if (--refs[i] == 0) {
-        obj->release();
-        factory->destroyBspTree(obj);
-    }
-}
-
-void TrackObjManager::releaseMaterials(const char* name, N64MaterialSet* materials) {
-    char path[16];
-    s32 i;
-
-    if (binary) {
-        Name8_MakeFileName(path, name, "MDB");
-    } else {
-        Name8_MakeFileName(path, name, "MDF");
-    }
-    i = index(path);
-    if (--refs[i] == 0) {
-        materials->clear();
-        factory->destroyMaterialSet(materials);
-    }
-}
-
-s32 TrackObjManager::findResource(const char* path) {
-    return index(path);
-}
-
-// Unloads a track object and deletes it.
-void TrackObjManager::deleteTrackObj(TrackObj* obj, ObjectDesc* desc, u8 variant, u8 part) {
-    cur = obj;
-    obj->unload(desc, variant, part);
-    delete obj;
-}
-
-// Makes and loads a track object (the parts in `parts`) for part `part` of variant `variant`.
-TrackObj* TrackObjManager::makeTrackObj(ObjectDesc* desc, u8 variant, u8 part, s32 parts, s32 binary) {
-    if (desc != NULL) {
-        desc->mark();
-    }
-    cur = new TrackObj;
-    this->binary = binary;
-    cur->load(desc, variant, part, parts);
-    return cur;
-}
-
-void TrackObjManager::setClearColor(ColorRGBA color) {
-    device->setClearColor(&color);
-}
-
-TrackObjManager::~TrackObjManager() {
-    gTrackObjManager = NULL;
-}
-
-TrackObjManager::TrackObjManager() {
-    unk14 = 0;
-    count = 0;
-    gTrackObjManager = this;
-}
-
-GolModelMaterialTable* TrackObjManager::getHouseTable(s32 i) {
-    return houseTables[i];
-}
-
-GolRenderDevice* TrackObjManager::getDevice() {
-    return device;
-}
-
-s32 TrackObjManager::func_800CAB70() {
-    return unk14;
-}
-
-TrackObjManager* TrackObjManager::getInstance() {
-    return gTrackObjManager;
-}
-
-// The vtable's compiler name until the atlas has it.
-#ifndef NON_MATCHING
-#endif

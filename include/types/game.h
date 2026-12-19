@@ -290,7 +290,7 @@ class RouteMap {
     void countShownHouses();
     void updateBlinks(s32 dt);
     void updateMarkers();
-    void func_800E38A8() asm("func_800E38A8");
+    void func_800E38A8(Vec3f* in, Vec3f* out) asm("func_800E38A8");
     void toMapFrame(Vec3f* in, Vec3f* out);
     s32 getNearestHouse(Vec3f* out);
     void findNearestShown(Vec3f* pos);

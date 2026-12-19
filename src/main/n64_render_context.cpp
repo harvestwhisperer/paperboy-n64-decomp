@@ -1108,7 +1108,7 @@ void N64RenderContext::waitIdle() {
 // Draws one screen-space triangle with the material's texture (this->material when NULL): forces
 // the ortho matrix, loads three vertices and overwrites their screen position, depth, texture
 // coordinates and colour.
-void N64RenderContext::drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material) {
+void N64RenderContext::drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material, s32) {
     Gfx* start;
     Gfx* gfx;
     this->setFullScissor();

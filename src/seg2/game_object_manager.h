@@ -8,8 +8,6 @@ class GameObjectManager;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern const char D_800B86C0[];
-extern const char D_800B871C[];
 GameObjectManager* GameObjectManager_Get();
 #ifdef __cplusplus
 }

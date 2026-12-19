@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3150) ----
+// ---- .rodata (3152) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -7568,6 +7568,7 @@ D_800B6D88 = 0x800B6D88;
 D_800B6D8C = 0x800B6D8C;
 D_800B6D90 = 0x800B6D90;
 D_800B6D94 = 0x800B6D94;
+D_800B6D98 = 0x800B6D98;
 D_800B6DA0 = 0x800B6DA0;
 D_800B6F50 = 0x800B6F50;
 D_800B6F58 = 0x800B6F58;
@@ -7742,6 +7743,7 @@ D_800B8720 = 0x800B8720;
 D_800B8728 = 0x800B8728;
 D_800B872C = 0x800B872C;
 _vt.17GameObjectManager = 0x800B8730;
+D_800B8768 = 0x800B8768;
 D_800B8770 = 0x800B8770;
 _vt.15BillboardObject = 0x800B88D0;
 D_800B8AB8 = 0x800B8AB8;
@@ -9146,7 +9148,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (471) ----
+// ---- .data (472) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9550,6 +9552,7 @@ sSeparateDepth = 0x801286A0;
 gWorldCollision = 0x801286B0;
 gObjectRecordList = 0x801286D0;
 gObjectRecordHeap = 0x801286D4;
+D_801286D8 = 0x801286D8;
 gGameObjectManager = 0x801286E0;
 gObjectDescDb = 0x80128710;
 gRoute = 0x80128720;

@@ -1,10 +1,6 @@
 #ifndef TRACK_OBJ_MANAGER_H
 #define TRACK_OBJ_MANAGER_H
 
-// The vtable stays asm (INCLUDE_RODATA in track_obj_manager, before the last functions' literals): this
-// keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/long_name_table.h"
 #include "types/surface/color.h"
@@ -68,8 +64,6 @@ class TrackObjManager : public LongNameTable {
 
     TrackObjManager();
     virtual ~TrackObjManager();                    // _._15TrackObjManager
-
-    inline s32 index(const char* path);
 
     void loadHouseSets();
     void enterTrackDir();

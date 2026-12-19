@@ -4,7 +4,7 @@
 #include "types/render/draw_state.h"
 #include "src/main/n64_camera.h"
 
-void N64OffscreenDevice::drawScreenTriangle(ScreenVertex*, ScreenVertex*, ScreenVertex*, GolMaterial*) {
+void N64OffscreenDevice::drawScreenTriangle(ScreenVertex*, ScreenVertex*, ScreenVertex*, GolMaterial*, s32) {
 }
 
 void N64OffscreenDevice::vfunc33() {

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 extern HeadlineDb* gHeadlineDb;
-void UiCmd_ShowControls(u32);
+void UiCmd_ShowControls(s32);
 void UiCmd_CountdownToDemo(s32);
 void UiCmd_ResetAttract(s32);
 void UiCmd_PlayMainUiMusic(s32);

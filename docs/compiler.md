@@ -895,11 +895,68 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - The same register for an index in one loop and an unrelated value in a later one (`$t0`: the outer index, then
   the best slot; `$a3`: the shift, then the best difference) is one variable used for both
   (`computeGridPow2__12TiledSurface`).
+- `-O3` TUs need no static pair: a vtable (or literals after it) in the middle of `.rodata`, a reversed tail of small
+  methods, and bodies that exist as a method and inlined elsewhere are the signs. Write the source in natural order
+  (constructor first, the tail reversed), without `#pragma interface` or copied `static inline` bodies
+  (`track_obj_manager`: 5 drafts and the vtable at once).
+- Under `-O3`, whether a function stays in place or goes to the tail tells its RTL size before optimisation
+  (parameter instructions not counted) against 8 * (8 + arguments): `refs[i]--; if (refs[i] == 0)` has 3 more than
+  `if (--refs[i] == 0)`, an early `return` 1 more than a block, accessors 2 to 4 each, with the same final code
+  (`releaseTextures` in place, `releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet` in the tail).
+- A local's address used in two calls is recomputed for each (`addiu $a0, $sp, N`, `addiu $a1, $sp, N`) when one of the calls
+  is in an inlined helper taking the address; written in place it is kept in a saved register
+  (`trackName`, `enterTrackDir__15TrackObjManager`; the game states' `vfunc3` above is the same shape).
+- A pointer in `$v1` and its vtable in `$v0` at a virtual call after a call whose result seems unused: the call is in both
+  arms of a test of that result and was merged (`func_800CA40C`).
+- `lw $s4` for `this` and the next saved register for a global read later, swapped: the function's first lines were an
+  inlined method (`drawWorld__15TrackObjManager`).
+- `const char* name = obj->name; if (name[0] != 0) { char path[N]; f(path, name, ...); }` sets the name argument before the
+  path; `obj->name` in both places sets it after (`releaseObb__17GameObjectManagerP14ObjectBehavior`).
 - `total = size = X; f(size);` against `size = X; total = size; f(size);`: in the second form local-alloc
   (`optimize_reg_copy_1`) replaces the argument's `size` by `total`. In a variable set several times, that copy
   to `$a1` was the only thing that made global-alloc prefer `$a1`: without it every later value of `size` lands in
   `$v1`. `cc1pln64 -dg` prints each pseudo's `preferences:`; look there when a whole run of instructions has the
   same wrong register (`Game_InitHeaps`).
+- A pointer the ROM keeps in a saved register from its first use, though nothing needs it after the call (`addu $s1, $v0; lw
+  $v0, 0x30($s1)`, then the register reused for the next object), had a loop note in between: an assert macro compiled out
+  to `do { } while (0)` (`DEBUG_ASSERT`, `include/macros.h`) ends the cse block there, and cse no longer replaces the
+  variable by the call's result. At the start of a function it changes the prologue's order instead
+  (`UiCmd_ShowSdlm`, `UiCmd_OpenSoundMenu`, `UiCmd_FillAngleSliders`).
+- `while (a || i >= last) { i++; if (i >= last) i = 0; }` copies its test above the loop; the ROM's single test that branches out of
+  the middle is `while (1) { if (!a && i < last) break; i++; ... }` (`UiCmd_RefreshB`, `UiCmd_NextLevelB`).
+- `i = x + 1` in one step loads `x` into another register; `i = x; i++;` keeps one (`UiCmd_NextLevelB`).
+- Globals the ROM loads in source order before the first call, with one load per register, are locals for each (`names`, `sub`,
+  `table`) rather than one expression (`UiCmd_FillLevelNameB`).
+- Two sums of the same address the ROM computes in both operand orders (`addu $v0, $s5, $v1; lw 0x34($v0)`, then
+  `addu $v0, $v1, $s5; addiu 0x38`): the second is a local pointer to the array member (`char* name = rec->entries[i].name;`)
+  (`UiCmd_FillHighScoresO`).
+- `addu $s5, $fp, $zero` at the top of each turn of a loop (an induction pointer copied): `rec = &records[level]` with `rec` declared
+  at the top of the function; declared in the loop it is the induction pointer (`UiCmd_FillHighScoresO`).
+- A pointer that stays in `$s0` in two loops, though the second never needs it after a call, is one variable declared at the top and
+  set in both (`props`, `UiCmd_FillHighScoresB`).
+- `return` before a loop inlined under `-O3` (`i = 0;` inside the `if`, not before it) gives a `bnel` straight back to the caller's
+  loop; out of line both are the same (`HighScore_AddName`).
+- A `switch` on a local copy of a parameter the function also stores changes which of the two gets `$s0`
+  (`UiCmd_ShowControls`, `s32 mode = layout;`).
+- An index cast in one of two uses (`names[variant]` with an `s32`, then `names[(u8)variant]`) is computed twice until after
+  register allocation: the variable stays in its own register and the second shift becomes a copy (`addu $v0, $v1, $zero`,
+  `makeObject__17GameObjectManagerP12ObjectRecordl`).
+- Constant aggregates (`Vec3f up = { 1.0f, 0.0f, 0.0f };`, a colour) are pooled per TU: equal ones share one label, placed where the first is
+  parsed. A vector several functions copy from one label needs no shared variable (`route_map`).
+- A variable's loop depth weighs its references in the allocator (`cc1pln64 -dl -dg`: "used N times across M insns", priority
+  `floor(log2 N) * N / M`). When the ROM keeps a value used twice in a register and spills one used more, compute the
+  references it needs: each extra one per use is one more loop around the uses, a macro's `do { } while (0)` (`drawMarkers`, two).
+- A flag that is always 0, tested through `$t3` loaded just before (`addu $t3, $zero, $zero; beqz $t3`): one variable set once outside the
+  loop, spilled and replaced by its constant (`drawMarkers`, `debug`).
+- A variable first set to a constant and later reused for a call's result is allocated after the block's temporaries, so it
+  takes `$v1` (`s32 r = -1; nearest = r; ... r = getVar(); if ((s8)r != 0)`, `findNearestShown__8RouteMapP5Vec3f`).
+- An element's address the ROM puts in a register before reading its three floats (`addu $v0, $s2, $s3; addiu $v0, 0x160; lwc1 0($v0)`)
+  comes from an inline helper taking the address (`vec3_distSq(pos, &houses[i])`, `updateNearest`, `checkNearHouse`); written in
+  place the floats are read off the base (`lwc1 0x160($s0)`).
+- A struct's float member stored through a cast to `f32*` invalidates every loaded global for cse; through a cast to a struct
+  (`((Vec2f*)&p->field)->x`) it does not (`applyLevelPlacement__8RouteMap`: one load of the global for three stores).
+- `if (a) f(x, "A"); else f(x, "B");` with `x` read through an inline getter into a local loads it once into `$v1` and copies it in the branch's delay
+  slot (`drawPlayerIcon`).
 - `n64_render_context` was built `-O3` without a static pair. The signs: a vtable ahead of a later function's literal, with the
   literals of the large functions before it, then a tail of small functions; the same few instructions in several
   functions (a ring allocator, a matrix setter) that also exist as a method of their own.

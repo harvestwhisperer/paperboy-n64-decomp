@@ -86,16 +86,10 @@ load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in
 getExtents__8TrackObjP5Vec3f,src/seg2/track_obj,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 setWorldPos__6RegionP5Vec3f,src/seg2/region,1,world pointer and &rel kept in a0/a1 (register copies)
 getWorldPos__6RegionP5Vec3f,src/seg2/region,1,rel.y/rel.z read through a register copy of &rel
-loadHouseSets__15TrackObjManager,src/seg2/track_obj_manager,1,i = 0 scheduled before the device load (two instructions swapped)
-enterTrackDir__15TrackObjManager,src/seg2/track_obj_manager,1,&track kept in s1 instead of rebuilt (registers)
-releaseHouseSets__15TrackObjManager,src/seg2/track_obj_manager,1,matches; parked with loadHouseSets__15TrackObjManager for its literals' order
-func_800CA40C,src/seg2/track_obj_manager,1,device and its vtable in swapped registers
 collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl,src/seg2/world_object,3,unverified draft (0x454 vs 0x4A0)
 Obb_Intersect,src/seg2/world_object,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
 update__13SoundFrontEndl,src/main/sound_front_end,1,this and arg in s0/s1 swapped
 freeAll__11ScriptCache,src/seg2/script_cache,1,head loaded into a0 then copied; calls _._14CompiledScript (_._14CompiledScript)
-remove__16ObjectRecordListP12ObjectRecord,src/seg2/object_record_list,1,matches; delete calls _._12ObjectRecord (still _._12ObjectRecord)
-releaseObb__17GameObjectManagerP14ObjectBehavior,src/seg2/game_object_manager,1,path arguments set in the other order; delete calls _._14ObjectBehavior (still _._14ObjectBehavior)
 followGround__14WorldCollisionP11GroundProbe,src/seg2/world_collision,2,saved registers shifted by one; frame 8 bytes larger
 rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1,src/seg2/world_collision,1,the copy of tri is scheduled after the call setup
 liftToGround__14WorldCollisionP5Vec3f,src/seg2/world_collision,2,z + 4 / z - 96 computed before the memset of the temporaries
@@ -117,7 +111,6 @@ resetCheats__10CheatCodes,src/seg2/cheat_codes,2,entries[i] is strength-reduced 
 isEntered__10CheatCodesPCc,src/seg2/cheat_codes,2,the loop adds 4 to its offset giv instead of using it as the displacement
 findEntry__10CheatCodesPCc,src/seg2/cheat_codes,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
 hasEntered__10CheatCodesPCc,src/seg2/cheat_codes,2,the loop adds 4 to its offset giv instead of using it as the displacement
-UiCmd_SetDifficulty,src/seg2/ui_commands,1,v0/v1 swapped in the modulo by 3
 PlayerInput_IsHeld,src/seg2/player_input,1,the 0x30000000 constant and the table pointer copy swap
 award__12TrickCounter,src/seg2/player,2,the award block and the loop are laid out differently (an extra frame slot)
 startObject__6Player,src/seg2/player,3,unverified draft (register use and order widely)
@@ -125,7 +118,6 @@ findAimTarget__6Player,src/seg2/player,3,unverified draft (branch layout of the 
 placeShadow__6Playerl,src/seg2/player,3,unverified draft (vector temporaries and order)
 crash__6PlayerP10GameObject,src/seg2/player,3,unverified draft (switches and the font sizes)
 pickUpBundle__6Playerl,src/seg2/player,1,the slot goes to $a2 (the ROM keeps it there across the call)
-drawFlagged__17GameObjectManager,src/seg2/game_object_manager,1,register swap: the ROM keeps flags in a1 (vfunc27 takes no argument)
 testCollision__10GameObjectP10GameObjectPfP5Vec3fT3,src/seg2/game_object,2,"the parents are compared through a0/a1 copies in the ROM; branch layout"
 shoot__10GameObjectP5Vec3fT1PCc,src/seg2/game_object,3,"draft: frame 0x50 bytes larger, flag test and register allocation"
 showDebugBox__10GameObjectG5Vec3fN31,src/seg2/game_object,3,"draft: clamp loop and literal order differ (0x2EC vs 0x2DC)"
@@ -208,7 +200,6 @@ runTimedStep__8Tutorialll,src/seg2/tutorial,1,the ROM copies this to a0 again be
 endPause__8Tutorial,src/seg2/tutorial,1,s0/s1 swapped (the clock and the camera)
 testPowerslide__8Tutorial,src/seg2/tutorial,2,0x10|0x20 folded into one mask test
 testAnySpin__8Tutorial,src/seg2/tutorial,2,4|8 folded into one mask test
-findNearestShown__8RouteMapP5Vec3f,src/seg2/route_map,1,registers: the loop's index offset and pointer in other saved registers
 setMaps__12InputHandlerP17InputHandler_Maps,src/seg2/input_handler,2,"one pointer for both fields; ROM keeps two offsets (0x1C+8i, 0x20+8i) added to this"
 setMap__12InputHandlerlPUsT2,src/seg2/input_handler,2,ROM computes i*8+this and copies it to a second register for the second store
 writeButtonMap__12InputHandlerP10InputEventUs,src/seg2/input_handler,1,addu operand order (ROM map + offset)
@@ -251,7 +242,6 @@ getNode__4PathUlP5Vec3f,src/seg2/path,2,branch layout of the zero-count cases (0
 getNodeDistance__4PathUlPf,src/seg2/path,2,the in-range store is laid out before the shared return
 update__16StrictPathMotionl,src/seg2/strict_path_motion,3,unverified draft (0x698 vs 0x6DC)
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
-_._17GameObjectManager,src/seg2/game_object_manager,1,"matches, but as the key function it makes the compiler emit the vtable and an out-of-line index() the ROM lacks"
 release__14ScriptedObject,src/seg2/scripted_object,2,the actions loop shape
 sendNear__14ScriptedObject,src/seg2/scripted_object,3,the message temporaries' layout
 nearestInGroupTo__14ScriptedObjectUlG5Vec3f,src/seg2/scripted_object,2,vector copies
@@ -275,26 +265,7 @@ create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allo
 destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
 runFrame__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
 update__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer, switch layout"
-loadHouseStates__8RouteMapl,src/seg2/route_map,1,register allocation of the two loops
-drawMap__8RouteMap,src/seg2/route_map,1,matches; parked with its 1.0f literal (in the D_800B6990 stub)
-setMapCamera,src/seg2/route_map,1,the two globals load in swapped registers
-updateNearest,src/seg2/route_map,2,"loop layout and registers, one instruction short"
-drawArrow,src/seg2/route_map,3,"frame layout and scheduling, 3 instructions short"
-drawHouses,src/seg2/route_map,3,"frame layout and scheduling, 3 instructions longer"
-drawPlayerIcon,src/seg2/route_map,3,"frame layout and scheduling, 2 instructions short"
-applyLevelPlacement__8RouteMap,src/seg2/route_map,2,"saved registers swapped, one instruction short"
-checkNearHouse,src/seg2/route_map,2,4 instructions short: distance test and tutorial steps
-drawMapModel,src/seg2/route_map,1,"the device is loaded into $a0, not $a2"
-setScreenCamera,src/seg2/route_map,1,matches; parked with its 3000.0f literal (in the D_800B6D94 stub)
-drawMarkers,src/seg2/route_map,3,"frame layout, 15 instructions short; drawScreenTriangle gets a fifth argument (0) in the ROM"
-drawMarkerText,src/seg2/route_map,1,the route and the sub-context load into swapped saved registers
-drawMiniMap,src/seg2/route_map,3,"frame layout, 15 instructions short"
-RouteMap_Init,src/seg2/route_map,2,4 instructions short: house loop and layout stores scheduled differently
-loadLevelMap__8RouteMap,src/seg2/route_map,3,"name tests laid out differently, 12 instructions short"
-loadNeighborhoodMap__8RouteMap,src/seg2/route_map,3,path copies 0x200 bytes larger; string tests laid out differently
-readScb,src/seg2/route_map,2,"loop layout, 5 instructions short"
-updateMarkerKeys,src/seg2/route_map,2,"loop layout, 3 instructions short"
-update__8RouteMapUl,src/seg2/route_map,2,"branch layout, 4 instructions longer"
+updateMarkerKeys,src/seg2/route_map,1,"the -1 of findNearestShown (inlined) is set after the position copy, in v0 not v1"
 Ldb_ReadProps,src/seg2/ldb_reader,3,"type tests and per-type blocks laid out differently, 3 instructions longer"
 Ldb_ReadPaths,src/seg2/ldb_reader,2,"closure loop and type switch laid out differently, one instruction short"
 Ldb_ReadObject,src/seg2/ldb_reader,3,"case order and registers, one instruction short"
@@ -306,31 +277,6 @@ Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layou
 render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup
 testCondition__12HeadlineListUc,src/seg2/headline_list,2,the ROM returns 1/0 through branches in cases 2/10/11 where ours folds the compares into set-on-condition
 showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer and loop index/entry swap saved registers
-UiCmd_GoNextScreen,src/seg2/ui_commands,3,"draft: the screen-name test and the registers differ (0x124 vs 0x118)"
-UiCmd_FillScoreScreen,src/seg2/ui_commands,2,"""%d"" comes from an earlier helper in the ROM (literal order); registers"
-UiCmd_FillHighScoresO,src/seg2/ui_commands,3,"draft: the totals loops differ (0x34C vs 0x35C)"
-UiCmd_FillHighScoresN,src/seg2/ui_commands,3,"draft: loop shapes differ (0x1C8 vs 0x1B0)"
-UiCmd_FillHighScoresB,src/seg2/ui_commands,3,"draft: loop shapes differ (0x190 vs 0x198)"
-UiCmd_NextLevelB,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x130 vs 0x118)"
-UiCmd_FillLevelNameN,src/seg2/ui_commands,2,"load order and registers; ""NHB4"" is shared with asm functions"
-UiCmd_PrevLevelB,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x16C vs 0x158)"
-UiCmd_NextLevelN,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x114 vs 0x100)"
-UiCmd_PrevLevelN,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x104 vs 0xF4)"
-UiCmd_OpenSoundMenu,src/seg2/ui_commands,2,"registers and load order; ""SND""/""SDSW"" are literals of earlier helpers in the ROM"
-UiCmd_ShowControls,src/seg2/ui_commands,3,"draft: the layout switch and loop differ (0x198 vs 0x1A0)"
-UiCmd_FillAngleSliders,src/seg2/ui_commands,2,"the settings pointer is loaded later; registers"
-UiCmd_SelectSnd,src/seg2/ui_commands,1,"matches; ""SND"" is a literal OpenSoundMenu (asm) uses first"
-UiCmd_SaveGame,src/seg2/ui_commands,2,"the mode tests branch the other way; the ROM keeps the menu in a1"
-UiCmd_SelectSdlm,src/seg2/ui_commands,1,"matches; ""SDLM"" is shared with asm functions"
-UiCmd_ShowSdlm,src/seg2/ui_commands,2,"the ROM keeps the first element in s1 (frame 0x20)"
-UiCmd_SelectSdls,src/seg2/ui_commands,1,"matches; ""SDLS"" is shared with asm functions"
-UiCmd_FillLevelNameB,src/seg2/ui_commands,2,"the globals load in another order; ""BHB4"" is shared with asm functions"
-UiCmd_RefreshB,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x90 vs 0x80)"
-UiCmd_RefreshN,src/seg2/ui_commands,3,"draft: the search loop is laid out differently (0x90 vs 0x84)"
-UiCmd_FillTotalScore,src/seg2/ui_commands,1,"matches; ""GWC4"" and ""%d"" sit earlier in the ROM (literals of a helper and of FillScoreScreen)"
-UiCmd_ShowSdls,src/seg2/ui_commands,2,"the ROM keeps the first element in s1 (frame 0x20)"
-UiCmd_CountdownToDemo,src/seg2/ui_commands,3,"draft: stores scheduled differently (0xB0 vs 0xC0)"
-UiCmd_LeaveFrontEnd,src/seg2/ui_commands,2,"the second copy of the context pointer is not kept (0x80 vs 0x8C)"
 draw__8RoundHud,src/seg2/round_hud,1,"$f0/$f2 swapped in the y of the first ""SUB"" draw"
 drawScore__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/round_hud,1,$s6/$s7 (the level's kind and info) swapped
 buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,1,$s1/$s3 (the script's base name and the directory stack) swapped
@@ -356,9 +302,6 @@ _._15ObjectGroupIter,src/seg2/object_record,2,the empty destructor is defined in
 __15ObjectGroupIter,src/seg2/object_record,2,the empty constructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
 _._11ObjectGroup,src/seg2/object_record,2,in-class destructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
 __11ObjectGroup,src/seg2/object_record,2,in-class constructor; -O2 never emits it in place (-O3 would: docs/compiler.md)
-slamNearby__17GameObjectManagerP10GameObject,src/seg2/game_object_manager,1,"the message takes its stack slot after the two vectors (the ROM declares it first: needs DispatchMessage() and an inline setter)"
-makeObject__17GameObjectManagerP12ObjectRecordl,src/seg2/game_object_manager,2,"same blocks and calls; saved-register numbering (the scripted-object copy takes s4, the ROM s7) and some scheduling"
-drawWorld__15TrackObjManager,src/seg2/track_obj_manager,1,"this and the object manager swap s4/s5"
 updateCamera__11ChaseCamerall,src/seg2/chase_camera,3,"draft: the ROM inlines attachToPlayer, updateSlope and stepSpring (0x5FC vs 0x768)"
 updateTargets__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0x730 vs 0x720)"
 updateView__11ChaseCameral,src/seg2/chase_camera,3,"draft: logic from the asm, unverified (0xBF0 vs 0xC18)"

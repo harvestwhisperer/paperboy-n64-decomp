@@ -1027,6 +1027,9 @@ pad/seg3_80148314,pad,,,split,linker padding after ui_round_results's .data
 pad/seg3_8012C524,pad,,,split,linker padding after ui_round_results's .rodata
 pad/main_8006F62C,pad,,,split,linker padding after gol_font_base's .data
 pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
+pad/seg2_801286D8,pad,,,split,linker padding after object_record_list's .data
+pad/seg2_800B8768,pad,,,split,linker padding after game_object_manager's .rodata
+pad/seg2_800B6D98,pad,,,split,linker padding after route_map's .rodata
 pad/seg3_8012C998,pad,,,split,linker padding after movie_event's .rodata
 pad/seg3_8012C958,pad,,,split,linker padding after movie_light_event's .rodata
 pad/seg3_80148324,pad,,,split,linker padding after movie_model_event's .data

@@ -12,6 +12,10 @@
 #define ARRAY_COUNT(arr) (sizeof(arr) / sizeof((arr)[0]))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
+/* A check the release build compiles out: no code, but its loop keeps GCC 2.8.1 from carrying a
+   pointer's register across it. */
+#define DEBUG_ASSERT(cond) do { } while (0)
+
 /* x rounded up to a multiple of n (a power of two). */
 #define ALIGN_UP(x, n) (((u32)(x) + ((n) - 1)) & ~((n) - 1))
 

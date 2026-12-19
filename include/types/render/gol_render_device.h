@@ -118,7 +118,8 @@ class GolRenderDevice {
     virtual void drawImageRegion(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h, s32 x2, s32 y2, s32 w2, s32 h2) = 0;
     virtual void drawImage(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h) = 0;
     virtual void vfunc33() = 0;
-    virtual void drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material) = 0;
+    virtual void drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material,
+                                    s32 arg4 = 0) = 0; // both callers pass 0; N64RenderContext ignores it
     virtual void drawModel(GolModelEntity* entity) = 0;
     virtual void drawSortedModel(GolBspModelEntity* entity) = 0;
     virtual void drawModelTransformed(GolModelEntity* entity, DrawCallback* cb, s32 idx);
@@ -340,7 +341,8 @@ class N64RenderContext : public GolRenderDevice {
     void drawImageRegion(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h, s32 x2, s32 y2, s32 w2, s32 h2);
     void drawImage(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h);
     void vfunc33() asm("func_80036418");
-    void drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material);
+    void drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, ScreenVertex* v2, GolMaterial* material, s32 arg4)
+        asm("drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial");
     void drawModel(GolModelEntity* entity);
     void drawSortedModel(GolBspModelEntity* entity);
     void drawModelTransformed(GolModelEntity* entity, DrawCallback* cb, s32 idx);
