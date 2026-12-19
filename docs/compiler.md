@@ -1243,3 +1243,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `li $v0, N` instead of the other case constants' `$a3` in a `switch` inside a loop: loop.c hoisted all constants but the last. It
   stops when 61 - 3 * (already moved) is below the loop's instruction count (`cc1pln64 -dL`), so the count before flow is
   readable from the ROM (`SfxRegistry_ReadSpb`: at least 50, the draft has 42).
+- A struct passed by value whose last word is loaded late, after the call's other arguments: it is a smaller struct and a
+  separate stack parameter (`beginFrame__18N64OffscreenDevice...`: three words and the flags).

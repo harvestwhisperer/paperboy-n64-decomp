@@ -11,7 +11,6 @@ start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored 
 SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
-drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
 Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)

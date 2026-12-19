@@ -131,8 +131,6 @@ void N64Font::endDraw() {
     }
 }
 
-#ifdef NON_MATCHING
-// differs: du/dv in t3/t4 swapped, three instructions scheduled differently
 void N64Font::drawGlyph(GolRect* src, GolRect* dst) {
     if (this->dlStart != NULL) {
         s32 dv;
@@ -151,13 +149,15 @@ void N64Font::drawGlyph(GolRect* src, GolRect* dst) {
         if (w <= 0.0f || h <= 0.0f) {
             return;
         }
-        gSPTextureRectangle(this->dl++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, G_TX_RENDERTILE, s << 5, t << 5,
-                            (s32)(du / w), (s32)(dv / h));
+        s32 dsdx = (s32)(du / w);
+        s32 dtdy = (s32)(dv / h);
+        s32 left = x0 << 2;
+        s32 top = y0 << 2;
+        s32 right = x1 << 2;
+        s32 bottom = y1 << 2;
+        gSPTextureRectangle(this->dl++, left, top, right, bottom, G_TX_RENDERTILE, s << 5, t << 5, dsdx, dtdy);
     }
 }
-#else
-INCLUDE_ASM("src/main/n64_font", drawGlyph__7N64FontP7GolRectT1);
-#endif
 
 GolSurface* N64Font::getStrip(s32 idx) {
     return &this->surfaces[idx];
