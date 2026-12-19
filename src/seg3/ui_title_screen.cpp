@@ -28,7 +28,12 @@
 #include "src/seg3/ui_title_screen.h"
 #include "ids/songs.h"
 
-INCLUDE_RODATA("src/seg3/ui_title_screen", D_8012B850);
+f32 gTitleSceneAngle = 0.0f;
+
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // The render device, read anew at each use.
 static inline GolRenderDevice* renderDevice() {
@@ -66,10 +71,6 @@ void UiTitleScreen::placeCamera() {
     dev->applyCamera();
 }
 
-INCLUDE_RODATA("src/seg3/ui_title_screen", gTitleFlightDir);
-
-INCLUDE_RODATA("src/seg3/ui_title_screen", gTitleFlightUp);
-
 // Shows and draws every object of the level's object list.
 static inline void drawObjects() {
     GameObjectManager* objs = gGameObjectManager;
@@ -97,8 +98,8 @@ s32 UiTitleScreen::render() {
     drawObjects();
     drawWithCamera(this);
     renderDevice()->disableZBuffer(0);
-    Vec3f dir = gTitleFlightDir;
-    Vec3f up = gTitleFlightUp;
+    Vec3f dir = { 1.0f, 0.0f, 0.0f };
+    Vec3f up = { 0.0f, 0.0f, 1.0f };
     Vec3f turned;
     vec3_rotate_axis_angle(&dir, &turned, &up, angle);
     turnTo(&turned, &up);
@@ -143,8 +144,8 @@ s32 UiTitleScreen::render() {
 // Advances the timers, the turn (until the view has faced forward six times, then the music
 // starts) and the camera window, by `steps` ms.
 void UiTitleScreen::advance(s32 steps) {
-    Vec3f dir = gTitleFlightDir;
-    Vec3f up = gTitleFlightUp;
+    Vec3f dir = { 1.0f, 0.0f, 0.0f };
+    Vec3f up = { 0.0f, 0.0f, 1.0f };
     if (prompt) {
         rumbleTimer += steps;
         if (rumbleTimer > 1000) {
@@ -260,49 +261,43 @@ void UiTitleScreen::focusIn() {
     playSound(0xFE);
 }
 
-INCLUDE_RODATA("src/seg3/ui_title_screen", _vt.13UiTitleScreen);
-
-// Ends the flight: the title and the window at their final places.
-void UiTitleScreen::skipFlight() {
-    angle = 0.0f;
-    turning = 0;
-    showTitle = 1;
-    facings = 6;
-    done = 1;
-    window.right = 2.0f;
-    window.bottom = 1.5f;
-    window.top = -1.5f;
-    window.left = -2.0f;
+void UiTitleScreen::select() {
 }
 
-s32 UiTitleScreen::pressLeft() {
+void UiTitleScreen::releaseRight() {
+}
+
+void UiTitleScreen::releaseLeft() {
+}
+
+s32 UiTitleScreen::pressDown() {
     return 1;
 }
 
-s32 UiTitleScreen::pressRight() {
+void UiTitleScreen::releaseDown() {
+}
+
+s32 UiTitleScreen::pressUp() {
     return 1;
 }
 
-void UiTitleScreen::focusOut() {
-    gUiManager->setHudCamera();
+void UiTitleScreen::releaseUp() {
 }
 
-UiTitleScreen::~UiTitleScreen() {
+void UiTitleScreen::vfunc71() {
 }
 
-UiTitleScreen::UiTitleScreen() {
+void UiTitleScreen::vfunc72() {
 }
 
-void UiTitleScreen::release() {
-    UiElement::release();
+void UiTitleScreen::vfunc73() {
 }
 
-void UiTitleScreen::drawLevelObjects() {
-    drawObjects();
+void UiTitleScreen::vfunc74() {
 }
 
-void UiTitleScreen::drawElements() {
-    drawWithCamera(this);
+s32 UiTitleScreen::isDone() {
+    return done;
 }
 
 void UiTitleScreen::reset() {
@@ -319,41 +314,45 @@ void UiTitleScreen::reset() {
     rumbleTimer = 0;
 }
 
-s32 UiTitleScreen::isDone() {
-    return done;
+void UiTitleScreen::drawElements() {
+    drawWithCamera(this);
 }
 
-void UiTitleScreen::vfunc74() {
+void UiTitleScreen::drawLevelObjects() {
+    drawObjects();
 }
 
-void UiTitleScreen::vfunc73() {
+void UiTitleScreen::release() {
+    UiElement::release();
 }
 
-void UiTitleScreen::vfunc72() {
+UiTitleScreen::UiTitleScreen() {
 }
 
-void UiTitleScreen::vfunc71() {
+UiTitleScreen::~UiTitleScreen() {
 }
 
-void UiTitleScreen::releaseUp() {
+void UiTitleScreen::focusOut() {
+    gUiManager->setHudCamera();
 }
 
-s32 UiTitleScreen::pressUp() {
+s32 UiTitleScreen::pressRight() {
     return 1;
 }
 
-void UiTitleScreen::releaseDown() {
-}
-
-s32 UiTitleScreen::pressDown() {
+s32 UiTitleScreen::pressLeft() {
     return 1;
 }
 
-void UiTitleScreen::releaseLeft() {
-}
-
-void UiTitleScreen::releaseRight() {
-}
-
-void UiTitleScreen::select() {
+// Ends the flight: the title and the window at their final places.
+void UiTitleScreen::skipFlight() {
+    angle = 0.0f;
+    turning = 0;
+    showTitle = 1;
+    facings = 6;
+    done = 1;
+    window.right = 2.0f;
+    window.bottom = 1.5f;
+    window.top = -1.5f;
+    window.left = -2.0f;
 }

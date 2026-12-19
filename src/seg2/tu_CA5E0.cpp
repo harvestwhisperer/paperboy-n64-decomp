@@ -15,8 +15,6 @@ s32 Unk_800B9720::render() {
     return drawn;
 }
 
-INCLUDE_RODATA("src/seg2/tu_CA5E0", _vt.12Unk_800B9720);
-
 Unk_800B9720::~Unk_800B9720() {
 }
 

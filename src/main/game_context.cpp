@@ -47,14 +47,16 @@
 #include "src/seg2/bsp_tree.h"
 #include "src/seg2/gol_bounding_volume.h"
 #include "src/seg2/particle_system.h"
-#include "src/seg3/cinema_element.h"
 
-INCLUDE_RODATA("src/main/game_context", D_800005C0);
-
-INCLUDE_RODATA("src/main/game_context", D_800005CC);
+u32 gScreenWidth = 320;
+u32 gScreenHeight = 240;
+u32 gScreenDepth = 16;
+const char* gArchiveName = "game.jam";
+f32 gCameraFar = 127.0f;
+GameContext* gGameContextPtr = NULL;
 
 void GameContext::mainLoop() {
-    s32 size = (s32)(D_80129690 - D_800B1700);
+    s32 size = (s32)(addr_80129690 - D_800B1700);
     memset(D_800B1700, 0, size);
     osInvalDCache(D_800B1700, size);
     osInvalICache(D_800B1700, size);
@@ -103,123 +105,47 @@ void GameContext::mainLoop() {
     Seg2_RunDestructors();
 }
 
-typedef void (*InitFunc)(void);
-
-void Seg2_RunDestructors(void) {
-    InitFunc* p = (InitFunc*)GameSession_RunFrameAddr;
-    InitFunc* end = (InitFunc*)addr_800BD7E0;
-    if (p < end) {
-        do {
-            if (*p != NULL) {
-                (*p)();
-            }
-            p += 4;
-        } while (p < end);
-    }
-}
-
-void Seg2_RunConstructors(void) {
-    InitFunc* p = (InitFunc*)D_800BD7D0;
-    InitFunc* end = (InitFunc*)GameSession_RunFrameAddr;
-    if (p < end) {
-        do {
-            if (*p != NULL) {
-                (*p)();
-            }
-            p += 4;
-        } while (p < end);
-    }
-}
-
-void GameContext::shutdown() {
-    if (this->unk4C != NULL) {
-        this->unk4C->close();
-        delete this->unk4C;
-        this->unk4C = NULL;
-    }
-    this->unk48->closeDisplay();
-}
-
-void GameContext::startup() {
-    this->unk48->openDisplay(this->unk4, this->unk8, this->unkC, this->unk50);
-#if defined(VERSION_PAL)
-    osViBlack(1);
-#endif
-    GolStream::setCurrentDir("GAMEDATA\\AUDIO");
-    this->unk4C = new GameMusic();
-    this->unk4C->sched = &this->unk48->unk70->scheduler;
-    this->unk4C->open(0x14);
-    GolStream::setCurrentDir("GAMEDATA");
-}
-
-void GameContext::run() {
-    if (this->unk48->unk0 & 1) {
-        this->startup();
-        this->mainLoop();
-        this->shutdown();
-    }
-}
-
-void GameContext::destroyApp() {
-    delete this->unk48;
-    this->unk48 = NULL;
-}
-
-s32 GameContext::createApp(s32, u8**) {
-    this->unk48 = new N64App();
-    if (this->unk48->unk0 & 1) {
-        this->destroyApp();
-    }
-    this->unk48->open(D_800005CC, gArchiveName);
-    osCreateMesgQueue(&this->unk14, &this->unk2C, 1);
-    return 1;
-}
-
-GameContext::~GameContext() {
-    gGameContextPtr = NULL;
-}
-
-inline s32 GameContext::func_80008194() {
+s32 GameContext::func_80008194() {
     return this->unk10;
 }
 
-inline GameContext* GameContext::instance() {
+GameContext* GameContext::instance() {
     return gGameContextPtr;
 }
 
-inline s32 GameContext::exists() {
+s32 GameContext::exists() {
     return gGameContextPtr != 0;
 }
 
-inline s32 GameContext::isAppOpen() {
+s32 GameContext::isAppOpen() {
     return this->unk48->unk0 & 1;
 }
 
-inline N64App* GameContext::getGameApp() {
+N64App* GameContext::getGameApp() {
     return this->unk48;
 }
 
-inline N64Platform* GameContext::getPlatform() {
+N64Platform* GameContext::getPlatform() {
     return this->unk48->unk6C;
 }
 
-inline s32 GameContext::getRenderDevice() {
+s32 GameContext::getRenderDevice() {
     return this->unk48->unk78;
 }
 
-inline N64App* GameContext::getApp() {
+N64App* GameContext::getApp() {
     return this->unk48;
 }
 
-inline void GameContext::getControllerSystem() {
+void GameContext::getControllerSystem() {
     this->unk48->getControllerSystem();
 }
 
-inline GameSubContext* GameContext::getSubContext() {
+GameSubContext* GameContext::getSubContext() {
     return &this->unk54;
 }
 
-inline GameContext::GameContext() : unk4C(NULL) {
+GameContext::GameContext() : unk4C(NULL) {
     gGameContextPtr = this;
     unk4 = gScreenWidth;
     unk8 = gScreenHeight;
@@ -236,4 +162,80 @@ inline GameContext::GameContext() : unk4C(NULL) {
     this->unk54.unkB8 = 80.0f;
     this->unk54.unkBC = 4.0f;
     this->unk54.unkC0 = gCameraFar;
+}
+
+GameContext::~GameContext() {
+    gGameContextPtr = NULL;
+}
+
+s32 GameContext::createApp(s32, u8**) {
+    this->unk48 = new N64App();
+    if (this->unk48->unk0 & 1) {
+        this->destroyApp();
+    }
+    this->unk48->open("Paperboy", (s32)gArchiveName);
+    osCreateMesgQueue(&this->unk14, &this->unk2C, 1);
+    return 1;
+}
+
+void GameContext::destroyApp() {
+    delete this->unk48;
+    this->unk48 = NULL;
+}
+
+void GameContext::run() {
+    if (this->unk48->unk0 & 1) {
+        this->startup();
+        this->mainLoop();
+        this->shutdown();
+    }
+}
+
+void GameContext::startup() {
+    this->unk48->openDisplay(this->unk4, this->unk8, this->unkC, this->unk50);
+#if defined(VERSION_PAL)
+    osViBlack(1);
+#endif
+    GolStream::setCurrentDir("GAMEDATA\\AUDIO");
+    this->unk4C = new GameMusic();
+    this->unk4C->sched = &this->unk48->unk70->scheduler;
+    this->unk4C->open(0x14);
+    GolStream::setCurrentDir("GAMEDATA");
+}
+
+void GameContext::shutdown() {
+    if (this->unk4C != NULL) {
+        this->unk4C->close();
+        delete this->unk4C;
+        this->unk4C = NULL;
+    }
+    this->unk48->closeDisplay();
+}
+
+void Seg2_RunConstructors(void) {
+    InitFunc* p = (InitFunc*)D_800BD7D0;
+    InitFunc* end = (InitFunc*)GameSession_RunFrameAddr;
+    if (p < end) {
+        do {
+            if (*p != NULL) {
+                (*p)();
+            }
+            p += 4;
+        } while (p < end);
+    }
+}
+
+typedef void (*InitFunc)(void);
+
+void Seg2_RunDestructors(void) {
+    InitFunc* p = (InitFunc*)GameSession_RunFrameAddr;
+    InitFunc* end = (InitFunc*)addr_800BD7E0;
+    if (p < end) {
+        do {
+            if (*p != NULL) {
+                (*p)();
+            }
+            p += 4;
+        } while (p < end);
+    }
 }

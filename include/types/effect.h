@@ -1,10 +1,6 @@
 #ifndef EFFECT_H
 #define EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in effect) until its rename: this keeps the compiler
-// from emitting it, and every body is an ordinary definition in ROM order.
-#pragma interface
-
 #include "common.h"
 #include "types/visual.h"
 

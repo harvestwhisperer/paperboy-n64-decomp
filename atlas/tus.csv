@@ -740,7 +740,8 @@ src/seg3/cinema_element,game,F5430-F5C78,F5640-F5E88,split,pad
 pad/seg3_8012D948,pad,F5C78-F5C80,F5E88-F5E90,split,linker padding: junk bytes
 src/seg3/cinema_scene,game,F5C80-F97F8,F5E90-F9A08,split,pad
 pad/seg3_801314C8,pad,F97F8-F9800,F9A08-F9A10,split,linker padding: junk bytes
-src/seg3/cinema_screen_element,game,F9800-FA218,F9A10-FA428,split,pad
+src/seg3/cinema_screen_element,game,F9800-F9EF0,F9A10-FA100,split,
+src/seg3/cinema_image,game,F9EF0-FA218,FA100-FA428,split,CinemaImage: its .rodata and .text are objects of their own (16-aligned; each class's vtable follows its own literals)
 pad/seg3_80131EE8,pad,FA218-FA220,FA428-FA430,split,linker padding: junk bytes
 src/seg3/cinema_particles,game,FA220-FA858,FA430-FAA68,split,pad
 pad/seg3_80132528,pad,FA858-FA860,FAA68-FAA70,split,linker padding: junk bytes
@@ -1118,3 +1119,18 @@ pad/seg2_800B269C,pad,,,split,linker padding after ldb_reader's .rodata
 pad/main_80005518,pad,,,split,linker padding after spb_reader's .rodata
 pad/seg2_80127664,pad,,,split,linker padding after free_camera's .data
 pad/seg2_800B4618,pad,,,split,linker padding after track_obj's .rodata
+pad/main_8006AB08,pad,,,split,linker padding after game_context's .data
+pad/main_8006AB14,pad,,,split,linker padding after game_sub_context's .data
+pad/main_80076D24,pad,,,split,linker padding after music_player's .data
+pad/seg2_80128624,pad,,,split,linker padding after cheat_codes's .data
+pad/seg2_801286A4,pad,,,split,linker padding after collision_grid's .data
+pad/seg2_800BC738,pad,,,split,linker padding after effect's .rodata
+pad/seg2_800BCA58,pad,,,split,linker padding after effect_type1's .rodata
+pad/seg2_800BC7A8,pad,,,split,linker padding after effect_type4's .rodata
+pad/seg2_800BC8E8,pad,,,split,linker padding after palette_cycle_effect's .rodata
+pad/seg2_801282BC,pad,,,split,linker padding after route_map's .data
+pad/seg2_80128488,pad,,,split,linker padding after screen_table's .data
+pad/seg2_801272D4,pad,,,split,linker padding after track_obj_manager's .data
+pad/seg2_80127ABC,pad,,,split,linker padding after ui_commands's .data
+pad/seg3_801481B4,pad,,,split,linker padding after cinema_text's .data
+pad/seg3_80148294,pad,,,split,linker padding after ui_title_screen's .data

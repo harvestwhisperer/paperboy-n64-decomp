@@ -34,8 +34,6 @@ void EffectType1::setup(s32 type, GameObject* owner, EffectRecord* record) {
     Effect::setup(type, owner, record);
 }
 
-INCLUDE_RODATA("src/seg2/effect_type1", _vt.11EffectType1);
-
 
 EffectType1::~EffectType1() {
 }

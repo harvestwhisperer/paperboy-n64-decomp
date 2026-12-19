@@ -10,6 +10,8 @@
 #include "src/seg3/cinema_text.h"
 #include "ids/tokens/ceb.h"
 
+s32 gCinemaTextHeapId = -1;
+
 // Parses the text's block: StringEntry, text (String), Font name and the screen element's
 // tokens.
 void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRenderDevice* dev) {
@@ -129,11 +131,6 @@ void CinemaText::initText() {
     unk6C = 0;
     initScreen();
 }
-
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-
-INCLUDE_RODATA("src/seg3/cinema_text", _vt.10CinemaText);
 
 CinemaText::~CinemaText() {
     resetText();

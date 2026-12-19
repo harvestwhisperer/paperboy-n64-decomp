@@ -17,7 +17,7 @@
 - Emission: built `-O3` (`O3_SRCS`): `render`, `drawDialogue`, `readNotes` and `deleteNote` are in place, the rest
   is the deferred tail, so the source has it in reverse ROM order, which also places the strings ("EMPTY" in `reset`,
   "Free Pages %d" in `drawFreePages`, "MCB7"/"MCB6"/"MCB0" in `hideDeleteButtons` and `abortDelete`).
-- Whole TU compiled: code, `.rodata` (one unused "NULL" stays a stub), vtable and `.data`
+- Whole TU compiled: code, `.rodata` ("NULL" through an unused inline function), vtable and `.data`
   (`pad/seg2_801284A4` after it).
 - Versions: identical.
 

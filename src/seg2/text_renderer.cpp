@@ -27,7 +27,9 @@
 #include "src/seg2/input_router.h"
 
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg2/text_renderer", D_800BBAD0);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 TextRenderer* gTextRenderer = NULL;
 

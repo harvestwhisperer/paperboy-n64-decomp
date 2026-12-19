@@ -7,7 +7,8 @@
   billboard and its children with it, and adds one virtual (vfunc60, the billboard's
   position, else its own).
 - Data owned: `.rodata` the vtable `_vt.15BillboardObject` (60 slots), 1.0f for the constructor
-  (`D_800B8AB8`, both `INCLUDE_RODATA` while the constructor is parked).
+  (`D_800B8AB8`).
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); the vtable is compiled.
 - Versions: none.
 
 ## Functions (ROM order)

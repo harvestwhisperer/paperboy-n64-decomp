@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8013B980	placeCamera__13UiTitleScreen	424					6	1		start
 8013BB28	render__13UiTitleScreen	1024	0	0	ok	-	19	0		no
-8013BF28	advance__13UiTitleScreenl	744	0	0	shared gTitleFlightDir	-	15	0		no
+8013BF28	advance__13UiTitleScreenl	744	0	0	shared D_8012B870	-	15	0		no
 8013C210	focusIn__13UiTitleScreen	412	1	1	shared _vt.13UiTitleScreen	-	6	0		ro-no
 8013C3AC	skipFlight__13UiTitleScreen	80	0	0	shared _vt.13UiTitleScreen	-	4	0		no
 8013C3FC	pressLeft__13UiTitleScreen	8	0	0	shared _vt.13UiTitleScreen	-	1	0		no

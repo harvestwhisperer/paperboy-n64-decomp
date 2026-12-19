@@ -12,7 +12,7 @@
   (`insertNode__4PathUl`), remove (`removeNodes__4PathUlUl`), copy (`copy__4PathP4Path`, `assign__4PathP4Path`: the same
   code twice). game_object's class holds an array of them (`GameObject::paths`, 0x30 each);
   strict_path_motion's behaviour follows one; ldb_reader (`Ldb_ReadPaths`) builds them.
-- Data owned: `.rodata` `D_800BBA20` (-1.5, 1, -0.25: nothing refers to it) stays a stub; then the literals, the first
+- Data owned: `.rodata` `D_800BBA20` (-1.5, 1, -0.25: nothing refers to it), an initialiser in an unused inline function; then the literals, the first
   one `rotateAbout`'s axis (0, 0, 1), an initialiser; `pad/` after the last.
 - Types: `Path` (`include/types/path.h`).
 - Versions: identical.

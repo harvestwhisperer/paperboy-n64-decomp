@@ -3,8 +3,31 @@
 #include "types/menu_input.h"
 #include "types/ui_manager.h"
 #include "src/seg2/ui_manager.h"
+#include "src/seg2/player_input.h"
 
-INCLUDE_RODATA("src/seg2/menu_input", D_800B5730);
+// The menus' button and stick codes (MenuInput::processEvents), and the axes' button masks.
+static u16 gMenuInputButtonMap[16] = {
+    22, 24, 26, 28, 20, 0xFFFF, 0xFFFF, 0xFFFF,
+    10, 12, 14, 16, 2, 0xFFFF, 30, 18,
+};
+static u16 gMenuInputAxisMap[4] = { 10, 12, 14, 16 };
+AxisButtonPair gMenuInputAuxAxes[4] = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } };
+AxisButtonPair gMenuInputPadAxes[4] = {
+    { 0x30000008, 0x30000009 },
+    { 0x3000000A, 0x3000000B },
+    { 0, 0 },
+    { 0, 0 },
+};
+InputHandler_Maps gMenuInputMaps[3] = {
+    { gMenuInputButtonMap, gMenuInputAxisMap },
+    { NULL, NULL },
+    { NULL, NULL },
+};
+
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 s32 MenuInput::processEvents() {
     while (queue.count != 0) {

@@ -6,12 +6,12 @@
   jointed model), found by name while the cinema player (cinema_scene) parses its `.ceb` file, or
   handed over by a movie event. Also `CinemaEffect`, the player's named binding of an element,
   whose methods forward one kind of movie event each to the element.
-- Strings: ": unable to find jointed model" (`D_80129690`, also seg3's load address for
-  game_state/tu_8660, so it stays a stub), ": unable to find model", ": unable to find bsp model",
+- Strings: ": unable to find jointed model" (`D_80129690`; seg3's load address, `addr_80129690`, is the
+  same), ": unable to find model", ": unable to find bsp model",
   `""` (`__assert`).
-- Data owned: `.rodata` only: the strings, the vtable `_vt.13CinemaElement` (stub: `#pragma interface`
-  keeps the compiler from emitting it until the constructor and destructor carry their names),
+- Data owned: `.rodata` only: the strings, the vtable `_vt.13CinemaElement` (compiled),
   the 1.0f of `getJointAxes__13CinemaElementlP5Vec3fT2`; then 4 bytes of linker padding (`pad/seg3_8012972C`).
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); the vtable is compiled.
 - Types: `include/types/cinema_element.h` (`CinemaElement`), `include/types/cinema_effect.h`
   (`CinemaEffect`, `CinemaEffect_Event`).
 - Versions: none.

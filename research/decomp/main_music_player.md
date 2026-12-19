@@ -7,10 +7,9 @@
   (`gGameSettings->musicVolume`, 0..150), stops it, and keeps flags 0x01..0x08 (each set flag
   speeds the music up: tempo (10 + 2n)% of 0x500, applied by `applyTempo__11MusicPlayer` when 0x20 marks a
   change). seg2 and `game_sub_context` drive it; `SoundFrontEnd` (sound_front_end) owns it.
-- Strings: `"GAMEDATA"` (`D_80005440`, `play__11MusicPlayerll`'s `setCurrentDir`): an
-  `INCLUDE_RODATA` stub, because the ROM places it before `setVolume__11MusicPlayerUc`'s float literal
-  (150.0f) and the compiler emits it at its use, after that literal.
-- Data owned: `.data` `gMusicPlayer` (asm while the stub remains).
+- Strings: `"GAMEDATA"` (`D_80005440`, `play__11MusicPlayerll`'s `setCurrentDir`).
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); so `play` and its string come before `setVolume`'s 150.0f.
+- Data owned: `.data` `gMusicPlayer`.
 - Types: `MusicPlayer` (`include/types/sound_front_end.h`); `MusSong`/`Song`
   `vfunc9` takes `u16` (both the caller and the callee mask it), `GameMusic::playSong__9GameMusicl`
   returns the track (`game_music`'s definition follows), `Unk_801274A0::musicVolume` (+1).
@@ -35,6 +34,3 @@
 
 ## Reported to the coordinator
 - Renames: `_._11MusicPlayer _._11MusicPlayer`, `__11MusicPlayer __11MusicPlayer` (auto).
-- Tool: modern-asn64 puts a `li.s` literal into `.rodata` at its function; the ROM has a later
-  function's string first (here). If real ASN64 flushes its float pool later (at a section
-  switch?), the stub could go; worth checking against other TUs.

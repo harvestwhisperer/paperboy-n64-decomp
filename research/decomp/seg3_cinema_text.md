@@ -8,8 +8,8 @@
   `GolRenderDevice::vfunc26` (text) / `vfunc27` (GolString), measures through
   `GolFontBase::measureCString__11GolFontBasePUcPlT2` / `measureString__11GolFontBaseP9GolStringPlT2`, tinted by the element's colour (font 0x38).
 - Strings: ": Unable to find font", `""`.
-- Data owned: `.rodata`: the strings, the vtable (stub, `#pragma interface`); `.data`: the heap id
-  `gCinemaTextHeapId` (-1, then linker junk; still asm while the vtable is a stub), set by
+- Data owned: `.rodata`: the strings, the vtable; `.data`: the heap id
+  `gCinemaTextHeapId` (-1, then linker junk), set by
   `CinemaText_SetHeapId` (from the seg3 loader).
 - Types: `include/types/cinema_text.h`. Uses `CinemaScreenElement::name` (0x48) as the font name and
   `unk50` as the string table. Reads the cinema player's string-table count (0x78) through a

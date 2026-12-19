@@ -1,10 +1,6 @@
 #ifndef UNK_800B5968_H
 #define UNK_800B5968_H
 
-// The vtable stays asm (INCLUDE_RODATA _vt.12Unk_800B5968 in ui_background_item): this keeps the compiler
-// from emitting it, so every body is ordinary, in ROM order.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

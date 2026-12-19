@@ -19,7 +19,10 @@
 #include "src/seg2/player.h"
 #include "src/seg2/world_object_factory.h"
 
-INCLUDE_RODATA("src/seg2/object_table", D_800B85A0);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Grows the object array by 20 slots.
 void ObjectTable::growItems() {

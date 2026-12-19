@@ -8,10 +8,9 @@
   `src/gol_model_material_table.cpp`.
 - Strings: `".gdb"` (binary material file extension), `": Material assignment failed"` (appended
   to the missing name before the assert), `""` (assert message).
-- Data owned: `.rodata` `""` and `".gdb"` (literals), `sMaterialAssignFailed` (the failure message, still an
-  `INCLUDE_RODATA`: as a literal the compiler would place it before `".gdb"`, at its first use
-  in `read__21GolModelMaterialTableP15GolRenderDeviceP13GolFileParser`), the local copy of `_vt.21GolMaterialTextParser`; `.data` `gMaterialTableHeap` (heap id,
+- Data owned: `.rodata` `""` and `".gdb"` (literals), `D_800019EC` (the failure message), the local copy of `_vt.21GolMaterialTextParser`; `.data` `gMaterialTableHeap` (heap id,
   initially -1; defined in the C), then padding (`pad/main_80070B14`).
+- Built `-O3`: `read` is in place and the rest the tail; in the source `load` (".gdb") comes before `read`, `free` after it (`read` calls it).
 - Types: `include/types/gol_model_material_table.h`, `GolMaterialTextParser` in
   `include/types/gol_text_parser.h`.
 - Versions: identical.

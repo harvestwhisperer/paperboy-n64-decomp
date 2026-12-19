@@ -49,8 +49,20 @@
 #include "types/camera/n64_camera.h"
 #include "types/effect_database.h"
 
+s32 D_801272B0 = 0;
+s32 D_801272B4 = 0;
+s32 D_801272B8 = 0;
+s32 D_801272BC = 0;
+s32 D_801272C0 = 1;
+s32 D_801272C4 = 1;
+s32 D_801272C8 = 0;
+s32 D_801272CC = 0;
+TrackObjManager* gTrackObjManager = NULL;
+
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg2/track_obj_manager", D_800B4620);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 TrackObjManager* TrackObjManager::getInstance() {
     return gTrackObjManager;

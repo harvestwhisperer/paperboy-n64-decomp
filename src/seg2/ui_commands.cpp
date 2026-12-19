@@ -27,8 +27,64 @@
 #include "src/seg2/text_renderer.h"
 #include "ids/songs.h"
 
+HeadlineDb* gHeadlineDb = NULL;
+PakSaveMenu* gPakSaveMenu = NULL;
+s8 gNextLevelIndex = -1;
+s32 D_8012795C = 0;
+s32 gLockedLevelTimer = 0;
+s32 D_80127964 = 0;
+char gNextLevelName[8] = "NULL";
+UiCommandRegistry* gUiCommandRegistry = NULL;
+
+// The handlers of the command keys.
+UiCommand_Handler gUiCommandHandlers[41] = {
+    { 0x68, (void (*)(s32))UiCmd_SetSfxVolume },
+    { 0x69, (void (*)(s32))UiCmd_SetMusicVolume },
+    { 0x6A, (void (*)(s32))UiCmd_LeaveSoundMenu },
+    { 0x6B, (void (*)(s32))UiCmd_SetDifficulty },
+    { 0x76, (void (*)(s32))UiCmd_ToggleCheatList },
+    { 0x79, (void (*)(s32))UiCmd_ShowControls },
+    { 0x7C, (void (*)(s32))UiCmd_ShowSdls },
+    { 0x7D, (void (*)(s32))UiCmd_SelectSdls },
+    { 0x7E, (void (*)(s32))UiCmd_ShowSdlm },
+    { 0x7F, (void (*)(s32))UiCmd_SelectSdlm },
+    { 0x80, (void (*)(s32))UiCmd_OpenSoundMenu },
+    { 0x81, (void (*)(s32))UiCmd_SelectSnd },
+    { 0x83, (void (*)(s32))UiCmd_SaveGame },
+    { 0x84, (void (*)(s32))UiCmd_LoadGame },
+    { 0x85, (void (*)(s32))UiCmd_FillTotalScore },
+    { 0x86, (void (*)(s32))UiCmd_FillScoreScreen },
+    { 0x87, (void (*)(s32))UiCmd_RefreshN },
+    { 0x88, (void (*)(s32))UiCmd_FillHighScoresO },
+    { 0x89, (void (*)(s32))UiCmd_RefreshB },
+    { 0x8A, (void (*)(s32))UiCmd_NextLevelB },
+    { 0x8B, (void (*)(s32))UiCmd_PrevLevelB },
+    { 0x8D, (void (*)(s32))UiCmd_NextLevelN },
+    { 0x8E, (void (*)(s32))UiCmd_PrevLevelN },
+    { 0x96, (void (*)(s32))UiCmd_ResetAttract },
+    { 0x97, (void (*)(s32))UiCmd_CountdownToDemo },
+    { 0x99, (void (*)(s32))func_800D966C },
+    { 0x9B, (void (*)(s32))UiCmd_PlayMainUiMusic },
+    { 0x9C, (void (*)(s32))UiCmd_PlayTallyMusic },
+    { 0x9D, (void (*)(s32))UiCmd_PlayCreditsMusic },
+    { 0x9E, (void (*)(s32))UiCmd_LeaveFrontEnd },
+    { 0x9F, (void (*)(s32))UiCmd_ShowPakDelete },
+    { 0xA0, (void (*)(s32))UiCmd_PakAbortDelete },
+    { 0xA1, (void (*)(s32))UiCmd_PakDelete },
+    { 0xA2, (void (*)(s32))UiCmd_GoNextScreen },
+    { 0xA3, (void (*)(s32))func_800D9770 },
+    { 0xA4, (void (*)(s32))UiCmd_SetThrowAngle },
+    { 0xA5, (void (*)(s32))func_800D9870 },
+    { 0xA6, (void (*)(s32))UiCmd_FillAngleSliders },
+    { 0xA7, (void (*)(s32))UiCmd_FillLayoutChoice },
+    { 0xA8, (void (*)(s32))UiCmd_OpenLevelEntry },
+    { 0xA9, (void (*)(s32))UiCmd_ShowPakScreen },
+};
+
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg2/ui_commands", D_800B5E60);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 static inline TextRenderer* textRenderer() {
     return gTextRenderer;

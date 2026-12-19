@@ -1,10 +1,6 @@
 #ifndef CINEMA_ELEMENT_H
 #define CINEMA_ELEMENT_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_element) while the destructor waits for its name:
-// this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 

@@ -1,9 +1,6 @@
 #ifndef EFFECT_TYPE4_H
 #define EFFECT_TYPE4_H
 
-// The vtable stays asm (INCLUDE_RODATA in effect_type4) until its rename.
-#pragma interface
-
 #include "common.h"
 #include "types/effect.h"
 

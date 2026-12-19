@@ -5,7 +5,6 @@
 
 extern "C" {
 extern s32 gMaterialTableHeap;
-extern const char sMaterialAssignFailed[];  // ": Material assignment failed"
 }
 
 #endif

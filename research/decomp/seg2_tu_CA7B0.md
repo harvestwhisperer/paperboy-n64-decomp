@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: the class `Unk_800B9AE0` (`include/types/unk_800B9AE0.h`, 0x14C bytes) derives from
   `ScriptedObject` (scripted_object); no behaviour of its own (its overrides call ScriptedObject's). Made by game_object_manager (`new`, 0x14C).
-- Data owned: `.rodata` the vtable `_vt.12Unk_800B9AE0` (`INCLUDE_RODATA` until its atlas name is given).
+- Data owned: `.rodata` the vtable `_vt.12Unk_800B9AE0` (compiled).
 - Versions: none.
 
 ## Functions (ROM order)

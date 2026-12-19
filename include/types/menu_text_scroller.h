@@ -1,10 +1,6 @@
 #ifndef MENU_TEXT_SCROLLER_H
 #define MENU_TEXT_SCROLLER_H
 
-// The vtable stays asm (INCLUDE_RODATA in menu_text_scroller, before the float literals of the functions
-// after it): this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

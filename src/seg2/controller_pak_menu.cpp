@@ -14,7 +14,9 @@
 s32 sPakMessageTime = 2000;
 
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg2/controller_pak_menu", D_800B7150);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Marks every note "EMPTY".
 static inline void clearEntries(ControllerPakMenu* menu) {

@@ -9,9 +9,10 @@
   `setBar__8RoundHudUlUlPCc`), the title-sequence name (`unk1B0`: `TITLES`, `GAMEEND` after the last
   level), and the helper objects it creates (`unk9C`..`unkAC`). `init__14GameSubContext` reads up to 12
   bytes from `\GameData\nothing.txt` into `unk140` (slashes become dashes).
-- Strings: `TITLES`, `NULL`, `PLAYER`, `\GameData\nothing.txt`, `GAMEEND` (literals);
-  `GAMEDATA` and `IHLT` stay `INCLUDE_RODATA` (named from C as `D_80000750`, `D_8000075C`:
-  `GAMEDATA` is emitted before `IHLT` though its user `createHelpers__14GameSubContext` comes last).
+- Strings: `TITLES`, `NULL`, `PLAYER`, `\GameData\nothing.txt`, `GAMEDATA`, `IHLT`, `GAMEEND`.
+- Built `-O3`: the constructor, `resetProgress`, `init`, `getScoreTotal`, `takeDamage` and `updateUnlockedLevels` are in place, the rest is
+  the tail; `createHelpers` (`GAMEDATA`) is defined before `takeDamage` (`IHLT`). `getScoreTotal` and `takeDamage` are over the limit only with inline
+  getters (the ones written are a guess). `.data`: `gGameSubContext`.
 - Data owned: `.rodata` the strings, the compiler's local copy of `_vt.12Unk_80000AE0`
   (`D_80000770`, static), junk after (`pad/main_800007F8`).
 - Types: `GameSubContext`, `GameSubContext_Sub` (three words cleared by an inline `clear()`;
@@ -29,7 +30,5 @@ and `func_800091EC` (local copy of `GolFile`'s destructor). `finishLevel__14Game
 inline (the constructor's `strcpy`s are expanded in the ROM, this one is a call).
 
 ## Open questions
-- `"GAMEDATA"` precedes `"IHLT"`/`"GAMEEND"` in `.rodata`: an inline body using it was parsed
-  before `takeDamage__14GameSubContextl`; kept as asm data meanwhile.
 - The `extern "C"` helpers on the seg2 objects (`release__10CheatCodes(CheatCodes*)`, ...) are
   likely their methods.

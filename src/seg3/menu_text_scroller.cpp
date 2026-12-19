@@ -12,7 +12,10 @@
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg3/menu_text_scroller", D_8012A1E0);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Draws the lines inside the window (heights -8..12), fading those near its edges.
 s32 MenuTextScroller::render() {
@@ -46,23 +49,61 @@ s32 MenuTextScroller::render() {
     return 0;
 }
 
-s32 MenuTextScroller::pressLeft() {
+void MenuTextScroller::releaseRight() {
+}
+
+void MenuTextScroller::releaseLeft() {
+}
+
+s32 MenuTextScroller::pressDown() {
     return 1;
 }
 
-s32 MenuTextScroller::pressRight() {
+void MenuTextScroller::releaseDown() {
+}
+
+s32 MenuTextScroller::pressUp() {
     return 1;
 }
 
-void MenuTextScroller::select() {
+void MenuTextScroller::releaseUp() {
 }
 
-void MenuTextScroller::focusOut() {
+void MenuTextScroller::vfunc71() {
 }
 
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg3/menu_text_scroller", _vt.16MenuTextScroller);
+void MenuTextScroller::vfunc72() {
+}
+
+void MenuTextScroller::vfunc73() {
+}
+
+void MenuTextScroller::vfunc74() {
+}
+
+void MenuTextScroller::reset() {
+    UiElement::reset();
+}
+
+// Scrolls; once the last line has left, starts again below and tells the hub.
+void MenuTextScroller::advance(s32 dt) {
+    obj->update(dt);
+    pos += dt * 0.001f;
+    if (pos >= end) {
+        pos = -12.0f;
+        gUiManager->handleAction(0);
+    }
+}
+
+void MenuTextScroller::release() {
+    UiElement::release();
+}
+
+MenuTextScroller::MenuTextScroller() {
+}
+
+MenuTextScroller::~MenuTextScroller() {
+}
 
 // Starts the lines below the window.
 void MenuTextScroller::focusIn() {
@@ -76,58 +117,16 @@ void MenuTextScroller::focusIn() {
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
 }
 
-MenuTextScroller::~MenuTextScroller() {
+void MenuTextScroller::focusOut() {
 }
 
-MenuTextScroller::MenuTextScroller() {
+void MenuTextScroller::select() {
 }
 
-void MenuTextScroller::release() {
-    UiElement::release();
-}
-
-// Scrolls; once the last line has left, starts again below and tells the hub.
-void MenuTextScroller::advance(s32 dt) {
-    obj->update(dt);
-    pos += dt * 0.001f;
-    if (pos >= end) {
-        pos = -12.0f;
-        gUiManager->handleAction(0);
-    }
-}
-
-void MenuTextScroller::reset() {
-    UiElement::reset();
-}
-
-void MenuTextScroller::vfunc74() {
-}
-
-void MenuTextScroller::vfunc73() {
-}
-
-void MenuTextScroller::vfunc72() {
-}
-
-void MenuTextScroller::vfunc71() {
-}
-
-void MenuTextScroller::releaseUp() {
-}
-
-s32 MenuTextScroller::pressUp() {
+s32 MenuTextScroller::pressRight() {
     return 1;
 }
 
-void MenuTextScroller::releaseDown() {
-}
-
-s32 MenuTextScroller::pressDown() {
+s32 MenuTextScroller::pressLeft() {
     return 1;
-}
-
-void MenuTextScroller::releaseLeft() {
-}
-
-void MenuTextScroller::releaseRight() {
 }

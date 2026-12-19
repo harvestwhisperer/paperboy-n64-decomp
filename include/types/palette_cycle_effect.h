@@ -1,9 +1,6 @@
 #ifndef PALETTE_CYCLE_EFFECT_H
 #define PALETTE_CYCLE_EFFECT_H
 
-// The vtable stays asm (INCLUDE_RODATA in palette_cycle_effect) until its rename.
-#pragma interface
-
 #include "common.h"
 #include "types/effect.h"
 

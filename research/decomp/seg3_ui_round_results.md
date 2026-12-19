@@ -20,7 +20,7 @@
   D_8012BC5C+8; sSecretCodes points into it), "SBBE"/"SBSR"/"SBGD" (the bronze/silver/gold
   medal objects animated by `animateMedal__14UiRoundResultsl`), "DUMY" (the element the texts are drawn on).
 - Data owned: `.rodata` the strings, the rating table sRatingTexts, literals, the vtable
-  `_vt.14UiRoundResults`, all compiled but the unused "NULL" at the head (a stub). `.data`
+  `_vt.14UiRoundResults`, all compiled. `.data`
   `gResultsStep` (the step), `sSecretCodes` (28 codes, a static of `drawSecretCode`), compiled too.
 - Types: `include/types/ui_round_results.h`.
 - Versions: the same code and data in both.

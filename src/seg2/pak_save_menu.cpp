@@ -27,7 +27,9 @@
 s32 sPakPollTime = 0;
 
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B6F50);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 static inline UiManager* uiManager() {
     return gUiManager;

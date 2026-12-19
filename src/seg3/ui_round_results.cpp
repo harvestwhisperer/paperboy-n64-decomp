@@ -28,7 +28,9 @@
 s32 gResultsStep = 3;
 
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg3/ui_round_results", D_8012BBB0);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Whether a subscriber's house (slot flag 0x40000000 of the level's record).
 static inline u32 isSubscriber(LevelSlotFlags_Slot* slot) {

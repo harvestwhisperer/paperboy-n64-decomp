@@ -2,7 +2,6 @@
 #include "types/round_clock.h"
 #include "types/game.h"
 #include "types/gol_stream.h"
-#include "src/main/game_sub_context.h"
 #include "src/main/music_player.h"
 #include "src/seg2/message_dispatcher.h"
 #include "src/seg2/level_table.h"
@@ -16,6 +15,33 @@
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/player.h"
 #include "ids/sounds.h"
+
+GameSubContext* gGameSubContext = NULL;
+
+static inline Player* player() {
+    return gPlayer;
+}
+
+static inline MusicPlayer* musicPlayer() {
+    return gMusicPlayer;
+}
+
+static inline RoundHud* roundHud() {
+    return gRoundHud;
+}
+
+static inline LevelTable* levelTable() {
+    return gLevelTable;
+}
+
+// The medal of a level: 0 none, 1 bronze, 2 silver, 3 gold.
+static inline s32 medalOf(LevelRecord* rec) {
+    return rec->unk140;
+}
+
+static inline s32 hitTimer(Player* p) {
+    return p->unk1D8;
+}
 
 GameSubContext::GameSubContext() {
     unk0 = 7;
@@ -85,6 +111,10 @@ GameSubContext::GameSubContext() {
     unk140[0] = 0;
 }
 
+GameSubContext::~GameSubContext() {
+    gGameSubContext = NULL;
+}
+
 void GameSubContext::resetProgress() {
     delete[] unk98;
     unk98 = new LevelRecord[0x1C];
@@ -136,10 +166,31 @@ void GameSubContext::init() {
     unk24[3] = 1;
 }
 
-INCLUDE_RODATA("src/main/game_sub_context", D_80000750);
+void GameSubContext::createHelpers() {
+    if (unk9C == NULL) {
+        unk9C = new CheatCodes();
+        unk9C->init();
+    }
+    if (unkA0 == NULL) {
+        unkA0 = new PakSaveMenu();
+        unkA0->init();
+    }
+    DirectoryStack* tmp = new DirectoryStack();
+    tmp->set("GAMEDATA");
+    if (unkA4 == NULL) {
+        unkA4 = new HeadlineDb();
+        unkA4->load();
+    }
+    tmp->clear();
+    delete tmp;
+    if (unkAC == NULL) {
+        unkAC = new RouteMap();
+        RouteMap_Init(unkAC);
+    }
+}
 
 u32 GameSubContext::getScoreTotal() {
-    LevelTable* tbl = gLevelTable;
+    LevelTable* tbl = levelTable();
     u32 acc = 0;
     u32 i = 0;
     while (1) {
@@ -153,7 +204,7 @@ u32 GameSubContext::getScoreTotal() {
         if (i == 0)
             a = 0;
         acc += a;
-        s32 vv = unk98[i].unk140;
+        s32 vv = medalOf(&unk98[i]);
         if (vv != 1) {
             if (vv >= 2) {
                 if (vv != 2) {
@@ -175,20 +226,18 @@ u32 GameSubContext::getScoreTotal() {
     return acc;
 }
 
-INCLUDE_RODATA("src/main/game_sub_context", D_8000075C);
-
 void GameSubContext::takeDamage(s32 arg1) {
     s32 skip = 0;
-    if (gPlayer->isFast() != 0 || gCheatCodes->invinc != 0) {
+    if (player()->isFast() != 0 || gCheatCodes->invinc != 0) {
         skip = 1;
     }
-    if (skip == 0 && gPlayer->unk1D8 == 0) {
+    if (skip == 0 && hitTimer(player()) == 0) {
         s32 cap = unkFF;
         if (cap < 0) {
             cap += 3;
         }
         if ((cap >> 2) >= unkFE) {
-            MusicPlayer_SetTempoFlag(gMusicPlayer, 8);
+            MusicPlayer_SetTempoFlag(musicPlayer(), 8);
         }
         if (unkFE > 0) {
             unkFE = unkFE - arg1;
@@ -196,7 +245,7 @@ void GameSubContext::takeDamage(s32 arg1) {
                 unkFE = 0;
                 killPlayer();
             }
-            gRoundHud->setBar(unkFE, unkFF, D_8000075C);
+            roundHud()->setBar(unkFE, unkFF, "IHLT");
         }
     }
 }
@@ -283,14 +332,126 @@ void GameSubContext::updateUnlockedLevels() {
     }
 }
 
-void GameSubContext::resetUnlockedLevels() {
-    s8 i;
-    for (i = 0; i < 0x1C; i++) {
-        unk24[i] = 0;
+void GameSubContext::destroy() {
+    delete[] unk98;
+    unk9C->release();
+    delete unk9C;
+    unkA0->shutdown();
+    delete unkA0;
+    unkA4->freeLists();
+    delete unkA4;
+    delete unkA8;
+    RouteMap_Release(unkAC);
+    delete unkAC;
+}
+
+u8 GameSubContext::countLevelFlags(u8 idx) {
+    u8 bits = unk98[idx].unk13C;
+    u8 count = 0;
+    for (u8 i = 0; i < 8; i++) {
+        if ((bits >> i) & 1) {
+            count++;
+        }
     }
-    unk24[0] = 1;
-    unk24[1] = 1;
-    unk24[3] = 1;
+    return count;
+}
+
+void GameSubContext::setHelpPage(s32 val) {
+    unk158 = val;
+}
+
+void GameSubContext::addHealth(s32 delta) {
+    s32 cap = unkFF;
+    unkFE = unkFE + delta;
+    if (cap < 0) {
+        cap += 3;
+    }
+    if (unkFE > (cap >> 2)) {
+        MusicPlayer_ClearTempoFlag(gMusicPlayer, 8);
+    }
+    if (unkFE > unkFF) {
+        unkFE = unkFF;
+    }
+    gRoundHud->setBar(unkFE, unkFF, "IHLT");
+}
+
+void GameSubContext::resetHealth() {
+    unkFE = unkFF;
+}
+
+void GameSubContext::resetLives() {
+    unkFC = unkFD;
+}
+
+void GameSubContext::addLife() {
+    unkFC = unkFC + 1;
+}
+
+void GameSubContext::addLives(s32 delta) {
+    unkFC = unkFC + delta;
+}
+
+void GameSubContext::killPlayer() {
+    Player* obj = gPlayer;
+    obj->playSound(S_DIE);
+    obj->crash(obj);
+    DispatchMessage p(obj, obj, 0x2E);
+    MessageDispatcher* arg1 = gMessageDispatcher;
+    arg1->send(p, 1);
+    if (unk104 != 0) {
+        gRoundClock->endRound();
+    }
+}
+
+s32 GameSubContext::testLevelFlagAt(s8 bit, s8 idx) {
+    return unk98[idx].unk13C & (1 << bit);
+}
+
+s32 GameSubContext::testLevelFlag(s8 bit) {
+    return unk98[levelIndex].unk13C & (1 << bit);
+}
+
+void GameSubContext::setLevelFlag(s8 bit) {
+    if (unk168 == 0 || unk164 == 0) {
+        unk98[levelIndex].unk13C |= (1 << bit);
+    }
+}
+
+void GameSubContext::func_80008CC4() {
+    unk10 = 1;
+    func_80008C88();
+}
+
+void GameSubContext::func_80008CA0() {
+    unk14 = 1;
+    unk10 = 1;
+    func_80008C88();
+}
+
+void GameSubContext::func_80008C94() {
+    unk10 = unk14;
+}
+
+void GameSubContext::func_80008C88() {
+    unk20 = 1;
+}
+
+void GameSubContext::setNextState(s32 val) {
+    unk4 = val;
+}
+
+s32 GameSubContext::getState() {
+    return unk0;
+}
+
+s32 GameSubContext::getNextState() {
+    return unk4;
+}
+
+void GameSubContext::advanceState() {
+    s32 tmp = unk4;
+    unk4 = 0;
+    unk0 = tmp;
 }
 
 void GameSubContext::finishLevel() {
@@ -306,151 +467,12 @@ void GameSubContext::finishLevel() {
     unk100 = 1;
 }
 
-void GameSubContext::advanceState() {
-    s32 tmp = unk4;
-    unk4 = 0;
-    unk0 = tmp;
-}
-
-s32 GameSubContext::getNextState() {
-    return unk4;
-}
-
-s32 GameSubContext::getState() {
-    return unk0;
-}
-
-void GameSubContext::setNextState(s32 val) {
-    unk4 = val;
-}
-
-void GameSubContext::func_80008C88() {
-    unk20 = 1;
-}
-
-void GameSubContext::func_80008C94() {
-    unk10 = unk14;
-}
-
-void GameSubContext::func_80008CA0() {
-    unk14 = 1;
-    unk10 = 1;
-    func_80008C88();
-}
-
-void GameSubContext::func_80008CC4() {
-    unk10 = 1;
-    func_80008C88();
-}
-
-void GameSubContext::setLevelFlag(s8 bit) {
-    if (unk168 == 0 || unk164 == 0) {
-        unk98[levelIndex].unk13C |= (1 << bit);
+void GameSubContext::resetUnlockedLevels() {
+    s8 i;
+    for (i = 0; i < 0x1C; i++) {
+        unk24[i] = 0;
     }
-}
-
-s32 GameSubContext::testLevelFlag(s8 bit) {
-    return unk98[levelIndex].unk13C & (1 << bit);
-}
-
-s32 GameSubContext::testLevelFlagAt(s8 bit, s8 idx) {
-    return unk98[idx].unk13C & (1 << bit);
-}
-
-void GameSubContext::killPlayer() {
-    Player* obj = gPlayer;
-    obj->playSound(S_DIE);
-    obj->crash(obj);
-    DispatchMessage p(obj, obj, 0x2E);
-    MessageDispatcher* arg1 = gMessageDispatcher;
-    arg1->send(p, 1);
-    if (unk104 != 0) {
-        gRoundClock->endRound();
-    }
-}
-
-void GameSubContext::addLives(s32 delta) {
-    unkFC = unkFC + delta;
-}
-
-void GameSubContext::addLife() {
-    unkFC = unkFC + 1;
-}
-
-void GameSubContext::resetLives() {
-    unkFC = unkFD;
-}
-
-void GameSubContext::resetHealth() {
-    unkFE = unkFF;
-}
-
-void GameSubContext::addHealth(s32 delta) {
-    s32 cap = unkFF;
-    unkFE = unkFE + delta;
-    if (cap < 0) {
-        cap += 3;
-    }
-    if (unkFE > (cap >> 2)) {
-        MusicPlayer_ClearTempoFlag(gMusicPlayer, 8);
-    }
-    if (unkFE > unkFF) {
-        unkFE = unkFF;
-    }
-    gRoundHud->setBar(unkFE, unkFF, D_8000075C);
-}
-
-void GameSubContext::setHelpPage(s32 val) {
-    unk158 = val;
-}
-
-u8 GameSubContext::countLevelFlags(u8 idx) {
-    u8 bits = unk98[idx].unk13C;
-    u8 count = 0;
-    for (u8 i = 0; i < 8; i++) {
-        if ((bits >> i) & 1) {
-            count++;
-        }
-    }
-    return count;
-}
-
-void GameSubContext::destroy() {
-    delete[] unk98;
-    unk9C->release();
-    delete unk9C;
-    unkA0->shutdown();
-    delete unkA0;
-    unkA4->freeLists();
-    delete unkA4;
-    delete unkA8;
-    RouteMap_Release(unkAC);
-    delete unkAC;
-}
-
-void GameSubContext::createHelpers() {
-    if (unk9C == NULL) {
-        unk9C = new CheatCodes();
-        unk9C->init();
-    }
-    if (unkA0 == NULL) {
-        unkA0 = new PakSaveMenu();
-        unkA0->init();
-    }
-    DirectoryStack* tmp = new DirectoryStack();
-    tmp->set(D_80000750);
-    if (unkA4 == NULL) {
-        unkA4 = new HeadlineDb();
-        unkA4->load();
-    }
-    tmp->clear();
-    delete tmp;
-    if (unkAC == NULL) {
-        unkAC = new RouteMap();
-        RouteMap_Init(unkAC);
-    }
-}
-
-GameSubContext::~GameSubContext() {
-    gGameSubContext = NULL;
+    unk24[0] = 1;
+    unk24[1] = 1;
+    unk24[3] = 1;
 }

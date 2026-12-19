@@ -1,9 +1,6 @@
 #ifndef PULSING_OBJECT_H
 #define PULSING_OBJECT_H
 
-// pulsing_object holds the vtable (an INCLUDE_RODATA until its atlas name is given).
-#pragma interface
-
 #include "common.h"
 #include "types/scripted_object.h"
 

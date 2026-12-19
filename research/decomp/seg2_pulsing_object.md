@@ -8,8 +8,10 @@
   instead. Its draw (vfunc27) passes `(pulse - 1) * 200` to the render device's vfunc46 around
   `GameObject::vfunc27` (the base's draw, skipping ScriptedObject's). Made by game_object_manager (0x150).
 - Data owned: `.rodata` the floats of vfunc26/vfunc27 (`literal`), the vtable `_vt.13PulsingObject`
-  (`INCLUDE_RODATA`, after an `.align 3`), 2.0f (`D_800B9710`, `literal`), then junk
+  (compiled), 2.0f (`D_800B9710`, `literal`), then junk
   (`pad/seg2_800B9714`, added by `obj_fit.py`).
+- Built `-O3`. `advance` is in place (its literals come before the vtable), so it has more than 80 RTL instructions: it reads
+  its fields through inline getters (81 with the ones written; which ones the original had can't be told).
 - Types: `GolApp::unk78` is the render device (`GolRenderDevice*`, cast here);
   `gChaseCamera` (chase_camera) is declared `Vec3f*` in a new `src/seg2/chase_camera.h`.
 - Versions: none.

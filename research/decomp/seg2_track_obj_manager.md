@@ -12,9 +12,9 @@
 - Strings: "TrackObj", "S" (heap tags pushed on `gDirectoryStack` while the house sets load),
   "GAMEDATA\\TRACKS\\" + track name + ".WDF", "GAMEDATA" (current directory), "BG" (in the
   frame function `drawWorld__15TrackObjManager`).
-- Data owned: `.rodata` "NULL" (unreferenced, stays a stub), the literals (scope `literal`),
+- Data owned: `.rodata` "NULL" (unreferenced), the literals (scope `literal`),
   the vtable `_vt.15TrackObjManager` (compiled; the two literals after it belong to the `-O3` tail).
-  `.data` `D_801272B0`..`gTrackObjManager` (stays asm while stubs remain).
+  `.data` `D_801272B0`..`gTrackObjManager` (in C; the words at 0x801272B8, BC, C8 and CC are 0 and not referenced).
 - Types: `TrackObjManager` (`include/types/track_obj_manager.h`); `LongNameTable` and `BspTree`
   minimal definitions for their owners (S2, S1).
 - Versions: identical.
@@ -62,8 +62,6 @@
   is open (edb_reader).
 - `setImage(..., 1e37f)` goes through a `static inline` helper: the ROM has the 1e37 literal once
   per call; the default size is a float local (`lwc1`/`mfc1`, not `lui`).
-- With `makeBillboard` compiled the `.rodata` object ends before the vtable stub: an `.align 3`
-  before the stub gives the zero word.
 - `D_801272B0`..`D_801272C4` (`.data`) declared in `track_obj_manager.h`: debug switches
   `drawWorld` reads (`C0`: draw the round's objects, `C4`: draw the collision world object).
 
@@ -77,4 +75,4 @@
   RTL instructions) so that they stay in place, while `releaseMaterials` and `releaseBdb` (87) go to the tail.
 - `func_800CA40C` (begins the scene) is inlined into `drawWorld`; its `switch` on the state has the same call in
   both arms, which only the registers show.
-- Only the header string "NULL" and `.data` (three separate 16-aligned pieces) stay asm.
+- `.data` is one object in the C; that its values stand at three 16-aligned addresses could also mean three objects.

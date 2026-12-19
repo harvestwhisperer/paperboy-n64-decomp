@@ -8,13 +8,12 @@
   caption is drawn at (3, 1.5) in colour 5 and scale 1.1 while focused, colour 1 and 1.0
   otherwise. No factory makes it directly: sound_menu_slider and ui_vertical_slider derive from it (their
   actions set `step` to -1/0/+1 and report the value).
-- Strings: "NULL" (unreferenced; stays a stub).
+- Strings: "NULL" (unreferenced).
 - Data owned: `.rodata` "NULL", the literals of `stepAndPose__10MenuSlider` and `render__10MenuSlider`, the vtable
-  `_vt.10MenuSlider` (76 slots; stub). The linker's junk after the last literal (1.5f) is
+  `_vt.10MenuSlider` (76 slots). The linker's junk after the last literal (1.5f) is
   `pad/seg3_8012A1D4`.
-- Types: `include/types/menu_slider.h` (`#pragma interface`: the vtable stays a stub).
-- Emission: overrides and helpers in ROM order around the vtable stub; the slots after it are
-  ordinary bodies (an inline tail in the original).
+- Types: `include/types/menu_slider.h`.
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); the vtable is compiled.
 - Versions: identical.
 
 ## Functions (ROM order)

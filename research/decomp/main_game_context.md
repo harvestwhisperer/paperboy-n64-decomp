@@ -10,6 +10,7 @@
   (empty) destructor list.
 - Strings: `"game.jam"` (first literal: `gArchiveName` is a global `char*` to it),
   `"Paperboy"`, `"GAMEDATA\\AUDIO"`, `"GAMEDATA"`.
+- Built `-O3`: `mainLoop` is in place, the rest the tail, so the source has `createApp` ("Paperboy") before `startup`.
 - Data owned: `.rodata` the strings, `_vt.11GameContext` (compiled), the constructor's floats
   80 and 4 (literals); `.data` frame dimensions `D_8006AAF0..F8` (320, 240, 16),
   `gArchiveName` (`"game.jam"`), `gCameraFar` (127.0f), `gGameContextPtr` (the instance pointer),
@@ -36,5 +37,4 @@
 
 ## Open questions
 - `"game.jam"` was thought unreferenced: `gArchiveName` (`.data`) points to it, and
-  `createApp__11GameContextlPPUc` passes it to the app's `vfunc2`. The C still reads `gArchiveName` as an
-  `extern s32` until the TU's `.data` is defined in C (`D_800005C0`, `D_800005CC` are stubs).
+  `createApp__11GameContextlPPUc` passes it to the app's `vfunc2`.

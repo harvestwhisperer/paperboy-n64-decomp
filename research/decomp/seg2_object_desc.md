@@ -6,8 +6,8 @@
   `ObjectDesc` (an object description, an entry of the database `ObjectDescDb`, object_desc_db):
   the list of round objects made from it (`head`/`tail`/`cur`, linked through
   `GameObject::next`), its arrays, its names, its constructor and destructor.
-- Strings: none of its own. `.rodata` `D_800B8770` is linker junk (object names `goPapr`,
-  `goAwn`, ... of the TU before), kept as `INCLUDE_RODATA`.
+- Strings: none of its own. `.rodata` `D_800B8770` is 44 object names (`goPapr`, `goAwn`, ...) no code refers to: the
+  literals of an unused inline function (0x160 bytes, more than padding; they start 16-aligned and end mid-word).
 - Types: `ObjectDesc` filled in (`include/types/track_obj.h`, 0xBC bytes, from the
   constructor `__10ObjectDesc`); `OdbFile` gets `count` (0x10) and its members
   (`include/types/odb_file.h`); `TokenList` (token_list's) gets its constructor

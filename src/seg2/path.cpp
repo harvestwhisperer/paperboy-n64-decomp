@@ -1,11 +1,13 @@
 #include "common.h"
 #include "ultra_gu.h"
 #include "types/path.h"
-#include "src/seg2/path.h"
 #include "src/main/math.h"
 
-// -1.5, 1, -0.25: no code refers to them.
-INCLUDE_RODATA("src/seg2/path", D_800BBA20);
+// An unused vector of a header's inline function.
+static inline void unusedVector(Vec3f* out) {
+    Vec3f v = { -1.5f, 1.0f, -0.25f };
+    *out = v;
+}
 
 static inline void vec3_add(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->x = a->x + b->x;

@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: the class `Unk_800B9720` (`include/types/unk_800B9720.h`, 0x14C bytes) derives from
   `ScriptedObject` (scripted_object); render__12Unk_800B9720 (vfunc27) draws obj and the unk60 list when flag 1 is set; reset__12Unk_800B9720 (vfunc57) sets flag 0x400 then resets. Made by game_object_manager (`new`, 0x14C).
-- Data owned: `.rodata` the vtable `_vt.12Unk_800B9720` (`INCLUDE_RODATA` until its atlas name is given).
+- Data owned: `.rodata` the vtable `_vt.12Unk_800B9720` (compiled).
 - Versions: none.
 
 ## Functions (ROM order)

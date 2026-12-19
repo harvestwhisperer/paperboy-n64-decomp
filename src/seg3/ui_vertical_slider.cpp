@@ -4,7 +4,10 @@
 #include "types/ui_command_registry.h"
 #include "src/seg2/ui_commands.h"
 
-INCLUDE_RODATA("src/seg3/ui_vertical_slider", D_8012C530);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 void UiVerticalSlider::focusOut() {
     UiCommandRegistry* events = gUiCommandRegistry;
@@ -46,8 +49,6 @@ s32 UiVerticalSlider::pressDown() {
     step = -1;
     return 1;
 }
-
-INCLUDE_RODATA("src/seg3/ui_vertical_slider", _vt.16UiVerticalSlider);
 
 UiVerticalSlider::~UiVerticalSlider() {
 }

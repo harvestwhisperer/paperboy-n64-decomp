@@ -69,20 +69,25 @@ CFLAGS  := -quiet -G0 -O2
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
     src/main/controller_device.cpp \
+    src/main/game_context.cpp \
     src/main/game_main.cpp \
+    src/main/game_sub_context.cpp \
     src/main/gol_animated_entity.cpp \
     src/main/gol_file_parser.cpp \
     src/main/gol_file_source.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_img_file.cpp \
     src/main/gol_model_entity.cpp \
+    src/main/gol_model_material_table.cpp \
     src/main/gol_name_table.cpp \
     src/main/gol_surface.cpp \
     src/main/input_device.cpp \
     src/main/input_event_queue.cpp \
     src/main/math.cpp \
     src/main/mus_audio_driver.cpp \
+    src/main/mus_sound_source.cpp \
     src/main/mus_sound_voice.cpp \
+    src/main/music_player.cpp \
     src/main/n64_app.cpp \
     src/main/n64_camera.cpp \
     src/main/n64_controller_system.cpp \
@@ -102,6 +107,7 @@ O3_SRCS := \
     src/seg2/aiming_motion.cpp \
     src/seg2/animation_motion.cpp \
     src/seg2/attached_motion.cpp \
+    src/seg2/billboard_object.cpp \
     src/seg2/bsp_tree.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/camera_driver.cpp \
@@ -154,6 +160,7 @@ O3_SRCS := \
     src/seg2/player.cpp \
     src/seg2/player_input.cpp \
     src/seg2/pregame_state.cpp \
+    src/seg2/pulsing_object.cpp \
     src/seg2/region.cpp \
     src/seg2/rising_motion.cpp \
     src/seg2/rotating_motion.cpp \
@@ -181,9 +188,14 @@ O3_SRCS := \
     src/seg2/wander_motion.cpp \
     src/seg2/world_collision.cpp \
     src/seg2/world_object.cpp \
+    src/seg3/cinema_element.cpp \
+    src/seg3/cinema_image.cpp \
+    src/seg3/cinema_screen_element.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \
     src/seg3/menu_name_entry.cpp \
+    src/seg3/menu_slider.cpp \
+    src/seg3/menu_text_scroller.cpp \
     src/seg3/movie.cpp \
     src/seg3/movie_ambient_event.cpp \
     src/seg3/movie_camera_event.cpp \
@@ -198,6 +210,7 @@ O3_SRCS := \
     src/seg3/sound_menu_slider.cpp \
     src/seg3/ui_level_intro.cpp \
     src/seg3/ui_scroll_list.cpp \
+    src/seg3/ui_title_screen.cpp \
     src/seg3/world.cpp
 cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py

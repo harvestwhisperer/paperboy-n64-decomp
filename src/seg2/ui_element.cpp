@@ -12,7 +12,14 @@
 #include "src/seg2/text_renderer.h"
 
 // Unused strings of headers' inline functions.
-INCLUDE_RODATA("src/seg2/ui_element", D_800B7540);
+static inline const char* nullName() {
+    return "NULL";
+}
+
+static inline s32 isMenuName(const char* name) {
+    return strcmp(name, "OPMM") == 0 || strcmp(name, "SCD") == 0 || strcmp(name, "CCD") == 0 ||
+           strcmp(name, "SND") == 0 || strcmp(name, "END") == 0;
+}
 
 // The element's kind (its object description's class).
 static inline s32 kindOf(UiElement* e) {

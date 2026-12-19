@@ -8,12 +8,12 @@
   up by dt / 1000; once the last has passed (`end` = count * 1.2 + 12) they start again at -12 and
   the hub gets action 0 (`handleAction__9UiManagerUl(0)`). Drawing (slot 27) shows the lines between heights
   -8 and 12 at scale 0.8, fading those within 1 of either edge (render device vfunc46/47).
-- Strings: "NULL" (unreferenced; stays a stub).
+- Strings: "NULL" (unreferenced).
 - Data owned: `.rodata` "NULL", the literals of slots 27, 60 and 26, the vtable `_vt.16MenuTextScroller`
-  (stub, after `.align 3`: the 1.0f before it ends on a 4-byte boundary). The junk after the
+  (compiled). The junk after the
   last literal (-12.0f) is `pad/seg3_8012A48C` (us 0xFFFFFFFF, pal 0).
 - Types: `include/types/menu_text_scroller.h`.
-- Emission: slot 60's literals come after the vtable, so the vtable stub sits before slot 60.
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); the vtable is compiled.
 - Versions: identical code.
 
 ## Functions (ROM order)

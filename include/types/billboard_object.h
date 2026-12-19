@@ -1,9 +1,6 @@
 #ifndef BILLBOARD_OBJECT_H
 #define BILLBOARD_OBJECT_H
 
-// billboard_object holds the vtable (an INCLUDE_RODATA until its atlas name is given).
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/scripted_object.h"

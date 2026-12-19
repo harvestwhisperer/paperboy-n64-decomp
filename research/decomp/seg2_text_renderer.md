@@ -10,7 +10,7 @@
   `draw__12TextRendererPCcPvfff`, `drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f`). `TextRenderer_Init(this, a, b)` sets it up (the tag names
   "NULL", "F_BLACK" .. "F_PURPLE", "FUA", "FUB" through `sMainFontImageNames`; the factory
   `gWorldObjectFactory`), `TextRenderer_Release` releases it.
-- Data owned, all compiled (one unused "NULL" stays a stub): `.rodata` the tag-name strings and the three
+- Data owned, all compiled ("NULL" through an unused inline function): `.rodata` the tag-name strings and the three
   image-name tables (`sMainFontImageNames`.., the initialisers of `TextRenderer_Init`'s local arrays);
   `.data` the instance pointer, `gTextColorNames` and the glyph tables; `pad/` pieces after both.
 - Emission: built `-O3` (`O3_SRCS`): `countLines` to the constructor are the deferred small functions, in

@@ -8,9 +8,67 @@
 #include "src/main/game_music.h"
 #include "src/seg2/game_settings.h"
 
-// "GAMEDATA" comes before setVolume's float literal in the ROM; as a literal of
-// play it would follow it.
-INCLUDE_RODATA("src/main/music_player", D_80005440);
+MusicPlayer* gMusicPlayer = NULL;
+
+MusicPlayer::MusicPlayer() {
+    this->active = 0;
+    this->music = NULL;
+    this->flags = 0;
+    gMusicPlayer = this;
+}
+
+MusicPlayer::~MusicPlayer() {
+    gMusicPlayer = NULL;
+}
+
+void MusicPlayer::activate() {
+    this->active = 1;
+}
+
+void MusicPlayer::reset() {
+    this->active = 0;
+    this->music = NULL;
+}
+
+// Starts a track at the settings' music volume, then returns to GAMEDATA.
+void MusicPlayer::play(s32 track, s32 loop) {
+    this->flags = 0x20;
+    this->track = track;
+    this->music = gGameMusic->playSong(track);
+    this->music->play(loop);
+    this->setVolume(gGameSettings->musicVolume);
+    GolStream::setCurrentDir("GAMEDATA");
+}
+
+// Stops the music.
+void MusicPlayer::stop() {
+    if (this->music != NULL) {
+        this->music->stop();
+        this->music = NULL;
+    }
+}
+
+// Sets the music volume (0..150).
+void MusicPlayer::setVolume(u8 volume) {
+    if (this->music != NULL) {
+        this->music->setVolume(volume / 150.0f);
+    }
+}
+
+// Sets a volume flag, marking the volume to update.
+void MusicPlayer_SetTempoFlag(MusicPlayer* self, s32 flag) {
+    if (!(self->flags & flag)) {
+        self->flags = self->flags | 0x20 | flag;
+    }
+}
+
+// Clears a volume flag (flag 0x10 never), marking the volume to update. Called as free
+// functions on gMusicPlayer (game_sub_context).
+void MusicPlayer_ClearTempoFlag(MusicPlayer* self, s32 flag) {
+    if (!(flag & 0x10) && (self->flags & flag)) {
+        self->flags = (self->flags | 0x20) & ~flag;
+    }
+}
 
 // Applies a pending change: the more of the flags 0x01..0x08 are set, the faster the music
 // (tempo 10 + 2n percent of 0x500).
@@ -33,64 +91,4 @@ void MusicPlayer::applyTempo() {
             }
         }
     }
-}
-
-// Clears a volume flag (flag 0x10 never), marking the volume to update. Called as free
-// functions on gMusicPlayer (game_sub_context).
-void MusicPlayer_ClearTempoFlag(MusicPlayer* self, s32 flag) {
-    if (!(flag & 0x10) && (self->flags & flag)) {
-        self->flags = (self->flags | 0x20) & ~flag;
-    }
-}
-
-// Sets a volume flag, marking the volume to update.
-void MusicPlayer_SetTempoFlag(MusicPlayer* self, s32 flag) {
-    if (!(self->flags & flag)) {
-        self->flags = self->flags | 0x20 | flag;
-    }
-}
-
-// Sets the music volume (0..150).
-void MusicPlayer::setVolume(u8 volume) {
-    if (this->music != NULL) {
-        this->music->setVolume(volume / 150.0f);
-    }
-}
-
-// Stops the music.
-void MusicPlayer::stop() {
-    if (this->music != NULL) {
-        this->music->stop();
-        this->music = NULL;
-    }
-}
-
-// Starts a track at the settings' music volume, then returns to GAMEDATA.
-void MusicPlayer::play(s32 track, s32 loop) {
-    this->flags = 0x20;
-    this->track = track;
-    this->music = gGameMusic->playSong(track);
-    this->music->play(loop);
-    this->setVolume(gGameSettings->musicVolume);
-    GolStream::setCurrentDir(D_80005440);
-}
-
-void MusicPlayer::reset() {
-    this->active = 0;
-    this->music = NULL;
-}
-
-void MusicPlayer::activate() {
-    this->active = 1;
-}
-
-MusicPlayer::~MusicPlayer() {
-    gMusicPlayer = NULL;
-}
-
-MusicPlayer::MusicPlayer() {
-    this->active = 0;
-    this->music = NULL;
-    this->flags = 0;
-    gMusicPlayer = this;
 }

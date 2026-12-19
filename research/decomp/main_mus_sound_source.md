@@ -8,8 +8,8 @@
   stop, playing?, priority); `init__14MusSoundSourcel(effect)` resets the source and takes the voice.
 - Data owned: `.rodata` the vtable (atlas `_vt.14MusSoundSource`), literals 1.0, 8, 1024, junk
   (`pad/main_800040DC`).
-- Types: `MusSoundSource` in `include/types/mus_sound_source.h` (`#pragma interface`: the vtable stays
-  asm, the bodies are ordinary, in ROM order).
+- Types: `MusSoundSource` in `include/types/mus_sound_source.h`.
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); the vtable is compiled.
 - Versions: identical.
 - Emission note: `MusSoundBank::vfunc8`/`vfunc9` (`mus_sound_bank`) inline `setBank__14MusSoundSourceP12MusSoundBank` and
   `setNext__14MusSoundSourceP14MusSoundSource`, so the original header probably had these accessors inline, emitted here

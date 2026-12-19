@@ -7,6 +7,34 @@
 #include "src/seg2/cheat_codes.h"
 #include "types/ui_element.h"
 
+// The cheats: the name to enter and the function that turns it on or off.
+CheatCodes_Cheat gCheatTable[UNK_800E84B4_CHEATS] = {
+    { "MAXSUBS", CheatCodes::cheatMaxSubs },
+    { "NOFPS", CheatCodes::cheatNoFps },
+    { "UNTIMED", CheatCodes::cheatUntimed },
+    { "OBVIOUS", CheatCodes::cheatObvious },
+    { "HEADLINE", CheatCodes::cheatHeadline },
+    { "NOBUNDLE", CheatCodes::cheatNoBundle },
+    { "PWRBST", CheatCodes::cheatPwrBst },
+    { "INVINC", CheatCodes::cheatInvinc },
+    { "JUMBLE", CheatCodes::cheatJumble },
+    { "SCREAM", CheatCodes::cheatScream },
+    { "THUNK", CheatCodes::cheatThunk },
+    { "MOON", CheatCodes::cheatMoon },
+    { "WAKING", CheatCodes::cheatWaking },
+    { "RUSH", CheatCodes::cheatRush },
+    { "ALLJUMP", CheatCodes::cheatAllJump },
+    { "GOFAST", CheatCodes::cheatGoFast },
+    { "SIDES", CheatCodes::cheatSides },
+    { "FRONTS", CheatCodes::cheatFronts },
+    { "BACKWARD", CheatCodes::cheatBackward },
+    { "RANDOM", CheatCodes::cheatRandom },
+    { "LITTLE", CheatCodes::cheatLittle },
+    { "MAGOO", CheatCodes::cheatMagoo },
+    { "SUNDAY", CheatCodes::cheatSunday },
+};
+CheatCodes* gCheatCodes = NULL;
+
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
     return "NULL";

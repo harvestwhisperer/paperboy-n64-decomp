@@ -3,7 +3,10 @@
 #include "src/main/pak_note_name.h"
 #include "src/seg2/long_name_table.h"
 
-INCLUDE_RODATA("src/seg2/long_name_table", D_800B4880);
+// An unused "" of a header's inline function.
+static inline const char* emptyName() {
+    return "";
+}
 
 // The capacities a table rounds its size up to.
 static const u32 sPrimeCapacities[16] = {
@@ -81,14 +84,14 @@ void LongNameTable::addName(const char* name, void* value) {
             strncpy(buf, name, 12);
             buf[12] = 0;
             strcat(buf, ": Duplicate name encountered");
-            __assert(D_800B4880, 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
         slot++;
         if (slot >= capacity) {
             slot = 0;
         }
         if (slot == start) {
-            __assert(D_800B4880, 0, 0, 0);
+            __assert("", 0, 0, 0);
         }
     }
 
@@ -113,7 +116,7 @@ void LongNameTable::init(u32 size) {
     }
     entries = new LongNameTable_Entry[capacity];
     if (entries == NULL) {
-        __assert(D_800B4880, 0, 0, 0);
+        __assert("", 0, 0, 0);
     }
     memset(entries, 0, capacity * sizeof(LongNameTable_Entry));
 }

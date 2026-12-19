@@ -81,4 +81,4 @@
 - `HighScoreEntry::unk4` is signed (-1); `PlayerInput::getButtonCode` returns an `s32`; `UiCmd_ShowControls` takes an `s32`.
 - To rename: `setSliderValue__10MenuSliderUc` takes a `u8` (its two callers pass one unextended):
   `setSliderValue__10MenuSliderUc`. Until then `menu_slider.h` declares both forms.
-- "NULL" and `.data` stay asm.
+- "NULL" and `.data` (the command table `gUiCommandHandlers` included) are C.

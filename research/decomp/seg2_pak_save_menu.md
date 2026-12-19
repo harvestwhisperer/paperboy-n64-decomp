@@ -52,7 +52,7 @@
 | `func_800E69BC`, `func_800E69D8` | local copies of `_._12GameSaveFile`, `_._14GamePakManager` | matching |
 
 ## Open questions
-- The whole TU matches at `-O2` (one unused "NULL" stays a stub). It was probably built `-O3` like its neighbours:
+- The whole TU matches at `-O2` ("NULL" through an unused inline function). It was probably built `-O3` like its neighbours:
   `getPort` to the constructor are in reverse order, and `firstPort`, `pakReady` and `setScreen` repeat later
   methods. At `-O3` with that order `wasPakSwapped`, `rereadPak` and `touchPak` are deferred too, which the ROM does
   not do; `touchPak` (8 instructions, an unused `FileInfo`) would need code that compiles to nothing.

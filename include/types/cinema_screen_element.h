@@ -1,10 +1,6 @@
 #ifndef CINEMA_SCREEN_ELEMENT_H
 #define CINEMA_SCREEN_ELEMENT_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_screen_element) while the constructor and destructor wait
-// for their names: this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/surface/color.h"

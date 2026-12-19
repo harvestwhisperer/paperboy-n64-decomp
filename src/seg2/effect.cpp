@@ -52,8 +52,6 @@ void Effect::setup(s32 type, GameObject* owner, EffectRecord* record) {
     Visual::init();
 }
 
-INCLUDE_RODATA("src/seg2/effect", _vt.6Effect);
-
 
 Effect::~Effect() {
 }

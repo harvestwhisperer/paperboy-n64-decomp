@@ -1,35 +1,46 @@
 #include "common.h"
 #include "types/audio.h"
 
-INCLUDE_RODATA("src/main/mus_sound_source", _vt.14MusSoundSource);
-
-MusSoundBank* MusSoundSource::getBank() {
-    return this->bank;
+MusSoundSource* MusSoundSource::getNext() {
+    return this->next;
 }
 
-// Recomputes the source for the listeners and passes the result to the voice.
-void MusSoundSource::update(SoundListener* listeners) {
-    this->SoundSource::update(listeners);
-    this->voice.setVolume(this->outVolume);
-    this->voice.setPan(this->outPan);
-    this->voice.setPitch(this->outPitch);
+void MusSoundSource::setNext(MusSoundSource* next) {
+    this->next = next;
 }
 
-s32 MusSoundSource::isPlaying() {
-    return this->voice.isPlaying();
+void MusSoundSource::setBank(MusSoundBank* bank) {
+    this->bank = bank;
+    this->voice.bank = bank;
 }
 
-void MusSoundSource::stop() {
-    this->voice.stop();
+s32 MusSoundSource::isInUse() {
+    return this->voice.flags & 1;
 }
 
-void MusSoundSource::start(s32 loop) {
-    this->voice.setVolume(0.0f);
-    this->voice.start(loop);
+void MusSoundSource::setPriority(s32 priority) {
+    this->voice.setPriority(priority);
 }
 
-void MusSoundSource::releaseVoice() {
-    this->voice.release();
+void MusSoundSource::poll() {
+    this->voice.poll();
+}
+
+void MusSoundSource::pause() {
+    this->voice.pause();
+}
+
+void MusSoundSource::resume() {
+    this->voice.resume();
+}
+
+MusSoundSource::MusSoundSource() {
+    this->bank = NULL;
+    this->next = NULL;
+}
+
+MusSoundSource::~MusSoundSource() {
+    this->releaseVoice();
 }
 
 // Resets the source and takes the voice for an effect.
@@ -50,44 +61,31 @@ void MusSoundSource::init(s32 effect) {
     this->voice.init(effect);
 }
 
-MusSoundSource::~MusSoundSource() {
-    this->releaseVoice();
+void MusSoundSource::releaseVoice() {
+    this->voice.release();
 }
 
-MusSoundSource::MusSoundSource() {
-    this->bank = NULL;
-    this->next = NULL;
+void MusSoundSource::start(s32 loop) {
+    this->voice.setVolume(0.0f);
+    this->voice.start(loop);
 }
 
-void MusSoundSource::resume() {
-    this->voice.resume();
+void MusSoundSource::stop() {
+    this->voice.stop();
 }
 
-void MusSoundSource::pause() {
-    this->voice.pause();
+s32 MusSoundSource::isPlaying() {
+    return this->voice.isPlaying();
 }
 
-void MusSoundSource::poll() {
-    this->voice.poll();
+// Recomputes the source for the listeners and passes the result to the voice.
+void MusSoundSource::update(SoundListener* listeners) {
+    this->SoundSource::update(listeners);
+    this->voice.setVolume(this->outVolume);
+    this->voice.setPan(this->outPan);
+    this->voice.setPitch(this->outPitch);
 }
 
-void MusSoundSource::setPriority(s32 priority) {
-    this->voice.setPriority(priority);
-}
-
-s32 MusSoundSource::isInUse() {
-    return this->voice.flags & 1;
-}
-
-void MusSoundSource::setBank(MusSoundBank* bank) {
-    this->bank = bank;
-    this->voice.bank = bank;
-}
-
-void MusSoundSource::setNext(MusSoundSource* next) {
-    this->next = next;
-}
-
-MusSoundSource* MusSoundSource::getNext() {
-    return this->next;
+MusSoundBank* MusSoundSource::getBank() {
+    return this->bank;
 }

@@ -1,10 +1,6 @@
 #ifndef CINEMA_TEXT_H
 #define CINEMA_TEXT_H
 
-// The vtable stays asm (INCLUDE_RODATA in cinema_text) while the constructor and destructor wait
-// for their names: this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/cinema_screen_element.h"
 #include "types/gol_string.h"

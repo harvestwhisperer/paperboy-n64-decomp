@@ -1,9 +1,6 @@
 #ifndef UNK_800B9AE0_H
 #define UNK_800B9AE0_H
 
-// tu_CA7B0 holds the vtable (an INCLUDE_RODATA until its atlas name is given).
-#pragma interface
-
 #include "common.h"
 #include "types/scripted_object.h"
 

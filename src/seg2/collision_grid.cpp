@@ -23,6 +23,8 @@
 #include "ids/sounds.h"
 #include "ids/tokens/obb.h"
 
+s32 sSeparateDepth = 0;
+
 // The deepest nesting of collideNeighbors.
 extern const s32 kMaxContactDepth = 5;
 

@@ -8,12 +8,10 @@ class GameContext;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char D_800005C0[];
-extern char D_800005CC[];
 extern u32 gScreenWidth;
 extern u32 gScreenHeight;
 extern u32 gScreenDepth;
-extern s32 gArchiveName;
+extern const char* gArchiveName;
 extern f32 gCameraFar;
 extern GameContext* gGameContextPtr;
 void Seg2_RunDestructors(void);

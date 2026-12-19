@@ -8,7 +8,7 @@
   returns a screen's four-letter name (or NULL). `release__11ScreenTable`/`init__11ScreenTable` are empty
   (called before deletion and after construction).
 - Strings: `D_800B6DA0`, the screen names the table points at ("NCE0", "TOP", "TT1", "GMWM",
-  "AA00", ... "EL00"); kept as an `INCLUDE_RODATA` stub because only the `.data` table uses them.
+  "AA00", ... "EL00"); literals of the `.data` table `gScreenTableEntries`, which is C.
 - Data owned: `.rodata` `D_800B6DA0`; `.data` `gScreenTable` (the instance), `gScreenEntries` (the
   table pointer and two zero words). The table itself, `gScreenTableEntries`, belongs here too (its
   entries point at this TU's strings) but its atlas `tu` is blank, so it sits in `route_map`'s

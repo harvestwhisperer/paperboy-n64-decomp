@@ -6,15 +6,16 @@
 #include "types/track_obj_manager.h"
 #include "src/seg2/track_obj_manager.h"
 
-INCLUDE_RODATA("src/seg2/ui_background_item", D_800B5960);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 void Unk_800B5968::focusOut() {
 }
 
 void Unk_800B5968::focusIn() {
 }
-
-INCLUDE_RODATA("src/seg2/ui_background_item", _vt.12Unk_800B5968);
 
 Unk_800B5968::~Unk_800B5968() {
 }

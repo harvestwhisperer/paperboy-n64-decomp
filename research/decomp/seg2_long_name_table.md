@@ -7,13 +7,14 @@
   tables in track_obj_manager (constructor `__15TrackObjManager`, 15 readers add and find names), ui_manager,
   object_table and game_object_manager.
 - Strings: ": Duplicate name encountered".
-- Data owned: `.rodata` `D_800B4880` (`""`, the asserts' message; kept `INCLUDE_RODATA`, as in
-  gol_name_table, because it precedes the TU's literals), `D_800B4884` (literal), the vtable
+- Data owned: `.rodata` `D_800B4880` (`""`, the asserts' message; an unused inline function's literal here), `D_800B4884` (literal), the vtable
   `_vt.13LongNameTable` (`_vt.13LongNameTable`, key function `vfunc2`), `sPrimeCapacities` (the primes, a
   static const array after the vtable), then junk (`pad/seg2_800B4908`).
 - Types: `include/types/long_name_table.h` (`#pragma interface`; this TU its implementation): the
   hash, `hasEntries`, constructor and destructor are inline, emitted after the vtable in
   reverse order.
+- Probably built `-O3` like `gol_name_table`: with `init`, `clear`, `addName` first in the source and no inline keyword the `.rodata` is the
+  ROM's without a helper, but `addName` counts 89 to 91 RTL instructions (486 wordings tried) and the tail takes at most 88.
 - Versions: identical.
 
 ## Functions (ROM order)

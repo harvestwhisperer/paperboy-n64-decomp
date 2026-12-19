@@ -90,8 +90,6 @@ void PaletteCycleEffect::setup(s32 type, GameObject* owner, EffectRecord* record
     }
 }
 
-INCLUDE_RODATA("src/seg2/palette_cycle_effect", _vt.18PaletteCycleEffect);
-
 
 PaletteCycleEffect::~PaletteCycleEffect() {
 }

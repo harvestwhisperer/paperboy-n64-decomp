@@ -8,9 +8,7 @@
   focus and ignores the pad (empty actions, the presses return 1).
 - Strings: "NULL" (`D_800B5960`, a header's inline literal).
 - Data owned: `.rodata` "NULL", the vtable (`_vt.12Unk_800B5968`, 77 slots).
-- Types: `Unk_800B5968` (`include/types/unk_800B5968.h`, `#pragma interface`: the vtable stays an
-  `INCLUDE_RODATA`; `asm(".set _vt.12Unk_800B5968, _vt.12Unk_800B5968")` gives the constructor's vptr
-  store its symbol).
+- Types: `Unk_800B5968` (`include/types/unk_800B5968.h`).
 - Versions: none.
 
 ## Functions (ROM order)

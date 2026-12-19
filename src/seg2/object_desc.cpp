@@ -8,7 +8,24 @@
 #include "src/main/name_utils.h"
 #include "src/main/operator_new.h"
 
-INCLUDE_RODATA("src/seg2/object_desc", D_800B8770);
+// Unused strings of a header's inline function: object names.
+static inline s32 isKnownName(const char* name) {
+    return strcmp(name, "x") == 0 || strcmp(name, "goPapr") == 0 || strcmp(name, "goAwn") == 0 ||
+           strcmp(name, "goAwn2") == 0 || strcmp(name, "goAwn3") == 0 || strcmp(name, "goDor") == 0 ||
+           strcmp(name, "goDor2") == 0 || strcmp(name, "goDor3") == 0 || strcmp(name, "goStep") == 0 ||
+           strcmp(name, "goStep2") == 0 || strcmp(name, "goStep3") == 0 || strcmp(name, "goWnd") == 0 ||
+           strcmp(name, "goWnd2") == 0 || strcmp(name, "soFlwr") == 0 || strcmp(name, "hoFBal") == 0 ||
+           strcmp(name, "giQuak") == 0 || strcmp(name, "giTime") == 0 || strcmp(name, "giSpry") == 0 ||
+           strcmp(name, "giHome") == 0 || strcmp(name, "giMnst") == 0 || strcmp(name, "giRokt") == 0 ||
+           strcmp(name, "giJump") == 0 || strcmp(name, "giCoin") == 0 || strcmp(name, "giBndl") == 0 ||
+           strcmp(name, "goMail") == 0 || strcmp(name, "goPorch") == 0 || strcmp(name, "goDor4") == 0 ||
+           strcmp(name, "goTDor") == 0 || strcmp(name, "goTWdw") == 0 || strcmp(name, "SOwdwb") == 0 ||
+           strcmp(name, "GOtstp") == 0 || strcmp(name, "GOmat") == 0 || strcmp(name, "gotprch") == 0 ||
+           strcmp(name, "goEntry") == 0 || strcmp(name, "goEntry2") == 0 || strcmp(name, "goStep4") == 0 ||
+           strcmp(name, "dcLife") == 0 || strcmp(name, "waMoos") == 0 || strcmp(name, "waBear") == 0 ||
+           strcmp(name, "waRacn") == 0 || strcmp(name, "waFrog") == 0 || strcmp(name, "taChkn") == 0 ||
+           strcmp(name, "daPlcn") == 0 || strcmp(name, "soTowl") == 0;
+}
 
 inline ObjectDesc_Names::ObjectDesc_Names() {
     for (s32 i = 1; i >= 0; i--) {
@@ -182,3 +199,10 @@ void OdbFile::allocTable() {
 void OdbFile::setName(const char* name) {
     Name8_ToBaseName(this->name, name);
 }
+
+// The linker filled the rest of the word after the last literal.
+#if defined(VERSION_US)
+RODATA_JUNK("0x28");
+#else
+RODATA_JUNK("0x00");
+#endif

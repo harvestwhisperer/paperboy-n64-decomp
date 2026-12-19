@@ -10539,3 +10539,6 @@ date,old,new,reason
 2026-12-19,setThreshold__5RoutelSc,setThreshold__5RoutelUc,takes a u8: its caller masks the value (udb_reader)
 2026-12-19,gJamNameBuffer,sJamNameBuffer,file-local static of gol_file_source
 2026-12-19,gJamLineBuffer,sJamLineBuffer,file-local static of gol_file_source
+2026-12-19,gTitleFlightDir,D_8012B870,compiler-placed constant aggregate: the C writes it as an initialiser
+2026-12-19,gTitleFlightUp,D_8012B87C,compiler-placed constant aggregate: the C writes it as an initialiser
+2026-12-19,sMaterialAssignFailed,D_800019EC,a string literal: the C writes it

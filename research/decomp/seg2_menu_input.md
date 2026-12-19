@@ -10,10 +10,11 @@
   `vfunc2`.
 - Strings: `"NULL"` at the head of `.rodata`, read by nothing: the literal of an inline function
   in a header this TU includes (the same orphan `"NULL"` heads most UI TUs, `ui_background_item`...
-  `ui_option_item`: probably the UI hub's header). Kept as an `INCLUDE_RODATA` stub.
+  `ui_option_item`: probably the UI hub's header).
 - Data owned: `.rodata` `"NULL"`, the switch's jump table `D_800B5738` (literal), the vtable
   `_vt.9MenuInput` (`_vt.9MenuInput`, emitted here; `game_session`'s asm reaches it through a
   `.set` alias), then linker junk (`pad/seg2_800B57E8`).
+- `.data`: the button and stick maps and axis pairs game_session gives the handler (`gMenuInputMaps`, ...), in C.
 - Types: `MenuInput` (`include/types/menu_input.h`).
 - Versions: identical.
 - Emission: all ordinary, ROM order (`vfunc3`, `vfunc4`, `vfunc5`, `vfunc2`, `vfunc1`, setter);

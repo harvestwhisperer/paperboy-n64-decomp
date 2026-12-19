@@ -43,7 +43,6 @@
 #include "src/seg2/object_desc.h"
 #include "src/seg2/object_desc_db.h"
 #include "src/seg2/route.h"
-#include "src/seg2/path.h"
 #include "src/seg2/object_record_list.h"
 #include "types/object_record_list.h"
 #include "types/newspaper.h"

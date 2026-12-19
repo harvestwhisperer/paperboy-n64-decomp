@@ -7,7 +7,10 @@
 #include "types/text_renderer.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg3/menu_slider", D_80129F40);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Steps the value; when it moved (or `changed` is set) poses the model at that share of its
 // animation 0x4D.
@@ -29,61 +32,52 @@ void MenuSlider::stepAndPose() {
     }
 }
 
-u8 MenuSlider::getSliderValue() {
-    return value;
+void MenuSlider::setStep(s8 s) {
+    step = s;
 }
 
-void MenuSlider::setSliderValue(u8 v) {
-    value = v;
-    changed = 1;
+s32 MenuSlider::pressRight() {
+    return 1;
 }
 
-void MenuSlider::applyStep() {
-    value += step;
-    if (value < 0) {
-        value = 0;
-    }
-    if (value > 100) {
-        value = 100;
-    }
+s32 MenuSlider::pressLeft() {
+    return 1;
 }
 
-void MenuSlider::select() {
+void MenuSlider::releaseRight() {
 }
 
-void MenuSlider::focusOut() {
-    focused = 0;
+void MenuSlider::releaseLeft() {
 }
 
-void MenuSlider::focusIn() {
-    focused = 1;
-    changed = 0;
-    playSound(0xEC);
+s32 MenuSlider::pressDown() {
+    return 1;
 }
 
-INCLUDE_RODATA("src/seg3/menu_slider", _vt.10MenuSlider);
-
-MenuSlider::~MenuSlider() {
+void MenuSlider::releaseDown() {
 }
 
-MenuSlider::MenuSlider() {
-    value = 50;
-    step = 0;
-    focused = 0;
+s32 MenuSlider::pressUp() {
+    return 1;
 }
 
-void MenuSlider::release() {
-    UiElement::release();
+void MenuSlider::releaseUp() {
 }
 
-void MenuSlider::advance(s32 dt) {
-    stepAndPose();
-    obj->update(dt);
+void MenuSlider::vfunc71() {
 }
 
-void MenuSlider::reset() {
-    UiElement::reset();
-    obj->obj->animEntity->flags &= ~0x10000;
+void MenuSlider::vfunc72() {
+}
+
+void MenuSlider::vfunc73() {
+}
+
+void MenuSlider::vfunc74() {
+}
+
+s8 MenuSlider::getStep() {
+    return step;
 }
 
 // Draws the item, then its caption: colour 5 and larger while focused.
@@ -106,50 +100,57 @@ s32 MenuSlider::render() {
     return 0;
 }
 
-s8 MenuSlider::getStep() {
-    return step;
+void MenuSlider::reset() {
+    UiElement::reset();
+    obj->obj->animEntity->flags &= ~0x10000;
 }
 
-void MenuSlider::vfunc74() {
+void MenuSlider::advance(s32 dt) {
+    stepAndPose();
+    obj->update(dt);
 }
 
-void MenuSlider::vfunc73() {
+void MenuSlider::release() {
+    UiElement::release();
 }
 
-void MenuSlider::vfunc72() {
+MenuSlider::MenuSlider() {
+    value = 50;
+    step = 0;
+    focused = 0;
 }
 
-void MenuSlider::vfunc71() {
+MenuSlider::~MenuSlider() {
 }
 
-void MenuSlider::releaseUp() {
+void MenuSlider::focusIn() {
+    focused = 1;
+    changed = 0;
+    playSound(0xEC);
 }
 
-s32 MenuSlider::pressUp() {
-    return 1;
+void MenuSlider::focusOut() {
+    focused = 0;
 }
 
-void MenuSlider::releaseDown() {
+void MenuSlider::select() {
 }
 
-s32 MenuSlider::pressDown() {
-    return 1;
+void MenuSlider::applyStep() {
+    value += step;
+    if (value < 0) {
+        value = 0;
+    }
+    if (value > 100) {
+        value = 100;
+    }
 }
 
-void MenuSlider::releaseLeft() {
+void MenuSlider::setSliderValue(u8 v) {
+    value = v;
+    changed = 1;
 }
 
-void MenuSlider::releaseRight() {
-}
-
-s32 MenuSlider::pressLeft() {
-    return 1;
-}
-
-s32 MenuSlider::pressRight() {
-    return 1;
-}
-
-void MenuSlider::setStep(s8 s) {
-    step = s;
+u8 MenuSlider::getSliderValue() {
+    return value;
 }

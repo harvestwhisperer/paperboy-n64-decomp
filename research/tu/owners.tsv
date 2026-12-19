@@ -26,6 +26,7 @@ us_vram	name	section	tu	basis	referenced_by
 80000668	D_80000668	rodata	src/main/game_context	ref	src/main/game_context
 8000066C	D_8000066C	rodata	src/main/game_context	ref	src/main/game_context
 80000670	D_80000670	rodata	src/main/game_close_archives	ref	src/main/game_close_archives
+8000067C	D_8000067C	data	lib/libc/src/libc	inside	
 80000680	_vt.15GameSessionBase	rodata	src/main/game_session_base	slots	
 80000718	D_80000718	data	lib/libc/src/libc	inside	
 80000720	D_80000720	rodata	src/main/game_sub_context	ref	src/main/game_sub_context
@@ -204,7 +205,7 @@ us_vram	name	section	tu	basis	referenced_by
 800019D0	_vt.11GolMaterial	rodata	src/main/gol_material	slots	
 800019E0	D_800019E0	rodata	src/main/gol_model_material_table	ref	src/main/gol_model_material_table
 800019E4	D_800019E4	rodata	src/main/gol_model_material_table	ref	src/main/gol_model_material_table
-800019EC	sMaterialAssignFailed	rodata	src/main/gol_model_material_table	ref	src/main/gol_model_material_table
+800019EC	D_800019EC	rodata	src/main/gol_model_material_table	ref	src/main/gol_model_material_table
 80001A10	_vt.21GolMaterialTextParser	rodata	src/main/gol_model_material_table	slots	
 80001AC0	_vt.17GolOrientedEntity	rodata	src/main/gol_oriented_entity	edge	
 80001B60	D_80001B60	rodata	src/main/gol_oriented_entity	ref	src/main/gol_oriented_entity
@@ -631,6 +632,7 @@ us_vram	name	section	tu	basis	referenced_by
 80005500	D_80005500	rodata	src/main/spb_reader	ref	src/main/spb_reader
 80005504	D_80005504	rodata	src/main/spb_reader	ref	src/main/spb_reader
 80005510	D_80005510	rodata	src/main/spb_reader	ref	src/main/spb_reader
+80005518	D_80005518	data	lib/libc/src/libc	inside	
 80005520	D_80005520	rodata	src/main/smb_reader	ref	src/main/smb_reader
 80005524	D_80005524	data	lib/libc/src/libc	inside	
 80005530	D_80005530	rodata	src/main/srb_reader	ref	src/main/srb_reader
@@ -638,6 +640,7 @@ us_vram	name	section	tu	basis	referenced_by
 80005544	D_80005544	rodata	src/main/srb_reader	ref	src/main/srb_reader
 80005550	D_80005550	rodata	src/main/srb_reader	ref	src/main/srb_reader
 80005558	D_80005558	rodata	src/main/srb_reader	ref	src/main/srb_reader
+80005564	D_80005564	data	lib/libc/src/libc	inside	
 80005570	D_80005570	rodata	lib/libmus/src/player	ref	lib/libmus/src/player
 80005578	D_80005578	rodata	lib/libmus/src/player	ref	lib/libmus/src/player
 80005580	D_80005580	rodata	lib/libmus/src/player	ref	lib/libmus/src/player
@@ -1122,7 +1125,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B15F0	__osPfsInodeCache	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/io/contpfs
 800B16F0	__osFinalrom	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/os/initialize
 800B16F4	D_800B16F4	bss	lib/libultra/src/io/motor	inside	
-800B1700	D_800B1700	rodata	src/seg2/game_session_frame	conflict	boot/entry src/main/game_context
+800B1700	D_800B1700	rodata	src/seg2/game_session_frame	conflict	boot/entry
 800B1708	D_800B1708	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 800B1710	D_800B1710	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 800B1718	D_800B1718	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
@@ -1138,8 +1141,8 @@ us_vram	name	section	tu	basis	referenced_by
 800B1770	D_800B1770	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 800B1778	D_800B1778	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 800B1780	jtbl_800B1780	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
-800B1930	D_800B1930	rodata	src/seg2/game_session	edge	
-800B1938	_vt.11GameSession	rodata	src/seg2/game_session	slots	
+800B1938	_vt.11GameSession	rodata	src/seg2/game_session_frame	slots	
+800B19D0	D_800B19D0	rodata	src/seg2/game_session	edge	
 800B19D8	D_800B19D8	rodata	src/seg2/game_session	ref	src/seg2/game_session
 800B19E4	D_800B19E4	rodata	src/seg2/game_session	ref	src/seg2/game_session
 800B19EC	D_800B19EC	rodata	src/seg2/game_session	ref	src/seg2/game_session
@@ -1162,6 +1165,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B1AB4	D_800B1AB4	rodata	src/seg2/game_session	ref	src/seg2/game_session
 800B1ABC	D_800B1ABC	rodata	src/seg2/game_session	ref	src/seg2/game_session
 800B1AC0	jtbl_800B1AC0	rodata	src/seg2/game_session	ref	src/seg2/game_session
+800B1AD4	D_800B1AD4	data	src/seg2/game_session_frame	inside	
 800B1AE0	D_800B1AE0	rodata	src/seg2/debug_text	ref	src/seg2/debug_text
 800B1AEC	D_800B1AEC	rodata	src/seg2/debug_text	ref	src/seg2/debug_text
 800B1AF0	D_800B1AF0	rodata	src/seg2/debug_text	ref	src/seg2/debug_text
@@ -1191,6 +1195,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B1C10	D_800B1C10	rodata	src/seg2/cinema_state	ref	src/seg2/cinema_state
 800B1C18	D_800B1C18	rodata	src/seg2/cinema_state	ref	src/seg2/cinema_state
 800B1C40	_vt.11CinemaState	rodata	src/seg2/cinema_state	slots	
+800B1C88	D_800B1C88	data	src/seg2/game_session_frame	inside	
 800B1C90	D_800B1C90	rodata	src/seg2/level_state	ref	src/seg2/level_state
 800B1C94	D_800B1C94	rodata	src/seg2/level_state	ref	src/seg2/level_state
 800B1C9C	D_800B1C9C	rodata	src/seg2/level_state	ref	src/seg2/level_state
@@ -1198,11 +1203,13 @@ us_vram	name	section	tu	basis	referenced_by
 800B1CA8	D_800B1CA8	rodata	src/seg2/level_state	ref	src/seg2/level_state
 800B1CAC	D_800B1CAC	rodata	src/seg2/level_state	ref	src/seg2/level_state
 800B1CB0	_vt.10LevelState	rodata	src/seg2/level_state	slots	
+800B1CF8	D_800B1CF8	data	src/seg2/game_session_frame	inside	
 800B1D00	D_800B1D00	rodata	src/seg2/pregame_state	ref	src/seg2/pregame_state
 800B1D04	D_800B1D04	rodata	src/seg2/pregame_state	ref	src/seg2/pregame_state
 800B1D10	D_800B1D10	rodata	src/seg2/pregame_state	ref	src/seg2/pregame_state
 800B1D18	D_800B1D18	rodata	src/seg2/pregame_state	ref	src/seg2/pregame_state
 800B1D20	_vt.12PreGameState	rodata	src/seg2/pregame_state	slots	
+800B1D68	D_800B1D68	data	src/seg2/game_session_frame	inside	
 800B1D70	D_800B1D70	rodata	src/seg2/front_end_state	ref	src/seg2/front_end_state
 800B1D74	D_800B1D74	rodata	src/seg2/front_end_state	ref	src/seg2/front_end_state
 800B1D7C	D_800B1D7C	rodata	src/seg2/front_end_state	ref	src/seg2/front_end_state
@@ -1214,6 +1221,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B1DA4	D_800B1DA4	rodata	src/seg2/front_end_state	ref	src/seg2/front_end_state
 800B1DB0	jtbl_800B1DB0	rodata	src/seg2/front_end_state	ref	src/seg2/front_end_state
 800B1DD0	_vt.13FrontEndState	rodata	src/seg2/front_end_state	slots	
+800B1E18	D_800B1E18	data	src/seg2/game_session_frame	inside	
 800B1E20	D_800B1E20	rodata	src/seg2/memcard_state	ref	src/seg2/memcard_state
 800B1E24	D_800B1E24	rodata	src/seg2/memcard_state	ref	src/seg2/memcard_state
 800B1E30	D_800B1E30	rodata	src/seg2/memcard_state	ref	src/seg2/memcard_state
@@ -1222,6 +1230,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B1E4C	D_800B1E4C	rodata	src/seg2/memcard_state	ref	src/seg2/memcard_state
 800B1E54	D_800B1E54	rodata	src/seg2/memcard_state	ref	src/seg2/memcard_state
 800B1E60	_vt.12MemCardState	rodata	src/seg2/memcard_state	slots	
+800B1EA8	D_800B1EA8	data	src/seg2/game_session_frame	inside	
 800B1EB0	D_800B1EB0	rodata	src/seg2/paper_state	ref	src/seg2/paper_state
 800B1EB4	D_800B1EB4	rodata	src/seg2/paper_state	ref	src/seg2/paper_state
 800B1EC0	D_800B1EC0	rodata	src/seg2/paper_state	ref	src/seg2/paper_state
@@ -1243,6 +1252,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B2150	jtbl_800B2150	rodata	src/seg2/edb_reader	ref	src/seg2/edb_reader
 800B21C0	jtbl_800B21C0	rodata	src/seg2/edb_reader	ref	src/seg2/edb_reader
 800B2248	jtbl_800B2248	rodata	src/seg2/edb_reader	ref	src/seg2/edb_reader
+800B22E4	D_800B22E4	data	src/seg2/game_session_frame	inside	
 800B22F0	D_800B22F0	rodata	src/seg2/ldb_reader	edge	
 800B22F8	jtbl_800B22F8	rodata	src/seg2/ldb_reader	ref	src/seg2/ldb_reader
 800B2318	jtbl_800B2318	rodata	src/seg2/ldb_reader	ref	src/seg2/ldb_reader
@@ -1250,8 +1260,8 @@ us_vram	name	section	tu	basis	referenced_by
 800B2348	jtbl_800B2348	rodata	src/seg2/ldb_reader	ref	src/seg2/ldb_reader
 800B2360	jtbl_800B2360	rodata	src/seg2/ldb_reader	ref	src/seg2/ldb_reader
 800B24E0	jtbl_800B24E0	rodata	src/seg2/ldb_reader	ref	src/seg2/ldb_reader
+800B269C	D_800B269C	data	src/seg2/game_session_frame	inside	
 800B26A0	D_800B26A0	rodata	src/seg2/obb_loader	edge	
-800B27C0	D_800B27C0	rodata	src/seg2/obb_loader	inside	
 800B27C8	D_800B27C8	rodata	src/seg2/obb_loader	ref	src/seg2/obb_loader
 800B2808	D_800B2808	rodata	src/seg2/obb_loader	ref	src/seg2/obb_loader
 800B3ED8	D_800B3ED8	rodata	src/seg2/obb_loader	ref	src/seg2/obb_loader
@@ -1266,7 +1276,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B40E0	jtbl_800B40E0	rodata	src/seg2/ocb_reader	ref	src/seg2/ocb_reader
 800B4230	jtbl_800B4230	rodata	src/seg2/ocb_reader	ref	src/seg2/ocb_reader
 800B4398	jtbl_800B4398	rodata	src/seg2/ocb_reader	ref	src/seg2/ocb_reader
-800B4504	D_800B4504	rodata	src/seg2/ocb_reader	edge	
+800B4504	D_800B4504	data	src/seg2/game_session_frame	inside	
 800B4510	D_800B4510	rodata	src/seg2/odb_reader	ref	src/seg2/odb_reader
 800B4518	jtbl_800B4518	rodata	src/seg2/odb_reader	ref	src/seg2/odb_reader
 800B452C	D_800B452C	data	src/seg2/game_session_frame	inside	
@@ -1276,6 +1286,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B45F0	jtbl_800B45F0	rodata	src/seg2/udb_reader	ref	src/seg2/udb_reader
 800B4610	D_800B4610	rodata	src/seg2/track_obj	ref	src/seg2/track_obj
 800B4614	D_800B4614	rodata	src/seg2/track_obj	ref	src/seg2/track_obj
+800B4618	D_800B4618	data	src/seg2/game_session_frame	inside	
 800B4620	D_800B4620	rodata	src/seg2/track_obj_manager	edge	
 800B4628	D_800B4628	rodata	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
 800B4630	D_800B4630	rodata	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
@@ -1496,6 +1507,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B5244	D_800B5244	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B5248	jtbl_800B5248	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B5268	jtbl_800B5268	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
+800B5288	D_800B5288	data	src/seg2/game_session_frame	inside	
 800B5290	D_800B5290	rodata	src/seg2/free_camera	ref	src/seg2/free_camera
 800B529C	D_800B529C	rodata	src/seg2/free_camera	ref	src/seg2/free_camera
 800B52A0	D_800B52A0	rodata	src/seg2/free_camera	ref	src/seg2/free_camera
@@ -1538,6 +1550,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B55AC	D_800B55AC	rodata	src/seg2/camera_rig	ref	src/seg2/camera_rig
 800B55B0	D_800B55B0	rodata	src/seg2/camera_rig	ref	src/seg2/camera_rig
 800B55B4	D_800B55B4	rodata	src/seg2/camera_rig	ref	src/seg2/camera_rig
+800B55B8	D_800B55B8	data	src/seg2/game_session_frame	inside	
 800B55C0	D_800B55C0	rodata	src/seg2/input_handler	edge	
 800B55D8	D_800B55D8	rodata	src/seg2/input_handler	ref	src/seg2/input_handler
 800B5608	D_800B5608	data	src/seg2/game_session_frame	inside	
@@ -1577,6 +1590,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B5BE4	D_800B5BE4	rodata	src/seg2/ui_command_item	ref	src/seg2/ui_command_item
 800B5BE8	D_800B5BE8	rodata	src/seg2/ui_command_item	ref	src/seg2/ui_command_item
 800B5BF0	_vt.13UiCommandItem	rodata	src/seg2/ui_command_item	slots	
+800B5E58	D_800B5E58	data	src/seg2/game_session_frame	inside	
 800B5E60	D_800B5E60	rodata	src/seg2/ui_commands	edge	
 800B5E68	D_800B5E68	rodata	src/seg2/ui_commands	ref	src/seg2/ui_commands
 800B5E70	D_800B5E70	rodata	src/seg2/ui_commands	ref	src/seg2/ui_commands
@@ -1651,7 +1665,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B60C0	jtbl_800B60C0	rodata	src/seg2/headline_list	ref	src/seg2/headline_list
 800B60E0	jtbl_800B60E0	rodata	src/seg2/headline_list	ref	src/seg2/headline_list
 800B6110	jtbl_800B6110	rodata	src/seg2/headline_list	ref	src/seg2/headline_list
-800B612C	D_800B612C	rodata	src/seg2/headline_list	edge	
+800B612C	D_800B612C	data	src/seg2/game_session_frame	inside	
 800B6130	D_800B6130	rodata	src/seg2/headline_db	edge	
 800B6138	D_800B6138	rodata	src/seg2/headline_db	ref	src/seg2/headline_db
 800B613C	D_800B613C	rodata	src/seg2/headline_db	ref	src/seg2/headline_db
@@ -1825,6 +1839,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B6948	D_800B6948	rodata	src/seg2/ui_manager	ref	src/seg2/ui_manager
 800B694C	D_800B694C	rodata	src/seg2/ui_manager	ref	src/seg2/ui_manager
 800B6950	_vt.9UiManager	rodata	src/seg2/ui_manager	slots	
+800B6988	D_800B6988	data	src/seg2/game_session_frame	inside	
 800B6990	D_800B6990	rodata	src/seg2/route_map	edge	
 800B6998	D_800B6998	rodata	src/seg2/route_map	ref	src/seg2/route_map
 800B699C	D_800B699C	rodata	src/seg2/route_map	ref	src/seg2/route_map
@@ -2222,7 +2237,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B9720	_vt.12Unk_800B9720	rodata	src/seg2/tu_CA5E0	slots	
 800B9900	_vt.12Unk_800B9900	rodata	src/seg2/tu_CA700	slots	
 800B9AE0	_vt.12Unk_800B9AE0	rodata	src/seg2/tu_CA7B0	slots	
-800B9CD0	D_800B9CD0	rodata	src/seg2/player	edge	
+800B9CC0	D_800B9CC0	rodata	src/seg2/player	edge	
 800B9CDC	D_800B9CDC	rodata	src/seg2/player	ref	src/seg2/player
 800BA364	D_800BA364	rodata	src/seg2/player	ref	src/seg2/player
 800BA368	D_800BA368	rodata	src/seg2/player	ref	src/seg2/player
@@ -2533,6 +2548,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BB928	D_800BB928	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB92C	D_800BB92C	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB930	_vt.12WanderMotion	rodata	src/seg2/wander_motion	slots	
+800BB968	D_800BB968	data	src/seg2/game_session_frame	inside	
 800BB970	D_800BB970	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
 800BB97C	D_800BB97C	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
 800BB980	D_800BB980	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
@@ -2807,8 +2823,11 @@ us_vram	name	section	tu	basis	referenced_by
 800BC6BC	D_800BC6BC	rodata	src/seg2/trail	ref	src/seg2/trail
 800BC6C0	D_800BC6C0	rodata	src/seg2/trail	ref	src/seg2/trail
 800BC6C4	D_800BC6C4	rodata	src/seg2/trail	ref	src/seg2/trail
+800BC6C8	D_800BC6C8	data	src/seg2/game_session_frame	inside	
 800BC6D0	_vt.6Effect	rodata	src/seg2/effect	slots	
+800BC738	D_800BC738	data	src/seg2/game_session_frame	inside	
 800BC740	_vt.11EffectType4	rodata	src/seg2/effect_type4	slots	
+800BC7A8	D_800BC7A8	data	src/seg2/game_session_frame	inside	
 800BC7B0	D_800BC7B0	rodata	src/seg2/effect_master	ref	src/seg2/effect_master
 800BC7B4	D_800BC7B4	rodata	src/seg2/effect_master	ref	src/seg2/effect_master
 800BC7C0	D_800BC7C0	rodata	src/seg2/effect_master	ref	src/seg2/effect_master
@@ -2828,6 +2847,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BC878	D_800BC878	rodata	src/seg2/model_effect	ref	src/seg2/model_effect
 800BC87C	D_800BC87C	rodata	src/seg2/model_effect	ref	src/seg2/model_effect
 800BC880	_vt.18PaletteCycleEffect	rodata	src/seg2/palette_cycle_effect	slots	
+800BC8E8	D_800BC8E8	data	src/seg2/game_session_frame	inside	
 800BC8F0	D_800BC8F0	rodata	src/seg2/particle_effect	ref	src/seg2/particle_effect
 800BC8F4	D_800BC8F4	rodata	src/seg2/particle_effect	ref	src/seg2/particle_effect
 800BC8F8	_vt.14ParticleEffect	rodata	src/seg2/particle_effect	slots	
@@ -2839,6 +2859,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BC9E0	D_800BC9E0	rodata	src/seg2/effect_resource_list	ref	src/seg2/effect_resource_list
 800BC9E4	D_800BC9E4	data	src/seg2/game_session_frame	inside	
 800BC9F0	_vt.11EffectType1	rodata	src/seg2/effect_type1	slots	
+800BCA58	D_800BCA58	data	src/seg2/game_session_frame	inside	
 800BCA60	D_800BCA60	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCA64	D_800BCA64	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCA68	D_800BCA68	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
@@ -2852,6 +2873,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BCAF0	sTrailColor0	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCAF4	sTrailColor1	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCAF8	sTrailColor2	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
+800BCAFC	D_800BCAFC	data	src/seg2/game_session_frame	inside	
 800BCB00	_vt.17GolBspModelEntity	rodata	src/seg2/gol_bsp_model_entity	slots	
 800BCBD0	D_800BCBD0	rodata	src/seg2/bsp_tree	ref	src/seg2/bsp_tree
 800BCBD4	D_800BCBD4	rodata	src/seg2/bsp_tree	ref	src/seg2/bsp_tree
@@ -2930,6 +2952,9 @@ us_vram	name	section	tu	basis	referenced_by
 80125880	gSelectedLevel	data	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 80125890	D_80125890	data	src/seg2/game_session	edge	
 80125894	gGameSession	data	src/seg2/game_session	ref	src/seg2/game_session src/seg2/game_session_frame src/seg2/game_state_machine src/seg2/level_state src/seg2/player src/seg2/round_hud
+80125898	D_80125898	data	src/seg2/game_session	inside	
+8012589C	D_8012589C	data	src/seg2/game_session	inside	
+801258A0	D_801258A0	data	src/seg2/game_session	edge	
 801258B0	gDebugText	data	src/seg2/debug_text	ref	src/seg2/debug_text
 801258C0	gSessionRunner	data	src/seg2/session_runner	ref	src/seg2/game_session_frame src/seg2/session_runner src/seg2/track_obj_manager src/seg2/ui_manager
 801258D0	gGameState	data	src/seg2/game_state	ref	src/main/sound_front_end src/seg2/game_session src/seg2/game_session_frame src/seg2/game_state src/seg2/level_table src/seg2/ui_level_db src/seg2/ui_manager
@@ -2960,10 +2985,12 @@ us_vram	name	section	tu	basis	referenced_by
 80127490	gSecondsPerSubscriber	data	src/seg2/game_settings	conflict	src/seg2/round_clock src/seg2/udb_reader
 80127494	gPerfectTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/house src/seg2/udb_reader
 80127498	gDeliveryTimeBonus	data	src/seg2/game_settings	conflict	src/seg2/house src/seg2/udb_reader
+8012749C	D_8012749C	data	src/seg2/game_settings	inside	
 801274A0	gGameSettings	data	src/seg2/game_settings	ref	src/main/game_sub_context src/main/music_player src/seg2/chase_camera src/seg2/cinema_state src/seg2/driving_motion src/seg2/game_object_manager src/seg2/game_session src/seg2/game_session_frame src/seg2/game_settings src/seg2/headline_list src/seg2/level_table src/seg2/model_effect src/seg2/pak_save_menu src/seg2/player src/seg2/route_map src/seg2/scripted_object src/seg2/text_renderer src/seg2/tutorial src/seg2/ui_commands src/seg2/ui_manager src/seg2/ui_model_item src/seg2/ui_option_item src/seg3/level_sign src/seg3/menu_name_entry src/seg3/ui_round_results
 801274A4	gLevelZoomOverrides	data	src/seg2/game_settings	ref	src/seg2/game_settings
 801274C0	gWorldLevelDb	data	src/seg2/world_level_db	ref	src/seg2/world_level_db src/seg3/ui_title_screen
 801274D0	gRoundClock	data	src/seg2/round_clock	ref	src/main/game_sub_context src/seg2/chase_camera src/seg2/cinema_state src/seg2/driving_motion src/seg2/front_end_state src/seg2/game_object_manager src/seg2/game_session_frame src/seg2/house src/seg2/level_table src/seg2/memcard_state src/seg2/paper_state src/seg2/player src/seg2/player_input src/seg2/pregame_state src/seg2/pulsing_object src/seg2/round_clock src/seg2/round_hud src/seg2/route_map src/seg2/scripted_object src/seg2/tutorial src/seg2/ui_manager
+801274D4	D_801274D4	data	src/seg2/round_clock	inside	
 801274D8	gFrameTimeIndex	data	src/seg2/round_clock	ref	src/seg2/round_clock
 801274DC	gLastFrameTime	data	src/seg2/round_clock	ref	src/seg2/round_clock
 801274E0	gSpanTimerTotal	data	src/seg2/round_clock	ref	src/seg2/round_clock
@@ -2975,6 +3002,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012763C	gChaseCameraSnap	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 80127640	D_80127640	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 80127644	D_80127644	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
+80127650	D_80127650	data	src/seg2/chase_camera	inside	
 80127654	D_80127654	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 80127658	D_80127658	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 8012765C	gChaseCamera	data	src/seg2/chase_camera	ref	src/seg2/camera_input src/seg2/chase_camera src/seg2/driving_motion src/seg2/game_object_manager src/seg2/particle_effect src/seg2/player src/seg2/player_input src/seg2/pulsing_object src/seg2/round_clock src/seg2/ui_manager
@@ -3018,6 +3046,8 @@ us_vram	name	section	tu	basis	referenced_by
 80127AD0	gRoundHud	data	src/seg2/round_hud	ref	src/main/game_sub_context src/seg2/house src/seg2/level_table src/seg2/round_hud src/seg2/ui_manager
 80127AD4	sLastClockSecond	data	src/seg2/round_hud	ref	src/seg2/round_hud
 80127AD8	gCrashQuips	data	src/seg2/round_hud	ref	src/seg2/round_hud
+80127B18	D_80127B18	data	src/seg2/round_hud	inside	
+80127B1C	D_80127B1C	data	src/seg2/round_hud	inside	
 80127B28	sLowPaperBlink	data	src/seg2/round_hud	ref	src/seg2/round_hud
 80127B30	gPakCheckActionTable	data	src/seg2/ui_manager	edge	
 80127B48	gCinemaActionTable	data	src/seg2/ui_manager	inside	
@@ -3052,6 +3082,7 @@ us_vram	name	section	tu	basis	referenced_by
 80128690	gScriptCache	data	src/seg2/script_cache	ref	src/seg2/object_table src/seg2/script_cache
 801286A0	sSeparateDepth	data	src/seg2/collision_grid	ref	src/seg2/collision_grid
 801286B0	gWorldCollision	data	src/seg2/world_collision	ref	src/seg2/animation_motion src/seg2/chase_camera src/seg2/driving_motion src/seg2/falling_motion src/seg2/forward_motion src/seg2/player src/seg2/slide_motion src/seg2/wander_motion src/seg2/world_collision
+801286C0	gObjectAxisDepth	data	src/seg2/object_record_list	edge	
 801286D0	gObjectRecordList	data	src/seg2/object_record_list	ref	src/seg2/game_object src/seg2/game_object_manager src/seg2/ldb_reader src/seg2/object_record_list src/seg2/player src/seg2/route_map src/seg2/scripted_object src/seg2/ui_manager src/seg3/ui_scroll_list
 801286D4	gObjectRecordHeap	data	src/seg2/object_record_list	ref	src/main/game_context src/seg2/object_record_list
 801286E0	gGameObjectManager	data	src/seg2/player	ref	src/seg2/anim_world_object src/seg2/chase_camera src/seg2/game_object src/seg2/game_object_manager src/seg2/level_table src/seg2/player src/seg2/round_clock src/seg2/route_map src/seg2/scripted_object src/seg2/track_obj_manager src/seg2/world_level_db src/seg3/ui_title_screen
@@ -3066,6 +3097,8 @@ us_vram	name	section	tu	basis	referenced_by
 80128FF4	D_80128FF4	data	src/seg2/player	ref	src/seg2/player
 80129000	D_80129000	data	src/seg2/player	ref	src/seg2/player
 80129010	sDrivingClampedLen	data	src/seg2/driving_motion	ref	src/seg2/driving_motion
+80129014	D_80129014	data	src/seg2/driving_motion	inside	
+80129018	D_80129018	data	src/seg2/driving_motion	edge	
 80129020	gMotionStateFactory	data	src/seg2/motion_state_factory	ref	src/seg2/motion_state_factory src/seg2/scripted_object
 80129030	gFallingEffectFrame	data	src/seg2/falling_motion	ref	src/seg2/falling_motion
 80129040	gCollisionManager	data	src/seg2/goto_motion	ref	src/seg2/chase_camera src/seg2/chase_motion src/seg2/collision_grid src/seg2/collision_manager src/seg2/game_object src/seg2/goto_motion src/seg2/homing_motion src/seg2/newspaper src/seg2/player src/seg2/scripted_object src/seg2/track_obj_manager
@@ -3115,9 +3148,9 @@ us_vram	name	section	tu	basis	referenced_by
 801299F0	_vt.11CinemaScene	rodata	src/seg3/cinema_scene	slots	
 80129A60	jtbl_80129A60	rodata	src/seg3/cinema_screen_element	ref	src/seg3/cinema_screen_element
 80129AF0	_vt.19CinemaScreenElement	rodata	src/seg3/cinema_screen_element	slots	
-80129B40	D_80129B40	rodata	src/seg3/cinema_screen_element	ref	src/seg3/cinema_screen_element
-80129B58	D_80129B58	rodata	src/seg3/cinema_screen_element	ref	src/seg3/cinema_screen_element
-80129B60	_vt.11CinemaImage	rodata	src/seg3/cinema_screen_element	slots	
+80129B40	D_80129B40	rodata	src/seg3/cinema_image	ref	src/seg3/cinema_image
+80129B58	D_80129B58	rodata	src/seg3/cinema_image	ref	src/seg3/cinema_image
+80129B60	_vt.11CinemaImage	rodata	src/seg3/cinema_image	slots	
 80129BB0	jtbl_80129BB0	rodata	src/seg3/cinema_particles	ref	src/seg3/cinema_particles
 80129BC8	_vt.15CinemaParticles	rodata	src/seg3/cinema_particles	slots	
 80129C08	D_80129C08	rodata	src/seg3/cinema_particles	ref	src/seg3/cinema_particles
@@ -3204,6 +3237,7 @@ us_vram	name	section	tu	basis	referenced_by
 8012A4FC	D_8012A4FC	rodata	src/seg3/menu_name_entry	ref	src/seg3/menu_name_entry
 8012A500	D_8012A500	rodata	src/seg3/menu_name_entry	ref	src/seg3/menu_name_entry
 8012A510	_vt.13MenuNameEntry	rodata	src/seg3/menu_name_entry	slots	
+8012A778	D_8012A778	data	src/seg3/cinema_scene	inside	
 8012A780	D_8012A780	rodata	src/seg3/sound_menu_slider	edge	
 8012A788	D_8012A788	rodata	src/seg3/sound_menu_slider	ref	src/seg3/sound_menu_slider
 8012A790	D_8012A790	rodata	src/seg3/sound_menu_slider	ref	src/seg3/sound_menu_slider
@@ -3391,8 +3425,8 @@ us_vram	name	section	tu	basis	referenced_by
 8012B864	D_8012B864	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
 8012B868	D_8012B868	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
 8012B86C	D_8012B86C	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
-8012B870	gTitleFlightDir	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
-8012B87C	gTitleFlightUp	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
+8012B870	D_8012B870	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
+8012B87C	D_8012B87C	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
 8012B888	D_8012B888	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
 8012B894	D_8012B894	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen
 8012B8BC	D_8012B8BC	rodata	src/seg3/ui_title_screen	ref	src/seg3/ui_title_screen

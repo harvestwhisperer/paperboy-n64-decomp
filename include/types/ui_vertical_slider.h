@@ -1,9 +1,6 @@
 #ifndef UI_VERTICAL_SLIDER_H
 #define UI_VERTICAL_SLIDER_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_vertical_slider): it keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/menu_slider.h"
 

@@ -45,6 +45,10 @@
 #include "ids/tokens/scb.h"
 #include "ids/tokens/obb.h"
 
+RouteMap* gRouteMap = NULL;
+s32 sFastBlinkTime = 0;
+s32 sSlowBlinkTime = 0;
+
 // The squared distance between two points.
 static inline f32 vec3_distSq(Vec3f* a, Vec3f* b) {
     f32 dx = a->x - b->x;
@@ -108,7 +112,9 @@ static inline LevelRecord* levelRecord() {
 }
 
 // An unused "NULL" of a header's inline function.
-INCLUDE_RODATA("src/seg2/route_map", D_800B6990);
+static inline const char* nullName() {
+    return "NULL";
+}
 
 RouteMap::RouteMap() {
     gRouteMap = this;

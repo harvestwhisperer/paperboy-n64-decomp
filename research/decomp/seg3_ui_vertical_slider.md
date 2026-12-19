@@ -5,8 +5,8 @@
   `makeSlider__9UiManagerP12ObjectRecord`) moved by actions 5 (`step` +1) and 7 (-1); actions 6 and 8 stop it and
   report the value (events 0x5B and 0x5C to `gUiCommandRegistry`); focus on/off send events 0x7A/0x7B
   (losing the focus keeps `focused`, unlike the base).
-- Strings: "NULL" (stub).
-- Data owned: `.rodata` "NULL", the vtable `_vt.16UiVerticalSlider` (stub).
+- Strings: "NULL" (unreferenced).
+- Data owned: `.rodata` "NULL", the vtable `_vt.16UiVerticalSlider`.
 - Types: `include/types/ui_vertical_slider.h`.
 - Versions: identical.
 

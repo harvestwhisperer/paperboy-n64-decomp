@@ -12,27 +12,20 @@
 #include "src/seg2/round_clock.h"
 #include "src/seg2/chase_camera.h"
 
-// Pulses the model's scale with the frame count; with a description of kind 9, stays just
-// above gChaseCamera instead.
-void PulsingObject::advance(s32 steps) {
-    if (desc->kind == 9) {
-        Vec3f pos = gChaseCamera->pos;
-        pos.z += 1.0f;
-        moveTo(&pos, 1);
-        return;
-    }
-    GolModelEntity* entity = obj->obj->entity;
-    pulse = gRoundClock->clock * 0.003f;
-    f32 scale = __cosf(pulse) * __cosf(pulse * 3.0f) * 0.5f + 1.5f;
-    pulse = scale;
-    entity->halfExtent = -1.0f;
-    entity->scale = scale;
-    ScriptedObject::advance(steps);
+void PulsingObject::reset() {
+    ScriptedObject::reset();
+    pulse = 2.0f;
 }
 
-// The stub lacks the vtable's 8-byte alignment.
-__asm__(".pushsection .rodata\n    .align 3\n.popsection\n");
-INCLUDE_RODATA("src/seg2/pulsing_object", _vt.13PulsingObject);
+void PulsingObject::release() {
+    ScriptedObject::release();
+}
+
+PulsingObject::PulsingObject() {
+}
+
+PulsingObject::~PulsingObject() {
+}
 
 // Draws with the render device's vfunc46 set from the pulse.
 s32 PulsingObject::render() {
@@ -46,17 +39,53 @@ s32 PulsingObject::render() {
     return drawn;
 }
 
-PulsingObject::~PulsingObject() {
+static inline s32 descKind(GameObject* o) {
+    return o->getDesc()->kind;
 }
 
-PulsingObject::PulsingObject() {
+static inline ChaseCamera* chaseCamera() {
+    return gChaseCamera;
 }
 
-void PulsingObject::release() {
-    ScriptedObject::release();
+static inline Vec3f* chasePos() {
+    return &chaseCamera()->pos;
 }
 
-void PulsingObject::reset() {
-    ScriptedObject::reset();
-    pulse = 2.0f;
+static inline void Entity_setScale(GolModelEntity* e, f32 scale) {
+    e->halfExtent = -1.0f;
+    e->scale = scale;
+}
+
+static inline u32 RoundClock_getTime() {
+    return gRoundClock->clock;
+}
+
+static inline void vec3_copy(Vec3f* dst, Vec3f* src) {
+    *dst = *src;
+}
+
+static inline TrackObj* trackObj(WorldObject* o) {
+    return o->obj;
+}
+
+static inline GolModelEntity* modelEntity(WorldObject* o) {
+    return trackObj(o)->entity;
+}
+
+// Pulses the model's scale with the frame count; with a description of kind 9, stays just
+// above gChaseCamera instead.
+void PulsingObject::advance(s32 steps) {
+    if (descKind(this) == 9) {
+        Vec3f pos;
+        vec3_copy(&pos, chasePos());
+        pos.z += 1.0f;
+        moveTo(&pos, 1);
+        return;
+    }
+    GolModelEntity* entity = modelEntity(getWorldObject());
+    pulse = RoundClock_getTime() * 0.003f;
+    f32 scale = __cosf(pulse) * __cosf(pulse * 3.0f) * 0.5f + 1.5f;
+    pulse = scale;
+    Entity_setScale(entity, scale);
+    ScriptedObject::advance(steps);
 }

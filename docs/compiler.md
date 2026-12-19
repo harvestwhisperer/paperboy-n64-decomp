@@ -1508,3 +1508,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `birthing_insn_p` (first scheduling): an instruction that sets a register with one set and kills none is placed as late as possible. Sets that
   combine removes don't count. To move such an instruction up: a second surviving set, or a loop note (`DEBUG_ASSERT`) that ends the stretch the
   scheduler sees (`updateMarkerKeys`, open).
+- `#pragma interface` that only kept a vtable out can go once the class has its names: 9 of 17 TUs matched whole at once, the other 8 were `-O3`
+  files in ROM order (`tools/tu_check.py -O3` gives the ROM's size with the small functions misplaced: the sign).
+- One large function of an `-O3` TU has a place of its own among the tail's functions in the source: a string literal of a tail function before or after its
+  strings, a callee it calls (`jal`: defined after it) or inlines (defined before it) decide it (`read__21GolModelMaterialTable...`, 1 place of 10).
+- Two vtables in one `.rodata`, the second class's strings between them at a 16-aligned address: two objects (`cinema_image`).
+- A long run of strings no code refers to is an unused inline function's literals, not padding (padding is under 16 bytes): `object_desc`.

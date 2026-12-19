@@ -1,10 +1,6 @@
 #ifndef MENU_SLIDER_H
 #define MENU_SLIDER_H
 
-// The vtable stays asm (INCLUDE_RODATA in menu_slider, before the float literals of the functions
-// after it): this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

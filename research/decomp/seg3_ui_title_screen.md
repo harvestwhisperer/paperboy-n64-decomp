@@ -15,10 +15,11 @@
   it now". `skipFlight__13UiTitleScreen` skips to the end state; `isDone__13UiTitleScreen` reports it.
 - Strings: "NULL" (head of `.rodata`, unreferenced), "%VABT:GO", "If Using a Rumble
   Pak%Cinsert it now".
-- Data owned: `.rodata` "NULL", the literals, the shared direction vectors `gTitleFlightDir`
-  {1,0,0} and `gTitleFlightUp` {0,0,1} (stubs, used by slots 26 and 27), the vtable `_vt.13UiTitleScreen`
-  (stub) and `skipFlight__13UiTitleScreen`'s literals after it. `.data` `gTitleSceneAngle` (f32, the turning
+- Data owned: `.rodata` "NULL", the literals, the shared direction vectors `D_8012B870`
+  {1,0,0} and `D_8012B87C` {0,0,1} (initialisers of locals in slots 26 and 27), the vtable `_vt.13UiTitleScreen`
+  (compiled) and `skipFlight__13UiTitleScreen`'s literals after it. `.data` `gTitleSceneAngle` (f32, the turning
   angle) and 12 bytes of linker junk.
+- Built `-O3`: the small functions stand in the source in reverse ROM order (constructor first); the vtable is compiled.
 - Types: `include/types/ui_title_screen.h`.
 - Versions: identical.
 

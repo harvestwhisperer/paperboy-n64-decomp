@@ -13,8 +13,7 @@
 - Types: `include/types/effect.h`, `visual.h`, `unk_800BC6D0_owner.h`.
 - Emission: the ROM has the overridden slots first (12, 11, 10, 9, 4, 3, 2, 6), the vtable,
   then destructor, constructor, accessors, slots 8 and 7: the inline tail of a class whose
-  vtable is emitted here. Until the renames, `#pragma interface` keeps the vtable asm and
-  every body is ordinary, in ROM order.
+  vtable is emitted here. Every body is ordinary, in ROM order, and the vtable is compiled (`-O2`).
 - Versions: identical.
 
 ## Functions (ROM order)
