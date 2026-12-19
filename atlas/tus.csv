@@ -97,8 +97,7 @@ src/main/gdb_model_index_array_base,game,17880-17908,17890-17918,split,pad
 pad/main_80016D08,pad,17908-17910,17918-17920,split,linker padding: junk bytes
 src/main/gol_font_table,game,17910-18114,17920-18124,split,pad
 pad/main_80017514,pad,18114-18120,18124-18130,split,linker padding: junk bytes
-src/main/gol_font_base,game,18120-19B90,18130-19BA0,split,pad; GolFontBase (static init of D_8008CA40 at its end)
-src/main/gol_font_base_inline,game,19B90-1AA54,19BA0-1AA64,split,GolFontBase inline methods (inlined into tu_18120)
+src/main/gol_font_base,game,18120-1AA54,18130-1AA64,split,pad; GolFontBase; built -O3: static pair of gFontTexture mid-TU then the deferred small functions
 pad/main_80019E54,pad,1AA54-1AA60,1AA64-1AA70,split,linker padding: junk bytes
 src/main/tiled_surface,game,1AA60-1B9A0,1AA70-1B9B0,split,pad; ends after its static init/fini (func_8001AD40/AD6C)
 src/main/tiled_surface_methods,game,1B9A0-1BE28,1B9B0-1BE38,split,cut after tu_1AA60 static init/fini; TiledSurface helpers and accessors
@@ -1026,3 +1025,4 @@ pad/main_800864A8,pad,,,split,linker padding after n64_app's .bss
 pad/seg2_800B60BC,pad,,,split,linker padding after ui_commands's .rodata
 pad/seg3_80148314,pad,,,split,linker padding after ui_round_results's .data
 pad/seg3_8012C524,pad,,,split,linker padding after ui_round_results's .rodata
+pad/main_8006F62C,pad,,,split,linker padding after gol_font_base's .data

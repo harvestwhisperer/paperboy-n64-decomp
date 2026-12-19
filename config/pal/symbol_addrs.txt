@@ -457,8 +457,8 @@ drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll = 0x800
 drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl = 0x800187C0; // type:func
 getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2 = 0x80018A2C; // type:func
 drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl = 0x80018BA4; // type:func
-_GLOBAL_.I.gFontTexture = 0x80018F3C; // type:func
-_GLOBAL_.D.gFontTexture = 0x80018F7C; // type:func
+_GLOBAL_.I.gFontHeap = 0x80018F3C; // type:func
+_GLOBAL_.D.gFontHeap = 0x80018F7C; // type:func
 Font_ClipGlyph = 0x80018FA0; // type:func
 Font_SetHeap = 0x80019090; // type:func
 Font_CompareGlyphs = 0x8001909C; // type:func
@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (458) ----
+// ---- .data (459) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9208,6 +9208,7 @@ D_8006F614 = 0x8006F6C4;
 gFontHeap = 0x8006F6D0;
 gFontTexturePtr = 0x8006F6D4;
 gDefaultCharSet = 0x8006F6D8;
+D_8006F62C = 0x8006F6DC;
 gBmpReader = 0x8006F6E0;
 gTgaReader = 0x800705B8;
 gImgBlackColor = 0x80070BA0;
@@ -9610,7 +9611,7 @@ gMovieSetHeapId = 0x80148550;
 gWorldHeapId = 0x80148560;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (73) ----
+// ---- .bss: static (75) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
 sArgBuffer = 0x80086560;
@@ -9622,6 +9623,8 @@ sMainThread = 0x800888A0;
 sMainStack = 0x80088A50;
 sPiMesgBuf = 0x8008CA50;
 sPiMesgQueue = 0x8008CAD0;
+sFontTexture = 0x8008CAF0;
+sGlyphIndexBuf = 0x8008CB40;
 plr_player = 0x800AE940; // size:0x14
 max_channels = 0x800AE954; // size:0x4
 mus_voices = 0x800AE958; // size:0x4
@@ -9685,9 +9688,8 @@ sEdge0 = 0x80129870; // size:0xC
 sEdge1 = 0x80129880; // size:0xC
 sHitNormal = 0x80129890; // size:0xC
 
-// ---- .bss: common (global) (26) ----
+// ---- .bss: common (global) (25) ----
 D_80078EE0 = 0x80078F90; // size:0x4
-gGlyphIndexBuf = 0x8008CB40;
 __muscontrol_flag = 0x800AE9A4; // size:0x4
 gReverbFx = 0x800AE9B0; // size:0x28
 diskrom_handle = 0x800AEA1C; // size:0x4
@@ -9713,14 +9715,13 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (41) ----
+// ---- .bss: static or common not known yet (40) ----
 D_80078EE4 = 0x80078F94;
 D_80079354 = 0x80079404;
 gErrorText = 0x80079410;
 gN64Platform = 0x80079510;
 D_800864A8 = 0x80086558;
 D_8008CA38 = 0x8008CAE8;
-gFontTexture = 0x8008CAF0;
 gRspDramStack = 0x8008CBC0;
 gRspFifoBuffer = 0x8008CFC0;
 gRspYieldBuffer = 0x800ACFC0;

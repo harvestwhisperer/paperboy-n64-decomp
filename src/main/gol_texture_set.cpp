@@ -6,7 +6,7 @@
 #include "types/gol_texture_set.h"
 #include "types/gol_text_parser.h"
 #include "src/main/gol_texture_set.h"
-#include "src/main/gol_font_base.h"
+#include "src/main/tiled_surface.h"
 #include "src/main/pak_note_name.h"
 #include "ids/tokens/tdb.h"
 

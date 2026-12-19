@@ -247,7 +247,7 @@ How to read the evidence:
 ## src/main/gol_font_base
 
 - **Purpose:** the font class ("Incomplete font image: %s\nmissing character %x\n").
-  - Vtable _vt.11GolFontBase; static instance gFontTexture with ctor/dtor 80018F2C/80018F6C.
+  - Vtable _vt.11GolFontBase; static instance sFontTexture with ctor/dtor 80018F2C/80018F6C.
   - The rest are font accessors (colour +0x38, flags +0x28).
 - **Rejected:**
   - 80019DB0, 80019E00: font accessors in the tail.
@@ -421,7 +421,7 @@ src/main/gol_surface	image/surface base class (vtable _vt.10GolSurface) with pix
 src/main/gol_draw_state	base class with vtable _vt.12GolDrawState (owner/list management), base of gol_common_draw_state's class
 src/main/gol_display_surface	small image-derived class (vtable _vt.17GolDisplaySurface)
 src/main/gdb_model_index_array_base	small class (vtable _vt.22GdbModelIndexArrayBase)
-src/main/gol_font_base	font class ("Incomplete font image"), static instance gFontTexture
+src/main/gol_font_base	font class ("Incomplete font image"), static instance sFontTexture
 src/main/tiled_surface	image/texture class (vtable _vt.12TiledSurface) with static readers gBmpReader/gTgaReader
 src/main/gol_img_file	.img image class with pixel-format converters
 src/main/gol_animated_entity	animated-object class (vtable _vt.17GolAnimatedEntity) + .adb animation loader/sampler

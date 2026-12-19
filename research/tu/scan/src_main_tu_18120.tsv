@@ -9,8 +9,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800187B0	drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl	620	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
 80018A1C	getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2	376	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
 80018B94	drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl	920	0	0	shared D_80001530	shared gFontTexturePtr	1	0		no
-80018F2C	_GLOBAL_.I.gFontTexture	64	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
-80018F6C	_GLOBAL_.D.gFontTexture	36	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80018F2C	_GLOBAL_.I.gFontHeap	64	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
+80018F6C	_GLOBAL_.D.gFontHeap	36	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no
 80018F90	Font_ClipGlyph	240	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
 80019080	Font_SetHeap	12	1	1	shared D_80001530	shared gFontTexturePtr	0	0		ro-no
 8001908C	Font_CompareGlyphs	44	0	0	shared D_80001530	shared gFontTexturePtr	0	0		no

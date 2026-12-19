@@ -524,8 +524,8 @@ main	800183AC	drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7Gol
 main	800187B0	drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl	800187C0	drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl	same	1.000	155	155	asm/us/nonmatchings/src/main/gol_font_base/drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP9Rect16970l.s
 main	80018A1C	getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2	80018A2C	getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2	same	1.000	94	94	asm/us/nonmatchings/src/main/gol_font_base/getClipRect__11GolFontBaseP15GolRenderDeviceP9Rect16970T2.s
 main	80018B94	drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl	80018BA4	drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl	same	1.000	230	230	asm/us/nonmatchings/src/main/gol_font_base/drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP9Rect16970l.s
-main	80018F2C	_GLOBAL_.I.gFontTexture	80018F3C	_GLOBAL_.I.gFontTexture	same	1.000	16	16	asm/us/nonmatchings/src/main/gol_font_base/_GLOBAL_.I.gFontTexture.s
-main	80018F6C	_GLOBAL_.D.gFontTexture	80018F7C	_GLOBAL_.D.gFontTexture	same	1.000	9	9	asm/us/nonmatchings/src/main/gol_font_base/_GLOBAL_.D.gFontTexture.s
+main	80018F2C	_GLOBAL_.I.gFontHeap	80018F3C	_GLOBAL_.I.gFontHeap	same	1.000	16	16	asm/us/nonmatchings/src/main/gol_font_base/_GLOBAL_.I.gFontTexture.s
+main	80018F6C	_GLOBAL_.D.gFontHeap	80018F7C	_GLOBAL_.D.gFontHeap	same	1.000	9	9	asm/us/nonmatchings/src/main/gol_font_base/_GLOBAL_.D.gFontTexture.s
 main	80018F90	Font_ClipGlyph	80018FA0	Font_ClipGlyph	same	1.000	60	60	asm/us/nonmatchings/src/main/gol_font_base/Font_ClipGlyph.s
 main	80019080	Font_SetHeap	80019090	Font_SetHeap	same	1.000	3	3	asm/us/nonmatchings/src/main/gol_font_base/Font_SetHeap.s
 main	8001908C	Font_CompareGlyphs	8001909C	Font_CompareGlyphs	same	1.000	11	11	asm/us/nonmatchings/src/main/gol_font_base/Font_CompareGlyphs.s

@@ -8,7 +8,6 @@ onInput__16ControllerDevicelll,src/main/controller_device,1,value and index in t
 init__12GolNameTableUl,src/main/gol_name_table,1,same code; an asm-labelled inline method is never emitted (needs a real name)
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
-measureGlyphs__11GolFontBasePCc,src/main/gol_font_base,2,register allocation and the branch layout around the first assert
 init__14MusAudioDriverl,src/main/mus_audio_driver,1,four config loads are scheduled after two more stores
 destroyMusicBank__14MusAudioDriverP12MusMusicBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
 Game_InitHeaps,src/main/game_main,2,register allocation of the running total (a1/s1) and one instruction more
@@ -47,17 +46,6 @@ __16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
-isSeparatorColumn__11GolFontBasePlPUcll,src/main/gol_font_base,2,8-bit loop: keeps its y < h entry test and y = 0 (the ROM folds both into beqz and the top delay slot)
-countSeparatorColumns__11GolFontBasePlPUcll,src/main/gol_font_base_inline,1,"column address built through $v0, not in $a2 (twice)"
-countGlyphColumns__11GolFontBasePlPUcll,src/main/gol_font_base_inline,1,"column address built through $v0, not in $a2 (twice)"
-measureCString__11GolFontBasePUcPlT2,src/main/gol_font_base_inline,1,register allocation: str/width and i/w swapped; the width clamp branch inverted
-measureString__11GolFontBaseP9GolStringPlT2,src/main/gol_font_base_inline,1,register allocation: i/w swapped; the width clamp branch inverted
-packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat,src/main/gol_font_base,3,draft: layout differs
-measureWrapped__11GolFontBaseP9GolStringllffPUlPl,src/main/gol_font_base,3,draft: word-wrap measuring; block layout differs (0x504 vs 0x42C)
-drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll,src/main/gol_font_base,3,draft: word-wrapped drawing; block layout differs (0x51C vs 0x404)
-drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl,src/main/gol_font_base,3,draft: measuring and drawing inlined; differs (0x29C vs 0x26C)
-getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2,src/main/gol_font_base,2,the clip == NULL path does not share the unkC tail with the last clamp (0x198 vs 0x178)
-drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl,src/main/gol_font_base,3,draft: the glyph loop; differs (0x3AC vs 0x398)
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
 Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
@@ -468,8 +456,6 @@ render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
 _GLOBAL_.I.gGameContext,src/main/game_main,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
 _GLOBAL_.D.gGameContext,src/main/game_main,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
-_GLOBAL_.I.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
-_GLOBAL_.D.gFontTexture,src/main/gol_font_base,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
 _GLOBAL_.I.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
 _GLOBAL_.D.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
 func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused

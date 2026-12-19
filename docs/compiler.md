@@ -809,11 +809,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `gol_font_base`, `tiled_surface`) were compiled `-O3` (2.8.1: `-O2` plus `-finline-functions`):
   every function small enough to inline is deferred and written at the end of the TU in reverse
   order of definition, the static pair (created last, `I` after `D`) first; larger functions
-  come out in place. With the source in that order, n64_app matches whole and game_main's and
-  tiled_surface's pairs and functions match. The tail of small functions after `_GLOBAL_.D`
-  (`gol_font_base_inline`, `tiled_surface_methods`) is the same TU's, inlined into its earlier
+  come out in place. With the source in that order, n64_app and gol_font_base match whole and
+  game_main's and tiled_surface's pairs and functions match. The tail of small functions after
+  `_GLOBAL_.D` (`tiled_surface_methods`) is the same TU's, inlined into its earlier
   callers. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and `compare_func` follow
-  it): n64_app so far (the others wait on a draft or a TU cut). A `static` global's pair is named
+  it): n64_app and gol_font_base so far (the others wait on a draft or a TU cut). A `static` global's pair is named
   after the source file (`_GLOBAL_.I.src_main_n64_app.cpp`), a TU with an earlier public
   definition after that (`_GLOBAL_.I.Game_InitHeaps`); a plain uninitialised global goes to
   `.data`, a `static` one to `.bss`.
@@ -874,3 +874,18 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `drawMedalResult__14UiRoundResults`).
 - `if (!a && !b) { x = 5; break; } ...; x = 4; break;` keeps the store of 5 apart from the next case's;
   `if (a || b)` first merges them (`advanceStep__14UiRoundResults`).
+- `-O3` source order shows in the calls: a small function is inlined into callers defined after it and
+  called (`jal`) by those defined before it (`findGlyph__11GolFontBaseUs`). The limit is 8 * (8 + arguments)
+  RTL instructions (less a few for the arguments): `cc1pln64 -dr` dumps them, so a function the ROM has in
+  place can be measured against it (`isSeparatorColumn__11GolFontBasePlPUcll`).
+- A variable declared in a loop's body keeps the loop unrotated (test at the top, `j` back); declared at the
+  top of the function it lets the test move to the end (`measureString`, `isSeparatorColumn`).
+- `w += a + c;` in one arm of an `if` and `w += b + c;` in the other, merged later by cross-jumping, gives the
+  sum in `$v0` and no temporary; one `w += x + c` after the `if` does not (`measureString`, `measureWrapped`).
+- `srl $a2; addu $a2, $s4, $a2` outside the loop and again at its end: two variables set in both places
+  (`off = pos >> 1; p = &addr[off];`), the first taking the second's register (`countGlyphColumns`).
+- A clip written `d = hi - lo; src -= (s32)(d * s); dst -= d;` stores `lo` (combine simplifies `hi - (hi - lo)`)
+  but keeps the extra references, which decides the registers of everything inlined around it
+  (`Font_ClipGlyph`, `drawGlyphs`).
+- Unrelated values sharing a saved register in a large function can be one reused variable: try that before
+  statement orders (`drawWrapped`: the word's start and width, then the glyph index and run length).

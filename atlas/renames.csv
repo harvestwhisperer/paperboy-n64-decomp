@@ -10451,3 +10451,7 @@ date,old,new,reason
 2026-12-18,UiCmd_ResetIdleTimer,resetIdleTimer__17UiCommandRegistry,called with gUiCommandRegistry as its (unused) this (handleAction__9UiManagerUl)
 2026-12-18,drawTime__8RoundHudP12TextRendererP12Unk_800C3A18,drawTime__8RoundHudP12TextRendererP10RoundClockP15ObjectNameTable,draw__8RoundHud passes the round clock and the name table (unused)
 2026-12-18,gSecretCodes,sSecretCodes,function-local static of UiRoundResults::drawSecretCode: its strings stand between drawRating's and drawSecretCode's literals
+2026-12-19,_GLOBAL_.I.gFontTexture,_GLOBAL_.I.gFontHeap,built -O3 (one TU with gol_font_base_inline): the compiler names the pair after the TU's first public definition
+2026-12-19,_GLOBAL_.D.gFontTexture,_GLOBAL_.D.gFontHeap,built -O3 (one TU with gol_font_base_inline): the compiler names the pair after the TU's first public definition
+2026-12-19,gFontTexture,sFontTexture,file-local static: .bss under -O3 (a public definition would go to .data)
+2026-12-19,gGlyphIndexBuf,sGlyphIndexBuf,file-local static: .bss under -O3 (a public definition would go to .data)

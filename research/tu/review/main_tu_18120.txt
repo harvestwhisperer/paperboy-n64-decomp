@@ -2,28 +2,28 @@
 # rodata: 10 labels 80001530-800015D0
 # data: 5 labels 8006F620-80070AF0
 # bss: 2 labels 8008CA40-8008CB10
-# ctor list: _GLOBAL_.I.gFontTexture
-# dtor list: _GLOBAL_.D.gFontTexture
+# ctor list: _GLOBAL_.I.gFontHeap
+# dtor list: _GLOBAL_.D.gFontHeap
 # table _vt.11GolFontBase (gol_font_base, 9 ptrs): build__11GolFontBasePCcP15GolRenderDevice _._11GolFontBase free__11GolFontBase  + elsewhere boot:6
 # table _vt.7N64Font (n64_font, 10 ptrs): build__11GolFontBasePCcP15GolRenderDevice  + elsewhere n64_font:8 gol_file_parser:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | build__11GolFontBasePCcP15GolRenderDevice | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:_vt.7N64Font | measureGlyphs__11GolFontBasePCc packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat blitGlyphs__11GolFontBase Font_CompareGlyphs | libc | 1 | gFontTexturePtr gFontTexture; shared 2 | - | -
+START | build__11GolFontBasePCcP15GolRenderDevice | 80017520 | 0x1CC | - | - | tbl:_vt.11GolFontBase tbl:_vt.7N64Font | measureGlyphs__11GolFontBasePCc packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat blitGlyphs__11GolFontBase Font_CompareGlyphs | libc | 1 | gFontTexturePtr sFontTexture; shared 2 | - | -
 no | measureGlyphs__11GolFontBasePCc | 800176EC | 0x1E4 | - | build__11GolFontBasePCcP15GolRenderDevice | - | countSeparatorColumns__11GolFontBasePlPUcll countGlyphColumns__11GolFontBasePlPUcll readReferenceColumn__11GolFontBasePlPUcl | _op_vdel _op_vnew sprintf | 2: Incomplete font image: %s\nmissing chara | gFontTexturePtr | - | -
 ro-no ro:shared D_80001530 da:shared gFontTexturePtr | isSeparatorColumn__11GolFontBasePlPUcll | 800178D0 | 0xFC | - | countSeparatorColumns__11GolFontBasePlPUcll countGlyphColumns__11GolFontBasePlPUcll | - | - | - | 0 | gFontTexturePtr | - | -
 no | packStrips__11GolFontBaseP15GolRenderDeviceP16GolSurfaceFormat | 800179CC | 0x3DC | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 1 | - | - | -
-no | blitGlyphs__11GolFontBase | 80017DA8 | 0x1D8 | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 0 | gFontTexturePtr gFontTexture | - | -
+no | blitGlyphs__11GolFontBase | 80017DA8 | 0x1D8 | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 0 | gFontTexturePtr sFontTexture | - | -
 ro-no ro:shared D_80001530 da:shared gFontTexturePtr | measureWrapped__11GolFontBaseP9GolStringllffPUlPl | 80017F80 | 0x42C | - | - | - | findGlyph__11GolFontBaseUs | gol_string | 4 | - | - | -
-no | drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll | 800183AC | 0x404 | - | - | - | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl findGlyph__11GolFontBaseUs | gol_string | 2 | gGlyphIndexBuf | - | -
-ro-no ro:shared D_80001530 da:shared gFontTexturePtr | drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl | 800187B0 | 0x26C | - | - | n64_render_context:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl findGlyph__11GolFontBaseUs | gol_string | 0 | gGlyphIndexBuf | - | -
+no | drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll | 800183AC | 0x404 | - | - | - | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl findGlyph__11GolFontBaseUs | gol_string | 2 | sGlyphIndexBuf | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl | 800187B0 | 0x26C | - | - | n64_render_context:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl findGlyph__11GolFontBaseUs | gol_string | 0 | sGlyphIndexBuf | - | -
 no | getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2 | 80018A1C | 0x178 | - | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | - | - | - | 0 | - | - | -
-no | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | 80018B94 | 0x398 | - | drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl | - | getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2 | - | 1 | gGlyphIndexBuf | - | -
-no | _GLOBAL_.I.gFontTexture | 80018F2C | 0x40 | - | - | - | - | gol_texture_palette gol_texture | 1 | gFontTexture | ctor | -
-no | _GLOBAL_.D.gFontTexture | 80018F6C | 0x24 | - | - | - | - | gol_paletted_texture | 0 | gFontTexture | dtor | -
+no | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | 80018B94 | 0x398 | - | drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl | - | getClipRect__11GolFontBaseP15GolRenderDeviceP7GolRectT2 | - | 1 | sGlyphIndexBuf | - | -
+no | _GLOBAL_.I.gFontHeap | 80018F2C | 0x40 | - | - | - | - | gol_texture_palette gol_texture | 1 | sFontTexture | ctor | -
+no | _GLOBAL_.D.gFontHeap | 80018F6C | 0x24 | - | - | - | - | gol_paletted_texture | 0 | sFontTexture | dtor | -
 ro-no ro:shared D_80001530 da:shared gFontTexturePtr | Font_ClipGlyph | 80018F90 | 0xF0 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared D_80001530 da:shared gFontTexturePtr | Font_SetHeap | 80019080 | 0xC | - | - | pak_note_name:1 | - | - | 0 | -; shared 1 | - | -
 no | Font_CompareGlyphs | 8001908C | 0x2C | - | build__11GolFontBasePCcP15GolRenderDevice | - | - | - | 0 | - | - | -
-no | drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl | 800190B8 | 0x198 | - | - | n64_render_context:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | gol_string | 0 | gGlyphIndexBuf | - | -
-ro-no ro:shared D_80001530 da:shared gFontTexturePtr | drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl | 80019250 | 0x148 | - | - | n64_render_context:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | - | 0 | gGlyphIndexBuf | - | -
+no | drawString__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl | 800190B8 | 0x198 | - | - | n64_render_context:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | gol_string | 0 | sGlyphIndexBuf | - | -
+ro-no ro:shared D_80001530 da:shared gFontTexturePtr | drawCString__11GolFontBasePUcP15GolRenderDevicellffP7GolRectl | 80019250 | 0x148 | - | - | n64_render_context:1 | drawGlyphs__11GolFontBaseUlP15GolRenderDevicellffP7GolRectl | - | 0 | sGlyphIndexBuf | - | -
 no | findGlyph__11GolFontBaseUs | 80019398 | 0x70 | - | measureWrapped__11GolFontBaseP9GolStringllffPUlPl drawWrapped__11GolFontBaseP9GolStringP15GolRenderDevicellllffP7GolRectll drawInBox__11GolFontBaseP9GolStringP15GolRenderDevicellffP7GolRectl measureCString__11GolFontBasePUcPlT2 measureString__11GolFontBaseP9GolStringPlT2 | - | - | - | 0 | - | - | -
 no | measureCString__11GolFontBasePUcPlT2 | 80019408 | 0x118 | - | - | cinema_text:1 | findGlyph__11GolFontBaseUs | string | 0 | - | - | -
 ro-no ro:shared D_80001530 da:shared gFontTexturePtr | measureString__11GolFontBaseP9GolStringPlT2 | 80019520 | 0x128 | - | - | cinema_text:1 | findGlyph__11GolFontBaseUs | gol_string | 0 | - | - | -

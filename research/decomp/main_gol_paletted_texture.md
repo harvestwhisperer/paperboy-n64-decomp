@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: `GolPalettedTexture` (Lego Racers name, tentative): `GolTexture` with an embedded
   `GolTexturePalette` at 0x40; `vfunc14` allocates the pixel buffer (and the palette for a
-  paletted format), `vfunc15` frees them. The font code's draw surface `gFontTexture` is one.
+  paletted format), `vfunc15` frees them. The font code's draw surface `sFontTexture` is one.
 - Data owned: `.rodata` the literal "" (`D_80002150`), `_vt.18GolPalettedTexture`. `.data`
   `gPalettedTextureHeapId`: heap id (`-1`), set by `setHeapId__18GolPalettedTexturel`; junk after it (`pad/main_80070B54`).
 - Ported from paperboy-n64 `src/gol_paletted_texture.cpp`. Versions: identical.

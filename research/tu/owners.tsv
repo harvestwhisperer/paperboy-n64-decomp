@@ -929,8 +929,8 @@ us_vram	name	section	tu	basis	referenced_by
 800887F0	sMainThread	bss	src/main/boot	ref	src/main/boot
 8008C9A0	sPiMesgBuf	bss	src/main/boot	ref	src/main/boot
 8008CA20	sPiMesgQueue	bss	src/main/boot	ref	src/main/boot
-8008CA40	gFontTexture	bss	src/main/gol_font_base	ref	src/main/gol_font_base
-8008CA90	gGlyphIndexBuf	bss	src/main/gol_font_base	ref	src/main/gol_font_base
+8008CA40	sFontTexture	bss	src/main/gol_font_base	ref	src/main/gol_font_base
+8008CA90	sGlyphIndexBuf	bss	src/main/gol_font_base	ref	src/main/gol_font_base
 8008CB10	gRspDramStack	bss	src/main/n64_render_context	ref	src/main/n64_render_context
 8008CF10	gRspFifoBuffer	bss	src/main/n64_render_context	ref	src/main/n64_render_context
 800ACF10	gRspYieldBuffer	bss	src/main/n64_render_context	ref	src/main/n64_render_context
