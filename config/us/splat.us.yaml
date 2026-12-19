@@ -1519,6 +1519,7 @@ segments:
       - [0xF2510, .rodata, src/seg3/menu_text_scroller]
       - [0xF27BC, rodatabin, pad/seg3_8012A48C]
       - [0xF27C0, .rodata, src/seg3/menu_name_entry]
+      - [0xF2AA8, rodatabin, pad/seg3_8012A778]
       - [0xF2AB0, .rodata, src/seg3/sound_menu_slider]
       - [0xF2D50, .rodata, src/seg3/level_sign]
       - [0xF3208, rodatabin, pad/seg3_8012AED8]

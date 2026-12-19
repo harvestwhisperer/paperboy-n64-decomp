@@ -87,6 +87,7 @@ O3_SRCS := \
     src/seg2/ui_element.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \
+    src/seg3/menu_name_entry.cpp \
     src/seg3/movie.cpp \
     src/seg3/movie_ambient_event.cpp \
     src/seg3/movie_camera_event.cpp \

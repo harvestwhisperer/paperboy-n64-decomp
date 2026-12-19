@@ -15,13 +15,15 @@
   "NGN" stores the player's name (`gGameSettings->setName__12GameSettingsPCc`) as the opener's caption and, for
   "PAPERBOY" or "PAPERGIRL", switches the character (`setGirl__12GameSettingsl(0/1)`), animates "BY" and
   "BYWV" and steps "NGG"'s options; any other opener takes the name as its caption.
-- Strings: "NULL" (stub), "" (the `\xNN` number buffer), "%c", " END", "\\x27", "\\x26", " ",
+- Strings: "NULL" (of an unused inline function), "" (the `\xNN` number buffer), "%c", " END", "\\x27", "\\x26", " ",
   "SCEC", "SCOK", "SCNO", "NGN", "PAPERBOY", "BY", "BYWV", "NGG", "PAPERGIRL".
-- Data owned: `.rodata` "NULL", the literals, the vtable `_vt.13MenuNameEntry` (stub; the two words after
-  its 76 slots, 10.0f and 45.0f, are junk inside the stub).
+- Data owned: `.rodata` "NULL", the literals, the vtable `_vt.13MenuNameEntry` (the two words after
+  it, 10.0f and 45.0f, are linker junk: `pad/seg3_8012A778`).
 - Types: `include/types/menu_name_entry.h`. `setName__13MenuNameEntryPCc` (the ui_manager call in
   `enterScreen__9UiManagerP9UiElement`) is now `MenuNameEntry::setName__13MenuNameEntryPCc`; the TU's header `menu_name_entry.h` is gone.
 - Bug: slot 27 sets the text colour to 5 while focused and then to 1 unconditionally.
+- Emission: built `-O3` (`O3_SRCS`): `focusIn`, `render`, `select`, `finishEntry` in place, the rest after the vtable in
+  reverse source order. `focusIn` is in place only with its world object read through `getWorldObject`.
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -30,7 +32,7 @@
 | `focusIn__13MenuNameEntry` | slot 60: gains the focus | vtable | matching | |
 | `render__13MenuNameEntry` | slot 27: draws the caption or the name | vtable | matching | |
 | `select__13MenuNameEntry` | slot 62: pressed; edits the field | vtable | matching | |
-| `finishEntry__13MenuNameEntry` | ends the entry ("SCEC", "NGN", others) | slot 62 | NON_MATCHING tier 1 (s0/s2) | |
+| `finishEntry__13MenuNameEntry` | ends the entry ("SCEC", "NGN", others) | slot 62 | matching | |
 | `decLength__13MenuNameEntry` | one letter less | `deleteLetter__13MenuNameEntry` | matching | |
 | `func_80136D84` | sets `name2` | | matching | |
 | `setName__13MenuNameEntryPCc` | sets `name` | ui_manager `enterScreen__9UiManagerP9UiElement` | matching | |
@@ -38,14 +40,10 @@
 | `appendText__13MenuNameEntryPCc` | appends text (fewer than 10 letters) | slot 62 | matching | |
 | `getCaption__13MenuNameEntry` | the caption (`props->text`) | slots 27, 62 | matching | |
 | `focusOut__13MenuNameEntry` | slot 61: loses the focus | vtable | matching | |
-| `_._13MenuNameEntry` | destructor | vtable | NON_MATCHING tier 1: needs its atlas name | `_._13MenuNameEntry` |
-| `__13MenuNameEntry` | constructor | `makeNameEntry__9UiManagerP12ObjectRecord` | NON_MATCHING tier 1: needs the vtable's name | `__13MenuNameEntry` |
+| `_._13MenuNameEntry` | destructor | vtable | matching | `_._13MenuNameEntry` |
+| `__13MenuNameEntry` | constructor | `makeNameEntry__9UiManagerP12ObjectRecord` | matching | `__13MenuNameEntry` |
 | `pressRight__13MenuNameEntry`, `pressLeft__13MenuNameEntry`, `pressUp__13MenuNameEntry` | slots 63, 65, 67: `return 1` | vtable | matching | |
 | `pressDown__13MenuNameEntry` | slot 69: sets `unk19C` when the hub's `getChild__9UiManagerP9UiElement` finds a link | vtable | matching | |
 | `release__13MenuNameEntry`, `advance__13MenuNameEntryl`, `reset__13MenuNameEntry` | slots 24, 26, 57 | vtable | matching | |
 | `func_80137080`..`incLength__13MenuNameEntry` | `unk19C` 0/1, `len`, `name`, `len++` | (none) | matching | |
 | `func_801370B8`..`releaseRight__13MenuNameEntry` | slots 74..64: empty | vtable | matching | |
-
-## Reported to the coordinator
-- Renames: `_._13MenuNameEntry -> _._13MenuNameEntry`, `__13MenuNameEntry -> __13MenuNameEntry`,
-  `_vt.13MenuNameEntry -> _vt.13MenuNameEntry` (auto).
