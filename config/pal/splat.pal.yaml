@@ -990,6 +990,7 @@ segments:
       - [0x7E300, .rodata, src/seg2/ui_commands]
       - [0x7E55C, rodatabin, pad/seg2_800B60BC]
       - [0x7E560, .rodata, src/seg2/headline_list]
+      - [0x7E5CC, rodatabin, pad/seg2_800B612C]
       - [0x7E5D0, .rodata, src/seg2/headline_db]
       - [0x7E630, .rodata, src/seg2/round_hud]
       - [0x7E9D0, .rodata, src/seg2/ui_manager]

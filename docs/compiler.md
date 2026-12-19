@@ -1431,3 +1431,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Pointers one step behind at a loop's top (`addiu $a1, -1` before it; `addiu $a1, 2; lbu -1($a1); lbu 0($a1)`, the counter stepped there too): the
   steps stand first in the body and the uses read backwards (`src += 2; a = src[-2]; b = src[-1]; ...; dst[-1] = x;`,
   `downsampleRows8__10GolImgFilePUcN21`).
+- Case bodies whose `return 1` and `return 0` the ROM reaches through the shared ones at the end (`beq $a0, $v1, end; addiu $v0, $zero, 1; j end; addu $v0,
+  $zero, $zero`): nested `if`s with one `return 1;` and a single `return 0;` after them; an `else`, or `return 0;` first, folds into a set
+  (`testCondition__12HeadlineListUc`, cases 2 and 11).
+- `difficultyOf(s) == 1 || difficultyOf(s) == 2` (an inline getter called twice) is the ROM's chain of two compares building a flag in a far
+  register; with a local, a helper for the whole test, or the field itself other registers or a range test (same function, case 10).
+- A 1 kept in a saved register for one store in a loop's `if` while the same store outside the loop loads it anew: an inline setter's argument
+  (`entries[i].setUsed(1)`, `pick__12HeadlineListl`). A test of a parameter set before the loop after the counter's zero (`addu $s0, $zero; addiu; sltiu
+  $s5`) stands in the loop in the source (`if (kind == 0x105 || kind == 0x106)`).

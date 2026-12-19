@@ -25,6 +25,9 @@
   weighted references over 123 instructions, the entry 8 over 60; the ROM needs index > item > entry. Inline helpers
   for the "-ON"/"-OFF" texts give the same code and move it closer (64/127); `do { } while (0)` around the item's and the
   index's first use gives the order but lets `gCheatTable`'s address stay in a register.
+  Pass 17 (170 wordings): the priorities are index 12/29 = 0.414, entry 24/60 = 0.400, item 45/123 = 0.366, so either the entry lives
+  13 instructions longer (and the item with it), or the item and the index each have one more reference in the loop. No order of
+  `i`, the entry and its tests changes the counts; a helper that takes `buf` makes its address a saved register and spills `this`.
 - Versions: identical.
 
 ## Functions (ROM order)

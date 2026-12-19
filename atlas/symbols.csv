@@ -4321,6 +4321,7 @@ D_800B60BC,rodata,,800B60BC,800B617C,,pad/seg2_800B60BC,,auto,linker padding aft
 jtbl_800B60C0,rodata,,800B60C0,800B6180,,src/seg2/headline_list,,auto,
 jtbl_800B60E0,rodata,,800B60E0,800B61A0,,src/seg2/headline_list,,auto,
 jtbl_800B6110,rodata,,800B6110,800B61D0,,src/seg2/headline_list,,auto,
+D_800B612C,rodata,,800B612C,800B61EC,,pad/seg2_800B612C,,auto,linker padding after headline_list's .rodata
 D_800B6130,rodata,,800B6130,800B61F0,,src/seg2/headline_db,,auto,object start before the first referenced label
 D_800B6138,rodata,,800B6138,800B61F8,,src/seg2/headline_db,literal,auto,
 D_800B613C,rodata,,800B613C,800B61FC,,src/seg2/headline_db,literal,auto,

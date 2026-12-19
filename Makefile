@@ -118,6 +118,7 @@ O3_SRCS := \
     src/seg2/game_settings.cpp \
     src/seg2/gol_bsp_model_entity.cpp \
     src/seg2/headline_db.cpp \
+    src/seg2/headline_list.cpp \
     src/seg2/homing_motion.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
