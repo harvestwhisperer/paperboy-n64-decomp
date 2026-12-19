@@ -2,49 +2,100 @@
 #include "types/audio.h"
 #include "src/main/mus_sound_voice.h"
 
-INCLUDE_RODATA("src/main/mus_sound_voice", _vt.13MusSoundVoice);
 
-MusSoundBank* MusSoundVoice::getBank() {
+MusSoundVoice* MusSoundVoice::getNext() {
+    return this->next;
+}
+
+void MusSoundVoice::setNext(MusSoundVoice* next) {
+    this->next = next;
+}
+
+void MusSoundVoice::setOwner(MusSoundBank* bank) {
+    this->bank = bank;
+}
+
+s32 MusSoundVoice::isInUse() {
+    return this->flags & 1;
+}
+
+MusSoundBank* MusSoundVoice::getOwner() {
     return this->bank;
 }
 
-// Restarts a looping sound (after a pause).
-void MusSoundVoice::resume() {
-    if (this->flags & 4) {
-        this->start(1);
-    }
+MusSoundVoice::MusSoundVoice() {
+    this->volume = 0x80;
+    this->pan = 0x80;
+    this->bank = NULL;
+    this->next = NULL;
+    this->flags = 0;
+    this->freqOffset = 0.0f;
+    this->priority = -1;
+    this->effect = 0;
+    this->handle = 0;
 }
 
-// Pauses: stops a one-shot sound; stops a looping one and marks it paused.
-void MusSoundVoice::pause() {
-    if (!(this->flags & 4)) {
+MusSoundVoice::~MusSoundVoice() {
+    this->release();
+}
+
+void MusSoundVoice::init(s32 effect) {
+    this->flags = 1;
+    this->volume = 0x80;
+    this->pan = 0x80;
+    this->effect = effect;
+    this->freqOffset = 0.0f;
+    this->priority = -1;
+}
+
+// Releases the voice: stops it and clears every flag.
+void MusSoundVoice::release() {
+    if (this->flags & 1) {
         this->stop();
-    } else {
-        MusHandleStop(this->handle, 0);
-        this->flags |= 8;
+        this->flags = 0;
     }
 }
 
-// Clears the playing flags once libmus has finished the effect.
-void MusSoundVoice::poll() {
-    if ((this->flags & 2) && MusHandleAsk(this->handle) <= 0) {
+void MusSoundVoice::start(s32 loop) {
+    s32 flags;
+    if ((this->flags & 0xA) != 2) {
+        MusFxBankSetSingle(this->bank->fxBank);
+        MusPtrBankSetSingle(this->bank->ptrBank);
+        s32 effect = this->effect;
+        DEBUG_ASSERT(effect >= 0);
+        this->handle = MusStartEffect2(effect, this->volume, this->pan, 0, this->priority);
+        MusHandleSetFreqOffset(this->handle, this->freqOffset);
+        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->unkC));
+        MusHandleSetPan(this->handle, this->pan);
+        flags = this->flags & ~8;
+        this->flags = flags | 2;
+        if (loop) {
+            this->flags = flags | 6;
+        }
+    }
+}
+
+void MusSoundVoice::stop() {
+    if (this->flags & 2) {
         MusHandleStop(this->handle, 0);
         this->flags &= ~6;
     }
 }
 
-void MusSoundVoice::setPriority(s32 priority) {
-    this->priority = priority;
+s32 MusSoundVoice::isPlaying() {
+    return this->flags & 2;
 }
 
-void MusSoundVoice::setPitch(f32 pitch) {
-    u32 i = (s32)(pitch * 1024.0f);
-    if (i >= 0x800) {
-        i = 0x7FF;
+void MusSoundVoice::setVolume(f32 volume) {
+    this->volume = (s32)(volume * 128.0f);
+    if (this->volume < 0) {
+        this->volume = 0;
     }
-    this->freqOffset = gSemitoneTable[i];
+    if (this->volume > 0x100) {
+        this->volume = 0x100;
+    }
     if (this->flags & 2) {
-        MusHandleSetFreqOffset(this->handle, this->freqOffset);
+        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->unkC));
     }
 }
 
@@ -62,101 +113,223 @@ void MusSoundVoice::setPan(f32 pan) {
     MusHandleSetPan(this->handle, this->pan);
 }
 
-void MusSoundVoice::setVolume(f32 volume) {
-    this->volume = (s32)(volume * 128.0f);
-    if (this->volume < 0) {
-        this->volume = 0;
+void MusSoundVoice::setPitch(f32 pitch) {
+    u32 i = (s32)(pitch * 1024.0f);
+    if (i >= 0x800) {
+        i = 0x7FF;
     }
-    if (this->volume > 0x100) {
-        this->volume = 0x100;
-    }
+    this->freqOffset = gSemitoneTable[i];
     if (this->flags & 2) {
-        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->unkC));
+        MusHandleSetFreqOffset(this->handle, this->freqOffset);
     }
 }
 
-s32 MusSoundVoice::isPlaying() {
-    return this->flags & 2;
+void MusSoundVoice::setPriority(s32 priority) {
+    this->priority = priority;
 }
 
-void MusSoundVoice::stop() {
-    if (this->flags & 2) {
+// Clears the playing flags once libmus has finished the effect.
+void MusSoundVoice::poll() {
+    if ((this->flags & 2) && MusHandleAsk(this->handle) <= 0) {
         MusHandleStop(this->handle, 0);
         this->flags &= ~6;
     }
 }
 
-#ifdef NON_MATCHING
-void MusSoundVoice::start(s32 loop) {  // differs: the stack argument is stored before the effect number is loaded into $a0
-    s32 flags;
-    if ((this->flags & 0xA) != 2) {
-        MusFxBankSetSingle(this->bank->fxBank);
-        MusPtrBankSetSingle(this->bank->ptrBank);
-        s32 effect = this->effect;
-        this->handle = MusStartEffect2(effect, this->volume, this->pan, 0, this->priority);
-        MusHandleSetFreqOffset(this->handle, this->freqOffset);
-        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->unkC));
-        MusHandleSetPan(this->handle, this->pan);
-        flags = this->flags & ~8;
-        this->flags = flags | 2;
-        if (loop) {
-            this->flags = flags | 6;
-        }
-    }
-}
-#else
-INCLUDE_ASM("src/main/mus_sound_voice", start__13MusSoundVoicel);
-#endif
-
-// Releases the voice: stops it and clears every flag.
-void MusSoundVoice::release() {
-    if (this->flags & 1) {
+// Pauses: stops a one-shot sound; stops a looping one and marks it paused.
+void MusSoundVoice::pause() {
+    if (!(this->flags & 4)) {
         this->stop();
-        this->flags = 0;
+    } else {
+        MusHandleStop(this->handle, 0);
+        this->flags |= 8;
     }
 }
 
-void MusSoundVoice::init(s32 effect) {
-    this->flags = 1;
-    this->volume = 0x80;
-    this->pan = 0x80;
-    this->effect = effect;
-    this->freqOffset = 0.0f;
-    this->priority = -1;
+// Restarts a looping sound (after a pause).
+void MusSoundVoice::resume() {
+    if (this->flags & 4) {
+        this->start(1);
+    }
 }
 
-MusSoundVoice::~MusSoundVoice() {
-    this->release();
-}
-
-MusSoundVoice::MusSoundVoice() {
-    this->volume = 0x80;
-    this->pan = 0x80;
-    this->bank = NULL;
-    this->next = NULL;
-    this->flags = 0;
-    this->freqOffset = 0.0f;
-    this->priority = -1;
-    this->effect = 0;
-    this->handle = 0;
-}
-
-MusSoundBank* MusSoundVoice::getOwner() {
+MusSoundBank* MusSoundVoice::getBank() {
     return this->bank;
 }
 
-s32 MusSoundVoice::isInUse() {
-    return this->flags & 1;
-}
+// Each step of 1/512 fills two entries.
+#define PAIR(x) x, x
 
-void MusSoundVoice::setOwner(MusSoundBank* bank) {
-    this->bank = bank;
-}
-
-void MusSoundVoice::setNext(MusSoundVoice* next) {
-    this->next = next;
-}
-
-MusSoundVoice* MusSoundVoice::getNext() {
-    return this->next;
-}
+f32 gSemitoneTable[2048] = {
+    PAIR(-108.0f), PAIR(-108.0f), PAIR(-96.0f), PAIR(-88.980453f), PAIR(-84.0f), PAIR(-80.136864f),
+    PAIR(-76.980453f), PAIR(-74.311745f), PAIR(-72.0f), PAIR(-69.960899f), PAIR(-68.136864f), PAIR(-66.486824f),
+    PAIR(-64.980453f), PAIR(-63.594723f), PAIR(-62.311741f), PAIR(-61.117313f), PAIR(-60.0f), PAIR(-58.950447f),
+    PAIR(-57.960899f), PAIR(-57.024872f), PAIR(-56.136864f), PAIR(-55.292191f), PAIR(-54.48682f), PAIR(-53.717258f),
+    PAIR(-52.98045f), PAIR(-52.273727f), PAIR(-51.594723f), PAIR(-50.941349f), PAIR(-50.311741f), PAIR(-49.704227f),
+    PAIR(-49.117313f), PAIR(-48.549644f), PAIR(-48.0f), PAIR(-47.46727f), PAIR(-46.950447f), PAIR(-46.448605f),
+    PAIR(-45.960899f), PAIR(-45.486561f), PAIR(-45.024872f), PAIR(-44.575172f), PAIR(-44.136864f), PAIR(-43.709377f),
+    PAIR(-43.292191f), PAIR(-42.884823f), PAIR(-42.48682f), PAIR(-42.097763f), PAIR(-41.717258f), PAIR(-41.344933f),
+    PAIR(-40.98045f), PAIR(-40.623482f), PAIR(-40.273727f), PAIR(-39.930897f), PAIR(-39.594723f), PAIR(-39.264954f),
+    PAIR(-38.941349f), PAIR(-38.623684f), PAIR(-38.311741f), PAIR(-38.005322f), PAIR(-37.704227f), PAIR(-37.408283f),
+    PAIR(-37.117313f), PAIR(-36.831154f), PAIR(-36.549644f), PAIR(-36.27264f), PAIR(-36.0f), PAIR(-35.731586f),
+    PAIR(-35.46727f), PAIR(-35.206928f), PAIR(-34.950447f), PAIR(-34.697708f), PAIR(-34.448605f), PAIR(-34.203033f),
+    PAIR(-33.960899f), PAIR(-33.722103f), PAIR(-33.486561f), PAIR(-33.254177f), PAIR(-33.024872f), PAIR(-32.798561f),
+    PAIR(-32.575172f), PAIR(-32.35463f), PAIR(-32.136864f), PAIR(-31.921801f), PAIR(-31.709375f), PAIR(-31.499527f),
+    PAIR(-31.292191f), PAIR(-31.087309f), PAIR(-30.884823f), PAIR(-30.684677f), PAIR(-30.48682f), PAIR(-30.291199f),
+    PAIR(-30.097763f), PAIR(-29.906464f), PAIR(-29.717257f), PAIR(-29.530094f), PAIR(-29.344934f), PAIR(-29.161734f),
+    PAIR(-28.98045f), PAIR(-28.801046f), PAIR(-28.623482f), PAIR(-28.447721f), PAIR(-28.273726f), PAIR(-28.101461f),
+    PAIR(-27.930897f), PAIR(-27.761993f), PAIR(-27.594723f), PAIR(-27.429054f), PAIR(-27.264956f), PAIR(-27.102396f),
+    PAIR(-26.941351f), PAIR(-26.781788f), PAIR(-26.623684f), PAIR(-26.46701f), PAIR(-26.311741f), PAIR(-26.157852f),
+    PAIR(-26.00532f), PAIR(-25.854118f), PAIR(-25.704227f), PAIR(-25.555622f), PAIR(-25.408283f), PAIR(-25.262186f),
+    PAIR(-25.117313f), PAIR(-24.97364f), PAIR(-24.831152f), PAIR(-24.689825f), PAIR(-24.549644f), PAIR(-24.410589f),
+    PAIR(-24.27264f), PAIR(-24.135784f), PAIR(-24.0f), PAIR(-23.865273f), PAIR(-23.731586f), PAIR(-23.598925f),
+    PAIR(-23.467272f), PAIR(-23.336611f), PAIR(-23.20693f), PAIR(-23.078213f), PAIR(-22.950445f), PAIR(-22.823614f),
+    PAIR(-22.697706f), PAIR(-22.572706f), PAIR(-22.448605f), PAIR(-22.325384f), PAIR(-22.203035f), PAIR(-22.081545f),
+    PAIR(-21.960899f), PAIR(-21.841091f), PAIR(-21.722105f), PAIR(-21.603931f), PAIR(-21.486561f), PAIR(-21.369978f),
+    PAIR(-21.254175f), PAIR(-21.139143f), PAIR(-21.02487f), PAIR(-20.911346f), PAIR(-20.798561f), PAIR(-20.686506f),
+    PAIR(-20.575172f), PAIR(-20.464552f), PAIR(-20.354631f), PAIR(-20.245405f), PAIR(-20.136864f), PAIR(-20.028997f),
+    PAIR(-19.921801f), PAIR(-19.815262f), PAIR(-19.709375f), PAIR(-19.604134f), PAIR(-19.499527f), PAIR(-19.395548f),
+    PAIR(-19.292191f), PAIR(-19.189447f), PAIR(-19.087309f), PAIR(-18.985769f), PAIR(-18.884823f), PAIR(-18.78446f),
+    PAIR(-18.684677f), PAIR(-18.585466f), PAIR(-18.48682f), PAIR(-18.388733f), PAIR(-18.291199f), PAIR(-18.19421f),
+    PAIR(-18.097763f), PAIR(-18.001848f), PAIR(-17.906464f), PAIR(-17.811602f), PAIR(-17.717257f), PAIR(-17.623423f),
+    PAIR(-17.530094f), PAIR(-17.437265f), PAIR(-17.344934f), PAIR(-17.253092f), PAIR(-17.161734f), PAIR(-17.070854f),
+    PAIR(-16.98045f), PAIR(-16.890516f), PAIR(-16.801046f), PAIR(-16.712036f), PAIR(-16.623482f), PAIR(-16.535378f),
+    PAIR(-16.447721f), PAIR(-16.360504f), PAIR(-16.273726f), PAIR(-16.18738f), PAIR(-16.101461f), PAIR(-16.015968f),
+    PAIR(-15.930896f), PAIR(-15.846239f), PAIR(-15.761994f), PAIR(-15.678157f), PAIR(-15.594723f), PAIR(-15.51169f),
+    PAIR(-15.429054f), PAIR(-15.34681f), PAIR(-15.264955f), PAIR(-15.183485f), PAIR(-15.102396f), PAIR(-15.021686f),
+    PAIR(-14.94135f), PAIR(-14.861385f), PAIR(-14.781788f), PAIR(-14.702555f), PAIR(-14.623683f), PAIR(-14.545169f),
+    PAIR(-14.46701f), PAIR(-14.389201f), PAIR(-14.311741f), PAIR(-14.234626f), PAIR(-14.157852f), PAIR(-14.081418f),
+    PAIR(-14.00532f), PAIR(-13.929555f), PAIR(-13.854119f), PAIR(-13.779012f), PAIR(-13.704228f), PAIR(-13.629766f),
+    PAIR(-13.555623f), PAIR(-13.481797f), PAIR(-13.408283f), PAIR(-13.335081f), PAIR(-13.262187f), PAIR(-13.189598f),
+    PAIR(-13.117313f), PAIR(-13.045328f), PAIR(-12.973641f), PAIR(-12.90225f), PAIR(-12.831152f), PAIR(-12.760345f),
+    PAIR(-12.689826f), PAIR(-12.619593f), PAIR(-12.549644f), PAIR(-12.479977f), PAIR(-12.410589f), PAIR(-12.341477f),
+    PAIR(-12.272641f), PAIR(-12.204077f), PAIR(-12.135784f), PAIR(-12.067759f), PAIR(-12.0f), PAIR(-11.932505f),
+    PAIR(-11.865273f), PAIR(-11.798301f), PAIR(-11.731586f), PAIR(-11.665128f), PAIR(-11.598924f), PAIR(-11.532972f),
+    PAIR(-11.467271f), PAIR(-11.401817f), PAIR(-11.336611f), PAIR(-11.271649f), PAIR(-11.20693f), PAIR(-11.142452f),
+    PAIR(-11.078213f), PAIR(-11.014212f), PAIR(-10.950446f), PAIR(-10.886914f), PAIR(-10.823615f), PAIR(-10.760546f),
+    PAIR(-10.697707f), PAIR(-10.635094f), PAIR(-10.572707f), PAIR(-10.510544f), PAIR(-10.448604f), PAIR(-10.386884f),
+    PAIR(-10.325384f), PAIR(-10.264101f), PAIR(-10.203035f), PAIR(-10.142183f), PAIR(-10.081544f), PAIR(-10.021117f),
+    PAIR(-9.9609f), PAIR(-9.900892f), PAIR(-9.841091f), PAIR(-9.781496f), PAIR(-9.722105f), PAIR(-9.662918f),
+    PAIR(-9.603932f), PAIR(-9.545146f), PAIR(-9.48656f), PAIR(-9.428171f), PAIR(-9.369978f), PAIR(-9.31198f),
+    PAIR(-9.254176f), PAIR(-9.196564f), PAIR(-9.139143f), PAIR(-9.081912f), PAIR(-9.02487f), PAIR(-8.968015f),
+    PAIR(-8.911346f), PAIR(-8.854862f), PAIR(-8.798562f), PAIR(-8.742444f), PAIR(-8.686507f), PAIR(-8.630751f),
+    PAIR(-8.575173f), PAIR(-8.519774f), PAIR(-8.464551f), PAIR(-8.409504f), PAIR(-8.354631f), PAIR(-8.299932f),
+    PAIR(-8.245405f), PAIR(-8.191049f), PAIR(-8.136863f), PAIR(-8.082846f), PAIR(-8.028997f), PAIR(-7.975316f),
+    PAIR(-7.9218f), PAIR(-7.868449f), PAIR(-7.815262f), PAIR(-7.762238f), PAIR(-7.709376f), PAIR(-7.656675f),
+    PAIR(-7.604133f), PAIR(-7.551751f), PAIR(-7.499527f), PAIR(-7.44746f), PAIR(-7.395548f), PAIR(-7.343793f),
+    PAIR(-7.292191f), PAIR(-7.240743f), PAIR(-7.189447f), PAIR(-7.138302f), PAIR(-7.087309f), PAIR(-7.036465f),
+    PAIR(-6.98577f), PAIR(-6.935223f), PAIR(-6.884823f), PAIR(-6.834569f), PAIR(-6.784461f), PAIR(-6.734498f),
+    PAIR(-6.684678f), PAIR(-6.635001f), PAIR(-6.585467f), PAIR(-6.536073f), PAIR(-6.486821f), PAIR(-6.437708f),
+    PAIR(-6.388733f), PAIR(-6.339897f), PAIR(-6.291199f), PAIR(-6.242637f), PAIR(-6.194211f), PAIR(-6.14592f),
+    PAIR(-6.097763f), PAIR(-6.04974f), PAIR(-6.001849f), PAIR(-5.954091f), PAIR(-5.906464f), PAIR(-5.858968f),
+    PAIR(-5.811602f), PAIR(-5.764365f), PAIR(-5.717257f), PAIR(-5.670276f), PAIR(-5.623422f), PAIR(-5.576695f),
+    PAIR(-5.530094f), PAIR(-5.483618f), PAIR(-5.437266f), PAIR(-5.391039f), PAIR(-5.344934f), PAIR(-5.298951f),
+    PAIR(-5.253091f), PAIR(-5.207352f), PAIR(-5.161733f), PAIR(-5.116234f), PAIR(-5.070854f), PAIR(-5.025593f),
+    PAIR(-4.98045f), PAIR(-4.935424f), PAIR(-4.890516f), PAIR(-4.845723f), PAIR(-4.801046f), PAIR(-4.756484f),
+    PAIR(-4.712036f), PAIR(-4.667702f), PAIR(-4.623482f), PAIR(-4.579374f), PAIR(-4.535378f), PAIR(-4.491494f),
+    PAIR(-4.447721f), PAIR(-4.404058f), PAIR(-4.360505f), PAIR(-4.317061f), PAIR(-4.273726f), PAIR(-4.230499f),
+    PAIR(-4.18738f), PAIR(-4.144368f), PAIR(-4.101462f), PAIR(-4.058663f), PAIR(-4.015969f), PAIR(-3.97338f),
+    PAIR(-3.930896f), PAIR(-3.888516f), PAIR(-3.846239f), PAIR(-3.804065f), PAIR(-3.761994f), PAIR(-3.720024f),
+    PAIR(-3.678157f), PAIR(-3.63639f), PAIR(-3.594723f), PAIR(-3.553157f), PAIR(-3.51169f), PAIR(-3.470323f),
+    PAIR(-3.429054f), PAIR(-3.387883f), PAIR(-3.34681f), PAIR(-3.305834f), PAIR(-3.264955f), PAIR(-3.224172f),
+    PAIR(-3.183485f), PAIR(-3.142893f), PAIR(-3.102396f), PAIR(-3.061994f), PAIR(-3.021686f), PAIR(-2.981471f),
+    PAIR(-2.94135f), PAIR(-2.901321f), PAIR(-2.861385f), PAIR(-2.821541f), PAIR(-2.781788f), PAIR(-2.742126f),
+    PAIR(-2.702555f), PAIR(-2.663074f), PAIR(-2.623683f), PAIR(-2.584382f), PAIR(-2.545169f), PAIR(-2.506045f),
+    PAIR(-2.46701f), PAIR(-2.428062f), PAIR(-2.389201f), PAIR(-2.350428f), PAIR(-2.311741f), PAIR(-2.27314f),
+    PAIR(-2.234626f), PAIR(-2.196197f), PAIR(-2.157852f), PAIR(-2.119593f), PAIR(-2.081418f), PAIR(-2.043327f),
+    PAIR(-2.00532f), PAIR(-1.967396f), PAIR(-1.929555f), PAIR(-1.891796f), PAIR(-1.854119f), PAIR(-1.816525f),
+    PAIR(-1.779012f), PAIR(-1.741579f), PAIR(-1.704228f), PAIR(-1.666957f), PAIR(-1.629766f), PAIR(-1.592655f),
+    PAIR(-1.555623f), PAIR(-1.518671f), PAIR(-1.481797f), PAIR(-1.445001f), PAIR(-1.408283f), PAIR(-1.371644f),
+    PAIR(-1.335081f), PAIR(-1.298596f), PAIR(-1.262187f), PAIR(-1.225855f), PAIR(-1.189598f), PAIR(-1.153418f),
+    PAIR(-1.117313f), PAIR(-1.081283f), PAIR(-1.045328f), PAIR(-1.009447f), PAIR(-0.973641f), PAIR(-0.937909f),
+    PAIR(-0.90225f), PAIR(-0.866664f), PAIR(-0.831152f), PAIR(-0.795712f), PAIR(-0.760345f), PAIR(-0.725049f),
+    PAIR(-0.689826f), PAIR(-0.654674f), PAIR(-0.619593f), PAIR(-0.584583f), PAIR(-0.549644f), PAIR(-0.514776f),
+    PAIR(-0.479977f), PAIR(-0.445248f), PAIR(-0.410589f), PAIR(-0.375998f), PAIR(-0.341477f), PAIR(-0.307025f),
+    PAIR(-0.272641f), PAIR(-0.238325f), PAIR(-0.204077f), PAIR(-0.169897f), PAIR(-0.135784f), PAIR(-0.101738f),
+    PAIR(-0.067759f), PAIR(-0.033846f), PAIR(0.0f), PAIR(0.03378f), PAIR(0.067495f), PAIR(0.101143f),
+    PAIR(0.134727f), PAIR(0.168246f), PAIR(0.201699f), PAIR(0.235089f), PAIR(0.268414f), PAIR(0.301675f),
+    PAIR(0.334872f), PAIR(0.368006f), PAIR(0.401076f), PAIR(0.434083f), PAIR(0.467028f), PAIR(0.49991f),
+    PAIR(0.532729f), PAIR(0.565487f), PAIR(0.598183f), PAIR(0.630817f), PAIR(0.663389f), PAIR(0.695901f),
+    PAIR(0.728351f), PAIR(0.760741f), PAIR(0.79307f), PAIR(0.825339f), PAIR(0.857548f), PAIR(0.889698f),
+    PAIR(0.921787f), PAIR(0.953817f), PAIR(0.985788f), PAIR(1.017701f), PAIR(1.049554f), PAIR(1.081349f),
+    PAIR(1.113086f), PAIR(1.144764f), PAIR(1.176385f), PAIR(1.207948f), PAIR(1.239454f), PAIR(1.270902f),
+    PAIR(1.302293f), PAIR(1.333628f), PAIR(1.364906f), PAIR(1.396128f), PAIR(1.427293f), PAIR(1.458402f),
+    PAIR(1.489456f), PAIR(1.520454f), PAIR(1.551396f), PAIR(1.582284f), PAIR(1.613116f), PAIR(1.643893f),
+    PAIR(1.674616f), PAIR(1.705285f), PAIR(1.735899f), PAIR(1.766459f), PAIR(1.796965f), PAIR(1.827418f),
+    PAIR(1.857817f), PAIR(1.888163f), PAIR(1.918456f), PAIR(1.948696f), PAIR(1.978883f), PAIR(2.009018f),
+    PAIR(2.0391f), PAIR(2.06913f), PAIR(2.099108f), PAIR(2.129034f), PAIR(2.158909f), PAIR(2.188732f),
+    PAIR(2.218504f), PAIR(2.248225f), PAIR(2.277895f), PAIR(2.307514f), PAIR(2.337082f), PAIR(2.3666f),
+    PAIR(2.396068f), PAIR(2.425486f), PAIR(2.454854f), PAIR(2.484172f), PAIR(2.51344f), PAIR(2.54266f),
+    PAIR(2.571829f), PAIR(2.60095f), PAIR(2.630022f), PAIR(2.659045f), PAIR(2.68802f), PAIR(2.716946f),
+    PAIR(2.745824f), PAIR(2.774654f), PAIR(2.803436f), PAIR(2.83217f), PAIR(2.860857f), PAIR(2.889496f),
+    PAIR(2.918088f), PAIR(2.946632f), PAIR(2.97513f), PAIR(3.003581f), PAIR(3.031985f), PAIR(3.060343f),
+    PAIR(3.088654f), PAIR(3.116919f), PAIR(3.145138f), PAIR(3.173311f), PAIR(3.201438f), PAIR(3.22952f),
+    PAIR(3.257556f), PAIR(3.285547f), PAIR(3.313493f), PAIR(3.341393f), PAIR(3.369249f), PAIR(3.39706f),
+    PAIR(3.424827f), PAIR(3.452549f), PAIR(3.480226f), PAIR(3.50786f), PAIR(3.535449f), PAIR(3.562994f),
+    PAIR(3.590496f), PAIR(3.617954f), PAIR(3.645369f), PAIR(3.67274f), PAIR(3.700068f), PAIR(3.727353f),
+    PAIR(3.754595f), PAIR(3.781795f), PAIR(3.808951f), PAIR(3.836065f), PAIR(3.863137f), PAIR(3.890167f),
+    PAIR(3.917154f), PAIR(3.944099f), PAIR(3.971003f), PAIR(3.997864f), PAIR(4.024684f), PAIR(4.051463f),
+    PAIR(4.0782f), PAIR(4.104896f), PAIR(4.131551f), PAIR(4.158165f), PAIR(4.184738f), PAIR(4.21127f),
+    PAIR(4.237762f), PAIR(4.264213f), PAIR(4.290624f), PAIR(4.316995f), PAIR(4.343325f), PAIR(4.369616f),
+    PAIR(4.395867f), PAIR(4.422078f), PAIR(4.448249f), PAIR(4.474381f), PAIR(4.500473f), PAIR(4.526526f),
+    PAIR(4.55254f), PAIR(4.578515f), PAIR(4.604452f), PAIR(4.630349f), PAIR(4.656207f), PAIR(4.682027f),
+    PAIR(4.707809f), PAIR(4.733552f), PAIR(4.759257f), PAIR(4.784924f), PAIR(4.810553f), PAIR(4.836144f),
+    PAIR(4.861698f), PAIR(4.887213f), PAIR(4.912691f), PAIR(4.938132f), PAIR(4.963535f), PAIR(4.988901f),
+    PAIR(5.01423f), PAIR(5.039522f), PAIR(5.064777f), PAIR(5.089995f), PAIR(5.115177f), PAIR(5.140322f),
+    PAIR(5.165431f), PAIR(5.190503f), PAIR(5.215539f), PAIR(5.240539f), PAIR(5.265502f), PAIR(5.29043f),
+    PAIR(5.315322f), PAIR(5.340178f), PAIR(5.364999f), PAIR(5.389784f), PAIR(5.414533f), PAIR(5.439248f),
+    PAIR(5.463927f), PAIR(5.488571f), PAIR(5.513179f), PAIR(5.537753f), PAIR(5.562292f), PAIR(5.586797f),
+    PAIR(5.611267f), PAIR(5.635702f), PAIR(5.660103f), PAIR(5.684469f), PAIR(5.708801f), PAIR(5.733099f),
+    PAIR(5.757363f), PAIR(5.781593f), PAIR(5.805789f), PAIR(5.829952f), PAIR(5.85408f), PAIR(5.878176f),
+    PAIR(5.902237f), PAIR(5.926265f), PAIR(5.95026f), PAIR(5.974222f), PAIR(5.998151f), PAIR(6.022046f),
+    PAIR(6.045909f), PAIR(6.069739f), PAIR(6.093536f), PAIR(6.1173f), PAIR(6.141032f), PAIR(6.164731f),
+    PAIR(6.188398f), PAIR(6.212033f), PAIR(6.235635f), PAIR(6.259205f), PAIR(6.282743f), PAIR(6.30625f),
+    PAIR(6.329724f), PAIR(6.353167f), PAIR(6.376578f), PAIR(6.399957f), PAIR(6.423305f), PAIR(6.446621f),
+    PAIR(6.469906f), PAIR(6.493159f), PAIR(6.516382f), PAIR(6.539573f), PAIR(6.562734f), PAIR(6.585863f),
+    PAIR(6.608961f), PAIR(6.632029f), PAIR(6.655066f), PAIR(6.678073f), PAIR(6.701049f), PAIR(6.723994f),
+    PAIR(6.746909f), PAIR(6.769794f), PAIR(6.792648f), PAIR(6.815473f), PAIR(6.838267f), PAIR(6.861032f),
+    PAIR(6.883766f), PAIR(6.906471f), PAIR(6.929146f), PAIR(6.951791f), PAIR(6.974407f), PAIR(6.996993f),
+    PAIR(7.01955f), PAIR(7.042077f), PAIR(7.064576f), PAIR(7.087045f), PAIR(7.109484f), PAIR(7.131895f),
+    PAIR(7.154277f), PAIR(7.17663f), PAIR(7.198954f), PAIR(7.221249f), PAIR(7.243516f), PAIR(7.265754f),
+    PAIR(7.287964f), PAIR(7.310145f), PAIR(7.332298f), PAIR(7.354422f), PAIR(7.376518f), PAIR(7.398586f),
+    PAIR(7.420626f), PAIR(7.442638f), PAIR(7.464622f), PAIR(7.486578f), PAIR(7.508506f), PAIR(7.530407f),
+    PAIR(7.552279f), PAIR(7.574125f), PAIR(7.595942f), PAIR(7.617733f), PAIR(7.639495f), PAIR(7.661231f),
+    PAIR(7.682939f), PAIR(7.70462f), PAIR(7.726274f), PAIR(7.747901f), PAIR(7.769501f), PAIR(7.791074f),
+    PAIR(7.81262f), PAIR(7.83414f), PAIR(7.855632f), PAIR(7.877098f), PAIR(7.898538f), PAIR(7.919951f),
+    PAIR(7.941337f), PAIR(7.962697f), PAIR(7.984031f), PAIR(8.005339f), PAIR(8.02662f), PAIR(8.047875f),
+    PAIR(8.069104f), PAIR(8.090307f), PAIR(8.111484f), PAIR(8.132636f), PAIR(8.153761f), PAIR(8.174861f),
+    PAIR(8.195935f), PAIR(8.216983f), PAIR(8.238006f), PAIR(8.259004f), PAIR(8.279976f), PAIR(8.300922f),
+    PAIR(8.321843f), PAIR(8.342739f), PAIR(8.36361f), PAIR(8.384456f), PAIR(8.405277f), PAIR(8.426072f),
+    PAIR(8.446843f), PAIR(8.467589f), PAIR(8.48831f), PAIR(8.509006f), PAIR(8.529677f), PAIR(8.550324f),
+    PAIR(8.570946f), PAIR(8.591544f), PAIR(8.612117f), PAIR(8.632666f), PAIR(8.65319f), PAIR(8.67369f),
+    PAIR(8.694166f), PAIR(8.714618f), PAIR(8.735045f), PAIR(8.755449f), PAIR(8.775828f), PAIR(8.796184f),
+    PAIR(8.816515f), PAIR(8.836823f), PAIR(8.857107f), PAIR(8.877367f), PAIR(8.897604f), PAIR(8.917817f),
+    PAIR(8.938006f), PAIR(8.958172f), PAIR(8.978314f), PAIR(8.998433f), PAIR(9.018529f), PAIR(9.038601f),
+    PAIR(9.05865f), PAIR(9.078676f), PAIR(9.098679f), PAIR(9.118658f), PAIR(9.138615f), PAIR(9.158548f),
+    PAIR(9.178459f), PAIR(9.198347f), PAIR(9.218212f), PAIR(9.238054f), PAIR(9.257874f), PAIR(9.27767f),
+    PAIR(9.297445f), PAIR(9.317196f), PAIR(9.336926f), PAIR(9.356632f), PAIR(9.376317f), PAIR(9.395979f),
+    PAIR(9.415618f), PAIR(9.435236f), PAIR(9.454831f), PAIR(9.474404f), PAIR(9.493955f), PAIR(9.513484f),
+    PAIR(9.53299f), PAIR(9.552475f), PAIR(9.571938f), PAIR(9.591379f), PAIR(9.610799f), PAIR(9.630196f),
+    PAIR(9.649572f), PAIR(9.668926f), PAIR(9.688259f), PAIR(9.70757f), PAIR(9.72686f), PAIR(9.746128f),
+    PAIR(9.765374f), PAIR(9.7846f), PAIR(9.803803f), PAIR(9.822986f), PAIR(9.842148f), PAIR(9.861288f),
+    PAIR(9.880407f), PAIR(9.899505f), PAIR(9.918582f), PAIR(9.937638f), PAIR(9.956673f), PAIR(9.975687f),
+    PAIR(9.99468f), PAIR(10.013653f), PAIR(10.032604f), PAIR(10.051535f), PAIR(10.070445f), PAIR(10.089335f),
+    PAIR(10.108204f), PAIR(10.127053f), PAIR(10.145881f), PAIR(10.164688f), PAIR(10.183475f), PAIR(10.202242f),
+    PAIR(10.220988f), PAIR(10.239715f), PAIR(10.258421f), PAIR(10.277106f), PAIR(10.295772f), PAIR(10.314417f),
+    PAIR(10.333043f), PAIR(10.351648f), PAIR(10.370234f), PAIR(10.388799f), PAIR(10.407345f), PAIR(10.425871f),
+    PAIR(10.444377f), PAIR(10.462863f), PAIR(10.481329f), PAIR(10.499776f), PAIR(10.518203f), PAIR(10.536611f),
+    PAIR(10.554999f), PAIR(10.573368f), PAIR(10.591717f), PAIR(10.610046f), PAIR(10.628356f), PAIR(10.646647f),
+    PAIR(10.664919f), PAIR(10.683171f), PAIR(10.701404f), PAIR(10.719618f), PAIR(10.737813f), PAIR(10.755989f),
+    PAIR(10.774145f), PAIR(10.792283f), PAIR(10.810402f), PAIR(10.828501f), PAIR(10.846582f), PAIR(10.864644f),
+    PAIR(10.882687f), PAIR(10.900711f), PAIR(10.918717f), PAIR(10.936704f), PAIR(10.954672f), PAIR(10.972622f),
+    PAIR(10.990553f), PAIR(11.008465f), PAIR(11.026359f), PAIR(11.044234f), PAIR(11.062091f), PAIR(11.07993f),
+    PAIR(11.09775f), PAIR(11.115552f), PAIR(11.133336f), PAIR(11.151101f), PAIR(11.168848f), PAIR(11.186577f),
+    PAIR(11.204288f), PAIR(11.221981f), PAIR(11.239655f), PAIR(11.257312f), PAIR(11.274951f), PAIR(11.292571f),
+    PAIR(11.310174f), PAIR(11.327759f), PAIR(11.345326f), PAIR(11.362875f), PAIR(11.380407f), PAIR(11.397921f),
+    PAIR(11.415417f), PAIR(11.432895f), PAIR(11.450356f), PAIR(11.467799f), PAIR(11.485224f), PAIR(11.502633f),
+    PAIR(11.520023f), PAIR(11.537396f), PAIR(11.554752f), PAIR(11.57209f), PAIR(11.589411f), PAIR(11.606715f),
+    PAIR(11.624002f), PAIR(11.641271f), PAIR(11.658523f), PAIR(11.675757f), PAIR(11.692975f), PAIR(11.710176f),
+    PAIR(11.727359f), PAIR(11.744526f), PAIR(11.761675f), PAIR(11.778807f), PAIR(11.795923f), PAIR(11.813022f),
+    PAIR(11.830103f), PAIR(11.847168f), PAIR(11.864216f), PAIR(11.881248f), PAIR(11.898262f), PAIR(11.91526f),
+    PAIR(11.932241f), PAIR(11.949206f), PAIR(11.966154f), PAIR(11.983085f),
+};

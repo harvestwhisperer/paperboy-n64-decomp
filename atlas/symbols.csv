@@ -187,16 +187,16 @@ D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,,auto,
 jtbl_800016B0,rodata,,800016B0,800016B0,,src/main/gol_img_file,,auto,
 _vt.10GolImgFile,rodata,,80001728,80001728,0x50,src/main/gol_img_file,,tentative,
 D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
-D_80001800,rodata,,80001800,80001800,,src/main/gol_animated_entity,,auto,
-D_80001804,rodata,,80001804,80001804,,src/main/gol_animated_entity,,auto,
-D_80001808,rodata,,80001808,80001808,,src/main/gol_animated_entity,,auto,
-D_8000180C,rodata,,8000180C,8000180C,,src/main/gol_animated_entity,,auto,
+D_80001800,rodata,,80001800,80001800,,src/main/gol_animated_entity,literal,auto,
+D_80001804,rodata,,80001804,80001804,,src/main/gol_animated_entity,literal,auto,
+D_80001808,rodata,,80001808,80001808,,src/main/gol_animated_entity,literal,auto,
+D_8000180C,rodata,,8000180C,8000180C,,src/main/gol_animated_entity,literal,auto,
 D_80001810,rodata,,80001810,80001810,,src/main/gol_animated_entity,literal,auto,1.0f (Unk_80001820::vfunc4)
 D_80001814,rodata,,80001814,80001814,,src/main/gol_animated_entity,literal,auto,-1.0f (Unk_80001820::vfunc4)
-D_80001818,rodata,,80001818,80001818,,src/main/gol_animated_entity,,auto,
+D_80001818,rodata,,80001818,80001818,,src/main/gol_animated_entity,literal,auto,
 _vt.17GolAnimatedEntity,rodata,,80001820,80001820,,src/main/gol_animated_entity,,tentative,
-D_800018E8,rodata,,800018E8,800018E8,,src/main/gol_animated_entity,,auto,
-D_800018EC,rodata,,800018EC,800018EC,,src/main/gol_animated_entity,,auto,
+D_800018E8,rodata,,800018E8,800018E8,,src/main/gol_animated_entity,literal,auto,
+D_800018EC,rodata,,800018EC,800018EC,,src/main/gol_animated_entity,literal,auto,
 D_800018F0,rodata,,800018F0,800018F0,,src/main/gol_animated_entity,literal,auto,-1.0f (func_8001FF48)
 D_800018F4,rodata,,800018F4,800018F4,,src/main/gol_animated_entity,literal,auto,1.0f (func_8001FFC8)
 D_800018F8,rodata,,800018F8,800018F8,,pad/main_800018F8,,auto,linker padding after tu_1F7F0's .rodata
@@ -461,27 +461,27 @@ D_80003C70,rodata,,80003C70,80003C70,,src/main/sound_system_base,literal,auto,
 D_80003C74,rodata,,80003C74,80003C74,,src/main/sound_system_base,literal,auto,
 D_80003C78,rodata,,80003C78,80003C78,,pad/main_80003C78,,auto,linker padding after tu_3D370's .rodata
 _vt.9MusicBank,rodata,,80003C80,80003C80,,src/main/music_bank,,tentative,
-D_80003CC0,rodata,,80003CC0,80003CC0,,src/main/sound_source,,auto,
-D_80003CC4,rodata,,80003CC4,80003CC4,,src/main/sound_source,,auto,
-D_80003CC8,rodata,,80003CC8,80003CC8,,src/main/sound_source,,auto,
-D_80003CCC,rodata,,80003CCC,80003CCC,,src/main/sound_source,,auto,
-D_80003CD0,rodata,,80003CD0,80003CD0,,src/main/sound_source,,auto,
-D_80003CD4,rodata,,80003CD4,80003CD4,,src/main/sound_source,,auto,
-D_80003CD8,rodata,,80003CD8,80003CD8,,src/main/sound_source,,auto,
-D_80003CDC,rodata,,80003CDC,80003CDC,,src/main/sound_source,,auto,
-D_80003CE0,rodata,,80003CE0,80003CE0,,src/main/sound_source,,auto,
+D_80003CC0,rodata,,80003CC0,80003CC0,,src/main/sound_source,literal,auto,
+D_80003CC4,rodata,,80003CC4,80003CC4,,src/main/sound_source,literal,auto,
+D_80003CC8,rodata,,80003CC8,80003CC8,,src/main/sound_source,literal,auto,
+D_80003CCC,rodata,,80003CCC,80003CCC,,src/main/sound_source,literal,auto,
+D_80003CD0,rodata,,80003CD0,80003CD0,,src/main/sound_source,literal,auto,
+D_80003CD4,rodata,,80003CD4,80003CD4,,src/main/sound_source,literal,auto,
+D_80003CD8,rodata,,80003CD8,80003CD8,,src/main/sound_source,literal,auto,
+D_80003CDC,rodata,,80003CDC,80003CDC,,src/main/sound_source,literal,auto,
+D_80003CE0,rodata,,80003CE0,80003CE0,,src/main/sound_source,literal,auto,
 _vt.11SoundSource,rodata,,80003CE8,80003CE8,,src/main/sound_source,,tentative,
-D_80003D28,rodata,,80003D28,80003D28,,src/main/sound_source,,auto,
+D_80003D28,rodata,,80003D28,80003D28,,src/main/sound_source,literal,auto,
 D_80003D2C,rodata,,80003D2C,80003D2C,,src/main/sound_source,literal,auto,
 D_80003D30,rodata,,80003D30,80003D30,,src/main/sound_source,literal,auto,
 D_80003D34,rodata,,80003D34,80003D34,,src/main/sound_source,literal,auto,
 D_80003D38,rodata,,80003D38,80003D38,,pad/main_80003D38,,auto,linker padding after tu_3D640's .rodata
 _vt.14NullSoundVoice,rodata,,80003D40,80003D40,,src/main/null_sound_voice,,tentative,object start after linker junk (tools/sect_junk.py)
 D_80003D88,rodata,,80003D88,80003D88,,pad/main_80003D88,,auto,linker padding after tu_3DE00's .rodata
-D_80003D90,rodata,,80003D90,80003D90,,src/main/mus_audio_driver,,auto,
-D_80003D9C,rodata,,80003D9C,80003D9C,,src/main/mus_audio_driver,,auto,
-D_80003DA0,rodata,,80003DA0,80003DA0,,src/main/mus_audio_driver,,auto,
-D_80003DB0,rodata,,80003DB0,80003DB0,,src/main/mus_audio_driver,,auto,
+D_80003D90,rodata,,80003D90,80003D90,,src/main/mus_audio_driver,literal,auto,
+D_80003D9C,rodata,,80003D9C,80003D9C,,src/main/mus_audio_driver,literal,auto,
+D_80003DA0,rodata,,80003DA0,80003DA0,,src/main/mus_audio_driver,literal,auto,
+D_80003DB0,rodata,,80003DB0,80003DB0,,src/main/mus_audio_driver,static,auto,local copy of _vt.7GolFile (the compiler emits it in each TU that constructs one)
 _vt.14MusAudioDriver,rodata,,80003E38,80003E38,,src/main/mus_audio_driver,,tentative,
 D_80003EB0,rodata,,80003EB0,80003EB0,,src/main/mus_music_bank,literal,auto,string .mbk
 D_80003EB8,rodata,,80003EB8,80003EB8,,src/main/mus_music_bank,literal,auto,empty string
@@ -640,11 +640,12 @@ D_80005504,rodata,,80005504,80005504,,src/main/spb_reader,,auto,
 D_80005510,rodata,,80005510,80005510,,src/main/spb_reader,,auto,
 D_80005520,rodata,,80005520,80005520,,src/main/smb_reader,literal,auto,string SMB
 D_80005524,rodata,,80005524,80005524,,pad/main_80005524,,auto,linker padding after tu_4ECE0's .rodata
-D_80005530,rodata,,80005530,80005530,,src/main/srb_reader,,auto,
-D_80005534,rodata,,80005534,80005534,,src/main/srb_reader,,auto,
-D_80005544,rodata,,80005544,80005544,,src/main/srb_reader,,auto,
-D_80005550,rodata,,80005550,80005550,,src/main/srb_reader,,auto,
-D_80005558,rodata,,80005558,80005558,,src/main/srb_reader,,auto,
+D_80005530,rodata,,80005530,80005530,,src/main/srb_reader,literal,auto,
+D_80005534,rodata,,80005534,80005534,,src/main/srb_reader,literal,auto,
+D_80005544,rodata,,80005544,80005544,,src/main/srb_reader,literal,auto,
+D_80005550,rodata,,80005550,80005550,,src/main/srb_reader,literal,auto,
+D_80005558,rodata,,80005558,80005558,,src/main/srb_reader,literal,auto,
+D_80005564,rodata,,80005564,80005564,,pad/main_80005564,,auto,linker padding after srb_reader's .rodata
 D_80005570,rodata,,80005570,80005570,,lib/libmus/src/player,literal,auto,
 D_80005578,rodata,,80005578,80005578,,lib/libmus/src/player,literal,auto,
 D_80005580,rodata,,80005580,80005580,,lib/libmus/src/player,literal,auto,
@@ -1437,7 +1438,7 @@ getEndOffset__17GolAnimatedEntitylllP5Vec3f,func,,8001FA58,8001FA68,,src/main/go
 getRotationAt__17GolAnimatedEntityllllPf,func,,8001FAD4,8001FAE4,,src/main/gol_animated_entity,,tentative,
 getOffsetAt__17GolAnimatedEntityllllP5Vec3f,func,,8001FB54,8001FB64,,src/main/gol_animated_entity,,tentative,
 isFinished__17GolAnimatedEntity,func,,8001FBD4,8001FBE4,,src/main/gol_animated_entity,,tentative,
-testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,func,,8001FC50,8001FC60,,src/main/gol_animated_entity,,tentative,
+testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult,func,,8001FC50,8001FC60,,src/main/gol_animated_entity,,tentative,
 setAnimAt__17GolAnimatedEntityll,func,,8001FD7C,8001FD8C,,src/main/gol_animated_entity,,tentative,
 setAnim__17GolAnimatedEntityl,func,,8001FEB8,8001FEC8,,src/main/gol_animated_entity,,tentative,
 attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,func,,8001FED4,8001FEE4,,src/main/gol_animated_entity,,tentative,
@@ -2219,7 +2220,7 @@ drawModelCulled__18N64OffscreenDeviceP14GolModelEntityP28GolWorldEntity_FrustumR
 drawModel__18N64OffscreenDeviceP14GolModelEntity,func,,8003A038,8003A068,,src/main/n64_offscreen_device,,tentative,
 endScene__18N64OffscreenDevice,func,,8003A0A4,8003A0D4,,src/main/n64_offscreen_device,,tentative,
 applyCamera__18N64OffscreenDevice,func,,8003A0AC,8003A0DC,,src/main/n64_offscreen_device,,tentative,
-beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,func,,8003A0D4,8003A104,,src/main/n64_offscreen_device,,tentative,
+beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl,func,,8003A0D4,8003A104,,src/main/n64_offscreen_device,,tentative,
 setCamera__18N64OffscreenDeviceP13GolCameraBase,func,,8003A1E8,8003A218,,src/main/n64_offscreen_device,,tentative,
 setClearColor__18N64OffscreenDeviceP9ColorRGBA,func,,8003A210,8003A240,,src/main/n64_offscreen_device,,tentative,
 close__18N64OffscreenDevice,func,,8003A228,8003A258,,src/main/n64_offscreen_device,,tentative,
@@ -2356,7 +2357,7 @@ createMusicBank__14MusAudioDriver,func,,8003DB54,8003DB84,,src/main/mus_audio_dr
 MusAudioDriver_Clear,func,,8003DBD4,8003DC04,,src/main/mus_audio_driver,,tentative,
 _._14MusAudioDriver,func,,8003DC20,8003DC50,,src/main/mus_audio_driver,,tentative,
 __14MusAudioDriver,func,,8003DC68,8003DC98,,src/main/mus_audio_driver,,tentative,
-func_8003DCA4,func,,8003DCA4,8003DCD4,,src/main/mus_audio_driver,,auto,
+func_8003DCA4,func,,8003DCA4,8003DCD4,,src/main/mus_audio_driver,static,auto,local copy of GolFile's implicit destructor (_._7GolFile)
 MusAudioDriver_IsPaused,func,,8003DCC0,8003DCF0,,src/main/mus_audio_driver,,tentative,
 MusAudioDriver_GetChannelCount,func,,8003DCCC,8003DCFC,,src/main/mus_audio_driver,,tentative,
 MusAudioDriver_SetScheduler,func,,8003DCD8,8003DD08,,src/main/mus_audio_driver,,tentative,
@@ -3499,7 +3500,9 @@ gAudioThreadStarted,data,,800740D0,80074180,,src/main/mus_audio_driver,,tentativ
 gAudioSyncReplyMsg,data,,800740D4,80074184,,src/main/mus_audio_driver,,tentative,
 gAudioSyncRequestMsg,data,,800740F4,800741A4,,src/main/mus_audio_driver,,tentative,
 gAudioDriverHeapId,data,,80074114,800741C4,,src/main/mus_audio_driver,,tentative,
-gMusicBankHeapId,data,,80074120,800741D0,,src/main/mus_audio_driver,,tentative,
+D_80074118,data,,80074118,800741C8,,pad/main_80074118,,auto,linker padding after mus_audio_driver's .data
+gMusicBankHeapId,data,,80074120,800741D0,,src/main/mus_music_bank,,tentative,
+D_80074124,data,,80074124,800741D4,,pad/main_80074124,,auto,linker padding after mus_music_bank's .data
 gSongHeapId,data,,80074130,800741E0,,src/main/mus_song,global,tentative,heap id for songs (func_8003E42C sets it)
 D_80074134,data,,80074134,800741E4,,pad/main_80074134,,auto,linker padding after tu_3EE50's .data
 gSoundBankHeapId,data,,80074140,800741F0,,src/main/mus_sound_bank,global,tentative,heap id for sound banks (func_8003F97C sets it)
@@ -3512,6 +3515,7 @@ D_80076164,data,,80076164,80076214,,pad/main_80076164,,auto,linker padding after
 gInputEventQueueHeapId,data,,80076170,80076220,,src/main/input_event_queue,global,tentative,s32 heap id for Unk_80004458 buffers
 gIdentityCodeMap,data,,80076180,80076230,,src/main/input_device,,tentative,
 gStringHashTableHeapId,data,,80076380,80076430,,src/main/string_hash_table,global,tentative,s32 heap id for Unk_80004668 (reset to -1 on free)
+D_80076384,data,,80076384,80076434,,pad/main_80076384,,auto,linker padding after string_hash_table's .data
 gGolStreamErrorMessages,data,,80076390,80076440,,src/main/gol_stream,global,tentative,error message table (GolStream::errorMessage)
 gGolStreamArchives,data,,800763F8,800764A8,,src/main/gol_stream,global,tentative,archive array (GolStream::setArchives)
 gGolStreamArchiveCount,data,,800763FC,800764AC,,src/main/gol_stream,global,tentative,archive count
@@ -3672,13 +3676,13 @@ sPreNmiThread,bss,,800ADB70,800ADC20,,src/main/n64_render_context,static,tentati
 sPreNmiThreadStack,bss,,800ADD20,800ADDD0,,src/main/n64_render_context,static,tentative,
 sPreNmiScClient,bss,,800AE120,800AE1D0,,src/main/n64_render_context,static,tentative,
 D_800AE128,bss,,800AE128,800AE1D8,,pad/main_800AE128,,auto,linker padding after n64_render_context's .bss
-gAudioScClient,bss,,800AE130,800AE1E0,,src/main/mus_audio_driver,,tentative,
-gAudioThreadMQ,bss,,800AE140,800AE1F0,,src/main/mus_audio_driver,,tentative,
-gAudioThreadMsgBuf,bss,,800AE160,800AE210,,src/main/mus_audio_driver,,tentative,
-gAudioSyncMQ,bss,,800AE1A0,800AE250,,src/main/mus_audio_driver,,tentative,
-gAudioSyncMsgBuf,bss,,800AE1B8,800AE268,,src/main/mus_audio_driver,,tentative,
-gAudioThread,bss,,800AE1C0,800AE270,,src/main/mus_audio_driver,,tentative,
-gAudioThreadStack,bss,,800AE370,800AE420,,src/main/mus_audio_driver,,tentative,
+gAudioScClient,bss,,800AE130,800AE1E0,,src/main/mus_audio_driver,static,tentative,
+gAudioThreadMQ,bss,,800AE140,800AE1F0,,src/main/mus_audio_driver,static,tentative,
+gAudioThreadMsgBuf,bss,,800AE160,800AE210,,src/main/mus_audio_driver,static,tentative,
+gAudioSyncMQ,bss,,800AE1A0,800AE250,,src/main/mus_audio_driver,static,tentative,
+gAudioSyncMsgBuf,bss,,800AE1B8,800AE268,,src/main/mus_audio_driver,static,tentative,
+gAudioThread,bss,,800AE1C0,800AE270,,src/main/mus_audio_driver,static,tentative,
+gAudioThreadStack,bss,,800AE370,800AE420,,src/main/mus_audio_driver,static,tentative,
 gJamNameBuffer,bss,,800AE770,800AE820,,src/main/gol_file_source,,tentative,
 gJamLineBuffer,bss,,800AE780,800AE830,,src/main/gol_file_source,,tentative,
 gContRequestMQ,bss,,800AE7C0,800AE870,,src/main/n64_controller_system,,tentative,

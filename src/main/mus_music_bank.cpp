@@ -7,6 +7,8 @@
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
 
+s32 gMusicBankHeapId = -1;
+
 inline MusMusicBank* MusMusicBank::getNext() {
     return this->next;
 }

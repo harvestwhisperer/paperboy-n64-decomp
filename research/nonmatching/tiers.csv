@@ -7,27 +7,8 @@ poll__19N64ControllerSysteml,src/main/n64_controller_system,2,device loop streng
 onInput__16ControllerDevicelll,src/main/controller_device,1,value and index in t0/a0 (ROM: a0/a1)
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
-init__14MusAudioDriverl,src/main/mus_audio_driver,1,four config loads are scheduled after two more stores
-destroyMusicBank__14MusAudioDriverP12MusMusicBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
-destroySoundBank__14MusAudioDriverP12MusSoundBank,src/main/mus_audio_driver,1,the node argument is copied to $a2 before the first test instead of after the head load
-computeWithoutListener__11SoundSource,src/main/sound_source,2,the zero constant lives in one callee-saved register; the ROM reloads it after the pan
-computeForListener__11SoundSourceP13SoundListener,src/main/sound_source,2,one more callee-saved register; same zero-constant reuse as computeWithoutListener__11SoundSource
-update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumPan initialised from the zero in another order
-start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored before the effect number is loaded into $a0
-SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
-SfxBank_ReadSrb,src/main/srb_reader,1,the count is copied to $s1 two instructions later
-poseSkeleton__17GolAnimatedEntityl,src/main/gol_animated_entity,1,stack slots and registers of the locals in the blend set-up
-playAnim__17GolAnimatedEntityllflll,src/main/gol_animated_entity,1,the ROM loads stack arguments a4/a5 where used; this C loads a4 at entry
-updateBounds__17GolAnimatedEntityl,src/main/gol_animated_entity,1,one multiply's register order
-getEndRotation__17GolAnimatedEntitylllPf,src/main/gol_animated_entity,1,instruction order of the track address
-getEndOffset__17GolAnimatedEntitylllP5Vec3f,src/main/gol_animated_entity,1,instruction order of the track address
-testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,src/main/gol_animated_entity,1,the radius copy (mov.s) is scheduled differently
-setAnimAt__17GolAnimatedEntityll,src/main/gol_animated_entity,1,loop registers and the animIndex store order
-attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
-attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
-beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
+SfxRegistry_ReadSpb,src/main/spb_reader,1,"one switch case constant in $a3 instead of $v0: the ROM's inner loop had 8 more instructions at loop.c's time"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
-drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
 Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
@@ -35,7 +16,6 @@ Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a ma
 Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
-getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
 setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 enter__12PreGameState,src/seg2/pregame_state,1,"keeps levelName's address in $s0 across the call; the ROM recomputes it (same in every game state's vfunc3)"
 enter__13FrontEndState,src/seg2/front_end_state,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
@@ -144,6 +124,5 @@ update__12WanderMotionl,src/seg2/wander_motion,3,draft: same prologue; four inst
 reset__13DrivingMotion,src/seg2/driving_motion,2,a zero is kept in a saved float across the calls (the ROM reuses the reloaded z for the zero stores and the speed and stores $zero to 0x230)
 Driving_PickGround,src/seg2/driving_motion,2,the gPlayer/gWorldCollision loads use other registers and are scheduled differently; four instructions longer
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
-func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused
 N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

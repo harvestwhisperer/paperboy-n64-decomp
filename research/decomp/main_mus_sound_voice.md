@@ -10,10 +10,8 @@
   `resume__13MusSoundVoice`/`pause__13MusSoundVoice` resume/pause, `poll__13MusSoundVoice` polls `MusHandleAsk`,
   `release__13MusSoundVoice` releases.
 - Data owned: `.rodata` the vtable (atlas `_vt.13MusSoundVoice`), literals 1024, 128, 128, junk
-  (`pad/main_8000424C`); `.data` `gSemitoneTable`, 2048 floats `12 * log2(i / 1024)` in pairs
-  (stays asm while the TU has stubs).
-- Types: `MusSoundVoice`, `SoundVoice` in `include/types/mus_sound_voice.h`
-  (`#pragma interface`: the vtable stays asm, the bodies are ordinary, in ROM order).
+  (`pad/main_8000424C`); `.data` `gSemitoneTable`, 2048 floats `12 * log2(i / 1024)` in pairs.
+- Types: `MusSoundVoice`, `SoundVoice` in `include/types/mus_sound_voice.h`.
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -29,14 +27,16 @@
 | `setVolume__13MusSoundVoicef` | `vfunc4`: set volume | vtable | matching | |
 | `isPlaying__13MusSoundVoice` | `vfunc3`: playing? | vtable | matching | |
 | `stop__13MusSoundVoice` | `vfunc2`: stop | vtable | matching | |
-| `start__13MusSoundVoicel` | `vfunc1(loop)`: start | vtable | NON_MATCHING tier 1 (argument load order) | |
+| `start__13MusSoundVoicel` | `vfunc1(loop)`: start | vtable | matching | |
 | `release__13MusSoundVoice` | release | destructor, bank | matching | |
 | `init__13MusSoundVoicel` | init for an effect | bank | matching | |
-| `_._13MusSoundVoice` | destructor | vtable, `MusSoundSource` destructor | NON_MATCHING tier 1: matches, waits for its mangled name | `_._13MusSoundVoice` |
-| `__13MusSoundVoice` | constructor | bank, `MusSoundSource` | NON_MATCHING tier 1: matches, waits for the vtable's name | `__13MusSoundVoice` |
+| `_._13MusSoundVoice` | destructor | vtable, `MusSoundSource` destructor | matching | `_._13MusSoundVoice` |
+| `__13MusSoundVoice` | constructor | bank, `MusSoundSource` | matching | `__13MusSoundVoice` |
 | `getOwner__13MusSoundVoice`…`getNext__13MusSoundVoice` | bank, in use?, set bank, set/get next | | matching | |
 
-## Reported to the coordinator
-- Renames (all `auto`): `_vt.13MusSoundVoice _vt.13MusSoundVoice`, `_._13MusSoundVoice _._13MusSoundVoice`,
-  `__13MusSoundVoice __13MusSoundVoice` (vtable, destructor, constructor of the class). After them the
-  destructor and constructor drafts compile as they are (drop the asm label on the constructor).
+## Notes
+- Built `-O3` (pass 15), whole: every function is in the deferred tail, so the source is the reverse of the ROM, and the
+  vtable comes before every literal.
+- `start` reads the effect number into a local, then has a compiled-out assertion (`DEBUG_ASSERT`; its condition is a
+  guess): the loop note is a barrier for the scheduler, which else loads the priority first.
+- `gSemitoneTable` is the six-decimal text of 12 * log2(i / 1024) for even `i`, each value twice.

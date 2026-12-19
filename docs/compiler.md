@@ -1236,3 +1236,40 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   macro (`do { f(a, b); } while (0)`), which counts the references in it twice (`writeBatch__5Trail`).
 - A namespace-scope `static const` struct comes out after the functions and the vtable; with an `extern` declaration of it in a
   header it comes out where it is defined, ahead of them (`trail_effect`'s colours).
+- A small function inlined into one large caller but called (`jal`) by a later one: the later caller calls a wrapper written
+  before it (`setAnim(a)` -> `setAnimAt(a, 0)`), inlined with the call in its code (`update__17GolAnimatedEntityl`).
+- `addu $v0, $zero, $zero; sll $v0, $v0, 2; addu $v0, $a0, $v0`, an index that is always 0 but not folded: a search loop over
+  `N - 1` slots with `N` 1 and a signed counter, removed after cse (`attachSkeleton__17GolAnimatedEntity...`).
+- A float compared with itself loaded (`c.lt.s $f8`, then `mov.s $f0, $f8` before the loop): the loop's condition reads the
+  field (`while (animRadius[0] < d)`), hoisted by loop.c; a local gives one register (`testFrustum__17GolAnimatedEntity...`).
+- `p = t->getAnim(i)` (an inline accessor) leaves a copy of the address (`addu $v1, $a0`) used in the arm with no call; `&t->parts[i]`
+  does not (`poseSkeleton__17GolAnimatedEntityl`).
+- Variables set in a loop's body but spilled below the loop's hoisted addresses are declared at the top (`hasRot`,
+  `poseSkeleton__17GolAnimatedEntityl`).
+- A stack argument loaded where it is used, then copied (`sw $v0, 0xA8($s0); addu $v1, $v0`) and tested: the test reads the field
+  just stored (`unkA8 = a4; ... if (unkA8 == 0)`, `playAnim__17GolAnimatedEntityllflll`).
+- An implicit destructor copy (`_._7GolFile`) between a class's accessors and its constructor, and its vtable ahead of the
+  class's own: the header of the copied class is included after the accessors' definitions (`mus_audio_driver`).
+- Constant stores to consecutive fields: the ones sharing `$v0` keep their source order, stores of registers and zeros are
+  free and sink below them in source order. A constant in its own register (`li $s5, 1`) stays next to the `li` it
+  followed in the source, and loads of the same group stop right after it (`init__14MusAudioDriverl`).
+- An argument copied after its `NULL` test and the next load (`beqz $a1; lw $v1, 0x6C($a0); ...; addu $a2, $a1`): a second local set
+  after the tests (a cast to a derived class) (`destroySoundBank__14MusAudioDriverP12MusSoundBank`).
+- A second `mtc1 $zero` for a 0.0 the function already has in a register: the arms of the `if` before it compute a value each (`pan =
+  x * -0.7f; else pan = x * 0.7f;`, merged by cross-jumping later); with a constant chosen in the arms cse carries the first zero
+  over (`computeWithoutListener__11SoundSource`).
+- An inlined dot product in steps (`d = a->x * b->x; d += ...; d += ...; return d;`) schedules and allocates differently from one
+  expression, with the same instructions (`computeForListener__11SoundSourceP13SoundListener`).
+- Which of two accumulators gets the lower saved register can hang on the order of their final uses: the stores after the loop set
+  their live lengths (`update__11SoundSourceP13SoundListener`).
+- A copy in the delay slot of a `beqz $s0` whose source is `$s0` (`addu $v1, $s0`): the copy is set before the test (`e = chain; if (e !=
+  NULL)`; cse tests the original); set inside the block, reorg takes another instruction (`getStats__15StringHashTable...`).
+- A call's result copied to its saved register before the next call's arguments, and masked later (`addu $s1, $v0; ...; andi $a1, $s1,
+  0xFFFF`): the `u16` loop counter itself holds the count (`i = readInt(); ... allocate(i); while (--i != 0xFFFF)`, `SfxBank_ReadSrb`).
+- `li $v0, N` instead of the other case constants' `$a3` in a `switch` inside a loop: loop.c hoisted all constants but the last. It
+  stops when 61 - 3 * (already moved) is below the loop's instruction count (`cc1pln64 -dL`), so the count before flow is
+  readable from the ROM (`SfxRegistry_ReadSpb`: at least 50, the draft has 42).
+- A struct passed by value whose last word is loaded late, after the call's other arguments: it is a smaller struct and a
+  separate stack parameter (`beginFrame__18N64OffscreenDevice...`: three words and the flags).
+- Two loads before a call the scheduler would swap (`lw $a0, effect; lw $v0, priority; sw $v0, 0x10($sp)`): the notes of a compiled-out
+  assertion between them (`DEBUG_ASSERT`) keep what is before it before it (`start__13MusSoundVoicel`).

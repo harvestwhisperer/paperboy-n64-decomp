@@ -1068,3 +1068,7 @@ pad/seg2_801295D4,pad,,,split,linker padding after particle_system's .data
 pad/seg2_800BC6C8,pad,,,split,linker padding after trail's .rodata
 pad/seg2_80129584,pad,,,split,linker padding after effect_database's .data
 pad/seg2_800BCAFC,pad,,,split,linker padding after trail_effect's .rodata
+pad/main_80074124,pad,,,split,linker padding after mus_music_bank's .data
+pad/main_80074118,pad,,,split,linker padding after mus_audio_driver's .data
+pad/main_80005564,pad,,,split,linker padding after srb_reader's .rodata
+pad/main_80076384,pad,,,split,linker padding after string_hash_table's .data

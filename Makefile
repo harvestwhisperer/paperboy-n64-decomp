@@ -68,17 +68,23 @@ CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
+    src/main/gol_animated_entity.cpp \
     src/main/game_main.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
+    src/main/mus_audio_driver.cpp \
+    src/main/mus_sound_voice.cpp \
     src/main/n64_app.cpp \
     src/main/n64_model.cpp \
+    src/main/n64_offscreen_device.cpp \
     src/main/n64_platform.cpp \
     src/main/n64_render_context.cpp \
     src/main/n64_scene.cpp \
     src/main/n64_skeleton.cpp \
     src/main/n64_tiled_surface_set.cpp \
     src/main/sfx_player.cpp \
+    src/main/sound_source.cpp \
+    src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/controller_pak_menu.cpp \

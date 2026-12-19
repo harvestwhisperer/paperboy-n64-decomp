@@ -1,9 +1,6 @@
 #ifndef MUS_SOUND_VOICE_H
 #define MUS_SOUND_VOICE_H
 
-// Interface only: mus_sound_voice keeps the vtable as asm, so its functions keep their ROM order.
-#pragma interface
-
 #include "common.h"
 #include "lib/libmus/src/libmus.h"
 

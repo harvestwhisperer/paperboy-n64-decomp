@@ -1,6 +1,6 @@
 # src/main/gol_animated_entity  us rom 1F7F0-21010  vram 8001EBF0-80020410  54 functions
 # rodata: 12 labels 80001800-80001900
-# table _vt.17GolAnimatedEntity (gol_animated_entity, 24 ptrs): update__17GolAnimatedEntityl testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult updateBounds__17GolAnimatedEntityl reset__17GolAnimatedEntity getSkeleton__17GolAnimatedEntityl poseSkeleton__17GolAnimatedEntityl  + elsewhere gol_oriented_entity:10 gol_model_entity:6 gol_world_entity:2
+# table _vt.17GolAnimatedEntity (gol_animated_entity, 24 ptrs): update__17GolAnimatedEntityl testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult updateBounds__17GolAnimatedEntityl reset__17GolAnimatedEntity getSkeleton__17GolAnimatedEntityl poseSkeleton__17GolAnimatedEntityl  + elsewhere gol_oriented_entity:10 gol_model_entity:6 gol_world_entity:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | poseSkeleton__17GolAnimatedEntityl | 8001EBF0 | 0x448 | - | - | tbl:_vt.17GolAnimatedEntity | - | cmb_model_part_data cmb_model_part_track_data math | 1 | - | - | -
 no | playAnim__17GolAnimatedEntityllflll | 8001F038 | 0x370 | - | - | track_obj:1 ui_manager:1 player:1 | - | cmb_model_part_data | 3 | - | - | -
@@ -11,7 +11,7 @@ no | getEndOffset__17GolAnimatedEntitylllP5Vec3f | 8001FA58 | 0x7C | - | - | - |
 no | getRotationAt__17GolAnimatedEntityllllPf | 8001FAD4 | 0x80 | - | - | - | - | cmb_model_part_track_data | 0 | - | - | -
 no | getOffsetAt__17GolAnimatedEntityllllP5Vec3f | 8001FB54 | 0x80 | - | - | - | - | cmb_model_part_track_data | 0 | - | - | -
 no | isFinished__17GolAnimatedEntity | 8001FBD4 | 0x7C | - | - | track_obj:1 anim_world_object:1 level_sign:1 | - | - | 0 | - | - | -
-ro-no ro:shared _vt.17GolAnimatedEntity da:- | testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult | 8001FC50 | 0x12C | - | - | tbl:_vt.17GolAnimatedEntity | - | gdb_vertex_array gol_world_entity | 1 | - | - | -
+ro-no ro:shared _vt.17GolAnimatedEntity da:- | testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult | 8001FC50 | 0x12C | - | - | tbl:_vt.17GolAnimatedEntity | - | gdb_vertex_array gol_world_entity | 1 | - | - | -
 no | setAnimAt__17GolAnimatedEntityll | 8001FD7C | 0x13C | - | update__17GolAnimatedEntityl setAnim__17GolAnimatedEntityl | track_obj:1 scripted_object:3 menu_slider:1 | - | cmb_model_part_data | 1 | - | - | -
 no | setAnim__17GolAnimatedEntityl | 8001FEB8 | 0x1C | - | - | ui_scroll_list:1 movie_model_event:1 movie_camera_event:1 world:2 track_obj:2 game_settings:2 ui_background_item:1 ui_command_item:4 ui_element:3 ui_model_item:3 scripted_object:2 anim_world_object:2 menu_name_entry:5 level_sign:7 | setAnimAt__17GolAnimatedEntityll | - | 0 | - | - | -
 no | attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef | 8001FED4 | 0x28 | - | - | - | - | - | 0 | - | - | -

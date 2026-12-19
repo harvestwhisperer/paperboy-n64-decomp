@@ -29,7 +29,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003A038	drawModel__18N64OffscreenDeviceP14GolModelEntity	108	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
 8003A0A4	endScene__18N64OffscreenDevice	8	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
 8003A0AC	applyCamera__18N64OffscreenDevice	40	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
-8003A0D4	beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs	276	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
+8003A0D4	beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl	276	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
 8003A1E8	setCamera__18N64OffscreenDeviceP13GolCameraBase	40	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no
 8003A210	setClearColor__18N64OffscreenDeviceP9ColorRGBA	24	1	1	shared _vt.18N64OffscreenDevice	-	1	0		ro-no
 8003A228	close__18N64OffscreenDevice	68	0	0	shared _vt.18N64OffscreenDevice	-	1	0		no

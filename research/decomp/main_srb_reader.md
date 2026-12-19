@@ -7,14 +7,14 @@
   stored into `sounds` (`allocate__7SfxBankl` sizes it, `setEntry__7SfxBanklUsP8SfxSound` sets entry i; `sfx_handle`).
   Two game flags (`gCheatCodes` +0x24C, +0x250) replace the sounds of kinds 0 and 1 with
   `"SCREAM"` or `"METALBIG"`. Called by `sfx_bank_list` (`get__11SfxBankListPCc`, `load__11SfxBankListPCc`).
-- Strings: `"SRB"`, `"GAMEDATA\AUDIO"` (in the function's asm while it is parked), `"GAMEDATA"`,
+- Strings: `"SRB"`, `"GAMEDATA\AUDIO"`, `"GAMEDATA"`,
   `"SCREAM"`, `"METALBIG"`, junk after.
-- Versions: identical code.
+- Versions: identical code (junk after the strings differs). One function: nothing says `-O2` or `-O3` (same code).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `SfxBank_ReadSrb` | read `<name>.SRB` into `sounds` | `sfx_bank_list` | NON_MATCHING tier 1 (one copy scheduled later) | |
+| `SfxBank_ReadSrb` | read `<name>.SRB` into `sounds` | `sfx_bank_list` | matching | |
 
 ## Reported to the coordinator
 - `Unk_80128620` (`types/game.h`) needs two `u32` flags at 0x24C and 0x250 (the draft reads

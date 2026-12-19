@@ -609,7 +609,7 @@ getEndOffset__17GolAnimatedEntitylllP5Vec3f = 0x8001FA58; // type:func
 getRotationAt__17GolAnimatedEntityllllPf = 0x8001FAD4; // type:func
 getOffsetAt__17GolAnimatedEntityllllP5Vec3f = 0x8001FB54; // type:func
 isFinished__17GolAnimatedEntity = 0x8001FBD4; // type:func
-testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult = 0x8001FC50; // type:func
+testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult = 0x8001FC50; // type:func
 setAnimAt__17GolAnimatedEntityll = 0x8001FD7C; // type:func
 setAnim__17GolAnimatedEntityl = 0x8001FEB8; // type:func
 attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef = 0x8001FED4; // type:func
@@ -1391,7 +1391,7 @@ drawModelCulled__18N64OffscreenDeviceP14GolModelEntityP28GolWorldEntity_FrustumR
 drawModel__18N64OffscreenDeviceP14GolModelEntity = 0x8003A038; // type:func
 endScene__18N64OffscreenDevice = 0x8003A0A4; // type:func
 applyCamera__18N64OffscreenDevice = 0x8003A0AC; // type:func
-beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs = 0x8003A0D4; // type:func
+beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl = 0x8003A0D4; // type:func
 setCamera__18N64OffscreenDeviceP13GolCameraBase = 0x8003A1E8; // type:func
 setClearColor__18N64OffscreenDeviceP9ColorRGBA = 0x8003A210; // type:func
 close__18N64OffscreenDevice = 0x8003A228; // type:func
@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3156) ----
+// ---- .rodata (3157) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6634,6 +6634,7 @@ D_80005534 = 0x80005534;
 D_80005544 = 0x80005544;
 D_80005550 = 0x80005550;
 D_80005558 = 0x80005558;
+D_80005564 = 0x80005564;
 D_80005570 = 0x80005570;
 D_80005578 = 0x80005578;
 D_80005580 = 0x80005580;
@@ -9152,7 +9153,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (483) ----
+// ---- .data (486) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9276,7 +9277,9 @@ gAudioThreadStarted = 0x800740D0;
 gAudioSyncReplyMsg = 0x800740D4;
 gAudioSyncRequestMsg = 0x800740F4;
 gAudioDriverHeapId = 0x80074114;
+D_80074118 = 0x80074118;
 gMusicBankHeapId = 0x80074120;
+D_80074124 = 0x80074124;
 gSongHeapId = 0x80074130;
 D_80074134 = 0x80074134;
 gSoundBankHeapId = 0x80074140;
@@ -9289,6 +9292,7 @@ D_80076164 = 0x80076164;
 gInputEventQueueHeapId = 0x80076170;
 gIdentityCodeMap = 0x80076180;
 gStringHashTableHeapId = 0x80076380;
+D_80076384 = 0x80076384;
 gGolStreamErrorMessages = 0x80076390;
 gGolStreamArchives = 0x800763F8;
 gGolStreamArchiveCount = 0x800763FC;
@@ -9637,7 +9641,7 @@ gWorldHeapId = 0x80148350;
 D_80148354 = 0x80148354;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (87) ----
+// ---- .bss: static (94) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9660,6 +9664,13 @@ sPreNmiMsgBuf = 0x800ADB30;
 sPreNmiThread = 0x800ADB70;
 sPreNmiThreadStack = 0x800ADD20;
 sPreNmiScClient = 0x800AE120;
+gAudioScClient = 0x800AE130;
+gAudioThreadMQ = 0x800AE140;
+gAudioThreadMsgBuf = 0x800AE160;
+gAudioSyncMQ = 0x800AE1A0;
+gAudioSyncMsgBuf = 0x800AE1B8;
+gAudioThread = 0x800AE1C0;
+gAudioThreadStack = 0x800AE370;
 plr_player = 0x800AE890; // size:0x14
 max_channels = 0x800AE8A4; // size:0x4
 mus_voices = 0x800AE8A8; // size:0x4
@@ -9753,20 +9764,13 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (30) ----
+// ---- .bss: static or common not known yet (23) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gN64Platform = 0x80079460;
 D_800864A8 = 0x800864A8;
 D_8008CA38 = 0x8008CA38;
 D_800AE128 = 0x800AE128;
-gAudioScClient = 0x800AE130;
-gAudioThreadMQ = 0x800AE140;
-gAudioThreadMsgBuf = 0x800AE160;
-gAudioSyncMQ = 0x800AE1A0;
-gAudioSyncMsgBuf = 0x800AE1B8;
-gAudioThread = 0x800AE1C0;
-gAudioThreadStack = 0x800AE370;
 gJamNameBuffer = 0x800AE770;
 gJamLineBuffer = 0x800AE780;
 gContRequestMQ = 0x800AE7C0;

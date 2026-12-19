@@ -10,20 +10,20 @@
   class: its constructor, destructor and vtable are unreferenced (dead code linked in).
 - Strings: `""` (`__assert`), `"\\"`.
 - Data owned: `.rodata` `""`, `"\\"`, `_vt.15StringHashTable` (compiled). `.data` `gStringHashTableHeapId`
-  (heap id, `-1`; asm while `getStats__15StringHashTableP21StringHashTable_Stats` is a draft).
+  (heap id, `-1`).
 - Types: `StringHashTable`, `StringHashTable_Entry`, `StringHashTable_Stats` in
   `include/types/util/string_hash_table.h`. The destructor is not virtual (the vtable has four
   slots, none of them the destructor).
 - Versions: identical.
-- Emission: all ordinary. The `""` precedes `"\\"` although its users follow
-  `getEntryString__15StringHashTableP21StringHashTable_Entry`: it comes from the `static inline` entry allocator, defined at the top of the
-  file (string literals are emitted when parsed).
+- Emission: built `-O3` (pass 15), whole: `intern` and `getStats` in place, the rest the reversed tail; `intern` is `find`,
+  `hash` and a virtual `addToBucket`, inlined. `""` precedes `"\\"` because `addToBucket` is written before
+  `getEntryString`.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `intern__15StringHashTablePCc` | intern | `internCurrent__15StringHashTablePCc` | matching | |
-| `getStats__15StringHashTableP21StringHashTable_Stats` | statistics; steps through the first chain's entries as if they were buckets (bug) | | NON_MATCHING tier 1 | |
+| `getStats__15StringHashTableP21StringHashTable_Stats` | statistics; steps through the first chain's entries as if they were buckets (bug) | | matching | |
 | `getEntryString__15StringHashTableP21StringHashTable_Entry` | entry → string or `"\\"` | | matching | |
 | `addToBucket__15StringHashTablePP21StringHashTable_EntryPCc` | `vfunc2`: add at a bucket's head, copy into the pool | vtable | matching | |
 | `find__15StringHashTablePCc` | find | | matching | |

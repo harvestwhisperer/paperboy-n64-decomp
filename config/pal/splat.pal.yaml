@@ -245,6 +245,7 @@ segments:
       - [0x6120, .rodata, src/main/smb_reader]
       - [0x6124, rodatabin, pad/main_80005524]
       - [0x6130, .rodata, src/main/srb_reader]
+      - [0x6164, rodatabin, pad/main_80005564]
       - [0x6170, .rodata, lib/libmus/src/player]
       - [0x6260, .rodata, lib/libmus/src/player_fx]
       - [0x627C, rodatabin, pad/main_8000567C]
@@ -776,19 +777,23 @@ segments:
       - [0x74D64, databin, pad/main_800740B4]
       - [0x74D70, .data, src/main/n64_zbuffer]
       - [0x74D74, databin, pad/main_800740C4]
-      - [0x74D80, data, src/main/mus_audio_driver]
+      - [0x74D80, .data, src/main/mus_audio_driver]
+      - [0x74DC8, databin, pad/main_80074118]
+      - [0x74DD0, .data, src/main/mus_music_bank]
+      - [0x74DD4, databin, pad/main_80074124]
       - [0x74DE0, .data, src/main/mus_song]
       - [0x74DE4, databin, pad/main_80074134]
       - [0x74DF0, .data, src/main/mus_sound_bank]
       - [0x74DF4, databin, pad/main_80074144]
-      - [0x74E00, data, src/main/mus_sound_voice]
+      - [0x74E00, .data, src/main/mus_sound_voice]
       - [0x76E00, .data, src/main/gol_text_parser]
       - [0x76E04, databin, pad/main_80076154]
       - [0x76E10, .data, src/main/gol_bin_parser]
       - [0x76E14, databin, pad/main_80076164]
       - [0x76E20, data, src/main/input_event_queue]
       - [0x76E30, data, src/main/input_device]
-      - [0x77030, data, src/main/string_hash_table]
+      - [0x77030, .data, src/main/string_hash_table]
+      - [0x77034, databin, pad/main_80076384]
       - [0x77040, .data, src/main/gol_stream]
       - [0x772C8, databin, pad/main_80076618]
       - [0x772D0, data, src/main/gol_file_source]
@@ -863,7 +868,7 @@ segments:
       - { start: 0x79B90, type: .bss, vram: 0x8008CAF0, name: src/main/gol_font_base }
       - { start: 0x79B90, type: .bss, vram: 0x8008CBC0, name: src/main/n64_render_context }
       - { start: 0x79B90, type: bss, vram: 0x800AE1D8, name: pad/main_800AE128 }
-      - { start: 0x79B90, type: bss, vram: 0x800AE1E0, name: src/main/mus_audio_driver }
+      - { start: 0x79B90, type: .bss, vram: 0x800AE1E0, name: src/main/mus_audio_driver }
       - { start: 0x79B90, type: bss, vram: 0x800AE820, name: src/main/gol_file_source }
       - { start: 0x79B90, type: bss, vram: 0x800AE870, name: src/main/n64_controller_system }
       - { start: 0x79B90, type: .bss, vram: 0x800AE940, name: lib/libmus/src/player }
