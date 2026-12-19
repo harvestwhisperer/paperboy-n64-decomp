@@ -3532,6 +3532,7 @@ gGolStringTableHeapId,data,,80076630,800766E0,,src/main/gol_string_table,global,
 D_80076634,data,,80076634,800766E4,,pad/main_80076634,,auto,linker padding after tu_465A0's .data
 gIoErrorFormat,data,,80076640,800766F0,,src/main/gol_file_parser,,tentative,
 gParseErrorMessages,data,,80076644,800766F4,,src/main/gol_file_parser,,tentative,
+D_80076694,data,,80076694,80076744,,pad/main_80076694,,auto,linker padding after gol_file_parser's .data
 gContQueryMsg,data,,800766A0,80076750,,src/main/n64_controller_system,,tentative,
 gContReplyMsg,data,,800766C0,80076770,,src/main/n64_controller_system,,tentative,reply message the controller thread sends
 gPfsIsPlugMsg,data,,800766E0,80076790,,src/main/n64_controller_system,,tentative,

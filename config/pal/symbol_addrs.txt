@@ -9162,7 +9162,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (499) ----
+// ---- .data (500) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9318,6 +9318,7 @@ gGolStringTableHeapId = 0x800766E0;
 D_80076634 = 0x800766E4;
 gIoErrorFormat = 0x800766F0;
 gParseErrorMessages = 0x800766F4;
+D_80076694 = 0x80076744;
 gContQueryMsg = 0x80076750;
 gContReplyMsg = 0x80076770;
 gPfsIsPlugMsg = 0x80076790;

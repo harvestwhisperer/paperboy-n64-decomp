@@ -1,7 +1,6 @@
 function,tu,tier,differs
 fill__10GolSurfaceUl,src/main/gol_surface,1,row counter and row end swap registers
 blitRaw__10GolSurfacellPUclP7GolRect,src/main/gol_surface,1,register allocation; address order in the 4-bit loop
-readInt__13GolFileParser,src/main/gol_file_parser,2,"TOKEN_INT case builds the value in $v0, not $a0 plus a copy (one instruction short)"
 load__11GolDirEntryP9GolStream,src/main/gol_file_source,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"
 poll__19N64ControllerSysteml,src/main/n64_controller_system,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)

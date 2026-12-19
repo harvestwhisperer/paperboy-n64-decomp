@@ -1329,3 +1329,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Two values in each other's scratch registers (`$a0`/`$a1`) in a function that saves a parameter first (`addu $s2, $a1; andi $a1, $s2,
   0xFFFF`): the masked value is the parameter itself (`s32 full = code; code &= 0xFFFF;`), which prefers its own register
   (`onInput__16ControllerDevicelll`).
+- A result built in `$a0` and copied to `$v0` in the delay slot of the jump to the epilogue (`sw $a0; j; addu $v0, $a0`) where the other arms build
+  it in `$v0`: that arm leaves through a variable and a common `return value;` (local-alloc only prefers `$v0` for a direct copy), with a
+  loop note between the store and the assignment (`readInt__13GolFileParser`).
