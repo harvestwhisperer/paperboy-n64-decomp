@@ -131,6 +131,7 @@ O3_SRCS := \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
     src/seg2/world_collision.cpp \
+    src/seg2/world_object.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \
     src/seg3/menu_name_entry.cpp \
