@@ -1,10 +1,6 @@
 #ifndef GAME_SESSION_H
 #define GAME_SESSION_H
 
-// The vtable stays asm (INCLUDE_RODATA in game_session): compiled, it would follow literals that
-// come after it in the ROM.
-#pragma interface
-
 #include "common.h"
 #include "types/game_session_base.h"
 
@@ -74,9 +70,9 @@ class GameSession : public GameSessionBase {
     /* 0x90 */ s32 unk90;  // pause menu state
 
     GameSession();
-    virtual ~GameSession();
     virtual void runFrame();
     virtual void update();
+    virtual ~GameSession();
     // Called with ("paperboy.udb", 1), which it ignores.
     virtual void create(const char* name, s32 arg);
     virtual void destroy();

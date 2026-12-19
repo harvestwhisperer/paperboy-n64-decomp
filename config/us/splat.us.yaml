@@ -910,7 +910,8 @@ segments:
     bss_size: 0xB0
     subsegments:
       - [0x79AE0, .rodata, src/seg2/game_session_frame]
-      - [0x79D18, .rodata, src/seg2/game_session]
+      - [0x79DB0, .rodata, src/seg2/game_session]
+      - [0x79EB4, rodatabin, pad/seg2_800B1AD4]
       - [0x79EC0, .rodata, src/seg2/debug_text]
       - [0x79ED4, rodatabin, pad/seg2_800B1AF4]
       - [0x79EE0, .rodata, src/seg2/session_runner]
@@ -1442,7 +1443,8 @@ segments:
       - [0xEDC58, textbin, pad/seg2_80125878]
       - [0xEDC60, .data, src/seg2/game_session_frame]
       - [0xEDC64, databin, pad/seg2_80125884]
-      - [0xEDC70, data, src/seg2/game_session]
+      - [0xEDC70, .data, src/seg2/game_session]
+      - [0xEDC84, databin, pad/seg2_801258A4]
       - [0xEDC90, .data, src/seg2/debug_text]
       - [0xEDC94, databin, pad/seg2_801258B4]
       - [0xEDCA0, .data, src/seg2/session_runner]

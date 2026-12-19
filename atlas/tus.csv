@@ -1055,6 +1055,7 @@ pad/seg2_801284A4,pad,,,split,linker padding after controller_pak_menu's .data
 pad/seg2_801294DC,pad,,,split,linker padding after text_renderer's .data
 pad/seg2_800BC328,pad,,,split,linker padding after text_renderer's .rodata
 pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
+pad/seg2_pal_800B1A88,pad,,,split,linker padding after game_session_frame's .rodata (pal only)
 pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)
 pad/seg2_us_800B6988,pad,,,split,linker padding after ui_manager's .rodata (us only)
 pad/seg2_us_801282A8,pad,,,split,linker padding after ui_manager's .data (us only)
@@ -1106,3 +1107,5 @@ pad/seg2_800B1CF8,pad,,,split,linker padding after level_state's .rodata
 pad/seg2_800B1EA8,pad,,,split,linker padding after memcard_state's .rodata
 pad/seg2_801258E8,pad,,,split,linker padding after cinema_state's .data
 pad/seg2_801295F4,pad,,,split,linker padding after ui_manager's .bss
+pad/seg2_801258A4,pad,,,split,linker padding after game_session's .data
+pad/seg2_800B1AD4,pad,,,split,linker padding after game_session's .rodata

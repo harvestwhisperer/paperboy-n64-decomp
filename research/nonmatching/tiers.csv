@@ -9,7 +9,6 @@ drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/m
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
-GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in another order (s0-s4 permuted)
@@ -25,8 +24,6 @@ Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smalle
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
-create__11GameSessionPCcl,src/seg2/game_session,3,"logic complete; register allocation and scheduling differ throughout, one instruction short"
-destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions short (headline-page flag, delete null tests)"
 updateMarkerKeys,src/seg2/route_map,1,"the -1 of findNearestShown (inlined) is set after the position copy, in v0 not v1"
 Ldb_Read,src/seg2/ldb_reader,1,the record list and its end swap saved registers (s1/s2)
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"

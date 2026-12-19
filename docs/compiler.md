@@ -1418,3 +1418,23 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   elements of rectangles (`f32 box[4]`), written and read there; the spill slots' order gave the variables declared at the top (`start`, `scaleX`,
   `scaleY`, `tileX1`). The last 224 were one thing: the same far register (`$f14`) for every x difference, `$f0` for every y one, is one `dx` and one
   `dy` for the whole function.
+- A recursive function can be inlined one level into another, its inner call left as a `jal`: the same loop over a list in five
+  functions, each calling the function that has it as its body, is `walk(first)` inlined (`hideScreenElements__9UiManager` is
+  `hideChain(screen)`, `reshowScreen__9UiManager` `showChain(screen)`). Written out in each, `-O3` inlines the inner calls too.
+- A vtable at the head of a TU's `.rodata`, before its first literal, belongs to the TU before it: the class declares an override that
+  stands there ahead of the destructor (`_vt.11GameSession`, `runFrame`). The "NULL" after it is then the next TU's first literal; in one
+  version a pad between them shows the cut.
+- `return a || b;` that stays two branches with `li $v0, 1` in both delay slots and `addu $v0, $zero` behind (no `sltu`): early returns of
+  1 in an inline helper whose return type is narrower than a word (`u8`); jump.c makes no store-flag of a `QImode` value
+  (`GameSession_IsAOrStartHeld`).
+- `addiu $a1, A; addiu $a2, B; j` / `addiu $a1, A; addiu $a2, C; jal` with the object still in `$a0` from its constructor: the whole call is in both
+  arms (`if (x) f("UI", "A.LDB"); else f("UI", "A.LDF");`); `f("UI", x ? ... : ...)` reloads the object (the game states' `enter`, `create__11GameSessionPCcl`).
+- Literals in one order and `switch` bodies in another, two labels on one body: each label has its own copy, the ROM keeps the place of the last and the
+  literal of the first (`enter__13FrontEndState`, cases 3 and 2).
+- Pseudo-registers of several variables shifted together: one variable for all the uses of a thing (`index`, `info`), even where the value dies at
+  once and combine folds it away, and the common end of two arms written out in both. Compute from the `-dl` dump which variable needs how many more
+  references before trying wordings (`showLevelSelect__9UiManager`: 59 wrong registers, three changes).
+- `f();` at the end of both arms of an `if`, or once after it: the same code, but the copy in the `else` arm lengthens the life of what is used after the `if`
+  (`buildElements__9UiManagerP12ObjectRecordl`).
+- A string table's names (`"LV1"`, `"SBTY"`) ahead of all of a TU's literals, and functions that use them: the `.data` tables are defined at the top in C.
+  Once they are, the functions take plain literals (`ui_manager`).

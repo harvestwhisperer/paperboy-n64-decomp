@@ -49,20 +49,47 @@
 #include "src/seg2/dmb_reader.h"
 #include "src/seg2/game_state.h"
 
-INCLUDE_RODATA("src/seg2/game_session", _vt.11GameSession);
+char D_80125890[] = ":*";
+GameSession* gGameSession = NULL;
+s32 D_80125898 = 1;
+s32 D_8012589C = 0;
+s32 D_801258A0 = 0;
 
-INCLUDE_RODATA("src/seg2/game_session", D_800B19D8);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
-INCLUDE_RODATA("src/seg2/game_session", D_800B19E4);
+GameSession::GameSession() {
+    unk50 = NULL;
+    unk54 = NULL;
+    unk58 = NULL;
+    unk5C = NULL;
+    unk60 = NULL;
+    unk64 = NULL;
+    unk68 = NULL;
+    unk6C = NULL;
+    gGameSession = this;
+}
 
-// Whether controller 0 holds button 0x3000000F or 0x3000000C.
-#ifdef NON_MATCHING
-s32 GameSession_IsAOrStartHeld(void) {  // differs: the last test becomes sltu (the ROM branches, v0 = 1 in the delay slot)
-    ControllerDevice* pad = gGameContextPtr->unk48->getControllerSystem()->entries[0];
-    if (pad == NULL) {
-        return 0;
-    }
-    pad->update(0);
+GameSession::~GameSession() {
+    gGameSession = NULL;
+}
+
+void GameSession::func_800BFA8C() {
+}
+
+void GameSession::func_800BFA84() {
+}
+
+void GameSession::func_800BFA7C() {
+}
+
+void GameSession::func_800BFA74(s32, s32) {
+}
+
+// Whether `pad` holds A (0x3000000F) or Start (0x3000000C).
+static inline u8 holdsAOrStart(ControllerDevice* pad) {
     if (pad->getButtonState(0x3000000F)) {
         return 1;
     }
@@ -71,26 +98,42 @@ s32 GameSession_IsAOrStartHeld(void) {  // differs: the last test becomes sltu (
     }
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/game_session", GameSession_IsAOrStartHeld);
-#endif
 
-#ifdef NON_MATCHING
+// Whether controller 0 holds button 0x3000000F or 0x3000000C.
+s32 GameSession_IsAOrStartHeld(void) {
+    ControllerDevice* pad = gGameContextPtr->unk48->getControllerSystem()->entries[0];
+    if (pad == NULL) {
+        return 0;
+    }
+    pad->update(0);
+    return holdsAOrStart(pad);
+}
+
+static inline s32 difficultyOf(GameSettings* settings) {
+    return settings->difficulty;
+}
+
+// The level's track, as its files have it.
+static inline void getTrackName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->track);
+}
+
 // vfunc16: creates the session's subsystems: the directory stack ("GAMEDATA"), sound, track
 // objects, debug text, cameras, factories, the object definitions (`<level>.OCB` or
 // "CHARDEFS.OCB", and the UI's by state), the ground table, collision, scripts, the round clock,
 // the level table of the difficulty, a demo (`demos\<name>`), the level's track object, the free
 // and chase cameras, the message dispatcher and the input handlers (player, two cameras, menu).
-void GameSession::create(const char* name, s32 arg) {  // differs: register allocation and scheduling throughout, one instruction short
+void GameSession::create(const char* name, s32 arg) {
     char ocbName[0x20];
     char uiName[0x20];
     GameContext* game = gGameContextPtr;
+    s32 device = game->unk48->unk78;
     this->game = game;
     app = game->unk48;
     GameState* state = gGameState;
     GameSubContext* sub = &game->unk54;
     this->sub = sub;
-    unk7C = game->unk48->unk78;
+    unk7C = device;
 
     unk10 = new DirectoryStack;
     unk10->set("GAMEDATA");
@@ -110,15 +153,17 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     unk70 = new EffectMaster;
     unk70->init();
 
-    char* level = sub->unk17C;
     if (gGameSubContext->getState() == 3) {
         strcpy(ocbName, "LEVELS\\");
         strcat(ocbName, gHeadlineDb->unkC4);
-    } else if (strlen(level) != 0) {
-        strcpy(ocbName, "LEVELS\\");
-        strcat(ocbName, level);
     } else {
-        strcpy(ocbName, "EMPTY");
+        char* level = sub->unk17C;
+        if (strlen(level) != 0) {
+            strcpy(ocbName, "LEVELS\\");
+            strcat(ocbName, level);
+        } else {
+            strcpy(ocbName, "EMPTY");
+        }
     }
     switch (gGameSubContext->getState()) {
         case 5:
@@ -143,7 +188,11 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     strcat(ocbName, ".OCB");
     strcat(uiName, ".OCB");
     unk3C = new ObjectDescDb;
-    unk3C->load(gGameSubContext->unk124 != 0 ? "CHARDEFS.OCB" : ocbName, 0x4100);
+    if (gGameSubContext->unk124 != 0) {
+        unk3C->load("CHARDEFS.OCB", 0x4100);
+    } else {
+        unk3C->load(ocbName, 0x4100);
+    }
     unk3C->loadFromDir("UI", uiName, 0x200);
     unk40 = new ObjectRecordList;
     unk40->func_800F1F4C();
@@ -160,7 +209,7 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
         sub->levelIndex = 0;
     }
     unk48 = new LevelTable;
-    switch (gGameSettings->difficulty) {
+    switch (difficultyOf(gGameSettings)) {
         case 0:
             unk48->load("LEVELS\\EASY.UDB");
             break;
@@ -189,11 +238,11 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     unk28->reset();
     unk28->unk30 = info->untimed == 0;
     ObjectDesc* desc = unk3C->add();
+    char base[8];
     if (state->loadsLevelData()) {
-        char base[8];
         char trackDir[0x50];
         char dir[0x20];
-        Name8_ToBaseName(base, info->track);
+        getTrackName(info, base);
         Name8_Copy(desc->name, base);
         Name8_Copy(desc->script, "TRACK");
         Name8_ToBaseName(desc->names[0][0], desc);
@@ -288,53 +337,11 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
     unk90 = 0;
     unk8C = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/game_session", create__11GameSessionPCcl);
-#endif
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A1C);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A24);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A2C);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A34);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A44);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A48);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A5C);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A6C);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A80);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A90);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1A98);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1AA0);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1AB4);
-
-INCLUDE_RODATA("src/seg2/game_session", D_800B1ABC);
-
-INCLUDE_RODATA("src/seg2/game_session", jtbl_800B1AC0);
-
-#ifdef NON_MATCHING
-// Deletes an input handler after its vfunc5.
-static inline void deleteHandler(InputHandler* h) {
-    if (h != NULL) {
-        h->vfunc5();
-        delete h;
-    }
-}
 
 // vfunc17: destroys what create made. Leaving the in-game menu (state 5) with `unk10` set flips the
 // character and steps the difficulty (0 -> 1 -> 2 -> 0); after a demo the progress is reset; after
 // the paper (state 3) with `unk18` set the next headline page is loaded.
-void GameSession::destroy() {  // differs: 7 instructions short: the headline-page flag and the delete null tests are laid out differently
+void GameSession::destroy() {
     GameSubContext* sub = &gGameContextPtr->unk54;
     if (sub->getState() == 5) {
         GameSettings* settings = gGameSettings;
@@ -344,7 +351,7 @@ void GameSession::destroy() {  // differs: 7 instructions short: the headline-pa
             } else {
                 settings->setGirl(1);
             }
-            switch (settings->difficulty) {
+            switch (difficultyOf(settings)) {
                 case 0:
                     settings->setDifficulty(1);
                     break;
@@ -360,24 +367,23 @@ void GameSession::destroy() {  // differs: 7 instructions short: the headline-pa
     unk2C->table.unk0 = 0;
     s32 demo = FALSE;
     unk10->apply();
-    s32 newPage = FALSE;
     if (unk6C != NULL) {
         sub->resetProgress();
         demo = TRUE;
         unk6C->release();
         delete unk6C;
         unk6C = NULL;
-        newPage = FALSE;
     }
+    s32 newPage = FALSE;
     if (sub->getState() == 3) {
         newPage = gGameSubContext->unk18 != 0;
     }
     if (newPage) {
-        if (gGeneralHeadlinesOnly) {
+        if (!gGeneralHeadlinesOnly) {
+            gHeadlineDb->loadPage();
+        } else {
             gGeneralHeadlinesOnly = 0;
             CheatCodes::cheatHeadline(0);
-        } else {
-            gHeadlineDb->loadPage();
         }
     }
     unk28->release();
@@ -386,17 +392,29 @@ void GameSession::destroy() {  // differs: 7 instructions short: the headline-pa
     delete unk24;
     unk4C->unbindAll();
     delete unk4C;
-    deleteHandler(unk5C);
-    deleteHandler(unk54);
-    deleteHandler(unk58);
-    deleteHandler(unk50);
+    if (unk5C != NULL) {
+        unk5C->vfunc5();
+        delete unk5C;
+    }
+    if (unk54 != NULL) {
+        unk54->vfunc5();
+        delete unk54;
+    }
+    if (unk58 != NULL) {
+        unk58->vfunc5();
+        delete unk58;
+    }
+    if (unk50 != NULL) {
+        unk50->vfunc5();
+        delete unk50;
+    }
     unk20->release();
     delete unk20;
     unk64->release();
     delete unk64;
     unk48->unload();
     delete unk48;
-    gGameContextPtr->unk54.levelIndex = gGameContextPtr->unk54.unkEC;
+    sub->levelIndex = sub->unkEC;
     unk2C->shutdown();
     delete unk2C;
     unk30->freeEntries();
@@ -425,38 +443,7 @@ void GameSession::destroy() {  // differs: 7 instructions short: the headline-pa
     unk10->clear();
     delete unk10;
     if (demo) {
-        gGameContextPtr->unk54.unk168 = 0;
-        gGameContextPtr->unk54.unk164 = 0;
+        sub->unk168 = 0;
+        sub->unk164 = 0;
     }
-}
-#else
-INCLUDE_ASM("src/seg2/game_session", destroy__11GameSession);
-#endif
-
-void GameSession::func_800BFA74(s32, s32) {
-}
-
-void GameSession::func_800BFA7C() {
-}
-
-void GameSession::func_800BFA84() {
-}
-
-void GameSession::func_800BFA8C() {
-}
-
-GameSession::~GameSession() {
-    gGameSession = NULL;
-}
-
-GameSession::GameSession() {
-    unk50 = NULL;
-    unk54 = NULL;
-    unk58 = NULL;
-    unk5C = NULL;
-    unk60 = NULL;
-    unk64 = NULL;
-    unk68 = NULL;
-    unk6C = NULL;
-    gGameSession = this;
 }

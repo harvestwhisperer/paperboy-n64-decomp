@@ -113,6 +113,7 @@ O3_SRCS := \
     src/seg2/front_end_state.cpp \
     src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
+    src/seg2/game_session.cpp \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
     src/seg2/gol_bsp_model_entity.cpp \
