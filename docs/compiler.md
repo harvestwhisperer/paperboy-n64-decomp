@@ -810,10 +810,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   every function small enough to inline is deferred and written at the end of the TU in reverse
   order of definition, the static pair (created last, `I` after `D`) first; larger functions
   come out in place. With the source in that order, n64_app and gol_font_base match whole and
-  game_main's and tiled_surface's pairs and functions match. The tail of small functions after
-  `_GLOBAL_.D` (`tiled_surface_methods`) is the same TU's, inlined into its earlier
-  callers. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and `compare_func` follow
-  it): n64_app and gol_font_base so far (the others wait on a draft or a TU cut). A `static` global's pair is named
+  tiled_surface too; game_main's pair and functions match. The tail of small functions after
+  `_GLOBAL_.D` is the same TU's. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and
+  `compare_func` follow it): all but game_main, which waits on a draft. A `static` global's pair is named
   after the source file (`_GLOBAL_.I.src_main_n64_app.cpp`), a TU with an earlier public
   definition after that (`_GLOBAL_.I.Game_InitHeaps`); a plain uninitialised global goes to
   `.data`, a `static` one to `.bss`.
@@ -889,3 +888,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`Font_ClipGlyph`, `drawGlyphs`).
 - Unrelated values sharing a saved register in a large function can be one reused variable: try that before
   statement orders (`drawWrapped`: the word's start and width, then the glyph index and run length).
+- `if (a && b) x = f(); else if (!b) x = size; else ...` gives the same code as nested `if`s with `x = size` in two
+  arms (the second test of `b` is jump-threaded), with one reference to `size` instead of two. References in
+  loops weigh most in the allocator's priority, so this decides which of two values takes the lower saved
+  register (`computeGrid__12TiledSurface`).
+- The same register for an index in one loop and an unrelated value in a later one (`$t0`: the outer index, then
+  the best slot; `$a3`: the shift, then the best difference) is one variable used for both
+  (`computeGridPow2__12TiledSurface`).

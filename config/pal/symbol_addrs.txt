@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (459) ----
+// ---- .data (460) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9211,6 +9211,7 @@ gDefaultCharSet = 0x8006F6D8;
 D_8006F62C = 0x8006F6DC;
 gBmpReader = 0x8006F6E0;
 gTgaReader = 0x800705B8;
+D_80070AE4 = 0x80070B94;
 gImgBlackColor = 0x80070BA0;
 gTrackDataHeap = 0x80070BB0;
 D_80070B04 = 0x80070BB4;

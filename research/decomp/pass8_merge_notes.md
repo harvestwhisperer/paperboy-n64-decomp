@@ -79,7 +79,7 @@ builds `n64_app` that way and the whole TU matches (its pair is named after the 
   in C. Once it matches: add the file to `O3_SRCS`, define `gGameContext`, rename the pair
   `_GLOBAL_.I.Game_InitHeaps`.
 - `tiled_surface` and `gol_font_base`: `-O3` too; `gol_font_base_inline` and
-  `tiled_surface_methods` are probably their deferred tails, not TUs of their own (a cut review).
+  `tiled_surface_methods` are probably their deferred tails, not TUs of their own (confirmed: passes 11, 12).
 - `object_record`'s in-class ctor/dtor copies (4 drafts) may be the same effect.
 
 Open from O (proposals):

@@ -509,8 +509,8 @@ Open from phase 6:
   87.1%), 529 `NON_MATCHING` drafts, no asm; 65.3% of code bytes done; 199 game TUs fully
   matched. GameObject is in its original `#pragma implementation` layout. The main TUs with a
   static pair were built `-O3`: the Makefile's `O3_SRCS` (n64_app matches whole)
-  - [ ] `-O3` for `game_main` (after `Game_InitHeaps` matches) and `tiled_surface` (its `_methods` cut
-    is probably the deferred tail of the same TU, as `gol_font_base_inline` was: pass 11)
+  - [ ] `-O3` for `game_main` (after `Game_InitHeaps` matches); `gol_font_base` (pass 11) and
+    `tiled_surface` (pass 12) are done
   - [ ] Layouts the workers proved but read through casts (`pass8_merge_notes.md`):
     `GameSubContext` 0x15C/0x188/0x18C..0x1A4, `RouteMap` 0x0/0x64/0x648, `LevelDb`, the effect
     records' floats, `GroundSurface`, `GolRenderDevice::drawScreenTriangle`'s fifth argument
@@ -521,8 +521,11 @@ Open from phase 6:
   (91.2%), 486 drafts. `ui_round_results` matches whole, its `.data` compiled
 - [x] Pass 11: `gol_font_base` (`research/decomp/pass11.md`): 5,067 / 5,539 matched (91.5%), 472
   drafts. One TU with `gol_font_base_inline`, built `-O3`; matches whole
-- [ ] Later passes: the 472 drafts (phase 10); first those whose references differ (table in
-  `pass11.md`), then `nm_rank.py`'s nearest
+- [x] Pass 12: `tiled_surface` (`research/decomp/pass12.md`): 5,071 / 5,539 matched (91.6%), 468
+  drafts. One TU with `tiled_surface_methods`, built `-O3`; matches whole
+- [ ] Later passes: the 468 drafts (phase 10); `game_main`, the 40 whose code matches already (parked for
+  a vtable or literal, `pass12.md`), those whose references differ (table in `pass11.md`), then
+  `nm_rank.py`'s nearest
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

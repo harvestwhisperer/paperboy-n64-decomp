@@ -18,8 +18,6 @@ update__11SoundSourceP13SoundListener,src/main/sound_source,1,maxVol/sumVol/sumP
 start__13MusSoundVoicel,src/main/mus_sound_voice,1,the stack argument is stored before the effect number is loaded into $a0
 SfxRegistry_ReadSpb,src/main/spb_reader,1,one switch case constant in $a3 instead of $v0
 SfxBank_ReadSrb,src/main/srb_reader,1,the count is copied to $s1 two instructions later
-computeGrid__12TiledSurface,src/main/tiled_surface,1,"size and the col * maxH induction variable swap s4/s5"
-computeGridPow2__12TiledSurface,src/main/tiled_surface,1,register allocation of the loop counters
 _._18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls the implicit GolTiledSurfaceSet destructor, not the seg2 base's _._16GolImageDatabase (base class not modelled)"
 __18N64TiledSurfaceSet,src/main/n64_tiled_surface_set,2,"calls GolNameTable's constructor, not the seg2 base's __16GolImageDatabase (base class not modelled)"
 poseSkeleton__17GolAnimatedEntityl,src/main/gol_animated_entity,1,stack slots and registers of the locals in the blend set-up
@@ -456,8 +454,6 @@ render__6Player,src/seg2/player,3,draft: 0x58 bytes longer; one more saved float
 update__13DrivingMotionl,src/seg2/driving_motion,3,draft written section by section from the asm (0x31B8 bytes vs 0x3270): unverified; frame 0x88 smaller (the ROM keeps a separate slot for most temporaries)
 _GLOBAL_.I.gGameContext,src/main/game_main,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
 _GLOBAL_.D.gGameContext,src/main/game_main,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
-_GLOBAL_.I.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it after _GLOBAL_.D (the ROM's order comes from -O3)
-_GLOBAL_.D.gBmpReader,src/main/tiled_surface,1,same code; -O2 emits it before _GLOBAL_.I (the ROM's order comes from -O3)
 func_8003DCA4,src/main/mus_audio_driver,1,same code (_._7GolFile from init's local GolFile); emitted after the vtables, not before MusAudioDriver_IsPaused
 _._15ObjectGroupIter,src/seg2/object_record,2,the empty destructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
 __15ObjectGroupIter,src/seg2/object_record,2,the empty constructor is defined inline before its users; -O2 never emits it in place (-O3 would: docs/compiler.md)
