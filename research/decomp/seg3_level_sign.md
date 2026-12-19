@@ -19,34 +19,33 @@
   `gNextLevelName` (ui_commands's data).
 - Strings: "NULL", the element names above, "%d", "NEED", "GET", "+%d", "TOTAL", "of %d",
   "LEVEL", "COMPLETE!", "SCORE", "INFO", "%c", "STTutor".
-- Data owned: `.rodata` (literals, the vtable `_vt.9LevelSign` as a stub); `.data` `gLevelSignTurn`..
+- Data owned: `.rodata` (literals, the vtable `_vt.9LevelSign`); `.data` `gLevelSignTurn`..
   `gLevelSignBlinkTimer` (turn state, blink timer; `level_sign.h`). The junk after the last literal (1.7f) is
   `pad/seg3_8012AED8`.
 - Types: `include/types/level_sign.h`. Declared in `ui_commands.h`: `gNextLevelIndex`..`gNextLevelName`.
-- Emission: the strings at the head of `.rodata` ("OVMM", "SBHP", "LRAR".."RGAR") belong to
-  `drawName__9LevelSignPCc`, `placeSbhp__9LevelSignP5Vec3f`, `updateArrows__9LevelSignl`, an inline tail in the original; they are
-  `static inline` helpers at the top (also inlined into slots 26 and 27), and the tail bodies
-  are ordinary functions after the vtable stub. `drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol` and `drawScore__9LevelSignP11LevelRecord` match but
-  stay parked: their literals ("%d", "TOTAL", "DUMY", "MBOX") are shared with parked functions
-  and come first in those functions' places.
+- Emission: the strings at the head of `.rodata` ("OVMM", "SBHP", "LRAR".."RGAR") are those of the small functions
+  `drawName__9LevelSignPCc`, `placeSbhp__9LevelSignP5Vec3f` and `updateArrows__9LevelSignl`, first in the source;
+  `render__9LevelSign` and `advance__9LevelSignl` inline two of them.
 - Versions: identical code.
+- Build: `-O3` (the Makefile's `O3_SRCS`), the source in its natural order: the small functions come out
+  after the larger ones, in reverse order of definition. Matches whole in both versions.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `drawArrows__9LevelSign` | the arrows, "NEED", "GET n" | slot 27 | NON_MATCHING tier 2 | |
-| `drawMedal__9LevelSign` | the medal and "+n" | slot 27 | NON_MATCHING tier 2 | |
-| `drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol` | counts, "LEVEL COMPLETE!" | slot 27 | NON_MATCHING tier 1 (matches; literals) | |
-| `drawScore__9LevelSignP11LevelRecord` | "SCORE"/"TOTAL" (unused) | none | NON_MATCHING tier 1 (matches; literals) | |
-| `render__9LevelSign` | slot 27: draws the sign | vtable | NON_MATCHING tier 2 | |
-| `drawInfoPanel__9LevelSignP9UiElementSc` | the info panel (link 5) | slot 27 | NON_MATCHING tier 2 | |
-| `advance__9LevelSignl` | slot 26: arrows, timers, turn end, idle animation | vtable | NON_MATCHING tier 1 | |
-| `focusIn__9LevelSign` | slot 60: focus | vtable | NON_MATCHING tier 1 | |
-| `select__9LevelSign` | slot 62: starts the level | vtable | NON_MATCHING tier 2 | |
+| `drawArrows__9LevelSign` | the arrows, "NEED", "GET n" | slot 27 | matching | |
+| `drawMedal__9LevelSign` | the medal and "+n" | slot 27 | matching | |
+| `drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol` | counts, "LEVEL COMPLETE!" | slot 27 | matching | |
+| `drawScore__9LevelSignP11LevelRecord` | "SCORE"/"TOTAL" (unused) | none | matching | |
+| `render__9LevelSign` | slot 27: draws the sign | vtable | matching | |
+| `drawInfoPanel__9LevelSignP9UiElementSc` | the info panel (link 5) | slot 27 | matching | |
+| `advance__9LevelSignl` | slot 26: arrows, timers, turn end, idle animation | vtable | matching | |
+| `focusIn__9LevelSign` | slot 60: focus | vtable | matching | |
+| `select__9LevelSign` | slot 62: starts the level | vtable | matching | |
 | `findNextLocked__9LevelSign` | the first level not yet open | slot 62 | matching | |
-| `pressRight__9LevelSign`, `pressLeft__9LevelSign`, `pressUp__9LevelSign`, `pressDown__9LevelSign` | slots 63, 65, 67, 69: turns | vtable | NON_MATCHING tier 2, tier 2, matching, tier 2 | |
+| `pressRight__9LevelSign`, `pressLeft__9LevelSign`, `pressUp__9LevelSign`, `pressDown__9LevelSign` | slots 63, 65, 67, 69: turns | vtable | matching | |
 | `focusOut__9LevelSign` | slot 61: not shown | vtable | matching | |
-| `_._9LevelSign`, `__9LevelSign` | destructor, constructor | vtable, `makeLevelSign__9UiManagerP12ObjectRecord` | NON_MATCHING tier 1: atlas names | `_._9LevelSign`, `__9LevelSign` |
+| `_._9LevelSign`, `__9LevelSign` | destructor, constructor | vtable, `makeLevelSign__9UiManagerP12ObjectRecord` | matching | `_._9LevelSign`, `__9LevelSign` |
 | `release__9LevelSign` | slot 24 | vtable | matching | |
 | `setTextScale__9LevelSign`..`func_80139C90` | inline tail: text scale 1.3, the arrows' update, "SBHP" placement, the name on "OVMM", empties | none | matching | |
 | `reset__9LevelSign` | slot 57: hidden, everything reset | vtable | matching | |
@@ -59,6 +58,6 @@
 - `GameSettings::unk20[]` is indexed by level - 1 for levels 12 and 19.
 
 ## Reported to the coordinator
-- Renames: `_._9LevelSign -> _._9LevelSign`, `__9LevelSign -> __9LevelSign`,
-  `_vt.9LevelSign -> _vt.9LevelSign` (auto).
 - Layout: `GameSubContext` 0x15C `u8`; `countLevelFlags__14GameSubContextUc` returns `s8`.
+- Rename: `drawInfoPanel__9LevelSignP9UiElementSc -> drawInfoPanel__9LevelSignP9UiElementl`: the index is an `s32`
+  (the caller passes it unextended); the header keeps the atlas name through an asm label until then.

@@ -16,26 +16,27 @@
   fireflies!", "The evil Dr. Tesla%C\t created a monster!...", "AHHHH!!! ZOMBIES!!!%C\t whack
   them!", "The Aliens have%C\t kidnapped %P!...") with "NULL" and "" at the head of `.rodata`;
   the draw's strings above.
-- Data owned: `.rodata` `sLevelGoalStrings` (the goal texts; gLevelGoalTexts's words point into it as raw
-  numbers, not relocations: a shifted build breaks them), the functions' literals, the vtable
-  `_vt.12UiLevelIntro` (76 slots, `INCLUDE_RODATA`). `.data` `gLevelIntroStartRequest` (the "started" request),
-  `gLevelGoalTexts` (28 text pointers, then a 0 word and two words of junk code).
+- Data owned: `.rodata` `sLevelGoalStrings` (the goal texts of `gLevelGoalTexts`, after an unused "NULL"), the functions' literals, the vtable
+  `_vt.12UiLevelIntro` (76 slots). `.data` `gLevelIntroStartRequest` (the "started" request),
+  `gLevelGoalTexts` (28 text pointers; linker padding after them).
 - Types: `include/types/ui_level_intro.h` (`UiLevelIntro_Pair` for the map's two words).
 - Versions: identical.
+- Build: `-O3` (the Makefile's `O3_SRCS`), the source in its natural order: the small functions come out
+  after the larger ones, in reverse order of definition. Matches whole in both versions.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `render__12UiLevelIntro` | slot 27: draws the intro | vtable | NON_MATCHING tier 1: s3/s4 swapped | |
-| `drawHousesToHit__12UiLevelIntroP9LevelInfo` | the map's houses to hit, or LEVEL COMPLETE | slot 27 | NON_MATCHING tier 2: the ROM keeps a second copy of the text drawer | |
-| `drawGoalAndTargets__12UiLevelIntro` | the goal text and the medal targets | slot 27 | NON_MATCHING: matches; shares "%d" with `drawHousesToHit__12UiLevelIntroP9LevelInfo` | |
+| `render__12UiLevelIntro` | slot 27: draws the intro | vtable | matching | |
+| `drawHousesToHit__12UiLevelIntroP9LevelInfo` | the map's houses to hit, or LEVEL COMPLETE | slot 27 | matching | |
+| `drawGoalAndTargets__12UiLevelIntro` | the goal text and the medal targets | slot 27 | matching | |
 | `advance__12UiLevelIntrol` | slot 26: nothing | vtable | matching | |
 | `func_8013B6AC` | nothing (no caller) | none | matching | |
 | `pressLeft__12UiLevelIntro`..`pressUp__12UiLevelIntro` | slots 65, 63, 73, 72, 71, 74, 69, 67: nothing / return 1 | vtable | matching | |
 | `select__12UiLevelIntro` | slot 62 (action 0): event 0x7B, hides the map, sets gLevelIntroStartRequest | vtable | matching | |
 | `focusOut__12UiLevelIntro` | slot 61: loses the focus (event 0x7B) | vtable | matching | |
 | `focusIn__12UiLevelIntro` | slot 60: gains the focus, keeps the round state, shows the map | vtable | matching | |
-| `_._12UiLevelIntro` | destructor | vtable | NON_MATCHING tier 1: matches, needs its atlas name | `_._12UiLevelIntro` |
+| `_._12UiLevelIntro` | destructor | vtable | matching | `_._12UiLevelIntro` |
 | `__12UiLevelIntro` | constructor (asm label) | `makeLevelIntro__9UiManagerP12ObjectRecord` | matching | `__12UiLevelIntro` |
 | `release__12UiLevelIntro` | slot 24: base's | vtable | matching | |
 | `reset__12UiLevelIntro` | slot 57: starts: clears the kept state, the map's unk58 = 1 | vtable | matching | |
@@ -50,12 +51,11 @@
 - The units say what the targets count, so the level kinds can be named from them once the
   level list is known (`LevelInfo::unk24`).
 
+- `render__12UiLevelIntro` needs its last test inside a loop (`do ... while (0)` here) for the ROM's registers;
+  the original form is unknown.
+
 ## Reported to the coordinator
-- Renames: `_vt.12UiLevelIntro -> _vt.12UiLevelIntro`, `_._12UiLevelIntro -> _._12UiLevelIntro`,
-  `__12UiLevelIntro -> __12UiLevelIntro` (auto).
 - Fields read through casts: `GameSubContext::unk188` is an `f32`, `GameSubContext` 0x198 is a
   12-byte value like `unk18C`/`unk1A4` (pad198), `RouteMap` 0x648 holds 8 bytes (pad647);
   `RouteMap::shownCount` is read as a byte (lbu 0x63F).
 - Added `RouteMap::drawScreen__8RouteMap()` (game.h, existing method, no arguments).
-- gLevelGoalTexts holds raw pointers (not relocated): defining the table in C++ (once the TU has no
-  stubs) puts the texts back at the head of `.rodata` and makes them relocatable.

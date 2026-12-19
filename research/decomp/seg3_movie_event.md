@@ -11,6 +11,8 @@
 - Types: `MovieEvent`, `MovieListener` (the listener interface: one start/stop pair per event
   class) in `include/types/movie_event.h`.
 - Versions: identical.
+- Build: `-O3` (the Makefile's `O3_SRCS`), the source in its natural order: the small functions come out
+  after the larger ones, in reverse order of definition. Matches whole in both versions.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
@@ -21,14 +23,9 @@
 | `begin__10MovieEventP5MovieP13MovieListener` | `vfunc5`: start (active = 1, listener slot 1) | vtables | matching | |
 | `drawTranslucent__10MovieEventP15GolRenderDevice`, `draw__10MovieEventP15GolRenderDevice`, `update__10MovieEventl` | `vfunc4`, `vfunc3`, `vfunc2`: empty | vtables | matching | |
 | `clear__10MovieEvent` | clears the fields | ctor, dtor | matching | |
-| `_._10MovieEvent` | destructor | vtables, subclass destructors | NON_MATCHING tier 1: matches, needs `_._10MovieEvent` | `_._10MovieEvent` |
-| `__10MovieEvent` | constructor | subclass constructors | NON_MATCHING tier 1: matches, needs `__10MovieEvent` and `_vt.10MovieEvent` | `__10MovieEvent` |
+| `_._10MovieEvent` | destructor | vtables, subclass destructors | matching | `_._10MovieEvent` |
+| `__10MovieEvent` | constructor | subclass constructors | matching | `__10MovieEvent` |
 | `isActive__10MovieEvent`…`getPrev__10MovieEvent` | accessors (active, duration, end, start, next, prev); nobody calls them (the inline tail of the class) | — | matching | |
 
 ## Open questions
-- The accessors at the end are unreferenced: the class's inline members emitted by `#pragma
-  implementation`. Written as ordinary functions in ROM order; the order is the same.
-
-## Reported to the coordinator
-- Renames: `_vt.10MovieEvent -> _vt.10MovieEvent`, `_._10MovieEvent -> _._10MovieEvent`,
-  `__10MovieEvent -> __10MovieEvent` (auto, the class's vtable/ctor/dtor).
+- The accessors are unreferenced: small functions at the head of the source.
