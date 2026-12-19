@@ -32,8 +32,59 @@ inline s32 GolMaterialDatabase::hasDevice() {
 #include "src/main/pak_note_name.h"
 #include "ids/tokens/mdb.h"
 
-#ifdef NON_MATCHING
-void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) {  // differs: v0/v1 and t-register choices in three blocks
+GolMaterialDatabase::GolMaterialDatabase() {
+    device = NULL;
+    next = NULL;
+    source = NULL;
+    count = 0;
+}
+
+GolMaterialDatabase::~GolMaterialDatabase() {
+    clear();
+}
+
+void GolMaterialDatabase::createFromSource(GolRenderDevice* dev, MaterialSource* src, u32 n) {
+    if (device != NULL) {
+        clear();
+    }
+    device = dev;
+    dev->addMaterialSet(this);
+    source = src;
+    count = n;
+    GolNameTable::init(n);
+    allocMaterials();
+    loadMaterials();
+}
+
+void GolMaterialDatabase::clear() {
+    count = 0;
+    if (device != NULL) {
+        device->removeMaterialSet(this);
+        device = NULL;
+    }
+    if (entries != NULL) {
+        GolNameTable::clear();
+    }
+}
+
+void GolMaterialDatabase::unloadMaterials() {
+}
+
+void GolMaterialDatabase::reloadMaterials() {
+}
+
+void GolMaterialDatabase::createDefault(GolRenderDevice* dev, u32 n) {
+    if (device != NULL) {
+        clear();
+    }
+    device = dev;
+    dev->addMaterialSet(this);
+    count = n;
+    GolNameTable::init(n);
+    allocMaterials();
+}
+
+void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) {
     GolFileParser* file;
     u32 i;
     GolMaterialSettings exp;
@@ -230,9 +281,21 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                     exp.flags = (exp.flags & ~0x400000) | 0x200000;
                     break;
                 case MDB_Opacity:
+                    exp.dstBlend = file->readInt();
+                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    break;
                 case MDB_Opacity2:
+                    exp.dstBlend = file->readInt();
+                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    break;
                 case MDB_Opacity3:
+                    exp.dstBlend = file->readInt();
+                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    break;
                 case MDB_Opacity4:
+                    exp.dstBlend = file->readInt();
+                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    break;
                 case MDB_Opacity5:
                     exp.dstBlend = file->readInt();
                     exp.flags = (exp.flags & ~0x2100) | 0x1200;
@@ -250,35 +313,24 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
     loadMaterials();
     delete file;
 }
-#else
-INCLUDE_RODATA("src/seg2/gol_material_database", D_800BCF70);
 
-INCLUDE_ASM("src/seg2/gol_material_database", load__19GolMaterialDatabaseP15GolRenderDevicePCcl);
-
-INCLUDE_RODATA("src/seg2/gol_material_database", D_800BCF7C);
-
-INCLUDE_RODATA("src/seg2/gol_material_database", jtbl_800BCFA8);
-
-INCLUDE_RODATA("src/seg2/gol_material_database", jtbl_800BD050);
-
-INCLUDE_RODATA("src/seg2/gol_material_database", jtbl_800BD070);
-
-INCLUDE_RODATA("src/seg2/gol_material_database", D_800BD0A0);
-#endif
-
-#ifdef NON_MATCHING
-void GolMaterialDatabase::loadMaterials() {  // differs: material and the index swap s0/s1
+void GolMaterialDatabase::loadMaterials() {
     u32 i;
     GolMaterialSettings exp;
 
     if (source != NULL) {
         for (i = 0; i < count; i++) {
-            GolMaterial* material = getMaterial(i);
+            GolMaterial* material;
+            do {
+                material = getMaterial(i);
+            } while (0);
             if (material->flags & 1) {
                 continue;
             }
             source->getSettings(i, &exp);
-            material->importFrom((GolRenderDeviceCaps*)device, &exp);
+            do {
+                material->importFrom((GolRenderDeviceCaps*)device, &exp);
+            } while (0);
             loadMaterial(i);
         }
     } else {
@@ -291,62 +343,3 @@ void GolMaterialDatabase::loadMaterials() {  // differs: material and the index 
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/gol_material_database", loadMaterials__19GolMaterialDatabase);
-#endif
-
-void GolMaterialDatabase::createDefault(GolRenderDevice* dev, u32 n) {
-    if (device != NULL) {
-        clear();
-    }
-    device = dev;
-    dev->addMaterialSet(this);
-    count = n;
-    GolNameTable::init(n);
-    allocMaterials();
-}
-
-void GolMaterialDatabase::reloadMaterials() {
-}
-
-void GolMaterialDatabase::unloadMaterials() {
-}
-
-void GolMaterialDatabase::clear() {
-    count = 0;
-    if (device != NULL) {
-        device->removeMaterialSet(this);
-        device = NULL;
-    }
-    if (entries != NULL) {
-        GolNameTable::clear();
-    }
-}
-
-void GolMaterialDatabase::createFromSource(GolRenderDevice* dev, MaterialSource* src, u32 n) {
-    if (device != NULL) {
-        clear();
-    }
-    device = dev;
-    dev->addMaterialSet(this);
-    source = src;
-    count = n;
-    GolNameTable::init(n);
-    allocMaterials();
-    loadMaterials();
-}
-
-GolMaterialDatabase::~GolMaterialDatabase() {
-    clear();
-}
-
-GolMaterialDatabase::GolMaterialDatabase() {
-    device = NULL;
-    next = NULL;
-    source = NULL;
-    count = 0;
-}
-
-#ifndef NON_MATCHING
-INCLUDE_ASM("src/seg2/gol_material_database", func_80122178);
-#endif

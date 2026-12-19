@@ -1428,3 +1428,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   The compiler does turn `return f(...)` into a jump in a function with a result, but `$v0` is then live at the end.
 - An empty function with a frame (`addiu $sp, -0x18; jr; addiu $sp, 0x18`): calls in an `if (0)`, deleted after their argument area was
   counted; the epilogue's slot is filled only when the deleted code used a parameter (`func_800F4D48`).
+- A jump table's address loaded at its `switch` (`lui $v0; addiu $v0; sll $v1; addu $v1, $v1, $v0`) where the draft has it rebuilt in a
+  far register: loop.c did not hoist it in the ROM, because the loop had more instructions then (dump `-dL`: hoisted while (61 - 3 * already moved) *
+  savings * life reaches the loop's count). The missing ones were cases written out with the same body, merged later
+  (`load__19GolMaterialDatabase...`, five `Opacity` cases; 328 insns against the 349 needed).

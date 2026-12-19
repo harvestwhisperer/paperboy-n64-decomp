@@ -5553,12 +5553,12 @@ D_800BCF38,rodata,,800BCF38,800BD038,,pad/seg2_800BCF38,,auto,linker padding aft
 D_800BCF40,rodata,,800BCF40,800BD040,,src/seg2/material_key,literal,auto,Unable to find named material:
 D_800BCF60,rodata,,800BCF60,800BD060,,src/seg2/material_key,literal,auto,(assert message)
 D_800BCF64,rodata,,800BCF64,800BD064,,pad/seg2_800BCF64,,auto,linker padding after tu_E99D0's .rodata
-D_800BCF70,rodata,,800BCF70,800BD070,,src/seg2/gol_material_database,,auto,(assert message)
-D_800BCF74,rodata,,800BCF74,800BD074,,src/seg2/gol_material_database,,auto,.mdb (binary material database extension)
-D_800BCF7C,rodata,,800BCF7C,800BD07C,,src/seg2/gol_material_database,,auto,Mat def file references unknown texture: (strcpy source)
-jtbl_800BCFA8,rodata,,800BCFA8,800BD0A8,,src/seg2/gol_material_database,,auto,
-jtbl_800BD050,rodata,,800BD050,800BD150,,src/seg2/gol_material_database,,auto,
-jtbl_800BD070,rodata,,800BD070,800BD170,,src/seg2/gol_material_database,,auto,
+D_800BCF70,rodata,,800BCF70,800BD070,,src/seg2/gol_material_database,literal,auto,(assert message)
+D_800BCF74,rodata,,800BCF74,800BD074,,src/seg2/gol_material_database,literal,auto,.mdb (binary material database extension)
+D_800BCF7C,rodata,,800BCF7C,800BD07C,,src/seg2/gol_material_database,literal,auto,Mat def file references unknown texture: (strcpy source)
+jtbl_800BCFA8,rodata,,800BCFA8,800BD0A8,,src/seg2/gol_material_database,literal,auto,
+jtbl_800BD050,rodata,,800BD050,800BD150,,src/seg2/gol_material_database,literal,auto,
+jtbl_800BD070,rodata,,800BD070,800BD170,,src/seg2/gol_material_database,literal,auto,
 D_800BD0A0,rodata,,800BD0A0,800BD1A0,,src/seg2/gol_material_database,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 _vt.19GolMaterialDatabase,rodata,,800BD150,800BD250,,src/seg2/gol_material_database,,tentative,
 _vt.14GolWorldEntity,rodata,,800BD1B0,800BD2B0,,src/seg2/gol_world_entity,,tentative,
