@@ -58,7 +58,7 @@ boundary	section	label	tu	words	where
 80005440	rodata	D_8000542C	src/main/sound_front_end	80040848/00000000	end
 80005490	rodata	D_80005488	src/main/sfx_voice	80040E90/00000000	end
 800054D0	rodata	D_800054B8	src/main/sfx_set	80041A74/00000000	end
-800054F0	rodata	sDefaultListenerUp	src/main/sfx_player	80041770/00000000	end
+800054F0	rodata	D_800054DC	src/main/sfx_player	80041770/00000000	end
 80005520	rodata	D_80005510	src/main/spb_reader	8000FE7C/00000000	end
 80005530	rodata	D_80005520	src/main/smb_reader	8000FE7C/00000000	end
 80005570	rodata	D_80005558	src/main/srb_reader	8000FE7C/00000000	end

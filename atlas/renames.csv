@@ -10479,3 +10479,5 @@ date,old,new,reason
 2026-12-19,sMapCameraUp,D_800B699C,compiler literal of route_map
 2026-12-19,sMapCameraEye,D_800B69AC,compiler literal of route_map
 2026-12-19,sMapCameraTarget,D_800B69B8,compiler literal of route_map
+2026-12-19,sDefaultListenerForward,D_800054D0,a pooled constant aggregate: the C writes the literal
+2026-12-19,sDefaultListenerUp,D_800054DC,a pooled constant aggregate: the C writes the literal

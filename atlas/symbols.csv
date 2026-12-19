@@ -345,11 +345,11 @@ D_80002BC0,rodata,,80002BC0,80002BC0,,src/main/n64_material_set,literal,auto,"""
 _vt.14N64MaterialSet,rodata,,80002BC8,80002BC8,,src/main/n64_material_set,,tentative,_vt.12Unk_80002BC8 (tu_2F430 emits it; aliased there until renamed)
 D_80002C28,rodata,,80002C28,80002C28,,src/main/n64_material_set,static,auto,local copy of _vt.12Unk_80002C28 (the compiler emits it in each TU that constructs one)
 D_80002C38,rodata,,80002C38,80002C38,,pad/main_80002C38,,auto,linker padding after tu_2F430's .rodata
-D_80002C40,rodata,,80002C40,80002C40,,src/main/n64_model,,auto,""""" of tu_2F750's asserts (a stub: the ROM puts it before earlier functions' float literals)"
-D_80002C44,rodata,,80002C44,80002C44,,src/main/n64_model,,auto,
-D_80002C48,rodata,,80002C48,80002C48,,src/main/n64_model,,auto,
-D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/n64_model,,auto,
-D_80002C50,rodata,,80002C50,80002C50,,src/main/n64_model,,auto,
+D_80002C40,rodata,,80002C40,80002C40,,src/main/n64_model,literal,auto,
+D_80002C44,rodata,,80002C44,80002C44,,src/main/n64_model,literal,auto,
+D_80002C48,rodata,,80002C48,80002C48,,src/main/n64_model,literal,auto,
+D_80002C4C,rodata,,80002C4C,80002C4C,,src/main/n64_model,literal,auto,
+D_80002C50,rodata,,80002C50,80002C50,,src/main/n64_model,literal,auto,
 _vt.8N64Model,rodata,,80002C58,80002C58,,src/main/n64_model,,tentative,_vt.12Unk_80002C58 (tu_2F750 emits it; aliased there until renamed)
 D_80002CE8,rodata,,80002CE8,80002CE8,,pad/main_80002CE8,,auto,linker padding after tu_2F750's .rodata
 D_80002CF0,rodata,,80002CF0,80002CF0,,src/main/n64_palette,literal,auto,empty string
@@ -631,8 +631,9 @@ D_80005490,rodata,,80005490,80005490,,src/main/sfx_set,literal,auto,string GAMED
 D_800054A8,rodata,,800054A8,800054A8,,src/main/sfx_set,literal,auto,string GAMEDATA\AUDIO
 D_800054B8,rodata,,800054B8,800054B8,,src/main/sfx_set,literal,auto,string GAMEDATA
 D_800054C4,rodata,,800054C4,800054C4,,pad/main_800054C4,,auto,linker padding after tu_4CD90's .rodata
-sDefaultListenerForward,rodata,,800054D0,800054D0,,src/main/sfx_player,,tentative,"Vec3f {0,0,1}: default listener forward"
-sDefaultListenerUp,rodata,,800054DC,800054DC,,src/main/sfx_player,,tentative,"Vec3f {0,1,0}: default listener up"
+D_800054D0,rodata,,800054D0,800054D0,,src/main/sfx_player,literal,auto,"Vec3f {0,0,1}: default listener forward"
+D_800054DC,rodata,,800054DC,800054DC,,src/main/sfx_player,literal,auto,"Vec3f {0,1,0}: default listener up"
+D_800054E8,rodata,,800054E8,800054E8,,pad/main_800054E8,,auto,linker padding after sfx_player's .rodata
 D_800054F0,rodata,,800054F0,800054F0,,src/main/spb_reader,,auto,
 D_80005500,rodata,,80005500,80005500,,src/main/spb_reader,,auto,
 D_80005504,rodata,,80005504,80005504,,src/main/spb_reader,,auto,
@@ -3562,6 +3563,7 @@ D_80076D34,data,,80076D34,80076DE4,,pad/main_80076D34,,auto,linker padding after
 gSfxSetTable,data,,80076D40,80076DF0,,src/main/sfx_set_table,global,tentative,Unk_8004C74C* the sound sets (set by its constructor)
 D_80076D44,data,,80076D44,80076DF4,,pad/main_80076D44,,auto,linker padding after tu_4D0D0's .data
 gSfxPlayer,data,,80076D50,80076E00,,src/main/sfx_player,global,tentative,Unk_8004D350* the sound player (set by its constructor)
+D_80076D54,data,,80076D54,80076E04,,pad/main_80076D54,,auto,linker padding after sfx_player's .data
 gSfxVariantCounter,data,,80076D60,80076E10,,src/main/sfx_handle,global,tentative,u32 counter picking sound variants
 D_80076D64,data,,80076D64,80076E14,,pad/main_80076D64,,auto,linker padding after tu_4DF80's .data
 gSfxBankList,data,,80076D70,80076E20,,src/main/sfx_bank_list,global,tentative,Unk_8004DB44* the bank list (set by its constructor)
@@ -8313,19 +8315,20 @@ D_80127658,data,,80127658,80127858,,src/seg2/chase_camera,,auto,
 gChaseCamera,data,,8012765C,8012785C,,src/seg2/chase_camera,,tentative,Unk_800B4F90* (the bike)
 gFreeCamera,data,,80127660,80127860,,src/seg2/free_camera,,tentative,Unk_800B5308* (tu_9BBD0's free camera driver)
 gCameraRig,data,,80127670,80127870,,src/seg2/camera_rig,,tentative,Unk_800D4674* (the camera rig)
-gCameraInputButtonMap,data,,80127680,80127880,,,,tentative,
-gCameraInputAxisMap,data,,801276A0,801278A0,,src/seg2/input_router,,tentative,
-gCameraInputAuxAxes,data,,801276A8,801278A8,,src/seg2/input_router,,tentative,
-gCameraInputPadAxes,data,,801276C8,801278C8,,src/seg2/input_router,,tentative,
-gCameraInputMaps,data,,801276E8,801278E8,,src/seg2/input_router,,tentative,
-gInputRouter,data,,80127700,80127900,,src/seg2/input_router,,tentative,Unk_800D5E54* (the input router)
-gLastStickX,data,,80127704,80127904,,src/seg2/input_router,,tentative,f32: the stick x func_800D4E54 saw last
-gLastStickY,data,,80127708,80127908,,src/seg2/input_router,,tentative,f32: the stick y func_800D4E54 saw last
-gMenuInputButtonMap,data,,80127710,80127910,,,,tentative,
-gMenuInputAxisMap,data,,80127730,80127930,,src/seg2/player_input,,tentative,
-gMenuInputAuxAxes,data,,80127738,80127938,,src/seg2/player_input,,tentative,
-gMenuInputPadAxes,data,,80127758,80127958,,src/seg2/player_input,,tentative,
-gMenuInputMaps,data,,80127778,80127978,,src/seg2/player_input,,tentative,
+gCameraInputButtonMap,data,,80127680,80127880,,src/seg2/camera_input,,tentative,
+gCameraInputAxisMap,data,,801276A0,801278A0,,src/seg2/camera_input,,tentative,
+gCameraInputAuxAxes,data,,801276A8,801278A8,,src/seg2/camera_input,,tentative,
+gCameraInputPadAxes,data,,801276C8,801278C8,,src/seg2/camera_input,,tentative,
+gCameraInputMaps,data,,801276E8,801278E8,,src/seg2/camera_input,,tentative,
+gInputRouter,data,,80127700,80127900,,src/seg2/input_router,global,tentative,Unk_800D5E54* (the input router)
+gLastStickX,data,,80127704,80127904,,src/seg2/input_router,global,tentative,f32: the stick x func_800D4E54 saw last
+gLastStickY,data,,80127708,80127908,,src/seg2/input_router,global,tentative,f32: the stick y func_800D4E54 saw last
+D_8012770C,data,,8012770C,8012790C,,pad/seg2_8012770C,,auto,linker padding after input_router's .data
+gMenuInputButtonMap,data,,80127710,80127910,,src/seg2/menu_input,,tentative,
+gMenuInputAxisMap,data,,80127730,80127930,,src/seg2/menu_input,,tentative,
+gMenuInputAuxAxes,data,,80127738,80127938,,src/seg2/menu_input,,tentative,
+gMenuInputPadAxes,data,,80127758,80127958,,src/seg2/menu_input,,tentative,
+gMenuInputMaps,data,,80127778,80127978,,src/seg2/menu_input,,tentative,
 gControlActions,data,,80127790,80127990,,src/seg2/player_input,,tentative,
 gControllerButtons,data,,80127810,80127A10,,src/seg2/player_input,,tentative,
 gLayoutSlotGlyphs,data,,80127860,80127A60,,src/seg2/player_input,,tentative,

@@ -1048,3 +1048,6 @@ pad/seg2_800BC328,pad,,,split,linker padding after text_renderer's .rodata
 pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
 pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)
 pad/seg3_80129DEC,pad,,,split,linker padding after screen_fade's .rodata
+pad/seg2_8012770C,pad,,,split,linker padding after input_router's .data
+pad/main_80076D54,pad,,,split,linker padding after sfx_player's .data
+pad/main_800054E8,pad,,,split,linker padding after sfx_player's .rodata

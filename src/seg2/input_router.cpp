@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma implementation "input_router.h"
 #include "types/input_router.h"
 #include "types/input_handler.h"
 #include "types/n64_controller_system.h"
@@ -10,127 +9,225 @@
 #include "src/seg2/input_router.h"
 #include "src/seg2/player_input.h"
 
-// Inlined into the router's constructor and destructor; #pragma implementation also emits
-// them at the end of the TU, in reverse order.
-inline InputRouter_Port::InputRouter_Port() {
+InputRouter* gInputRouter = NULL;
+f32 gLastStickX = 0.0f;
+f32 gLastStickY = 0.0f;
+
+static inline ControllerDevice* Input_getEntry(InputManager* input, s32 i) {
+    return input->entries[i];
+}
+
+InputRouter_Port::InputRouter_Port() {
     flags = 0;
     timer = 0;
     strength = 0;
 }
 
-inline InputRouter_Port::~InputRouter_Port() {
+InputRouter_Port::~InputRouter_Port() {
 }
 
-#ifdef NON_MATCHING
-void InputRouter::init() {  // differs: the port loop keeps its counter and offset in other registers; flags set through a computed address
+InputRouter::InputRouter() {
+    gInputRouter = this;
+}
+
+InputRouter::~InputRouter() {
+    gInputRouter = NULL;
+}
+
+void InputRouter::clearQueues() {
+    for (s32 i = 0; i < 4; i++) {
+        if (handlers[i] != NULL) {
+            handlers[i]->queue.clear();
+        }
+    }
+}
+
+s32 InputRouter::hasRumblePak() {
+    input = gGameContextPtr->unk48->getControllerSystem();
+    for (u8 i = 0; i < 1; i++) {
+        ControllerDevice* dev = Input_getEntry(input, 0);
+        if (dev != NULL) {
+            return dev->pakInit() == 0;
+        }
+    }
+    return 0;
+}
+
+void InputRouter::startRumble(s32 port, s32 time, f32 strength) {
+    if (port < 1 && gGameSubContext->unk168 == 0 && ports[port].hasPak()) {
+        ControllerDevice* dev = Input_getEntry(input, port);
+        if (dev != NULL && dev->motorStart() == 0) {
+            if (ports[port].timer < time) {
+                ports[port].timer = time;
+                ports[port].strength = strength;
+            }
+            ports[port].flags |= 2;
+        }
+    }
+}
+
+void InputRouter::pauseRumble(s32 port) {
+    if (port < 1) {
+        s32 on = FALSE;
+        if (ports[port].hasPak()) {
+            on = ports[port].isRumbling() != 0;
+        }
+        if (on) {
+            ControllerDevice* dev = Input_getEntry(input, port);
+            if (dev == NULL) {
+                return;
+            }
+            dev->motorStop();
+        }
+        ports[port].setPaused();
+    }
+}
+
+void InputRouter::resumeRumble(s32 port) {
+    if (port < 1) {
+        s32 on = FALSE;
+        if (ports[port].hasPak()) {
+            on = ports[port].isRumbling() != 0;
+        }
+        if (on) {
+            ControllerDevice* dev = Input_getEntry(input, port);
+            if (dev != NULL) {
+                dev->motorStart();
+            }
+        }
+        ports[port].clearPaused();
+    }
+}
+
+void InputRouter::checkRumblePaks() {
+    for (s32 port = 0; port < 1; port++) {
+        ControllerDevice* dev = Input_getEntry(input, port);
+        if (dev != NULL) {
+            dev->pakCheck();
+        }
+    }
+}
+
+void InputRouter::replayPlayerInput() {
+    ((PlayerInput*)handlers[1])->replayChanges(1);
+}
+
+void InputRouter::func_800D5A94() {
+}
+
+void InputRouter::unbindAll() {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        bind(-1, i);
+    }
+    for (i = 0; i < 1; i++) {
+        stopRumble(i);
+    }
+}
+
+void InputRouter::setHandler(s32 i, InputHandler* handler) {
+    handlers[i] = handler;
+}
+
+void InputRouter::init() {
+    s32 i;
+
     input = gGameContextPtr->unk48->getControllerSystem();
     mode = 0;
-    for (s32 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         handlers[i] = NULL;
     }
-    for (s32 port = 0; port < 1; port++) {
-        ControllerDevice* dev = input->entries[port];
+    for (i = 0; i < 1; i++) {
+        ControllerDevice* dev = Input_getEntry(input, i);
         if (dev != NULL && dev->pakInit() == 0) {
-            ports[port].flags |= 1;
+            ports[i].setHasPak(TRUE);
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/input_router", init__11InputRouter);
-#endif
 
-#ifdef NON_MATCHING
-void InputRouter::stopRumble(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
-    if (port < 1 && gGameSubContext->unk168 == 0 && (ports[port].flags & 1) && (ports[port].flags & 2)) {
-        ControllerDevice* dev = input->entries[port];
-        if (dev != NULL && dev->motorStop() == 0) {
-            InputRouter_Port* p = &ports[port];
-            p->timer = 0;
-            p->strength = 0;
-            p->flags &= ~2;
+void InputRouter::stopRumble(s32 port) {
+    if (port < 1 && gGameSubContext->unk168 == 0) {
+        if (ports[port].hasPak()) {
+            if (ports[port].isRumbling()) {
+                ControllerDevice* dev = Input_getEntry(input, port);
+                if (dev != NULL && dev->motorStop() == 0) {
+                    ports[port].timer = 0;
+                    ports[port].strength = 0;
+                    ports[port].flags &= ~2;
+                }
+            }
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/input_router", stopRumble__11InputRouterl);
-#endif
 
-#ifdef NON_MATCHING
-void InputRouter::stickToEvents(InputHandler* handler, ControllerDevice* dev) {  // differs: the handler and device swap registers; float zero kept in another register
-    InputDevice::Callback* q = &handler->queue;
+static inline f32 Stick_abs(f32 v) {
+    if (v < 0.0f) {
+        return -v;
+    }
+    return v;
+}
+
+void InputRouter::stickToEvents(InputHandler* handler, ControllerDevice* dev) {
     f32 x = dev->getAxisValue(1);
     f32 y = dev->getAxisValue(2);
-    f32 ax;
 
-    ax = x;
-    if (x < 0.0f) {
-        ax = -x;
-    }
-    if (ax < 32.0f) {
+    if (Stick_abs(x) < 32.0f) {
         x = 0.0f;
     }
-    ax = y;
-    if (y < 0.0f) {
-        ax = -y;
-    }
-    if (ax < 32.0f) {
+    if (Stick_abs(y) < 32.0f) {
         y = 0.0f;
     }
 
     if (x != 0.0f) {
         if (x > 0.0f) {
             if (gLastStickX < 0.0f) {
-                q->onReleased(dev, dev->getAnalogMap()[1], 0);
+                ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[1], 0);
             }
             if (gLastStickX <= 0.0f) {
-                q->onPressed(dev, dev->getAnalogMap()[0], 0);
+                ((InputDevice::Callback*)&handler->queue)->onPressed(dev, dev->getAnalogMap()[0], 0);
             }
         } else {
             if (gLastStickX > 0.0f) {
-                q->onReleased(dev, dev->getAnalogMap()[0], 0);
+                ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[0], 0);
             }
             if (gLastStickX >= 0.0f) {
-                q->onPressed(dev, dev->getAnalogMap()[1], 0);
+                ((InputDevice::Callback*)&handler->queue)->onPressed(dev, dev->getAnalogMap()[1], 0);
             }
         }
     } else if (gLastStickX < 0.0f) {
-        q->onReleased(dev, dev->getAnalogMap()[1], 0);
+        ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[1], 0);
     } else if (gLastStickX > 0.0f) {
-        q->onReleased(dev, dev->getAnalogMap()[0], 0);
+        ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[0], 0);
     }
 
     if (y != 0.0f) {
         if (y > 0.0f) {
             if (gLastStickY < 0.0f) {
-                q->onReleased(dev, dev->getAnalogMap()[2], 0);
+                ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[2], 0);
             }
             if (gLastStickY <= 0.0f) {
-                q->onPressed(dev, dev->getAnalogMap()[3], 0);
+                ((InputDevice::Callback*)&handler->queue)->onPressed(dev, dev->getAnalogMap()[3], 0);
             }
         } else {
             if (gLastStickY > 0.0f) {
-                q->onReleased(dev, dev->getAnalogMap()[3], 0);
+                ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[3], 0);
             }
             if (gLastStickY >= 0.0f) {
-                q->onPressed(dev, dev->getAnalogMap()[2], 0);
+                ((InputDevice::Callback*)&handler->queue)->onPressed(dev, dev->getAnalogMap()[2], 0);
             }
         }
     } else if (gLastStickY < 0.0f) {
-        q->onReleased(dev, dev->getAnalogMap()[2], 0);
+        ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[2], 0);
     } else if (gLastStickY > 0.0f) {
-        q->onReleased(dev, dev->getAnalogMap()[3], 0);
+        ((InputDevice::Callback*)&handler->queue)->onReleased(dev, dev->getAnalogMap()[3], 0);
     }
 
     gLastStickX = x;
     gLastStickY = y;
 }
-#else
-INCLUDE_ASM("src/seg2/input_router", stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice);
-#endif
 
-#ifdef NON_MATCHING
-s32 InputRouter::processEvents() {  // differs: this and the bound handler swap saved registers
-    ControllerDevice* dev = (ControllerDevice*)input->unk3C;
+s32 InputRouter::processEvents() {
+    ControllerDevice* dev = input->unk3C;
     InputHandler* bound = NULL;
     if (dev != NULL) {
         bound = (InputHandler*)dev->handler;
@@ -140,7 +237,9 @@ s32 InputRouter::processEvents() {  // differs: this and the bound handler swap 
             continue;
         }
         if (handlers[i] == bound) {
-            stickToEvents(bound, dev);
+            do {  // the block's loop level decides which of `this` and `bound` gets the lower register
+                stickToEvents(bound, dev);
+            } while (0);
         }
         switch (handlers[i]->processEvents()) {
             case 0:
@@ -155,29 +254,24 @@ s32 InputRouter::processEvents() {  // differs: this and the bound handler swap 
     }
     return -1;
 }
-#else
-INCLUDE_ASM("src/seg2/input_router", processEvents__11InputRouter);
-#endif
 
-#ifdef NON_MATCHING
-void InputRouter::calcAxes(s32 i) {  // differs: loop and pointer registers differ
-    InputHandler* h = handlers[i];
+void InputRouter::calcAxes(s32 i) {
     ControllerDevice* dev;
-    s32 a;
-
-    if (h == NULL) {
+    if (handlers[i] == NULL) {
         return;
     }
+    InputHandler* h = handlers[i];
+    InputDevice::Callback* q = &h->queue;
     f32* axes = h->axes;
-    for (a = 0; a < 2; a++) {
+    for (s32 a = 0; a < 2; a++) {
         axes[a] = 0.0f;
     }
     for (s32 port = 0; port < 1; port++) {
-        dev = input->entries[port];
-        if (dev == NULL || dev->handler != &h->queue) {
+        dev = Input_getEntry(input, port);
+        if (dev == NULL || dev->handler != q) {
             continue;
         }
-        for (a = 0; a < 2; a++) {
+        for (s32 a = 0; a < 2; a++) {
             axes[a] += dev->getAxisValue(1 << a);
             if ((h->unk44[a].unk0 & 0x30000000) && dev->getButtonState(h->unk44[a].unk0)) {
                 axes[a] += 1.0f;
@@ -188,14 +282,14 @@ void InputRouter::calcAxes(s32 i) {  // differs: loop and pointer registers diff
         }
     }
     dev = input->unk3C;
-    if (dev != NULL && dev->handler == &h->queue) {
-        for (a = 0; a < 2; a++) {
+    if (dev != NULL && dev->handler == q) {
+        for (s32 a = 0; a < 2; a++) {
             axes[a] += dev->getAxisValue(1 << a) * 0.0625f;
         }
     }
     dev = input->unk38;
-    if (dev != NULL && dev->handler == &h->queue) {
-        for (a = 0; a < 2; a++) {
+    if (dev != NULL && dev->handler == q) {
+        for (s32 a = 0; a < 2; a++) {
             if (dev->getButtonState(h->unk34[a].unk0)) {
                 axes[a] += 1.0f;
             }
@@ -204,7 +298,7 @@ void InputRouter::calcAxes(s32 i) {  // differs: loop and pointer registers diff
             }
         }
     }
-    for (a = 0; a < 2; a++) {
+    for (s32 a = 0; a < 2; a++) {
         if (axes[a] > 1.0f) {
             axes[a] = 1.0f;
         } else if (axes[a] < -1.0f) {
@@ -212,12 +306,8 @@ void InputRouter::calcAxes(s32 i) {  // differs: loop and pointer registers diff
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/input_router", calcAxes__11InputRouterl);
-#endif
 
-#ifdef NON_MATCHING
-void InputRouter::update(s32 dt) {  // differs: the port loop's address computation (offset + this, flags reloaded)
+void InputRouter::update(s32 dt) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (handlers[i] != NULL) {
@@ -227,8 +317,8 @@ void InputRouter::update(s32 dt) {  // differs: the port loop's address computat
     }
     for (i = 0; i < 1; i++) {
         s32 running = FALSE;
-        if (ports[i].flags & 2) {
-            running = !(ports[i].flags & 4);
+        if (ports[i].isRumbling()) {
+            running = !ports[i].isPaused();
         }
         if (running) {
             ports[i].timer -= dt;
@@ -238,16 +328,8 @@ void InputRouter::update(s32 dt) {  // differs: the port loop's address computat
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/input_router", update__11InputRouterl);
-#endif
 
-static inline InputHandler_Maps* Handler_maps(InputHandler* h, s32 i) {
-    return &h->maps[i];
-}
-
-#ifdef NON_MATCHING
-void InputRouter::bind(s32 handler, s32 device) {  // differs: the maps element address is copied to a second register
+void InputRouter::bind(s32 handler, s32 device) {
     ControllerDevice* dev = NULL;
     switch (device) {
         case -1:
@@ -259,7 +341,7 @@ void InputRouter::bind(s32 handler, s32 device) {  // differs: the maps element 
             dev = input->unk3C;
             break;
         default:
-            dev = input->entries[device];
+            dev = Input_getEntry(input, device);
             break;
     }
     if (dev == NULL) {
@@ -273,28 +355,10 @@ void InputRouter::bind(s32 handler, s32 device) {  // differs: the maps element 
         dev->handler = &handlers[handler]->queue;
         dev->hasAnalogHooks = 1;
         dev->enable();
-        dev->setCodeMaps(Handler_maps(handlers[handler], device)->buttons,
-                           Handler_maps(handlers[handler], device)->axes);
+        u16** buttons = &handlers[handler]->mapList[device * 2];
+        u16** axes = &handlers[handler]->mapList[device * 2 + 1];
+        dev->setCodeMaps(*buttons, *axes);
     }
-}
-#else
-INCLUDE_ASM("src/seg2/input_router", bind__11InputRouterll);
-#endif
-
-void InputRouter::setDeadZone(f32 deadzone) {
-    ControllerDevice* dev = input->entries[0];
-    if (dev != NULL) {
-        dev->setDeadzone(deadzone * 11.0f);
-    }
-}
-
-u16 Input_FindCode(u16* map, s32 code) {
-    for (u16 i = 0; i < 16; i++) {
-        if (map[i] == code * 2) {
-            return i;
-        }
-    }
-    return 0xFFFF;
 }
 
 void InputRouter::setMode(s32 m) {
@@ -323,118 +387,18 @@ void InputRouter::setMode(s32 m) {
     }
 }
 
-void InputRouter::setHandler(s32 i, InputHandler* handler) {
-    handlers[i] = handler;
-}
-
-void InputRouter::unbindAll() {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        bind(-1, i);
-    }
-    for (i = 0; i < 1; i++) {
-        stopRumble(i);
-    }
-}
-
-void InputRouter::func_800D5A94() {
-}
-
-void InputRouter::replayPlayerInput() {
-    ((PlayerInput*)handlers[1])->replayChanges(1);
-}
-
-void InputRouter::checkRumblePaks() {
-    for (s32 port = 0; port < 1; port++) {
-        ControllerDevice* dev = input->entries[port];
-        if (dev != NULL) {
-            dev->pakCheck();
+u16 Input_FindCode(u16* map, s32 code) {
+    for (u16 i = 0; i < 16; i++) {
+        if (map[i] == code * 2) {
+            return i;
         }
     }
+    return 0xFFFF;
 }
 
-#ifdef NON_MATCHING
-void InputRouter::resumeRumble(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
-    if (port < 1) {
-        s32 on = FALSE;
-        if (ports[port].flags & 1) {
-            on = (ports[port].flags & 2) != 0;
-        }
-        if (on) {
-            ControllerDevice* dev = input->entries[port];
-            if (dev != NULL) {
-                dev->motorStart();
-            }
-        }
-        ports[port].flags &= ~4;
+void InputRouter::setDeadZone(f32 deadzone) {
+    ControllerDevice* dev = Input_getEntry(input, 0);
+    if (dev != NULL) {
+        dev->setDeadzone(deadzone * 11.0f);
     }
-}
-#else
-INCLUDE_ASM("src/seg2/input_router", resumeRumble__11InputRouterl);
-#endif
-
-#ifdef NON_MATCHING
-void InputRouter::pauseRumble(s32 port) {  // differs: the ROM reloads the port's flags for each test (offset + this)
-    if (port < 1) {
-        s32 on = FALSE;
-        if (ports[port].flags & 1) {
-            on = (ports[port].flags & 2) != 0;
-        }
-        if (on) {
-            ControllerDevice* dev = input->entries[port];
-            if (dev == NULL) {
-                return;
-            }
-            dev->motorStop();
-        }
-        ports[port].flags |= 4;
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/input_router", pauseRumble__11InputRouterl);
-#endif
-
-#ifdef NON_MATCHING
-void InputRouter::startRumble(s32 port, s32 time, f32 strength) {  // differs: the port's address is offset + this
-    if (port < 1 && gGameSubContext->unk168 == 0 && (ports[port].flags & 1)) {
-        ControllerDevice* dev = input->entries[port];
-        if (dev != NULL && dev->motorStart() == 0) {
-            InputRouter_Port* p = &ports[port];
-            if (p->timer < time) {
-                p->timer = time;
-                p->strength = strength;
-            }
-            p->flags |= 2;
-        }
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/input_router", startRumble__11InputRouterllf);
-#endif
-
-s32 InputRouter::hasRumblePak() {
-    input = gGameContextPtr->unk48->getControllerSystem();
-    for (u8 i = 0; i < 1; i++) {
-        ControllerDevice* dev = input->entries[0];
-        if (dev != NULL) {
-            return dev->pakInit() == 0;
-        }
-    }
-    return 0;
-}
-
-void InputRouter::clearQueues() {
-    for (s32 i = 0; i < 4; i++) {
-        if (handlers[i] != NULL) {
-            handlers[i]->queue.clear();
-        }
-    }
-}
-
-InputRouter::~InputRouter() {
-    gInputRouter = NULL;
-}
-
-InputRouter::InputRouter() {
-    gInputRouter = this;
 }

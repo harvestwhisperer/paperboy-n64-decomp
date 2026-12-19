@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3153) ----
+// ---- .rodata (3154) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6620,8 +6620,9 @@ D_80005490 = 0x80005490;
 D_800054A8 = 0x800054A8;
 D_800054B8 = 0x800054B8;
 D_800054C4 = 0x800054C4;
-sDefaultListenerForward = 0x800054D0;
-sDefaultListenerUp = 0x800054DC;
+D_800054D0 = 0x800054D0;
+D_800054DC = 0x800054DC;
+D_800054E8 = 0x800054E8;
 D_800054F0 = 0x800054F0;
 D_80005500 = 0x80005500;
 D_80005504 = 0x80005504;
@@ -9149,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (472) ----
+// ---- .data (474) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9337,6 +9338,7 @@ D_80076D34 = 0x80076D34;
 gSfxSetTable = 0x80076D40;
 D_80076D44 = 0x80076D44;
 gSfxPlayer = 0x80076D50;
+D_80076D54 = 0x80076D54;
 gSfxVariantCounter = 0x80076D60;
 D_80076D64 = 0x80076D64;
 gSfxBankList = 0x80076D70;
@@ -9485,6 +9487,7 @@ gCameraInputMaps = 0x801276E8;
 gInputRouter = 0x80127700;
 gLastStickX = 0x80127704;
 gLastStickY = 0x80127708;
+D_8012770C = 0x8012770C;
 gMenuInputButtonMap = 0x80127710;
 gMenuInputAxisMap = 0x80127730;
 gMenuInputAuxAxes = 0x80127738;

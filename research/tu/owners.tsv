@@ -566,8 +566,8 @@ us_vram	name	section	tu	basis	referenced_by
 80005490	D_80005490	rodata	src/main/sfx_set	ref	src/main/sfx_set
 800054A8	D_800054A8	rodata	src/main/sfx_set	ref	src/main/sfx_set
 800054B8	D_800054B8	rodata	src/main/sfx_set	ref	src/main/sfx_set
-800054D0	sDefaultListenerForward	rodata	src/main/sfx_player	ref	src/main/sfx_player
-800054DC	sDefaultListenerUp	rodata	src/main/sfx_player	ref	src/main/sfx_player
+800054D0	D_800054D0	rodata	src/main/sfx_player	ref	src/main/sfx_player
+800054DC	D_800054DC	rodata	src/main/sfx_player	ref	src/main/sfx_player
 800054F0	D_800054F0	rodata	src/main/spb_reader	ref	src/main/spb_reader
 80005500	D_80005500	rodata	src/main/spb_reader	ref	src/main/spb_reader
 80005504	D_80005504	rodata	src/main/spb_reader	ref	src/main/spb_reader

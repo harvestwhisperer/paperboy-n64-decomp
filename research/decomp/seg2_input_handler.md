@@ -17,7 +17,7 @@
   only pure virtuals), then linker junk (`pad/seg2_800B5608`).
 - Types: `InputHandler`, `AxisButtonPair` (`include/types/input_handler.h`).
 - Versions: identical.
-- Emission: all ordinary, ROM order; the constructor emits the local vtable copy last.
+- Built `-O3`, whole: every function is in the reversed tail (the source starts with the constructor).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
@@ -26,20 +26,18 @@
 | `setPadAxisButton__12InputHandlerlG14AxisButtonPair` | set `unk44[i]` | | matching | |
 | `setAuxAxisButtons__12InputHandlerP14AxisButtonPair` | copy two pairs into `unk34` | `game_session` | matching | |
 | `setAuxAxisButton__12InputHandlerlG14AxisButtonPair` | set `unk34[i]` | | matching | |
-| `setMaps__12InputHandlerP17InputHandler_Maps` | copy three pairs into `unk1C` | `game_session`, `ui_commands` | NON_MATCHING tier 2 | |
-| `setMap__12InputHandlerlPUsT2` | set `unk1C[i]` | | NON_MATCHING tier 2 | |
-| `writeButtonMap__12InputHandlerP10InputEventUs` | write the entry's button-map slot | | NON_MATCHING tier 1 | |
-| `readButtonMap__12InputHandlerP10InputEvent` | read the entry's button-map slot | | NON_MATCHING tier 1 | |
+| `setMaps__12InputHandlerP17InputHandler_Maps` | copy three pairs into `unk1C` | `game_session`, `ui_commands` | matching | |
+| `setMap__12InputHandlerlPUsT2` | set `unk1C[i]` | | matching | |
+| `writeButtonMap__12InputHandlerP10InputEventUs` | write the entry's button-map slot | | matching | |
+| `readButtonMap__12InputHandlerP10InputEvent` | read the entry's button-map slot | | matching | |
 | `getEventCode__12InputHandlerP10InputEvent` | event code: button, +1 when pressed | `camera_input`, `menu_input`, `player_input` | matching | |
 | `getButtonMapSlot__12InputHandlerP10InputEvent` | address of the entry's button-map slot | | matching | |
-| `_._12InputHandler` | destructor (`_._12InputHandler`, non-virtual): frees the queue | `game_session` | matching (alias) | `_._12InputHandler` |
-| `__12InputHandler` | constructor (`__12InputHandler`): queue of 8 | `game_session` (inlined subclass constructors) | matching (alias) | `__12InputHandler` |
+| `_._12InputHandler` | destructor (`_._12InputHandler`, non-virtual): frees the queue | `game_session` | matching | `_._12InputHandler` |
+| `__12InputHandler` | constructor (`__12InputHandler`): queue of 8 | `game_session` (inlined subclass constructors) | matching | `__12InputHandler` |
 
 ## Open questions
 - `InputEvent` as these handlers read it: `unk0` is an `InputDevice*`, `unk4`'s low half
   (offset 6) a `u16` button; the C casts until that struct is retyped.
-- `unk1C` is cleared as six words (one loop) by the subclasses' `vfunc1` but set as pairs; the
-  two drafts above suggest another declaration (the ROM uses two address registers).
 
 ## Reported to the coordinator
 - Renames: `_._12InputHandler -> _._12InputHandler`, `__12InputHandler -> __12InputHandler`,

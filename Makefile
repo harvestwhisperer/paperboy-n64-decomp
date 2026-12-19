@@ -72,14 +72,18 @@ O3_SRCS := \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
     src/main/n64_app.cpp \
+    src/main/n64_model.cpp \
     src/main/n64_platform.cpp \
     src/main/n64_render_context.cpp \
     src/main/n64_scene.cpp \
     src/main/n64_skeleton.cpp \
     src/main/n64_tiled_surface_set.cpp \
+    src/main/sfx_player.cpp \
     src/main/tiled_surface.cpp \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
+    src/seg2/input_handler.cpp \
+    src/seg2/input_router.cpp \
     src/seg2/route_map.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \

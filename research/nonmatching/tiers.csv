@@ -25,8 +25,6 @@ testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,src/main/
 setAnimAt__17GolAnimatedEntityll,src/main/gol_animated_entity,1,loop registers and the animIndex store order
 attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
-computeMaxDlSize__8N64ModelP17N64Model_NodeList,src/main/n64_model,1,register allocation (count and pointers swap registers)
-computeDlSize__8N64ModellUl,src/main/n64_model,1,register allocation (count and pointer swap registers)
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"
@@ -38,14 +36,6 @@ Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds th
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
-shutdown__9SfxPlayer,src/main/sfx_player,3,draft: the voice array delete (cookie) written by hand
-play__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,voice search loops shaped differently (3 instructions short)
-updateListener__9SfxPlayer,src/main/sfx_player,2,gPlayer used as a GolWorldEntity; one instruction short
-setSoundVolume__9SfxPlayerP10GameObjectP5Vec3flP8SfxSoundf,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-isSoundPlaying__9SfxPlayerP10GameObjectP5Vec3flP8SfxSound,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
-stopLoopingAt__9SfxPlayerP5Vec3f,src/main/sfx_player,1,voice address operands swapped
-stopAt__9SfxPlayerP5Vec3f,src/main/sfx_player,2,loop keeps separate index and offset counters
-stopSound__9SfxPlayerP5Vec3fl,src/main/sfx_player,2,the data/group test is a flag variable in the ROM
 loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
 loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
 loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15
@@ -61,13 +51,6 @@ enter__12MemCardState,src/seg2/memcard_state,2,"levelName's address kept in a sa
 enter__10PaperState,src/seg2/paper_state,2,"one more saved register (a stack address kept in a register); gTrackObjManager loaded before the colour's bytes are stored"
 startLevel__11GameSession,src/seg2/game_session_frame,2,"levelName's address kept in a saved register (one more saved register, frame 0xC0)"
 GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
-drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase,src/main/n64_model,2,"the 0x10000000 case constant is hoisted out of the loop (s5), and the delay slots follow"
-buildDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBase,src/main/n64_model,2,"register allocation (this, m and the &gfx copy) and the vertex command's schedule"
-buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps override and dt (as a shifted word) on the stack, ds in fp"
-buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
-buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase,src/main/n64_model,2,"registers and the case bodies' schedule (3 instructions shorter)"
-buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff,src/main/n64_model,3,"registers and frame: the ROM keeps dt on the stack as a shifted word"
-buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode,src/main/n64_model,2,"registers; the ROM spills the hoisted 0x10000000 around the material call"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
@@ -200,23 +183,9 @@ runTimedStep__8Tutorialll,src/seg2/tutorial,1,the ROM copies this to a0 again be
 endPause__8Tutorial,src/seg2/tutorial,1,s0/s1 swapped (the clock and the camera)
 testPowerslide__8Tutorial,src/seg2/tutorial,2,0x10|0x20 folded into one mask test
 testAnySpin__8Tutorial,src/seg2/tutorial,2,4|8 folded into one mask test
-setMaps__12InputHandlerP17InputHandler_Maps,src/seg2/input_handler,2,"one pointer for both fields; ROM keeps two offsets (0x1C+8i, 0x20+8i) added to this"
-setMap__12InputHandlerlPUsT2,src/seg2/input_handler,2,ROM computes i*8+this and copies it to a second register for the second store
-writeButtonMap__12InputHandlerP10InputEventUs,src/seg2/input_handler,1,addu operand order (ROM map + offset)
-readButtonMap__12InputHandlerP10InputEvent,src/seg2/input_handler,1,addu operand order (ROM map + offset)
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
-init__11InputRouter,src/seg2/input_router,2,port loop counter/offset registers; flags set through a computed address (offset + this)
-stopRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
-stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice,src/seg2/input_router,1,handler and device swap saved registers; float zero register
-processEvents__11InputRouter,src/seg2/input_router,1,this and the bound handler swap saved registers
-calcAxes__11InputRouterl,src/seg2/input_router,2,loop counter and pointer registers differ; six instructions shorter
-update__11InputRouterl,src/seg2/input_router,2,port loop address computation (offset + this; flags reloaded)
-bind__11InputRouterll,src/seg2/input_router,1,the maps element address is copied to a second register (as in setMap__12InputHandlerlPUsT2)
-resumeRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
-pauseRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
-startRumble__11InputRouterllf,src/seg2/input_router,2,the port's address is offset + this
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
 applyZoomPreset__11ChaseCameral,src/seg2/chase_camera,1,the table row address is computed into $v1 instead of $v0
 __11ChaseCamera,src/seg2/chase_camera,2,register allocation and store order of the zeroed vectors (same length)

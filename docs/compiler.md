@@ -1083,3 +1083,39 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
 - `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
   build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
+- `addu $v0, $s0, $s1; lw 0x14($v0)` computed again for each read of one field of an array element (`offset + this`, the
+  offset kept): the reads are inline methods of the element (`ports[port].hasPak()`, `.isRumbling()`); direct accesses
+  share one `this + offset` (`pauseRumble__11InputRouterl`). An update through such a method is
+  `addiu $v1, 0x14; lw 0($v1); sw 0($v1)`. `a && b` of two of them in one condition with other tests builds a flag;
+  nested `if`s branch (`stopRumble__11InputRouterl`).
+- An inline setter with a constant argument (`setHasPak(TRUE)`: `if (on) flags |= 1; else flags &= ~1;`) costs several
+  RTL instructions in the `-O3` size count and none in the code (`init__11InputRouter`, kept in place by it).
+- Two fields of one array element written through two registers (`addu $v0, $a1, $a0; addu $a1, $v0`), and in a loop two
+  offsets `0x1C + 8i` and `0x20 + 8i` added to `this`: pointers to a flat array's elements, set before the stores
+  (`u16** a = &list[i * 2]; u16** b = &list[i * 2 + 1]; *a = x; *b = y;`), the same source inlined in the loop
+  (`setMap__12InputHandlerlPUsT2`, `setMaps__12InputHandlerP17InputHandler_Maps`, `bind__11InputRouterll`).
+- `map + offset` in `addu` for `getMap()[i]`: the element comes from an inlined method that returns its address
+  (`*getButtonMapSlot(e)`, `readButtonMap__12InputHandlerP10InputEvent`).
+- Two saved registers swapped between a parameter used all over the function and a local of one loop: compare their priorities
+  in the `-dl` dump (`floor(log2 N) * N / M`); a tie goes to the lower pseudo, and one reference a loop level deeper decides it
+  (`processEvents__11InputRouter`).
+- A search loop whose found block stands after the loop and computes the element's address again from the index
+  (`sll; addu; sll; ...` where the loop has a running offset) ends in `break`; `return` there keeps the block inside the loop
+  with the loop's address (`stopAt__9SfxPlayerP5Vec3f`, `for (...) { if (pos(&v[i]) == p) { v[i].release(); break; } }`).
+- `if (a && f())` with `a` an inlined two-test helper: nested `if`s give the ROM's one flag tested once
+  (`li $v1, 0; ...; sltiu $v1; beql $v1`); `&&` of the two calls adds a second flag (`setSoundVolume__9SfxPlayer...`).
+- `Vec3f v = { 0.0f, 0.0f, 1.0f };` after the call that comes before it in the ROM (`memset(&pos, ...)` first) is a declaration in the
+  middle of the block (`updateListener__9SfxPlayer`).
+- Two registers swapped between a pointer that walks a command list and a counter: the pointer is stepped in each `case`
+  (`n += 1; p++; break;`, `default: p++; break;`), cross-jumped into one `addiu` later. The doubled references raise its
+  priority, and they also decide which case constants are hoisted (`computeDlSize__8N64ModellUl`,
+  `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase`, all of `n64_model`'s list walkers).
+- `cmd & 0xFFFF` in the same register in every case (`$a3`), computed first in each: one `index` variable for all the cases
+  (`buildDisplayList__8N64Model...`).
+- `addu $s1, $s0` after `&gfx` was passed to a call, then `lw $v0, 0($s1)` in the loop: the code in the loop uses the local
+  `gfx` itself (`gfx++`) and loop.c hoists its address; a `Gfx**` variable or an inline helper gives other registers.
+- The order in which a gbi macro's operands and its `gfx++` come out follows which of them are locals: slot, count and vertex
+  pointer as locals before `gSPVertex(gfx++, ...)` (`buildDisplayList__8N64Model...`).
+- `andi $v0; addu $t2, $v0` for a value that is used and then counted up: a second variable (`n = slot;`) for the loop.
+- A `-O3` size limit on the uid (3 * 8 * (8 + arguments)) is reached with few instructions to spare: `for (u32 i = 0; ...)` creates one
+  insn less than `u32 i; ... for (i = 0; ...)` and moved `computeMaxDlSize__8N64ModelP17N64Model_NodeList` (240) to the tail.

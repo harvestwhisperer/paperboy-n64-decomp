@@ -1,8 +1,6 @@
 #ifndef INPUT_ROUTER_H
 #define INPUT_ROUTER_H
 
-#pragma interface
-
 #include "common.h"
 
 struct N64ControllerSystem;
@@ -18,6 +16,23 @@ struct InputRouter_Port {
 
     InputRouter_Port();
     ~InputRouter_Port();
+    s32 hasPak() {
+        if (flags & 1) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+    u32 isRumbling() { return flags & 2; }
+    u32 isPaused() { return flags & 4; }
+    void setHasPak(s32 on) {
+        if (on) {
+            flags |= 1;
+        } else {
+            flags &= ~1;
+        }
+    }
+    void setPaused() { flags |= 4; }
+    void clearPaused() { flags &= ~4; }
 };
 SIZE_ASSERT(InputRouter_Port, 0xC);
 
