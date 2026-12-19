@@ -936,6 +936,7 @@ segments:
       - [0x7AA80, .rodata, src/seg2/obb_loader]
       - [0x7C4B8, rodatabin, pad/seg2_800B40D8]
       - [0x7C4C0, .rodata, src/seg2/ocb_reader]
+      - [0x7C8E4, rodatabin, pad/seg2_800B4504]
       - [0x7C8F0, .rodata, src/seg2/odb_reader]
       - [0x7C90C, rodatabin, pad/seg2_800B452C]
       - [0x7C910, .rodata, src/seg2/pgb_scb_reader]
