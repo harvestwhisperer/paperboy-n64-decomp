@@ -291,14 +291,14 @@ D_800025C8,rodata,,800025C8,800025C8,,src/main/n64_draw_state,literal,auto,
 _vt.12N64DrawState,rodata,,800025D0,800025D0,,src/main/n64_draw_state,,tentative,
 sViModeTable,rodata,,800026E0,800026E0,,src/main/n64_draw_state,static,tentative,
 D_800027A0,rodata,,800027A0,800027A0,0x4,src/main/n64_camera,literal,auto,1.0f
-D_800027A4,rodata,,800027A4,800027A4,,src/main/n64_camera,,auto,N64Camera::vfunc2 literals (asm while it is NON_MATCHING)
-D_800027A8,rodata,,800027A8,800027A8,,src/main/n64_camera,,auto,
-D_800027AC,rodata,,800027AC,800027AC,,src/main/n64_camera,,auto,
-D_800027B0,rodata,,800027B0,800027B0,,src/main/n64_camera,,auto,
-D_800027B4,rodata,,800027B4,800027B4,,src/main/n64_camera,,auto,
-D_800027B8,rodata,,800027B8,800027B8,,src/main/n64_camera,,auto,
-D_800027BC,rodata,,800027BC,800027BC,,src/main/n64_camera,,auto,
-D_800027C0,rodata,,800027C0,800027C0,,src/main/n64_camera,,auto,
+D_800027A4,rodata,,800027A4,800027A4,0x4,src/main/n64_camera,literal,auto,1.0f
+D_800027A8,rodata,,800027A8,800027A8,0x4,src/main/n64_camera,literal,auto,0.25f
+D_800027AC,rodata,,800027AC,800027AC,0x4,src/main/n64_camera,literal,auto,pi/360
+D_800027B0,rodata,,800027B0,800027B0,0x4,src/main/n64_camera,literal,auto,0.25f
+D_800027B4,rodata,,800027B4,800027B4,0x4,src/main/n64_camera,literal,auto,2.0f
+D_800027B8,rodata,,800027B8,800027B8,0x4,src/main/n64_camera,literal,auto,1.0f
+D_800027BC,rodata,,800027BC,800027BC,0x4,src/main/n64_camera,literal,auto,65535.0f
+D_800027C0,rodata,,800027C0,800027C0,0x4,src/main/n64_camera,literal,auto,2147483648.0f
 D_800027C4,rodata,,800027C4,800027C4,0x4,src/main/n64_camera,literal,auto,1.0f
 D_800027C8,rodata,,800027C8,800027C8,0x4,src/main/n64_camera,literal,auto,0.25f
 D_800027CC,rodata,,800027CC,800027CC,0x4,src/main/n64_camera,literal,auto,1.0f
@@ -3462,6 +3462,7 @@ D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,linker padding after
 gSchedulerStack,data,,80070BA0,80070C50,0x2000,src/main/n64_draw_state,global,tentative,u64[0x400] the scheduler thread stack (tu_2A500 passes its end)
 gCameraMinWindowWidth,data,,80072BA0,80072C50,,src/main/n64_camera,,tentative,f32 0.015625: N64Camera::vfunc5 minimum window width
 gCameraMinWindowHeight,data,,80072BA4,80072C54,,src/main/n64_camera,,tentative,f32 0.02083: N64Camera::vfunc5 minimum window height
+D_80072BA8,data,,80072BA8,80072C58,,pad/main_80072BA8,,auto,linker padding after n64_camera's .data
 gDisplayListHeapId,data,,80072BB0,80072C60,,src/main/n64_display_list,,tentative,
 D_80072BB4,data,,80072BB4,80072C64,,pad/main_80072BB4,,auto,linker padding after tu_2C6A0's .data
 gFrameBufferHeapId,data,,80072BC0,80072C70,,src/main/n64_frame_buffer,,tentative,
@@ -3892,15 +3893,16 @@ D_800B1F30,rodata,,800B1F30,800B1FF0,,src/seg2/bbb_reader,literal,auto,"""BBB"""
 D_800B1F34,rodata,,800B1F34,800B1FF4,,pad/seg2_800B1F34,,auto,linker padding after tu_8AB10's .rodata
 D_800B1F40,rodata,,800B1F40,800B2000,,src/seg2/dmb_reader,literal,auto,""".DMB"""
 D_800B1F48,rodata,,800B1F48,800B2008,,pad/seg2_800B1F48,,auto,linker padding after tu_8AC80's .rodata
-D_800B1F50,rodata,,800B1F50,800B2010,,src/seg2/edb_reader,,auto,
-jtbl_800B1F58,rodata,,800B1F58,800B2018,,src/seg2/edb_reader,,auto,
-jtbl_800B1FE8,rodata,,800B1FE8,800B20A8,,src/seg2/edb_reader,,auto,
-jtbl_800B2040,rodata,,800B2040,800B2100,,src/seg2/edb_reader,,auto,
-jtbl_800B2088,rodata,,800B2088,800B2148,,src/seg2/edb_reader,,auto,
-jtbl_800B20E8,rodata,,800B20E8,800B21A8,,src/seg2/edb_reader,,auto,
-jtbl_800B2150,rodata,,800B2150,800B2210,,src/seg2/edb_reader,,auto,
-jtbl_800B21C0,rodata,,800B21C0,800B2280,,src/seg2/edb_reader,,auto,
-jtbl_800B2248,rodata,,800B2248,800B2308,,src/seg2/edb_reader,,auto,
+D_800B1F50,rodata,,800B1F50,800B2010,0x4,src/seg2/edb_reader,literal,auto,0.00390625f
+jtbl_800B1F58,rodata,,800B1F58,800B2018,,src/seg2/edb_reader,literal,auto,
+jtbl_800B1FE8,rodata,,800B1FE8,800B20A8,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2040,rodata,,800B2040,800B2100,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2088,rodata,,800B2088,800B2148,,src/seg2/edb_reader,literal,auto,
+jtbl_800B20E8,rodata,,800B20E8,800B21A8,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2150,rodata,,800B2150,800B2210,,src/seg2/edb_reader,literal,auto,
+jtbl_800B21C0,rodata,,800B21C0,800B2280,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2248,rodata,,800B2248,800B2308,,src/seg2/edb_reader,literal,auto,
+D_800B22E4,rodata,,800B22E4,800B23A4,,pad/seg2_800B22E4,,auto,linker padding after edb_reader's .rodata
 D_800B22F0,rodata,,800B22F0,800B23B0,,src/seg2/ldb_reader,literal,auto,"an unused ""NULL"""
 jtbl_800B22F8,rodata,,800B22F8,800B23B8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2318,rodata,,800B2318,800B23D8,,src/seg2/ldb_reader,literal,auto,
@@ -4181,20 +4183,21 @@ D_800B52F8,rodata,,800B52F8,800B53B8,,src/seg2/free_camera,,auto,
 D_800B52FC,rodata,,800B52FC,800B53BC,,src/seg2/free_camera,,auto,
 D_800B5300,rodata,,800B5300,800B53C0,,src/seg2/free_camera,,auto,
 _vt.10FreeCamera,rodata,,800B5308,800B53C8,,src/seg2/free_camera,,tentative,Unk_800B5308's vtable
-D_800B5580,rodata,,800B5580,800B5640,,src/seg2/camera_rig,,auto,
-D_800B5584,rodata,,800B5584,800B5644,,src/seg2/camera_rig,,auto,
-D_800B5588,rodata,,800B5588,800B5648,,src/seg2/camera_rig,,auto,
-D_800B558C,rodata,,800B558C,800B564C,,src/seg2/camera_rig,,auto,
-D_800B5590,rodata,,800B5590,800B5650,,src/seg2/camera_rig,,auto,
-D_800B5594,rodata,,800B5594,800B5654,,src/seg2/camera_rig,,auto,
-D_800B5598,rodata,,800B5598,800B5658,,src/seg2/camera_rig,,auto,
-D_800B559C,rodata,,800B559C,800B565C,,src/seg2/camera_rig,,auto,
-D_800B55A0,rodata,,800B55A0,800B5660,,src/seg2/camera_rig,,auto,
-D_800B55A4,rodata,,800B55A4,800B5664,,src/seg2/camera_rig,,auto,
-D_800B55A8,rodata,,800B55A8,800B5668,,src/seg2/camera_rig,,auto,
-D_800B55AC,rodata,,800B55AC,800B566C,,src/seg2/camera_rig,,auto,
-D_800B55B0,rodata,,800B55B0,800B5670,,src/seg2/camera_rig,,auto,
-D_800B55B4,rodata,,800B55B4,800B5674,,src/seg2/camera_rig,,auto,
+D_800B5580,rodata,,800B5580,800B5640,0x4,src/seg2/camera_rig,literal,auto,30.0f
+D_800B5584,rodata,,800B5584,800B5644,0x4,src/seg2/camera_rig,literal,auto,1.0f
+D_800B5588,rodata,,800B5588,800B5648,0x4,src/seg2/camera_rig,literal,auto,-1.0f
+D_800B558C,rodata,,800B558C,800B564C,0x4,src/seg2/camera_rig,literal,auto,32.0f
+D_800B5590,rodata,,800B5590,800B5650,0x4,src/seg2/camera_rig,literal,auto,60.0f
+D_800B5594,rodata,,800B5594,800B5654,0x4,src/seg2/camera_rig,literal,auto,5.0f
+D_800B5598,rodata,,800B5598,800B5658,0x4,src/seg2/camera_rig,literal,auto,900.0f
+D_800B559C,rodata,,800B559C,800B565C,0x4,src/seg2/camera_rig,literal,auto,0.0087266462f
+D_800B55A0,rodata,,800B55A0,800B5660,0x4,src/seg2/camera_rig,literal,auto,4.0f
+D_800B55A4,rodata,,800B55A4,800B5664,0x4,src/seg2/camera_rig,literal,auto,0.33333334f
+D_800B55A8,rodata,,800B55A8,800B5668,0x4,src/seg2/camera_rig,literal,auto,-2.0f
+D_800B55AC,rodata,,800B55AC,800B566C,0x4,src/seg2/camera_rig,literal,auto,-1.5f
+D_800B55B0,rodata,,800B55B0,800B5670,0x4,src/seg2/camera_rig,literal,auto,2.0f
+D_800B55B4,rodata,,800B55B4,800B5674,0x4,src/seg2/camera_rig,literal,auto,1.5f
+D_800B55B8,rodata,,800B55B8,800B5678,,pad/seg2_800B55B8,,auto,linker padding after camera_rig's .rodata
 D_800B55C0,rodata,,800B55C0,800B5680,0x18,src/seg2/input_handler,global,auto,const s32[6] 0 2 4 1 3 5; no code reads it
 D_800B55D8,rodata,,800B55D8,800B5698,0x30,src/seg2/input_handler,static,auto,"Unk_800B55D8's vtable, local copy (pure virtuals only); compiler name _vt.12Unk_800B55D8"
 D_800B5608,rodata,,800B5608,800B56C8,,pad/seg2_800B5608,,auto,linker padding after tu_9CA70's .rodata
@@ -5034,91 +5037,91 @@ D_800BB318,rodata,,800BB318,800BB418,,src/seg2/chase_motion,literal,auto,
 D_800BB31C,rodata,,800BB31C,800BB41C,,src/seg2/chase_motion,literal,auto,
 D_800BB320,rodata,,800BB320,800BB420,,src/seg2/chase_motion,literal,auto,
 _vt.11ChaseMotion,rodata,,800BB328,800BB428,,src/seg2/chase_motion,global,named,
-D_800BB360,rodata,,800BB360,800BB460,,src/seg2/driving_motion,literal,auto,
-D_800BB364,rodata,,800BB364,800BB464,,src/seg2/driving_motion,literal,auto,
-D_800BB368,rodata,,800BB368,800BB468,,src/seg2/driving_motion,literal,auto,
-D_800BB36C,rodata,,800BB36C,800BB46C,,src/seg2/driving_motion,literal,auto,
-D_800BB370,rodata,,800BB370,800BB470,,src/seg2/driving_motion,literal,auto,
-D_800BB374,rodata,,800BB374,800BB474,,src/seg2/driving_motion,literal,auto,
-D_800BB378,rodata,,800BB378,800BB478,,src/seg2/driving_motion,literal,auto,
-D_800BB37C,rodata,,800BB37C,800BB47C,,src/seg2/driving_motion,literal,auto,
-D_800BB380,rodata,,800BB380,800BB480,,src/seg2/driving_motion,,auto,
-D_800BB384,rodata,,800BB384,800BB484,,src/seg2/driving_motion,,auto,
-D_800BB388,rodata,,800BB388,800BB488,,src/seg2/driving_motion,,auto,
-D_800BB38C,rodata,,800BB38C,800BB48C,,src/seg2/driving_motion,,auto,
-D_800BB394,rodata,,800BB394,800BB494,,src/seg2/driving_motion,,auto,
-D_800BB3A0,rodata,,800BB3A0,800BB4A0,,src/seg2/driving_motion,,auto,
-D_800BB3A4,rodata,,800BB3A4,800BB4A4,,src/seg2/driving_motion,,auto,
-D_800BB3A8,rodata,,800BB3A8,800BB4A8,,src/seg2/driving_motion,,auto,
-D_800BB3AC,rodata,,800BB3AC,800BB4AC,,src/seg2/driving_motion,,auto,
-D_800BB3B0,rodata,,800BB3B0,800BB4B0,,src/seg2/driving_motion,,auto,
-D_800BB3B4,rodata,,800BB3B4,800BB4B4,,src/seg2/driving_motion,,auto,
-D_800BB3B8,rodata,,800BB3B8,800BB4B8,,src/seg2/driving_motion,,auto,
-D_800BB3BC,rodata,,800BB3BC,800BB4BC,,src/seg2/driving_motion,,auto,
-D_800BB3C0,rodata,,800BB3C0,800BB4C0,,src/seg2/driving_motion,,auto,
-D_800BB3C4,rodata,,800BB3C4,800BB4C4,,src/seg2/driving_motion,,auto,
-D_800BB3C8,rodata,,800BB3C8,800BB4C8,,src/seg2/driving_motion,,auto,
-D_800BB3CC,rodata,,800BB3CC,800BB4CC,,src/seg2/driving_motion,,auto,
-D_800BB3D0,rodata,,800BB3D0,800BB4D0,,src/seg2/driving_motion,,auto,
-D_800BB3D4,rodata,,800BB3D4,800BB4D4,,src/seg2/driving_motion,,auto,
-D_800BB3D8,rodata,,800BB3D8,800BB4D8,,src/seg2/driving_motion,,auto,
-D_800BB3DC,rodata,,800BB3DC,800BB4DC,,src/seg2/driving_motion,,auto,
-D_800BB3E0,rodata,,800BB3E0,800BB4E0,,src/seg2/driving_motion,,auto,
-D_800BB3E4,rodata,,800BB3E4,800BB4E4,,src/seg2/driving_motion,,auto,
-D_800BB3E8,rodata,,800BB3E8,800BB4E8,,src/seg2/driving_motion,,auto,
-D_800BB3EC,rodata,,800BB3EC,800BB4EC,,src/seg2/driving_motion,,auto,
-D_800BB3F0,rodata,,800BB3F0,800BB4F0,,src/seg2/driving_motion,,auto,
-D_800BB3F4,rodata,,800BB3F4,800BB4F4,,src/seg2/driving_motion,,auto,
-D_800BB3F8,rodata,,800BB3F8,800BB4F8,,src/seg2/driving_motion,,auto,
-D_800BB3FC,rodata,,800BB3FC,800BB4FC,,src/seg2/driving_motion,,auto,
-D_800BB400,rodata,,800BB400,800BB500,,src/seg2/driving_motion,,auto,
-D_800BB404,rodata,,800BB404,800BB504,,src/seg2/driving_motion,,auto,
-D_800BB408,rodata,,800BB408,800BB508,,src/seg2/driving_motion,,auto,
-D_800BB40C,rodata,,800BB40C,800BB50C,,src/seg2/driving_motion,,auto,
-D_800BB410,rodata,,800BB410,800BB510,,src/seg2/driving_motion,,auto,
-D_800BB414,rodata,,800BB414,800BB514,,src/seg2/driving_motion,,auto,
-D_800BB418,rodata,,800BB418,800BB518,,src/seg2/driving_motion,,auto,
-D_800BB41C,rodata,,800BB41C,800BB51C,,src/seg2/driving_motion,,auto,
-D_800BB420,rodata,,800BB420,800BB520,,src/seg2/driving_motion,,auto,
-D_800BB424,rodata,,800BB424,800BB524,,src/seg2/driving_motion,,auto,
-D_800BB428,rodata,,800BB428,800BB528,,src/seg2/driving_motion,,auto,
-D_800BB42C,rodata,,800BB42C,800BB52C,,src/seg2/driving_motion,,auto,
-D_800BB430,rodata,,800BB430,800BB530,,src/seg2/driving_motion,,auto,
-D_800BB434,rodata,,800BB434,800BB534,,src/seg2/driving_motion,,auto,
-D_800BB438,rodata,,800BB438,800BB538,,src/seg2/driving_motion,,auto,
-D_800BB43C,rodata,,800BB43C,800BB53C,,src/seg2/driving_motion,,auto,
-D_800BB440,rodata,,800BB440,800BB540,,src/seg2/driving_motion,,auto,
-D_800BB444,rodata,,800BB444,800BB544,,src/seg2/driving_motion,,auto,
-D_800BB448,rodata,,800BB448,800BB548,,src/seg2/driving_motion,,auto,
-D_800BB44C,rodata,,800BB44C,800BB54C,,src/seg2/driving_motion,,auto,
-D_800BB450,rodata,,800BB450,800BB550,,src/seg2/driving_motion,,auto,
-D_800BB454,rodata,,800BB454,800BB554,,src/seg2/driving_motion,,auto,
-D_800BB458,rodata,,800BB458,800BB558,,src/seg2/driving_motion,,auto,
-D_800BB45C,rodata,,800BB45C,800BB55C,,src/seg2/driving_motion,,auto,
-D_800BB460,rodata,,800BB460,800BB560,,src/seg2/driving_motion,,auto,
-D_800BB464,rodata,,800BB464,800BB564,,src/seg2/driving_motion,,auto,
-D_800BB468,rodata,,800BB468,800BB568,,src/seg2/driving_motion,,auto,
-D_800BB46C,rodata,,800BB46C,800BB56C,,src/seg2/driving_motion,,auto,
-D_800BB470,rodata,,800BB470,800BB570,,src/seg2/driving_motion,,auto,
-D_800BB474,rodata,,800BB474,800BB574,,src/seg2/driving_motion,,auto,
-D_800BB478,rodata,,800BB478,800BB578,,src/seg2/driving_motion,,auto,
-D_800BB47C,rodata,,800BB47C,800BB57C,,src/seg2/driving_motion,,auto,
-D_800BB480,rodata,,800BB480,800BB580,,src/seg2/driving_motion,,auto,
-D_800BB484,rodata,,800BB484,800BB584,,src/seg2/driving_motion,,auto,
-D_800BB488,rodata,,800BB488,800BB588,,src/seg2/driving_motion,,auto,
-D_800BB48C,rodata,,800BB48C,800BB58C,,src/seg2/driving_motion,,auto,
-D_800BB490,rodata,,800BB490,800BB590,,src/seg2/driving_motion,,auto,
-D_800BB494,rodata,,800BB494,800BB594,,src/seg2/driving_motion,,auto,
-D_800BB498,rodata,,800BB498,800BB598,,src/seg2/driving_motion,,auto,
-D_800BB49C,rodata,,800BB49C,800BB59C,,src/seg2/driving_motion,,auto,
-D_800BB4A0,rodata,,800BB4A0,800BB5A0,,src/seg2/driving_motion,,auto,
-D_800BB4A4,rodata,,800BB4A4,800BB5A4,,src/seg2/driving_motion,,auto,
-D_800BB4A8,rodata,,800BB4A8,800BB5A8,,src/seg2/driving_motion,,auto,
-D_800BB4AC,rodata,,800BB4AC,800BB5AC,,src/seg2/driving_motion,,auto,
+D_800BB360,rodata,,800BB360,800BB460,0x4,src/seg2/driving_motion,literal,auto,0.125f
+D_800BB364,rodata,,800BB364,800BB464,0x4,src/seg2/driving_motion,literal,auto,2.0f
+D_800BB368,rodata,,800BB368,800BB468,0x4,src/seg2/driving_motion,literal,auto,14.0f
+D_800BB36C,rodata,,800BB36C,800BB46C,0x4,src/seg2/driving_motion,literal,auto,0.0625f
+D_800BB370,rodata,,800BB370,800BB470,0x4,src/seg2/driving_motion,literal,auto,20.0f
+D_800BB374,rodata,,800BB374,800BB474,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB378,rodata,,800BB378,800BB478,0x4,src/seg2/driving_motion,literal,auto,0.0099999998f
+D_800BB37C,rodata,,800BB37C,800BB47C,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB380,rodata,,800BB380,800BB480,0x4,src/seg2/driving_motion,literal,auto,5.0f
+D_800BB384,rodata,,800BB384,800BB484,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB388,rodata,,800BB388,800BB488,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB38C,rodata,,800BB38C,800BB48C,,src/seg2/driving_motion,literal,auto,
+D_800BB394,rodata,,800BB394,800BB494,,src/seg2/driving_motion,literal,auto,
+D_800BB3A0,rodata,,800BB3A0,800BB4A0,0x4,src/seg2/driving_motion,literal,auto,0.001f
+D_800BB3A4,rodata,,800BB3A4,800BB4A4,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB3A8,rodata,,800BB3A8,800BB4A8,0x4,src/seg2/driving_motion,literal,auto,0.1f
+D_800BB3AC,rodata,,800BB3AC,800BB4AC,0x4,src/seg2/driving_motion,literal,auto,0.0078125f
+D_800BB3B0,rodata,,800BB3B0,800BB4B0,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB3B4,rodata,,800BB3B4,800BB4B4,0x4,src/seg2/driving_motion,literal,auto,0.0078125f
+D_800BB3B8,rodata,,800BB3B8,800BB4B8,0x4,src/seg2/driving_motion,literal,auto,0.0078125f
+D_800BB3BC,rodata,,800BB3BC,800BB4BC,0x4,src/seg2/driving_motion,literal,auto,-1.0f
+D_800BB3C0,rodata,,800BB3C0,800BB4C0,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB3C4,rodata,,800BB3C4,800BB4C4,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB3C8,rodata,,800BB3C8,800BB4C8,0x4,src/seg2/driving_motion,literal,auto,0.70700002f
+D_800BB3CC,rodata,,800BB3CC,800BB4CC,0x4,src/seg2/driving_motion,literal,auto,45.0f
+D_800BB3D0,rodata,,800BB3D0,800BB4D0,0x4,src/seg2/driving_motion,literal,auto,20.0f
+D_800BB3D4,rodata,,800BB3D4,800BB4D4,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB3D8,rodata,,800BB3D8,800BB4D8,0x4,src/seg2/driving_motion,literal,auto,5.0f
+D_800BB3DC,rodata,,800BB3DC,800BB4DC,0x4,src/seg2/driving_motion,literal,auto,0.866f
+D_800BB3E0,rodata,,800BB3E0,800BB4E0,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB3E4,rodata,,800BB3E4,800BB4E4,0x4,src/seg2/driving_motion,literal,auto,2.7322404f
+D_800BB3E8,rodata,,800BB3E8,800BB4E8,0x4,src/seg2/driving_motion,literal,auto,1.1111112f
+D_800BB3EC,rodata,,800BB3EC,800BB4EC,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB3F0,rodata,,800BB3F0,800BB4F0,0x4,src/seg2/driving_motion,literal,auto,1.2f
+D_800BB3F4,rodata,,800BB3F4,800BB4F4,0x4,src/seg2/driving_motion,literal,auto,0.125f
+D_800BB3F8,rodata,,800BB3F8,800BB4F8,0x4,src/seg2/driving_motion,literal,auto,0.75f
+D_800BB3FC,rodata,,800BB3FC,800BB4FC,0x4,src/seg2/driving_motion,literal,auto,0.25f
+D_800BB400,rodata,,800BB400,800BB500,0x4,src/seg2/driving_motion,literal,auto,3.0f
+D_800BB404,rodata,,800BB404,800BB504,0x4,src/seg2/driving_motion,literal,auto,4.0f
+D_800BB408,rodata,,800BB408,800BB508,0x4,src/seg2/driving_motion,literal,auto,12.0f
+D_800BB40C,rodata,,800BB40C,800BB50C,0x4,src/seg2/driving_motion,literal,auto,13.0f
+D_800BB410,rodata,,800BB410,800BB510,0x4,src/seg2/driving_motion,literal,auto,0.75f
+D_800BB414,rodata,,800BB414,800BB514,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB418,rodata,,800BB418,800BB518,0x4,src/seg2/driving_motion,literal,auto,0.70700002f
+D_800BB41C,rodata,,800BB41C,800BB51C,0x4,src/seg2/driving_motion,literal,auto,1.1f
+D_800BB420,rodata,,800BB420,800BB520,0x4,src/seg2/driving_motion,literal,auto,-2.0f
+D_800BB424,rodata,,800BB424,800BB524,0x4,src/seg2/driving_motion,literal,auto,-0.75f
+D_800BB428,rodata,,800BB428,800BB528,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB42C,rodata,,800BB42C,800BB52C,0x4,src/seg2/driving_motion,literal,auto,0.30000001f
+D_800BB430,rodata,,800BB430,800BB530,0x4,src/seg2/driving_motion,literal,auto,1.1f
+D_800BB434,rodata,,800BB434,800BB534,0x4,src/seg2/driving_motion,literal,auto,100.0f
+D_800BB438,rodata,,800BB438,800BB538,0x4,src/seg2/driving_motion,literal,auto,100.0f
+D_800BB43C,rodata,,800BB43C,800BB53C,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB440,rodata,,800BB440,800BB540,0x4,src/seg2/driving_motion,literal,auto,0.99599999f
+D_800BB444,rodata,,800BB444,800BB544,0x4,src/seg2/driving_motion,literal,auto,0.70700002f
+D_800BB448,rodata,,800BB448,800BB548,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB44C,rodata,,800BB44C,800BB54C,0x4,src/seg2/driving_motion,literal,auto,-18.0f
+D_800BB450,rodata,,800BB450,800BB550,0x4,src/seg2/driving_motion,literal,auto,-0.5f
+D_800BB454,rodata,,800BB454,800BB554,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB458,rodata,,800BB458,800BB558,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB45C,rodata,,800BB45C,800BB55C,0x4,src/seg2/driving_motion,literal,auto,12.0f
+D_800BB460,rodata,,800BB460,800BB560,0x4,src/seg2/driving_motion,literal,auto,60.0f
+D_800BB464,rodata,,800BB464,800BB564,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB468,rodata,,800BB468,800BB568,0x4,src/seg2/driving_motion,literal,auto,0.99599999f
+D_800BB46C,rodata,,800BB46C,800BB56C,0x4,src/seg2/driving_motion,literal,auto,0.70700002f
+D_800BB470,rodata,,800BB470,800BB570,0x4,src/seg2/driving_motion,literal,auto,-18.0f
+D_800BB474,rodata,,800BB474,800BB574,0x4,src/seg2/driving_motion,literal,auto,0.5f
+D_800BB478,rodata,,800BB478,800BB578,0x4,src/seg2/driving_motion,literal,auto,3.0f
+D_800BB47C,rodata,,800BB47C,800BB57C,0x4,src/seg2/driving_motion,literal,auto,0.33333334f
+D_800BB480,rodata,,800BB480,800BB580,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB484,rodata,,800BB484,800BB584,0x4,src/seg2/driving_motion,literal,auto,0.99000001f
+D_800BB488,rodata,,800BB488,800BB588,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB48C,rodata,,800BB48C,800BB58C,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB490,rodata,,800BB490,800BB590,0x4,src/seg2/driving_motion,literal,auto,-20.0f
+D_800BB494,rodata,,800BB494,800BB594,0x4,src/seg2/driving_motion,literal,auto,-6.0f
+D_800BB498,rodata,,800BB498,800BB598,0x4,src/seg2/driving_motion,literal,auto,-0.44999999f
+D_800BB49C,rodata,,800BB49C,800BB59C,0x4,src/seg2/driving_motion,literal,auto,3.0f
+D_800BB4A0,rodata,,800BB4A0,800BB5A0,0x4,src/seg2/driving_motion,literal,auto,6.0f
+D_800BB4A4,rodata,,800BB4A4,800BB5A4,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB4A8,rodata,,800BB4A8,800BB5A8,0x4,src/seg2/driving_motion,literal,auto,1.0f
+D_800BB4AC,rodata,,800BB4AC,800BB5AC,0x4,src/seg2/driving_motion,literal,auto,1.0f
 _vt.13DrivingMotion,rodata,,800BB4B0,800BB5B0,,src/seg2/driving_motion,,named,
-D_800BB4E8,rodata,,800BB4E8,800BB5E8,,src/seg2/driving_motion,,auto,
-D_800BB4EC,rodata,,800BB4EC,800BB5EC,,src/seg2/driving_motion,,auto,
-D_800BB4F0,rodata,,800BB4F0,800BB5F0,,src/seg2/driving_motion,,auto,
+D_800BB4E8,rodata,,800BB4E8,800BB5E8,0x4,src/seg2/driving_motion,literal,auto,12.0f
+D_800BB4EC,rodata,,800BB4EC,800BB5EC,0x4,src/seg2/driving_motion,literal,auto,60.0f
+D_800BB4F0,rodata,,800BB4F0,800BB5F0,0x4,src/seg2/driving_motion,literal,auto,10.0f
 D_800BB4F4,rodata,,800BB4F4,800BB5F4,,pad/seg2_800BB4F4,,auto,linker padding after tu_D1840's .rodata
 jtbl_800BB500,rodata,,800BB500,800BB600,,src/seg2/motion_state_factory,,auto,
 D_800BB578,rodata,,800BB578,800BB678,,pad/seg2_800BB578,,auto,linker padding after tu_D5370's .rodata
@@ -8326,6 +8329,7 @@ D_80127658,data,,80127658,80127858,,src/seg2/chase_camera,,auto,
 gChaseCamera,data,,8012765C,8012785C,,src/seg2/chase_camera,,tentative,Unk_800B4F90* (the bike)
 gFreeCamera,data,,80127660,80127860,,src/seg2/free_camera,,tentative,Unk_800B5308* (tu_9BBD0's free camera driver)
 gCameraRig,data,,80127670,80127870,,src/seg2/camera_rig,,tentative,Unk_800D4674* (the camera rig)
+D_80127674,data,,80127674,80127874,,pad/seg2_80127674,,auto,linker padding after camera_rig's .data
 gCameraInputButtonMap,data,,80127680,80127880,,src/seg2/camera_input,,tentative,
 gCameraInputAxisMap,data,,801276A0,801278A0,,src/seg2/camera_input,,tentative,
 gCameraInputAuxAxes,data,,801276A8,801278A8,,src/seg2/camera_input,,tentative,
@@ -8427,6 +8431,9 @@ D_80128FF4,data,,80128FF4,80129204,,src/seg2/player,,auto,
 D_80129000,data,,80129000,80129210,,src/seg2/player,,auto,
 D_8012900C,data,,8012900C,8012921C,,pad/seg2_8012900C,,auto,linker padding after player's .data
 sDrivingClampedLen,data,,80129010,80129220,,src/seg2/driving_motion,,tentative,
+D_80129014,data,,80129014,80129224,,src/seg2/driving_motion,,auto,1.0f; nothing refers to it
+D_80129018,data,,80129018,80129228,,src/seg2/driving_motion,,auto,1.0f; nothing refers to it
+D_8012901C,data,,8012901C,8012922C,,pad/seg2_8012901C,,auto,linker padding after driving_motion's .data
 gMotionStateFactory,data,,80129020,80129230,,src/seg2/motion_state_factory,global,tentative,the behaviour factory (Unk_8010D22C*) while it lives
 D_80129024,data,,80129024,80129234,,pad/seg2_80129024,,auto,linker padding after tu_D5370's .data
 gFallingEffectFrame,data,,80129030,80129240,,src/seg2/falling_motion,,tentative,

@@ -12,44 +12,36 @@
 #include "src/seg2/edb_reader.h"
 #include "ids/tokens/edb.h"
 
-#ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();
     return parser->stringValue;
 }
 
-// Reads a three-float vector.
-static inline void readVec(GolFileParser* parser, EffectRecordVec3* v) {
-    v->x = parser->readFloat();
-    v->y = parser->readFloat();
-    v->z = parser->readFloat();
-}
-
 // Reads the effect database (`Master.EDB`) into gEffectDatabase: sections of `[n]` records, each
 // `{ Name name ... }`: Particles, Type1s, Type2s, Type4s, Models, PaletteCycles and Trails.
 // Spread is read in 1/256 units.
-void Edb_Read(const char* path) {  // differs: 11 instructions short; section and case layout, registers
+void Edb_Read(const char* path) {
+    GolBinParser parser;
     char name[8];
     u32 token;
-    GolBinParser parser;
+    u32 i;
     parser.selectDriver(path);
     GolFileParser* p = &parser;
     EffectDatabase* db = gEffectDatabase;
-    f32 colorScale = 0.00390625f;
     while ((token = parser.nextToken()) != 0) {
         switch (token) {
             case EDB_Particles: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
                 ParticleEffectRecord* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addParticle(name);
                                 break;
                             case EDB_Width:
@@ -77,21 +69,27 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                                 rec->unk44 = parser.readInt();
                                 break;
                             case EDB_Acceleration:
-                                readVec(p, &rec->unk48);
+                                rec->unk48.x = parser.readFloat();
+                                rec->unk48.y = parser.readFloat();
+                                rec->unk48.z = parser.readFloat();
                                 break;
                             case EDB_Velocity:
-                                readVec(p, &rec->unk54);
+                                rec->unk54.x = parser.readFloat();
+                                rec->unk54.y = parser.readFloat();
+                                rec->unk54.z = parser.readFloat();
                                 break;
                             case EDB_Spread:
-                                rec->unk60.x = parser.readFloat() * colorScale;
-                                rec->unk60.y = parser.readFloat() * colorScale;
-                                rec->unk60.z = parser.readFloat() * colorScale;
+                                rec->unk60.x = parser.readFloat() * 0.00390625f;
+                                rec->unk60.y = parser.readFloat() * 0.00390625f;
+                                rec->unk60.z = parser.readFloat() * 0.00390625f;
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk6C, (char*)nextString(p));
+                                Name8_Copy(rec->unk6C, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                readVec(p, &rec->unk74);
+                                rec->unk74.x = parser.readFloat();
+                                rec->unk74.y = parser.readFloat();
+                                rec->unk74.z = parser.readFloat();
                                 break;
                             case EDB_Mode:
                                 rec->unk0 = parser.nextToken();
@@ -111,17 +109,17 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                 break;
             }
             case EDB_Type1s: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
-                parser.expectToken(TOKEN_OPEN_BRACE);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 EffectType1Record* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addType1(name);
                                 break;
                             case 0x38:
@@ -134,10 +132,12 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                                 rec->unk2C = parser.readInt();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk30, (char*)nextString(p));
+                                Name8_Copy(rec->unk30, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                readVec(p, &rec->unk38);
+                                rec->unk38.x = parser.readFloat();
+                                rec->unk38.y = parser.readFloat();
+                                rec->unk38.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -146,17 +146,17 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                 break;
             }
             case EDB_Type2s: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
-                parser.expectToken(TOKEN_OPEN_BRACE);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 EffectType2Record* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addType2(name);
                                 break;
                             case 0x3B:
@@ -172,10 +172,12 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                                 *(f32*)&rec->unk34 = parser.readFloat();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk2C, (char*)nextString(p));
+                                Name8_Copy(rec->unk2C, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                readVec(p, &rec->unk38);
+                                rec->unk38.x = parser.readFloat();
+                                rec->unk38.y = parser.readFloat();
+                                rec->unk38.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -184,30 +186,34 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                 break;
             }
             case EDB_Type4s: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
-                parser.expectToken(TOKEN_OPEN_BRACE);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 EffectType4Record* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addType4(name);
                                 break;
                             case 0x40:
-                                readVec(p, &rec->unk28);
+                                rec->unk28.x = parser.readFloat();
+                                rec->unk28.y = parser.readFloat();
+                                rec->unk28.z = parser.readFloat();
                                 break;
                             case 0x41:
-                                readVec(p, &rec->unk34);
+                                rec->unk34.x = parser.readFloat();
+                                rec->unk34.y = parser.readFloat();
+                                rec->unk34.z = parser.readFloat();
                                 break;
                             case EDB_Mode:
                                 rec->unk0 = parser.nextToken();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk20, (char*)nextString(p));
+                                Name8_Copy(rec->unk20, (char*)nextString(&parser));
                                 break;
                         }
                     }
@@ -216,21 +222,21 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                 break;
             }
             case EDB_Models: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
-                parser.expectToken(TOKEN_OPEN_BRACE);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACE);
                 ModelEffectRecord* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addModel(name);
                                 break;
                             case EDB_Model:
-                                Name8_Copy(rec->unk20, (char*)nextString(p));
+                                Name8_Copy(rec->unk20, (char*)nextString(&parser));
                                 break;
                             case 0x3E:
                                 *(f32*)&rec->unk28 = parser.readFloat();
@@ -239,7 +245,9 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                                 rec->unk0 = parser.nextToken();
                                 break;
                             case EDB_Offset:
-                                readVec(p, &rec->unk30);
+                                rec->unk30.x = parser.readFloat();
+                                rec->unk30.y = parser.readFloat();
+                                rec->unk30.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -248,16 +256,16 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                 break;
             }
             case EDB_PaletteCycles: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
                 PaletteCycleRecord* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addPaletteCycle(name);
                                 break;
                             case EDB_First:
@@ -279,16 +287,16 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                 break;
             }
             case EDB_Trails: {
-                parser.expectToken(TOKEN_OPEN_BRACKET);
-                u32 n = parser.readInt();
-                parser.expectToken(TOKEN_CLOSE_BRACKET);
+                p->expectToken(TOKEN_OPEN_BRACKET);
+                u32 n = p->readInt();
+                p->expectToken(TOKEN_CLOSE_BRACKET);
                 TrailEffectRecord* rec = NULL;
-                for (u32 i = 0; i < n; i++) {
+                for (i = 0; i < n; i++) {
                     parser.expectToken(TOKEN_OPEN_BRACE);
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case EDB_Name:
-                                Name8_Copy(name, (char*)nextString(p));
+                                Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addTrail(name);
                                 break;
                             case EDB_Sections:
@@ -314,10 +322,12 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
                                 *(f32*)&rec->unk6C = parser.readFloat();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk20, (char*)nextString(p));
+                                Name8_Copy(rec->unk20, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                readVec(p, &rec->unk70);
+                                rec->unk70.x = parser.readFloat();
+                                rec->unk70.y = parser.readFloat();
+                                rec->unk70.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -329,6 +339,3 @@ void Edb_Read(const char* path) {  // differs: 11 instructions short; section an
     }
     parser.close();
 }
-#else
-INCLUDE_ASM("src/seg2/edb_reader", Edb_Read);
-#endif

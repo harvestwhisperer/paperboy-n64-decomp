@@ -12,6 +12,8 @@
 #include "src/seg2/camera_rig.h"
 #include "ultra_gu.h"
 
+CameraRig* gCameraRig = NULL;
+
 // GolCameraBase's setters, inlined from its header.
 static inline void Camera_setPos(GolCameraBase* cam, f32* pos) {
     cam->node->setPosition(pos);
@@ -38,8 +40,61 @@ static inline void Camera_setFar(GolCameraBase* cam, f32 value) {
     cam->flags |= 2;
 }
 
-#ifdef NON_MATCHING
-void CameraRig::setup() {  // differs: float registers of the window; the viewport's top store is scheduled before the first call
+CameraRig::CameraRig() {
+    gCameraRig = this;
+}
+
+CameraRig::~CameraRig() {
+    gCameraRig = NULL;
+}
+
+void CameraRig::update(s32 dt) {
+    for (s32 i = 0; i < 2; i++) {
+        if (unk10[i] != NULL) {
+            unk10[i]->updateCamera(dt, unk3C == i);
+        }
+    }
+}
+
+void CameraRig::releaseCameras() {
+    factory->destroyCamera(unk8);
+    factory->destroyCamera(unkC);
+    unk8 = NULL;
+    unkC = NULL;
+    factory = NULL;
+}
+
+void CameraRig::selectDriver(s32 i) {
+    if (unk10[i] != NULL) {
+        unk3C = i;
+        unk10[i]->resetSteering();
+    }
+}
+
+void CameraRig::setDriver(s32 i, CameraDriver* obj) {
+    unk10[i] = obj;
+    if (unk10[unk3C] == NULL) {
+        unk3C = i;
+    }
+}
+
+void CameraRig::getForward(Vec3f* out) {
+    unk10[unk3C]->getForward(out);
+}
+
+void CameraRig::getUp(Vec3f* out) {
+    unk10[unk3C]->getUp(out);
+}
+
+void CameraRig::getOrientation(Mat3f* out) {
+    unk10[unk3C]->getViewMatrix(out);
+}
+
+void CameraRig::project(Vec3f* point, Vec3f* out) {
+    unk10[unk3C]->project(point, out);
+}
+
+void CameraRig::setup() {
     GameContext* game = gGameContextPtr;
     Vec3f pos;
     Vec3f dir;
@@ -80,14 +135,12 @@ void CameraRig::setup() {  // differs: float registers of the window; the viewpo
     Camera_setPos(unk8, (f32*)&unk18);
     Camera_setDir(unk8, (f32*)&unk24, (f32*)&unk30);
 
-    f32 hw;
-    f32 h;
-    h = sub->unkBC * __sinf(sub->unkB8 * 0.008726646f);
-    hw = h * 4.0f * 0.33333334f;
-    w.bottom = h;
-    w.top = -h;
+    f32 h = sub->unkBC * __sinf(sub->unkB8 * 0.008726646f);
+    f32 hw = h * 4.0f * 0.33333334f;
     w.left = -hw;
+    w.top = -h;
     w.right = hw;
+    w.bottom = h;
     unk8->setWindow(&w);
 
     w.left = -2.0f;
@@ -99,8 +152,8 @@ void CameraRig::setup() {  // differs: float registers of the window; the viewpo
     unkC->setWindow(&w);
 
     vp.left = 0;
-    vp.top = 0;
     vp.right = device->getSurface()->unk26;
+    vp.top = 0;
     vp.bottom = device->getSurface()->unk28;
     device->setCamera(unkC);
     device->setCamera(unk8);
@@ -109,63 +162,4 @@ void CameraRig::setup() {  // differs: float registers of the window; the viewpo
     for (s32 i = 0; i < 2; i++) {
         unk10[i] = NULL;
     }
-}
-#else
-INCLUDE_ASM("src/seg2/camera_rig", setup__9CameraRig);
-
-INCLUDE_RODATA("src/seg2/camera_rig", D_800B55B4);
-#endif
-
-void CameraRig::project(Vec3f* point, Vec3f* out) {
-    unk10[unk3C]->project(point, out);
-}
-
-void CameraRig::getOrientation(Mat3f* out) {
-    unk10[unk3C]->getViewMatrix(out);
-}
-
-void CameraRig::getUp(Vec3f* out) {
-    unk10[unk3C]->getUp(out);
-}
-
-void CameraRig::getForward(Vec3f* out) {
-    unk10[unk3C]->getForward(out);
-}
-
-void CameraRig::setDriver(s32 i, CameraDriver* obj) {
-    unk10[i] = obj;
-    if (unk10[unk3C] == NULL) {
-        unk3C = i;
-    }
-}
-
-void CameraRig::selectDriver(s32 i) {
-    if (unk10[i] != NULL) {
-        unk3C = i;
-        unk10[i]->resetSteering();
-    }
-}
-
-void CameraRig::releaseCameras() {
-    factory->destroyCamera(unk8);
-    factory->destroyCamera(unkC);
-    unk8 = NULL;
-    unkC = NULL;
-    factory = NULL;
-}
-
-void CameraRig::update(s32 dt) {
-    for (s32 i = 0; i < 2; i++) {
-        if (unk10[i] != NULL) {
-            unk10[i]->updateCamera(dt, unk3C == i);
-        }
-    }
-}
-
-CameraRig::~CameraRig() {
-    gCameraRig = NULL;
-}
-
-CameraRig::CameraRig() {
-    gCameraRig = this;
 }

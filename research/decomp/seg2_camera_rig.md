@@ -13,17 +13,15 @@
   `releaseCameras__9CameraRig` gives the cameras back to the factory.
 - The camera setters (`node->vfunc18` + dirty flag, etc.) are inlined copies of
   `GolCameraBase`'s (`gol_camera_base` emits them): file-local `static inline` helpers here.
-- Strings: none. Data owned: `.rodata` `setup__9CameraRig`'s literals (the last, `D_800B55B4`, a
-  stub with the linker junk after it); `.data` `gCameraRig` (the instance; the 16-byte piece
-  also holds `gCameraInputButtonMap`, a button map that only `input_router`'s data points to: its owner is
-  open).
+- Strings: none. Data owned: `.rodata` `setup__9CameraRig`'s literals; `.data` `gCameraRig` (the instance).
+- Built `-O3`, matches whole: `setup` is in place, the ten small functions are the tail.
 - Types: `CameraRig` (`include/types/camera_rig.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `setup__9CameraRig` | set up the two cameras | `game_session` | NON_MATCHING tier 1 | |
+| `setup__9CameraRig` | set up the two cameras | `game_session` | matching | |
 | `project__9CameraRigP5Vec3fT1`..`getForward__9CameraRigP5Vec3f` | selected object's project / orientation / up / forward | | matching | |
 | `setDriver__9CameraRiglP12CameraDriver` | set object `i`; select it if none selected | `game_session` | matching | |
 | `selectDriver__9CameraRigl` | select object `i` and reset it | `game_session` | matching | |
@@ -35,7 +33,3 @@
 ## Open questions
 - The viewport `setup__9CameraRig` builds from the device surface's size is never passed on (a
   dead local the original kept).
-
-## Reported to the coordinator
-- Renames: `_._9CameraRig -> _._9CameraRig` (auto), optionally `__9CameraRig ->
-  __9CameraRig`.

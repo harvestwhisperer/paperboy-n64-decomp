@@ -5,15 +5,15 @@
   `GolBinParser` into `gEffectDatabase`: sections of `[n]` records, each `{ 0x28 name ... }`,
   made with the database's `add*` by section: particles (0x27), type 1 (0x37), type 2 (0x3A),
   type 4 (0x3F), models (0x42), palette cycles (0x44), trails (0x49). Token 0x32 (a particle's
-  colour) is read in 1/256 units (`D_800B1F50`, loaded once before the loop).
-- Data owned: `.rodata` the 1/256 literal and the section/record jump tables (stubs with the asm).
+  colour) is read in 1/256 units (the literal is loaded once before the loop).
+- Data owned: `.rodata` the 1/256 literal and the section/record jump tables.
 - Types: the records of `include/types/*_record.h`.
-- Versions: identical.
+- Versions: identical. The one function compiles to the same code at `-O2` and `-O3`; built `-O2`.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `Edb_Read` | the effect database | effect_master | NON_MATCHING tier 3: 11 instructions short | |
+| `Edb_Read` | the effect database | effect_master | matching | |
 
 ## Open questions
 - Fields written as floats but typed `s32`: `EffectType1Record::unk24/unk28`,

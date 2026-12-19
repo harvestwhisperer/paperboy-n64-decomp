@@ -76,6 +76,7 @@ O3_SRCS := \
     src/main/mus_audio_driver.cpp \
     src/main/mus_sound_voice.cpp \
     src/main/n64_app.cpp \
+    src/main/n64_camera.cpp \
     src/main/n64_model.cpp \
     src/main/n64_offscreen_device.cpp \
     src/main/n64_platform.cpp \
@@ -91,12 +92,14 @@ O3_SRCS := \
     src/seg2/animation_motion.cpp \
     src/seg2/attached_motion.cpp \
     src/seg2/byte_set.cpp \
+    src/seg2/camera_rig.cpp \
     src/seg2/chase_camera.cpp \
     src/seg2/chase_motion.cpp \
     src/seg2/cheat_codes.cpp \
     src/seg2/collision_grid.cpp \
     src/seg2/compiled_script.cpp \
     src/seg2/controller_pak_menu.cpp \
+    src/seg2/driving_motion.cpp \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
     src/seg2/falling_motion.cpp \

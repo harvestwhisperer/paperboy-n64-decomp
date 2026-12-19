@@ -1342,3 +1342,36 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   bitfield accessor (`obj->keepsSoundVolume()`), not `(flags >> 9) & 1` (`update__13FallingMotionl`).
 - Vector code written with helpers (`vec3_cross`, `vec3_scaleTo`, `vec3_add`, `vec3_sum`, `vec3_dot`) in the order of the ROM's loads gives the schedule
   at once; `if (probe.ground.z > pos.z)` loads the ground first (the nine motion classes).
+- `$f0`/`$f2` swapped between a value used through a whole block and the short-lived loads beside it: their priorities are close, and
+  the order of the statements (both diagonal terms of a matrix first, then the off-diagonal ones) sets the long one's life
+  (`updateProjection__9N64Camera`).
+- `neg.s $f0, $f4` into a fresh register, where `neg.s $f4, $f4` was possible: the negated value is used again after it in the
+  source (`left = -hw; top = -h; right = hw; bottom = h;`), whatever the order of the stores in the ROM (`setup__9CameraRig`).
+- A local object reached four ways in one loop nest: `addu $a0, $s6` for calls through a pointer local set once (`p->expectToken`), `addiu
+  $a0, $sp, N` for calls on the object itself, `addiu $s1, $sp, N` set before an inner loop for an inline helper taking `&parser` there
+  (its parameter is hoisted out of that loop only). Match each group before any register work (`Edb_Read`).
+- A variable set from an inline helper's result prefers the register the helper's local got (`preferences:` in `-dg`), and the others
+  then avoid it: `n = p->readInt();` in place instead of `n = readCount(&parser);` moved four saved registers (`Edb_Read`).
+- The same saved register for a loop counter in all sections of a function, the other locals' registers varying: one counter declared at the
+  top, the others in their blocks (`Edb_Read`).
+- A 0.0 passed in an integer register from a reloaded member (`mfc1 $a2, $f4`), a later 0.0 stored as `sw $zero`: the argument is a local set to
+  0.0 in the block before the `if` (`speed = 0.0f;`), where cse replaced it; the literal at both places shares a saved float (`reset__13DrivingMotion`).
+- Stack slots of vectors tell inline functions from blocks: all locals of an inline function, nested ones included, are one slot of 16 bytes
+  a vector; a block's own vectors are 12 each and split a freed run 16 at a time, so a run of n of them has room for fewer. Work the
+  ROM's offsets through with both sizes before guessing at unused variables (`update__13DrivingMotionl`: `vec3_addScaled`'s product
+  and `vec3_project`'s unit vector are inline locals, the route clamp's five are a macro's).
+- A literal in a saved register that already holds a spilled variable (`lwc1 $f30, 0.99`): a local set to the constant, spilled and rebuilt at its use.
+  Where it is set shows elsewhere: its insn exists during the first scheduling and is deleted later, so moving the
+  declaration moved an unrelated reload 13 instructions (`f32 drag = 0.99f;` after `yaw *= steer;`, `update__13DrivingMotionl`).
+- A member loaded again right after it was stored (`swc1 $f4, 0x1C($s3); lwc1 $f0, 0x1C($s3)`): the store is at the end of both arms of an `if`, with the
+  whole sum written in each (`lean = target * k + lean * (1.0f - k);` twice), cross-jumped later; a `DEBUG_ASSERT` between does not
+  do it (`update__13DrivingMotionl`).
+- A spilled float computed in the spill register (`lwc1 $f30, a; mul.s $f30, $f30, $f0; swc1 $f30`) is set in two steps (`steer = x; steer *= y;`); in one
+  step the sum is made in a scratch register (`update__13DrivingMotionl`).
+- `$f0`-based sums moved into the variable at the end (`add.s $f0; mov.s $f4, $f0`): the value goes through an inline `absf`/`minf` (`top = absf(vec3_dot(a, b))`).
+- `neg; add` with both operands read off `$sp` for `a + b * -1.0f`: written per component on the locals themselves (a macro); an inline helper reads
+  `y` and `z` through a pointer (`VEC3_OFFSET`, `update__13DrivingMotionl`).
+- `x = full; x = -(a) * full + full;` with a copy of the old value gives `add.s $x, $tmp, $x`; `x = -(a) * x + x` swaps the operands
+  (`update__13DrivingMotionl`, `top`).
+- A flag's zero set before three calls that come earlier in the source than the test (`addu $s1, $zero, $zero` ... `jal; jal; jal; jal isFast`): `r = !a() && !b;` after
+  them; the scheduler moves the set of a register that crosses calls anyway (`update__13DrivingMotionl`, `crashes`).
