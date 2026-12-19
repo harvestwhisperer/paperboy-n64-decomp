@@ -1165,6 +1165,7 @@ segments:
       - [0x949E0, cpp, src/seg2/id_list]
       - [0x94A9C, textbin, pad/seg2_800CC6BC]
       - [0x94AA0, cpp, src/seg2/level_table]
+      - [0x96190, cpp, src/seg2/level_info]
       - [0x96378, textbin, pad/seg2_800CDF98]
       - [0x96380, cpp, src/seg2/long_name_table]
       - [0x967E8, textbin, pad/seg2_800CE408]

@@ -1170,6 +1170,7 @@ segments:
       - [0x94B10, cpp, src/seg2/id_list]
       - [0x94BCC, textbin, pad/seg2_800CC6BC]
       - [0x94BD0, cpp, src/seg2/level_table]
+      - [0x962C0, cpp, src/seg2/level_info]
       - [0x964A8, textbin, pad/seg2_800CDF98]
       - [0x964B0, cpp, src/seg2/long_name_table]
       - [0x96918, textbin, pad/seg2_800CE408]
