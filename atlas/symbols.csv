@@ -5169,12 +5169,12 @@ D_800BB828,rodata,,800BB828,800BB928,,pad/seg2_800BB828,,auto,linker padding aft
 sStationaryMotionUp,rodata,,800BB830,800BB930,,src/seg2/stationary_motion,,tentative,
 _vt.16StationaryMotion,rodata,,800BB840,800BB940,,src/seg2/stationary_motion,global,named,
 D_800BB878,rodata,,800BB878,800BB978,,pad/seg2_800BB878,,auto,linker padding after tu_D6FC0's .rodata
-sStrictPathMotionUp,rodata,,800BB880,800BB980,,src/seg2/strict_path_motion,,tentative,
-D_800BB88C,rodata,,800BB88C,800BB98C,,src/seg2/strict_path_motion,,auto,
-D_800BB890,rodata,,800BB890,800BB990,,src/seg2/strict_path_motion,,auto,
-D_800BB894,rodata,,800BB894,800BB994,,src/seg2/strict_path_motion,,auto,
-D_800BB898,rodata,,800BB898,800BB998,,src/seg2/strict_path_motion,,auto,
-D_800BB89C,rodata,,800BB89C,800BB99C,,src/seg2/strict_path_motion,,auto,
+sStrictPathMotionUp,rodata,,800BB880,800BB980,,src/seg2/strict_path_motion,literal,tentative,"const Vec3f (0, 0, 1)"
+D_800BB88C,rodata,,800BB88C,800BB98C,,src/seg2/strict_path_motion,literal,auto,
+D_800BB890,rodata,,800BB890,800BB990,,src/seg2/strict_path_motion,literal,auto,
+D_800BB894,rodata,,800BB894,800BB994,,src/seg2/strict_path_motion,literal,auto,
+D_800BB898,rodata,,800BB898,800BB998,,src/seg2/strict_path_motion,literal,auto,
+D_800BB89C,rodata,,800BB89C,800BB99C,,src/seg2/strict_path_motion,literal,auto,
 _vt.16StrictPathMotion,rodata,,800BB8A0,800BB9A0,,src/seg2/strict_path_motion,global,named,
 D_800BB8D8,rodata,,800BB8D8,800BB9D8,,pad/seg2_800BB8D8,,auto,linker padding after tu_D71A0's .rodata
 D_800BB8E0,rodata,,800BB8E0,800BB9E0,,src/seg2/wander_motion,literal,auto,

@@ -7,10 +7,58 @@
 #include "src/main/math.h"
 #include "ids/tokens/obb.h"
 
-#ifdef NON_MATCHING
+static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void vec3_clear(Vec3f* v) {
+    v->z = 0.0f;
+    v->y = 0.0f;
+    v->x = 0.0f;
+}
+
+static inline f32 vec3_length(Vec3f* v) {
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+static inline s32 vec3_isZero(Vec3f* v) {
+    s32 zero = FALSE;
+
+    if (v->x == 0.0f && v->y == 0.0f && v->z == 0.0f) {
+        zero = TRUE;
+    }
+    return zero;
+}
+
 // Moves along the path (see the class), facing 5 units ahead.
-void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
-    static const Vec3f worldUp = { 0.0f, 0.0f, 1.0f };
+void StrictPathMotion::update(s32 dt) {
+    Vec3f pos;  // not used
     Vec3f dir;
     Vec3f up;
     Vec3f here;
@@ -18,7 +66,7 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f toAhead;
     Vec3f look;
     Vec3f side;
-    Vec3f pos;
+    Vec3f next;
     Vec3f a;
     Vec3f b;
     f32 t = dt * 0.001f;
@@ -26,7 +74,6 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
     f32 k;
     f32 inv;
     s32 turned = FALSE;
-    s32 zero;
     u32 i;
 
     if (path == NULL || path->count == 0) {
@@ -34,6 +81,7 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
     }
     speed = obj->getVar(OBB_VAR_SPEED);
     obj->getOrientation(&dir, &up);
+    pos = obj->pos;
     if (forward == 1) {
         dist += speed * t;
         if (path->getLength() < dist) {
@@ -69,64 +117,44 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
     } else {
         aheadDist = dist - 5.0f;
         if (aheadDist < 0.0f) {
-            if (!path->closed) {
-                aheadDist = 0.0f;
-            } else {
+            if (path->closed) {
                 aheadDist += path->getLength();
+            } else {
+                aheadDist = 0.0f;
             }
         }
     }
     lastSeg = seg;
     seg = path->getPointAt(dist, &here, lastSeg);
     path->getPointAt(aheadDist, &ahead, seg);
-    toAhead.x = ahead.x - here.x;
-    toAhead.y = ahead.y - here.y;
-    toAhead.z = ahead.z - here.z;
+    vec3_diff(&toAhead, &ahead, &here);
     vec3_normalize(&toAhead, &look);
     k = t * 7.5f;
-    a.x = look.x * k;
-    a.y = look.y * k;
-    a.z = look.z * k;
-    b.x = dir.x * (1.0f - k);
-    b.y = dir.y * (1.0f - k);
-    b.z = dir.z * (1.0f - k);
-    look.x = a.x + b.x;
-    look.y = a.y + b.y;
-    look.z = a.z + b.z;
-    pos = here;
+    Vec3f* part = &a;
+    vec3_scaleTo(&a, &look, k);
+    vec3_scaleTo(&b, &dir, 1.0f - k);
+    vec3_sum(&look, part, &b);
+    next = here;
     inv = 1.0f / t;
-    a.x = (pos.x - lastPos.x) * inv;
-    a.y = (pos.y - lastPos.y) * inv;
-    a.z = (pos.z - lastPos.z) * inv;
-    obj->setMotion(&a, sqrtf(a.x * a.x + a.y * a.y + a.z * a.z));
-    zero = FALSE;
-    if (toAhead.x == 0.0f && toAhead.y == 0.0f && toAhead.z == 0.0f) {
-        zero = TRUE;
-    }
-    if (!zero) {
-        b = worldUp;
-        side.x = look.y * b.z - look.z * b.y;
-        side.y = look.z * b.x - look.x * b.z;
-        side.z = look.x * b.y - look.y * b.x;
-        up.x = side.y * look.z - side.z * look.y;
-        up.y = side.z * look.x - side.x * look.z;
-        up.z = side.x * look.y - side.y * look.x;
-        side.x = look.y * up.z - look.z * up.y;
-        side.y = look.z * up.x - look.x * up.z;
-        side.z = look.x * up.y - look.y * up.x;
-        dir.x = up.y * side.z - up.z * side.y;
-        dir.y = up.z * side.x - up.x * side.z;
-        dir.z = up.x * side.y - up.y * side.x;
+    vec3_diff(&a, &next, &lastPos);
+    vec3_scale(&a, inv);
+    obj->setMotion(&a, vec3_length(&a));
+    if (!vec3_isZero(&toAhead)) {
+        b = (Vec3f){ 0.0f, 0.0f, 1.0f };
+        vec3_cross(&side, &look, &b);
+        vec3_cross(&up, &side, &look);
+        vec3_cross(&side, &look, &up);
+        vec3_cross(&dir, &up, &side);
         vec3_normalize(&dir, &dir);
         vec3_normalize(&up, &up);
         obj->turnTo(&dir, &up);
     }
-    obj->moveTo(&pos, (obj->flags >> 2) & 1);
-    lastPos = pos;
+    obj->moveTo(&next, (obj->flags >> 2) & 1);
+    lastPos = next;
     i = 0;
-    if (lastSeg < seg) {
+    if (seg > lastSeg) {
         while (lastSeg + i < seg) {
-            u8 flag = path->getNodeFlag(seg);
+            s8 flag = path->getNodeFlag(seg);
 
             if (flag != 0) {
                 obj->handleEvent(flag + 0x3F);
@@ -135,7 +163,7 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
         }
     } else if (seg < lastSeg) {
         while (seg < lastSeg - i) {
-            u8 flag = path->getNodeFlag(lastSeg - i);
+            s8 flag = path->getNodeFlag(lastSeg - i);
 
             if (flag != 0) {
                 obj->handleEvent(flag + 0x3F);
@@ -147,53 +175,9 @@ void StrictPathMotion::update(s32 dt) {  // differs: unverified draft
         obj->handleEvent(OBB_EV_PathComplete);
     }
 }
-#else
-INCLUDE_RODATA("src/seg2/strict_path_motion", sStrictPathMotionUp);
 
-INCLUDE_ASM("src/seg2/strict_path_motion", update__16StrictPathMotionl);
-#endif
-
-// Jumps to point `index`.
-void StrictPathMotion::jumpToNode(u32 index) {
-    if (index < path->count) {
-        path->getNodeDistance(index, &dist);
-        path->getNode(index, &lastPos);
-        seg = index;
-        lastSeg = index;
-    }
-}
-
-void StrictPathMotion::reverse() {
-    forward = !forward;
-}
-
-StrictPathMotion::~StrictPathMotion() {
-}
-
-static inline void vec3_clear(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
-
-StrictPathMotion::StrictPathMotion() {
-    kind = 0x2E;
-    forward = 1;
-    obj = NULL;
-    path = NULL;
-    speed = 0.0f;
-    unk14 = 0;
-    dist = 0.0f;
-    seg = 0;
-    lastSeg = 0;
-    vec3_clear(&lastPos);
-}
-
-void StrictPathMotion::reset() {
-    forward = 1;
-    dist = 0.0f;
-    seg = 0;
-    lastSeg = 0;
+void StrictPathMotion::setPath(Path* path) {
+    this->path = path;
 }
 
 // Takes the object's path and speed.
@@ -214,6 +198,39 @@ void StrictPathMotion::begin() {
     lastPos = obj->pos;
 }
 
-void StrictPathMotion::setPath(Path* path) {
-    this->path = path;
+void StrictPathMotion::reset() {
+    forward = 1;
+    dist = 0.0f;
+    seg = 0;
+    lastSeg = 0;
+}
+
+StrictPathMotion::StrictPathMotion() {
+    kind = 0x2E;
+    forward = 1;
+    obj = NULL;
+    path = NULL;
+    speed = 0.0f;
+    unk14 = 0;
+    dist = 0.0f;
+    seg = 0;
+    lastSeg = 0;
+    vec3_clear(&lastPos);
+}
+
+StrictPathMotion::~StrictPathMotion() {
+}
+
+void StrictPathMotion::reverse() {
+    forward = !forward;
+}
+
+// Jumps to point `index`.
+void StrictPathMotion::jumpToNode(u32 index) {
+    if (index < path->count) {
+        path->getNodeDistance(index, &dist);
+        path->getNode(index, &lastPos);
+        seg = index;
+        lastSeg = index;
+    }
 }
