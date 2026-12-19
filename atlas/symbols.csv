@@ -187,7 +187,7 @@ jtbl_80001630,rodata,,80001630,80001630,,src/main/gol_img_file,,auto,
 D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,,auto,
 jtbl_800016B0,rodata,,800016B0,800016B0,,src/main/gol_img_file,,auto,
 _vt.10GolImgFile,rodata,,80001728,80001728,0x50,src/main/gol_img_file,,tentative,
-D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
+D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.7GolFile (the compiler emits it in each TU that constructs one)
 D_80001800,rodata,,80001800,80001800,,src/main/gol_animated_entity,literal,auto,
 D_80001804,rodata,,80001804,80001804,,src/main/gol_animated_entity,literal,auto,
 D_80001808,rodata,,80001808,80001808,,src/main/gol_animated_entity,literal,auto,
@@ -1429,7 +1429,7 @@ getHeight__10GolImgFile,func,,8001EBA0,8001EBB0,,src/main/gol_img_file,,tentativ
 getStride__10GolImgFile,func,,8001EBAC,8001EBBC,,src/main/gol_img_file,,tentative,
 getWidth__10GolImgFile,func,,8001EBB8,8001EBC8,,src/main/gol_img_file,,tentative,
 isOpen__10GolImgFile,func,,8001EBC4,8001EBD4,,src/main/gol_img_file,,tentative,
-func_8001EBD0,func,,8001EBD0,8001EBE0,,src/main/gol_img_file,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
+func_8001EBD0,func,,8001EBD0,8001EBE0,,src/main/gol_img_file,static,auto,local copy of GolFile's implicit destructor (_._7GolFile)
 poseSkeleton__17GolAnimatedEntityl,func,,8001EBF0,8001EC00,,src/main/gol_animated_entity,,tentative,
 playAnim__17GolAnimatedEntityllflll,func,,8001F038,8001F048,,src/main/gol_animated_entity,,tentative,
 update__17GolAnimatedEntityl,func,,8001F3A8,8001F3B8,,src/main/gol_animated_entity,,tentative,
@@ -3440,6 +3440,7 @@ gBmpReader,data,,8006F630,8006F6E0,,src/main/tiled_surface,global,tentative,GolB
 gTgaReader,data,,80070508,800705B8,,src/main/tiled_surface,global,tentative,GolTgaFile; constructed by tu_1AA60 static init
 D_80070AE4,data,,80070AE4,80070B94,,pad/main_80070AE4,,auto,linker padding after tiled_surface's .data
 gImgBlackColor,data,,80070AF0,80070BA0,,src/main/gol_img_file,,tentative,
+D_80070AF4,data,,80070AF4,80070BA4,,pad/main_80070AF4,,auto,linker padding after gol_img_file's .data
 gTrackDataHeap,data,,80070B00,80070BB0,,src/main/cmb_model_part_track_data,global,tentative,
 D_80070B04,data,,80070B04,80070BB4,,pad/main_80070B04,,auto,linker padding after tu_21010's .data
 gMaterialTableHeap,data,,80070B10,80070BC0,,src/main/gol_model_material_table,global,tentative,

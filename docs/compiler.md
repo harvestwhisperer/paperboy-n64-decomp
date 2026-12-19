@@ -1426,3 +1426,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A row counter allocated before the row's end pointer (`$a0` against `$a2`) although the end lives only 7 instructions: the loops carry no
   loop notes, as `goto` loops (`fill__10GolSurfaceUl`; `-dl` without loop weight: 16 references over 81 against 3 over 7).
 - `u8 mid = fill >> 8;` against `u32`: the narrow set is scheduled before the counter's zero (`fill__10GolSurfaceUl`).
+- `srlv $v0, $v1, $t0` with `$t0` = 1: a constant shift whose 1 cse took from a variable set to 1 just before (`s32 n = 1; src = buf + (width >> 1)
+  - 1;`); no variable shift in the source (`scaleRow__10GolImgFilePUclll`).
+- Pointers one step behind at a loop's top (`addiu $a1, -1` before it; `addiu $a1, 2; lbu -1($a1); lbu 0($a1)`, the counter stepped there too): the
+  steps stand first in the body and the uses read backwards (`src += 2; a = src[-2]; b = src[-1]; ...; dst[-1] = x;`,
+  `downsampleRows8__10GolImgFilePUcN21`).
