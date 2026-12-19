@@ -10,6 +10,54 @@ Start: 5,497 / 5,539 matched (99.2%), 42 drafts in 27 TUs, 305 of 332 game TUs w
 | C | seg2 `camera_driver` (2, 51), `free_camera` (1, 99), `model_effect` (1, 61), `track_obj` (2, 193); main `math` (2, 56), `n64_billboard` (1, 61); then `collision_grid` (1, 8), `route_map` (1, 10) |
 | D | main `gol_file_source` (1, 74), `gol_surface` (2, 87), `gol_img_file` (2, 108); seg2 `headline_list` (2, 73); then `cheat_codes` (1, 15); last the `-O3` candidates that match at `-O2`: `aiming_motion`, `goto_motion`, `rising_motion`, `rotating_motion`, `flee_motion`, `motion_state`, `input_device`, `gol_model_entity` (the last two with their vtables, still `INCLUDE_RODATA`) |
 
+## Result
+5,497 -> 5,536 matched functions (99.9%), 42 -> 3 drafts, 305 -> 329 whole game TUs (of 332); game code bytes 95.7% -> 99.8%.
+No game function is asm only. All of the targeted TUs are built `-O3` but the one-function readers (`udb_reader`, `ocb_reader`, `spb_reader`,
+`headline_lists`: the same code at both flags) and `n64_billboard` (`-O2`: at `-O3` `setImage` goes to the tail, the ROM has it first).
+
+| Worker | Drafts matched | Left |
+|---|---|---|
+| A | 10 of 10: the four game states, `ui_manager`, `game_session` | |
+| B | 13 of 13: `object_desc`, `object_desc_db`, `gol_material_database`, the five readers (`Ldb_Read`, `SfxRegistry_ReadSpb` included) | |
+| C | 9 of 11: `camera_driver`, `free_camera`, `model_effect`, `track_obj`, `math`, `n64_billboard` | `Collision_PushApart`, `updateMarkerKeys` |
+| D | 7 of 8: `gol_file_source`, `gol_surface`, `gol_img_file`, `headline_list`; the eight `-O3` candidates all fit `-O3` | `showCodes` |
+
+### Left (same behaviour as the ROM; only registers and order differ)
+- `Collision_PushApart`, 8 of 183: a comparison with two equal arms was merged away; about 590 plain comparisons tried (`seg2_collision_grid.md`).
+- `updateMarkerKeys`, 10 of 99: the pseudo of `&pos` needs a second set that survives to the scheduler (`seg2_route_map.md`).
+- `showCodes`, 15 of 173: the list item and the entry swap `$s3`/`$s4`; about 290 wordings tried (`seg2_cheat_codes.md`).
+
+### Behaviour the drafts had wrong
+| Function | Draft | ROM |
+|---|---|---|
+| `enter` of `MemCardState`, `LevelState`, `FrontEndState`, `CinemaState` | the database's name overwrites `name`, the directory | goes into `UiLevelDb::unk6C` |
+| `Ocb_Read` | ignores an unknown Kind keyword | a parse error |
+| `Headline_LoadLists` | key switches written as a mapping | real cases; in a Conditional entry each key's case also reads the value; General (0x107) has no operands |
+| `update__11ModelEffectl` | degrees to radians slightly off | 3.14159265359 / 180, a double |
+| `Str_CopyLower` | recursive | a loop |
+
+`gImgBlackColor` is (8, 8, 8, 255), not zero.
+
+### Changes to shared types
+- `ObjectDesc::names` is `ObjectDesc_Names names[3]` (same layout; the element has its own constructor): `names[variant].name[part]`.
+- `Route::setThreshold(s32, u8)`. `init__11GolDirEntry` is `GolDirEntry`'s constructor. `HeadlineEntry::setUsed`.
+- `GameSession`'s vtable is `game_session_frame`'s (`runFrame` is its first virtual; a pal-only pad shows the cut).
+
+### Wording the ROM can't confirm
+- `func_800F4D48`: an `if (0)` body for its empty 0x18-byte frame. `SfxRegistry_ReadSpb`: an `if` with two equal arms.
+- `do { } while (0)` in `loadMaterials`, `Headline_LoadLists`, `Ldb_Read`; the `goto` loops of `fill__10GolSurfaceUl`.
+- The inline flag helper `TrackObj_is` and `GolModelBase::getBounds`, which keep `track_obj`'s `update` and `getRadius` in place.
+
+### Next targets
+- The three drafts, only with a new idea.
+- Data still from asm: 11 game `.data` pieces (`game_context`, `music_player`, `track_obj_manager`, `menu_input`, `ui_commands`, `route_map`,
+  `screen_table`, `cheat_codes`, `collision_grid`, `cinema_text`, `ui_title_screen`), and the vtables and literals of the 36 files with
+  `INCLUDE_RODATA`.
+- `-O3` for the rest: 201 game TUs are still built `-O2`; 129 of them have the destructor right before the constructor, the `-O3` sign (only
+  the order was checked). First the small motions (`flying_motion`, `return_home_motion`, `smashing_motion`, `stationary_motion`),
+  `motion_state_factory`, `gol_stream`, `gol_model_base`, `gol_render_device`. This goes with the `INCLUDE_RODATA` files, whose pragmas only serve `-O2`.
+- Then readability: 461 `func_` names, 30 unnamed `.data`/`.bss` labels, `unk_` fields (roadmap phases 8 and 9).
+
 ### Evidence at the start
 - A: all four `enter` drafts write the database's name over the directory. The fix is in `pregame_state` and `paper_state` (pass 16): the name
   goes to `UiLevelDb::unk6C`. Where the ROM computes `levelName`'s address again, an inline `getLevelName(level, out)`; with both

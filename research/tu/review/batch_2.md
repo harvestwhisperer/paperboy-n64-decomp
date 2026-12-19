@@ -274,7 +274,7 @@ decision depended on. Read-only; nothing but this file was written.
   `gGolStreamArchives`-`gGolStreamSearchPaths`, vtable `_vt.9GolStream`, and an inline tail `setCurrentDir__9GolStreamPCc`-
   `resetBufferRange__9GolStream`.
 - Second part: a JAM archive reader. Strings `LJAM` and `"Error reading JAM file."`, vtable
-  `_vt.13GolFileSource`, .bss `gJamNameBuffer`/`gJamLineBuffer`, heap static `gGolDirEntryHeapId`.
+  `_vt.13GolFileSource`, .bss `sJamNameBuffer`/`sJamLineBuffer`, heap static `gGolDirEntryHeapId`.
 - No cut proposed: every aligned start is `ro-no` or inside a tail. The boundary is almost
   certainly at `readLine__13GolFileSourcelPUcUlUlPUl`, and only missing labels block it (see Outside scope).
 

@@ -538,7 +538,10 @@ Open from phase 6:
   (99.2%), 42 drafts, 305 of 332 game TUs fully matched. Every motion class with the 3,228-instruction `DrivingMotion::update`,
   `GameObject`, `WorldObject`, the session's frame, the effect database reader and the tiled surfaces match whole
   - [ ] From pass 16: the notes under "Open" in `pass16.md`
-- [ ] Pass 17: the last 42 drafts (4 workers, `research/decomp/pass17.md`)
+- [x] Pass 17: the last 42 drafts (4 workers, `research/decomp/pass17.md`): 5,536 / 5,539 matched (99.9%), 3 drafts, 329 of 332 game
+  TUs fully matched
+  - [ ] The three drafts left: `Collision_PushApart`, `updateMarkerKeys`, `showCodes` (same behaviour; registers and order differ)
+  - [ ] Data still from asm (11 `.data` pieces, 36 files with `INCLUDE_RODATA`), and `-O3` for the 201 TUs still built `-O2`; targets in `pass17.md`
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

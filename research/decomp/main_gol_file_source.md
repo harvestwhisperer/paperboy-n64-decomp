@@ -4,12 +4,12 @@
 - Purpose: `GolFileSource` (Lego Racers name, tentative) reads a JAM archive (magic "LJAM")
   through a `GolStream`; `GolDirEntry` is a directory node loaded lazily (file entries: 12-byte
   name, offset, size; sub-folders: name, offset). `findFile`/`locate` walk a '\\' path with the
-  name buffer `gJamNameBuffer`; `readLine` reads a text line in 0x40-byte chunks.
+  name buffer `sJamNameBuffer`; `readLine` reads a text line in 0x40-byte chunks.
 - Strings: "Error reading JAM file." (`D_80004870`, through `.data` `gJamReadErrorMessage`), ""
   (`D_80004888`, assert), "LJAM".
 - Data owned: `.rodata` the two strings above, "LJAM", `_vt.13GolFileSource`; `.data`
-  `gJamReadErrorMessage` (pointer to the message), `gGolDirEntryHeapId` (directory heap id); `.bss` `gJamNameBuffer`
-  (name buffer), `gJamLineBuffer` (read buffer).
+  `gJamReadErrorMessage` (pointer to the message), `gGolDirEntryHeapId` (directory heap id); `.bss` `sJamNameBuffer`
+  (name buffer), `sJamLineBuffer` (read buffer).
 - Types: `GolFileSource`, `GolDirEntry` in `include/types/gol_file_source.h`.
 - Versions: identical.
 
@@ -31,4 +31,4 @@
   `gJamReadErrorMessage` moved here, the object-start row `D_80004880` deleted.
 - Built `-O3`, whole: `readLine` and `load` in place, the rest is the tail in reverse source order. `GolDirEntry` has a
   constructor (was `init`): `new GolDirEntry[n]` inlines it in `load`, the constructor of `GolFileSource` calls it.
-- `gJamLineBuffer` is 0x40 bytes by its place in `.bss`; the code reads at most 0x14 into it.
+- `sJamLineBuffer` is 0x40 bytes by its place in `.bss`; the code reads at most 0x14 into it.

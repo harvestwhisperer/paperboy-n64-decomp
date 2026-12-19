@@ -1011,8 +1011,8 @@ us_vram	name	section	tu	basis	referenced_by
 800AE1B8	gAudioSyncMsgBuf	bss	src/main/mus_audio_driver	ref	src/main/mus_audio_driver
 800AE1C0	gAudioThread	bss	src/main/mus_audio_driver	ref	src/main/mus_audio_driver
 800AE370	gAudioThreadStack	bss	src/main/mus_audio_driver	ref	src/main/mus_audio_driver
-800AE770	gJamNameBuffer	bss	src/main/gol_file_source	ref	src/main/gol_file_source
-800AE780	gJamLineBuffer	bss	src/main/gol_file_source	ref	src/main/gol_file_source
+800AE770	sJamNameBuffer	bss	src/main/gol_file_source	ref	src/main/gol_file_source
+800AE780	sJamLineBuffer	bss	src/main/gol_file_source	ref	src/main/gol_file_source
 800AE7C0	sContRequestMQ	bss	src/main/n64_controller_system	ref	src/main/n64_controller_system
 800AE7E0	sContRequestMsgBuf	bss	src/main/n64_controller_system	ref	src/main/n64_controller_system
 800AE820	sContReplyMQ	bss	src/main/n64_controller_system	ref	src/main/n64_controller_system

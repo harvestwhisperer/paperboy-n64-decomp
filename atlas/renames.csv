@@ -10537,3 +10537,5 @@ date,old,new,reason
 2026-12-19,_._12Unk_800CE8FC,_._12RoundSummary,"empty destructor right before the constructor of RoundSummary; -O3 inlines it, so nothing calls it"
 2026-12-19,init__11GolDirEntry,__11GolDirEntry,"GolDirEntry's constructor: new[] inlines it in load, GolFileSource's constructor calls it"
 2026-12-19,setThreshold__5RoutelSc,setThreshold__5RoutelUc,takes a u8: its caller masks the value (udb_reader)
+2026-12-19,gJamNameBuffer,sJamNameBuffer,file-local static of gol_file_source
+2026-12-19,gJamLineBuffer,sJamLineBuffer,file-local static of gol_file_source
