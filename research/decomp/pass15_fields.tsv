@@ -1,0 +1,6 @@
+# Pass 15 field renames (seg2 particle_system). tools/field_rename.py
+# class	old	new	why
+Particle	unk34	age	compared with the lifetime, grows by the frame time
+Particle	unk38	lifetime	set by spawn, ends the particle when the age passes it
+Particle	unk3C	material	the GolMaterial drawn
+Particle	unk40	next	next particle of the free or the active list

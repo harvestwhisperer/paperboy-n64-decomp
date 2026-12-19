@@ -184,9 +184,9 @@ Particle* ParticleSystem::spawn(Vec3f* pos, Vec3f* vel, u32 lifetime) {
     p->vel.x = v.x;
     p->vel.y = v.y;
     p->vel.z = v.z;
-    p->unk34 = 0;
-    p->unk38 = lifetime;
-    p->unk3C = NULL;
+    p->age = 0;
+    p->lifetime = lifetime;
+    p->material = NULL;
     spawnCount++;
     return p;
 }
@@ -269,7 +269,7 @@ void ParticleSystem::steerTowards(s32 dt, f32 maxSpeed, f32 strength, Vec3f* tar
     toTarget.z = target->z - origin.z;
     p = active;
     while (p != NULL) {
-        Particle* next = p->unk40;
+        Particle* next = p->next;
         p->getPosition(&pos);
         vec3_sub(&d, &toTarget, &pos);
         vec3_normalize(&d, &d);
@@ -334,12 +334,12 @@ void ParticleSystem::freeAll() {
         if (i >= particleCount - 1) {
             break;
         }
-        particles[i].unk40 = &particles[i] + 1;
-        particles[i].unk3C = NULL;
+        particles[i].next = &particles[i] + 1;
+        particles[i].material = NULL;
         i++;
     }
-    particles[particleCount - 1].unk40 = NULL;
-    particles[particleCount - 1].unk3C = NULL;
+    particles[particleCount - 1].next = NULL;
+    particles[particleCount - 1].material = NULL;
 }
 
 void ParticleSystem::draw(GolRenderDevice* dev) {
@@ -391,8 +391,8 @@ void ParticleSystem::draw(GolRenderDevice* dev) {
     indices = indexArray->unk8;
     p = active;
     while (p != NULL) {
-        GolMaterial* m = p->unk3C;
-        Particle* next = p->unk40;
+        GolMaterial* m = p->material;
+        Particle* next = p->next;
         if (m != NULL) {
             if (m != cur) {
                 emitMaterial(m);
@@ -435,7 +435,7 @@ void ParticleSystem::buildQuad(Particle* p) {
         flushBatch();
     }
     if (flags & 4) {
-        f32 t = (f32)(s32)p->unk34 / (f32)(s32)p->unk38;
+        f32 t = (f32)(s32)p->age / (f32)(s32)p->lifetime;
         f32 w = width + t * widthGrowth;
         f32 h = height + t * heightGrowth;
         if (w <= 0.0f || h <= 0.0f) {

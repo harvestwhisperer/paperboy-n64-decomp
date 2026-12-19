@@ -49,7 +49,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F1968	getItemCount__12ObjectRecord	84	0	0	align	-	0	0		no
 800F19BC	allocItems__12ObjectRecordUc	232	0	0	align	-	0	0		no
 800F1AA4	setScript__12ObjectRecordPCc	28	0	0	align	-	0	0		no
-800F1AC0	setId__12ObjectRecordUc	8	1	1	align	-	0	0		ro-no
+800F1AC0	setId__12ObjectRecordl	8	1	1	align	-	0	0		ro-no
 800F1AC8	setVariantOnce__12ObjectRecordUc	40	0	0	align	-	0	0		no
 800F1AF0	setName__12ObjectRecordPCc	28	1	1	align	-	0	0		ro-no
 800F1B0C	setValue__12ObjectRecordlSc	28	0	0	align	-	0	0		no

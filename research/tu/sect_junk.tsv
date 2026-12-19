@@ -139,7 +139,7 @@ boundary	section	label	tu	words	where
 800BC9E0	rodata	D_800BC9D4	src/seg2/trail_effect_record	00000000/4D410000	end
 800BC9F0	rodata	D_800BC9E0	src/seg2/effect_resource_list	00000000/00800000	end
 800BCA60	rodata	_vt.11EffectType1	src/seg2/effect_type1	80101C60/8011CDCC	end
-800BCB00	rodata	gTrailColor2	src/seg2/trail_effect	800F9AB0/3F000000	end
+800BCB00	rodata	sTrailColor2	src/seg2/trail_effect	800F9AB0/3F000000	end
 800BCDA0	rodata	D_800BCD90	src/seg2/gol_bounding_volume	50000000/8011F380	end
 800BCED0	rodata	_vt.16GolImageDatabase	src/seg2/gol_image_database	414C2543/00000000	end
 800BCF40	rodata	_vt.16GolImgFileWriter	src/seg2/gol_img_file_writer	554E5245/00000000	end

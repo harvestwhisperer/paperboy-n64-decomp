@@ -2849,9 +2849,9 @@ us_vram	name	section	tu	basis	referenced_by
 800BCAE4	D_800BCAE4	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCAE8	D_800BCAE8	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCAEC	D_800BCAEC	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
-800BCAF0	gTrailColor0	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
-800BCAF4	gTrailColor1	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
-800BCAF8	gTrailColor2	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
+800BCAF0	sTrailColor0	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
+800BCAF4	sTrailColor1	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
+800BCAF8	sTrailColor2	rodata	src/seg2/trail_effect	ref	src/seg2/trail_effect
 800BCB00	_vt.17GolBspModelEntity	rodata	src/seg2/gol_bsp_model_entity	slots	
 800BCBD0	D_800BCBD0	rodata	src/seg2/bsp_tree	ref	src/seg2/bsp_tree
 800BCBD4	D_800BCBD4	rodata	src/seg2/bsp_tree	ref	src/seg2/bsp_tree

@@ -18,9 +18,9 @@
 #include "ultra_gu.h"
 
 // The three colours takeResource hands to setColors.
-static const ColorRGBA gTrailColor0 = { 0xFF, 0xFF, 0x80, 0xFF };
-static const ColorRGBA gTrailColor1 = { 0xFF, 0xFF, 0xFF, 0xFF };
-static const ColorRGBA gTrailColor2 = { 0x7D, 0x7D, 0x19, 0xFF };
+static const ColorRGBA sTrailColor0 = { 0xFF, 0xFF, 0x80, 0xFF };
+static const ColorRGBA sTrailColor1 = { 0xFF, 0xFF, 0xFF, 0xFF };
+static const ColorRGBA sTrailColor2 = { 0x7D, 0x7D, 0x19, 0xFF };
 
 static inline EffectRecord* recordOf(Effect* e) {
     return e->record;
@@ -123,7 +123,7 @@ void TrailEffect::deactivate() {
 void TrailEffect::takeResource(Unk_800CAA20* handle) {
     Effect::takeResource(handle);
     ((Trail*)handle->unk3C)->build(&params);
-    ((Trail*)handle->unk3C)->setColors(&gTrailColor0, &gTrailColor1, &gTrailColor2);
+    ((Trail*)handle->unk3C)->setColors(&sTrailColor0, &sTrailColor1, &sTrailColor2);
 }
 
 void TrailEffect::releaseResource() {

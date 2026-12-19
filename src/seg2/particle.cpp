@@ -19,8 +19,8 @@ void Particle::step(f32 dt, Vec3f* accel) {
 }
 
 Particle::Particle() {
-    unk34 = 0;
-    unk38 = 0;
-    unk3C = 0;
-    unk40 = 0;
+    age = 0;
+    lifetime = 0;
+    material = 0;
+    next = 0;
 }

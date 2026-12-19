@@ -10,7 +10,7 @@ Code (atlas renames, all tentative):
   `getUnlockScore__9LevelInfo` → `getUnlockScore`), `unk20` startSubscribers (already has accessors),
   `unk24` kind, `unk30..unk38` grade thresholds, `unk40`/`unk3C` picks/pickCount, `unk44..unk50`
   bgColors.
-- `ObjectRecord`: `unk9` id (and `setId__12ObjectRecordUc` → `setId`), `unk4E` script (`setScript__12ObjectRecordPCc` →
+- `ObjectRecord`: `unk9` id (and `setId__12ObjectRecordl` → `setId`), `unk4E` script (`setScript__12ObjectRecordPCc` →
   `setScript`), `unk4C`/`unk4D` poseAnim/poseTime, `unk48`/`unk4A` useFlags/useSubscribers
   (`GameObject::unkCC/unkCE` likewise), `unk70[4]` masks of paths/spheres/blocks/values.
 - `ObjectDesc`: `unk8` script, `unk10` soundBank, `unk64` class, `unk9E`/`unk94` spawn name/count,

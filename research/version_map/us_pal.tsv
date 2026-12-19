@@ -3948,7 +3948,7 @@ seg2	800F1880	allocSpheres__12ObjectRecordUc	800F1A80	allocSpheres__12ObjectReco
 seg2	800F1968	getItemCount__12ObjectRecord	800F1B68	getItemCount__12ObjectRecord	same	1.000	21	21	asm/us/nonmatchings/src/seg2/object_record/getItemCount__12Unk_800F1B78.s
 seg2	800F19BC	allocItems__12ObjectRecordUc	800F1BBC	allocItems__12ObjectRecordUc	same	1.000	58	58	asm/us/nonmatchings/src/seg2/object_record/allocItems__12Unk_800F1B78Uc.s
 seg2	800F1AA4	setScript__12ObjectRecordPCc	800F1CA4	setScript__12ObjectRecordPCc	same	1.000	7	7	asm/us/nonmatchings/src/seg2/object_record/setScript__12ObjectRecordPCc.s
-seg2	800F1AC0	setId__12ObjectRecordUc	800F1CC0	setId__12ObjectRecordUc	same	1.000	2	2	asm/us/nonmatchings/src/seg2/object_record/setId__12ObjectRecordUc.s
+seg2	800F1AC0	setId__12ObjectRecordl	800F1CC0	setId__12ObjectRecordl	same	1.000	2	2	asm/us/nonmatchings/src/seg2/object_record/setId__12ObjectRecordUc.s
 seg2	800F1AC8	setVariantOnce__12ObjectRecordUc	800F1CC8	setVariantOnce__12ObjectRecordUc	same	1.000	10	10	asm/us/nonmatchings/src/seg2/object_record/setVariantOnce__12Unk_800F1B78Uc.s
 seg2	800F1AF0	setName__12ObjectRecordPCc	800F1CF0	setName__12ObjectRecordPCc	same	1.000	7	7	asm/us/nonmatchings/src/seg2/object_record/setName__12Unk_800F1B78PCc.s
 seg2	800F1B0C	setValue__12ObjectRecordlSc	800F1D0C	setValue__12ObjectRecordlSc	same	1.000	7	7	asm/us/nonmatchings/src/seg2/object_record/setValue__12Unk_800F1B78lSc.s

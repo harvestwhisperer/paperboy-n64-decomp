@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: a list-5 resource (`TrailEffectRecord` record) driven through trail
-  (`build__5TrailP11TrailParams`, `setColors__5TrailPC9ColorRGBAN21` with three colours `gTrailColor0`..`gTrailColor2`); keeps a
+  (`build__5TrailP11TrailParams`, `setColors__5TrailPC9ColorRGBAN21` with three colours `sTrailColor0`..`sTrailColor2`); keeps a
   ring of random offsets from name_utils's table (`randomSigned`; `nextJitter` is inlined into `refillJitter`).
 - Data owned: literals, the vtable, the three colours (`static const`, after every function's literals), then a pad.
 - Types: `TrailEffect` 0x20..0x28 typed (`unk20` = 50, `unk24`, `step`). Proposed (not made, other owners): `TrailEffectRecord_Item` is a pair of floats (y/z offsets: trail_effect_record stores 1.0f/0 into it) and `TrailParams::offsets`/`unk4C..unk50` the same pair type: `setup` copies both with integer `lw`/`sw` struct copies, written here through casts.
@@ -24,4 +24,4 @@ Built `-O3`, the whole TU matches. Source order: `enable`, `disable`, constructo
 because it reads the app, the record and its material set through accessors.
 
 ## Reported to the coordinator
-- `gTrailColor0`..`gTrailColor2` are file-local now: `sTrailColor0`.. by the naming rule (not renamed).
+- `sTrailColor0`..`sTrailColor2` are file-local now: `sTrailColor0`.. by the naming rule (not renamed).

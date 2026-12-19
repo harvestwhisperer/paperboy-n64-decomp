@@ -10495,3 +10495,7 @@ date,old,new,reason
 2026-12-19,setAt__7ByteSetScSc,setAt__7ByteSetlSc,Obb_Load passes the value unnarrowed
 2026-12-19,testFrustum__17GolAnimatedEntityP5Vec3fP28GolWorldEntity_FrustumResult,testFrustum__17GolAnimatedEntityP11FrustumDataP28GolWorldEntity_FrustumResult,overrides GolWorldEntity::testFrustum(FrustumData*): its vtable slot
 2026-12-19,beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl,"the frame flags are a parameter of their own, after a 12-byte struct"
+2026-12-19,setId__12ObjectRecordUc,setId__12ObjectRecordl,Ldb_ReadObject passes the int unmasked
+2026-12-19,gTrailColor0,sTrailColor0,file-local static const of trail_effect
+2026-12-19,gTrailColor1,sTrailColor1,file-local static const of trail_effect
+2026-12-19,gTrailColor2,sTrailColor2,file-local static const of trail_effect

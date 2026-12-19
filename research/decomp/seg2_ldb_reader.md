@@ -59,5 +59,5 @@
 
 ## Reported to the coordinator
 - `ObjectRecord::setId` takes an `s32` (the reader passes the int unmasked): declared so under its old name by an asm
-  label; `setId__12ObjectRecordUc` -> `setId__12ObjectRecordl`.
+  label; `setId__12ObjectRecordl` -> `setId__12ObjectRecordl`.
 - The word at 0x801286C0 (pal 0x801288D0): a row in world_collision (`src/seg2/world_collision`).
