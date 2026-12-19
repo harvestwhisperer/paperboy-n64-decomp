@@ -4676,7 +4676,7 @@ D_800B756C,rodata,,800B756C,800B766C,,src/seg2/ui_element,literal,auto,
 _vt.9UiElement,rodata,,800B7570,800B7670,,src/seg2/ui_element,,tentative,
 D_800B77D8,rodata,,800B77D8,800B78D8,,src/seg2/ui_element,literal,auto,
 D_800B77DC,rodata,,800B77DC,800B78DC,,src/seg2/ui_element,literal,auto,
-D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/cheat_codes,,auto,object start before the first referenced label
+D_800B77E0,rodata,,800B77E0,800B78E0,,src/seg2/cheat_codes,literal,auto,an unused "NULL"
 D_800B77E8,rodata,,800B77E8,800B78E8,,src/seg2/cheat_codes,literal,auto,
 D_800B77F0,rodata,,800B77F0,800B78F0,,src/seg2/cheat_codes,literal,auto,
 D_800B77F8,rodata,,800B77F8,800B78F8,,src/seg2/cheat_codes,literal,auto,

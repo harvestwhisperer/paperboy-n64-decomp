@@ -1,9 +1,6 @@
 #ifndef CHEAT_CODES_H
 #define CHEAT_CODES_H
 
-// The inline members are emitted (global) in cheat_codes only.
-#pragma interface
-
 #include "common.h"
 
 #define UNK_800E84B4_CHEATS 23
@@ -24,15 +21,14 @@ class CheatEntry {
     /* 0x08 */ s32 enabled;
     /* 0x0C */ char name[0xC];
 
-    CheatEntry() {
-        name[0] = '\0';
-        index = -1;
-        unk4 = 0;
-        enabled = 0;
-    }
-    ~CheatEntry() {
-    }
+    CheatEntry();
+    ~CheatEntry();
     void setName(const char* name);
+    s32 getIndex() { return index; }
+    void setIndex(s32 value) { index = value; }
+    void setUnk4(s32 value) { unk4 = value; }
+    void setEnabled(s32 on) { enabled = on; }
+    s32 isEnabled() { return enabled; }
 };
 SIZE_ASSERT(CheatEntry, 0x18);
 
@@ -86,9 +82,7 @@ class CheatCodes {
     s32 isCheat(const char* name);
     s32 isCheatName(const char* name);
 
-    // The cheat functions of the table gCheatTable (turn a cheat on or off). Inline, defined in
-    // cheat_codes and emitted there after its ordinary functions (#pragma implementation), so they
-    // keep their mangled names; cheatBackward and cheatRandom are ordinary.
+    // The cheat functions of the table gCheatTable (turn a cheat on or off).
     static void cheatBackward(s32 on);
     static void cheatRandom(s32 on);
     static void cheatHeadline(s32 on);

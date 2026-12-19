@@ -89,11 +89,6 @@ updateObject__13CollisionGridP10GameObjectl,src/seg2/collision_grid,1,band addre
 findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf,src/seg2/collision_grid,2,register allocation; the distance helper
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
 pickNext__10HeadlineDbPcPl,src/seg2/headline_db,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch
-enterCheat__10CheatCodesPCcT1,src/seg2/cheat_codes,2,the entered-check loop adds 4 to its offset giv instead of using it as the displacement
-resetCheats__10CheatCodes,src/seg2/cheat_codes,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
-isEntered__10CheatCodesPCc,src/seg2/cheat_codes,2,the loop adds 4 to its offset giv instead of using it as the displacement
-findEntry__10CheatCodesPCc,src/seg2/cheat_codes,2,entries[i] is strength-reduced to a pointer; the ROM keeps an offset and adds this
-hasEntered__10CheatCodesPCc,src/seg2/cheat_codes,2,the loop adds 4 to its offset giv instead of using it as the displacement
 PlayerInput_IsHeld,src/seg2/player_input,1,the 0x30000000 constant and the table pointer copy swap
 testCollision__10GameObjectP10GameObjectPfP5Vec3fT3,src/seg2/game_object,2,"the parents are compared through a0/a1 copies in the ROM; branch layout"
 shoot__10GameObjectP5Vec3fT1PCc,src/seg2/game_object,3,"draft: frame 0x50 bytes larger, flag test and register allocation"
@@ -144,7 +139,7 @@ Edb_Read,src/seg2/edb_reader,3,"logic complete; 11 instructions short, section a
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
 render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup
 testCondition__12HeadlineListUc,src/seg2/headline_list,2,the ROM returns 1/0 through branches in cases 2/10/11 where ours folds the compares into set-on-condition
-showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer and loop index/entry swap saved registers
+showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer swap saved registers (s3/s4)
 draw__8RoundHud,src/seg2/round_hud,1,"$f0/$f2 swapped in the y of the first ""SUB"" draw"
 drawScore__8RoundHudP12TextRendererP15ObjectNameTable,src/seg2/round_hud,1,$s6/$s7 (the level's kind and info) swapped
 buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,1,$s1/$s3 (the script's base name and the directory stack) swapped
