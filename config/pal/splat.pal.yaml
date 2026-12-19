@@ -243,6 +243,7 @@ segments:
       - [0x60D0, .rodata, src/main/sfx_player]
       - [0x60E8, rodatabin, pad/main_800054E8]
       - [0x60F0, .rodata, src/main/spb_reader]
+      - [0x6118, rodatabin, pad/main_80005518]
       - [0x6120, .rodata, src/main/smb_reader]
       - [0x6124, rodatabin, pad/main_80005524]
       - [0x6130, .rodata, src/main/srb_reader]

@@ -1432,3 +1432,13 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   far register: loop.c did not hoist it in the ROM, because the loop had more instructions then (dump `-dL`: hoisted while (61 - 3 * already moved) *
   savings * life reaches the loop's count). The missing ones were cases written out with the same body, merged later
   (`load__19GolMaterialDatabase...`, five `Opacity` cases; 328 insns against the 349 needed).
+- The equal arms again: a loop that had more instructions at loop.c's time than anything in the ROM explains (a constant left in place that the draft
+  hoists) holds an `if` whose arms were merged: `if (str[0] != '\0') f(str); else f(str);` (`SfxRegistry_ReadSpb`, 51 for the 50 to 52 needed).
+- A pointer to a local parser in a saved register, set anew for each run of calls (`addiu $s0, $sp, 0x10` after a loop, then `addu $a0, $s0` for every call), while
+  the calls in the token loops build `addiu $a0, $sp, 0x10`: `GolFileParser* p = &parser;` in a block of its own around each run, the object itself
+  in the loops (`Udb_Read`, `Ocb_Read`).
+- Small constants rebuilt in a far register at each store (`addiu $a3, $zero, 3; sw $a3`), or kept in saved ones (8, 9, 10): an inline setter's
+  argument, hoisted out of the loop (`setKey(entry, 3)`, `Headline_LoadLists`; `setMode(route, 1)`, `Udb_Read`).
+- Duplicate labels with the same body (`case A: case B: f(); break;`) written out twice raise the loop's count past the limit at which loop.c
+  hoists the exit test's constant (`Ocb_Read`: 547 against 549).
+- `sw $v0, 0($s0)` ahead of the `switch` arithmetic on the same value: a loop note stands between them, the store is inside a statement macro (`Headline_LoadLists`).
