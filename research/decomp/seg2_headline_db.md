@@ -7,9 +7,8 @@
   picks the next headline number (`pickNext__10HeadlineDbPcPl`, through headline_list's pickers), and loads the
   page from `UI\GENERAL.HLB` (general headlines, 0..80) or `UI\HEADLINE.HLB` (`loadPage__10HeadlineDb`,
   via headline_page, which also gives `unk88`/`unkC4` their names).
-- Strings: "NULL" (head of `.rodata`, a header's inline literal; stub), "UI", "headline.hdb"
-  (literals of two `static inline` helpers defined before the first function, as the ROM has
-  them before `pickNext__10HeadlineDbPcPl`'s jump table), "GENERAL.HLB", "HEADLINE.HLB" (then linker junk:
+- Built `-O3`: `pickNext` and `loadPage` in place, the rest is the tail in reverse source order. Whole.
+- Strings: "NULL" (head of `.rodata`, a header's inline literal), "UI", "headline.hdb" (`load`), "GENERAL.HLB", "HEADLINE.HLB" (then linker junk:
   us "S_ATTACK", pal "LB\0HEADLINE", written with `RODATA_JUNK`).
 - Data owned: `.data` `gGeneralHeadlinesOnly` (a flag: always the general headlines; also read by
   game_session_frame/tu_86D20).
@@ -19,7 +18,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `pickNext__10HeadlineDbPcPl` | next headline of the named list: the list's kind, then each later kind in turn (switch fall-through); kind 0x107 sets *general | `loadPage__10HeadlineDb` | NON_MATCHING tier 2: the ROM reloads `list->kind` (dead) after each failed pick | |
+| `pickNext__10HeadlineDbPcPl` | next headline of the named list: the list's kind, then each later kind in turn (switch fall-through); kind 0x107 sets *general | `loadPage__10HeadlineDb` | matching (a dead load of `list->kind` after each failed pick: `keepKind`, what it served is not known) | |
 | `loadPage__10HeadlineDb` | chooses and loads the level's headline page: during a general run (`sub->unk18`) counts up to 81 or the list's limit (`unk100`, 189), else picks; stores the page in `sub->unk5D0` | game_session, level_sign | matching | |
 | `resetUsed__10HeadlineDb` | clears every entry's used flag | `GameSubContext::resetProgress__14GameSubContext` | matching | |
 | `queueSpecial__10HeadlineDbl` | makes an unused kind-0x102 entry with this value the next headline (`unk84`) | scripted_object | matching | |

@@ -9163,7 +9163,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (501) ----
+// ---- .data (502) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9540,6 +9540,7 @@ gNextLevelName = 0x80127B68;
 gUiCommandRegistry = 0x80127B70;
 gUiCommandHandlers = 0x80127B74;
 gGeneralHeadlinesOnly = 0x80127CC0;
+D_80127AC4 = 0x80127CC4;
 gRoundHud = 0x80127CD0;
 sLastClockSecond = 0x80127CD4;
 gCrashQuips = 0x80127CD8;

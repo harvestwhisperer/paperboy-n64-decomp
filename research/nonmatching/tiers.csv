@@ -26,7 +26,6 @@ collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl,src/seg2/world_object
 Obb_Intersect,src/seg2/world_object,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
 Collision_PushApart,src/seg2/collision_grid,1,a comparison whose two arms were the same left &va in $s2 and depth in $f18; nothing else differs
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
-pickNext__10HeadlineDbPcPl,src/seg2/headline_db,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch
 testCollision__10GameObjectP10GameObjectPfP5Vec3fT3,src/seg2/game_object,2,"the parents are compared through a0/a1 copies in the ROM; branch layout"
 shoot__10GameObjectP5Vec3fT1PCc,src/seg2/game_object,3,"draft: frame 0x50 bytes larger, flag test and register allocation"
 showDebugBox__10GameObjectG5Vec3fN31,src/seg2/game_object,3,"draft: clamp loop and literal order differ (0x2EC vs 0x2DC)"

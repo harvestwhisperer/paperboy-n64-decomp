@@ -8367,6 +8367,7 @@ gNextLevelName,data,,80127968,80127B68,,src/seg2/ui_commands,,tentative,
 gUiCommandRegistry,data,,80127970,80127B70,,src/seg2/ui_commands,,tentative,
 gUiCommandHandlers,data,,80127974,80127B74,,src/seg2/ui_commands,,tentative,
 gGeneralHeadlinesOnly,data,,80127AC0,80127CC0,,src/seg2/headline_db,,tentative,
+D_80127AC4,data,,80127AC4,80127CC4,,pad/seg2_80127AC4,,auto,linker padding after headline_db's .data
 gRoundHud,data,,80127AD0,80127CD0,,src/seg2/round_hud,,tentative,
 sLastClockSecond,data,,80127AD4,80127CD4,,src/seg2/round_hud,,tentative,
 gCrashQuips,data,,80127AD8,80127CD8,,src/seg2/round_hud,,tentative,
