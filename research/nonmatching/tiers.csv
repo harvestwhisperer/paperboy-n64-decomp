@@ -73,9 +73,6 @@ collideParts__11WorldObjectP11WorldObjectPfP5Vec3fG5Vec3fl,src/seg2/world_object
 Obb_Intersect,src/seg2/world_object,3,unverified draft of the OBB separating-axis test (0xAC4 vs 0xB6C)
 update__13SoundFrontEndl,src/main/sound_front_end,1,this and arg in s0/s1 swapped
 freeAll__11ScriptCache,src/seg2/script_cache,1,head loaded into a0 then copied; calls _._14CompiledScript (_._14CompiledScript)
-followGround__14WorldCollisionP11GroundProbe,src/seg2/world_collision,2,saved registers shifted by one; frame 8 bytes larger
-rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1,src/seg2/world_collision,1,the copy of tri is scheduled after the call setup
-liftToGround__14WorldCollisionP5Vec3f,src/seg2/world_collision,2,z + 4 / z - 96 computed before the memset of the temporaries
 Collision_PushApart,src/seg2/collision_grid,2,the ROM keeps &va in $s2 though nothing uses it again and has 16 more bytes of frame
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
 pickNext__10HeadlineDbPcPl,src/seg2/headline_db,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch

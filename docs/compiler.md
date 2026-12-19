@@ -1223,3 +1223,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`resort`, `updateObject__13CollisionGrid...`).
 - A parameter pair swapped between two saved registers of a long function by one reference: `do { f(...); } while (0)` around the last call
   (`handleContact__13CollisionGrid...`).
+- A cleared temporary copied out, its address kept for both `memset` and a later argument in the same slot (`addiu $s0, $sp, N; addu $a0, $s0`),
+  and a sum computed after the `memset`: a block of its own for each vector (`Vec3f a; { Vec3f v; memset(&v, 0, 12); v.x = ...; a = v; } Vec3f b;
+  {...}`), probably a macro. A constructor taking the values computes them before the `memset` (`SET_VEC3` in world_collision; closes
+  the open entry on `liftToGround`, `followGround`).

@@ -8,20 +8,6 @@
 class CollideObject;
 class GameObject;
 
-// A vector built zeroed and then filled (world_collision and collision_grid build their ray ends with it;
-// route_map, ui_model_item, player, stationary_motion and seg3 call memset the same way).
-struct ClearedVec3 : public Vec3f {
-    ClearedVec3(const f32& ax, const f32& ay, const f32& az) {
-        memset(this, 0, sizeof(ClearedVec3));
-        x = ax;
-        y = ay;
-        z = az;
-    }
-    ClearedVec3() {
-        memset(this, 0, sizeof(ClearedVec3));
-    }
-};
-
 // A point that follows the ground of the world's collision geometry (made by the player and
 // the effect objects): where it is and was, the ground point and the triangle under it, the
 // ground's normal, whether it stands on that triangle and the triangle's index.
