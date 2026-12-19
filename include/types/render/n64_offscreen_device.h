@@ -1,5 +1,5 @@
-#ifndef TYPES_RENDER_UNK_80003560_H
-#define TYPES_RENDER_UNK_80003560_H
+#ifndef N64_OFFSCREEN_DEVICE_H
+#define N64_OFFSCREEN_DEVICE_H
 
 #include "common.h"
 #include "types/render/gol_render_device.h"
@@ -11,8 +11,8 @@ struct N64OffscreenDevice_BeginArgs {
     /* 0x08 */ s32 unk8;
 };
 
-// A render device that attaches to a draw state's device list (vtable _vt.16GolSurfaceDevice, seg2's
-// gol_surface_device): vfunc69 attaches it with a surface, vfunc7 detaches it.
+// A render device that attaches to a draw state's device list (seg2's
+// gol_surface_device): attach gives it a surface, close detaches it.
 class GolSurfaceDevice : public GolRenderDevice {
   public:
     /* 0x130 */ GolCommonDrawState* drawState;

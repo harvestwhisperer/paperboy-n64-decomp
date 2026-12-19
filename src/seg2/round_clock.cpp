@@ -69,7 +69,7 @@ void RoundClock::reset() {
     s32 i;
 
     unk0 = 0;
-    unk8 = 0;
+    held = 0;
     slow = 0;
     slowLeft = 0;
     limit = t;
@@ -77,9 +77,9 @@ void RoundClock::reset() {
     shown = t;
     elapsed = 0;
     if (levelKind(level) == 7) {
-        unk18 = 9;
+        endDelay = 9;
     } else {
-        unk18 = 4;
+        endDelay = 4;
     }
     clock = 0;
     unk40 = 0;
@@ -88,8 +88,8 @@ void RoundClock::reset() {
     frames = 0;
     fps = 0;
     running = 1;
-    unk38 = 0;
-    unk30 = 1;
+    ending = 0;
+    this->timed = 1;
     lastId = 0;
     active = NULL;
     free = NULL;
@@ -113,9 +113,9 @@ void RoundClock::endRound() {
 
     onRoundEnd();
     grade = gLevelTable->updateGrade();
-    entry = &sub->unk98[sub->levelIndex];
-    if ((s32)entry->unk140 < grade) {
-        entry->unk140 = grade;
+    entry = &sub->levelRecords[sub->levelIndex];
+    if ((s32)entry->bestGrade < grade) {
+        entry->bestGrade = grade;
     }
     player = gPlayer;
     player->playSound(S_WOBBLE);
@@ -131,34 +131,34 @@ void RoundClock::endRound() {
                         o->updateStats();
                         s32 delivered = o->delivered;
                         if ((u8)o->getThreshold(0) >= total - delivered) {
-                            player->func_80105F10(0x64);
+                            player->setRoundResult(0x64);
                         } else {
-                            player->func_80105F10(0);
+                            player->setRoundResult(0);
                         }
                     } else {
-                        player->func_80105F10(0x64);
+                        player->setRoundResult(0x64);
                     }
                 } else {
-                    player->func_80105F10(0);
+                    player->setRoundResult(0);
                 }
             } else {
-                player->func_80105F10(0x64);
+                player->setRoundResult(0x64);
             }
             break;
         case 1:
-            player->func_80105F10(0x32);
+            player->setRoundResult(0x32);
             break;
         case 2:
-            player->func_80105F10(0x4B);
+            player->setRoundResult(0x4B);
             break;
         case 3:
-            player->func_80105F10(0x64);
+            player->setRoundResult(0x64);
             break;
         default:
-            gPlayer->func_80105F10(0x64);
+            gPlayer->setRoundResult(0x64);
             break;
     }
-    func_800CF644();
+    startEnding();
 }
 
 // Advances the clock by `ms` (a sixth of it while slowed), counts the time left down (warning
@@ -187,16 +187,16 @@ void RoundClock::update(u32 ms) {
     } else if (left == 0 && shown == 1) {
         shown = 0;
     }
-    if (sub->unkC8 != 0) {
+    if (sub->timed != 0) {
         s32 r = FALSE;
-        if (levelKind((LevelInfo*)gGameSubContext->unk5DC) == 7) {
+        if (levelKind(gGameSubContext->levelInfo) == 7) {
             r = gLevelTable->isGoalMet() != 0;
         }
-        unk18 = r ? 9 : 4;
-        if (left < -unk18) {
-            unk38 = 0;
+        endDelay = r ? 9 : 4;
+        if (left < -endDelay) {
+            ending = 0;
             running = 0;
-        } else if (unk30) {
+        } else if (this->timed) {
             if (left < 0x1F && before >= 0x1F) {
                 warnThirtySeconds();
             }
@@ -206,7 +206,7 @@ void RoundClock::update(u32 ms) {
             if (running) {
                 s32 end = FALSE;
                 if (left <= 0 || gLevelTable->isGoalMet() != 0 ||
-                    (gGameSubContext->unk168 != 0 && clock > 30000)) {
+                    (gGameSubContext->playingDemo != 0 && clock > 30000)) {
                     end = TRUE;
                 }
                 if (end) {
@@ -219,8 +219,8 @@ void RoundClock::update(u32 ms) {
             endRound();
             left = 0;
         }
-    } else if (left < -unk18) {
-        unk38 = 0;
+    } else if (left < -endDelay) {
+        ending = 0;
         running = 0;
     }
     fireDueEvents(ms);
@@ -252,7 +252,7 @@ void RoundClock::updateFrameRate(s32 dt) {
 }
 
 s32 RoundClock::isPaused() {
-    return gGameSubContext->unk5CC;
+    return gGameSubContext->clockPaused;
 }
 
 static inline InputRouter* inputRouter() {
@@ -262,7 +262,7 @@ static inline InputRouter* inputRouter() {
 void RoundClock::setPaused(s32 on) {
     GameSubContext* sub = gGameSubContext;
     InputRouter* t = inputRouter();
-    sub->unk5CC = on;
+    sub->clockPaused = on;
     if (on) {
         t->pauseRumble(0);
         t->checkRumblePaks();
@@ -271,9 +271,9 @@ void RoundClock::setPaused(s32 on) {
     }
 }
 
-// Unless GameSubContext::unk10 is set, adds gSecondsPerSubscriber seconds per gRoute subscriber.
+// Unless GameSubContext::autoRun is set, adds gSecondsPerSubscriber seconds per gRoute subscriber.
 void RoundClock::addSubscriberTime() {
-    if (gGameSubContext->unk10 == 0) {
+    if (gGameSubContext->autoRun == 0) {
         Route* o = gRoute;
         o->updateStats();
         limit += gSecondsPerSubscriber * o->subscribers;
@@ -441,12 +441,12 @@ void RoundClock::release() {
 }
 
 // Stops the clock: the limit becomes the time taken.
-void RoundClock::func_800CF644(GameSession* unused) {
+void RoundClock::startEnding() {
     if (running) {
         running = 0;
         slow = 0;
         slowLeft = 0;
-        unk38 = 1;
+        ending = 1;
         limit = elapsed / 1000;
         gGameObjectManager->endSlowMotion();
         gPlayer->unfreeze();
@@ -459,7 +459,7 @@ void RoundClock::func_800CF644(GameSession* unused) {
 
 void RoundClock::stop() {
     running = 0;
-    unk38 = 0;
+    ending = 0;
 }
 
 void RoundClock::warnThirtySeconds() {
@@ -483,7 +483,7 @@ void RoundClock::onRoundEnd() {
 void RoundClock::addSecondsWhileRunning(s32 seconds) {
     s32 ok = FALSE;
 
-    if (left > 0 && gGameSubContext->unk18 == 0) {
+    if (left > 0 && gGameSubContext->headlineRun == 0) {
         ok = running != 0;
     }
     if (ok) {

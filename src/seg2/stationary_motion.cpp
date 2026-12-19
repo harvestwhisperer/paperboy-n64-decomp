@@ -12,7 +12,7 @@ void StationaryMotion::begin() {
 
     memset(&vel, 0, sizeof(vel));
     obj->setMotion(&vel, 0.0f);
-    if (obj->func_800FA9E0()) {
+    if (obj->isPaper()) {
         up = worldUp;
         obj->getOrientation(&dir, &side);
         side.x = dir.y * up.z - dir.z * up.y;

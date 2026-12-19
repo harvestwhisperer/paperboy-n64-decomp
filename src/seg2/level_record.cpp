@@ -2,12 +2,12 @@
 #include "types/game.h"
 
 LevelRecord::LevelRecord()
-    : unk0(0), unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(0),
-      unk24(0), unkAC(-1), unkB0(0), unkB4(0) {
-    unk13C = 0;
-    unk140 = 0;
+    : roundGrade(0), score(0), objectScore(0), huntScore(0), unk10(0), unk14(0), obstacleScore(0), bossScore(0), stuntScore(0),
+      deliveryScore(0), unkAC(-1), unkB0(0), unkB4(0) {
+    coins = 0;
+    bestGrade = 0;
     for (s32 i = 0; i < 5; i++) {
-        entries[i].unk0 = 0;
+        entries[i].score = 0;
         strcpy(entries[i].name, "NONE");
     }
 }
@@ -15,11 +15,11 @@ LevelRecord::LevelRecord()
 LevelRecord::~LevelRecord() {
 }
 
-s32 LevelRecord::countMarked() {
+s32 LevelRecord::countUsed() {
     LevelSlotFlags* s = &slots;
     s32 ret = 0;
-    if (s->unk0 != 0) {
-        ret = s->countFlag31();
+    if (s->saved != 0) {
+        ret = s->countUsed();
     }
     return ret;
 }
@@ -27,8 +27,8 @@ s32 LevelRecord::countMarked() {
 s32 LevelRecord::getSubscriberCount() {
     LevelSlotFlags* s = &slots;
     s32 ret = 0;
-    if (s->unk0 != 0) {
-        ret = s->countFlag30Copy();
+    if (s->saved != 0) {
+        ret = s->countSubscribedCopy();
     }
     return ret;
 }
@@ -36,8 +36,8 @@ s32 LevelRecord::getSubscriberCount() {
 s32 LevelRecord::countSubscribers() {
     LevelSlotFlags* s = &slots;
     s32 ret = 0;
-    if (s->unk0 != 0) {
-        ret = s->countFlag30();
+    if (s->saved != 0) {
+        ret = s->countSubscribed();
     }
     return ret;
 }

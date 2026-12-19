@@ -3,12 +3,12 @@
 # table _vt.11GolMaterial (gol_material, 1 ptrs): _._11GolMaterial
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | exportTo__11GolMaterialP19GolMaterialSettings | 80020F40 | 0x64 | - | - | model_effect:1 | - | - | 0 | - | - | -
-no | importFrom__11GolMaterialP19GolRenderDeviceCapsP19GolMaterialSettings | 80020FA4 | 0x110 | - | - | model_effect:1 gol_material_database:2 | - | - | 0 | - | - | -
+no | importFrom__11GolMaterialP15GolRenderDeviceP19GolMaterialSettings | 80020FA4 | 0x110 | - | - | model_effect:1 gol_material_database:2 | - | - | 0 | - | - | -
 no | _._11GolMaterial | 800210B4 | 0x30 | - | - | tbl:_vt.11GolMaterial n64_material_set:1 n64_render_context:2 | - | heap_pool_global | 1 | - | - | -
 no | __11GolMaterial | 800210E4 | 0x64 | - | - | n64_material_set:1 n64_render_context:1 | - | - | 1 | - | - | -
 no | func_80021148 | 80021148 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_80021158 | 80021158 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | func_80021168 | 80021168 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | getTextureParam__11GolMaterial | 80021168 | 0x18 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setTexture__11GolMaterialP10GolTexture | 80021180 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getTexture__11GolMaterial | 80021188 | 0xC | - | - | - | - | - | 0 | - | - | 12: material_anim gol_surface gol_draw_state gdb_model_index_array_base music_bank gol_file_source
 no | func_80021194 | 80021194 | 0x10 | - | - | - | - | - | 0 | - | - | -
@@ -41,5 +41,5 @@ open ro:- da:- | getAlphaFunc__11GolMaterial | 80021320 | 0xC | - | - | - | - | 
 no | getAlphaRef__11GolMaterial | 8002132C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getDiffuse__11GolMaterialPc | 80021338 | 0x18 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getAmbient__11GolMaterialPc | 80021350 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_80021368 | 80021368 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
+no | isLoaded__11GolMaterial | 80021368 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
 no | getFlags__11GolMaterial | 80021374 | 0xC | - | - | - | - | - | 0 | - | - | 17: player material_anim gol_surface gol_draw_state gol_texture_palette gdb_vertex_array

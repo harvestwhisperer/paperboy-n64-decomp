@@ -10,18 +10,18 @@
 #include "src/main/math.h"
 
 void GolRenderDevice::destroyResources() {
-    if (this->unk30 != NULL) {
-        delete[] this->unk30;
-        this->unk30 = NULL;
+    if (this->formats != NULL) {
+        delete[] this->formats;
+        this->formats = NULL;
     }
-    this->unk2C = 0;
-    this->unkC = 0;
-    this->unk10 = 0;
-    this->unk14 = 0;
-    this->unk18 = 0;
-    this->unk1C = 0;
-    this->unk20 = 0;
-    this->unk24 = 0;
+    this->formatCount = 0;
+    this->lastFormat = 0;
+    this->lastRedBits = 0;
+    this->lastGreenBits = 0;
+    this->lastBlueBits = 0;
+    this->lastAlphaBits = 0;
+    this->lastIntensityBits = 0;
+    this->lastPaletteBits = 0;
     {
         GolMaterialDatabase* n = this->materialSets;
         while (n != NULL) {
@@ -57,11 +57,11 @@ void GolRenderDevice::destroyResources() {
 }
 
 void GolRenderDevice::release() {
-    if (this->unk30 != NULL) {
-        delete[] this->unk30;
-        this->unk30 = NULL;
+    if (this->formats != NULL) {
+        delete[] this->formats;
+        this->formats = NULL;
     }
-    this->unk2C = 0;
+    this->formatCount = 0;
     for (GolMaterialDatabase* n = this->materialSets; n != NULL; n = n->getNext()) {
         n->unloadMaterials();
     }
@@ -74,13 +74,13 @@ void GolRenderDevice::release() {
     for (GolFontTable* n = this->fontSets; n != NULL; n = n->getNext()) {
         n->invalidate();
     }
-    this->unkC = 0;
-    this->unk10 = 0;
-    this->unk14 = 0;
-    this->unk18 = 0;
-    this->unk1C = 0;
-    this->unk20 = 0;
-    this->unk24 = 0;
+    this->lastFormat = 0;
+    this->lastRedBits = 0;
+    this->lastGreenBits = 0;
+    this->lastBlueBits = 0;
+    this->lastAlphaBits = 0;
+    this->lastIntensityBits = 0;
+    this->lastPaletteBits = 0;
 }
 
 s32 GolRenderDevice::restore() {
@@ -104,55 +104,55 @@ void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s
     u32 g = req->bitWidthMaskGreen();
     u32 b = req->bitWidthMaskBlue();
     u32 a = req->bitWidthMaskAlpha();
-    u32 u = req->bitWidthUnk10();
+    u32 u = req->bitWidthMaskIntensity();
     u32 p = req->bitWidthPaletteMask();
     u32 depth = req->bitDepth;
     u32 i;
 
-    if (this->unk10 == r && this->unk14 == g && this->unk18 == b && this->unk1C == a && this->unk20 == u && this->unk24 == p) {
-        *out = this->unk30[this->unkC];
+    if (this->lastRedBits == r && this->lastGreenBits == g && this->lastBlueBits == b && this->lastAlphaBits == a && this->lastIntensityBits == u && this->lastPaletteBits == p) {
+        *out = this->formats[this->lastFormat];
         return;
     }
-    this->unk10 = r;
-    this->unk14 = g;
-    this->unk18 = b;
-    this->unk1C = a;
-    this->unk20 = u;
-    this->unk24 = p;
+    this->lastRedBits = r;
+    this->lastGreenBits = g;
+    this->lastBlueBits = b;
+    this->lastAlphaBits = a;
+    this->lastIntensityBits = u;
+    this->lastPaletteBits = p;
 
     if (a != 0) {
         if (p != 0) {
             // (M) exact depth + palette + alpha
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].bitWidthPaletteMask() == p && this->unk30[i].bitWidthMaskAlpha() == a;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].bitWidthPaletteMask() == p && this->formats[i].bitWidthMaskAlpha() == a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else if (u != 0) {
-            // (L) exact depth + unk10 + alpha
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].bitWidthUnk10() == u && this->unk30[i].bitWidthMaskAlpha() == a;
+            // (L) exact depth + lastRedBits + alpha
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].bitWidthMaskIntensity() == u && this->formats[i].bitWidthMaskAlpha() == a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else {
             // (K) exact depth + RGB widths + alpha
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() == r && this->unk30[i].bitWidthMaskGreen() == g && this->unk30[i].bitWidthMaskBlue() == b && this->unk30[i].bitWidthMaskAlpha() == a;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() == r && this->formats[i].bitWidthMaskGreen() == g && this->formats[i].bitWidthMaskBlue() == b && this->formats[i].bitWidthMaskAlpha() == a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
@@ -161,47 +161,47 @@ void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s
     } else {
         if (p != 0) {
             // (G) exact depth + palette
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].bitWidthPaletteMask() == p;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].bitWidthPaletteMask() == p;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else if (u != 0) {
-            // (D) exact depth + unk10
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].bitWidthUnk10() == u;
+            // (D) exact depth + lastRedBits
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].bitWidthMaskIntensity() == u;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else {
             // (A) exact RGB mask values + depth
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].maskRed == req->maskRed && this->unk30[i].maskGreen == req->maskGreen && this->unk30[i].maskBlue == req->maskBlue;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].maskRed == req->maskRed && this->formats[i].maskGreen == req->maskGreen && this->formats[i].maskBlue == req->maskBlue;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
             // (B) depth + RGB widths
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == depth) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() == r && this->unk30[i].bitWidthMaskGreen() == g && this->unk30[i].bitWidthMaskBlue() == b;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == depth) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() == r && this->formats[i].bitWidthMaskGreen() == g && this->formats[i].bitWidthMaskBlue() == b;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
@@ -213,58 +213,58 @@ void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s
     if (a != 0) {
         if (p != 0) {
             // (Q) depth > + palette >= + alpha >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    s32 matches = this->unk30[i].bitWidthPaletteMask() >= p && this->unk30[i].bitWidthMaskAlpha() >= a;
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    s32 matches = this->formats[i].bitWidthPaletteMask() >= p && this->formats[i].bitWidthMaskAlpha() >= a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
             // (R) depth >= 16 + RGB >= 5 + alpha >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth >= 0x10) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() >= 5u && this->unk30[i].bitWidthMaskGreen() >= 5u && this->unk30[i].bitWidthMaskBlue() >= 5u && this->unk30[i].bitWidthMaskAlpha() >= a;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth >= 0x10) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() >= 5u && this->formats[i].bitWidthMaskGreen() >= 5u && this->formats[i].bitWidthMaskBlue() >= 5u && this->formats[i].bitWidthMaskAlpha() >= a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else if (u != 0) {
-            // (O) depth > + unk10 >= + alpha >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    s32 matches = this->unk30[i].bitWidthUnk10() >= u && this->unk30[i].bitWidthMaskAlpha() >= a;
+            // (O) depth > + lastRedBits >= + alpha >=
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    s32 matches = this->formats[i].bitWidthMaskIntensity() >= u && this->formats[i].bitWidthMaskAlpha() >= a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
             // (P) depth > + RGB >= u + alpha >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() >= u && this->unk30[i].bitWidthMaskGreen() >= u && this->unk30[i].bitWidthMaskBlue() >= u && this->unk30[i].bitWidthMaskAlpha() >= a;
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() >= u && this->formats[i].bitWidthMaskGreen() >= u && this->formats[i].bitWidthMaskBlue() >= u && this->formats[i].bitWidthMaskAlpha() >= a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else {
             // (N) depth > + RGB >= + alpha >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() >= r && this->unk30[i].bitWidthMaskGreen() >= g && this->unk30[i].bitWidthMaskBlue() >= b && this->unk30[i].bitWidthMaskAlpha() >= a;
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() >= r && this->formats[i].bitWidthMaskGreen() >= g && this->formats[i].bitWidthMaskBlue() >= b && this->formats[i].bitWidthMaskAlpha() >= a;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
@@ -274,58 +274,58 @@ void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s
         if (p != 0) {
             // (H) p<8 special: depth < 16 + palette >=
             if (p < 8)
-                for (i = 0; i < this->unk2C; i++) {
-                    if (this->unk30[i].bitDepth < 0x10) {
-                        u32 width = this->unk30[i].bitWidthPaletteMask();
+                for (i = 0; i < this->formatCount; i++) {
+                    if (this->formats[i].bitDepth < 0x10) {
+                        u32 width = this->formats[i].bitWidthPaletteMask();
                         if (width >= p) {
-                            *out = this->unk30[i];
-                            this->unkC = i;
+                            *out = this->formats[i];
+                            this->lastFormat = i;
                             return;
                         }
                     }
                 }
             // (I) depth == 16 + RGB >= 5
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitDepth == 0x10) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() >= 5u && this->unk30[i].bitWidthMaskGreen() >= 5u && this->unk30[i].bitWidthMaskBlue() >= 5u;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitDepth == 0x10) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() >= 5u && this->formats[i].bitWidthMaskGreen() >= 5u && this->formats[i].bitWidthMaskBlue() >= 5u;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else if (u != 0) {
-            // (E) depth > + unk10 >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    u32 width = this->unk30[i].bitWidthUnk10();
+            // (E) depth > + lastRedBits >=
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    u32 width = this->formats[i].bitWidthMaskIntensity();
                     if (width >= u) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
             // (F) depth > + RGB >= u
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() >= u && this->unk30[i].bitWidthMaskGreen() >= u && this->unk30[i].bitWidthMaskBlue() >= u;
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() >= u && this->formats[i].bitWidthMaskGreen() >= u && this->formats[i].bitWidthMaskBlue() >= u;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
             }
         } else {
             // (C) depth > + RGB >=
-            for (i = 0; i < this->unk2C; i++) {
-                if (depth < this->unk30[i].bitDepth) {
-                    s32 matches = this->unk30[i].bitWidthMaskRed() >= r && this->unk30[i].bitWidthMaskGreen() >= g && this->unk30[i].bitWidthMaskBlue() >= b;
+            for (i = 0; i < this->formatCount; i++) {
+                if (depth < this->formats[i].bitDepth) {
+                    s32 matches = this->formats[i].bitWidthMaskRed() >= r && this->formats[i].bitWidthMaskGreen() >= g && this->formats[i].bitWidthMaskBlue() >= b;
                     if (matches) {
-                        *out = this->unk30[i];
-                        this->unkC = i;
+                        *out = this->formats[i];
+                        this->lastFormat = i;
                         return;
                     }
                 }
@@ -337,29 +337,29 @@ void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s
     if (a != 0) {
         // (S) alpha >= 4
         if (a >= 4)
-            for (i = 0; i < this->unk2C; i++) {
-                if (this->unk30[i].bitWidthMaskAlpha() >= 4u) {
-                    *out = this->unk30[i];
-                    this->unkC = i;
+            for (i = 0; i < this->formatCount; i++) {
+                if (this->formats[i].bitWidthMaskAlpha() >= 4u) {
+                    *out = this->formats[i];
+                    this->lastFormat = i;
                     return;
                 }
             }
         // (T) alpha != 0
-        for (i = 0; i < this->unk2C; i++) {
-            if (this->unk30[i].bitWidthMaskAlpha() != 0) {
-                *out = this->unk30[i];
-                this->unkC = i;
+        for (i = 0; i < this->formatCount; i++) {
+            if (this->formats[i].bitWidthMaskAlpha() != 0) {
+                *out = this->formats[i];
+                this->lastFormat = i;
                 return;
             }
         }
     } else {
         // (J) depth >= 15 + RGB >= 5
-        for (i = 0; i < this->unk2C; i++) {
-            if (this->unk30[i].bitDepth >= 0xF) {
-                s32 matches = this->unk30[i].bitWidthMaskRed() >= 5u && this->unk30[i].bitWidthMaskGreen() >= 5u && this->unk30[i].bitWidthMaskBlue() >= 5u;
+        for (i = 0; i < this->formatCount; i++) {
+            if (this->formats[i].bitDepth >= 0xF) {
+                s32 matches = this->formats[i].bitWidthMaskRed() >= 5u && this->formats[i].bitWidthMaskGreen() >= 5u && this->formats[i].bitWidthMaskBlue() >= 5u;
                 if (matches) {
-                    *out = this->unk30[i];
-                    this->unkC = i;
+                    *out = this->formats[i];
+                    this->lastFormat = i;
                     return;
                 }
             }
@@ -367,33 +367,33 @@ void GolRenderDevice::findFormat(GolSurfaceFormat* req, GolSurfaceFormat* out, s
     }
 
     // (U) same depth
-    for (i = 0; i < this->unk2C; i++) {
-        u32 entryDepth = this->unk30[i].bitDepth;
+    for (i = 0; i < this->formatCount; i++) {
+        u32 entryDepth = this->formats[i].bitDepth;
         if (entryDepth == depth) {
-            *out = this->unk30[i];
-            this->unkC = i;
+            *out = this->formats[i];
+            this->lastFormat = i;
             return;
         }
     }
     // (V) larger depth
-    for (i = 0; i < this->unk2C; i++) {
-        u32 entryDepth = this->unk30[i].bitDepth;
+    for (i = 0; i < this->formatCount; i++) {
+        u32 entryDepth = this->formats[i].bitDepth;
         if (depth < entryDepth) {
-            *out = this->unk30[i];
-            this->unkC = i;
+            *out = this->formats[i];
+            this->lastFormat = i;
             return;
         }
     }
 
     // (W) entry[0] + cache reset
-    *out = this->unk30[0];
-    this->unkC = 0;
-    this->unk10 = 0;
-    this->unk14 = 0;
-    this->unk18 = 0;
-    this->unk1C = 0;
-    this->unk20 = 0;
-    this->unk24 = 0;
+    *out = this->formats[0];
+    this->lastFormat = 0;
+    this->lastRedBits = 0;
+    this->lastGreenBits = 0;
+    this->lastBlueBits = 0;
+    this->lastAlphaBits = 0;
+    this->lastIntensityBits = 0;
+    this->lastPaletteBits = 0;
 }
 
 void GolRenderDevice::drawModelEnvMapped(GolModelEntity* arg1) {
@@ -402,13 +402,13 @@ void GolRenderDevice::drawModelEnvMapped(GolModelEntity* arg1) {
     Vec3f sp38;
     Vec3f sp48;
 
-    arg1->testFrustum(&this->unk48, &geom);
+    arg1->testFrustum(&this->frustum, &geom);
     if (geom.result != 0) {
-        GolSkeletonBase* item = arg1->getSkeleton(geom.pad);
+        GolSkeletonBase* item = arg1->getSkeleton(geom.lod);
         if (item == NULL) {
             arg1->getAxes(&geom.vec_a, &geom.vec_b);
         } else {
-            arg1->poseSkeleton(geom.pad);
+            arg1->poseSkeleton(geom.lod);
             GolTransformBase* xf = item->getTransform(0);
             xf->getRightForward(&sp38.x, &sp48.x);
             arg1->localToWorldDir(&sp38, &geom.vec_a);
@@ -439,7 +439,7 @@ void GolRenderDevice::drawModelEnvMappedAxes(GolModelEntity* arg1, Vec3f* arg2, 
     Vec3f sp38, sp48;
     f32 fv1, fv0;
 
-    arg1->testFrustum(&this->unk48, &geom);
+    arg1->testFrustum(&this->frustum, &geom);
     if (geom.result != 0) {
         arg1->getAxes(&geom.vec_a, &geom.vec_b);
         f32 dot = geom.vec_a.x * arg4->x + geom.vec_a.y * arg4->y + geom.vec_a.z * arg4->z;
@@ -492,15 +492,15 @@ s32 GolRenderDevice::isAntiAliased() {
     return this->flags & 0x40;
 }
 
-s32 GolRenderDevice::func_80026AF4() {
+s32 GolRenderDevice::drawsColorKey() {
     return this->flags & 0x180;
 }
 
-s32 GolRenderDevice::func_80026AE8() {
+s32 GolRenderDevice::blendsColorKey() {
     return this->flags & 0x80;
 }
 
-s32 GolRenderDevice::func_80026ADC() {
+s32 GolRenderDevice::alphaTestsColorKey() {
     return this->flags & 0x100;
 }
 
@@ -517,35 +517,35 @@ s32 GolRenderDevice::func_80026AB8() {
 }
 
 void GolRenderDevice::getCameraFrustum(FrustumData* dst) {
-    memcpy(dst, &this->unk8->frustum, sizeof(FrustumData));
+    memcpy(dst, &this->camera->frustum, sizeof(FrustumData));
 }
 
 GolCameraBase* GolRenderDevice::getCamera() {
-    return this->unk8;
+    return this->camera;
 }
 
 ColorRGBA* GolRenderDevice::getAmbientLight() {
-    return this->unk11C;
+    return this->ambientLight;
 }
 
 s32 GolRenderDevice::getLightCount() {
-    return this->unk118;
+    return this->lightCount;
 }
 
 DirectionalLight* GolRenderDevice::getLight(s32 i) {
-    return this->unk120[i];
+    return this->lights[i];
 }
 
 FrustumData* GolRenderDevice::getFrustum() {
-    return &this->unk48;
+    return &this->frustum;
 }
 
-void GolRenderDevice::getCameraNearFrustum(FrustumNearData* dst) {
-    memcpy(dst, &this->unk8->frustum, sizeof(FrustumNearData));
+void GolRenderDevice::getCameraFarFrustum(FrustumFarData* dst) {
+    memcpy(dst, &this->camera->frustum, sizeof(FrustumFarData));
 }
 
 void GolRenderDevice::getCameraPosition(f32* vec) {
-    this->unk8->node->getPosition(vec);
+    this->camera->node->getPosition(vec);
 }
 
 s32 GolRenderDevice::hasAlphaOverride() {
@@ -553,11 +553,11 @@ s32 GolRenderDevice::hasAlphaOverride() {
 }
 
 u16 GolRenderDevice::getAlphaOverrideMode() {
-    return this->unk4;
+    return this->alphaOverrideMode;
 }
 
 u16 GolRenderDevice::getAlphaOverride() {
-    return this->unk6;
+    return this->alphaOverride;
 }
 
 s32 GolRenderDevice::hasLights() {
@@ -581,28 +581,28 @@ s32 GolRenderDevice::func_8002692C() {
 }
 
 GolRenderDevice::GolRenderDevice() {
-    unkC = 0;
-    unk10 = 0;
-    unk14 = 0;
-    unk18 = 0;
-    unk1C = 0;
-    unk20 = 0;
-    unk24 = 0;
-    unk2C = 0;
-    unk30 = 0;
+    lastFormat = 0;
+    lastRedBits = 0;
+    lastGreenBits = 0;
+    lastBlueBits = 0;
+    lastAlphaBits = 0;
+    lastIntensityBits = 0;
+    lastPaletteBits = 0;
+    formatCount = 0;
+    formats = 0;
     textureSets = 0;
     materialSets = 0;
     tiledSets = 0;
     fontSets = 0;
     next = NULL;
-    unk8 = 0;
+    camera = 0;
     flags = 0;
-    unk6 = 0;
-    memset(&unk48, 0, sizeof(FrustumData));
-    unk118 = 0;
-    unk11C = 0;
-    memset(unk120, 0, 0xC);
-    unk120[0] = 0;
+    alphaOverride = 0;
+    memset(&this->frustum, 0, sizeof(FrustumData));
+    lightCount = 0;
+    ambientLight = 0;
+    memset(lights, 0, 0xC);
+    lights[0] = 0;
 }
 
 GolRenderDevice::~GolRenderDevice() {
@@ -825,8 +825,8 @@ void GolRenderDevice::drawModelScrolled(GolModelEntity* entity, f32 f1, f32 f2) 
 }
 
 void GolRenderDevice::setAlphaOverride(s32 a, s32 b) {
-    this->unk6 = a;
-    this->unk4 = b;
+    this->alphaOverride = a;
+    this->alphaOverrideMode = b;
     this->flags |= 0x4000;
 }
 
@@ -844,21 +844,21 @@ void GolRenderDevice::vfunc49() {
 }
 
 void GolRenderDevice::clearLights() {
-    this->unk118 = 0;
-    this->unk11C = 0;
-    this->unk120[0] = 0;
+    this->lightCount = 0;
+    this->ambientLight = 0;
+    this->lights[0] = 0;
     this->flags &= ~0x8000;
 }
 
 void GolRenderDevice::setAmbientLight(ColorRGBA* color) {
-    this->unk11C = color;
+    this->ambientLight = color;
     this->flags |= 0x8000;
 }
 
 void GolRenderDevice::addLight(DirectionalLight* light) {
-    if (this->unk118 < 3) {
+    if (this->lightCount < 3) {
         this->flags |= 0x8000;
-        this->unk120[this->unk118++] = light;
+        this->lights[this->lightCount++] = light;
     }
 }
 
@@ -906,5 +906,5 @@ void GolRenderDevice::beginSceneOn(UNK, s32 flags) {
 }
 
 void GolRenderDevice::detachCamera() {
-    this->unk8 = 0;
+    this->camera = 0;
 }

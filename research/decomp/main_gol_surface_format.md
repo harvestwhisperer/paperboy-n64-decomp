@@ -9,7 +9,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `packColor__16GolSurfaceFormatPCUc` | RGBA bytes to a pixel | `GolSurface_PackColor` | matching | |
+| `packColor__16GolSurfaceFormatPCUc` | RGBA bytes to a pixel | `packColor__10GolSurfacePCUc` | matching | |
 | `unpackColor__16GolSurfaceFormatUlPUc` | pixel to RGBA bytes | | matching | |
 | `ctzPaletteMask`…`ctzMaskRed` | shift of each mask | `gol_surface` wrappers | matching | |
 | `bitWidthPaletteMask`…`bitWidthMaskRed` | width of each mask | `gol_surface`, `GolRenderDevice::vfunc4` | matching | |

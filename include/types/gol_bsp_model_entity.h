@@ -4,19 +4,21 @@
 #include "common.h"
 #include "types/gol_model_entity.h"
 
-// A model entity GolRenderDevice::drawSortedModel draws: it adds an object per model slot that
-// cullFrustum tests against the frustum.
+class BspTree;
+
+// A model entity GolRenderDevice::drawSortedModel draws: each model slot has the BSP tree whose
+// leaves order the model's faces.
 struct GolBspModelEntity : public GolModelEntity {
-    /* 0x84 */ void* unk84[N_ANIM_SLOTS];
+    /* 0x84 */ BspTree* trees[N_ANIM_SLOTS];
 
     GolBspModelEntity();
     void draw(GolRenderDevice* dev);
     void reset();
-    virtual void setModelTree(GolModelBase* model, void* node, f32 radius);
+    virtual void setModelTree(GolModelBase* model, BspTree* tree, f32 radius);
 
     void mirrorWithTrees();
-    void setFirstSlot(GolModelBase* model, void* node, f32 radius);
-    void* getTree(s32 index);
+    void setFirstSlot(GolModelBase* model, BspTree* tree, f32 radius);
+    BspTree* getTree(s32 index);
 };
 
 #endif

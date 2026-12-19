@@ -1,5 +1,5 @@
-#ifndef SCENE_UNK_800031C0_H
-#define SCENE_UNK_800031C0_H
+#ifndef N64_BILLBOARD_H
+#define N64_BILLBOARD_H
 
 #include "common.h"
 #include <PR/mbi.h>

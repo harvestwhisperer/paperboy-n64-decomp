@@ -13,7 +13,7 @@ class ControllerDevice : public InputDevice {
     /* 0x0B4 */ s32 deadzone;
     /* 0x0B8 */ s32 flagB8;
     /* 0x0BC */ s32 flagBC;
-    /* 0x0C0 */ s32 pakPresent;
+    /* 0x0C0 */ s32 rumblePakPresent;
     /* 0x0C4 */ u8 pad_C4[0x20];
     /* 0x0E4 */ InputManager* system;
     /* 0x0E8 */ OSPfs pfs;
@@ -48,17 +48,17 @@ class ControllerDevice : public InputDevice {
     virtual s32 vfunc30() asm("func_800489DC");
     virtual s32 vfunc31() asm("func_800489D0");
     virtual s32 vfunc32() asm("func_800489C4");
-    virtual s32 pakInit();
+    virtual s32 motorInit();
     virtual s32 motorStart();
     virtual s32 motorStop();
-    virtual s32 pakCheck();
+    virtual s32 motorReset();
 
     void sendStickChanges();
-    s32 mapPakResult(s32 rc);
+    s32 mapMotorResult(s32 rc);
     void sendButtonChanges();
     f32 scaleStick(s8 raw);
     s32 bind(InputManager* system, s32 port);
-    s32 isPakPresent();
+    s32 hasRumblePak();
     OSPfs* getPfs();
     void setPad(OSContPad* p);
 };

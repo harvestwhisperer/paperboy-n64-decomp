@@ -8,9 +8,9 @@
 
 char* gBmpExtension = ".bmp";
 
-static inline void tileDims(TiledSurface* ts, u32 row, u32 col, s32* w, s32* h) {
-    *w = ts->tileWidths[row];
-    *h = ts->tileHeights[col];
+static inline void tileDims(TiledSurface* ts, u32 col, u32 row, s32* w, s32* h) {
+    *w = ts->tileWidths[col];
+    *h = ts->tileHeights[row];
 }
 
 void GolBmpFile::readHeader() {
@@ -53,7 +53,7 @@ void GolBmpFile::readHeader() {
 
         if (bitsPerPixel < 9) {
             i = this->paletteCount * 3;
-            palBuf = (i <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[i];
+            palBuf = (i <= sizeof(this->paletteBuf)) ? this->paletteBuf : new u8[i];
             if (palBuf == NULL) {
                 __assert("", NULL, 0, NULL);
             }
@@ -68,7 +68,7 @@ void GolBmpFile::readHeader() {
                 this->palette[i].r = *p++;
                 this->palette[i].a = 0xFF;
             }
-            if (palBuf != this->unk5F0 && palBuf != NULL) {
+            if (palBuf != this->paletteBuf && palBuf != NULL) {
                 delete[] palBuf;
             }
         }
@@ -114,7 +114,7 @@ void GolBmpFile::readHeader() {
                     __assert("", NULL, 0, NULL);
                 }
                 u32 palSize = this->paletteCount * 3;
-                palBuf = (palSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[palSize];
+                palBuf = (palSize <= sizeof(this->paletteBuf)) ? this->paletteBuf : new u8[palSize];
                 if (palBuf == NULL) {
                     __assert("", NULL, 0, NULL);
                 }
@@ -128,7 +128,7 @@ void GolBmpFile::readHeader() {
                     this->palette[i].r = *p++;
                     this->palette[i].a = 0xFF;
                 }
-                if (palBuf != this->unk5F0 && palBuf != NULL) {
+                if (palBuf != this->paletteBuf && palBuf != NULL) {
                     delete[] palBuf;
                 }
                 u32 palCnt = this->paletteCount;
@@ -161,7 +161,7 @@ void GolBmpFile::readHeader() {
                     this->paletteCount = 1 << shift;
                 }
                 u32 palSize = this->paletteCount * 4;
-                palBuf = (palSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[palSize];
+                palBuf = (palSize <= sizeof(this->paletteBuf)) ? this->paletteBuf : new u8[palSize];
                 if (palBuf == NULL) {
                     __assert("", NULL, 0, NULL);
                 }
@@ -176,7 +176,7 @@ void GolBmpFile::readHeader() {
                     p += 2;
                     this->palette[i].a = 0xFF;
                 }
-                if (palBuf != this->unk5F0 && palBuf != NULL) {
+                if (palBuf != this->paletteBuf && palBuf != NULL) {
                     delete[] palBuf;
                 }
                 u32 palCnt = this->paletteCount;
@@ -206,9 +206,9 @@ void GolBmpFile::readHeader() {
                 if (paletteCount == 0) {
                     this->paletteCount = 1 << shift;
                 }
-                // NOTE: allocates unk68*3 but reads unk68*4 (original code bug)
+                // NOTE: allocates paletteCount * 3 but reads paletteCount * 4 (original code bug)
                 u32 palSize = this->paletteCount * 3;
-                palBuf = (palSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[palSize];
+                palBuf = (palSize <= sizeof(this->paletteBuf)) ? this->paletteBuf : new u8[palSize];
                 if (palBuf == NULL) {
                     __assert("", NULL, 0, NULL);
                 }
@@ -223,7 +223,7 @@ void GolBmpFile::readHeader() {
                     p += 2;
                     this->palette[i].a = 0xFF;
                 }
-                if (palBuf != this->unk5F0 && palBuf != NULL) {
+                if (palBuf != this->paletteBuf && palBuf != NULL) {
                     delete[] palBuf;
                 }
                 u32 palCnt = this->paletteCount;
@@ -295,15 +295,15 @@ void GolBmpFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
     s32 scaleX = 1;
     s32 scaleY = 1;
 
-    s32 oob = (dstSurface->unk28 < this->height || dstSurface->unk26 < this->width);
+    s32 oob = (dstSurface->height < this->height || dstSurface->width < this->width);
     if (oob) {
         __assert("", NULL, 0, NULL);
     }
 
-    s32 needScale = (this->height != dstSurface->unk28 || this->width != dstSurface->unk26);
+    s32 needScale = (this->height != dstSurface->height || this->width != dstSurface->width);
     if (needScale) {
-        scaleX = dstSurface->unk26 / this->width;
-        scaleY = dstSurface->unk28 / this->height;
+        scaleX = dstSurface->width / this->width;
+        scaleY = dstSurface->height / this->height;
     }
 
     s32 totalRows = this->height * scaleY;
@@ -334,7 +334,7 @@ void GolBmpFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
         }
 
         u32 bufSize = this->stride + 2;
-        u8* tmpBuf = (bufSize <= sizeof(this->unk5F0)) ? this->unk5F0 : new u8[bufSize];
+        u8* tmpBuf = (bufSize <= sizeof(this->paletteBuf)) ? this->paletteBuf : new u8[bufSize];
         if (tmpBuf == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -402,7 +402,7 @@ void GolBmpFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
             this->convertRow(tmpBuf, dstPtr, &localPf);
 
             if (scaleX >= 2) {
-                this->scaleRow(dstPtr, scaleX, dstSurface->unk26, localPf.bitDepth);
+                this->scaleRow(dstPtr, scaleX, dstSurface->width, localPf.bitDepth);
             }
 
             if (scaleY >= 2) {
@@ -416,7 +416,7 @@ void GolBmpFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
             dstPtr += step;
         }
 
-        if (tmpBuf != this->unk5F0 && tmpBuf != NULL) {
+        if (tmpBuf != this->paletteBuf && tmpBuf != NULL) {
             delete[] tmpBuf;
         }
     }
@@ -431,15 +431,15 @@ void GolBmpFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flip
     s32 scaleX = 1;
     s32 scaleY = 1;
 
-    s32 oob = (dstSurface->unk28 < this->height || dstSurface->unk26 < this->width);
+    s32 oob = (dstSurface->height < this->height || dstSurface->width < this->width);
     if (oob) {
         __assert("", NULL, 0, NULL);
     }
 
-    s32 needScale = (this->height != dstSurface->unk28 || this->width != dstSurface->unk26);
+    s32 needScale = (this->height != dstSurface->height || this->width != dstSurface->width);
     if (needScale) {
-        scaleX = dstSurface->unk26 / this->width;
-        scaleY = dstSurface->unk28 / this->height;
+        scaleX = dstSurface->width / this->width;
+        scaleY = dstSurface->height / this->height;
     }
 
     s32 totalRows = this->height * scaleY;
@@ -472,7 +472,7 @@ void GolBmpFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flip
             u32 bpp = localPf.bitDepth;
             switch (bpp) {
                 case 8: {
-                    u8* dst8 = dstPtr + dstSurface->unk26 - 1;
+                    u8* dst8 = dstPtr + dstSurface->width - 1;
                     u8* src8 = dstPtr + this->width - 1;
                     s32 srcWidth = this->width;
                     while (srcWidth > 0) {
@@ -486,7 +486,7 @@ void GolBmpFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flip
                 }
                 case 15:
                 case 16: {
-                    u16* dst16 = (u16*)dstPtr + dstSurface->unk26 - 1;
+                    u16* dst16 = (u16*)dstPtr + dstSurface->width - 1;
                     u16* src16 = (u16*)dstPtr + this->width - 1;
                     s32 srcWidth = this->width;
                     while (srcWidth > 0) {
@@ -604,8 +604,8 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     s32 tileW;
     s32 tileH;
     s32 dummy;
-    s32 rowWidth;
-    s32 colH;
+    s32 colWidth;
+    s32 rowH;
     u32 scanLine;
     s32 fileOff;
     s32* pitchArr;
@@ -614,16 +614,16 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     u8* lineBuf;
     s32 scaleX;
     s32 rowPos;
-    u32 colIdx;
+    u32 rowIdx;
     s32 step;
     s32* readOutPtr;
     s32 sentinel;
 
-    u32 r;
     u32 c;
+    u32 r;
 
     rowPos = 0;
-    colIdx = 0;
+    rowIdx = 0;
     step = 1;
 
     u32 dstDim;
@@ -642,40 +642,40 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
 
     if (pfPtr->paletteMask != 0) {
         if (this->paletteCount != 0) {
-            for (r = 0; r < dstSurface->rowCount; r++) {
-                for (c = 0; c < dstSurface->colCount; c++) {
-                    GolSurface* tile = dstSurface->getTile(r, c);
+            for (c = 0; c < dstSurface->colCount; c++) {
+                for (r = 0; r < dstSurface->rowCount; r++) {
+                    GolSurface* tile = dstSurface->getTile(c, r);
                     this->mapPalette(tile->getPalette(), transColor);
                 }
             }
         }
     }
 
-    ptrArr = new u8*[dstSurface->rowCount * dstSurface->colCount];
+    ptrArr = new u8*[dstSurface->colCount * dstSurface->rowCount];
     if (ptrArr == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    pitchArr = new s32[dstSurface->rowCount * dstSurface->colCount];
+    pitchArr = new s32[dstSurface->colCount * dstSurface->rowCount];
     if (pitchArr == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
     u32 tileIdx = 0;
-    r = 0;
-    while (r < dstSurface->rowCount) {
-        c = 0;
+    c = 0;
+    while (c < dstSurface->colCount) {
+        r = 0;
         s32* pitchPtr = (s32*)(tileIdx * 4 + (u32)pitchArr);
         u8** bufPtr = (u8**)(tileIdx * 4 + (u32)ptrArr);
-        while (c < dstSurface->colCount) {
-            GolSurface* tile = dstSurface->getTile(r, c);
+        while (r < dstSurface->rowCount) {
+            GolSurface* tile = dstSurface->getTile(c, r);
             tileIdx++;
-            c++;
+            r++;
             tile->lock(bufPtr, &lockPitch, 3);
             bufPtr++;
             *pitchPtr = lockPitch;
             pitchPtr++;
         }
-        r++;
+        c++;
     }
 
     fileOff = this->dataOffset;
@@ -684,10 +684,10 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
         (this->compression == 0x80 && flipFlag != 0)) {
         step = -1;
         s32 totalH = 0;
-        c = 0;
-        colIdx = dstSurface->colCount - 1;
-        for (; c < dstSurface->colCount; c++) {
-            tileDims(dstSurface, 0, c, &tileW, &tileH);
+        r = 0;
+        rowIdx = dstSurface->rowCount - 1;
+        for (; r < dstSurface->rowCount; r++) {
+            tileDims(dstSurface, 0, r, &tileW, &tileH);
             totalH += tileH;
         }
         rowPos = (dstSurface->totalHeight - (totalH - tileH)) - 1;
@@ -735,9 +735,9 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
                 }
                 while (filled < scanSize) {
                     if (this->file.readAt(fileOff, rawBuf, 4, readOutPtr) != 0) {
-                        for (r = 0; r < dstSurface->rowCount; r++) {
-                            for (c = 0; c < dstSurface->colCount; c++) {
-                                GolSurface* tile = dstSurface->getTile(r, c);
+                        for (c = 0; c < dstSurface->colCount; c++) {
+                            for (r = 0; r < dstSurface->rowCount; r++) {
+                                GolSurface* tile = dstSurface->getTile(c, r);
                                 tile->unlock();
                             }
                         }
@@ -750,9 +750,9 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
                     if (compSize < carryLen) {
                         carryover = &rawBuf[sizeof(this->blockBuffer) - compSize];
                         if (this->file.readAt(fileOff, carryover, compSize, readOutPtr) != 0) {
-                            for (r = 0; r < dstSurface->rowCount; r++) {
-                                for (c = 0; c < dstSurface->colCount; c++) {
-                                    GolSurface* tile = dstSurface->getTile(r, c);
+                            for (c = 0; c < dstSurface->colCount; c++) {
+                                for (r = 0; r < dstSurface->rowCount; r++) {
+                                    GolSurface* tile = dstSurface->getTile(c, r);
                                     tile->unlock();
                                 }
                             }
@@ -761,9 +761,9 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
                         lzss_decompress(carryover, rawBuf);
                     } else {
                         if (this->file.readAt(fileOff, rawBuf, carryLen, readOutPtr) != 0) {
-                            for (r = 0; r < dstSurface->rowCount; r++) {
-                                for (c = 0; c < dstSurface->colCount; c++) {
-                                    GolSurface* tile = dstSurface->getTile(r, c);
+                            for (c = 0; c < dstSurface->colCount; c++) {
+                                for (r = 0; r < dstSurface->rowCount; r++) {
+                                    GolSurface* tile = dstSurface->getTile(c, r);
                                     tile->unlock();
                                 }
                             }
@@ -791,38 +791,38 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
             this->convertRow(tmpBuf, lineBuf, &localPf);
 
             u32 xAccum = 0;
-            u32 tileRow = 0;
-            colH = 0;
+            u32 tileCol = 0;
+            rowH = 0;
 
-            while (tileRow < dstSurface->rowCount) {
-                tileDims(dstSurface, tileRow, colIdx, &rowWidth, &colH);
+            while (tileCol < dstSurface->colCount) {
+                tileDims(dstSurface, tileCol, rowIdx, &colWidth, &rowH);
 
                 if (rowPos == sentinel) {
-                    rowPos = colH - 1;
+                    rowPos = rowH - 1;
                 }
 
-                u32 nPix = ((u32)(rowWidth * scaleX) + 1) >> 1;
+                u32 nPix = ((u32)(colWidth * scaleX) + 1) >> 1;
                 u32 nPixEnd = nPix + xAccum;
                 u32 maxPix = ((u32)(this->width * scaleX) + 1) >> 1;
                 if (maxPix < nPixEnd) {
                     nPix = maxPix - xAccum;
                 }
 
-                u32 ti = tileRow * dstSurface->colCount + colIdx;
+                u32 ti = tileCol * dstSurface->rowCount + rowIdx;
                 u8* pixPtr = ptrArr[ti];
                 s32 pitch = pitchArr[ti];
                 memcpy(pixPtr + pitch * rowPos, lineBuf + xAccum, nPix);
                 xAccum += nPix;
-                tileRow++;
+                tileCol++;
             }
 
             rowPos += step;
-            if (rowPos == colH) {
+            if (rowPos == rowH) {
                 rowPos = 0;
-                colIdx++;
+                rowIdx++;
             } else if (rowPos == -1) {
                 rowPos = 0x7FFFFFFF;
-                colIdx--;
+                rowIdx--;
             }
 
             scanLine++;
@@ -846,9 +846,9 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     if (lineBuf != NULL) {
         delete[] lineBuf;
     }
-    for (r = 0; r < dstSurface->rowCount; r++) {
-        for (c = 0; c < dstSurface->colCount; c++) {
-            GolSurface* tile = dstSurface->getTile(r, c);
+    for (c = 0; c < dstSurface->colCount; c++) {
+        for (r = 0; r < dstSurface->rowCount; r++) {
+            GolSurface* tile = dstSurface->getTile(c, r);
             tile->unlock();
         }
     }

@@ -19,8 +19,8 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `applyTempo__11MusicPlayer` | applies a pending tempo change (`vfunc5` playing, `vfunc9` tempo) | `update__13SoundFrontEndl` | matching | |
-| `MusicPlayer_ClearTempoFlag` | clears a flag (free function on `gMusicPlayer`, as `game_sub_context` calls it) | `game_sub_context` | matching | |
-| `MusicPlayer_SetTempoFlag` | sets a flag | `game_sub_context` | matching | |
+| `clearTempoFlag__11MusicPlayerl` | clears a flag (free function on `gMusicPlayer`, as `game_sub_context` calls it) | `game_sub_context` | matching | |
+| `setTempoFlag__11MusicPlayerl` | sets a flag | `game_sub_context` | matching | |
 | `setVolume__11MusicPlayerUc` | sets the volume (`vfunc6(volume / 150.0f)`) | `play__11MusicPlayerll`, seg2 | matching | |
 | `stop__11MusicPlayer` | stops the music (`vfunc2`) | seg2 | matching | |
 | `play__11MusicPlayerll` | starts a track (`vfunc1(loop)`), sets its volume, back to GAMEDATA | seg2 | matching | |

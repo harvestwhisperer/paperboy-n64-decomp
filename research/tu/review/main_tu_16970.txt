@@ -26,35 +26,35 @@ ro-no ro:align da:- | unlock__10GolSurface | 800164E0 | 0x1C | - | - | tbl:_vt.1
 no | lock__10GolSurfacePPUcPll | 800164FC | 0x4C | - | - | tbl:_vt.10GolSurface tbl:_vt.17GolDisplaySurface tbl:_vt.18GolPalettedTexture tbl:_vt.10GolTexture tbl:_vt.18GolAttachedSurface tbl:D_80003360 tbl:_vt.10N64Texture tbl:_vt.10N64ZBuffer tbl:_vt.12GolBinParser n64_render_context:1 | - | - | 0 | - | - | -
 no | _._10GolSurface | 80016548 | 0x30 | - | - | tbl:_vt.10GolSurface gol_display_surface:1 gol_paletted_texture:1 gol_texture:1 gol_attached_surface:1 n64_texture:1 n64_zbuffer:1 | - | heap_pool_global | 1 | - | - | -
 no | __10GolSurface | 80016578 | 0x4C | - | - | gol_display_surface:1 gol_texture:1 gol_attached_surface:1 | - | - | 1 | - | - | -
-no | GolSurface_PackColor | 800165C4 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-open ro:- da:- | GolSurface_GetPaletteMask | 800165E0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | GolSurface_GetIntensityMask | 800165EC | 0xC | - | - | - | - | - | 0 | - | - | 17: player movie_event world gol_draw_state gol_font_table gol_material
-no | GolSurface_GetAlphaMask | 800165F8 | 0xC | - | - | - | - | - | 0 | - | - | 8: movie_event movie_set material_anim mus_music_bank mus_sound_bank pak_manager
-no | GolSurface_GetBlueMask | 80016604 | 0xC | - | - | - | - | - | 0 | - | - | 19: movie_event world gol_draw_state gol_render_device gol_texture_palette gdb_model_index_array
-open ro:- da:- | GolSurface_GetGreenMask | 80016610 | 0xC | - | - | - | - | - | 0 | - | - | 17: player material_anim gol_draw_state gol_material gol_texture_palette gdb_vertex_array
-no | GolSurface_GetRedMask | 8001661C | 0xC | - | - | - | - | - | 0 | - | - | 12: material_anim gol_draw_state gdb_model_index_array_base gol_material music_bank gol_file_source
-no | GolSurface_GetPaletteShift | 80016628 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetIntensityShift | 80016644 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-open ro:- da:- | GolSurface_GetAlphaShift | 80016660 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetBlueShift | 8001667C | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetGreenShift | 80016698 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetRedShift | 800166B4 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-open ro:- da:- | GolSurface_GetPaletteBits | 800166D0 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetIntensityBits | 800166EC | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetAlphaBits | 80016708 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetBlueBits | 80016724 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-open ro:- da:- | GolSurface_GetGreenBits | 80016740 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_GetRedBits | 8001675C | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
-no | GolSurface_HasIntensity | 80016778 | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_set mus_music_bank gol_skeleton_base particle_effect_set
-no | GolSurface_HasAlpha | 80016784 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_texture_set pak_file_system gol_material_database
-open ro:- da:- | GolSurface_IsPaletted | 80016790 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | packColor__10GolSurfacePCUc | 800165C4 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+open ro:- da:- | getPaletteMask__10GolSurface | 800165E0 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getIntensityMask__10GolSurface | 800165EC | 0xC | - | - | - | - | - | 0 | - | - | 17: player movie_event world gol_draw_state gol_font_table gol_material
+no | getAlphaMask__10GolSurface | 800165F8 | 0xC | - | - | - | - | - | 0 | - | - | 8: movie_event movie_set material_anim mus_music_bank mus_sound_bank pak_manager
+no | getBlueMask__10GolSurface | 80016604 | 0xC | - | - | - | - | - | 0 | - | - | 19: movie_event world gol_draw_state gol_render_device gol_texture_palette gdb_model_index_array
+open ro:- da:- | getGreenMask__10GolSurface | 80016610 | 0xC | - | - | - | - | - | 0 | - | - | 17: player material_anim gol_draw_state gol_material gol_texture_palette gdb_vertex_array
+no | getRedMask__10GolSurface | 8001661C | 0xC | - | - | - | - | - | 0 | - | - | 12: material_anim gol_draw_state gdb_model_index_array_base gol_material music_bank gol_file_source
+no | getPaletteShift__10GolSurface | 80016628 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getIntensityShift__10GolSurface | 80016644 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+open ro:- da:- | getAlphaShift__10GolSurface | 80016660 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getBlueShift__10GolSurface | 8001667C | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getGreenShift__10GolSurface | 80016698 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getRedShift__10GolSurface | 800166B4 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+open ro:- da:- | getPaletteBits__10GolSurface | 800166D0 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getIntensityBits__10GolSurface | 800166EC | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getAlphaBits__10GolSurface | 80016708 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getBlueBits__10GolSurface | 80016724 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+open ro:- da:- | getGreenBits__10GolSurface | 80016740 | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | getRedBits__10GolSurface | 8001675C | 0x1C | - | - | - | - | gol_surface_format | 0 | - | - | -
+no | hasIntensity__10GolSurface | 80016778 | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_set mus_music_bank gol_skeleton_base particle_effect_set
+no | hasAlpha__10GolSurface | 80016784 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_texture_set pak_file_system gol_material_database
+open ro:- da:- | isPaletted__10GolSurface | 80016790 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8001679C | 8001679C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | GolSurface_IsBackLocked | 800167A8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | GolSurface_IsLocked | 800167B4 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | GolSurface_IsAllocated | 800167C0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | GolSurface_CopyFormat | 800167CC | 0x34 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | GolSurface_GetBitDepth | 80016800 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | GolSurface_GetHeight | 8001680C | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
-no | GolSurface_GetNumRows | 80016818 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
-no | GolSurface_GetWidth | 80016824 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
-open ro:- da:- | GolSurface_GetNumColumns | 80016830 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
+no | isBackLocked__10GolSurface | 800167A8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isLocked__10GolSurface | 800167B4 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isAllocated__10GolSurface | 800167C0 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | copyFormat__10GolSurfaceP10GolSurface | 800167CC | 0x34 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getBitDepth__10GolSurface | 80016800 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getHeight__10GolSurface | 8001680C | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
+no | getNumRows__10GolSurface | 80016818 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
+no | getWidth__10GolSurface | 80016824 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface
+open ro:- da:- | getNumColumns__10GolSurface | 80016830 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_surface

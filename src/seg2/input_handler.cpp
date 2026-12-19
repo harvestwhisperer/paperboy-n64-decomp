@@ -53,8 +53,8 @@ void InputHandler::setMaps(InputHandler_Maps* src) {
 }
 
 void InputHandler::setAuxAxisButton(s32 i, AxisButtonPair v) {
-    unk34[i].unk0 = v.unk0;
-    unk34[i].unk4 = v.unk4;
+    auxAxes[i].plus = v.plus;
+    auxAxes[i].minus = v.minus;
 }
 
 void InputHandler::setAuxAxisButtons(AxisButtonPair* src) {
@@ -64,8 +64,8 @@ void InputHandler::setAuxAxisButtons(AxisButtonPair* src) {
 }
 
 void InputHandler::setPadAxisButton(s32 i, AxisButtonPair v) {
-    unk44[i].unk0 = v.unk0;
-    unk44[i].unk4 = v.unk4;
+    padAxes[i].plus = v.plus;
+    padAxes[i].minus = v.minus;
 }
 
 void InputHandler::setPadAxisButtons(AxisButtonPair* src) {

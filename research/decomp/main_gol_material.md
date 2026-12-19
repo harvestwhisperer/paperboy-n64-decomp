@@ -15,6 +15,6 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `exportTo__11GolMaterialP19GolMaterialSettings` | export to a record | material table | matching | |
-| `importFrom__11GolMaterialP19GolRenderDeviceCapsP19GolMaterialSettings` | import from a record, adjusted for the context | material table | matching | |
+| `importFrom__11GolMaterialP15GolRenderDeviceP19GolMaterialSettings` | import from a record, adjusted for the context | material table | matching | |
 | `_._11GolMaterial`, `__11GolMaterial` | destructor, constructor (defaults) | | matching | |
 | `func_80021148`…`getFlags__11GolMaterial` | flag tests, field get/set, colour copies | | matching | |

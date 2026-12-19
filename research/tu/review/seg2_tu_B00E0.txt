@@ -29,9 +29,9 @@ no | isCheatName__10CheatCodesPCc | 800E888C | 0x68 | - | - | menu_name_entry:1 
 no | cheatHeadline__10CheatCodesl | 800E88F4 | 0x48 | - | - | tbl:gCheatTable game_session:1 | findEntry__10CheatCodesPCc | - | 1: HEADLINE | -; shared 2 | - | -
 no | cheatObvious__10CheatCodesl | 800E893C | 0x68 | - | - | tbl:gCheatTable | - | libc game_sub_context object_name_table | 2: TT1 || LV1 | -; shared 3 | - | -
 no | func_800E89A4__10CheatCodesl | 800E89A4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89B4__10CheatCodesl | 800E89B4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89C4__10CheatCodesl | 800E89C4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_800E89D4__10CheatCodesl | 800E89D4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | setUnlockAll__10CheatCodesl | 800E89B4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | setUnlockFirst19__10CheatCodesl | 800E89C4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | setUnlockFirst12__10CheatCodesl | 800E89D4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | func_800E89E4__10CheatCodesl | 800E89E4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | func_800E89F4__10CheatCodesl | 800E89F4 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | func_800E8A04__10CheatCodesl | 800E8A04 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

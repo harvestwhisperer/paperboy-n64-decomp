@@ -23,13 +23,13 @@ GolPalettedTexture::~GolPalettedTexture() {
 }
 
 void GolPalettedTexture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
-    if (unk22 & 1) {
+    if (surfaceFlags & 1) {
         destroy();
     }
 
-    unk26 = w;
-    unk28 = h;
-    unk22 |= 1;
+    width = w;
+    height = h;
+    surfaceFlags |= 1;
 
     hdr = *pf;
 
@@ -37,24 +37,24 @@ void GolPalettedTexture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 
         palette.allocate(pf);
     }
 
-    unk20 = ((u32)(w * pf->bitDepth) + 7) >> 3;
+    pitch = ((u32)(w * pf->bitDepth) + 7) >> 3;
 
     Heap_PushId(gPalettedTextureHeapId);
-    unk18 = new u8[unk20 * h];
+    pixels = new u8[pitch * h];
     Heap_PopId();
 
-    if (unk18 == NULL) {
+    if (pixels == NULL) {
         __assert("", 0, 0, 0);
     }
 }
 
 void GolPalettedTexture::destroy() {
     palette.free();
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
+    if (pixels != NULL) {
+        delete[] pixels;
+        pixels = NULL;
     }
-    unk22 = 0;
+    surfaceFlags = 0;
 }
 
 GolPaletteBase* GolPalettedTexture::getPalette() {

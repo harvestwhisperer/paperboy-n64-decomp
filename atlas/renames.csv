@@ -10542,3 +10542,469 @@ date,old,new,reason
 2026-12-19,gTitleFlightDir,D_8012B870,compiler-placed constant aggregate: the C writes it as an initialiser
 2026-12-19,gTitleFlightUp,D_8012B87C,compiler-placed constant aggregate: the C writes it as an initialiser
 2026-12-19,sMaterialAssignFailed,D_800019EC,a string literal: the C writes it
+2026-12-19,_vt.12Unk_800B5968,_vt.16UiBackgroundItem,"the UI element of class 31, the screens' backdrops (OCB: SSCRTBG, SBARS); its TU is ui_background_item"
+2026-12-19,_vt.12Unk_800B9720,_vt.11HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,_vt.12Unk_800B9900,_vt.12BrightObject,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,_vt.12Unk_800BAA70,_vt.13VehicleObject,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,_vt.12Unk_800BAE30,_vt.15CharacterObject,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,_._12Unk_800B5968,_._16UiBackgroundItem,"the UI element of class 31, the screens' backdrops (OCB: SSCRTBG, SBARS); its TU is ui_background_item"
+2026-12-19,__12Unk_800B5968,__16UiBackgroundItem,"the UI element of class 31, the screens' backdrops (OCB: SSCRTBG, SBARS); its TU is ui_background_item"
+2026-12-19,render__12Unk_800B9720,render__11HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,_._12Unk_800B9720,_._11HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,__12Unk_800B9720,__11HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,release__12Unk_800B9720,release__11HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,advance__12Unk_800B9720l,advance__11HouseObjectl,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,reset__12Unk_800B9720,reset__11HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,_._12Unk_800B9900,_._12BrightObject,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,__12Unk_800B9900,__12BrightObject,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,release__12Unk_800B9900,release__12BrightObject,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,advance__12Unk_800B9900l,advance__12BrightObjectl,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,reset__12Unk_800B9900,reset__12BrightObject,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,_._12Unk_800BAA70,_._13VehicleObject,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,__12Unk_800BAA70,__13VehicleObject,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,release__12Unk_800BAA70,release__13VehicleObject,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,advance__12Unk_800BAA70l,advance__13VehicleObjectl,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,reset__12Unk_800BAA70,reset__13VehicleObject,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,_._12Unk_800BAE30,_._15CharacterObject,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,__12Unk_800BAE30,__15CharacterObject,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,release__12Unk_800BAE30,release__15CharacterObject,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,advance__12Unk_800BAE30l,advance__15CharacterObjectl,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,reset__12Unk_800BAE30,reset__15CharacterObject,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,Unk_800B5968,UiBackgroundItem,"the UI element of class 31, the screens' backdrops (OCB: SSCRTBG, SBARS); its TU is ui_background_item"
+2026-12-19,Unk_800BAA70,VehicleObject,"object class 13: in the OCB files the cars, jeeps, trucks and the other rolling movers (SVcar, TVtruk, AVufo)"
+2026-12-19,Unk_800BAE30,CharacterObject,"object class 15: in the OCB files the people and animals (SCmom, HCzmbi, SAdog, WAbear)"
+2026-12-19,Unk_800B9900,BrightObject,"object class 10, made by makeBrightObject: doors, porch steps, mailboxes"
+2026-12-19,Unk_800B9720,HouseObject,"object class 6: in the OCB files the subscriber houses (SShous, HShous, TStrlr; script GOhous)"
+2026-12-19,src/seg2/tu_CA5E0,src/seg2/house_object,holds the HouseObject class
+2026-12-19,src/seg2/tu_CA700,src/seg2/bright_object,holds the BrightObject class
+2026-12-19,src/seg2/tu_D01A0,src/seg2/vehicle_object,holds the VehicleObject class
+2026-12-19,src/seg2/tu_D03F0,src/seg2/character_object,holds the CharacterObject class
+2026-12-19,func_800D7248,release__16UiBackgroundItem,UiElement's slot release
+2026-12-19,func_800D7264,advance__16UiBackgroundIteml,UiElement's slot advance
+2026-12-19,func_800D7294,render__16UiBackgroundItem,UiElement's slot render
+2026-12-19,func_800D7318,reset__16UiBackgroundItem,UiElement's slot reset
+2026-12-19,func_800D71E8,focusIn__16UiBackgroundItem,UiElement's slot focusIn
+2026-12-19,func_800D71E0,focusOut__16UiBackgroundItem,UiElement's slot focusOut
+2026-12-19,func_800D73CC,select__16UiBackgroundItem,UiElement's slot select
+2026-12-19,func_800D73C4,pressRight__16UiBackgroundItem,UiElement's slot pressRight
+2026-12-19,func_800D73B4,releaseRight__16UiBackgroundItem,UiElement's slot releaseRight
+2026-12-19,func_800D73BC,pressLeft__16UiBackgroundItem,UiElement's slot pressLeft
+2026-12-19,func_800D73AC,releaseLeft__16UiBackgroundItem,UiElement's slot releaseLeft
+2026-12-19,func_800D7394,pressUp__16UiBackgroundItem,UiElement's slot pressUp
+2026-12-19,func_800D738C,releaseUp__16UiBackgroundItem,UiElement's slot releaseUp
+2026-12-19,func_800D73A4,pressDown__16UiBackgroundItem,UiElement's slot pressDown
+2026-12-19,func_800D739C,releaseDown__16UiBackgroundItem,UiElement's slot releaseDown
+2026-12-19,func_800DF504,makeBackgroundItem__9UiManagerP12ObjectRecord,makes a UiBackgroundItem for a record
+2026-12-19,makeClass13Object__17GameObjectManagerP12ObjectRecord,makeVehicleObject__17GameObjectManagerP12ObjectRecord,makes a VehicleObject
+2026-12-19,makeClass15Object__17GameObjectManagerP12ObjectRecord,makeCharacterObject__17GameObjectManagerP12ObjectRecord,makes a CharacterObject
+2026-12-19,makeClass6Object__17GameObjectManagerP12ObjectRecord,makeHouseObject__17GameObjectManagerP12ObjectRecord,makes a HouseObject
+2026-12-19,init__14ParticleSystemP12Unk_80123340llUl,init__14ParticleSystemP11N64PlatformllUl,Unk_80123340 is N64Platform: its slots 6 and 19 are createModel and destroyModel
+2026-12-19,removeLight__5MovieP12Unk_801476D4,removeLight__5MovieP16DirectionalLight,Unk_801476D4 is the light GolRenderDevice::addLight takes
+2026-12-19,addLight__5MovieP12Unk_801476D4,addLight__5MovieP16DirectionalLight,Unk_801476D4 is the light GolRenderDevice::addLight takes
+2026-12-19,setDirection__12Unk_801476D4P5Vec3f,setDirection__16DirectionalLightP5Vec3f,Unk_801476D4 is the light GolRenderDevice::addLight takes
+2026-12-19,__12Unk_801476D4,__16DirectionalLight,Unk_801476D4 is the light GolRenderDevice::addLight takes
+2026-12-19,takeResource__6EffectP12Unk_800CAA20,takeResource__6EffectP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__11EffectType4P12Unk_800CAA20,takeResource__11EffectType4P8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__11ModelEffectP12Unk_800CAA20,takeResource__11ModelEffectP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__18PaletteCycleEffectP12Unk_800CAA20,takeResource__18PaletteCycleEffectP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__14ParticleEffectP12Unk_800CAA20,takeResource__14ParticleEffectP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__11EffectType2P12Unk_800CAA20,takeResource__11EffectType2P8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,removeHandle__18EffectResourceListP12Unk_800CAA20,removeHandle__18EffectResourceListP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,addNamed__18EffectResourceListPCcP12Unk_800CAA20,addNamed__18EffectResourceListPCcP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,add__18EffectResourceListP12Unk_800CAA20,add__18EffectResourceListP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__11EffectType1P12Unk_800CAA20,takeResource__11EffectType1P8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,takeResource__11TrailEffectP12Unk_800CAA20,takeResource__11TrailEffectP8TrackObj,Unk_800CAA20 is TrackObj (makeTrackObj returns it)
+2026-12-19,func_8002EB00,unload__11N64Material,called by unloadMaterials and by load when loaded; empty
+2026-12-19,func_8002EB08,load__11N64Material,called by loadMaterial and open; sets the loaded flag
+2026-12-19,func_80107500,showAward__12TrickCounterPCcll,"shows a label, its points and bonus seconds on the HUD (award, House::deliver, House::perfect)"
+2026-12-19,releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePPv,releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePP9BbbRecord,the BBB data is Bbb_Read's BbbRecord array
+2026-12-19,acquireSkeleton__15TrackObjManagerPCcPPv,acquireSkeleton__15TrackObjManagerPCcPP9BbbRecord,the BBB data is an array of BbbRecord
+2026-12-19,adjustColors__14GolModelEntityPv,adjustColors__14GolModelEntityP17VertexColorAdjust,parameters typed (pass 21)
+2026-12-19,adjustColors__14GolEntityGroupPv,adjustColors__14GolEntityGroupP17VertexColorAdjust,parameters typed (pass 21)
+2026-12-19,adjustColors__14GolWorldEntityPv,adjustColors__14GolWorldEntityP17VertexColorAdjust,parameters typed (pass 21)
+2026-12-19,emitText__14ParticleEffectPCcl,emitText__14ParticleEffectPCcP10GameObject,parameters typed (pass 21)
+2026-12-19,emit__14ParticleEffectlP5Vec3fl,emit__14ParticleEffectP10GameObjectP5Vec3fl,parameters typed (pass 21)
+2026-12-19,init__14ParticleSystemP11N64PlatformllUl,init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl,parameters typed (pass 21)
+2026-12-19,setShapeAndColors__14ParticleSystemlllfffffP5Vec3f,setShapeAndColors__14ParticleSystemP17MaterialAnimTrackP11MaterialKeylfffffP5Vec3f,parameters typed (pass 21)
+2026-12-19,spitEffect__6PlayerScl,spitEffect__6PlayerScP10GameObject,parameters typed (pass 21)
+2026-12-19,setTrail__8TrackObjPv,setTrail__8TrackObjP5Trail,parameters typed (pass 21)
+2026-12-19,setParticles__8TrackObjPv,setParticles__8TrackObjP14ParticleSystem,parameters typed (pass 21)
+2026-12-19,deleteTrail__15TrackObjManagerPv,deleteTrail__15TrackObjManagerP5Trail,parameters typed (pass 21)
+2026-12-19,deleteParticles__15TrackObjManagerPv,deleteParticles__15TrackObjManagerP14ParticleSystem,parameters typed (pass 21)
+2026-12-19,D_801272C0,gDrawObjects,"drawWorld draws the round's objects while it is set (1, never written)"
+2026-12-19,D_801272C4,gDrawCollisionWorld,"drawWorld renders the collision world's object while it is set (1, never written)"
+2026-12-19,func_800BE8D8,Game_EndState,"sets GameSubContext::stateDone, which ends GameSession::runFrame's loop (pair of Game_RunState)"
+2026-12-19,D_80128FDC,gPlayerRightPoint,"custom 18: 2 units along dir x up, the right side (the declaration's comment has left and right swapped)"
+2026-12-19,D_80128FE8,gPlayerLeftPoint,custom 18: the opposite side
+2026-12-19,D_80128FF4,gPlayerFrontPoint,custom 18: 2 units ahead
+2026-12-19,D_80129000,gPlayerBackPoint,custom 18: 2 units behind
+2026-12-19,D_80129620,sPoseName,"render: ""SUPERMAN"", ""TABLETOP"", ""HANDSTAND"" or ""TAILWHIP"", shown by showAward"
+2026-12-19,D_80127640,gChaseCameraClear,updateView: 0 while the camera swings round the obstacle (0x458)
+2026-12-19,D_80127644,gChaseCameraLastDir,"updateView: the last view direction, blended into the next on the easy town levels"
+2026-12-19,D_80127654,gChaseCameraTurnPitch,"updateTargets: the pitch added for the target's turning, then zeroed"
+2026-12-19,D_80127658,gChaseCameraLastYaw,updateTargets: the last angle about the vertical; not read
+2026-12-19,func_800D966C,UiCmd_SkipMovie,"sets GameSubContext::unk5C8, which CinemaState::update takes as a request for the next movie"
+2026-12-19,func_800D9770,UiCmd_ReturnToLevelSelect,"result 0x2F: game_session_frame calls UiManager::returnToLevelSelect; ""GMQ""/""GMMC"" Back"
+2026-12-19,func_800D9870,UiCmd_SetTurnSensitivity,"command of slider ""SE4"", labelled ""Turning Sensitivity"" in UI.LDB; DrivingMotion scales the steering by it"
+2026-12-19,D_80127964,gCoinsNeededTimer,"LevelSign::pressDown sets 3000 ms; drawInfoPanel shows ""GET n"" coins while it runs; pair of gLockedLevelTimer"
+2026-12-19,func_800CF644,startEnding__10RoundClock,"stops the clock, sets ending, zoom preset 6 and the closing camera moves"
+2026-12-19,func_80041D0C,getCodeType__10InputEvent,"the top nibble of the code at 0x4, as Input_GetCodeType on a plain code; not an InputDevice method"
+2026-12-19,func_800CA40C,beginScene__15TrackObjManager,TrackObjManager: device->beginScene(1); inlined into drawWorld
+2026-12-19,func_800CA3E0,endScene__15TrackObjManager,TrackObjManager: device->endScene()
+2026-12-19,func_800CA3D8,update__15TrackObjManagerl,TrackObjManager: empty; the frame calls it with dt right after CollisionManager::update
+2026-12-19,func_800F4A8C,release__10ObjectDesc,ObjectDesc: frees the unk18 array; ObjectDescDb::remove calls it before the delete
+2026-12-19,func_800F4AC4,init__10ObjectDesc,ObjectDesc: empty; ObjectDescDb::add calls it on each new description
+2026-12-19,func_8000CA6C,usesZBuffer__6GolApp,"GolApp flag 0x10: N64App::getVideoFlags turns it into 0x1000, which startRenderContext passes as useZBuffer"
+2026-12-19,func_8001AFC4,setTextured__12TiledSurface,"TiledSurface flag 8: the flags are GolMaterial's (2 flat, 4 smooth, 8 textured, 0x10 decal, 0x20 modulate), as N64TiledSurface_DrawRegion uses them; clears 2 and 4, defaults to decal"
+2026-12-19,func_8001AFF0,setModulated__12TiledSurface,"sets 0x20, clears 0x10: DrawRegion then uses G_CC_MODULATE*_PRIM with `color`"
+2026-12-19,func_8001B008,setDecal__12TiledSurface,"sets 0x10, clears 0x20: DrawRegion then draws the texels as they are"
+2026-12-19,func_8001B020,setUnshaded__12TiledSurface,clears 2 and 4 (GolMaterial::isUnshaded)
+2026-12-19,func_8001B034,setSmoothShaded__12TiledSurface,"sets 4, clears 2: DrawRegion sets G_SHADING_SMOOTH"
+2026-12-19,func_8001B04C,setFlatShaded__12TiledSurface,"sets 2, clears 4: DrawRegion clears G_SHADING_SMOOTH"
+2026-12-19,func_8001B064,isModulated__12TiledSurface,flag 0x20 (GolMaterial::isModulated)
+2026-12-19,func_8001B070,isDecal__12TiledSurface,"flag 0x10 (GolMaterial::isDecal), tested by DrawRegion"
+2026-12-19,func_8001B07C,isTextured__12TiledSurface,flag 8 (GolMaterial::isTextured); DrawRegion draws nothing without it
+2026-12-19,func_8001B088,isSmoothShaded__12TiledSurface,flag 4 (GolMaterial::isSmoothShaded)
+2026-12-19,func_8001B094,isFlatShaded__12TiledSurface,flag 2 (GolMaterial::isFlatShaded)
+2026-12-19,func_8001B0A0,isUnshaded__12TiledSurface,neither 2 nor 4 (GolMaterial::isUnshaded)
+2026-12-19,func_8001B170,setFlipped__12TiledSurface,"sets texFlags bit 4: GolTexture::isFlipped, the IDB/TDB keyword Flip"
+2026-12-19,func_80026ADC,alphaTestsColorKey__15GolRenderDevice,device flag 0x100: GolMaterial::importFrom gives a colour-keyed texture's material an alpha test
+2026-12-19,func_80026AE8,blendsColorKey__15GolRenderDevice,"device flag 0x80: importFrom gives it blending (src alpha, inverse src alpha); drawSortedModel then draws back to front"
+2026-12-19,func_80026AF4,drawsColorKey__15GolRenderDevice,device flags 0x180: either of the two (importFrom tests the same mask)
+2026-12-19,func_800376D4,setAlphaFunc__16N64RenderContextl,"sets the field before alphaRef, srcBlend and dstBlend: GolMaterial's order"
+2026-12-19,func_800376F4,getAlphaFunc__16N64RenderContext,gets the same field
+2026-12-19,func_8003A518,setTextureParam__10N64TextureUs,"N64Texture: sets GolTexture::param, beside setTextureFlags"
+2026-12-19,func_8003C970,isMono__11AudioDriver,AudioDriver flag 4: MusSoundVoice::setPan forces pan 0 while it is set
+2026-12-19,func_8003C97C,setStereo__11AudioDriver,clears the mono flag (4)
+2026-12-19,func_8003C990,setMono__11AudioDriver,sets the mono flag (4)
+2026-12-19,func_8003C9B8,getMusicVolume__11AudioDriver,"returns AudioDriver::unk10, the scale MusSong::play/setVolume apply"
+2026-12-19,func_8003C9C4,getSoundVolume__11AudioDriver,"returns AudioDriver::unkC, the scale MusSoundVoice::start/setVolume apply"
+2026-12-19,func_8003C9D0,setMusicVolume__11AudioDriverf,sets AudioDriver::unk10
+2026-12-19,func_8003C9D8,setSoundVolume__11AudioDriverf,sets AudioDriver::unkC
+2026-12-19,func_80021168,getTextureParam__11GolMaterial,"GolMaterial: the texture's `param`, 1 without a texture (the field's meaning is unknown: TDB Param)"
+2026-12-19,func_80021368,isLoaded__11GolMaterial,"GolMaterial flags & 1: N64Material's load sets it, GolMaterialDatabase::loadMaterials skips such materials"
+2026-12-19,func_80029194,setParam__10GolTextureUs,setter of GolTexture::param
+2026-12-19,func_800292A8,getParam__10GolTexture,getter of GolTexture::param
+2026-12-19,func_8002929C,hasParam__10GolTexture,GolTexture flags & 1: GolTextureSet::load sets it with TDB Param
+2026-12-19,func_800291B0,getImageName__10GolTextureP15GolResourceName,copies GolTexture::imageName out
+2026-12-19,func_800291D8,setImageName__10GolTextureP15GolResourceName,sets GolTexture::imageName
+2026-12-19,func_8012100C,clear__16GolImageDatabase,the identifier is `clear` already (GolNameTable::clear's override); only the asm label is left
+2026-12-19,func_8012110C,loadImages__16GolImageDatabase,GolImageDatabase: loads every image not loaded yet (as GolTextureSet::loadImages)
+2026-12-19,func_80041CDC,getNumAxes__11InputDevice,returns InputDevice::unk48 (ControllerDevice::init: 2)
+2026-12-19,func_80041CE8,getNumButtons__11InputDevice,returns InputDevice::unk44 (ControllerDevice::init: 14)
+2026-12-19,func_80008C88,setShowAllObjects__14GameSubContext,"GameSubContext: sets unk20 (showAllObjects), which House::hideNotToday and checkCoin test"
+2026-12-19,func_80008C94,endAutoRunPass__14GameSubContext,GameSubContext: updateResult calls it after the last level sign: autoRun = autoRunLoop
+2026-12-19,func_80008CA0,startAutoRunLoop__14GameSubContext,"GameSubContext: sets autoRunLoop and autoRun, then setShowAllObjects; no caller"
+2026-12-19,func_80008CC4,startAutoRun__14GameSubContext,"GameSubContext: sets autoRun, then setShowAllObjects; no caller"
+2026-12-19,func_80008194,usesBinaryFiles__11GameContext,"GameContext: returns unk10 (binaryFiles), .LDB instead of .LDF"
+2026-12-19,func_800CDC98,addObjectScore__10LevelTablel,LevelTable: score and unk6C (objectScore) += n
+2026-12-19,func_800CDC7C,addHuntScore__10LevelTablel,LevelTable: score and unk70 += n; addKindBonus kind 2 (Hunt)
+2026-12-19,func_800CDC28,addObstacleScore__10LevelTablel,LevelTable: score and unk7C += n; addKindBonus kind 3 (Obstacle)
+2026-12-19,func_800CDC0C,addBossScore__10LevelTablel,LevelTable: score and unk80 += n; addKindBonus kind 7 (Boss)
+2026-12-19,func_800CDBF0,addStuntScore__10LevelTablel,LevelTable: score and unk84 += n; tricks and poses
+2026-12-19,func_800CDBD4,addDeliveryScore__10LevelTablel,LevelTable: score and unk88 += n; House::deliver and perfect
+2026-12-19,func_800CDD34,getObjectScore__10LevelTable,LevelTable: returns unk6C
+2026-12-19,func_800CDD28,getHuntScore__10LevelTable,LevelTable: returns unk70
+2026-12-19,func_800CDD04,getObstacleScore__10LevelTable,LevelTable: returns unk7C
+2026-12-19,func_800CDCF8,getBossScore__10LevelTable,LevelTable: returns unk80
+2026-12-19,func_800CDCEC,getStuntScore__10LevelTable,LevelTable: returns unk84
+2026-12-19,func_800CDCE0,getDeliveryScore__10LevelTable,LevelTable: returns unk88
+2026-12-19,func_800CDD58,getBonusTotal__10LevelTable,"LevelTable: returns unk5C, the bonuses of the level's objects at the start"
+2026-12-19,func_800CDE30,setTitle__9LevelInfoPCc,"LevelInfo: title = a copy of s (Udb_Read, keyword Title)"
+2026-12-19,func_801078BC,isStanding__6Player,"state 51 of SCPBOY.OBB (AS_UPHILPED), entered on EV_Stand, left on EV_Sit"
+2026-12-19,func_801078B0,isPoseArmed__6Player,returns 0x1B4 (poseArmed)
+2026-12-19,func_80107818,armPose__6Player,sets 0x1B4 (the hop press does this)
+2026-12-19,func_80107810,disarmPose__6Player,clears 0x1B4; called when a wheel lands
+2026-12-19,func_801078A4,isShadowVisible__6Player,returns 0x1B8 (shadowVisible)
+2026-12-19,func_80107804,showShadow__6Player,"sets 0x1B8, which render passes to placeShadow"
+2026-12-19,func_801077FC,hideShadow__6Player,clears 0x1B8
+2026-12-19,func_80107824,setTurbo__6Playerl,sets 0x1BC (turbo: CUSTOM 4/5 in the turbo states)
+2026-12-19,func_80107928,hasFrontContact__6Player,returns 0x198 (frontContact)
+2026-12-19,func_8010791C,hasBackContact__6Player,returns 0x19C (backContact)
+2026-12-19,func_80107910,isFrontGrounded__6Player,returns 0x1A0 (frontGrounded)
+2026-12-19,func_80107904,isBackGrounded__6Player,returns 0x1A4 (backGrounded)
+2026-12-19,func_801078E8,hasNoContact__6Player,"neither wheel touches the ground this step (0x198, 0x19C)"
+2026-12-19,func_80107860,setFrontContact__6Playerl,sets 0x198; a contact disarms the pose
+2026-12-19,func_8010783C,setBackContact__6Playerl,sets 0x19C; a contact disarms the pose
+2026-12-19,func_80107884,getGroundObject__6Player,returns 0x234 (groundObject)
+2026-12-19,func_80107890,setGroundObject__6PlayerP13CollideObject,sets 0x234
+2026-12-19,func_801077B4,getPoseTime__6Player,returns 0x238 (poseTime)
+2026-12-19,func_801077A0,getLean__6Player,returns 0x22C (lean)
+2026-12-19,func_801077AC,setLean__6Playerf,sets 0x22C
+2026-12-19,func_80107714,getPitchRate__6Player,returns 0x230 (pitchRate)
+2026-12-19,func_8010770C,setPitchRate__6Playerf,sets 0x230
+2026-12-19,func_80107664,hasBounced__6Player,returns 0x1CC (bounced)
+2026-12-19,func_8010765C,setBounced__6Playerl,sets 0x1CC
+2026-12-19,func_80107624,getPathDir__6PlayerP5Vec3f,copies 0x500 (pathDir)
+2026-12-19,func_80107604,getNearPathPoint__6PlayerP5Vec3f,copies 0x50C (nearPathPoint)
+2026-12-19,func_80105F10,setRoundResult__6Playerl,"RoundClock::endRound passes 0, 50, 75 or 100; V29 of SCPBOY.OBB, tested > 49 for the good ending (B 96) else the bad one (B 97)"
+2026-12-19,func_80105D48,isOnResetGround__6Player,whether the ground under either wheel has GroundType 0x20 (PGB Reset)
+2026-12-19,func_800D0B50,yawPlus__12CameraDriver,"0x1B0 (yawGoal) = 0.01, as CameraInput's code 10; named like strafePlus"
+2026-12-19,func_800D0B48,yawPlusOff__12CameraDriver,"yawGoal = 0, code 11"
+2026-12-19,func_800D0B38,yawMinus__12CameraDriver,"yawGoal = -0.01, code 12"
+2026-12-19,func_800D0B30,yawMinusOff__12CameraDriver,"yawGoal = 0, code 13"
+2026-12-19,func_800D0B20,pitchMinus__12CameraDriver,"0x1B8 (pitchGoal) = -0.01, code 14"
+2026-12-19,func_800D0B18,pitchMinusOff__12CameraDriver,"pitchGoal = 0, code 15"
+2026-12-19,func_800D0B08,pitchPlus__12CameraDriver,"pitchGoal = 0.01, code 16"
+2026-12-19,func_800D0B00,pitchPlusOff__12CameraDriver,"pitchGoal = 0, code 17"
+2026-12-19,func_800D3714,getTrailPoint__11ChaseCameraP5Vec3f,copies 0x270 (trailPoint)
+2026-12-19,func_800D3734,setTrailPoint__11ChaseCameraP5Vec3f,sets 0x270
+2026-12-19,func_800D3754,setPathDir__11ChaseCameraP5Vec3f,sets 0x448 (pathDir)
+2026-12-19,func_800D3774,setPathValue__11ChaseCameraf,sets 0x454 (pathValue)
+2026-12-19,func_800D377C,setInterestPoint__11ChaseCameraP5Vec3f,sets 0x43C (interestPoint)
+2026-12-19,func_800D37BC,setOrbitAngle__11ChaseCameraf,sets 0x2A0 (orbitAngle)
+2026-12-19,func_800D37C4,disableAutoTurn__11ChaseCamera,clears 0x2D8 (autoTurn)
+2026-12-19,func_800D37CC,enableAutoTurn__11ChaseCamera,sets 0x2D8
+2026-12-19,func_800F6974,init__5House,Route::load calls it on every house before it reads the route; empty
+2026-12-19,func_800EA73C,testBundle__8Tutoriall,tutorial test: action bit 0x80000 (Collectable: a paper bundle picked up); makes room for it by taking a paper
+2026-12-19,func_800EA570,testTurbo__8Tutoriall,"tutorial test: action bit 0x100000 (Collectable: power-up 9, the rocket turbo, picked up)"
+2026-12-19,func_800EA514,testUsePowerup__8Tutoriall,tutorial test: action bit 0x02000000 (activatePowerup)
+2026-12-19,func_800EA628,testWindow__8Tutoriall,"tutorial test: action bit 0x800000 (script op TUTORIAL 2, only in GOWND.OBB, a window broken)"
+2026-12-19,func_800EA5CC,testTrashCan__8Tutoriall,"tutorial test: action bit 0x01000000 (script op TUTORIAL 3, only in GOCAN.OBB, hit by the player)"
+2026-12-19,func_800EB57C,prevAnimAll__11ObjectTable,ObjectTable: prevAnim on every object but the first; Player::prevAnim
+2026-12-19,func_800EB5F0,nextAnimAll__11ObjectTable,ObjectTable: nextAnim on every object but the first; Player::nextAnim
+2026-12-19,func_800F1B40,isCommandItem__12ObjectRecord,"ObjectRecord: objectClass == 2, the class buildElements gives to makeCommandItem; no caller"
+2026-12-19,func_800F469C,getBoss__17GameObjectManager,getter of GameObjectManager::unk4DC
+2026-12-19,func_800F9838,tiltsToGround__10GameObject,"!(desc->flags & 0x2000), OCB keyword NoGroundTilt (forward_motion); sibling of followsGround, staysUpright"
+2026-12-19,func_80136D84,setName2__13MenuNameEntryPCc,MenuNameEntry: setter of name2; no caller
+2026-12-19,func_800237B4,adjustColors__12GolModelBaseP17VertexColorAdjust,forwards to positions->adjustColors; GolModelEntity::adjustColors calls it on each model
+2026-12-19,func_80023788,restoreColors__12GolModelBase,forwards to positions->restoreColors; GolModelEntity::restoreColors calls it
+2026-12-19,func_800D6F44,release__11PlayerInput,"GameSession::destroy calls it on each handler just before delete; empty in all three (func_800D4C60, func_800D60D8, func_800D6F44)"
+2026-12-19,func_800D60D8,release__9MenuInput,"GameSession::destroy calls it on each handler just before delete; empty in all three (func_800D4C60, func_800D60D8, func_800D6F44)"
+2026-12-19,func_800D4C60,release__11CameraInput,"GameSession::destroy calls it on each handler just before delete; empty in all three (func_800D4C60, func_800D60D8, func_800D6F44)"
+2026-12-19,func_8013C638,pressCLeft__13UiTitleScreen,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_8013ADD0,pressCLeft__12UiScrollList,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_8013F1E4,pressCLeft__14UiRoundResults,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_800E9898,pressCLeft__11UiModelItem,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_8013B6D4,pressCLeft__12UiLevelIntro,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_800D7994,pressCLeft__13UiCommandItem,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_800E9DDC,pressCLeft__9UiCaption,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_800D7384,pressCLeft__16UiBackgroundItem,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_80136510,pressCLeft__16MenuTextScroller,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_801360E8,pressCLeft__10MenuSlider,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_801370D0,pressCLeft__13MenuNameEntry,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_80139DAC,pressCLeft__9LevelSign,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_800E75E0,pressCLeft__17ControllerPakMenu,gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+2026-12-19,func_8013C630,pressCUp__13UiTitleScreen,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_8013ADC8,pressCUp__12UiScrollList,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_8013F1DC,pressCUp__14UiRoundResults,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_800E9890,pressCUp__11UiModelItem,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_8013B6CC,pressCUp__12UiLevelIntro,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_800D798C,pressCUp__13UiCommandItem,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_800E9DD4,pressCUp__9UiCaption,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_800D737C,pressCUp__16UiBackgroundItem,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_80136508,pressCUp__16MenuTextScroller,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_801360E0,pressCUp__10MenuSlider,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_801370C8,pressCUp__13MenuNameEntry,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_80139DA4,pressCUp__9LevelSign,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_800E75D8,pressCUp__17ControllerPakMenu,gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+2026-12-19,func_8013C628,pressCDown__13UiTitleScreen,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_8013ADC0,pressCDown__12UiScrollList,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_8013F1D4,pressCDown__14UiRoundResults,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_800E9888,pressCDown__11UiModelItem,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_8013B6C4,pressCDown__12UiLevelIntro,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_800D7984,pressCDown__13UiCommandItem,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_800E9DCC,pressCDown__9UiCaption,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_800D7374,pressCDown__16UiBackgroundItem,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_80136500,pressCDown__16MenuTextScroller,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_801360D8,pressCDown__10MenuSlider,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_801370C0,pressCDown__13MenuNameEntry,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_80139D9C,pressCDown__9LevelSign,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_800E75D0,pressCDown__17ControllerPakMenu,gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+2026-12-19,func_8013C620,pressCRight__13UiTitleScreen,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_8013ADB8,pressCRight__12UiScrollList,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_8013F1CC,pressCRight__14UiRoundResults,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_800E9880,pressCRight__11UiModelItem,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_8013B6DC,pressCRight__12UiLevelIntro,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_800D797C,pressCRight__13UiCommandItem,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_800E9DC4,pressCRight__9UiCaption,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_800D736C,pressCRight__16UiBackgroundItem,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_801364F8,pressCRight__16MenuTextScroller,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_801360D0,pressCRight__10MenuSlider,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_801370B8,pressCRight__13MenuNameEntry,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_80139D94,pressCRight__9LevelSign,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_800E75C8,pressCRight__17ControllerPakMenu,gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+2026-12-19,func_800E7C0C,playSelectAnim__9UiElement,plays animation 0xB8; called by UiCmd_SelectSnd/SelectSdls/SelectSdlm; sibling of playIdleAnim
+2026-12-19,func_800EF498__13CollisionBand,tick__13CollisionBand,CollisionGrid::tick calls it on each band; empty
+2026-12-19,func_800EF490__13CollisionBand,shutdown__13CollisionBand,called on each band from CollisionManager::shutdown; empty
+2026-12-19,func_800FA9FC__10GameObject,isCollideObject__10GameObject,"GameObject flag 0x100, set only by CollideObject::reset [no label]"
+2026-12-19,func_800FA9EC__10GameObject,isHouseObject__10GameObject,"GameObject flag 0x400, set only by HouseObject::reset [no label]"
+2026-12-19,func_800FA9E0__10GameObject,isPaper__10GameObject,"GameObject flag 0x10000, set only on ""gopapr"" objects; coins and S_PAPHIT need it [no label]"
+2026-12-19,func_800FA9CC__10GameObject,setPaper__10GameObject,sets flag 0x10000 [no label]
+2026-12-19,func_800FA9BC__10GameObject,isScored__10GameObject,"flag 0x20000, set by ScriptedObject::addScore the first time [no label]"
+2026-12-19,func_800FA9A8__10GameObject,setScored__10GameObject,sets flag 0x20000 [no label]
+2026-12-19,func_pal_800DFCAC,isInsertPakShown__9UiManager,"getter of insertPakShown (""INSERT CONTROLLER%CPAK NOW"")"
+2026-12-19,func_pal_800DFCB8,setInsertPakShown__9UiManagerl,its setter
+2026-12-19,pakCheck__16ControllerDevice,motorReset__16ControllerDevice,"motorInit, then motorForceStop"
+2026-12-19,mapPakResult__16ControllerDevicel,mapMotorResult__16ControllerDevicel,maps the osMotor result and keeps rumblePakPresent
+2026-12-19,pakInit__16ControllerDevice,motorInit__16ControllerDevice,runs motorInit; InputRouter::hasRumblePak calls it
+2026-12-19,isPakPresent__16ControllerDevice,hasRumblePak__16ControllerDevice,returns rumblePakPresent
+2026-12-19,setLevelFlag__14GameSubContextSc,setCoinFound__14GameSubContextSc,"the bits are the level's three coins (dropCoin, S_COIN)"
+2026-12-19,testLevelFlag__14GameSubContextSc,isCoinFound__14GameSubContextSc,one of the level's three coins
+2026-12-19,testLevelFlagAt__14GameSubContextScSc,isCoinFoundAt__14GameSubContextScSc,one of a level's three coins
+2026-12-19,setHelpPage__14GameSubContextl,setHeadlinePage__14GameSubContextl,"its caller is HeadlineDb::loadPage, its reader Headline_LoadPage"
+2026-12-19,countLevelFlags__14GameSubContextUc,countCoins__14GameSubContextUc,the coins found of a level
+2026-12-19,writeTextureCmd__12GolModelBasell,writeBoneCmd__12GolModelBasell,"writes command 5: GDB_Bone in readCommands, a bone matrix in N64Model::buildSkinnedDisplayList"
+2026-12-19,writeStripCmd__12GolModelBaselll,writeFacesCmd__12GolModelBaselll,"writes command 1 (first face, count): GDB_Faces in readCommands, separate triangles in N64Model::buildDisplayList"
+2026-12-19,writeTriangleCmd__12GolModelBasellll,writeLoadVerticesCmd__12GolModelBasellll,"writes command 0 (slot, first vertex, count): GDB_LoadVertices in readCommands, gSPVertex in N64Model::buildDisplayList"
+2026-12-19,setPitchSpeed__14GolModelEntityf,setScrollSpeedT__14GolModelEntityf,World: WDB 0x3F's second value
+2026-12-19,setYawSpeed__14GolModelEntityf,setScrollSpeedS__14GolModelEntityf,World: WDB 0x3F's first value
+2026-12-19,getPitchSpeed__14GolModelEntity,getScrollSpeedT__14GolModelEntity,the t offset's speed
+2026-12-19,getYawSpeed__14GolModelEntity,getScrollSpeedS__14GolModelEntity,"the s offset's speed (update), per 1000 time units"
+2026-12-19,setPitch__14GolModelEntityf,setScrollT__14GolModelEntityf,sets the t offset
+2026-12-19,setYaw__14GolModelEntityf,setScrollS__14GolModelEntityf,sets the s offset
+2026-12-19,getPitch__14GolModelEntity,getScrollT__14GolModelEntity,"as getScrollS, for t"
+2026-12-19,getYaw__14GolModelEntity,getScrollS__14GolModelEntity,draw passes it to drawModelScrolled as the texture's s offset (N64Model::buildDisplayListScrolled)
+2026-12-19,clearRotated__14GolModelEntity,clearEnvMapped__14GolModelEntity,clears flag 4
+2026-12-19,setRotated__14GolModelEntity,setEnvMapped__14GolModelEntity,sets flag 4
+2026-12-19,isRotated__14GolModelEntity,isEnvMapped__14GolModelEntity,flags & 4: draw calls GolRenderDevice::drawModelEnvMapped
+2026-12-19,isSpinning__14GolModelEntity,isScrolling__14GolModelEntity,the same test as hasSpin
+2026-12-19,hasSpin__14GolModelEntity,hasScrollSpeed__14GolModelEntity,either scroll speed is not 0
+2026-12-19,setSectorSize__9GolStreaml,setHeapId__9GolStreaml,sets gGolStreamHeapId; Game_InitHeaps passes gFileHeap
+2026-12-19,ctzUnk10__16GolSurfaceFormat,ctzMaskIntensity__16GolSurfaceFormat,the shift of maskIntensity
+2026-12-19,bitWidthUnk10__16GolSurfaceFormat,bitWidthMaskIntensity__16GolSurfaceFormat,the width of maskIntensity
+2026-12-19,pakCheck__11InputDevice,motorReset__11InputDevice,"motorInit, then motorForceStop"
+2026-12-19,getExtraDeviceB__12InputManager,getMouse__12InputManager,"returns InputManager::unk3C, the mouse (InputRouter::calcAxes)"
+2026-12-19,getExtraDeviceA__12InputManager,getKeyboard__12InputManager,"returns InputManager::unk38, the keyboard (InputRouter::calcAxes)"
+2026-12-19,countFlag30__14LevelSlotFlags,countSubscribed__14LevelSlotFlags,counts the slots whose `subscribed` bit is set
+2026-12-19,countFlag31__14LevelSlotFlags,countUsed__14LevelSlotFlags,counts the slots whose `used` bit is set
+2026-12-19,countFlag30Copy__14LevelSlotFlags,countSubscribedCopy__14LevelSlotFlags,the same as countSubscribed
+2026-12-19,setBlendParam__16N64RenderContextl,setDstBlend__16N64RenderContextl,emitMaterial fills the field from GolMaterial::dstBlend
+2026-12-19,setBlendMode__16N64RenderContextl,setSrcBlend__16N64RenderContextl,emitMaterial fills the field from GolMaterial::srcBlend
+2026-12-19,getBlendParam__16N64RenderContext,getDstBlend__16N64RenderContext,emitMaterial fills the field from GolMaterial::dstBlend
+2026-12-19,getBlendMode__16N64RenderContext,getSrcBlend__16N64RenderContext,emitMaterial fills the field from GolMaterial::srcBlend
+2026-12-19,updateSlope__11ChaseCamera,updateSideOffset__11ChaseCamera,moves and clamps sideOffset (0x2B0) by the target's sideways step; no slope in it
+2026-12-19,getSphere__13CollisionGridP10GameObjectP5Vec3fPf,getMotion__13CollisionGridP10GameObjectP5Vec3fPf,returns GameObject::getMotion's values or the stand-in's velocity and speed
+2026-12-19,updateBands__13CollisionGrid,shutdown__13CollisionGrid,called only by CollisionManager::shutdown; passes it on to the bands
+2026-12-19,clearOnGround__10GameObject,clearMovable__10GameObject,clears flag 0x40 (movable)
+2026-12-19,setOnGround__10GameObject,setMovable__10GameObject,sets flag 0x40 (movable)
+2026-12-19,isOnGround__10GameObject,isMovable__10GameObject,"flag 0x40, from ObjectDesc::movable; only such objects are pushed apart"
+2026-12-19,disableSounds__10GameObject,clearAlwaysActive__10GameObject,clears flag 8 (always active)
+2026-12-19,enableSounds__10GameObject,setAlwaysActive__10GameObject,sets flag 8 (always active)
+2026-12-19,soundsEnabled__10GameObject,isAlwaysActive__10GameObject,"flag 8, set for OBB_VAR_ALWAYSACTIVE and ObjectDesc::alwaysActive"
+2026-12-19,canPlaySounds__10GameObject,isRunning__10GameObject,"awake or always active, and not retired: GameObjectManager::update and ScriptedObject::advance run the object only then"
+2026-12-19,keepsSoundVolume__10GameObject,isPlayerObject__10GameObject,"flag 0x200, set only by Player::reset; handleContact tells the player by it"
+2026-12-19,clearFacing__12GolBillboard,clearAxis__12GolBillboard,back to no axis
+2026-12-19,setFacing__12GolBillboardP5Vec3f,setAxis__12GolBillboardP5Vec3f,N64Billboard::buildMatrix takes the vector as the quad's up axis
+2026-12-19,hasFacing__12GolBillboard,hasAxis__12GolBillboard,whether the quad turns about an axis
+2026-12-19,countMarked__11LevelRecord,countUsed__11LevelRecord,LevelSlotFlags::countUsed of its slots
+2026-12-19,isScoredLevel__10LevelTable,showsTargetArrow__10LevelTable,Player::render draws the arrow to the nearest house when it is true
+2026-12-19,countAcceptedIds__10LevelTable,countFoundCoins__10LevelTable,how many of the level's coins are found
+2026-12-19,findId__10LevelTablel,findCoinObject__10LevelTablel,the slot of a coin object
+2026-12-19,addId__10LevelTablel,addCoinObject__10LevelTablel,called only with objects for which hasCoin()
+2026-12-19,askDeleteSave__11PakSaveMenu,overwriteSave__11PakSaveMenu,"[YES] of ""Overwrite existing file?"": deletes ""PBOY.1"" and saves again"
+2026-12-19,isPakUnreadable__11PakSaveMenu,isSaveMissing__11PakSaveMenu,"a readable pak without ""PBOY.1"": ""NO VALID PAPERBOY FILE EXISTS"""
+2026-12-19,wasPakSwapped__11PakSaveMenu,isPakDamaged__11PakSaveMenu,"status 10 (PFS_ERR_ID_FATAL); its screens say ""Controller Pak is damaged"""
+2026-12-19,startMode__11PakSaveMenu,repairPak__11PakSaveMenu,"runs PakFileSystem::repair, then shows the mode's ""Repair successful"" or ""failed"" screen"
+2026-12-19,isOnRamp__6Player,isInTurbo__6Player,"the animation is AS_TURBO, AS_TRBOPDL or AS_TRBOCOST (0x8D, 0x9F, 0xA0)"
+2026-12-19,resume__6Player,stopLook__6Player,"the release of ""Look"" (event 33)"
+2026-12-19,pause__6Player,startLook__6Player,"its only caller is the press of ""Look"" (PlayerInput::handleEvent 32): stops the round while the camera looks around"
+2026-12-19,isFast__6Player,isMonster__6Player,"mass > 100: only the monster potion sets it (SCPBOY.OBB E34: S_MONSTR, VAR_MASS = 255); no damage, no crash word"
+2026-12-19,canThrow__6Player,isInControl__6Player,"not stunned, not frozen (flag 0x10) and driving (MS_Driving); the script op GETPBOK (""paperboy OK"") returns it"
+2026-12-19,showMarker__6Playerl,startHoming__6Playerl,"CUSTOM 3, run with S_HOMING by the ""HomingPaper"" power-up: aims the papers for `ms`"
+2026-12-19,unfreezeWithPapers__6Playerl,stopTime__6Playerl,"CUSTOM 2, run with S_FREEZE by the ""TimeStop"" power-up: slow time for `ms`, the player and the papers exempt"
+2026-12-19,isInputLocked__6Player,isLooking__6Player,"returns 0x1C0, the ""Look"" action (gControlActions 32)"
+2026-12-19,hasNoTarget__6Player,isAirborne__6Player,"neither wheel grounded (0x1A0, 0x1A4): tricks, poses and the stick's pitch need it"
+2026-12-19,flashHighlight__8RoundHud,flashCount__8RoundHud,"scales and colours the count on ""SUB"""
+2026-12-19,offsetSubText__8RoundHud,offsetPointsText__8RoundHud,"moves the text on ""SUB"" or ""SCOR"""
+2026-12-19,offsetScoreText__8RoundHud,offsetTimeText__8RoundHud,"moves the text on ""TIME"""
+2026-12-19,setBdb__8TrackObjP7BspTree,setBspTree__8TrackObjP7BspTree,sets bspTree
+2026-12-19,setCulledEntity__8TrackObjP17GolBspModelEntity,setBspEntity__8TrackObjP17GolBspModelEntity,sets bspEntity
+2026-12-19,acquireBdb__15TrackObjManagerPCc,acquireBspTree__15TrackObjManagerPCc,loads the BspTree of a .BDB
+2026-12-19,deleteCulledEntity__15TrackObjManagerP17GolBspModelEntity,deleteBspEntity__15TrackObjManagerP17GolBspModelEntity,deletes the GolBspModelEntity
+2026-12-19,makeCulledEntity__15TrackObjManager,makeBspEntity__15TrackObjManager,makes the GolBspModelEntity (TrackObj::bspEntity)
+2026-12-19,releaseBdb__15TrackObjManagerPCcP7BspTree,releaseBspTree__15TrackObjManagerPCcP7BspTree,releases the BspTree of a .BDB
+2026-12-19,clearFlag__17UiCommandRegistry,clearCommandCount__17UiCommandRegistry,clears the number of commands read
+2026-12-19,setTrickScore__9UiManagerPCc,setTrickTime__9UiManagerPCc,the text is the seconds a trick or ADDTIME gave
+2026-12-19,getTrickScore__9UiManager,getTrickTime__9UiManager,"RoundHud::draw prints it on ""TIME"""
+2026-12-19,onFrame__14WorldCollision,shutdown__14WorldCollision,called only by CollisionManager::shutdown; empty
+2026-12-19,onReset__14WorldCollision,init__14WorldCollision,called only by CollisionManager::init; empty
+2026-12-19,countMissedHouses__14UiRoundResults,countGainedSubscribers__14UiRoundResults,counts subscribers now that were none at the start
+2026-12-19,gScreenShownTime,gShownFrontEndScreen,"holds GameSubContext::frontEndScreen, a screen number, not a time"
+2026-12-19,gDemoScreens,gAutoRunSigns,the level signs the auto run (GameSubContext::autoRun) goes through
+2026-12-19,gDemoScreenIndex,gAutoRunIndex,the auto run's place in gAutoRunSigns
+2026-12-19,getFrustumNear__13GolCameraBaseP15FrustumNearData,getFrustumNear__13GolCameraBaseP14FrustumFarData,holds the eye and the far plane's corners (buildFrustum)
+2026-12-19,getCameraNearFrustum__15GolRenderDeviceP15FrustumNearData,getCameraNearFrustum__15GolRenderDeviceP14FrustumFarData,holds the eye and the far plane's corners (buildFrustum)
+2026-12-19,FrustumNearData,FrustumFarData,holds the eye and the far plane's corners (buildFrustum)
+2026-12-19,getFrustumNear__13GolCameraBaseP14FrustumFarData,getFrustumFar__13GolCameraBaseP14FrustumFarData,copies the eye and the far corners
+2026-12-19,importFrom__11GolMaterialP19GolRenderDeviceCapsP19GolMaterialSettings,importFrom__11GolMaterialP15GolRenderDeviceP19GolMaterialSettings,parameters typed (pass 21)
+2026-12-19,getCameraNearFrustum__15GolRenderDeviceP14FrustumFarData,getCameraFarFrustum__15GolRenderDeviceP14FrustumFarData,copies the eye and the far corners of the camera
+2026-12-19,buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode,buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP12BspTree_Leaf,parameters typed (pass 21)
+2026-12-19,computeMaxDlSize__8N64ModelP17N64Model_NodeList,computeMaxDlSize__8N64ModelP7BspTree,parameters typed (pass 21)
+2026-12-19,setViewDistance__12GolBillboardf,setMaxDistSq__12GolBillboardf,"sets maxDistSq, a squared distance"
+2026-12-19,getViewDistance__12GolBillboard,getMaxDistSq__12GolBillboard,"returns maxDistSq, a squared distance"
+2026-12-19,setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,setFirstSlot__17GolBspModelEntityP12GolModelBaseP7BspTreef,parameters typed (pass 21)
+2026-12-19,setModelTree__17GolBspModelEntityP12GolModelBasePvf,setModelTree__17GolBspModelEntityP12GolModelBaseP7BspTreef,parameters typed (pass 21)
+2026-12-19,removeListener__11InputDevicePv,removeListener__11InputDeviceP12DirectionPad,parameters typed (pass 21)
+2026-12-19,addListener__11InputDevicePv,addListener__11InputDeviceP12DirectionPad,parameters typed (pass 21)
+2026-12-19,findCoinObject__10LevelTablel,findCoinObject__10LevelTableP10GameObject,parameters typed (pass 21)
+2026-12-19,addCoinObject__10LevelTablel,addCoinObject__10LevelTableP10GameObject,parameters typed (pass 21)
+2026-12-19,getColCount__12TiledSurface,getXxCount__12TiledSurface,"the two were swapped: the width is cut into columns (computeGrid, getAvgTileWidth)"
+2026-12-19,getRowCount__12TiledSurface,getColCount__12TiledSurface,"the two were swapped: the width is cut into columns (computeGrid, getAvgTileWidth)"
+2026-12-19,getXxCount__12TiledSurface,getRowCount__12TiledSurface,"the two were swapped: the width is cut into columns (computeGrid, getAvgTileWidth)"
+2026-12-19,func_800E89D4__10CheatCodesl,setUnlockFirst12__10CheatCodesl,sets unlockFirst12 (isUnlockedByCheat); no caller
+2026-12-19,func_800E89C4__10CheatCodesl,setUnlockFirst19__10CheatCodesl,sets unlockFirst19; no caller
+2026-12-19,func_800E89B4__10CheatCodesl,setUnlockAll__10CheatCodesl,sets unlockAll; no caller
+2026-12-19,DirectionPad_OnKeyRepeat,onKeyRepeat__12DirectionPadlP11InputDevice,a free function with a DirectionPad* first argument: a method
+2026-12-19,DirectionPad_Tick,tick__12DirectionPadlP11InputDevice,a free function with a DirectionPad* first argument: a method
+2026-12-19,GolModelBase_ComputePlanes,computePlanes__12GolModelBase,a free function with a GolModelBase* first argument: a method
+2026-12-19,GolModelBase_MirrorY,mirrorY__12GolModelBase,a free function with a GolModelBase* first argument: a method
+2026-12-19,GolModelBase_AllocFacesAndCommands,allocFacesAndCommands__12GolModelBaselUl,a free function with a GolModelBase* first argument: a method
+2026-12-19,GolSurface_PackColor,packColor__10GolSurfacePCUc,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetPaletteMask,getPaletteMask__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetIntensityMask,getIntensityMask__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetAlphaMask,getAlphaMask__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetBlueMask,getBlueMask__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetGreenMask,getGreenMask__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetRedMask,getRedMask__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetPaletteShift,getPaletteShift__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetIntensityShift,getIntensityShift__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetAlphaShift,getAlphaShift__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetBlueShift,getBlueShift__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetGreenShift,getGreenShift__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetRedShift,getRedShift__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetPaletteBits,getPaletteBits__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetIntensityBits,getIntensityBits__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetAlphaBits,getAlphaBits__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetBlueBits,getBlueBits__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetGreenBits,getGreenBits__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetRedBits,getRedBits__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_HasIntensity,hasIntensity__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_HasAlpha,hasAlpha__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_IsPaletted,isPaletted__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_IsBackLocked,isBackLocked__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_IsLocked,isLocked__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_IsAllocated,isAllocated__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_CopyFormat,copyFormat__10GolSurfaceP10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetBitDepth,getBitDepth__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetHeight,getHeight__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetNumRows,getNumRows__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetWidth,getWidth__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,GolSurface_GetNumColumns,getNumColumns__10GolSurface,a free function with a GolSurface* first argument: a method
+2026-12-19,MusAudioDriver_Clear,clear__14MusAudioDriver,a free function with a MusAudioDriver* first argument: a method
+2026-12-19,MusAudioDriver_IsPaused,isPaused__14MusAudioDriver,a free function with a MusAudioDriver* first argument: a method
+2026-12-19,MusAudioDriver_GetChannelCount,getChannelCount__14MusAudioDriver,a free function with a MusAudioDriver* first argument: a method
+2026-12-19,MusAudioDriver_SetScheduler,setScheduler__14MusAudioDriverPv,a free function with a MusAudioDriver* first argument: a method
+2026-12-19,MusicPlayer_ClearTempoFlag,clearTempoFlag__11MusicPlayerl,a free function with a MusicPlayer* first argument: a method
+2026-12-19,MusicPlayer_SetTempoFlag,setTempoFlag__11MusicPlayerl,a free function with a MusicPlayer* first argument: a method
+2026-12-19,RomFile_GetRomAddress,getRomAddress__7RomFile,a free function with a RomFile* first argument: a method
+2026-12-19,BoundingVolume_MirrorY,mirrorY__17GolBoundingVolume,a free function with a GolBoundingVolume* first argument: a method
+2026-12-19,RouteMap_Init,init__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,RouteMap_Release,release__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,TextRenderer_Init,init__12TextRendererll,a free function with a TextRenderer* first argument: a method
+2026-12-19,TextRenderer_Release,release__12TextRenderer,a free function with a TextRenderer* first argument: a method
+2026-12-19,updateNearest,updateNearest__8RouteMapP5Vec3f,a free function with a RouteMap* first argument: a method
+2026-12-19,drawArrow,drawArrow__8RouteMapP15GolRenderDevice,a free function with a RouteMap* first argument: a method
+2026-12-19,drawMarkers,drawMarkers__8RouteMapl,a free function with a RouteMap* first argument: a method
+2026-12-19,drawMarkerText,drawMarkerText__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,drawMiniMap,drawMiniMap__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,drawHouses,drawHouses__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,drawPlayerIcon,drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera,a free function with a RouteMap* first argument: a method
+2026-12-19,readScb,readScb__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,updateMarkerKeys,updateMarkerKeys__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,checkNearHouse,checkNearHouse__8RouteMapl,a free function with a RouteMap* first argument: a method
+2026-12-19,findHersHouse,findHersHouse__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,readScbFloats,readScbFloats__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,drawPointer,drawPointer__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,setScreenCamera,setScreenCamera__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,drawMapModel,drawMapModel__8RouteMap,a free function with a RouteMap* first argument: a method

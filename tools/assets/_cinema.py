@@ -394,7 +394,7 @@ ELEMENT_FIELDS = {
            0x3A: ("follow_object", "flag"), 0x3B: ("joint", "i"), **_SOUND, **_ATTACH},
     0x3C: {0x3D: (("emb_set", "emitter"), ("i", "s")), 0x39: ("position", "3f"),
            0x3E: ("orientation", "6f"), 0x3A: ("follow_object", "flag"), 0x3B: ("joint", "i"), **_ATTACH},
-    0x2B: {0x2C: ("constants", "3i"), 0x2D: ("start", "3i"), 0x2E: ("rate", "3f"), **_ATTACH},
+    0x2B: {0x2C: ("shift", "3i"), 0x2D: ("start", "3i"), 0x2E: ("rate", "3f"), **_ATTACH},
     0x60: {0x61: ("duration_ms", "i"), 0x62: ("direction", "direction"), 0x65: ("material", "s"),
            0x66: ("color", "3i"), **_ATTACH},
     0x3F: {0x40: (("string_table", "string_entry"), ("i", "i")), 0x41: ("text", "s"), 0x42: ("font", "s"),

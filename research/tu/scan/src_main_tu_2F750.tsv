@@ -4,9 +4,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002F21C	buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase	788	0	0	order	-	0	0		no
 8002F530	buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase	824	1	1	order	-	0	0		ro-no
 8002F868	buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff	1100	0	0	order	-	2	0		no
-8002FCB4	buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode	712	0	0	order	-	0	0		no
+8002FCB4	buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP12BspTree_Leaf	712	0	0	order	-	0	0		no
 8002FF7C	drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase	336	0	0	order	-	0	0		no
-800300CC	computeMaxDlSize__8N64ModelP17N64Model_NodeList	248	0	0	order	-	0	0		no
+800300CC	computeMaxDlSize__8N64ModelP7BspTree	248	0	0	order	-	0	0		no
 800301C4	computeDlSize__8N64ModellUl	188	0	0	order	-	0	0		no
 80030280	readLitVertices__8N64ModelP13GolFileParser	180	1	1	order	-	2	0		ro-no
 80030334	readColorVertices__8N64ModelP13GolFileParser	180	0	0	shared D_80002C40	-	2	0		no

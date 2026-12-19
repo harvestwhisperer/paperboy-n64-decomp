@@ -30,8 +30,8 @@ void Movie::clear() {
     cameras = NULL;
     modelCount = 0;
     models = NULL;
-    unk14 = 0;
-    unk18 = NULL;
+    placementCount = 0;
+    placements = NULL;
     ambientCount = 0;
     ambients = NULL;
     lightCount = 0;
@@ -110,7 +110,7 @@ void Movie::read(GolMovieSet* set, GolFileParser* p) {
             }
         }
     }
-    eventCount = cameraCount + modelCount + unk14 + ambientCount + lightCount;
+    eventCount = cameraCount + modelCount + placementCount + ambientCount + lightCount;
     Heap_PushId(gMovieHeapId);
     byStart = new MovieEvent*[eventCount];
     Heap_PopId();
@@ -134,9 +134,9 @@ void Movie::read(GolMovieSet* set, GolFileParser* p) {
         byEnd[n] = &models[i];
         n++;
     }
-    for (i = 0; i < unk14; i++) {
-        byStart[n] = &unk18[i];
-        byEnd[n] = &unk18[i];
+    for (i = 0; i < placementCount; i++) {
+        byStart[n] = &placements[i];
+        byEnd[n] = &placements[i];
         n++;
     }
     for (i = 0; i < ambientCount; i++) {
@@ -167,8 +167,8 @@ void Movie::release() {
     if (models != NULL) {
         delete[] models;
     }
-    if (unk18 != NULL) {
-        delete[] unk18;
+    if (placements != NULL) {
+        delete[] placements;
     }
     if (ambients != NULL) {
         delete[] ambients;
@@ -214,15 +214,15 @@ void Movie::readModels(GolFileParser* p) {
 void Movie::readPlacements(GolFileParser* p) {
     u32 i;
 
-    unk14 = p->beginArray();
+    placementCount = p->beginArray();
     Heap_PushId(gMovieHeapId);
-    unk18 = new MoviePlacementEvent[unk14];
+    placements = new MoviePlacementEvent[placementCount];
     Heap_PopId();
-    if (unk18 == NULL) {
+    if (placements == NULL) {
         __assert("", 0, 0, 0);
     }
-    for (i = 0; i < unk14; i++) {
-        unk18[i].read(p);
+    for (i = 0; i < placementCount; i++) {
+        placements[i].read(p);
     }
     p->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -370,7 +370,7 @@ void Movie::draw(GolRenderDevice* dev, u32 camera) {
             dev->setAmbientLight((ColorRGBA*)ambient);
         }
         for (i = 0; i < activeLightCount; i++) {
-            dev->addLight((DirectionalLight*)activeLights[i]);
+            dev->addLight(activeLights[i]);
         }
     }
     e = running;
@@ -517,7 +517,7 @@ void Movie::removeAmbient(PackedColor* color) {
 }
 
 // Adds a light (dropping the oldest of three).
-void Movie::addLight(Unk_801476D4* light) {
+void Movie::addLight(DirectionalLight* light) {
     u32 i;
 
     for (i = 0; i < activeLightCount; i++) {
@@ -532,7 +532,7 @@ void Movie::addLight(Unk_801476D4* light) {
 }
 
 // Removes a light.
-void Movie::removeLight(Unk_801476D4* light) {
+void Movie::removeLight(DirectionalLight* light) {
     if (activeLightCount != 0) {
         u32 i;
         for (i = 0; i < activeLightCount; i++) {

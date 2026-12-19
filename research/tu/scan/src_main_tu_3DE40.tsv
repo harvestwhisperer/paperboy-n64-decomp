@@ -13,10 +13,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003DA38	createSoundBank__14MusAudioDriver	128	0	0	shared D_80003D9C	-	1	0		no
 8003DAB8	destroyMusicBank__14MusAudioDriverP12MusMusicBank	156	0	0	shared D_80003D9C	-	0	0		no
 8003DB54	createMusicBank__14MusAudioDriver	128	0	0	shared D_80003D9C	-	1	0		no
-8003DBD4	MusAudioDriver_Clear	76	0	0	shared D_80003DB0	-	0	0		no
+8003DBD4	clear__14MusAudioDriver	76	0	0	shared D_80003DB0	-	0	0		no
 8003DC20	_._14MusAudioDriver	72	1	1	shared D_80003DB0	-	1	0		ro-no
 8003DC68	__14MusAudioDriver	60	0	0	shared D_80003DB0	-	1	0		no
 8003DCA4	func_8003DCA4	28	0	0	shared D_80003DB0	-	1	0		no
-8003DCC0	MusAudioDriver_IsPaused	12	1	1	-	-	0	0		open
-8003DCCC	MusAudioDriver_GetChannelCount	12	0	0	-	-	0	0		no
-8003DCD8	MusAudioDriver_SetScheduler		0	0	-	-	0	0		no
+8003DCC0	isPaused__14MusAudioDriver	12	1	1	-	-	0	0		open
+8003DCCC	getChannelCount__14MusAudioDriver	12	0	0	-	-	0	0		no
+8003DCD8	setScheduler__14MusAudioDriverPv		0	0	-	-	0	0		no

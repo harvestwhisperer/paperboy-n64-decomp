@@ -7,7 +7,7 @@ struct ObjectDesc;
 class GameObject;
 
 // The object descriptions of the game (the `.OCB` files, read by Ocb_Read in ocb_reader),
-// by name; its one instance is gObjectDescDb (GameSession::unk3C). object_desc_db.
+// by name; its one instance is gObjectDescDb (GameSession::objectDescs). object_desc_db.
 class ObjectDescDb {
   public:
     /* 0x0 */ u32 count;
@@ -25,7 +25,7 @@ class ObjectDescDb {
     ObjectDesc* getNth(s32 n);
     ObjectDesc* getAt(s32 i);
     ObjectDesc* find(const char* name);
-    ObjectDesc* findByClass(s32 unk64);
+    ObjectDesc* findByClass(s32 objectClass);
     void removeAll();
     void load(const char* name, s32 arg);
     void loadFromDir(const char* dir, const char* name, s32 arg);

@@ -7,7 +7,7 @@
   a vertex array (`GdbVertexArray`) and a material table. `vfunc2` loads it from a text or
   binary (`.bvb`) file; `rayTest__17GolBoundingVolumeP5Vec3fT1P11GolTriangleT1PlPf` ray-tests a segment with an explicit stack,
   `resolveHit__17GolBoundingVolume` resolves the hit face and plane, `containsPoint__17GolBoundingVolumeP5Vec3f` tests a point,
-  `computeDepth__17GolBoundingVolume` measures the tree depth for the stack, `BoundingVolume_MirrorY` mirrors it in y.
+  `computeDepth__17GolBoundingVolume` measures the tree depth for the stack, `mirrorY__17GolBoundingVolume` mirrors it in y.
 - Strings: `""` (the assert message after a failed `new`), `".bvb"`.
 - Data owned: `.rodata` the two strings, the compiler's local copy of `_vt.18GolTrackTextParser`
   (`D_800BCCC0`, static), `_vt.17GolBoundingVolume`, the literal `1/2^30`, then junk
@@ -33,7 +33,7 @@
 | `readNodes__17GolBoundingVolumeP13GolFileParser`, `readNodesFixed__17GolBoundingVolumeP13GolFileParser` | read the nodes (float / fixed-point normals) | `vfunc2` | matching | |
 | `rayTest__17GolBoundingVolumeP5Vec3fT1P11GolTriangleT1PlPf` | segment ray test | `GolBoundedEntity::rayTest__16GolBoundedEntityP5Vec3fT1P11GolTriangleT1Pl` | matching | |
 | `computeDepth__17GolBoundingVolume` | tree depth | `vfunc2` | matching | |
-| `BoundingVolume_MirrorY` | mirrors nodes, vertices and winding in y | | matching | |
+| `mirrorY__17GolBoundingVolume` | mirrors nodes, vertices and winding in y | | matching | |
 | `BoundingVolume_SetHeapId` | sets the allocation heap | | matching | |
 | `dot__7BspNodeP5Vec3f`…`setNormal__7BspNodeP5Vec3f` | `BspNode::dot`/`getNormal`/`setNormalFromInt`/`setNormal` (static copies) | | matching | |
 | `containsPoint__17GolBoundingVolumeP5Vec3f` | point inside test | | matching | |

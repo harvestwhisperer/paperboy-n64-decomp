@@ -4,10 +4,9 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// menu_name_entry's menu item (vtable D_8012A510, constructor func_80136F20, destructor func_80136EFC;
-// 0x1A4 bytes, the UI hub's kind 3, made by makeNameEntry): the name-entry screen's text field
+// menu_name_entry's menu item (0x1A4 bytes, the UI hub's kind 3, made by makeNameEntry): the name-entry screen's text field
 // and its keys. A key (one with a link 8, the field) adds its caption to the field when pressed
-// (vfunc62): "\x27" deletes a letter, "\x26" adds a space, " END" ends the entry
+// (select): "\x27" deletes a letter, "\x26" adds a space, " END" ends the entry
 // (finishEntry); a caption "\xNN" is drawn as the character of decimal code NN. The field
 // draws `name`.
 class MenuNameEntry : public UiElement {
@@ -35,14 +34,14 @@ class MenuNameEntry : public UiElement {
     void releaseDown();
     s32 pressUp();
     void releaseUp();
-    void vfunc71() asm("func_801370D0");
-    void vfunc72() asm("func_801370C8");
-    void vfunc73() asm("func_801370C0");
-    void vfunc74() asm("func_801370B8");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void finishEntry();                    // ends the entry
     void decLength();                    // one letter less
-    void func_80136D84(const char* text) asm("func_80136D84");    // sets name2
+    void setName2(const char* text);    // sets name2
     void setName(const char* text);    // sets name
     void deleteLetter();                    // deletes the last letter
     void appendText(const char* text);    // appends (up to 10 letters)

@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EB4E0	growItems__11ObjectTable	156					0	0		start
-800EB57C	func_800EB57C	116	0	0	-	-	0	0		no
-800EB5F0	func_800EB5F0	116	1	1	-	-	0	0		open
+800EB57C	prevAnimAll__11ObjectTable	116	0	0	-	-	0	0		no
+800EB5F0	nextAnimAll__11ObjectTable	116	1	1	-	-	0	0		open
 800EB664	_._11ObjectTable	36	0	0	-	-	1	0		no
 800EB688	__11ObjectTable	68	0	0	shared _vt.11ObjectTable	-	1	0		no
 800EB6CC	getItem__11ObjectTableUl	24	0	0	shared _vt.11ObjectTable	-	0	0		no

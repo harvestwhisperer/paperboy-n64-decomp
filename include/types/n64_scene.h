@@ -20,17 +20,17 @@ class N64Camera;
 struct N64Billboard;
 
 // The game's scene: the resources each kind of name refers to (.tdf texture sets, .mdf
-// material sets, .adf animation sets, .gdf models, .sdf/.bdf/.maf ...), built by vfunc3/vfunc4.
+// material sets, .adf animation sets, .gdf models, .sdf/.bdf/.maf ...), built by allocResources/loadResources.
 struct N64Scene : World {
     /* 0x0F0 */ N64TextureSet* textures;
     /* 0x0F4 */ N64MaterialSet* materialSets;
     /* 0x0F8 */ GolAnimationTable* animSets;
     /* 0x0FC */ N64Model* models;
     /* 0x100 */ GolModelMaterialTable* materialTables;
-    /* 0x104 */ N64Skeleton* unk104;
-    /* 0x108 */ BspTree* unk108;
+    /* 0x104 */ N64Skeleton* skeletons;
+    /* 0x108 */ BspTree* bspTrees;
     /* 0x10C */ N64Billboard* billboards;
-    /* 0x110 */ MaterialAnim* unk110;
+    /* 0x110 */ MaterialAnim* mafs;
     /* 0x114 */ N64Camera* cameras;
 
     N64Scene();

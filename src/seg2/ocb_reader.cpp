@@ -5,6 +5,7 @@
 #include "src/main/name_utils.h"
 #include "src/seg2/player.h"
 #include "src/seg2/ocb_reader.h"
+#include "ids/objects.h"
 #include "ids/tokens/ocb.h"
 
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
@@ -59,26 +60,26 @@ void Ocb_Read(const char* name, s32 flags) {
                     break;
                 case OCB_Kind:
                     switch (token = parser.nextToken()) {
-                        case OCB_Kind1:
-                            desc->kind = 1;
+                        case OCB_Animal:
+                            desc->kind = OBJKIND_ANIMAL;
                             break;
-                        case OCB_Kind2:
-                            desc->kind = 2;
+                        case OCB_Person:
+                            desc->kind = OBJKIND_PERSON;
                             break;
-                        case OCB_Kind4:
-                            desc->kind = 4;
+                        case OCB_Prop:
+                            desc->kind = OBJKIND_PROP;
                             break;
-                        case OCB_Kind8:
-                            desc->kind = 8;
+                        case OCB_Vehicle:
+                            desc->kind = OBJKIND_VEHICLE;
                             break;
-                        case OCB_Kind5:
-                            desc->kind = 5;
+                        case OCB_Structure:
+                            desc->kind = OBJKIND_STRUCTURE;
                             break;
-                        case OCB_Kind3:
-                            desc->kind = 3;
+                        case OCB_UiKind:
+                            desc->kind = OBJKIND_UI;
                             break;
                         case OCB_Pulsing:
-                            desc->kind = 9;
+                            desc->kind = OBJKIND_SKY;
                             break;
                         default:
                             parser.parseError(0);
@@ -142,51 +143,51 @@ void Ocb_Read(const char* name, s32 flags) {
                     break;
                 case OCB_Class:
                     switch (parser.nextToken()) {
-                        case OCB_Collide: desc->objectClass = 0x14; break;
-                        case OCB_Backdrop: desc->objectClass = 9; break;
-                        case OCB_Scripted: desc->objectClass = 0x12; break;
-                        case OCB_Class13: desc->objectClass = 0xD; break;
-                        case OCB_Class15: desc->objectClass = 0xF; break;
-                        case OCB_Pulsing: desc->objectClass = 4; break;
-                        case OCB_Newspaper: desc->objectClass = 0xE; break;
+                        case OCB_Collide: desc->objectClass = OBJCLASS_COLLIDE; break;
+                        case OCB_Backdrop: desc->objectClass = OBJCLASS_BACKDROP; break;
+                        case OCB_Scripted: desc->objectClass = OBJCLASS_SCRIPTED; break;
+                        case OCB_VehicleObject: desc->objectClass = OBJCLASS_VEHICLE; break;
+                        case OCB_CharacterObject: desc->objectClass = OBJCLASS_CHARACTER; break;
+                        case OCB_Pulsing: desc->objectClass = OBJCLASS_PULSING; break;
+                        case OCB_Newspaper: desc->objectClass = OBJCLASS_NEWSPAPER; break;
                         case OCB_Class16: desc->objectClass = 0x10; break;
-                        case OCB_Player: desc->objectClass = 0xB; break;
-                        case OCB_Collectable: desc->objectClass = 0xC; break;
+                        case OCB_Player: desc->objectClass = OBJCLASS_PLAYER; break;
+                        case OCB_Collectable: desc->objectClass = OBJCLASS_COLLECTABLE; break;
                         case OCB_Class1: desc->objectClass = 1; break;
-                        case OCB_Bright: desc->objectClass = 0xA; break;
-                        case OCB_Class6: desc->objectClass = 6; break;
-                        case OCB_CommandItem: desc->objectClass = 2; break;
-                        case OCB_NameEntry: desc->objectClass = 3; break;
-                        case OCB_ModelItem: desc->objectClass = 0x11; break;
-                        case OCB_Slider: desc->objectClass = 0x15; break;
-                        case OCB_SoundSlider: desc->objectClass = 5; break;
-                        case OCB_OptionItem: desc->objectClass = 0x16; break;
-                        case OCB_CaptionList: desc->objectClass = 8; break;
-                        case OCB_CameraDriver: desc->objectClass = 0x17; break;
-                        case OCB_ChaseCamera: desc->objectClass = 0x18; break;
-                        case OCB_LevelSignItem: desc->objectClass = 7; break;
-                        case OCB_LevelIntro: desc->objectClass = 0x19; break;
+                        case OCB_Bright: desc->objectClass = OBJCLASS_BRIGHT; break;
+                        case OCB_HouseObject: desc->objectClass = OBJCLASS_HOUSE; break;
+                        case OCB_CommandItem: desc->objectClass = OBJCLASS_UI_COMMAND; break;
+                        case OCB_NameEntry: desc->objectClass = OBJCLASS_UI_NAME_ENTRY; break;
+                        case OCB_ModelItem: desc->objectClass = OBJCLASS_UI_MODEL; break;
+                        case OCB_Slider: desc->objectClass = OBJCLASS_UI_SLIDER; break;
+                        case OCB_SoundSlider: desc->objectClass = OBJCLASS_UI_SOUND_SLIDER; break;
+                        case OCB_OptionItem: desc->objectClass = OBJCLASS_UI_OPTION; break;
+                        case OCB_CaptionList: desc->objectClass = OBJCLASS_UI_CAPTION_LIST; break;
+                        case OCB_CameraDriver: desc->objectClass = OBJCLASS_CAMERA_DRIVER; break;
+                        case OCB_ChaseCamera: desc->objectClass = OBJCLASS_CHASE_CAMERA; break;
+                        case OCB_LevelSignItem: desc->objectClass = OBJCLASS_UI_LEVEL_SIGN; break;
+                        case OCB_LevelIntro: desc->objectClass = OBJCLASS_UI_LEVEL_INTRO; break;
                         case OCB_Class26: desc->objectClass = 0x1A; break;
-                        case OCB_Results: desc->objectClass = 0x1B; break;
-                        case OCB_CaptionItem: desc->objectClass = 0x1C; break;
-                        case OCB_TitleFlight: desc->objectClass = 0x1D; break;
-                        case OCB_ScrollLines: desc->objectClass = 0x1E; break;
-                        case OCB_Class31: desc->objectClass = 0x1F; break;
-                        case OCB_PakMenu: desc->objectClass = 0x20; break;
+                        case OCB_Results: desc->objectClass = OBJCLASS_UI_RESULTS; break;
+                        case OCB_CaptionItem: desc->objectClass = OBJCLASS_UI_CAPTION; break;
+                        case OCB_TitleFlight: desc->objectClass = OBJCLASS_UI_TITLE_FLIGHT; break;
+                        case OCB_ScrollLines: desc->objectClass = OBJCLASS_UI_SCROLL_LINES; break;
+                        case OCB_BackgroundItem: desc->objectClass = OBJCLASS_UI_BACKGROUND; break;
+                        case OCB_PakMenu: desc->objectClass = OBJCLASS_UI_PAK_MENU; break;
                         default:
                             parser.parseError(0);
                             break;
                     }
                     break;
-                case OCB_Unk7A:
-                    desc->unk20 = 1;
+                case OCB_OwnModel:
+                    desc->ownModel = 1;
                     break;
                 case OCB_AllResources:
                     desc->flags &= ~0x4000;
                     break;
-                case OCB_Unk4D:
+                case OCB_Fixed:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->unk80 = 0;
+                        desc->movable = 0;
                     }
                     break;
                 case OCB_Unk38:
@@ -195,14 +196,14 @@ void Ocb_Read(const char* name, s32 flags) {
                 case OCB_Unk4E:
                     parser.nextToken();
                     break;
-                case OCB_Unk55:
-                    desc->unk70 = parser.readInt();
+                case OCB_Mass:
+                    desc->mass = parser.readInt();
                     break;
-                case OCB_Unk6D:
-                    desc->unk78 = parser.readInt();
+                case OCB_SlamSpeed:
+                    desc->slamSpeed = parser.readInt();
                     break;
-                case OCB_Unk2F:
-                    desc->unk74 = parser.readInt();
+                case OCB_BumpSpeed:
+                    desc->bumpSpeed = parser.readInt();
                     break;
                 case OCB_PassThrough:
                     if (parser.nextToken() == OCB_Yes) {
@@ -222,9 +223,9 @@ void Ocb_Read(const char* name, s32 flags) {
                         desc->flags |= 0x8000;
                     }
                     break;
-                case OCB_Unk28:
+                case OCB_AlwaysActive:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->unk88 = 1;
+                        desc->alwaysActive = 1;
                     }
                     break;
                 case OCB_Upright:
@@ -239,12 +240,12 @@ void Ocb_Read(const char* name, s32 flags) {
                         desc->flags |= 1;
                     }
                     break;
-                case OCB_Unk61:
+                case OCB_FacePath:
                     token = parser.nextToken();
                     if (token == OCB_Yes) {
-                        desc->unk8C = 1;
+                        desc->facePath = 1;
                     } else if (token == OCB_No) {
-                        desc->unk8C = 0;
+                        desc->facePath = 0;
                     }
                     break;
                 case OCB_Points:

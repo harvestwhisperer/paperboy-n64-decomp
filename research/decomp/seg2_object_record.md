@@ -22,7 +22,7 @@ The sections below are older; their statuses no longer hold (everything matches)
     game object (`GameObject`, game_object) is made from (`GameObject::initFromRecord__10GameObjectP12ObjectRecord`):
     description and variant, place (pos/dir/up), flags, item/sphere/data-block/value arrays and a
     properties block of a type-dependent size (`makeProps__12ObjectRecordl`, types 1-7,
-    `include/types/unk_800F1B78_props.h`). Once its object exists (`instanced`), the arrays,
+    `include/types/object_record_props.h`). Once its object exists (`instanced`), the arrays,
     counts and place are the object's (`getValues__12ObjectRecord`.., `setPos__12ObjectRecordP5Vec3f`.., `getValueCount__12ObjectRecord`..).
   - `GroupDef` (0x14): a named data block (name, size, bytes, group number).
   - `ObjectGroup` (0x10): a group of game objects: objects named one by one plus every
@@ -38,7 +38,7 @@ The sections below are older; their statuses no longer hold (everything matches)
 - Strings: "NULL" (an unset name in a properties block).
 - Data owned: `.rodata` "NULL", the properties-type jump table, 1.0; the linker's junk after it
   is `pad/seg2_800B8698`.
-- Types: `object_record.h`, `unk_800F1B78_props.h`, `group_def.h`, `object_group.h`,
+- Types: `object_record.h`, `object_record_props.h`, `group_def.h`, `object_group.h`,
   `object_group_iter.h` (all new). The group's and the iterator's constructors and destructors are
   in-class (the ROM inlines them where groups are made, freed and walked); their out-of-line
   copies `__11ObjectGroup`/`_._11ObjectGroup`/`__15ObjectGroupIter`/`_._15ObjectGroupIter` stay asm (the ROM
@@ -61,7 +61,7 @@ The sections below are older; their statuses no longer hold (everything matches)
 | `_._11ObjectGroup`, `__11ObjectGroup` | group destructor/constructor (in-class) | NON_MATCHING tier 2 (see below) |
 | `freeArrays__12ObjectRecord` | record: frees its arrays and properties | matching |
 | `makeProps__12ObjectRecordl` | record: new properties block of a type | NON_MATCHING tier 3 |
-| `getValues__12ObjectRecord`..`func_800F1B40` | record accessors | matching |
+| `getValues__12ObjectRecord`..`isCommandItem__12ObjectRecord` | record accessors | matching |
 | `_._12ObjectRecord` | record destructor | NON_MATCHING tier 1 (needs `_._12ObjectRecord`) |
 | `__12ObjectRecord` | record constructor | matching (label) |
 

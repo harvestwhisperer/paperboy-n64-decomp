@@ -3,7 +3,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80122BAC	update__14GolEntityGroupl	316	0	0	shared _vt.14GolEntityGroup	-	2	0		no
 80122CE8	EntityGroup_SetHeapId	12	0	0	shared _vt.14GolEntityGroup	-	0	1		no
 80122CF4	restoreColors__14GolEntityGroup	108	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
-80122D60	adjustColors__14GolEntityGroupPv	124	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
+80122D60	adjustColors__14GolEntityGroupP17VertexColorAdjust	124	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
 80122DDC	getRotation__14GolEntityGroupP5Mat3f	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no
 80122E10	setRotation__14GolEntityGroupP5Mat3f	124	1	1	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		ro-no
 80122E8C	getAxes__14GolEntityGroupP5Vec3fT1	52	0	0	shared _vt.14GolEntityGroup	shared gEntityGroupHeapId	1	0		no

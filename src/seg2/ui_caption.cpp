@@ -43,16 +43,16 @@ s32 UiCaption::pressUp() {
 void UiCaption::releaseUp() {
 }
 
-void UiCaption::vfunc71() {
+void UiCaption::pressCLeft() {
 }
 
-void UiCaption::vfunc72() {
+void UiCaption::pressCUp() {
 }
 
-void UiCaption::vfunc73() {
+void UiCaption::pressCDown() {
 }
 
-void UiCaption::vfunc74() {
+void UiCaption::pressCRight() {
 }
 
 void UiCaption::setElapsed(s32 elapsed) {
@@ -182,12 +182,12 @@ s32 UiCaption::render() {
             text->scale = style->scale / 100.0f;
         }
         if (shown && desc->blinks && delay <= 0.0f) {
-            text->unk14 = colour;
-            text->unkC = 1;
+            text->color = colour;
+            text->align = 1;
             text->drawFormatted(desc->caption, this, pos, 0.0f, 1.0f, 1);
         } else if (shown && desc->scrolls) {
-            text->unk14 = colour;
-            text->unkC = 0;
+            text->color = colour;
+            text->align = 0;
             text->drawClipped(desc->caption, this, pos, 0.0f, bottomOf(desc), topOf(desc));
         } else {
             s32 still = FALSE;
@@ -195,12 +195,12 @@ s32 UiCaption::render() {
                 still = !desc->blinks;
             }
             if (still) {
-                text->unk14 = colour;
-                text->unkC = 1;
+                text->color = colour;
+                text->align = 1;
                 text->drawFormatted(desc->caption, this, 0.0f, 0.0f, 1.2f, 1);
             }
         }
-        text->unkC = 1;
+        text->align = 1;
     }
     return 0;
 }

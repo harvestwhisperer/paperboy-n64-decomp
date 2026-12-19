@@ -29,7 +29,7 @@ void SessionRunner::run() {
     session->run();
 }
 
-// Ends the state: the session's vfunc17 (destroy its subsystems), then deletes it.
+// Ends the state: the session's destroy, then deletes it.
 void SessionRunner::end() {
     GolStream::setCurrentDir(NULL);
     session->destroy();

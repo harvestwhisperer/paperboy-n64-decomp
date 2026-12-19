@@ -34,7 +34,7 @@ static inline void getLevelName(LevelInfo* level, char* out) {
 
 // Names the screen the front end opens next.
 static inline void setScreen(GameSubContext* sub, const char* name) {
-    strcpy(sub->unk110, name);
+    strcpy(sub->levelSignName, name);
 }
 
 static inline TrackObjManager* trackObjs() {
@@ -56,10 +56,10 @@ s32 LevelState::isInGame() {
 LevelState::LevelState() {
     ui = NULL;
     ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
+    commands = NULL;
+    text = NULL;
     names = NULL;
-    unk24 = NULL;
+    tutorial = NULL;
     prepareSeg3();
 }
 
@@ -78,32 +78,32 @@ void LevelState::enter() {
     ui->setup();
     GameContext* game = gGameContextPtr;
     LevelTable* table = gLevelTable;
-    GameSubContext* sub = &game->unk54;
+    GameSubContext* sub = &game->subContext;
     LevelInfo* level = table->levels[sub->levelIndex];
     getLevelName(level, levelName);
     Name8_ToString(name, levelName);
-    strcpy(game->unk54.unk17C, name);
+    strcpy(game->subContext.levelName, name);
     gInputRouter->setDeadZone(1.0f);
-    unk18 = new UiCommandRegistry;
-    unk18->clearFlag();
+    commands = new UiCommandRegistry;
+    commands->clearCommandCount();
     ldb = new UiLevelDb;
-    if (gGameContextPtr->unk10) {
+    if (gGameContextPtr->binaryFiles) {
         ldb->load("UI", "MT.LDB");
     } else {
         ldb->load("UI", "MT.LDF");
     }
     char dbName[8];
     Name8_Copy(dbName, "MT");
-    Name8_ToBaseName(ldb->unk6C, dbName);
+    Name8_ToBaseName(ldb->dbName, dbName);
     ui->useLevelActions();
     ui->startObjects();
-    unk1C = new TextRenderer;
-    TextRenderer_Init(unk1C, 0, 1);
+    text = new TextRenderer;
+    text->init(0, 1);
     ui->setTimeValue(0);
-    gHeadlineDb->unk84 = 0;
-    if (sub->unk12C != 0) {
+    gHeadlineDb->queuedEvent = 0;
+    if (sub->resetLevelSign != 0) {
         setScreen(sub, "LV1");
-        sub->unk12C = 0;
+        sub->resetLevelSign = 0;
     }
     RouteMap* map = gRouteMap;
     s32 kind = level->kind;
@@ -113,24 +113,24 @@ void LevelState::enter() {
     } else if (index == 0x18) {
         map->placeHersHouse(kind);
     }
-    ui->unk74 = 1;
+    ui->introRunning = 1;
     gRouteMap->loadLevelMap();
-    if (sub->unk168 == 0 && sub->unk164 == 0 && index == 0) {
-        unk24 = new Tutorial;
-        unk24->start(0);
+    if (sub->playingDemo == 0 && sub->recordingDemo == 0 && index == 0) {
+        tutorial = new Tutorial;
+        tutorial->start(0);
     }
-    sub->unk5DC = (u32)level;
+    sub->levelInfo = level;
     gObjectNameTable->find("BG")->setVertexColors(&level->bgColor1, 4);
     trackObjs()->setClearColor(*(ColorRGBA*)&level->bgColor1);
     table->beginRoundSummary();
-    sub->unk5F0 = 0;
+    sub->levelAbandoned = 0;
     gGameSession->unk88 = 1;
 }
 
 void LevelState::update(s32 dt) {
     GameState::update(dt);
-    if (unk24 != NULL) {
-        unk24->update(dt);
+    if (tutorial != NULL) {
+        tutorial->update(dt);
     }
 }
 
@@ -139,24 +139,24 @@ void LevelState::draw() {
 
 void LevelState::exit() {
     gInputRouter->setDeadZone(1.0f);
-    if (gGameSubContext->unk5F0 == 0) {
+    if (gGameSubContext->levelAbandoned == 0) {
         LevelTable* table = gLevelTable;
         table->storeResults();
-        table->enterHighScore(table->unk68 + table->getExtraScore());
+        table->enterHighScore(table->score + table->getExtraScore());
         table->storeGoalMet();
         table->endRoundSummary();
     }
-    if (unk24 != NULL) {
-        unk24->release();
-        delete unk24;
+    if (tutorial != NULL) {
+        tutorial->release();
+        delete tutorial;
     }
     ldb->clear();
     delete ldb;
-    delete unk18;
+    delete commands;
     ui->destroyElements();
     delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
+    text->release();
+    delete text;
     delete names;
     GameState::exit();
 }

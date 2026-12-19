@@ -9,7 +9,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D6E4C	getActionName__11PlayerInputUs	68	0	0	shared _vt.11PlayerInput	order	0	1		no
 800D6E90	getSlotGlyph__11PlayerInputUs	28	1	1	shared _vt.11PlayerInput	order	0	1		ro-no
 800D6EAC	updateAnalog__11PlayerInputl	152	0	0	shared _vt.11PlayerInput	-	1	0		no
-800D6F44	func_800D6F44	8	0	0	shared _vt.11PlayerInput	-	1	0		no
+800D6F44	release__11PlayerInput	8	0	0	shared _vt.11PlayerInput	-	1	0		no
 800D6F4C	clearState__11PlayerInput	80	0	0	shared _vt.11PlayerInput	-	1	0		no
 800D6F9C	reset__11PlayerInput	148	0	0	shared _vt.11PlayerInput	-	1	0		no
 800D7030	replayChanges__11PlayerInputUl	224	1	1	-	-	0	0		open

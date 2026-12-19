@@ -60,19 +60,19 @@ UiLevelDb* UiLevelDb::getInstance() {
 }
 
 void* UiLevelDb::getWorld() {
-    return unk48;
+    return uiManager;
 }
 
 void UiLevelDb::setName(const char* name) {
-    Name8_ToBaseName(unk6C, name);
+    Name8_ToBaseName(dbName, name);
 }
 
 void UiLevelDb::getName(char* out) {
-    Name8_ToBaseName(out, unk6C);
+    Name8_ToBaseName(out, dbName);
 }
 
 UiLevelDb::UiLevelDb() {
-    unk48 = NULL;
+    uiManager = NULL;
     gUiLevelDb = this;
 }
 
@@ -89,9 +89,9 @@ void UiLevelDb::load(const char* dir, const char* path) {
     DirectoryStack* cwd = UiLevelDb_cwd();
     GameState* game;
     cwd->push(dir);
-    strcpy(name, dir);
-    unk0 = gObjectDescDb;
-    unk48 = gUiManager;
+    strcpy(dirName, dir);
+    objectDescs = gObjectDescDb;
+    uiManager = gUiManager;
     game = gGameState;
     Ldb_Read(path, this, game->isInGame(), 0);
     if (game->isInGame()) {
@@ -102,9 +102,9 @@ void UiLevelDb::load(const char* dir, const char* path) {
 
 void UiLevelDb::clear() {
     LevelDb::clearStrings();
-    unk48 = NULL;
+    uiManager = NULL;
 }
 
 void* UiLevelDb::createObject(ObjectRecord* arg, s32 a2) {
-    return ((UiManager*)unk48)->buildElements(arg, a2);
+    return uiManager->buildElements(arg, a2);
 }

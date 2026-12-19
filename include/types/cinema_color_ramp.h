@@ -7,20 +7,12 @@
 struct GolFileParser;
 class CinemaScene;
 
-// What CinemaColorRamp hands its object (GolWorldEntity::adjustColors).
-struct CinemaColorRamp_Arg {
-    /* 0x00 */ s32 unk0[3];
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10[3];
-    /* 0x1C */ s32 unk1C;
-};
-
 // A scene element (cinema_color_ramp) that ramps three values from `start` by `rate` per second and
-// hands them, with three constants, to its object (unk4) while running.
+// adds them, after three shifts, to its object's (`model`) colours while running.
 class CinemaColorRamp : public CinemaElement {
   public:
     /* 0x14 */ s32 running;
-    /* 0x18 */ s32 unk18[3];  // token 0x2C
+    /* 0x18 */ s32 shift[3];  // token 0x2C
     /* 0x24 */ s32 start[3];  // token 0x2D
     /* 0x30 */ Vec3f value;
     /* 0x3C */ Vec3f rate;    // token 0x2E

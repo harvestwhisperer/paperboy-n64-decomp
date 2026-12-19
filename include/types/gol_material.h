@@ -19,9 +19,7 @@ struct GolMaterialSettings {
     /* 0x13 */ u8 dstBlend;
 };
 
-struct GolRenderDeviceCaps {
-    /* 0x00 */ u32 contextFlags;
-};
+class GolRenderDevice;
 
 class GolMaterial {
   public:
@@ -41,10 +39,10 @@ class GolMaterial {
     virtual ~GolMaterial();
 
     void exportTo(GolMaterialSettings* dst);
-    void importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src);
+    void importFrom(GolRenderDevice* ctx, GolMaterialSettings* src);
     u32 func_80021148() asm("func_80021148");
     u32 func_80021158() asm("func_80021158");
-    u32 func_80021168() asm("func_80021168");
+    u32 getTextureParam();
     void setTexture(GolTexture* texture);
     GolTexture* getTexture();
     u32 func_80021194() asm("func_80021194");
@@ -77,7 +75,7 @@ class GolMaterial {
     u32 getAlphaRef();
     void getDiffuse(char* dst);
     void getAmbient(char* dst);
-    u32 func_80021368() asm("func_80021368");
+    u32 isLoaded();
     u32 getFlags();
 };
 

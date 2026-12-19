@@ -82,10 +82,10 @@ void Headline_LoadLists(const char* path) {
                                     case HDB_Girl:
                                         setKey(entry, 6);
                                         break;
-                                    case 0x37:
+                                    case HDB_FirstCoin:
                                         setKey(entry, 7);
                                         break;
-                                    case 0x38:
+                                    case HDB_SecondCoin:
                                         setKey(entry, 8);
                                         break;
                                     case HDB_FewSubscribers:
@@ -129,11 +129,11 @@ void Headline_LoadLists(const char* path) {
                                         setKey(entry, 6);
                                         entry->value = parser.readInt();
                                         break;
-                                    case 0x37:
+                                    case HDB_FirstCoin:
                                         setKey(entry, 7);
                                         entry->value = parser.readInt();
                                         break;
-                                    case 0x38:
+                                    case HDB_SecondCoin:
                                         setKey(entry, 8);
                                         entry->value = parser.readInt();
                                         break;

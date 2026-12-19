@@ -55,16 +55,16 @@ void PakSaveMenu::init() {
     paks = new GamePakManager;
     screen[0] = '\0';
 #if defined(VERSION_PAL)
-    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595050); // "NYPP"
+    paks->attach(gGameContextPtr->app->getControllerSystem(), 0x3544, 0x4E595050); // "NYPP"
 #else
-    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595045); // "NYPE"
+    paks->attach(gGameContextPtr->app->getControllerSystem(), 0x3544, 0x4E595045); // "NYPE"
 #endif
-    unkC0C = 0;
+    quitAfterSave = 0;
     mode = 0;
     lastStatus = 0;
     busy = 0;
-    unkC1C = 0;
-    unkC20 = 0;
+    newPakDetected = 0;
+    pakDamaged = 0;
 }
 
 void PakSaveMenu::shutdown() {
@@ -73,22 +73,22 @@ void PakSaveMenu::shutdown() {
 }
 
 void PakSaveMenu::ackPakChange() {
-    if (unkC1C != 0) {
+    if (newPakDetected != 0) {
         getPak()->clearFlag();
-        unkC1C = 0;
+        newPakDetected = 0;
     }
 }
 
 void PakSaveMenu::notePakChange(s32 a) {
     if (a != 0 && !gInputRouter->hasRumblePak()) {
-        unkC1C = 1;
+        newPakDetected = 1;
         return;
     }
-    unkC1C = 0;
+    newPakDetected = 0;
 }
 
-// Asks to delete the save file (modes 4 and 5) when it is there.
-void PakSaveMenu::askDeleteSave() {
+// Deletes the save file and saves again, after "Overwrite existing file?" (modes 4 and 5).
+void PakSaveMenu::overwriteSave() {
     GameSaveFile file;
     UiManager* ui = uiManager();
     PakFileSystem* pak = getPak();
@@ -121,13 +121,13 @@ s32 PakSaveMenu::handleResult(s32 result) {
         case 0x6E:
         case 0x6F:
             if (!gPakSaveMenu->isPakReady()) {
-                ui->unk12C = 1;
+                ui->insertPakShown = 1;
             }
             break;
 #endif
         case 0x56: {
             s32 ready = FALSE;
-            if (!wasPakSwapped()) {
+            if (!isPakDamaged()) {
                 if (!isPakFull()) {
                     ready = isPakReady() != 0;
                 }
@@ -162,13 +162,13 @@ s32 PakSaveMenu::handleResult(s32 result) {
             break;
         case 0x63:
             mode = 4;
-            startMode();
+            repairPak();
             break;
         case 0x64:
             startSave();
             break;
         case 0x5E:
-            if (gGameSubContext->unk8 != 0) {
+            if (gGameSubContext->pakMenuAtBoot != 0) {
                 mode = 1;
                 ui->hideScreen();
                 ui->showScreenById(6);
@@ -181,14 +181,14 @@ s32 PakSaveMenu::handleResult(s32 result) {
             break;
         case 0x61:
             mode = 5;
-            startMode();
+            repairPak();
             break;
         case 0x5D:
             mode = 3;
-            startMode();
+            repairPak();
             break;
         case 0x59:
-            if (gGameSubContext->unk8 != 0) {
+            if (gGameSubContext->pakMenuAtBoot != 0) {
                 mode = 1;
                 ui->hideScreen();
                 ui->showScreenById(6);
@@ -198,7 +198,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             break;
         case 0x58:
             mode = 2;
-            startMode();
+            repairPak();
             break;
         case 0x4E:
             if (mode == 1) {
@@ -207,7 +207,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
                 break;
             } else if (mode == 4) {
                 startSave();
-                unkC1C = pak->getFlag();
+                newPakDetected = pak->getFlag();
                 pak->clearFlag();
             } else if (mode == 5) {
                 saveGame();
@@ -229,7 +229,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             ui->showScreenById(6);
             break;
         case 0x54:
-            if (gGameSubContext->unk8 != 0) {
+            if (gGameSubContext->pakMenuAtBoot != 0) {
                 mode = 1;
                 ui->hideScreen();
                 ui->showScreenById(6);
@@ -240,7 +240,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             break;
         case 0x52:
             mode = 1;
-            startMode();
+            repairPak();
             break;
         case 0x4A:
             ui->hideScreen();
@@ -248,21 +248,21 @@ s32 PakSaveMenu::handleResult(s32 result) {
             break;
         case 0x43:
             mode = 5;
-            askDeleteSave();
+            overwriteSave();
             break;
         case 0x65:
             mode = 4;
-            askDeleteSave();
+            overwriteSave();
             break;
         case 0x36:
-            unkC1C = pak->getFlag();
+            newPakDetected = pak->getFlag();
             pak->clearFlag();
             mode = 2;
             setReturnScreen("MCLG");
             checkPakForLoad();
             break;
         case 0x37:
-            unkC1C = pak->getFlag();
+            newPakDetected = pak->getFlag();
             pak->clearFlag();
             mode = 3;
             setReturnScreen("M2LG");
@@ -302,16 +302,16 @@ s32 PakSaveMenu::handleResult(s32 result) {
         case 0x45:
             ui->hideScreen();
             busy = 0;
-            if (unkC0C != 0) {
+            if (quitAfterSave != 0) {
                 sub->resetProgress();
                 ui->showScreenById(0xB);
-                unkC0C = 0;
+                quitAfterSave = 0;
                 break;
             }
             ui->showScreenById(0xD);
             break;
         case 0x44:
-            unkC0C = 1;
+            quitAfterSave = 1;
             mode = 5;
             ui->hideScreen();
             ui->showScreen("SGF0");
@@ -338,20 +338,20 @@ s32 PakSaveMenu::handleResult(s32 result) {
 // Whether the first controller's pak is present and its file system is usable.
 s32 PakSaveMenu::isPakReady() {
     PakFileSystem* pak = getPak();
-    N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
+    N64ControllerSystem* sys = gGameContextPtr->app->getControllerSystem();
     rereadPak();
     ControllerDevice* dev = deviceAt(sys, 0);
     if (dev == NULL) {
         return FALSE;
     }
-    if (!dev->pakInit()) {
+    if (!dev->motorInit()) {
         return FALSE;
     }
     return pak->isInactive();
 }
 
-// Whether the pak holds no save file but has files: nonzero when it can't be read.
-s32 PakSaveMenu::isPakUnreadable() {
+// Whether a pak that can be read has no save file ("NO VALID PAPERBOY FILE EXISTS").
+s32 PakSaveMenu::isSaveMissing() {
     s32 files = 0;
     if (isPakReady()) {
         PakFileSystem* pak = getPak();
@@ -393,38 +393,38 @@ s32 PakSaveMenu::isPakFull() {
     return pages < 12;
 }
 
-// Whether the pak was swapped (status 10 after a change): remembers it in unkC20.
-s32 PakSaveMenu::wasPakSwapped() {
+// Whether the pak is damaged (status 10, PFS_ERR_ID_FATAL); kept in pakDamaged.
+s32 PakSaveMenu::isPakDamaged() {
     s32 buf[2];
     PakFileSystem* pak = getPak();
     u8 port = getPort();
     pak->getFreeBlocks(buf);
     s32 state = pak->getState();
     s32 status = paks->getSystem()->tryInitAccessory(pak->getPfs(), port);
-    if ((state == 0x13 && unkC20 == 0) || (unkC20 != 0 && status != 10 && status != 1)) {
-        unkC20 = 0;
+    if ((state == 0x13 && pakDamaged == 0) || (pakDamaged != 0 && status != 10 && status != 1)) {
+        pakDamaged = 0;
         notePakChange(TRUE);
     }
     if (status == 10) {
-        unkC20 = 1;
+        pakDamaged = 1;
         return 1;
     } else if (status != 1) {
-        unkC20 = 0;
+        pakDamaged = 0;
     }
     return 0;
 }
 
-// Opens the screen that starts mode `mode` (whether the pak is present picks which).
-void PakSaveMenu::startMode() {
+// Repairs the pak, then shows the mode's "Repair successful" or "Repair attempt failed" screen.
+void PakSaveMenu::repairPak() {
     UiManager* ui = uiManager();
     s32 ok = getPak()->repair();
     if (ok == 0) {
         busy = 0;
-        unkC20 = 0;
+        pakDamaged = 0;
     }
     if (mode == 1) {
-        if (gGameSubContext->unk8 != 0) {
-            gGameSubContext->unkC = mode;
+        if (gGameSubContext->pakMenuAtBoot != 0) {
+            gGameSubContext->bootRepairTried = mode;
         }
         if (ok == 0) {
             ui->hideScreen();
@@ -483,11 +483,11 @@ void PakSaveMenu::loadGame() {
         applySaveImage();
         busy = 0;
         ui->hideScreen();
-        gGameSettings->unkA8 = 0;
-        gGameSettings->unkA4 = 1;
+        gGameSettings->hintsOn = 0;
+        gGameSettings->loadedFromPak = 1;
         gGameSettings->applyCharacterAnims();
         ui->showScreen("LV1");
-        ui->moveFocus((UiElement*)gObjectNameTable->find(sub->unk110));
+        ui->moveFocus((UiElement*)gObjectNameTable->find(sub->levelSignName));
         err = file.close();
     } else if (mode == loadMode) {
         ui->hideScreen();
@@ -506,7 +506,7 @@ void PakSaveMenu::saveGame() {
     GameSaveFile file;
     UiManager* ui = gUiManager;
     PakFileSystem* pak = getPak();
-    if (wasPakSwapped()) {
+    if (isPakDamaged()) {
         ui->hideScreen();
         ui->showScreenById(0x2D);
     } else if (isPakFull()) {
@@ -514,7 +514,7 @@ void PakSaveMenu::saveGame() {
         ui->showScreenById(0x2C);
     } else if (!isPakReady()) {
         busy = 0;
-        unkC1C = 0;
+        newPakDetected = 0;
         ui->hideScreen();
         ui->showScreenById(0x29);
     } else if (!pak->findFile(SAVE_FILE)) {
@@ -547,7 +547,7 @@ void PakSaveMenu::startSave() {
     PakFileSystem* pak = getPak();
     s32 writeMode = 1;
     busy = writeMode;
-    if (wasPakSwapped()) {
+    if (isPakDamaged()) {
         ui->hideScreen();
         ui->showScreenById(0x30);
         rereadPakStatus();
@@ -556,7 +556,7 @@ void PakSaveMenu::startSave() {
         ui->showScreenById(0x33);
     } else if (!isPakReady()) {
         busy = 0;
-        unkC1C = 0;
+        newPakDetected = 0;
         ui->hideScreen();
         ui->showScreenById(0x32);
     } else if (!pak->findFile(SAVE_FILE)) {
@@ -609,9 +609,9 @@ void PakSaveMenu::buildSaveImage() {
     image.difficulty = difficulty;
     s32 unk8 = settings->unk8;
     image.unk18 = unk8;
-    s32 girl = settings->unk18;
+    s32 girl = settings->girl;
     image.girl = girl;
-    strcpy(image.screen, sub->unk110);
+    strcpy(image.screen, sub->levelSignName);
 
     CheatCodes* cheats = gCheatCodes;
     u32 count = cheats->count;
@@ -630,23 +630,23 @@ void PakSaveMenu::buildSaveImage() {
     for (i = 0; i < 0x1C; i++) {
         LevelInfo* level = levelAt(gLevelTable, i);
         if (level->kind == 0) {
-            LevelRecord* rec = &gGameSubContext->unk98[i];
+            LevelRecord* rec = &gGameSubContext->levelRecords[i];
             LevelSlotFlags_Slot* slots = rec->slots.slots;
             PakSaveMenu_SaveRoute* route = &image.routes[routes];
-            route->unk20 = rec->slots.unk0;
+            route->saved = rec->slots.saved;
             for (u32 j = 0; j < 32; j++) {
                 PakSaveMenu_SaveSlot* to = &route->slots[j];
-                to->flag30 = slots[j].unkBit30;
-                to->flag31 = slots[j].unkBit31;
+                to->subscribed = slots[j].subscribed;
+                to->used = slots[j].used;
             }
             routes++;
         } else {
-            LevelRecord* rec = &sub->unk98[i];
+            LevelRecord* rec = &sub->levelRecords[i];
             PakSaveMenu_SaveBonus* bonus = &image.bonuses[bonuses];
-            bonus->unk4 = rec->slots.unk0;
-            bonus->unk0 = level->grade1;
-            bonus->unk1 = level->grade2;
-            bonus->unk2 = level->grade3;
+            bonus->saved = rec->slots.saved;
+            bonus->grade1 = level->grade1;
+            bonus->grade2 = level->grade2;
+            bonus->grade3 = level->grade3;
             bonuses++;
         }
     }
@@ -657,7 +657,7 @@ void PakSaveMenu::buildSaveImage() {
         names[i][0] = '\0';
     }
     i = 0;
-    LevelRecord* records = sub->unk98;
+    LevelRecord* records = sub->levelRecords;
     for (; i < 0x1C; i++) {
         LevelRecord* rec = &records[i];
         for (s32 k = 0; k < 5; k++) {
@@ -688,7 +688,7 @@ void PakSaveMenu::buildSaveImage() {
     for (i = 0; i < 0x1C; i++) {
         for (s32 k = 0; k < 5; k++) {
             PakSaveMenu_SaveScore* score = scoreAt(&image, i, k);
-            score->score = records->entries[(u8)k].unk0;
+            score->score = records->entries[(u8)k].score;
             strcpy(name, records->entries[(u8)k].name);
             s32 found = FALSE;
             n = 0;
@@ -708,34 +708,34 @@ void PakSaveMenu::buildSaveImage() {
         records++;
     }
 
-    RoundSummary* summary = &settings->unk90;
-    image.summary0 = summary->unk0;
-    image.summary1 = summary->unk1;
-    image.summary2 = summary->unk2;
-    image.summary4 = summary->unk4;
-    image.summary8 = summary->unk8;
-    image.summaryC = summary->unkC;
-    image.summary10 = summary->unk10;
-    s32 unk130 = sub->unk130;
-    image.unkA21 = unk130;
+    RoundSummary* summary = &settings->roundSummary;
+    image.summaryKind = summary->kind;
+    image.summaryLevel = summary->level;
+    image.summaryBestGrade = summary->bestGrade;
+    image.summaryNewBest = summary->newBest;
+    image.summaryFirstCoin = summary->firstCoin;
+    image.summarySecondCoin = summary->secondCoin;
+    image.summaryDeliveryPct = summary->deliveryPct;
+    s32 unk130 = sub->buttonLayout;
+    image.buttonLayout = unk130;
     image.throwAngle = settings->getThrowAngle();
-    image.unk92E = settings->unk1E;
+    image.turnSensitivity = settings->turnSensitivity;
     u32 m;
     for (m = 0; m < 0x1C; m++) {
-        u32 value = settings->unk20[(u8)m];
-        image.settings20[m] = value;
+        u32 value = settings->goalMet[(u8)m];
+        image.goalMet[m] = value;
     }
     for (m = 0; m < 0x1C; m++) {
-        u32 value = sub->unk24[(u8)m];
-        image.sub24[m] = value;
+        u32 value = sub->levelUnlocked[(u8)m];
+        image.levelUnlocked[m] = value;
     }
     m = 0;
     do {
-        image.records[m].unk13C = sub->unk98[m].unk13C;
-        image.records[m].unk140 = sub->unk98[m].unk140;
+        image.records[m].coins = sub->levelRecords[m].coins;
+        image.records[m].bestGrade = sub->levelRecords[m].bestGrade;
         m++;
     } while (m < 0x1C);
-    image.unkB04 = sub->unk94;
+    image.unlockTotal = sub->unlockTotal;
     image.magic = 12345;
     memset(save, 0, SAVE_SIZE);
     memcpy(save, &image, sizeof(image));
@@ -762,7 +762,7 @@ void PakSaveMenu::applySaveImage() {
     settings->unk8 = image.unk18;
     settings->setGirl(image.girl);
     settings->setName(image.name);
-    strcpy(sub->unk110, image.screen);
+    strcpy(sub->levelSignName, image.screen);
 
     CheatCodes* cheats = gCheatCodes;
     cheats->resetCheats();
@@ -786,27 +786,27 @@ void PakSaveMenu::applySaveImage() {
     for (i = 0; i < 0x1C; i++) {
         LevelInfo* level = levelAt(levels, i);
         if (level->kind == 0) {
-            LevelRecord* rec = &ctx->unk98[i];
+            LevelRecord* rec = &ctx->levelRecords[i];
             PakSaveMenu_SaveRoute* route = &image.routes[routes];
             LevelSlotFlags_Slot* slots = rec->slots.slots;
-            if (route->unk20 != 0) {
-                rec->slots.unk0 = 1;
+            if (route->saved != 0) {
+                rec->slots.saved = 1;
             }
             for (u32 j = 0; j < 32; j++) {
                 PakSaveMenu_SaveSlot* from = &route->slots[j];
-                slots[j].unkBit30 = from->flag30;
-                slots[j].unkBit31 = from->flag31;
+                slots[j].subscribed = from->subscribed;
+                slots[j].used = from->used;
             }
             routes++;
         } else {
             PakSaveMenu_SaveBonus* bonus = &image.bonuses[bonuses];
-            LevelRecord* rec = &sub->unk98[i];
-            if (bonus->unk4 != 0) {
-                rec->slots.unk0 = 1;
+            LevelRecord* rec = &sub->levelRecords[i];
+            if (bonus->saved != 0) {
+                rec->slots.saved = 1;
             }
-            level->grade1 = bonus->unk0;
-            level->grade2 = bonus->unk1;
-            level->grade3 = bonus->unk2;
+            level->grade1 = bonus->grade1;
+            level->grade2 = bonus->grade2;
+            level->grade3 = bonus->grade3;
             bonuses++;
         }
         houses->dirty = 1;
@@ -817,44 +817,44 @@ void PakSaveMenu::applySaveImage() {
         char* name = image.names[i];
         strcpy(names[i], name);
     }
-    LevelRecord* records = sub->unk98;
+    LevelRecord* records = sub->levelRecords;
     for (i = 0; i < 0x1C; i++) {
         PakSaveMenu_SaveScore* row = image.scores[i];
         LevelRecord* rec = &records[i];
         for (s32 k = 0; k < 5; k++) {
             PakSaveMenu_SaveScore* score = &row[k];
-            rec->entries[(u8)k].unk0 = score->score;
+            rec->entries[(u8)k].score = score->score;
             setEntryName(rec, k, names[(u8)score->name]);
         }
     }
 
-    RoundSummary* summary = &settings->unk90;
-    summary->unk0 = image.summary0;
-    summary->unk1 = image.summary1;
-    summary->unk2 = image.summary2;
-    summary->unk4 = image.summary4;
-    summary->unk8 = image.summary8;
-    summary->unkC = image.summaryC;
-    summary->unk10 = image.summary10;
-    settings->unk1D = image.throwAngle;
-    settings->unk1E = image.unk92E;
+    RoundSummary* summary = &settings->roundSummary;
+    summary->kind = image.summaryKind;
+    summary->level = image.summaryLevel;
+    summary->bestGrade = image.summaryBestGrade;
+    summary->newBest = image.summaryNewBest;
+    summary->firstCoin = image.summaryFirstCoin;
+    summary->secondCoin = image.summarySecondCoin;
+    summary->deliveryPct = image.summaryDeliveryPct;
+    settings->throwAngle = image.throwAngle;
+    settings->turnSensitivity = image.turnSensitivity;
     u8 n;
     for (n = 0; n < 0x1C; n++) {
-        u32 value = image.settings20[n];
-        settings->unk20[n] = value;
+        u32 value = image.goalMet[n];
+        settings->goalMet[n] = value;
     }
     for (n = 0; n < 0x1C; n++) {
-        u32 value = image.sub24[n];
-        sub->unk24[n] = value;
+        u32 value = image.levelUnlocked[n];
+        sub->levelUnlocked[n] = value;
     }
     n = 0;
     do {
-        sub->unk98[n].unk13C = image.records[n].unk13C;
-        sub->unk98[n].unk140 = image.records[n].unk140;
+        sub->levelRecords[n].coins = image.records[n].coins;
+        sub->levelRecords[n].bestGrade = image.records[n].bestGrade;
         n++;
     } while (n < 0x1C);
-    sub->unk94 = image.unkB04;
-    sub->unk130 = image.unkA21;
+    sub->unlockTotal = image.unlockTotal;
+    sub->buttonLayout = image.buttonLayout;
 }
 
 // Gets the pak and returns. The code behind the return never runs: the ROM keeps only its FileInfo on the stack and the
@@ -882,10 +882,10 @@ s32 PakSaveMenu::touchPak() {
 // Checks the pak before the save/load menu (mode 1).
 void PakSaveMenu::checkPakForMenu() {
     mode = 1;
-    gGameContextPtr->unk48->getControllerSystem();
+    gGameContextPtr->app->getControllerSystem();
     UiManager* ui = gUiManager;
     busy = 1;
-    if (wasPakSwapped()) {
+    if (isPakDamaged()) {
         ui->showScreenById(1);
     } else if (isPakFull()) {
         ui->showScreenById(4);
@@ -893,7 +893,7 @@ void PakSaveMenu::checkPakForMenu() {
         busy = 0;
         ui->showScreenById(0xB);
     } else {
-        unkC1C = 0;
+        newPakDetected = 0;
         ui->showScreenById(3);
     }
     rereadPakStatus();
@@ -904,10 +904,10 @@ void PakSaveMenu::checkPakForLoad() {
     busy = 1;
     UiManager* ui = gUiManager;
     if (mode == 2) {
-        if (wasPakSwapped()) {
+        if (isPakDamaged()) {
             ui->hideScreen();
             ui->showScreenById(0x10);
-        } else if (isPakUnreadable()) {
+        } else if (isSaveMissing()) {
             ui->hideScreen();
             ui->showScreenById(0x12);
         } else if (isPakReady()) {
@@ -915,15 +915,15 @@ void PakSaveMenu::checkPakForLoad() {
             ui->showScreenById(0x19);
         } else {
             busy = 0;
-            unkC1C = 0;
+            newPakDetected = 0;
             ui->hideScreen();
             ui->showScreenById(0x13);
         }
     } else if (mode == 3) {
-        if (wasPakSwapped()) {
+        if (isPakDamaged()) {
             ui->hideScreen();
             ui->showScreenById(0x1A);
-        } else if (isPakUnreadable()) {
+        } else if (isSaveMissing()) {
             ui->hideScreen();
             ui->showScreenById(0x1C);
         } else if (isPakReady()) {
@@ -931,7 +931,7 @@ void PakSaveMenu::checkPakForLoad() {
             ui->showScreenById(0x23);
         } else {
             busy = 0;
-            unkC1C = 0;
+            newPakDetected = 0;
             ui->hideScreen();
             ui->showScreenById(0x1D);
         }
@@ -944,7 +944,7 @@ void PakSaveMenu::checkPakForSave() {
     busy = 1;
     mode = 5;
     UiManager* ui = gUiManager;
-    if (wasPakSwapped()) {
+    if (isPakDamaged()) {
         ui->hideScreen();
         ui->showScreenById(0x2D);
     } else if (isPakFull()) {
@@ -955,7 +955,7 @@ void PakSaveMenu::checkPakForSave() {
         ui->showScreenById(0x24);
     } else {
         busy = 0;
-        unkC1C = 0;
+        newPakDetected = 0;
         ui->hideScreen();
         ui->showScreenById(0x29);
     }
@@ -977,7 +977,7 @@ void PakSaveMenu::pollPak(s32 dt) {
                 }
             }
         }
-        if (pak->getState() != lastStatus && gGameSubContext->unkC == 0) {
+        if (pak->getState() != lastStatus && gGameSubContext->bootRepairTried == 0) {
             rereadPakStatus();
             switch (mode) {
                 case 1:

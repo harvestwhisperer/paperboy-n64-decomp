@@ -9,10 +9,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E97D8	release__11UiModelItem	28	0	0	shared _vt.11UiModelItem	-	1	0		no
 800E97F4	advance__11UiModelIteml	48	0	0	shared _vt.11UiModelItem	-	1	0		no
 800E9824	reset__11UiModelItem	92	0	0	shared _vt.11UiModelItem	-	1	0		no
-800E9880	func_800E9880	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
-800E9888	func_800E9888	8	0	0	shared _vt.11UiModelItem	-	1	0		no
-800E9890	func_800E9890	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
-800E9898	func_800E9898	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9880	pressCRight__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E9888	pressCDown__11UiModelItem	8	0	0	shared _vt.11UiModelItem	-	1	0		no
+800E9890	pressCUp__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
+800E9898	pressCLeft__11UiModelItem	8	0	0	shared _vt.11UiModelItem	-	1	0		no
 800E98A0	releaseUp__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no
 800E98A8	pressUp__11UiModelItem	8	0	0	shared _vt.11UiModelItem	-	1	0		no
 800E98B0	releaseDown__11UiModelItem	8	1	1	shared _vt.11UiModelItem	-	1	0		ro-no

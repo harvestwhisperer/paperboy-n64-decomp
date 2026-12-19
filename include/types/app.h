@@ -34,6 +34,8 @@ struct N64Billboard;
 class N64TiledSurfaceSet;
 class N64FontSet;
 class GolDrawState;
+class GolRenderDevice;
+class GolSurface;
 class GolCommonDrawState;
 class N64FrameBuffer;
 class N64DrawState;
@@ -54,21 +56,21 @@ class Unk_8000C74C {
 
 class GolApp {
   public:
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ s32 flags;
     /* 0x04 */ GolFile io[1];
     /* 0x34 */ GolFileSource archives[1];
-    /* 0x68 */ s32 unk68;
-    /* 0x6C */ N64Platform* unk6C;
-    /* 0x70 */ N64DrawState* unk70;
-    /* 0x74 */ s32 unk74;
-    /* 0x78 */ s32 unk78;
-    /* 0x7C */ s32 unk7C;
-    /* 0x80 */ s32 unk80;
-    /* 0x84 */ s32 unk84;
+    /* 0x68 */ s32 archiveCount;
+    /* 0x6C */ N64Platform* platform;
+    /* 0x70 */ N64DrawState* drawState;
+    /* 0x74 */ GolSurface* renderSurface;
+    /* 0x78 */ GolRenderDevice* renderDevice;
+    /* 0x7C */ s32 displayWidth;
+    /* 0x80 */ s32 displayHeight;
+    /* 0x84 */ s32 displayDepth;
     /* 0x88 */ Unk_8000C74C* unk88;
-    /* 0x8C */ s32 unk8C;
-    /* 0x90 */ u32 unk90;
-    /* 0x94 */ u32 unk94;
+    /* 0x8C */ s32 timeStamp;
+    /* 0x90 */ u32 frameTicks;
+    /* 0x94 */ u32 maxFrameTicks;
     /* 0x98 */ s32 unk98;
     /* 0x9C */ // vtable
 
@@ -84,14 +86,14 @@ class GolApp {
     s32 func_8000CA48() asm("func_8000CA48");
     s32 getArchiveCount();
     s32 func_8000CA60() asm("func_8000CA60");
-    s32 func_8000CA6C() asm("func_8000CA6C");
+    s32 usesZBuffer();
     s32 func_8000CA78() asm("func_8000CA78");
     void setMaxFrameTicks(s32 v);
     s32 getMaxFrameTicks();
     s32 getFrameTicks();
     s32 getTimeStamp();
-    s32 getRenderDevice();
-    s32 getRenderSurface();
+    GolRenderDevice* getRenderDevice();
+    GolSurface* getRenderSurface();
     N64DrawState* getDrawState();
     N64Platform* getPlatform();
     s32 func_8000CAE0() asm("func_8000CAE0");
@@ -151,7 +153,7 @@ class GolPlatform {
 };
 
 // The N64 platform: its draw state and a factory for the platform's objects (camera, render
-// device, textures, transform hierarchies, ...), each made with the heap D_80074080.
+// device, textures, transform hierarchies, ...), each made with the heap gPlatformHeapId.
 class N64Platform : public GolPlatform {
   public:
     /* 0x0004 */ s32 unk4;
@@ -189,10 +191,10 @@ SIZE_ASSERT(N64Platform, 0xD048);
 
 class N64App : public GolApp {
   public:
-    /* 0x00A0 */ N64Platform inner;
-    /* 0x0D0E8 */ N64ControllerSystem subD0E8;
+    /* 0x00A0 */ N64Platform n64Platform;
+    /* 0x0D0E8 */ N64ControllerSystem controllers;
     /* 0x11898 */ HeapPool sub11898;
-    /* 0x11AA8 */ s32 unk11AA8;
+    /* 0x11AA8 */ s32 lastFrameTime;
     /* 0x11AAC */ s32 unk11AAC;
 
     N64App();

@@ -15,8 +15,8 @@ Field names (src/include), from the readers above:
 - `GdbModelIndexArray::Indices`: `unk1..3` -> `a b c` (vertex-buffer slots).
 - `CmbModelPartData`: `field20` -> `trackBase`, `field24` -> `frames`, `field26` ->
   `loopFrames`; comment that `speed` is key frames per millisecond.
-- `OdbFile::unk8` -> `animStates`; `OdbRecord::unkC/unk18/unk24` -> `pos/forward/up`.
-- `BbbRecord::unk0/unkC` -> `min/max`; `BspTree_Leaf::unk0/unk4` -> `first/count` (as
+- `OdbFile::animStates` -> `animStates`; `OdbRecord::pos/unk18/unk24` -> `pos/forward/up`.
+- `BbbRecord::min/unkC` -> `min/max`; `BspTree_Leaf::first/unk4` -> `first/count` (as
   `SortedTreeNode` already calls them).
 - Comment on `GolTransform::setRotation`: points are rotated by the conjugate of the quaternion
   (row-vector matrices).
@@ -38,4 +38,4 @@ Shared files:
 - `N64Skeleton::buildScaledBoneMatrices` (scales only bone translations) has no known caller.
 - 133 models have an SDB/ADB but no bone words: their skeleton animates without moving the mesh
   (attachments?); which code uses those poses is not traced.
-- `OdbRecord::unk8` (always 0) and AS value 0xBC.
+- `OdbRecord::value` (always 0) and AS value 0xBC.

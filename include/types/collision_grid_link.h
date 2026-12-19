@@ -37,7 +37,7 @@ class CollisionGridLink {
     /* 0x14 */ s32 next;
     /* 0x18 */ u32 flags;
     /* 0x1C */ GameObject* last; // the object of its last contact
-    /* 0x20 */ u32 lastTime;      // the grid's clock (CollisionGrid::unk4) then
+    /* 0x20 */ u32 lastTime;      // the grid's clock (CollisionGrid::clock) then
 
     CollisionGridLink();
     ~CollisionGridLink();

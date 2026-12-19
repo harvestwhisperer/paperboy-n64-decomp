@@ -22,7 +22,7 @@ class ScreenFade {
     /* 0x14 */ u8 flags;
 
     ScreenFade();
-    ~ScreenFade();  // func_80134158
+    ~ScreenFade();
 
     void draw(GolRenderDevice* dev);
     void update(u32 dt);

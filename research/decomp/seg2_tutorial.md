@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | `update__8Tutoriall` | update(dt): the step's test while the round runs | level_state | matching | |
 | `draw__8Tutorial` | draw: the box and the step's text | level_state (asm) | matching | |
-| `testForwardFlip__8Tutoriall`..`func_800EA73C` | the tests of steps 7..16 (actions bits, control states, the throw count) | update | matching | |
+| `testForwardFlip__8Tutoriall`..`testBundle__8Tutoriall` | the tests of steps 7..16 (actions bits, control states, the throw count) | update | matching | |
 | `nextStep__8Tutorial`, `addTime__8Tutoriall` | next step; timer += dt | `runTimedStep__8Tutorialll` | matching | |
 | `runTimedStep__8Tutorialll` | timed steps: after `duration`, the next step | update | matching | |
 | `closeBox__8Tutorial` | closes the box | step tests | matching | |

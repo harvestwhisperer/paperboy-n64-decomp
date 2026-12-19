@@ -34,7 +34,7 @@ void Collectable::custom(u8 event) {
         }
         player->actions |= 0x80000;
     } else if (kind == 10) {
-        if (gGameSubContext->unkFE < gGameSubContext->unkFF) {
+        if (gGameSubContext->health < gGameSubContext->maxHealth) {
             gGameSubContext->addHealth(event);
             playSound(S_Near);
             remove();

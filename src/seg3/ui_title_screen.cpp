@@ -37,14 +37,14 @@ static inline const char* nullName() {
 
 // The render device, read anew at each use.
 static inline GolRenderDevice* renderDevice() {
-    return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+    return gGameContextPtr->app->renderDevice;
 }
 
-// Places the menu camera: eye, the target turned round `axis` while turning, the window.
+// Places the menu camera: eye, the up vector turned round `viewDir` while turning, the window.
 void UiTitleScreen::placeCamera() {
     GolRenderDevice* dev = renderDevice();
-    N64Camera* cam = gCameraRig->unkC;
-    if (gGameSubContext->unk18 != 0) {
+    N64Camera* cam = gCameraRig->uiCamera;
+    if (gGameSubContext->headlineRun != 0) {
         startEye.z = eye.z;
         window.top = -1.7f;
         window.left = -2.2f;
@@ -52,17 +52,17 @@ void UiTitleScreen::placeCamera() {
         window.bottom = 1.7f;
     }
     Vec3f look;
-    look.x = target.x;
-    look.y = target.y;
-    look.z = target.z;
+    look.x = viewUp.x;
+    look.y = viewUp.y;
+    look.z = viewUp.z;
     if (turning) {
         gTitleSceneAngle += 0.5235988f;
-        vec3_rotate_axis_angle(&target, &look, &axis, gTitleSceneAngle);
+        vec3_rotate_axis_angle(&viewUp, &look, &viewDir, gTitleSceneAngle);
     }
     Vec3f pos = eye;
     cam->node->setPosition(&pos.x);
     cam->flags |= CAMERA_VIEW_DIRTY;
-    cam->node->setForwardUp(&axis.x, &look.x);
+    cam->node->setForwardUp(&viewDir.x, &look.x);
     cam->flags |= CAMERA_VIEW_DIRTY;
     cam->farClip = 3000.0f;
     cam->flags |= CAMERA_PROJ_DIRTY;
@@ -85,7 +85,7 @@ static inline void drawObjects() {
 static inline void drawWithCamera(UiTitleScreen* screen) {
     GolRenderDevice* dev = renderDevice();
     gUiManager->setHudCamera();
-    N64Camera* cam = gCameraRig->unkC;
+    N64Camera* cam = gCameraRig->uiCamera;
     cam->setWindow(&screen->window);
     dev->setCamera(cam);
     dev->applyCamera();
@@ -108,31 +108,31 @@ s32 UiTitleScreen::render() {
     TextRenderer* text = gTextRenderer;
     text->scale = 1.5f;
     text->font = 2;
-    text->unk14 = 0;
+    text->color = 0;
     renderDevice()->disableZBuffer(0);
     if (showTitle) {
-        s32 lines = text->countLines(gHeadlineDb->unk88);
+        s32 lines = text->countLines(gHeadlineDb->title);
         if (lines == 1) {
             text->scale = 2.0f;
-            text->drawFormatted(gHeadlineDb->unk88, this, 1.5f, 7.0f, 2.3f, 0);
+            text->drawFormatted(gHeadlineDb->title, this, 1.5f, 7.0f, 2.3f, 0);
         } else if (lines == 2) {
             text->scale = 2.0f;
-            text->drawFormatted(gHeadlineDb->unk88, this, 1.5f, 8.0f, 2.3f, 0);
+            text->drawFormatted(gHeadlineDb->title, this, 1.5f, 8.0f, 2.3f, 0);
         } else if (lines == 3) {
             text->scale = 1.5f;
-            text->drawFormatted(gHeadlineDb->unk88, this, 1.5f, 8.0f, 1.6f, 0);
+            text->drawFormatted(gHeadlineDb->title, this, 1.5f, 8.0f, 1.6f, 0);
         }
     }
     text->font = 0;
-    text->unkC = 1;
+    text->align = 1;
     text->scale = 1.0f;
     if (timer > 1000 && prompt) {
-        text->unk14 = 1;
+        text->color = 1;
         text->scale = 1.4f;
         text->drawFormatted("%VABT:GO", this, 0.0f, -3.0f, 1.0f, 0);
     }
     if (rumble == 0 && prompt) {
-        text->unk14 = 1;
+        text->color = 1;
         text->scale = 1.3f;
         text->drawFormatted("If Using a Rumble Pak%Cinsert it now", this, 0.0f, -4.5f, 1.3f, 0);
     }
@@ -223,25 +223,25 @@ static inline WorldLevelDb* startView() {
 // Gains the focus: starts the flight from the level's start view.
 void UiTitleScreen::focusIn() {
     Vec3f v;
-    v = *(Vec3f*)&startView()->unk1C;
+    v = startView()->cameraPos;
     eye.x = v.x;
     eye.y = v.y;
     eye.z = v.z;
     startEye.x = v.x;
     startEye.y = v.y;
     startEye.z = v.z;
-    v = *(Vec3f*)&startView()->unk28;
-    target.x = v.x;
-    target.y = v.y;
-    target.z = v.z;
-    v = *(Vec3f*)&startView()->unk34;
-    axis.x = v.x;
-    axis.y = v.y;
-    axis.z = v.z;
-    v = *(Vec3f*)&startView()->unk28;
-    startTarget.x = v.x;
-    startTarget.y = v.y;
-    startTarget.z = v.z;
+    v = startView()->cameraUp;
+    viewUp.x = v.x;
+    viewUp.y = v.y;
+    viewUp.z = v.z;
+    v = startView()->cameraDir;
+    viewDir.x = v.x;
+    viewDir.y = v.y;
+    viewDir.z = v.z;
+    v = startView()->cameraUp;
+    startViewUp.x = v.x;
+    startViewUp.y = v.y;
+    startViewUp.z = v.z;
     unk1E8 = 1;
     turning = 1;
     ((AnimWorldObject*)obj)->data->indexOf(0xBC);
@@ -284,16 +284,16 @@ s32 UiTitleScreen::pressUp() {
 void UiTitleScreen::releaseUp() {
 }
 
-void UiTitleScreen::vfunc71() {
+void UiTitleScreen::pressCLeft() {
 }
 
-void UiTitleScreen::vfunc72() {
+void UiTitleScreen::pressCUp() {
 }
 
-void UiTitleScreen::vfunc73() {
+void UiTitleScreen::pressCDown() {
 }
 
-void UiTitleScreen::vfunc74() {
+void UiTitleScreen::pressCRight() {
 }
 
 s32 UiTitleScreen::isDone() {

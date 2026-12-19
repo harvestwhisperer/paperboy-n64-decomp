@@ -14,10 +14,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8013C524	drawElements__13UiTitleScreen	160	0	0	shared _vt.13UiTitleScreen	-	0	0		no
 8013C5C4	reset__13UiTitleScreen	80	0	0	shared _vt.13UiTitleScreen	-	1	0		no
 8013C614	isDone__13UiTitleScreen	12	0	0	shared _vt.13UiTitleScreen	-	0	0		no
-8013C620	func_8013C620	8	1	1	shared _vt.13UiTitleScreen	-	1	0		ro-no
-8013C628	func_8013C628	8	0	0	shared _vt.13UiTitleScreen	-	1	0		no
-8013C630	func_8013C630	8	1	1	shared _vt.13UiTitleScreen	-	1	0		ro-no
-8013C638	func_8013C638	8	0	0	shared _vt.13UiTitleScreen	-	1	0		no
+8013C620	pressCRight__13UiTitleScreen	8	1	1	shared _vt.13UiTitleScreen	-	1	0		ro-no
+8013C628	pressCDown__13UiTitleScreen	8	0	0	shared _vt.13UiTitleScreen	-	1	0		no
+8013C630	pressCUp__13UiTitleScreen	8	1	1	shared _vt.13UiTitleScreen	-	1	0		ro-no
+8013C638	pressCLeft__13UiTitleScreen	8	0	0	shared _vt.13UiTitleScreen	-	1	0		no
 8013C640	releaseUp__13UiTitleScreen	8	1	1	shared _vt.13UiTitleScreen	-	1	0		ro-no
 8013C648	pressUp__13UiTitleScreen	8	0	0	shared _vt.13UiTitleScreen	-	1	0		no
 8013C650	releaseDown__13UiTitleScreen	8	1	1	shared _vt.13UiTitleScreen	-	1	0		ro-no

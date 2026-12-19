@@ -14,7 +14,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F49D8	setSoundBank__10ObjectDescPCc	28	0	0	-	-	0	0		no
 800F49F4	setScript__10ObjectDescPCc	28	0	0	-	-	0	0		no
 800F4A10	setName__10ObjectDescPCc	124	1	1	-	-	0	0		open
-800F4A8C	func_800F4A8C	56	0	0	-	-	0	0		no
-800F4AC4	func_800F4AC4	8	0	0	-	-	0	0		no
+800F4A8C	release__10ObjectDesc	56	0	0	-	-	0	0		no
+800F4AC4	init__10ObjectDesc	8	0	0	-	-	0	0		no
 800F4ACC	_._10ObjectDesc	36	0	0	-	-	0	0		no
 800F4AF0	__10ObjectDesc		1	1	-	-	0	0		open

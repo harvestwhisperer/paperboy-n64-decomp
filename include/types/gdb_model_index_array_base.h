@@ -7,7 +7,7 @@ class GolFileParser;
 
 class GdbModelIndexArrayBase {
   public:
-    /* 0x00 */ u32 unk0;
+    /* 0x00 */ u32 count;
     /* 0x04 */ // vtable
 
     GdbModelIndexArrayBase();

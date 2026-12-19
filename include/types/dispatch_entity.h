@@ -8,7 +8,7 @@
 // (game_object) derives from it.
 class DispatchEntity : public MessageEntity {
   public:
-    /* 0x34 */ s32 unk34; // its slot in the message dispatcher (message_dispatcher), -1 if none
+    /* 0x34 */ s32 dispatchSlot; // its slot in the message dispatcher (message_dispatcher), -1 if none
 
     DispatchEntity();
     virtual ~DispatchEntity();

@@ -9,36 +9,36 @@ no | releaseHouseSets__15TrackObjManager | 800C8BFC | 0x198 | - | - | game_sessi
 no | acquireTextures__15TrackObjManagerPCc | 800C8D94 | 0x154 | - | loadHouseSets__15TrackObjManager | track_obj:1 text_renderer:1 effect_database:2 | - | gol_stream long_name_table name_utils | 2 | - | - | -
 no | releaseTextures__15TrackObjManagerPCcP13N64TextureSet | 800C8EE8 | 0x110 | - | releaseHouseSets__15TrackObjManager | track_obj:1 text_renderer:1 effect_database:2 | - | long_name_table name_utils | 2 | - | - | -
 no | acquireMaterials__15TrackObjManagerPCc | 800C8FF8 | 0x138 | - | loadHouseSets__15TrackObjManager | track_obj:1 text_renderer:1 effect_database:2 | - | long_name_table name_utils | 2 | - | - | -
-ro-no ro:shared D_800B4688 da:- | acquireSkeleton__15TrackObjManagerPCcPPv | 800C9130 | 0x228 | - | - | track_obj:1 | - | bbb_reader long_name_table name_utils | 4 | - | - | -
-no | releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePPv | 800C9358 | 0x20C | - | - | track_obj:1 | - | _op_vdel long_name_table name_utils | 4 | - | - | -
+ro-no ro:shared D_800B4688 da:- | acquireSkeleton__15TrackObjManagerPCcPP9BbbRecord | 800C9130 | 0x228 | - | - | track_obj:1 | - | bbb_reader long_name_table name_utils | 4 | - | - | -
+no | releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePP9BbbRecord | 800C9358 | 0x20C | - | - | track_obj:1 | - | _op_vdel long_name_table name_utils | 4 | - | - | -
 no | acquireAnims__15TrackObjManagerPCcl | 800C9564 | 0x224 | - | - | track_obj:1 | - | _op_vnew cmb_model_part_data gol_animation_table long_name_table name_utils | 3 | - | - | -
 no | releaseAnims__15TrackObjManagerPCcP17GolAnimationTable | 800C9788 | 0x11C | - | - | track_obj:1 | - | _op_vdel long_name_table name_utils | 2 | - | - | -
-no | acquireBdb__15TrackObjManagerPCc | 800C98A4 | 0x134 | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
+no | acquireBspTree__15TrackObjManagerPCc | 800C98A4 | 0x134 | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
 no | acquireModel__15TrackObjManagerPCcl | 800C99D8 | 0x18C | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
 no | releaseModel__15TrackObjManagerPCclP8N64Model | 800C9B64 | 0x118 | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
-no | drawWorld__15TrackObjManager | 800C9C7C | 0x2D8 | - | - | game_session_frame:1 | - | game_sub_context object_name_table ui_manager game_object_manager game_object | 1: BG | D_801272B0 D_801272B4 D_801272C0 D_801272C4; shared 9 | - | -
+no | drawWorld__15TrackObjManager | 800C9C7C | 0x2D8 | - | - | game_session_frame:1 | - | game_sub_context object_name_table ui_manager game_object_manager game_object | 1: BG | D_801272B0 D_801272B4 gDrawObjects gDrawCollisionWorld; shared 9 | - | -
 no | acquireBoundingVolume__15TrackObjManagerPCc | 800C9F54 | 0x138 | - | - | track_obj:1 | - | heap_pool_global long_name_table name_utils gol_bounding_volume | 2 | - | - | -
 no | makeBillboard__15TrackObjManagerPCc | 800CA08C | 0x128 | - | - | track_obj:1 | - | heap_pool_global effect_database gol_billboard | 3 | -; shared 1 | - | -
-no | deleteTrail__15TrackObjManagerPv | 800CA1B4 | 0x2C | - | - | track_obj:1 | - | trail | 0 | - | - | -
+no | deleteTrail__15TrackObjManagerP5Trail | 800CA1B4 | 0x2C | - | - | track_obj:1 | - | trail | 0 | - | - | -
 ro-no ro:shared D_800B4688 da:- | makeTrail__15TrackObjManager | 800CA1E0 | 0x24 | - | - | track_obj:1 | - | heap_pool_global trail | 0 | - | - | -
-no | deleteParticles__15TrackObjManagerPv | 800CA204 | 0x2C | - | - | track_obj:1 | - | particle_system | 0 | - | - | -
+no | deleteParticles__15TrackObjManagerP14ParticleSystem | 800CA204 | 0x2C | - | - | track_obj:1 | - | particle_system | 0 | - | - | -
 ro-no ro:shared D_800B4688 da:- | makeParticles__15TrackObjManager | 800CA230 | 0x24 | - | - | track_obj:1 | - | heap_pool_global particle_system | 0 | - | - | -
 no | deleteBillboard__15TrackObjManagerP12GolBillboard | 800CA254 | 0x24 | - | - | track_obj:1 | - | heap_pool_global | 0 | - | - | -
 no | deleteBounded__15TrackObjManagerP16GolBoundedEntity | 800CA278 | 0x1C | - | - | track_obj:1 | - | heap_pool_global | 0 | - | - | -
 no | makeBounded__15TrackObjManager | 800CA294 | 0x48 | - | - | track_obj:1 | - | heap_pool_global bsp_tree | 0 | - | - | -
 no | releaseBoundingVolume__15TrackObjManagerPCcP17GolBoundingVolume | 800CA2DC | 0xFC | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
-no | func_800CA3D8 | 800CA3D8 | 0x8 | - | - | game_session_frame:1 | - | - | 0 | - | - | -
-ro-no ro:shared D_800B4688 da:- | func_800CA3E0 | 800CA3E0 | 0x2C | - | - | - | - | - | 0 | - | - | -
-no | func_800CA40C | 800CA40C | 0x4C | - | - | - | - | game_sub_context | 0 | -; shared 1 | - | -
+no | update__15TrackObjManagerl | 800CA3D8 | 0x8 | - | - | game_session_frame:1 | - | - | 0 | - | - | -
+ro-no ro:shared D_800B4688 da:- | endScene__15TrackObjManager | 800CA3E0 | 0x2C | - | - | - | - | - | 0 | - | - | -
+no | beginScene__15TrackObjManager | 800CA40C | 0x4C | - | - | - | - | game_sub_context | 0 | -; shared 1 | - | -
 no | deleteEntity__15TrackObjManagerP14GolModelEntity | 800CA458 | 0x3C | - | - | track_obj:1 | - | heap_pool_global | 0 | - | - | 2: track_obj_manager
 no | makeEntity__15TrackObjManagerl | 800CA494 | 0xCC | - | - | track_obj:1 | - | gol_model_entity heap_pool_global gol_world_entity | 1 | - | - | -
-ro-no ro:shared D_800B4688 da:- | deleteCulledEntity__15TrackObjManagerP17GolBspModelEntity | 800CA560 | 0x3C | - | - | track_obj:1 | - | heap_pool_global | 0 | - | - | 2: track_obj_manager
-no | makeCulledEntity__15TrackObjManager | 800CA59C | 0x68 | - | - | track_obj:1 | - | heap_pool_global gol_bsp_model_entity | 0 | - | - | -
+ro-no ro:shared D_800B4688 da:- | deleteBspEntity__15TrackObjManagerP17GolBspModelEntity | 800CA560 | 0x3C | - | - | track_obj:1 | - | heap_pool_global | 0 | - | - | 2: track_obj_manager
+no | makeBspEntity__15TrackObjManager | 800CA59C | 0x68 | - | - | track_obj:1 | - | heap_pool_global gol_bsp_model_entity | 0 | - | - | -
 no | deleteAnimEntity__15TrackObjManagerP17GolAnimatedEntity | 800CA604 | 0x3C | - | - | track_obj:1 | - | heap_pool_global | 0 | - | - | 2: track_obj_manager
 ro-no ro:shared D_800B4688 da:- | makeAnimEntity__15TrackObjManager | 800CA640 | 0x5C | - | - | track_obj:1 | - | gol_animated_entity heap_pool_global | 1 | - | - | -
 no | deleteMaterialTable__15TrackObjManagerP21GolModelMaterialTable | 800CA69C | 0x38 | - | - | track_obj:1 | - | gol_model_material_table | 0 | - | - | -
 no | makeMaterialTable__15TrackObjManager | 800CA6D4 | 0x58 | - | - | track_obj:1 | - | gol_model_material_table heap_pool_global | 0 | - | - | -
-no | releaseBdb__15TrackObjManagerPCcP7BspTree | 800CA72C | 0x110 | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
+no | releaseBspTree__15TrackObjManagerPCcP7BspTree | 800CA72C | 0x110 | - | - | track_obj:1 | - | long_name_table name_utils | 2 | - | - | -
 no | releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet | 800CA83C | 0x110 | - | releaseHouseSets__15TrackObjManager | track_obj:1 text_renderer:1 effect_database:2 | - | long_name_table name_utils | 2 | - | - | -
 no | findResource__15TrackObjManagerPCc | 800CA94C | 0x88 | - | - | - | - | long_name_table name_utils | 0 | - | - | -
 no | deleteTrackObj__15TrackObjManagerP8TrackObjP10ObjectDescUcUc | 800CA9D4 | 0x4C | - | - | bsp_world_object:1 hidden_world_object:1 anim_world_object:1 static_world_object:1 billboard_world_object:1 collision_world_object:1 effect_database:3 effect_resource_list:1 | - | track_obj | 0 | - | - | -

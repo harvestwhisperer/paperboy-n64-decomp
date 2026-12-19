@@ -17,21 +17,21 @@
   - tricks: `TrickCounter` (0x520; also driving_motion's) counts quarter turns while airborne
     (`addTurns__12TrickCounterff`) and awards the first trick of the 137-entry table `gTricks` the counts
     reach (`award__12TrickCounter`): names "NO WAY", "KING%CSPIN", "PSYCHO%CWHIRL", ..., points, a sound;
-    `func_80107500` shows "+%d" and "%d" on the HUD. `vfunc26` (`advance__6Playerl`, the update)
+    `showAward__12TrickCounterPCcll` shows "+%d" and "%d" on the HUD. `vfunc26` (`advance__6Playerl`, the update)
     rates the round's style: "POSER", "OKAY", "DECENT", "BETTER", "ROCK STAR", "GENIUS",
     "FREAK", "MASTER", "CHEAT".
   - crashes: `vfunc54` writes "OW"/"CRASH"/"KAPOW"/"SMACK" in "FXfont2"; earthquakes
     ("FXQUAKE"), bundles ("FXbundle"), power-ups ("FXpowrup"), turbo ("FXturbo"), the shadow
     ("SHAD", `placeShadow__6Playerl`), the target marker ("TAR", `placeMarker__6Player`), pauses
-    (`pause__6Player`/`resume__6Player`), the riding sound by ground kind (`getGroundSound__6Player`,
+    (`startLook__6Player`/`stopLook__6Player`), the riding sound by ground kind (`getGroundSound__6Player`,
     `updateRiding__6Player`), "SCPGIRL" (the girl model, `vfunc22`).
 - Strings: the trick names (`.rodata` head, referenced from `.data` `gTricks`), the rating
   names, "gopapr", "FX*" effect names, "SHAD", "TAR", "GIarrow", "SCPGIRL", "OW", "CRASH",
   "KAPOW", "SMACK", "+%d", "%d".
 - Data owned: `.rodata` from `0x800B9CC0` (an unused "NULL", then the strings of the trick table) to
   `D_800BA884`, the vtable `_vt.6Player` among them; `.data` `gTricks` (137 tricks), `gTrickCount`,
-  `gRidingSoundDelay` (the riding-sound countdown), `gPlayer`, four ground points (`D_80128FDC`..`D_80129000`);
-  `.bss` `D_80129620`, the pose's name for the score display. All compiled.
+  `gRidingSoundDelay` (the riding-sound countdown), `gPlayer`, four ground points (`gPlayerRightPoint`..`gPlayerBackPoint`);
+  `.bss` `sPoseName`, the pose's name for the score display. All compiled.
 - Types: `Player`, `TrickCounter`, `Trick`
   (`include/types/player.h`); stand-ins for other owners' classes:
   `GameObject` (game_object), `ScriptedObject` (scripted_object), `GroundProbe` (world_collision, the six wheel
@@ -53,25 +53,25 @@
 | `readInputs__6Player` | read the held inputs | matching |
 | `__6Player` | constructor | matching |
 | `shoot__6PlayerP5Vec3fT1PCc` | `vfunc35`: throw a paper object (new from the database, or the player's cached kind 0x1E0 restored), aimed by the throw angle, doubled for long throws, lifted toward the ground ahead | matching |
-| `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (0 stop clock + stun, 1 quake, 2 papers, 3 marker, 4/5 0x1BC, 6 end stun, 7 level heading, 8 riding behaviour from the held actions, 9-11 damage, 12 ground effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house, 16 ride, 17 crash, 18 settle on four ground points `D_80128FDC`..`D_80129000`, 19 damage 20) | matching |
+| `custom__6PlayerUc` | `vfunc59(event)`: the 20 round events (0 stop clock + stun, 1 quake, 2 papers, 3 marker, 4/5 0x1BC, 6 end stun, 7 level heading, 8 riding behaviour from the held actions, 9-11 damage, 12 ground effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house, 16 ride, 17 crash, 18 settle on four ground points `gPlayerRightPoint`..`gPlayerBackPoint`, 19 damage 20) | matching |
 | `findAimTarget__6Player` | the aimed object | matching |
 | `placeShadow__6Playerl` | the shadow | matching |
 | `perform__6PlayerlUc` | `vfunc58`: kind 0x48 starts a jump | matching |
-| `render__6Player` | `vfunc27`: draws the player and its markers: arrows ("RRAR") over the nearest house's objects (delivery levels) or toward it (scored levels), the style trick's name/points (`TrickCounter::func_80107500` inlined), the aim marker, the shadow without z-buffer, half-transparent while stunned | matching |
+| `render__6Player` | `vfunc27`: draws the player and its markers: arrows ("RRAR") over the nearest house's objects (delivery levels) or toward it (scored levels), the style trick's name/points (`TrickCounter::showAward__12TrickCounterPCcll` inlined), the aim marker, the shadow without z-buffer, half-transparent while stunned | matching |
 | `crash__6PlayerP10GameObject` | `vfunc54`: crash words | matching |
 | `updateRiding__6Player` | riding animation and sound | matching |
 | `getGroundSound__6Player` | riding sound by ground kind | matching |
 | `rightIfFlipped__6Player` | right the player when upside down | matching |
 | `playSound__6Playerl` | `vfunc44`: music for 0xCB/0xCC | matching |
 | `openSounds__6Player` | `vfunc22`: model name "SCPGIRL" | matching |
-| `func_80105D48`..`bump__6PlayerP10GameObject` | contact, end pause, ramp test, effects, arrows | matching |
-| `isFast__6Player`..`stun__6Playerl` | speed test, can-throw, anim phase (`Model_SwitchAnim`, free), action pairs, marker, target filters, stop, quake, stun | matching |
+| `isOnResetGround__6Player`..`bump__6PlayerP10GameObject` | contact, end pause, ramp test, effects, arrows | matching |
+| `isMonster__6Player`..`stun__6Playerl` | speed test, can-throw, anim phase (`Model_SwitchAnim`, free), action pairs, marker, target filters, stop, quake, stun | matching |
 | `pickUpBundle__6Playerl` | pick up a bundle | matching |
 | `takePowerup__6Playerl`..`pressAccelerate__6Player` | power-up, single actions | matching |
 | `_._6Player` | destructor | matching |
-| `release__6Player`..`func_80107500` | `vfunc24`, `vfunc60`, `vfunc57`, Tricks HUD | matching |
+| `release__6Player`..`showAward__12TrickCounterPCcll` | `vfunc24`, `vfunc60`, `vfunc57`, Tricks HUD | matching |
 | `startJump__12TrickCounter`, `__12TrickCounter` | Tricks reset and constructor | matching |
-| `func_80107604`..`get__6Player` | accessors (and two statics: `gPlayer != NULL`, `gPlayer`) | matching |
+| `getNearPathPoint__6PlayerP5Vec3f`..`get__6Player` | accessors (and two statics: `gPlayer != NULL`, `gPlayer`) | matching |
 
 ## Behaviour the drafts had wrong (pass 14)
 - `crash__6PlayerP10GameObject` shows its word unless flag 7 is set (`isPassThrough`), not flag 31.

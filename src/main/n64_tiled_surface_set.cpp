@@ -52,7 +52,7 @@ void N64TiledSurfaceSet::release() {
 }
 
 void N64TiledSurfaceSet::restore() {
-    this->func_8012110C();
+    this->loadImages();
 }
 
 void N64TiledSurfaceSet_SetHeapId(s32 heapId) {

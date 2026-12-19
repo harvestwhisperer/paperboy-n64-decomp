@@ -9,9 +9,9 @@
 struct GolFileParser;
 class GolRenderDevice;
 
-// A scene element drawn on the screen (cinema_screen_element, vtable D_80129AF0, abstract): a rectangle in
+// A scene element drawn on the screen (cinema_screen_element, abstract): a rectangle in
 // screen fractions that moves and grows while running, centred in the camera's viewport unless
-// its position or size was given. Subclasses measure (vfunc8) and draw (vfunc9) the content.
+// its position or size was given. Subclasses measure and draw (drawContent) the content.
 class CinemaScreenElement : public CinemaElement {
   public:
     /* 0x14 */ Vec2f startPos;   // tokens 0x43, 0x44
@@ -23,11 +23,11 @@ class CinemaScreenElement : public CinemaElement {
     /* 0x44 */ s32 flags;        // 1, 2, 4, 8: placement; 0x10, 0x20: size given; 0x40 running;
                                  // 0x80 to be laid out; 0x100 tinted
     /* 0x48 */ char name[8];     // CinemaText's font
-    /* 0x50 */ s32 unk50;        // CinemaText's string table
+    /* 0x50 */ s32 stringTable;        // CinemaText's string table
     /* 0x54 */ ColorRGBA color;  // token 0x66
 
     CinemaScreenElement();
-    virtual ~CinemaScreenElement();                                            // func_80131B3C
+    virtual ~CinemaScreenElement();
     virtual void begin();
     virtual void stop();
     virtual void measure(s32* width, s32* height) = 0;

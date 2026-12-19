@@ -19,10 +19,10 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `N64TiledSurfaceSet_SetHeapId` | sets the heap id `gTiledSurfaceSetHeapId` | `pak_note_name` | matching | static `SetHeap` |
-| `restore__18N64TiledSurfaceSet` | slot 6: calls the base's `func_8012110C` | vtable | matching | |
+| `restore__18N64TiledSurfaceSet` | slot 6: calls the base's `loadImages__16GolImageDatabase` | vtable | matching | |
 | `release__18N64TiledSurfaceSet` | slot 5: `vfunc7` (reset/reload) on every texture with flag 1 | vtable | matching | |
 | `getSurface__18N64TiledSurfaceSetUl` | slot 9: texture i | vtable | matching | |
-| `clear__18N64TiledSurfaceSet` | slot 3: `delete[]` the textures, then the base's slot 3 (`func_8012100C`) | vtable, dtor | matching | |
+| `clear__18N64TiledSurfaceSet` | slot 3: `delete[]` the textures, then the base's slot 3 (`clear__16GolImageDatabase`) | vtable, dtor | matching | |
 | `allocSurfaces__18N64TiledSurfaceSet` | slot 4: `new N64TiledSurface[count]` on heap `gTiledSurfaceSetHeapId` | vtable | matching | |
 | `_._18N64TiledSurfaceSet` | destructor | vtable | matching | |
 | `__18N64TiledSurfaceSet` | constructor | | matching | |

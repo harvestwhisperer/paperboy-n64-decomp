@@ -48,8 +48,8 @@ OSPfs* ControllerDevice::getPfs() {
     return &this->pfs;
 }
 
-s32 ControllerDevice::isPakPresent() {
-    return this->pakPresent;
+s32 ControllerDevice::hasRumblePak() {
+    return this->rumblePakPresent;
 }
 
 ControllerDevice::ControllerDevice() {
@@ -66,8 +66,8 @@ void ControllerDevice::init() {
     memset(&this->prev, 0, sizeof(this->prev));
     memset(this->buttonStates, 0, 4);
     memset(this->sticks, 0, 8);
-    this->unk44 = 0xE;
-    this->unk48 = 2;
+    this->numButtons = 0xE;
+    this->numAxes = 2;
     this->repeatMask = 3;
     this->setDeadzone(0xB);
     this->flagBC = 0;
@@ -75,7 +75,7 @@ void ControllerDevice::init() {
     this->deviceType = 4;
     this->unk50 = 2;
     memset(&this->pfs, 0, 0x68);
-    this->pakPresent = 0;
+    this->rumblePakPresent = 0;
 }
 
 s32 ControllerDevice::bind(InputManager* system, s32 port) {
@@ -206,50 +206,50 @@ void ControllerDevice::onRepeat(s32 axis, f32 val) {
     }
 }
 
-s32 ControllerDevice::pakInit() {
+s32 ControllerDevice::motorInit() {
     if (this->system == NULL) {
         return 1;
     }
-    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port));
+    return this->mapMotorResult(((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port));
 }
 
 s32 ControllerDevice::motorStart() {
-    if (this->system == NULL && this->pakPresent != 0) {
+    if (this->system == NULL && this->rumblePakPresent != 0) {
         return 1;
     }
-    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorStart(&this->pfs));
+    return this->mapMotorResult(((N64ControllerSystem*)this->system)->motorStart(&this->pfs));
 }
 
 s32 ControllerDevice::motorStop() {
-    if (this->system == NULL && this->pakPresent != 0) {
+    if (this->system == NULL && this->rumblePakPresent != 0) {
         return 1;
     }
-    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorStop(&this->pfs));
+    return this->mapMotorResult(((N64ControllerSystem*)this->system)->motorStop(&this->pfs));
 }
 
-s32 ControllerDevice::mapPakResult(s32 rc) {
+s32 ControllerDevice::mapMotorResult(s32 rc) {
     switch (rc) {
         case 0:
-            this->pakPresent = 1;
+            this->rumblePakPresent = 1;
             return 0;
         case 1:
-            this->pakPresent = 0;
+            this->rumblePakPresent = 0;
             return 1;
         case 4:
-            this->pakPresent = 0;
+            this->rumblePakPresent = 0;
             return 3;
         default:
-            this->pakPresent = 0;
+            this->rumblePakPresent = 0;
             return 2;
     }
 }
 
-s32 ControllerDevice::pakCheck() {
-    if (this->system == NULL && this->pakPresent != 0) {
+s32 ControllerDevice::motorReset() {
+    if (this->system == NULL && this->rumblePakPresent != 0) {
         return 1;
     }
     ((N64ControllerSystem*)this->system)->motorInit(&this->pfs, this->port);
-    return this->mapPakResult(((N64ControllerSystem*)this->system)->motorForceStop(&this->pfs));
+    return this->mapMotorResult(((N64ControllerSystem*)this->system)->motorForceStop(&this->pfs));
 }
 
 f32 ControllerDevice::getAxisRaw(s32 axis) {

@@ -11,15 +11,15 @@ u8 StringHashTable::isAllocated() {
 }
 
 StringHashTable_Entry* StringHashTable::getCurrent() {
-    return this->unk14;
+    return this->current;
 }
 
 void StringHashTable::internCurrent(const char* str) {
-    this->unk14 = this->intern(str);
+    this->current = this->intern(str);
 }
 
 void StringHashTable::setCurrent(StringHashTable_Entry* entry) {
-    this->unk14 = entry;
+    this->current = entry;
 }
 
 void StringHashTable::setHeapId(s32 heapId) {
@@ -40,7 +40,7 @@ void StringHashTable::init() {
     this->pool = NULL;
     this->poolEnd = NULL;
     this->bucketCount = 0;
-    this->unk14 = NULL;
+    this->current = NULL;
     gStringHashTableHeapId = -1;
 }
 
@@ -83,7 +83,7 @@ s32 StringHashTable::release() {
         this->pool = NULL;
         this->poolEnd = NULL;
         this->bucketCount = 0;
-        this->unk14 = NULL;
+        this->current = NULL;
         gStringHashTableHeapId = -1;
     }
     return 0;

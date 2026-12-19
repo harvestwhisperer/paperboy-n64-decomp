@@ -1,12 +1,12 @@
-#ifndef TYPES_UNK_800BD268_H
-#define TYPES_UNK_800BD268_H
+#ifndef GOL_ENTITY_GROUP_H
+#define GOL_ENTITY_GROUP_H
 
 #include "common.h"
 #include "types/gol_world_entity.h"
 
 // A group of world entities that moves as one: its position is the children's centre and its
-// radius encloses theirs (vfunc1); moves, draws and per-frame updates go to every child, queries
-// to the first. The child array (capacity unk34) comes from the heap gEntityGroupHeapId selects.
+// radius encloses theirs (computeBounds); moves, draws and per-frame updates go to every child, queries
+// to the first. The child array (`capacity`) comes from the heap gEntityGroupHeapId selects.
 class GolEntityGroup : public GolWorldEntity {
   public:
     /* 0x34 */ u32 capacity;
@@ -17,7 +17,7 @@ class GolEntityGroup : public GolWorldEntity {
     void computeBounds();
     void update(s32 steps);
     void restoreColors();
-    void adjustColors(void* arg);
+    void adjustColors(VertexColorAdjust* arg);
     void getRotation(Mat3f* out);
     void setRotation(Mat3f* mat);
     void getAxes(Vec3f* scale, Vec3f* translation);

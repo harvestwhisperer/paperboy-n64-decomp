@@ -31,66 +31,66 @@ static inline const char* nullName() {
 
 s32 MenuInput::processEvents() {
     while (queue.count != 0) {
-        unk68 = gUiManager;
+        uiManager = gUiManager;
         InputEvent* e = queue.pop();
         switch (getEventCode(e)) {
             case -1:
                 break;
             case 10:
-                unk68->handleAction(3);
+                uiManager->handleAction(3);
                 break;
             case 12:
-                unk68->handleAction(1);
+                uiManager->handleAction(1);
                 break;
             case 14:
-                unk68->handleAction(7);
+                uiManager->handleAction(7);
                 break;
             case 16:
-                unk68->handleAction(5);
+                uiManager->handleAction(5);
                 break;
             case 18:
                 queue.clear();
-                unk68->handleAction(0);
+                uiManager->handleAction(0);
                 break;
             case 20:
-                unk68->handleAction(9);
+                uiManager->handleAction(9);
                 break;
             case 21:
-                unk68->handleAction(10);
+                uiManager->handleAction(10);
                 break;
             case 11:
-                unk68->handleAction(4);
+                uiManager->handleAction(4);
                 break;
             case 13:
-                unk68->handleAction(2);
+                uiManager->handleAction(2);
                 break;
             case 15:
-                unk68->handleAction(8);
+                uiManager->handleAction(8);
                 break;
             case 17:
-                unk68->handleAction(6);
+                uiManager->handleAction(6);
                 break;
             case 24:
-                unk68->handleAction(11);
+                uiManager->handleAction(11);
                 break;
             case 28:
-                unk68->handleAction(13);
+                uiManager->handleAction(13);
                 break;
             case 26:
-                unk68->handleAction(15);
+                uiManager->handleAction(15);
                 break;
             case 22:
-                unk68->handleAction(17);
+                uiManager->handleAction(17);
                 break;
             case 30:
-                unk68->handleAction(19);
+                uiManager->handleAction(19);
                 break;
             case 2:
                 queue.clear();
                 if (gGameSubContext->getState() == 5) {
                     return 2;
                 }
-                unk68->handleAction(0);
+                uiManager->handleAction(0);
                 break;
             case 0:
                 queue.clear();
@@ -112,14 +112,14 @@ void MenuInput::reset() {
     for (i = 0; i < 2; i++) {
         axes[i] = 0;
     }
-    unk68 = NULL;
+    uiManager = NULL;
     clearState();
 }
 
 void MenuInput::clearState() {
 }
 
-void MenuInput::vfunc5() {
+void MenuInput::release() {
 }
 
 void MenuInput::updateAnalog(s32 a) {

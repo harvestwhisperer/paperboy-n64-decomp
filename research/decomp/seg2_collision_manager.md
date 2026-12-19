@@ -15,8 +15,8 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `update__16CollisionManagerl` | `table.func_800EF14C(n)` | collision_grid? | matching | |
-| `shutdown__16CollisionManager` | resets both members (`onFrame__14WorldCollision`, `updateBands__13CollisionGrid`) | | matching | |
-| `init__16CollisionManager` | `onReset__14WorldCollision`, `reset__13CollisionGrid` on the members | | matching | |
+| `shutdown__16CollisionManager` | resets both members (`shutdown__14WorldCollision`, `shutdown__13CollisionGrid`) | | matching | |
+| `init__16CollisionManager` | `init__14WorldCollision`, `reset__13CollisionGrid` on the members | | matching | |
 | `_._16CollisionManager` | destructor: clears `gCollisionManager` | | matching (`.set` alias) | `_._16CollisionManager` |
 | `__16CollisionManager` | constructor: sets `gCollisionManager` | | matching (asm label) | `__16CollisionManager` |
 

@@ -7,7 +7,7 @@
   then per image a name and a brace block of flags (0x28 → 4, 0x29 → 8, 0x2A → 0x10, 0x2B → colour
   key 0x20 + three ints, 0x2C → a colour (`unk46`) from three ints); the image gets the name,
   the flags (+0x40 when the device's `vfunc68` says so, +0x80 for a colour key on a device with
-  flag 0x200), the colours and the device. Then `func_8012110C` loads every image (`vfunc5` of
+  flag 0x200), the colours and the device. Then `loadImages__16GolImageDatabase` loads every image (`vfunc5` of
   `TiledSurface`) not loaded yet. `vfunc7` makes `count` empty images instead.
   The subclass owns the images (`vfunc4` allocates, `vfunc9` returns one): `n64_tiled_surface_set`'s
   `N64TiledSurfaceSet`, whose images are `N64TiledSurface`.
@@ -26,9 +26,9 @@
 |---|---|---|---|---|
 | `load__16GolImageDatabaseP15GolRenderDevicePCcl` | `vfunc8`: read the database from a file | vtable, `N64TiledSurfaceSet` | matching | |
 | `restore__16GolImageDatabase`, `release__16GolImageDatabase` | `vfunc6`, `vfunc5`: empty | vtable | matching | |
-| `func_8012100C` | `vfunc3`: count 0, leave the device's list, empty the table | vtable, destructor, `N64TiledSurfaceSet::vfunc3` | matching | |
+| `clear__16GolImageDatabase` | `vfunc3`: count 0, leave the device's list, empty the table | vtable, destructor, `N64TiledSurfaceSet::vfunc3` | matching | |
 | `createEmpty__16GolImageDatabaseP15GolRenderDeviceUl` | `vfunc7`: `count` empty images on a device | vtable | matching | |
-| `func_8012110C` | loads every image not loaded yet | `vfunc8`, `N64TiledSurfaceSet::vfunc6` | matching | |
+| `loadImages__16GolImageDatabase` | loads every image not loaded yet | `vfunc8`, `N64TiledSurfaceSet::vfunc6` | matching | |
 | `_._16GolImageDatabase` | destructor | vtable, `N64TiledSurfaceSet`'s | matching | `_._16GolImageDatabase` |
 | `__16GolImageDatabase` | constructor | `N64TiledSurfaceSet`'s | matching | `__16GolImageDatabase` |
 | `func_80121214` | local copy of `GolTrackTextParser`'s implicit destructor | local vtable | matching | (static) |

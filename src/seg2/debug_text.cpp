@@ -27,7 +27,7 @@ DebugText::~DebugText() {
 
 // Loads "game.fdb" through the platform's font table and takes its first font.
 void DebugText::loadFont() {
-    platform = gGameContextPtr->unk48->unk6C;
+    platform = gGameContextPtr->app->platform;
     device = gTrackObjManager->device;
     fonts = platform->createFontSet();
     loadFonts(fonts, device);

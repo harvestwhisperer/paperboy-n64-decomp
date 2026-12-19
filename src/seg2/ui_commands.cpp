@@ -26,59 +26,60 @@
 #include "src/seg2/route_map.h"
 #include "src/seg2/text_renderer.h"
 #include "ids/songs.h"
+#include "ids/tokens/ldb.h"
 
 HeadlineDb* gHeadlineDb = NULL;
 PakSaveMenu* gPakSaveMenu = NULL;
 s8 gNextLevelIndex = -1;
 s32 D_8012795C = 0;
 s32 gLockedLevelTimer = 0;
-s32 D_80127964 = 0;
+s32 gCoinsNeededTimer = 0;
 char gNextLevelName[8] = "NULL";
 UiCommandRegistry* gUiCommandRegistry = NULL;
 
 // The handlers of the command keys.
 UiCommand_Handler gUiCommandHandlers[41] = {
-    { 0x68, (void (*)(s32))UiCmd_SetSfxVolume },
-    { 0x69, (void (*)(s32))UiCmd_SetMusicVolume },
-    { 0x6A, (void (*)(s32))UiCmd_LeaveSoundMenu },
-    { 0x6B, (void (*)(s32))UiCmd_SetDifficulty },
-    { 0x76, (void (*)(s32))UiCmd_ToggleCheatList },
-    { 0x79, (void (*)(s32))UiCmd_ShowControls },
-    { 0x7C, (void (*)(s32))UiCmd_ShowSdls },
-    { 0x7D, (void (*)(s32))UiCmd_SelectSdls },
-    { 0x7E, (void (*)(s32))UiCmd_ShowSdlm },
-    { 0x7F, (void (*)(s32))UiCmd_SelectSdlm },
-    { 0x80, (void (*)(s32))UiCmd_OpenSoundMenu },
-    { 0x81, (void (*)(s32))UiCmd_SelectSnd },
-    { 0x83, (void (*)(s32))UiCmd_SaveGame },
-    { 0x84, (void (*)(s32))UiCmd_LoadGame },
-    { 0x85, (void (*)(s32))UiCmd_FillTotalScore },
-    { 0x86, (void (*)(s32))UiCmd_FillScoreScreen },
-    { 0x87, (void (*)(s32))UiCmd_RefreshN },
-    { 0x88, (void (*)(s32))UiCmd_FillHighScoresO },
-    { 0x89, (void (*)(s32))UiCmd_RefreshB },
-    { 0x8A, (void (*)(s32))UiCmd_NextLevelB },
-    { 0x8B, (void (*)(s32))UiCmd_PrevLevelB },
-    { 0x8D, (void (*)(s32))UiCmd_NextLevelN },
-    { 0x8E, (void (*)(s32))UiCmd_PrevLevelN },
-    { 0x96, (void (*)(s32))UiCmd_ResetAttract },
-    { 0x97, (void (*)(s32))UiCmd_CountdownToDemo },
-    { 0x99, (void (*)(s32))func_800D966C },
-    { 0x9B, (void (*)(s32))UiCmd_PlayMainUiMusic },
-    { 0x9C, (void (*)(s32))UiCmd_PlayTallyMusic },
-    { 0x9D, (void (*)(s32))UiCmd_PlayCreditsMusic },
-    { 0x9E, (void (*)(s32))UiCmd_LeaveFrontEnd },
-    { 0x9F, (void (*)(s32))UiCmd_ShowPakDelete },
-    { 0xA0, (void (*)(s32))UiCmd_PakAbortDelete },
-    { 0xA1, (void (*)(s32))UiCmd_PakDelete },
-    { 0xA2, (void (*)(s32))UiCmd_GoNextScreen },
-    { 0xA3, (void (*)(s32))func_800D9770 },
-    { 0xA4, (void (*)(s32))UiCmd_SetThrowAngle },
-    { 0xA5, (void (*)(s32))func_800D9870 },
-    { 0xA6, (void (*)(s32))UiCmd_FillAngleSliders },
-    { 0xA7, (void (*)(s32))UiCmd_FillLayoutChoice },
-    { 0xA8, (void (*)(s32))UiCmd_OpenLevelEntry },
-    { 0xA9, (void (*)(s32))UiCmd_ShowPakScreen },
+    { LDB_SetSfxVolume, (void (*)(s32))UiCmd_SetSfxVolume },
+    { LDB_SetMusicVolume, (void (*)(s32))UiCmd_SetMusicVolume },
+    { LDB_LeaveSoundMenu, (void (*)(s32))UiCmd_LeaveSoundMenu },
+    { LDB_SetDifficulty, (void (*)(s32))UiCmd_SetDifficulty },
+    { LDB_ToggleCheatList, (void (*)(s32))UiCmd_ToggleCheatList },
+    { LDB_ShowControls, (void (*)(s32))UiCmd_ShowControls },
+    { LDB_ShowSdls, (void (*)(s32))UiCmd_ShowSdls },
+    { LDB_SelectSdls, (void (*)(s32))UiCmd_SelectSdls },
+    { LDB_ShowSdlm, (void (*)(s32))UiCmd_ShowSdlm },
+    { LDB_SelectSdlm, (void (*)(s32))UiCmd_SelectSdlm },
+    { LDB_OpenSoundMenu, (void (*)(s32))UiCmd_OpenSoundMenu },
+    { LDB_SelectSnd, (void (*)(s32))UiCmd_SelectSnd },
+    { LDB_SaveGame, (void (*)(s32))UiCmd_SaveGame },
+    { LDB_LoadGame, (void (*)(s32))UiCmd_LoadGame },
+    { LDB_FillTotalScore, (void (*)(s32))UiCmd_FillTotalScore },
+    { LDB_FillScoreScreen, (void (*)(s32))UiCmd_FillScoreScreen },
+    { LDB_RefreshN, (void (*)(s32))UiCmd_RefreshN },
+    { LDB_FillHighScoresO, (void (*)(s32))UiCmd_FillHighScoresO },
+    { LDB_RefreshB, (void (*)(s32))UiCmd_RefreshB },
+    { LDB_NextLevelB, (void (*)(s32))UiCmd_NextLevelB },
+    { LDB_PrevLevelB, (void (*)(s32))UiCmd_PrevLevelB },
+    { LDB_NextLevelN, (void (*)(s32))UiCmd_NextLevelN },
+    { LDB_PrevLevelN, (void (*)(s32))UiCmd_PrevLevelN },
+    { LDB_ResetAttract, (void (*)(s32))UiCmd_ResetAttract },
+    { LDB_CountdownToDemo, (void (*)(s32))UiCmd_CountdownToDemo },
+    { LDB_SkipMovie, (void (*)(s32))UiCmd_SkipMovie },
+    { LDB_PlayMainUiMusic, (void (*)(s32))UiCmd_PlayMainUiMusic },
+    { LDB_PlayTallyMusic, (void (*)(s32))UiCmd_PlayTallyMusic },
+    { LDB_PlayCreditsMusic, (void (*)(s32))UiCmd_PlayCreditsMusic },
+    { LDB_LeaveFrontEnd, (void (*)(s32))UiCmd_LeaveFrontEnd },
+    { LDB_ShowPakDelete, (void (*)(s32))UiCmd_ShowPakDelete },
+    { LDB_PakAbortDelete, (void (*)(s32))UiCmd_PakAbortDelete },
+    { LDB_PakDelete, (void (*)(s32))UiCmd_PakDelete },
+    { LDB_GoNextScreen, (void (*)(s32))UiCmd_GoNextScreen },
+    { LDB_ReturnToLevelSelect, (void (*)(s32))UiCmd_ReturnToLevelSelect },
+    { LDB_SetThrowAngle, (void (*)(s32))UiCmd_SetThrowAngle },
+    { LDB_SetTurnSensitivity, (void (*)(s32))UiCmd_SetTurnSensitivity },
+    { LDB_FillAngleSliders, (void (*)(s32))UiCmd_FillAngleSliders },
+    { LDB_FillLayoutChoice, (void (*)(s32))UiCmd_FillLayoutChoice },
+    { LDB_OpenLevelEntry, (void (*)(s32))UiCmd_OpenLevelEntry },
+    { LDB_ShowPakScreen, (void (*)(s32))UiCmd_ShowPakScreen },
 };
 
 // An unused "NULL" of a header's inline function.
@@ -129,20 +130,20 @@ UiCommandRegistry::~UiCommandRegistry() {
     gUiCommandRegistry = NULL;
 }
 
-void UiCommandRegistry::clearFlag() {
-    unk8C4 = 0;
+void UiCommandRegistry::clearCommandCount() {
+    commandCount = 0;
 }
 
 void UiCmd_SetThrowAngle(u8 value) {
-    gGameSettings->unk1D = value;
+    gGameSettings->throwAngle = value;
 }
 
-void func_800D9870(u8 value) {
-    gGameSettings->unk1E = value;
+void UiCmd_SetTurnSensitivity(u8 value) {
+    gGameSettings->turnSensitivity = value;
 }
 
 // Leaves the front end: result 0x4E when already in state 1, else on to state 1 (6 without
-// unk5B4, 5 without unk11C).
+// skipCinemas, 5 without useFrontEnd).
 void UiCmd_LeaveFrontEnd() {
     GameSubContext* sub = gGameSubContext;
     GameSubContext* s = sub;
@@ -150,12 +151,12 @@ void UiCmd_LeaveFrontEnd() {
         gUiManager->result = 0x4E;
         return;
     }
-    sub->unk100 = 1;
+    sub->stateDone = 1;
     sub->setNextState(1);
-    if (sub->unk5B4 == 0) {
+    if (sub->skipCinemas == 0) {
         sub->setNextState(6);
     }
-    if (s->unk11C == 0) {
+    if (s->useFrontEnd == 0) {
         s->setNextState(5);
     }
 }
@@ -171,7 +172,7 @@ void UiCmd_PakDelete() {
 }
 
 // Sets the UI's result to 0x2F.
-void func_800D9770() {
+void UiCmd_ReturnToLevelSelect() {
     gUiManager->result = 0x2F;
 }
 
@@ -225,27 +226,27 @@ void UiCmd_PlayCreditsMusic(s32) {
     }
 }
 
-void func_800D966C(s32) {
-    gGameSubContext->unk5C8 = 1;
+void UiCmd_SkipMovie(s32) {
+    gGameSubContext->skipMovie = 1;
 }
 
 void UiCommandRegistry::resetIdleTimer() {
-    gGameSubContext->unk5BC = 30000;
+    gGameSubContext->idleTimer = 30000;
 }
 
 void UiCmd_ResetAttract(s32) {
     GameSubContext* sub = gGameSubContext;
-    sub->unk5BC = 30000;
+    sub->idleTimer = 30000;
     sub->unk5B8 = 1;
     sub->unk5C0 = 0;
-    sub->unk5C4 = 0;
-    sub->unk168 = 0;
-    sub->unk164 = 0;
+    sub->demoRequested = 0;
+    sub->playingDemo = 0;
+    sub->recordingDemo = 0;
 }
 
 // Sets the level select's item of the demo.
 static inline void setLevelItem(GameSubContext* sub, const char* name) {
-    strcpy(sub->unk110, name);
+    strcpy(sub->levelSignName, name);
 }
 
 // Counts the front end's idle time down by `dt`; at 0 starts the attract demo on the second
@@ -254,19 +255,19 @@ void UiCmd_CountdownToDemo(s32 dt) {
     char base[8];
     char name[0x80];
     GameSubContext* sub = gGameSubContext;
-    s32 left = sub->unk5BC - dt;
-    sub->unk5BC = left;
+    s32 left = sub->idleTimer - dt;
+    sub->idleTimer = left;
     if (left <= 0) {
         char* level = base;
         Name8_ToBaseName(level, gLevelTable->levels[1]->name);
         Name8_ToString(name, level);
-        strcpy(sub->unk16C, name);
-        sub->unk5C4 = 1;
-        sub->unk5BC = 10000;
+        strcpy(sub->demoName, name);
+        sub->demoRequested = 1;
+        sub->idleTimer = 10000;
         sub->levelIndex = 1;
-        strcpy(sub->unk17C, name);
+        strcpy(sub->levelName, name);
         setLevelItem(sub, "LV1");
-        sub->unk178 = 1;
+        sub->frontEndScreen = 1;
         gRouteMap->loadHouses();
     }
 }
@@ -283,7 +284,7 @@ void UiCmd_SetSfxVolume(u8 volume) {
 void UiCmd_LeaveSoundMenu() {
     ((MenuSlider*)gUiManager->focus)->step = 0;
     gSfxPlayer->stopAll();
-    char* back = gUiManager->screen->unk150;
+    char* back = gUiManager->screen->callerName;
     if (back[0] != '\0') {
         gUiManager->hideScreen();
         gUiManager->showScreen(back);
@@ -321,11 +322,11 @@ void UiCmd_FillScoreScreen() {
     char level[8];
     char score[0x10];
     ObjectRecord_Props5* props = (ObjectRecord_Props5*)gObjectNameTable->find("YSC1")->props;
-    Name8_Copy(level, gGameSubContext->unk17C);
+    Name8_Copy(level, gGameSubContext->levelName);
     strcpy(props->caption, gLevelTable->find(level)->title);
     props = (ObjectRecord_Props5*)gObjectNameTable->find("YSC3")->props;
     LevelTable* levels = gLevelTable;
-    sprintf(score, "%d", levels->unk68 + levels->getExtraScore());
+    sprintf(score, "%d", levels->score + levels->getExtraScore());
     strcpy(props->caption, score);
     GameObject* name = gObjectNameTable->find("YSC4");
     strcpy(((ObjectRecord_Props5*)name->props)->caption, gGameSettings->name);
@@ -386,7 +387,7 @@ void UiCmd_FillHighScoresO() {
     u32 level;
     u32 n;
 
-    LevelRecord* records = gGameSubContext->unk98;
+    LevelRecord* records = gGameSubContext->levelRecords;
     for (i = 0; i < 5; i++) {
         totals[i].score = 0;
         totals[i].unk4 = -1;
@@ -395,7 +396,7 @@ void UiCmd_FillHighScoresO() {
     for (level = 0; level < 0x1C; level++) {
         rec = &records[level];
         for (i = 0; i < 5; i++) {
-            if (rec->entries[(u8)i].unk0 != 0) {
+            if (rec->entries[(u8)i].score != 0) {
                 char* name = rec->entries[(u8)i].name;
                 HighScore_AddName(totals, name);
             }
@@ -407,7 +408,7 @@ void UiCmd_FillHighScoresO() {
             u32 best = 0;
             for (i = 0; i < 5; i++) {
                 if (strcmp(rec->entries[(u8)i].name, totals[n].name) == 0) {
-                    u32 score = rec->entries[(u8)i].unk0;
+                    u32 score = rec->entries[(u8)i].score;
                     if (best < score) {
                         best = score;
                     }
@@ -443,17 +444,17 @@ void UiCmd_FillHighScoresN() {
     ObjectRecord_Props5* props;
     u32 i;
 
-    LevelRecord* rec = &gGameSubContext->unk98[gGameSubContext->unkE8];
+    LevelRecord* rec = &gGameSubContext->levelRecords[gGameSubContext->highScoreLevel];
     for (i = 0; i < 5; i++) {
         GameObject* e = gObjectNameTable->find(scoreItems[i]);
         props = (ObjectRecord_Props5*)e->props;
-        sprintf(text, "%06d", rec->entries[(u8)i].unk0);
+        sprintf(text, "%06d", rec->entries[(u8)i].score);
         strcpy(props->caption, text);
     }
     for (i = 0; i < 5; i++) {
         GameObject* e = gObjectNameTable->find(nameItems[i]);
         props = (ObjectRecord_Props5*)e->props;
-        if (rec->entries[(u8)i].unk0 == 0) {
+        if (rec->entries[(u8)i].score == 0) {
             setText(props->caption, "NONE");
         } else {
             strcpy(props->caption, rec->entries[(u8)i].name);
@@ -470,11 +471,11 @@ void UiCmd_FillHighScoresB() {
     ObjectRecord_Props5* props;
     u32 i;
 
-    LevelRecord* rec = &gGameSubContext->unk98[gGameSubContext->unkE8];
+    LevelRecord* rec = &gGameSubContext->levelRecords[gGameSubContext->highScoreLevel];
     for (i = 0; i < 5; i++) {
         GameObject* e = gObjectNameTable->find(scoreItems[i]);
         props = (ObjectRecord_Props5*)e->props;
-        sprintf(text, "%06d", rec->entries[(u8)i].unk0);
+        sprintf(text, "%06d", rec->entries[(u8)i].score);
         strcpy(props->caption, text);
     }
     for (i = 0; i < 5; i++) {
@@ -486,7 +487,7 @@ void UiCmd_FillHighScoresB() {
 
 // Shows the normal high scores of the shown level, or of the next normal level.
 void UiCmd_RefreshN() {
-    u32 i = gGameSubContext->unkE8;
+    u32 i = gGameSubContext->highScoreLevel;
     u32 last = gLevelTable->count - 1;
     LevelInfo** levels = gLevelTable->levels;
     while (1) {
@@ -498,14 +499,14 @@ void UiCmd_RefreshN() {
             i = 0;
         }
     }
-    gGameSubContext->unkE8 = i;
+    gGameSubContext->highScoreLevel = i;
     UiCmd_FillHighScoresN();
     UiCmd_FillLevelNameN();
 }
 
 // Shows the bonus high scores of the shown level, or of the next bonus level.
 void UiCmd_RefreshB() {
-    u32 i = gGameSubContext->unkE8;
+    u32 i = gGameSubContext->highScoreLevel;
     u32 last = gLevelTable->count - 1;
     LevelInfo** levels = gLevelTable->levels;
     while (1) {
@@ -517,7 +518,7 @@ void UiCmd_RefreshB() {
             i = 0;
         }
     }
-    gGameSubContext->unkE8 = i;
+    gGameSubContext->highScoreLevel = i;
     UiCmd_FillHighScoresB();
     UiCmd_FillLevelNameB();
 }
@@ -525,7 +526,7 @@ void UiCmd_RefreshB() {
 // Steps the bonus high-score screen to the next bonus level (kind != 0), wrapping.
 void UiCmd_NextLevelB() {
     LevelTable* table = gLevelTable;
-    u32 i = gGameSubContext->unkE8;
+    u32 i = gGameSubContext->highScoreLevel;
     i++;
     u32 count = table->count;
     u32 last = count - 1;
@@ -542,7 +543,7 @@ void UiCmd_NextLevelB() {
             i = 0;
         }
     }
-    gGameSubContext->unkE8 = i;
+    gGameSubContext->highScoreLevel = i;
     LevelInfo* level = table->levels[i];
     strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("BHAR");
@@ -557,14 +558,14 @@ void UiCmd_FillLevelNameB() {
     ObjectNameTable* names = gObjectNameTable;
     GameSubContext* sub = gGameSubContext;
     LevelTable* table = gLevelTable;
-    LevelInfo* level = table->levels[sub->unkE8];
+    LevelInfo* level = table->levels[sub->highScoreLevel];
     strcpy(((ObjectRecord_Props5*)names->find("BHB4")->props)->caption, level->title);
 }
 
 // Shows the normal level's name on "NHB4" (and draws it once on "DUMY").
 void UiCmd_FillLevelNameN() {
     char name[0x20];
-    LevelInfo* level = levelTable()->levels[subContext()->unkE8];
+    LevelInfo* level = levelTable()->levels[subContext()->highScoreLevel];
     ObjectRecord_Props5* props = (ObjectRecord_Props5*)item("NHB4")->props;
     strcpy(name, level->title);
     char* text = name;
@@ -576,7 +577,7 @@ void UiCmd_FillLevelNameN() {
 // Steps the bonus high-score screen to the previous bonus level, wrapping.
 void UiCmd_PrevLevelB() {
     LevelTable* table = gLevelTable;
-    s32 i = gGameSubContext->unkE8;
+    s32 i = gGameSubContext->highScoreLevel;
     i--;
     u32 count = table->count;
     u32 last = count - 1;
@@ -593,7 +594,7 @@ void UiCmd_PrevLevelB() {
             i = last - 1;
         }
     }
-    gGameSubContext->unkE8 = i;
+    gGameSubContext->highScoreLevel = i;
     LevelInfo* level = table->levels[i];
     strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("BHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("BHAL");
@@ -606,7 +607,7 @@ void UiCmd_PrevLevelB() {
 // Steps the normal high-score screen to the next normal level (kind 0), wrapping.
 void UiCmd_NextLevelN() {
     LevelTable* table = gLevelTable;
-    u32 i = gGameSubContext->unkE8;
+    u32 i = gGameSubContext->highScoreLevel;
     i++;
     u32 count = table->count;
     u32 last = count - 1;
@@ -623,7 +624,7 @@ void UiCmd_NextLevelN() {
             i = 0;
         }
     }
-    gGameSubContext->unkE8 = i;
+    gGameSubContext->highScoreLevel = i;
     LevelInfo* level = table->levels[i];
     strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("NHAR");
@@ -635,7 +636,7 @@ void UiCmd_NextLevelN() {
 // Steps the normal high-score screen to the previous normal level, wrapping.
 void UiCmd_PrevLevelN() {
     LevelTable* table = gLevelTable;
-    s32 i = gGameSubContext->unkE8;
+    s32 i = gGameSubContext->highScoreLevel;
     i--;
     u32 count = table->count;
     u32 last = count - 1;
@@ -652,7 +653,7 @@ void UiCmd_PrevLevelN() {
             i = last - 1;
         }
     }
-    gGameSubContext->unkE8 = i;
+    gGameSubContext->highScoreLevel = i;
     LevelInfo* level = table->levels[i];
     strcpy(((ObjectRecord_Props5*)gObjectNameTable->find("NHB4")->props)->caption, level->title);
     UiElement* arrow = (UiElement*)gObjectNameTable->find("NHAL");
@@ -663,7 +664,7 @@ void UiCmd_PrevLevelN() {
 
 // Plays "SDLS"'s select animation.
 void UiCmd_SelectSdls() {
-    ((UiElement*)gObjectNameTable->find("SDLS"))->vfunc75();
+    ((UiElement*)gObjectNameTable->find("SDLS"))->playSelectAnim();
 }
 
 // "SDLM" idles; "SDSW" turns to it (animation 0xBA).
@@ -679,7 +680,7 @@ void UiCmd_ShowSdlm() {
 
 // Plays "SDLM"'s select animation.
 void UiCmd_SelectSdlm() {
-    ((UiElement*)gObjectNameTable->find("SDLM"))->vfunc75();
+    ((UiElement*)gObjectNameTable->find("SDLM"))->playSelectAnim();
 }
 
 // Saves the game (modes 4: a new save, 5: over the old one).
@@ -697,12 +698,12 @@ void UiCmd_LoadGame(s32) {
     gPakSaveMenu->loadGame();
 }
 
-// Plays "SND"'s select animation (vfunc75).
+// Plays "SND"'s select animation.
 void UiCmd_SelectSnd() {
-    ((UiElement*)gObjectNameTable->find("SND"))->vfunc75();
+    ((UiElement*)gObjectNameTable->find("SND"))->playSelectAnim();
 }
 
-// Sets the sliders "SE3" and "SE4" to the throw angle and GameSettings::unk1E.
+// Sets the sliders "SE3" and "SE4" to the throw angle and GameSettings::turnSensitivity.
 void UiCmd_FillAngleSliders() {
     GameSettings* settings = gGameSettings;
     MenuSlider* slider = (MenuSlider*)gObjectNameTable->find("SE3");
@@ -711,7 +712,7 @@ void UiCmd_FillAngleSliders() {
     slider->stepAndPose();
     slider = (MenuSlider*)gObjectNameTable->find("SE4");
     DEBUG_ASSERT(slider != NULL);
-    slider->setSliderValue(settings->unk1E);
+    slider->setSliderValue(settings->turnSensitivity);
     slider->stepAndPose();
 }
 
@@ -739,7 +740,7 @@ void UiCmd_OpenSoundMenu() {
 // Shows the chosen button layout on the option item "CCPT".
 void UiCmd_FillLayoutChoice() {
     ObjectRecord_Props2* choice = (ObjectRecord_Props2*)gObjectNameTable->find("CCPT")->props;
-    s32 layout = gGameSubContext->unk130;
+    s32 layout = gGameSubContext->buttonLayout;
     choice->index = layout;
 }
 
@@ -748,7 +749,7 @@ void UiCmd_ShowControls(s32 layout) {
     s32 i;
     s32 action = 0;
     s32 mode = layout;
-    gGameSubContext->unk130 = mode;
+    gGameSubContext->buttonLayout = mode;
     PlayerInput* input = (PlayerInput*)gInputRouter->handlers[1];
     input->selectLayout();
     input->setMaps((InputHandler_Maps*)&gButtonLayout);
@@ -842,7 +843,7 @@ u8 UiCommandRegistry::nextSlot() {
 
 UiCommand* UiCommandRegistry::find(const char* name, s32 kind) {
     s32 i;
-    for (i = 0; i < UNK_800D991C_ENTRIES; i++) {
+    for (i = 0; i < UI_COMMAND_MAX; i++) {
         UiCommand* e = commandAt(this, i);
         s32 match = FALSE;
         if (strcmp(name, e->name) == 0) {

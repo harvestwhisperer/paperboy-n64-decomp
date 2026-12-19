@@ -18,15 +18,15 @@ N64OffscreenDevice::~N64OffscreenDevice() {
 
 void N64OffscreenDevice::attach(GolCommonDrawState* drawState, GolSurface* surface) {
     this->GolSurfaceDevice::attach(drawState, surface);
-    this->ctx = (N64RenderContext*)drawState->unk1C;
+    this->ctx = (N64RenderContext*)drawState->currentDevice;
     this->flags |= 0x100;
 }
 
 void N64OffscreenDevice::close() {
     this->GolSurfaceDevice::close();
-    if (this->unk8 != NULL) {
-        ((N64Camera*)this->unk8)->bindDevice(NULL);
-        this->unk8 = NULL;
+    if (this->camera != NULL) {
+        ((N64Camera*)this->camera)->bindDevice(NULL);
+        this->camera = NULL;
     }
     this->ctx = NULL;
     this->flags = 0;
@@ -37,21 +37,21 @@ void N64OffscreenDevice::setClearColor(ColorRGBA* color) {
 }
 
 void N64OffscreenDevice::setCamera(GolCameraBase* camera) {
-    this->unk8 = camera;
+    this->camera = camera;
     ((N64Camera*)camera)->bindDevice(this);
 }
 
 // Starts a frame on its own surface with its own camera through the render context.
 void N64OffscreenDevice::beginFrame(N64OffscreenDevice_BeginArgs arg, s32 flags) {
     this->ctx->waitForFreeTask();
-    ((N64Camera*)this->unk8)->prepare(this->ctx->frame);
-    FrustumData frustum = this->unk8->frustum;
-    this->ctx->unk48 = frustum;
-    this->ctx->beginSceneOnTarget(flags, this->surface, this->unk8, &this->clearColor);
+    ((N64Camera*)this->camera)->prepare(this->ctx->frame);
+    FrustumData frustum = this->camera->frustum;
+    this->ctx->frustum = frustum;
+    this->ctx->beginSceneOnTarget(flags, this->surface, this->camera, &this->clearColor);
 }
 
 void N64OffscreenDevice::applyCamera() {
-    this->ctx->applyCameraFor(this->unk8);
+    this->ctx->applyCameraFor(this->camera);
 }
 
 void N64OffscreenDevice::endScene() {

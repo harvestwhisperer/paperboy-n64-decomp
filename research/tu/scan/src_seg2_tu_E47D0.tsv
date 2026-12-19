@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011C3F0	claimSlot__18EffectResourceListP6EffectUl	460					0	0		start
-8011C5BC	removeHandle__18EffectResourceListP12Unk_800CAA20	272	0	0	-	-	0	0		no
+8011C5BC	removeHandle__18EffectResourceListP8TrackObj	272	0	0	-	-	0	0		no
 8011C6CC	claimByName__18EffectResourceListPCcP6Effect	164	0	0	-	-	0	0		no
 8011C770	claimAny__18EffectResourceListP6Effect	56	1	1	-	-	0	0		open
 8011C7A8	canClaim__18EffectResourceListSc	76	0	0	-	-	0	0		no
-8011C7F4	addNamed__18EffectResourceListPCcP12Unk_800CAA20	228	0	0	-	-	0	0		no
-8011C8D8	add__18EffectResourceListP12Unk_800CAA20	88	0	0	-	-	1	0		no
+8011C7F4	addNamed__18EffectResourceListPCcP8TrackObj	228	0	0	-	-	0	0		no
+8011C8D8	add__18EffectResourceListP8TrackObj	88	0	0	-	-	1	0		no
 8011C930	update__18EffectResourceListPv	8	1	1	-	-	0	0		open
 8011C938	clear__18EffectResourceList	64	0	0	-	-	0	0		no
 8011C978	setKind__18EffectResourceListl	8	0	0	-	-	0	0		no

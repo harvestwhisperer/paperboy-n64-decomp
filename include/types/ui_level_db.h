@@ -4,14 +4,16 @@
 #include "common.h"
 #include "types/level_db.h"
 
+class UiManager;
+
 // ui_level_db: a level section (LevelDb) the six game states build (constructor) and load
 // (load) from a script in a named directory, then from the hazard's own `<TYPE>.LDB`;
-// its one instance is D_80127530. unk48 is gUiManager (ui_manager) when loaded.
+// its one instance is gUiLevelDb. uiManager is gUiManager (ui_manager) when loaded.
 class UiLevelDb : public LevelDb {
   public:
-    /* 0x48 */ void* unk48;
-    /* 0x4C */ char name[0x20];
-    /* 0x6C */ char unk6C[8];
+    /* 0x48 */ UiManager* uiManager;
+    /* 0x4C */ char dirName[0x20];
+    /* 0x6C */ char dbName[8];
 
     void loadHudDb();
     virtual void* createObject(ObjectRecord* arg, s32 a2);
@@ -20,7 +22,7 @@ class UiLevelDb : public LevelDb {
     ~UiLevelDb();
     UiLevelDb();
     void getName(char* out);
-    void setName(const char* name);
+    void setName(const char* dirName);
     virtual void* getWorld();
     static UiLevelDb* getInstance();
 };

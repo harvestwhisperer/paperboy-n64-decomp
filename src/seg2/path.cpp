@@ -107,7 +107,7 @@ void Path::translate(Vec3f* offset) {
     }
 }
 
-void Path::func_80113060() {
+void Path::func_80113060(Path* other) {
 }
 
 void Path::assign(Path* other) {

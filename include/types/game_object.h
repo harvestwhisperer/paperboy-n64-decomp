@@ -18,42 +18,42 @@ struct ObjectRecord_Props;
 
 // GameObject::flags
 #define GAMEOBJ_ACTIVE 0x1         // updated and drawn
-#define GAMEOBJ_REMOVED 0x2        // taken out of the world (func_800FA504)
-#define GAMEOBJ_SOUND_4 0x4        // with 0x8: sounds play while unk_D0 is clear
-#define GAMEOBJ_SOUND_8 0x8
-#define GAMEOBJ_10 0x10
+#define GAMEOBJ_REMOVED 0x2        // taken out of the world (GameObject::remove)
+#define GAMEOBJ_AWAKE 0x4          // near the player (ScriptedObject::activate, deactivate)
+#define GAMEOBJ_ALWAYS_ACTIVE 0x8  // runs although not awake (VAR_ALWAYSACTIVE)
+#define GAMEOBJ_FROZEN 0x10        // slowed down (freeze)
 #define GAMEOBJ_INSTANCED 0x20     // made from a record (ObjectRecord) of the object list
-#define GAMEOBJ_NO_Z 0x40          // collides without the depth test (testCollision)
-#define GAMEOBJ_LISTED 0x80        // in the moving-object list (gCollisionManager)
-#define GAMEOBJ_100 0x100
-#define GAMEOBJ_200 0x200          // its sounds keep their volume (sfx_voice)
-#define GAMEOBJ_400 0x400
+#define GAMEOBJ_MOVABLE 0x40       // pushed out of what it hits (ObjectDesc::movable)
+#define GAMEOBJ_PASS_THROUGH 0x80  // out of the collision grid (setPassThrough)
+#define GAMEOBJ_COLLIDE 0x100      // a CollideObject
+#define GAMEOBJ_PLAYER 0x200       // the player
+#define GAMEOBJ_HOUSE 0x400        // a HouseObject
 #define GAMEOBJ_COIN 0x800         // drops a coin ("GIcoin") once (dropCoin)
 #define GAMEOBJ_COIN_DROPPED 0x1000
 #define GAMEOBJ_2000 0x2000
-#define GAMEOBJ_HIDDEN 0x8000      // func_800FA484
-#define GAMEOBJ_10000 0x10000
-#define GAMEOBJ_20000 0x20000
+#define GAMEOBJ_HIDDEN 0x8000      // GameObject::hide
+#define GAMEOBJ_PAPER 0x10000      // a thrown paper ("gopapr")
+#define GAMEOBJ_SCORED 0x20000     // has given its points (addScore)
 
 // GameObject::flags by bit (the accessors read these).
 struct GameObjectFlags {
     u32 pad18 : 14;
-    u32 bit17 : 1;
-    u32 bit16 : 1;
+    u32 scored : 1;
+    u32 paper : 1;
     u32 hidden : 1;
-    u32 bit14 : 1;
+    u32 variantSet : 1;
     u32 bit13 : 1;
     u32 coinDropped : 1;
     u32 coin : 1;
-    u32 bit10 : 1;
-    u32 bit9 : 1;
-    u32 bit8 : 1;
+    u32 houseObject : 1;
+    u32 player : 1;
+    u32 collideObject : 1;
     u32 passThrough : 1;
-    u32 onGround : 1;
+    u32 movable : 1;
     u32 instanced : 1;
     u32 frozen : 1;
-    u32 sound8 : 1;
-    u32 sound4 : 1;
+    u32 alwaysActive : 1;
+    u32 awake : 1;
     u32 removed : 1;
     u32 active : 1;
 };
@@ -71,8 +71,8 @@ class GameObject : public DispatchEntity {
     /* 0x38 */ CollisionGridLink link;
     /* 0x5C */ WorldObject* obj;        // the world object it shows
     /* 0x60 */ Effect* effects;    // its effects, a list through Effect::next
-    /* 0x64 */ u8 unk64;                 // the record's unk9
-    /* 0x65 */ u8 unk65;                 // the record's properties type
+    /* 0x64 */ u8 recordId;                 // the record's unk9
+    /* 0x65 */ u8 propsType;                 // the record's properties type
     /* 0x66 */ u8 numItems;
     /* 0x67 */ u8 numSpheres;
     /* 0x68 */ u8 numBlobs;
@@ -93,13 +93,13 @@ class GameObject : public DispatchEntity {
     /* 0xB0 */ Vec3f dir;                // its orientation in the parent's frame
     /* 0xBC */ Vec3f up;
     /* 0xC8 */ s32 unkC8;
-    /* 0xCC */ u16 useFlags;                // the record's unk48
-    /* 0xCE */ u8 useSubscribers;                 // the record's unk4A
-    /* 0xD0 */ s32 unkD0;                // set by vfunc40; mutes the sounds of GAMEOBJ_SOUND_*
+    /* 0xCC */ u16 useFlags;                // the record's useFlags
+    /* 0xCE */ u8 useSubscribers;                 // the record's useSubscribers
+    /* 0xD0 */ s32 retired;                // set by retire: stops the object (isRunning)
 
     GameObject();
 
-    // Slots 22-56, after MessageEntity's vfunc20 and destructor; the inline ones are defined
+    // Slots 22-56, after MessageEntity's onMessage and destructor; the inline ones are defined
     // after the class, the others in game_object.
     virtual void openSounds();                     // opens the sound bank
     virtual void setWorldObject(WorldObject* obj);    // sets the world object
@@ -111,13 +111,13 @@ class GameObject : public DispatchEntity {
     GameObject* GameObject_GetNext();
     WorldObject* getWorldObject();
     u32 isInstanced();
-    u32 keepsSoundVolume();
-    u32 func_800FA9FC();
-    u32 func_800FA9EC();
-    u32 func_800FA9E0();
-    void func_800FA9CC();
-    u32 func_800FA9BC();
-    void func_800FA9A8();
+    u32 isPlayerObject();
+    u32 isCollideObject();
+    u32 isHouseObject();
+    u32 isPaper();
+    void setPaper();
+    u32 isScored();
+    void setScored();
     void setCoin(s32 on);
     u32 hasCoin();
     void setCoinDropped(s32 on);
@@ -136,7 +136,7 @@ class GameObject : public DispatchEntity {
     virtual void advance(s32 steps);            // advances the effects
     virtual s32 render();                      // draws
     virtual void startObject();                     // starts: coin check, sounds
-    virtual s32 getMass();                      // the description's unk70
+    virtual s32 getMass();                      // the description's mass
     virtual void getOrientation(Vec3f* dir, Vec3f* up); // orientation
     virtual void turnTo(Vec3f* dir, Vec3f* up); // sets the orientation
     virtual void moveTo(Vec3f* pos, s32 arg);  // sets the position
@@ -150,19 +150,19 @@ class GameObject : public DispatchEntity {
     u32 isRemoved();
     u32 isHidden();
     s32 isRetired();
-    s32 canPlaySounds();
-    u32 soundsEnabled();
-    void enableSounds();
-    void disableSounds();
+    s32 isRunning();
+    u32 isAlwaysActive();
+    void setAlwaysActive();
+    void clearAlwaysActive();
     u32 isFrozen();
     virtual void remove();                     // removes it from the world
     virtual void hide();                     // hides it
     virtual void retire();
     virtual void freeze(s32 arg, f32 value);
     virtual void unfreeze();
-    u32 isOnGround();
-    void setOnGround();
-    void clearOnGround();
+    u32 isMovable();
+    void setMovable();
+    void clearMovable();
     u8 getRecordId();
     virtual void playBankSound(s32 id);               // plays a sound of the bank
     virtual void playSound(s32 id);               // the same, by game sound id
@@ -201,7 +201,7 @@ class GameObject : public DispatchEntity {
     Effect* findEffect(const char* name);
     void addEffect(Effect* effect);
     u32 staysUpright();
-    u32 func_800F9838() asm("func_800F9838");
+    u32 tiltsToGround();
     u32 followsGround();
     void playClassSounds(GameObject* other);
     void closeSounds();
@@ -263,32 +263,32 @@ inline u32 GameObject::isInstanced() {
     return GAMEOBJ_BITS(this)->instanced;
 }
 
-inline u32 GameObject::keepsSoundVolume() {
-    return GAMEOBJ_BITS(this)->bit9;
+inline u32 GameObject::isPlayerObject() {
+    return GAMEOBJ_BITS(this)->player;
 }
 
-inline u32 GameObject::func_800FA9FC() {
-    return GAMEOBJ_BITS(this)->bit8;
+inline u32 GameObject::isCollideObject() {
+    return GAMEOBJ_BITS(this)->collideObject;
 }
 
-inline u32 GameObject::func_800FA9EC() {
-    return GAMEOBJ_BITS(this)->bit10;
+inline u32 GameObject::isHouseObject() {
+    return GAMEOBJ_BITS(this)->houseObject;
 }
 
-inline u32 GameObject::func_800FA9E0() {
-    return GAMEOBJ_BITS(this)->bit16;
+inline u32 GameObject::isPaper() {
+    return GAMEOBJ_BITS(this)->paper;
 }
 
-inline void GameObject::func_800FA9CC() {
-    flags |= GAMEOBJ_10000;
+inline void GameObject::setPaper() {
+    flags |= GAMEOBJ_PAPER;
 }
 
-inline u32 GameObject::func_800FA9BC() {
-    return GAMEOBJ_BITS(this)->bit17;
+inline u32 GameObject::isScored() {
+    return GAMEOBJ_BITS(this)->scored;
 }
 
-inline void GameObject::func_800FA9A8() {
-    flags |= GAMEOBJ_20000;
+inline void GameObject::setScored() {
+    flags |= GAMEOBJ_SCORED;
 }
 
 inline void GameObject::setCoin(s32 on) {
@@ -388,30 +388,30 @@ inline u32 GameObject::isHidden() {
 }
 
 inline s32 GameObject::isRetired() {
-    return unkD0;
+    return retired;
 }
 
-inline s32 GameObject::canPlaySounds() {
+inline s32 GameObject::isRunning() {
     s32 on;
 
-    if (flags & (GAMEOBJ_SOUND_4 | GAMEOBJ_SOUND_8)) {
-        on = unkD0 == 0;
+    if (flags & (GAMEOBJ_AWAKE | GAMEOBJ_ALWAYS_ACTIVE)) {
+        on = retired == 0;
     } else {
         on = 0;
     }
     return on;
 }
 
-inline u32 GameObject::soundsEnabled() {
-    return GAMEOBJ_BITS(this)->sound8;
+inline u32 GameObject::isAlwaysActive() {
+    return GAMEOBJ_BITS(this)->alwaysActive;
 }
 
-inline void GameObject::enableSounds() {
-    flags |= GAMEOBJ_SOUND_8;
+inline void GameObject::setAlwaysActive() {
+    flags |= GAMEOBJ_ALWAYS_ACTIVE;
 }
 
-inline void GameObject::disableSounds() {
-    flags &= ~GAMEOBJ_SOUND_8;
+inline void GameObject::clearAlwaysActive() {
+    flags &= ~GAMEOBJ_ALWAYS_ACTIVE;
 }
 
 inline u32 GameObject::isFrozen() {
@@ -419,27 +419,27 @@ inline u32 GameObject::isFrozen() {
 }
 
 inline void GameObject::freeze(s32 arg, f32 value) {
-    flags |= GAMEOBJ_10;
+    flags |= GAMEOBJ_FROZEN;
 }
 
 inline void GameObject::unfreeze() {
-    flags &= ~GAMEOBJ_10;
+    flags &= ~GAMEOBJ_FROZEN;
 }
 
-inline u32 GameObject::isOnGround() {
-    return GAMEOBJ_BITS(this)->onGround;
+inline u32 GameObject::isMovable() {
+    return GAMEOBJ_BITS(this)->movable;
 }
 
-inline void GameObject::setOnGround() {
-    flags |= GAMEOBJ_NO_Z;
+inline void GameObject::setMovable() {
+    flags |= GAMEOBJ_MOVABLE;
 }
 
-inline void GameObject::clearOnGround() {
-    flags &= ~GAMEOBJ_NO_Z;
+inline void GameObject::clearMovable() {
+    flags &= ~GAMEOBJ_MOVABLE;
 }
 
 inline u8 GameObject::getRecordId() {
-    return unk64;
+    return recordId;
 }
 
 #endif

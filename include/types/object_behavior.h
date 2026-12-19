@@ -27,7 +27,7 @@ class ObjectBehavior {
     /* 0x10 */ Path* paths;       // count 0x48
     /* 0x14 */ Region* regions;       // count 0x4C
     /* 0x18 */ ByteSet* varIds;
-    /* 0x1C */ s32* varValues;                // count 0x3C, with unk20
+    /* 0x1C */ s32* varValues;                // varCount values, of varNames
     /* 0x20 */ s32* varNames;
     /* 0x24 */ u32 timerCount;
     /* 0x28 */ TimedEvent* timers;
@@ -41,7 +41,7 @@ class ObjectBehavior {
     /* 0x48 */ u32 pathCount;
     /* 0x4C */ u32 regionCount;
     /* 0x50 */ s32 effectCount;
-    /* 0x54 */ char (*effectNames)[8];      // unk50 effect names
+    /* 0x54 */ char (*effectNames)[8]; // effectCount of them
     /* 0x58 */ char name[8];
 
     ObjectBehavior();

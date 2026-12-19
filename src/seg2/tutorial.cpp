@@ -95,7 +95,7 @@ static inline u32 didAction(Player* player, u32 bits) {
 
 Tutorial::Tutorial() {
     gTutorial = this;
-    hidden = 0;
+    exitReached = 0;
 }
 
 Tutorial::~Tutorial() {
@@ -186,7 +186,7 @@ void Tutorial::update(s32 dt) {
     RoundClock* clock = gRoundClock;
     UiManager* hub = gUiManager;
     s32 paused = FALSE;
-    if (clock->running == 0 || hub->unkB4 != 0 || clock->isPaused() != 0) {
+    if (clock->running == 0 || hub->paused != 0 || clock->isPaused() != 0) {
         paused = TRUE;
     }
     if (paused) {
@@ -195,7 +195,7 @@ void Tutorial::update(s32 dt) {
     if (showing == 0) {
         runTimedStep(dt, 2000);
     }
-    if (player->canThrow() == 0) {
+    if (player->isInControl() == 0) {
         return;
     }
     switch (step) {
@@ -267,11 +267,11 @@ void Tutorial::pauseForStep() {
 }
 
 void Tutorial::resumeRound() {
-    InputRouter* camera = gInputRouter;
+    InputRouter* router = gInputRouter;
     RoundClock* clock = gRoundClock;
     gUiManager->hideScreen();
     clock->setPaused(0);
-    camera->setMode(1);
+    router->setMode(1);
     if (gPlayer != NULL) {
         gPlayer->unpause();
     }
@@ -305,10 +305,10 @@ void Tutorial::draw() {
     RoundClock* clock = gRoundClock;
     UiManager* hub = gUiManager;
     s32 off = FALSE;
-    if (clock->running == 0 || hub->unkB4 != 0) {
+    if (clock->running == 0 || hub->paused != 0) {
         off = TRUE;
     }
-    if (!off && hidden == 0) {
+    if (!off && exitReached == 0) {
         TextRenderer* text = gTextRenderer;
         Vec3f pos = { 0.0f, 2.5f, 0.0f };
         text->scale = 1.0f;
@@ -319,7 +319,7 @@ void Tutorial::draw() {
             box->render();
             box->disappear();
             GameObject* dumy = gObjectNameTable->find("DUMY");
-            text->unk14 = 1;
+            text->color = 1;
             text->drawFormatted(gTutorialTexts[step], dumy, 0.0f, 6.0f, 1.0f, 0);
         }
     }
@@ -352,7 +352,7 @@ void Tutorial::nextStep() {
     step++;
 }
 
-void Tutorial::func_800EA73C(s32 dt) {
+void Tutorial::testBundle(s32 dt) {
     s8 max = player->getVar(OBB_VAR_MAXPAPERS);
     s8 cur = player->getVar(OBB_VAR_PAPERS);
     if (cur == max) {
@@ -375,25 +375,25 @@ void Tutorial::testPorchDelivery(s32 dt) {
     }
 }
 
-void Tutorial::func_800EA628(s32 dt) {
+void Tutorial::testWindow(s32 dt) {
     if (player->actions & 0x800000) {
         closeBox();
     }
 }
 
-void Tutorial::func_800EA5CC(s32 dt) {
+void Tutorial::testTrashCan(s32 dt) {
     if (player->actions & 0x01000000) {
         closeBox();
     }
 }
 
-void Tutorial::func_800EA570(s32 dt) {
+void Tutorial::testTurbo(s32 dt) {
     if (player->actions & 0x100000) {
         closeBox();
     }
 }
 
-void Tutorial::func_800EA514(s32 dt) {
+void Tutorial::testUsePowerup(s32 dt) {
     if (player->actions & 0x02000000) {
         closeBox();
     }
@@ -440,12 +440,12 @@ void Tutorial::testFastSpin(s32 dt) {
     Player* p = player;
     s32 done = FALSE;
     s32 still = FALSE;
-    if (p->unk1A4 == 0) {
-        still = p->unk1A0 == 0;
+    if (p->backGrounded == 0) {
+        still = p->frontGrounded == 0;
     }
     if (still) {
         s32 moving = FALSE;
-        if (p->unk164 != 0 || p->unk168 != 0) {
+        if (p->skidLeftHeld != 0 || p->skidRightHeld != 0) {
             moving = TRUE;
         }
         if (moving) {
@@ -459,7 +459,7 @@ void Tutorial::testFastSpin(s32 dt) {
 
 void Tutorial::testPoseStunt(s32 dt) {
     Player* p = player;
-    if ((p->unk184 | p->unk188 | p->unk18C | p->unk190) != 0) {
+    if ((p->pose1Held | p->pose2Held | p->pose3Held | p->pose4Held) != 0) {
         closeBox();
     }
 }

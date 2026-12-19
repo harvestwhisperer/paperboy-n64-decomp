@@ -1,9 +1,9 @@
 # src/seg2/effect_type1  us rom E4F80-E50BC  vram 8011CBA0-8011CCDC  10 functions
 # rodata: 1 labels 800BC9F0-800BCA60
-# table _vt.11EffectType1 (effect_type1, 12 ptrs): release__11EffectType1 update__11EffectType1l draw__11EffectType1 _._11EffectType1 setup__11EffectType1lP10GameObjectP12EffectRecord activate__11EffectType1 deactivate__11EffectType1 takeResource__11EffectType1P12Unk_800CAA20 releaseResource__11EffectType1  + elsewhere visual:1 effect:2
+# table _vt.11EffectType1 (effect_type1, 12 ptrs): release__11EffectType1 update__11EffectType1l draw__11EffectType1 _._11EffectType1 setup__11EffectType1lP10GameObjectP12EffectRecord activate__11EffectType1 deactivate__11EffectType1 takeResource__11EffectType1P8TrackObj releaseResource__11EffectType1  + elsewhere visual:1 effect:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | releaseResource__11EffectType1 | 8011CBA0 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 trail_effect
-no | takeResource__11EffectType1P12Unk_800CAA20 | 8011CBBC | 0x1C | - | - | tbl:_vt.11EffectType1 | - | effect | 0 | - | - | 4: effect_type4 model_effect palette_cycle_effect effect_type2
+no | takeResource__11EffectType1P8TrackObj | 8011CBBC | 0x1C | - | - | tbl:_vt.11EffectType1 | - | effect | 0 | - | - | 4: effect_type4 model_effect palette_cycle_effect effect_type2
 no | deactivate__11EffectType1 | 8011CBD8 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 trail_effect
 no | activate__11EffectType1 | 8011CBF4 | 0x1C | - | - | tbl:_vt.11EffectType1 | - | effect | 0 | - | - | 6: effect_type4 model_effect palette_cycle_effect particle_effect effect_type2 trail_effect
 ro-no ro:shared _vt.11EffectType1 da:- | draw__11EffectType1 | 8011CC10 | 0x20 | - | - | tbl:_vt.11EffectType1 | - | effect | 0 | - | - | 3: effect_type4 palette_cycle_effect effect_type2

@@ -16,8 +16,8 @@ value	name	context	status	evidence
 0x35	Length		confirmed	gObbKeywords; Obb_CompileScript: the compiled code size (CompiledScript::allocCode)
 0x34	Repeat		confirmed	gObbKeywords; Obb_CompileScript: code bytes 0x34 n, a trigger entry for the next n behaviour states (CompiledScript::findEntry)
 0x38	Name		confirmed	gObbKeywords; Obb_Load Regions/Effects/Timers/Groups/Paths record: a name (read; kept only for effects)
-0x3d	Global		confirmed	gObbKeywords; Obb_Load Regions/Paths record: Region::setAttached(0) / Path::unk10 = 1
-0x3e	Local		confirmed	gObbKeywords; Obb_Load Regions/Paths record: Region::setAttached(1) / Path::unk10 = 0
+0x3d	Global		confirmed	gObbKeywords; Obb_Load Regions/Paths record: Region::setAttached(0) / Path::global = 1
+0x3e	Local		confirmed	gObbKeywords; Obb_Load Regions/Paths record: Region::setAttached(1) / Path::global = 0
 0x3f	Fixed		confirmed	gObbKeywords; Obb_Load Paths record: Path::type = 1
 0x40	Spline		confirmed	gObbKeywords; Obb_Load Paths record: Path::type = 2
 0x41	Loose		confirmed	gObbKeywords; Obb_Load Paths record: Path::type = 3
@@ -86,15 +86,15 @@ value	name	context	status	evidence
 0x3c	NOT	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x3d	B	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x45	P	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
-0x46	R		confirmed	gObbKeywords; Obb_CompileScript: CompiledScript::unk5, the region the trigger needs (handleEvent); interpret/readArg: a region argument; interpret case 0x46: set unk10C
+0x46	R		confirmed	gObbKeywords; Obb_CompileScript: CompiledScript::region, the region the trigger needs (handleEvent); interpret/readArg: a region argument; interpret case 0x46: set unk10C
 0x3e	E	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x43	F	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x3f	V	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x40	I	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x41	S	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x42	T	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
-0x44	G		confirmed	gObbKeywords; Obb_Load Groups record: GroupDef::unk10; Obb_CompileScript: CompiledScript::unk4, the group the message's sender must be in (handleEvent); interpret/readArg: a group argument
-0x66	EVENT		confirmed	gObbKeywords; Obb_Load Timers record: TimedEvent::kind (the EV_ token sent); Obb_CompileScript: CompiledScript::unk0 (the EV_ key handleEvent matches); interpret case 0x66: handleEvent
+0x44	G		confirmed	gObbKeywords; Obb_Load Groups record: GroupDef::index; Obb_CompileScript: CompiledScript::group, the group the message's sender must be in (handleEvent); interpret/readArg: a group argument
+0x66	EVENT		confirmed	gObbKeywords; Obb_Load Timers record: TimedEvent::kind (the EV_ token sent); Obb_CompileScript: CompiledScript::event (the EV_ key handleEvent matches); interpret case 0x66: handleEvent
 0x47	RESET	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x48	JUMP	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)
 0x49	TURBO	op	confirmed	gObbKeywords; ScriptedObject::interpret: opcode or argument tag (Obb_CompileScript copies it into the code)

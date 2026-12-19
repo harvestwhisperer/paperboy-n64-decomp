@@ -28,11 +28,11 @@ summary below was written for both.
   screens "LV1".."LV12", "FI1".."FI3", "BN1".."BN12", "OPSC" (`D_800B6590`), "NEIG", "SPNP".
 - Data owned: `.rodata` above, jump tables, the vtable `_vt.9UiManager`; `.data` `gRoundHud`, `sLastClockSecond`, `gCrashQuips`
   (hint strings), `gUiManager`..`gLastScreenName` (instance, action-table pointers, last screen name),
-  `gDemoScreenIndex`/`gDemoScreens` (demo screens); `.bss` `gScreenShownTime`.
+  `gAutoRunIndex`/`gAutoRunSigns` (demo screens); `.bss` `gShownFrontEndScreen`.
 - Types: `include/types/ui_manager.h` (`UiManager`, `UiManager_Action`,
   `UI_ACTIONS_END`), `include/types/round_hud.h`; skeleton `include/types/object_table.h`
   (object_table's base).
-- Versions: pal adds a member at 0x12C (two accessors `func_pal_800DFCAC`/`func_pal_800DFCB8`,
+- Versions: pal adds a member at 0x12C (two accessors `isInsertPakShown__9UiManager`/`setInsertPakShown__9UiManagerl`,
   constructor zeroes it), the action tables end with 112 instead of 110 (`UI_ACTIONS_END`).
 
 ## Functions (ROM order)
@@ -54,7 +54,7 @@ Source order: `draw`, `setHudCamera`, `buildElements` (they call what is defined
 | `enterScreen__9UiManagerP9UiElement` | go to a screen, remembering the way back | matching |
 | `placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f` | place an element in another object's frame (UiManager method, asm label; no callers) | matching |
 | `showLevelSelect__9UiManager` | back to level select, focusing the next level | matching |
-| `setTrickScore__9UiManagerPCc` | trick score text, 3/2/1 s by difficulty | matching |
+| `setTrickTime__9UiManagerPCc` | trick score text, 3/2/1 s by difficulty | matching |
 | `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isLevelPlayable__9UiManagerUc`, `returnToLevelSelect__9UiManager`, `startObjects__9UiManager`, `getHouseCount__9UiManagerPCc`..`showScreenById__9UiManagerl`, `destroyElements__9UiManager`..`destroyElement__9UiManagerP10GameObject` | | matching |
 | `getTimeValue__9UiManager`, `setTimeValue__9UiManagerl` | "TIME" element's value | matching |
 | `makeModelItem__9UiManagerP12ObjectRecord`..`makeCommandItem__9UiManagerP12ObjectRecord` | element factories (`new` of other TUs' classes) | matching |
@@ -63,7 +63,7 @@ Source order: `draw`, `setHudCamera`, `buildElements` (they call what is defined
 | `makeTitleFlight__9UiManagerP12ObjectRecord`, `makeResults__9UiManagerP12ObjectRecord`, `makeLevelIntro__9UiManagerP12ObjectRecord`, `makeCaptionList__9UiManagerP12ObjectRecord` | factories of seg3's title flight (`UiTitleScreen`), results (`UiRoundResults`), level intro (`UiLevelIntro`), caption list (`UiScrollList`) | matching (pass 6 D) |
 | `_._9UiManager` | destructor | matching |
 | `__9UiManager` | constructor | matching |
-| `setResult__9UiManagerl`..`getInstance__9UiManager`, pal `func_pal_800DFCAC`/`DFCB8` | accessors | matching |
+| `setResult__9UiManagerl`..`getInstance__9UiManager`, pal `isInsertPakShown__9UiManager`/`DFCB8` | accessors | matching |
 
 ## Wording that the ROM decides
 - `hideChain`/`showChain` are recursive: `hideScreenElements` is `hideChain(screen)`, `reshowScreen` `showChain(screen)` and the first

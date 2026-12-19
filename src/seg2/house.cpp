@@ -11,7 +11,6 @@
 #include "src/seg2/round_clock.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/player.h"
-#include "src/seg2/newspaper.h"
 #include "src/main/name_utils.h"
 #include "src/seg2/route.h"
 #include "PR/os_libc.h"
@@ -46,7 +45,7 @@ House::~House() {
     }
 }
 
-void House::func_800F6974() {
+void House::init() {
 }
 
 // Joins the objects its keys name (child objects, flag 0x20) and sets its objects up.
@@ -235,7 +234,7 @@ void House::playPlayerSound() {
     gPlayer->playSound(0xF0);
 }
 
-// A subscriber's house damaged (once): the player's vfunc43 0x29, message 0x49.
+// A subscriber's house damaged (once): the player's playBankSound 0x29, message 0x49.
 void House::damage() {
     Route* route = gRoute;
     if (subscriber != 0 && damaged == 0) {
@@ -261,18 +260,18 @@ void House::bigStunt() {
 void House::deliver() {
     if (delivered == 0 && bonus == 0 && subscriber != 0) {
         gPlayer->showText("NICE");
-        gLevelTable->unk68 += 250;
-        gLevelTable->unk88 += 250;
+        gLevelTable->score += 250;
+        gLevelTable->deliveryScore += 250;
         gRoundClock->addSeconds(gDeliveryTimeBonus);
         gUiManager->setTimeValue(1);
-        func_80107500((u8*)gPlayer + 0x520, "DELIVERY", 250, gDeliveryTimeBonus);
+        gPlayer->tricks.showAward("DELIVERY", 250, gDeliveryTimeBonus);
         sendEvent(0x47);
         gPlayer->handleEvent(OBB_EV_Delivery);
         gRoute->dirty = 1;
         delivered = 1;
         playSound(S_Delivery);
         applyMaterials();
-        gRoundHud->flashHighlight();
+        gRoundHud->flashCount();
     }
 }
 
@@ -311,11 +310,11 @@ void House::perfect(f32 dist) {
             sprintf(text, "PERFECT");
         }
         gPlayer->showText(text);
-        gLevelTable->unk68 += 500;
-        gLevelTable->unk88 += 500;
+        gLevelTable->score += 500;
+        gLevelTable->deliveryScore += 500;
         gRoundClock->addSeconds(gPerfectTimeBonus + rank);
         gUiManager->setTimeValue(1);
-        func_80107500((u8*)gPlayer + 0x520, "PERFECT", 500, gPerfectTimeBonus + rank);
+        gPlayer->tricks.showAward("PERFECT", 500, gPerfectTimeBonus + rank);
         sendEvent(0x48);
         gPlayer->handleEvent(OBB_EV_Perfect);
         gRoute->dirty = 1;
@@ -323,7 +322,7 @@ void House::perfect(f32 dist) {
         bonus = 1;
         playSound(S_Perfect);
         applyMaterials();
-        gRoundHud->flashHighlight();
+        gRoundHud->flashCount();
     }
 }
 
@@ -405,9 +404,9 @@ s32 House::isShownToday(s32 f) {
 }
 
 // Hides the house's objects not shown today: flags 1/2/4 (subscribers) and 0x10/0x20
-// (others) in each object's unkCC; the first object's 0x10/0x20 are ignored.
+// (others) in each object's useFlags; the first object's 0x10/0x20 are ignored.
 void House::hideNotToday() {
-    s32 skip = gGameSubContext->unk20;
+    s32 skip = gGameSubContext->showAllObjects;
     for (u32 i = 0; i < objCountA; i++) {
         ScriptedObject* obj = getObject(i);
         s32 f = obj->useFlags;

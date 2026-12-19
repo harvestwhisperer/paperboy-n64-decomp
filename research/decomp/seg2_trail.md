@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `Trail` (0x134 bytes, no vtable; constructor `__5Trail`, built by
-  track_obj_manager's `makeTrail__15TrackObjManager`, deleted by `deleteTrail__15TrackObjManagerPv`): a ribbon trail behind a moving
+  track_obj_manager's `makeTrail__15TrackObjManager`, deleted by `deleteTrail__15TrackObjManagerP5Trail`): a ribbon trail behind a moving
   owner, kept as the object at `Unk_800CAA20::unk3C` of the type-0x70000 effects
   (`TrailEffect`, trail_effect). `build__5TrailP11TrailParams` builds an `N64Model` model from the
   platform (`N64Platform::vfunc5`, given back with `vfunc18` in `release__5Trail`) sized for

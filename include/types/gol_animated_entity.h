@@ -20,12 +20,12 @@ struct GolAnimatedEntity : GolModelEntity {
     /* 0x94 */ f32 speed;
     /* 0x98 */ u16 animIndex;
     /* 0x9C */ Vec3f animVel;
-    /* 0xA8 */ s32 unkA8;
+    /* 0xA8 */ s32 animAdvances;
     /* 0xAC */ f32 blendTime;
     /* 0xB0 */ f32 blendSpeed;
     /* 0xB4 */ u16 blendAnim;
     /* 0xB8 */ Vec3f blendVel;
-    /* 0xC4 */ s32 unkC4;
+    /* 0xC4 */ s32 blendAdvances;
     /* 0xC8 */ f32 blend;
     /* 0xCC */ f32 blendRate;
 

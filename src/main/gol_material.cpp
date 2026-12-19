@@ -1,11 +1,12 @@
 #include "common.h"
+#include "types/render/gol_render_device.h"
 #include "types/gol_material.h"
 
 u32 GolMaterial::getFlags() {
     return this->flags;
 }
 
-u32 GolMaterial::func_80021368() {
+u32 GolMaterial::isLoaded() {
     return this->flags & 0x1;
 }
 
@@ -138,7 +139,7 @@ void GolMaterial::setTexture(GolTexture* texture) {
     this->texture = texture;
 }
 
-u32 GolMaterial::func_80021168() {
+u32 GolMaterial::getTextureParam() {
     if (this->texture == NULL) {
         return 1;
     }
@@ -175,7 +176,7 @@ GolMaterial::GolMaterial() {
 GolMaterial::~GolMaterial() {
 }
 
-void GolMaterial::importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src) {
+void GolMaterial::importFrom(GolRenderDevice* ctx, GolMaterialSettings* src) {
     s32 cond;
     this->ambient = src->ambient;
     this->diffuse = src->diffuse;
@@ -191,12 +192,12 @@ void GolMaterial::importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src)
         this->texture = src->texture;
         cond = 0;
         if (this->texture->flags & 0x20) {
-            u32 masked = ctx->contextFlags & 0x180;
+            u32 masked = ctx->flags & 0x180;
             cond = cond < masked;
         }
         if (cond) {
             cond = 0;
-            if (ctx->contextFlags & 0x80) {
+            if (ctx->flags & 0x80) {
                 u32 tmp = this->flags & 0x1000;
                 cond = tmp < 1;
             }
@@ -205,7 +206,7 @@ void GolMaterial::importFrom(GolRenderDeviceCaps* ctx, GolMaterialSettings* src)
                 this->dstBlend = 8;
                 this->flags = (this->flags | 0x112) & ~0x224;
             }
-            if (ctx->contextFlags & 0x100) {
+            if (ctx->flags & 0x100) {
                 this->alphaFunc = 2;
                 this->alphaRef = 0;
                 this->flags = (this->flags | 0x40) & ~0x80;

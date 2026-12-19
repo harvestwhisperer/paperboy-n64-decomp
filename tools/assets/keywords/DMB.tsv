@@ -2,13 +2,13 @@
 # 0x33 is the PlayerInput::handleEvent code (button event: press even, release odd).
 value	name	context	status	evidence
 0x27	Header		tentative	Dmb_Read: then 0x28 and 0x29 (DemoRecording::setHeader)
-0x28	Level		tentative	Dmb_Read: DemoRecording::unk28 -> GameSubContext::unkE4, the level index (GameSession::create)
-0x29	Seed		tentative	Dmb_Read: DemoRecording::unk2C -> srand (GameSession::create)
+0x28	Level		tentative	Dmb_Read: DemoRecording::level -> GameSubContext::levelIndex, the level index (GameSession::create)
+0x29	Seed		tentative	Dmb_Read: DemoRecording::seed -> srand (GameSession::create)
 0x2a	EventPool		tentative	Dmb_Read: the DemoEvent pool size (DemoRecording::allocate)
-0x2b	LastFrame		tentative	Dmb_Read: DemoRecording::unk0 (no reader found); 1045 in STBASIC.DMB, whose 285 entries last 1,046 frames (Hold + 1 each): name a guess
+0x2b	LastFrame		tentative	Dmb_Read: DemoRecording::lastFrame (no reader found); 1045 in STBASIC.DMB, whose 285 entries last 1,046 frames (Hold + 1 each): name a guess
 0x2c	Frames		tentative	Dmb_Read: [n] DemoFrame
-0x2d	Hold		tentative	Dmb_Read: DemoFrame::unkC, frames the entry lasts after its first (DemoRecording::advance)
-0x2e	Stick		tentative	Dmb_Read: DemoFrame::unk10[i], the stick axes (PlayerInput::updateAnalog)
+0x2d	Hold		tentative	Dmb_Read: DemoFrame::hold, frames the entry lasts after its first (DemoRecording::advance)
+0x2e	Stick		tentative	Dmb_Read: DemoFrame::stick[i], the stick axes (PlayerInput::updateAnalog)
 0x2f	Events		tentative	Dmb_Read: [n] (event, time) pairs (DemoFrame::addEvent)
 0x30	Event		tentative	Dmb_Read: skipped token before the event's code keyword
 0x31	Time		tentative	Dmb_Read: skipped token before the event's time

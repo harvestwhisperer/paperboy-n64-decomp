@@ -26,12 +26,12 @@ HeadlineDb::HeadlineDb() {
     loaded = FALSE;
     gHeadlineDb = this;
     count = 0;
-    unk84 = 0;
-    for (i = 0; i < UNK_800DA834_LISTS; i++) {
+    queuedEvent = 0;
+    for (i = 0; i < HEADLINE_LIST_COUNT; i++) {
         lists[i] = NULL;
     }
-    unk100 = 189;
-    unk88[0] = '\0';
+    pageCount = 189;
+    title[0] = '\0';
 }
 
 HeadlineDb::~HeadlineDb() {
@@ -62,7 +62,7 @@ void HeadlineDb::freeLists() {
     u8 i;
 
     loaded = FALSE;
-    for (i = 0; i < UNK_800DA834_LISTS; i++) {
+    for (i = 0; i < HEADLINE_LIST_COUNT; i++) {
         lists[i]->freeEntries();
         delete lists[i];
         lists[i] = NULL;
@@ -72,7 +72,7 @@ void HeadlineDb::freeLists() {
 // The list whose name is the given one, upper-cased (NULL: none).
 HeadlineList* HeadlineDb::findList(char* name) {
     u32 i;
-    for (i = 0; i < UNK_800DA834_LISTS; i++) {
+    for (i = 0; i < HEADLINE_LIST_COUNT; i++) {
         char buf[0x10];
         char* upper = strupr(name);
         Name8_ToString(buf, lists[i]->name);
@@ -90,11 +90,11 @@ s32 HeadlineDb::randomGeneral() {
 }
 
 void HeadlineDb::setTitle(const char* name) {
-    strcpy(unk88, name);
+    strcpy(title, name);
 }
 
 void HeadlineDb::setPageName(const char* name) {
-    strcpy(unkC4, name);
+    strcpy(pageName, name);
 }
 
 void HeadlineDb::func_800DA580() {
@@ -103,8 +103,8 @@ void HeadlineDb::func_800DA580() {
 // Makes the current level's unused kind-0x102 headline with this value the next one, unless
 // one is already set.
 void HeadlineDb::queueSpecial(s32 value) {
-    if (unk84 == 0) {
-        HeadlineList* list = findList(gGameSubContext->unk17C);
+    if (queuedEvent == 0) {
+        HeadlineList* list = findList(gGameSubContext->levelName);
         u32 i;
         for (i = 0; i < list->count; i++) {
             HeadlineEntry* e = list->getEntry(i);
@@ -112,8 +112,8 @@ void HeadlineDb::queueSpecial(s32 value) {
             if (e->kind == 0x102 && e->value == value) {
                 match = e->used == 0;
             }
-            if (match && unk84 == 0) {
-                unk84 = value;
+            if (match && queuedEvent == 0) {
+                queuedEvent = value;
             }
         }
     }
@@ -123,7 +123,7 @@ void HeadlineDb::queueSpecial(s32 value) {
 void HeadlineDb::resetUsed() {
     u8 i;
 
-    for (i = 0; i < UNK_800DA834_LISTS; i++) {
+    for (i = 0; i < HEADLINE_LIST_COUNT; i++) {
         HeadlineList* list = lists[i];
         for (u8 j = 0; j < list->count; j++) {
             HeadlineEntry* e = list->getEntry(j);
@@ -189,37 +189,37 @@ s32 HeadlineDb::pickNext(char* name, s32* general) {
     return 0;
 }
 
-// Picks the headline page of the current level (GameSubContext::unk17C) and loads it from
+// Picks the headline page of the current level (GameSubContext::levelName) and loads it from
 // "GENERAL.HLB" or "HEADLINE.HLB" in the UI directory.
 void HeadlineDb::loadPage() {
     GameSubContext* sub = gGameSubContext;
     s32 general = FALSE;
-    HeadlineList* list = findList(sub->unk17C);
+    HeadlineList* list = findList(sub->levelName);
     u32 page;
 
-    if (sub->unk18 != 0) {
-        page = sub->unk5D0;
+    if (sub->headlineRun != 0) {
+        page = sub->lastHeadlinePage;
         page++;
         if (list->kind == 0x107 || gGeneralHeadlinesOnly != 0) {
             general = TRUE;
             if (page >= 81 || gGeneralHeadlinesOnly != 0) {
                 list->kind = 0x101;
-                sub->unk5D0 = 0;
-                sub->unk18 = 0;
+                sub->lastHeadlinePage = 0;
+                sub->headlineRun = 0;
                 sub->setNextState(4);
             }
-        } else if (page >= unk100) {
+        } else if (page >= pageCount) {
             page = 0;
             list->kind = 0x107;
             general = TRUE;
         }
-    } else if (sub->unk5D4 != 0) {
-        page = sub->unk5D0;
+    } else if (sub->repeatHeadline != 0) {
+        page = sub->lastHeadlinePage;
     } else {
-        page = gHeadlineDb->pickNext(sub->unk17C, &general);
+        page = gHeadlineDb->pickNext(sub->levelName, &general);
     }
-    sub->unk5D0 = page;
-    sub->setHelpPage(page);
+    sub->lastHeadlinePage = page;
+    sub->setHeadlinePage(page);
     enterUI(gDirectoryStack);
     if (general) {
         Headline_LoadPage("GENERAL.HLB");

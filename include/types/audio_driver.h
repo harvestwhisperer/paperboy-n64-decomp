@@ -13,14 +13,14 @@ class SoundListener {
   public:
     /* 0x00 */ Vec3f pos;
     /* 0x0C */ Vec3f vel;
-    /* 0x18 */ Vec3f unk18;
-    /* 0x24 */ Vec3f unk24;
-    /* 0x30 */ Vec3f unk30;
+    /* 0x18 */ Vec3f forward;
+    /* 0x24 */ Vec3f up;
+    /* 0x30 */ Vec3f left;
     /* 0x3C */ f32 speedOfSound;
     /* 0x40 */ f32 maxSpeed;
-    /* 0x44 */ s32 unk44;
-    /* 0x48 */ SoundListener* next;       // the player's list of listeners (unk4)
-    /* 0x4C */ SoundListener* activeNext; // the player's active listeners (unk8)
+    /* 0x44 */ s32 changed;
+    /* 0x48 */ SoundListener* next;       // the player's list of listeners (`listeners`)
+    /* 0x4C */ SoundListener* activeNext; // the player's active listeners (`activeListeners`)
 
     SoundListener();
 };
@@ -29,11 +29,11 @@ SIZE_ASSERT(SoundListener, 0x50);
 // The sound player's interface: libmus setup, music groups, sound banks, listeners.
 class AudioDriver {
   public:
-    /* 0x00 */ s32 unk0;                 // flags: 1 initialised, 2, 4
-    /* 0x04 */ SoundListener* unk4;       // listeners, linked by next
-    /* 0x08 */ SoundListener* unk8;       // active listeners, linked by activeNext
-    /* 0x0C */ f32 unkC;
-    /* 0x10 */ f32 unk10;
+    /* 0x00 */ s32 flags;                 // 1 initialised, 2 never set, 4 mono
+    /* 0x04 */ SoundListener* listeners;       // listeners, linked by next
+    /* 0x08 */ SoundListener* activeListeners;       // active listeners, linked by activeNext
+    /* 0x0C */ f32 soundVolume;
+    /* 0x10 */ f32 musicVolume;
     /* 0x14 */ // vtable
 
     AudioDriver();
@@ -54,51 +54,51 @@ class AudioDriver {
 
     SoundListener* removeListener(SoundListener*);
     void addListener(SoundListener*);
-    void func_8003C9D8(f32) asm("func_8003C9D8");
-    void func_8003C9D0(f32) asm("func_8003C9D0");
-    f32 func_8003C9C4() asm("func_8003C9C4");
-    f32 func_8003C9B8() asm("func_8003C9B8");
+    void setSoundVolume(f32);
+    void setMusicVolume(f32);
+    f32 getSoundVolume();
+    f32 getMusicVolume();
     s32 isInitialized();
     s32 func_8003C9A0() asm("func_8003C9A0");
-    void func_8003C990() asm("func_8003C990");
-    void func_8003C97C() asm("func_8003C97C");
-    s32 func_8003C970() asm("func_8003C970");
+    void setMono();
+    void setStereo();
+    s32 isMono();
 };
 
-inline void AudioDriver::func_8003C9D8(f32 x) {
-    this->unkC = x;
+inline void AudioDriver::setSoundVolume(f32 x) {
+    this->soundVolume = x;
 }
 
-inline void AudioDriver::func_8003C9D0(f32 x) {
-    this->unk10 = x;
+inline void AudioDriver::setMusicVolume(f32 x) {
+    this->musicVolume = x;
 }
 
-inline f32 AudioDriver::func_8003C9C4() {
-    return this->unkC;
+inline f32 AudioDriver::getSoundVolume() {
+    return this->soundVolume;
 }
 
-inline f32 AudioDriver::func_8003C9B8() {
-    return this->unk10;
+inline f32 AudioDriver::getMusicVolume() {
+    return this->musicVolume;
 }
 
 inline s32 AudioDriver::isInitialized() {
-    return this->unk0 & 1;
+    return this->flags & 1;
 }
 
 inline s32 AudioDriver::func_8003C9A0() {
-    return this->unk0 & 2;
+    return this->flags & 2;
 }
 
-inline void AudioDriver::func_8003C990() {
-    this->unk0 |= 4;
+inline void AudioDriver::setMono() {
+    this->flags |= 4;
 }
 
-inline void AudioDriver::func_8003C97C() {
-    this->unk0 &= ~4;
+inline void AudioDriver::setStereo() {
+    this->flags &= ~4;
 }
 
-inline s32 AudioDriver::func_8003C970() {
-    return this->unk0 & 4;
+inline s32 AudioDriver::isMono() {
+    return this->flags & 4;
 }
 
 // The song player's interface (`MusSong`).

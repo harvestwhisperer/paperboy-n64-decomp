@@ -12,11 +12,12 @@ class ControllerDevice;
 class InputManager;
 class GolStringTable;
 struct InputEvent;
+class DirectionPad;
 
 class InputDevice {
   public:
     class Callback;
-    /* 0x00 */ void* listeners[4];
+    /* 0x00 */ DirectionPad* listeners[4];
     /* 0x10 */ s32 unk10;
     /* 0x14 */ u32 enabled;
     /* 0x18 */ s32 active;
@@ -30,8 +31,8 @@ class InputDevice {
     /* 0x38 */ s32 repeatDelay;
     /* 0x3C */ s32 repeatRate;
     /* 0x40 */ s32 repeatTimer;
-    /* 0x44 */ s32 unk44;
-    /* 0x48 */ s32 unk48;
+    /* 0x44 */ s32 numButtons;
+    /* 0x48 */ s32 numAxes;
     /* 0x4C */ s32 listenerCount;
     /* 0x50 */ s32 unk50;
     /* 0x54 */ s32 deviceType;
@@ -39,8 +40,8 @@ class InputDevice {
     /* 0x78 */ u8 pad78[0x10];
     /* 0x88 */ s32 port;
     /* 0x8C */ InputDevice::Callback* handler;
-    /* 0x90 */ GolStringTable* buttonDevice;
-    /* 0x94 */ GolStringTable* analogDevice;
+    /* 0x90 */ GolStringTable* buttonNames;
+    /* 0x94 */ GolStringTable* analogNames;
     /* 0x98 */ // vtable
 
     InputDevice();
@@ -78,15 +79,15 @@ class InputDevice {
     virtual s32 vfunc32() = 0;
     virtual s32 enable();
     virtual s32 disable();
-    virtual s32 pakInit() = 0;
+    virtual s32 motorInit() = 0;
     virtual s32 motorStart() = 0;
     virtual s32 motorStop() = 0;
-    virtual s32 pakCheck();
+    virtual s32 motorReset();
 
     void sendAxisChange(f32 val, f32 prev, u32 id);
     void updateRepeat(s32 delta);
-    s32 removeListener(void* listener);
-    s32 addListener(void* listener);
+    s32 removeListener(DirectionPad* listener);
+    s32 addListener(DirectionPad* listener);
     s32 getDirection(s32 axis1, s32 axis2);
     void resetRepeatAxes();
     u16* getAnalogMap();
@@ -114,11 +115,10 @@ class InputDevice {
     s32 getDeviceType();
     s32 getRepeatMask();
     char* getName();
-    s32 func_80041CDC() asm("func_80041CDC");
-    s32 func_80041CE8() asm("func_80041CE8");
+    s32 getNumAxes();
+    s32 getNumButtons();
     s32 getRepeatRate();
     InputDevice::Callback* getHandler();
-    u32 func_80041D0C() asm("func_80041D0C");
     s32 getAnalogHooks();
     u32 isEnabled();
 };

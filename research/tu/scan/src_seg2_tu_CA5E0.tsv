@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80102200	render__12Unk_800B9720	108					1	0		start
-8010226C	_._12Unk_800B9720	36	0	0	shared _vt.12Unk_800B9720	-	1	0		no
-80102290	__12Unk_800B9720	52	1	1	shared _vt.12Unk_800B9720	-	1	0		ro-no
-801022C4	release__12Unk_800B9720	28	0	0	shared _vt.12Unk_800B9720	-	1	0		no
-801022E0	advance__12Unk_800B9720l	28	1	1	shared _vt.12Unk_800B9720	-	1	0		ro-no
-801022FC	reset__12Unk_800B9720		0	0	shared _vt.12Unk_800B9720	-	1	0		no
+80102200	render__11HouseObject	108					1	0		start
+8010226C	_._11HouseObject	36	0	0	shared _vt.11HouseObject	-	1	0		no
+80102290	__11HouseObject	52	1	1	shared _vt.11HouseObject	-	1	0		ro-no
+801022C4	release__11HouseObject	28	0	0	shared _vt.11HouseObject	-	1	0		no
+801022E0	advance__11HouseObjectl	28	1	1	shared _vt.11HouseObject	-	1	0		ro-no
+801022FC	reset__11HouseObject		0	0	shared _vt.11HouseObject	-	1	0		no

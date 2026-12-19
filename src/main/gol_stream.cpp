@@ -641,7 +641,7 @@ s32 GolStream::sync() {
     return 0;
 }
 
-void GolStream::setSectorSize(s32 val) {
+void GolStream::setHeapId(s32 val) {
     gGolStreamHeapId = val;
 }
 

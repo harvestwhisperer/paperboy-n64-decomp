@@ -44,17 +44,17 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D956C	UiCmd_CountdownToDemo	192	0	0	order	shared gUiCommandHandlers	1	1		no
 800D962C	UiCmd_ResetAttract	44	0	0	order	shared gUiCommandHandlers	0	1		no
 800D9658	resetIdleTimer__17UiCommandRegistry	20	0	0	order	shared gUiCommandHandlers	0	0		no
-800D966C	func_800D966C	20	0	0	order	shared gUiCommandHandlers	0	1		no
+800D966C	UiCmd_SkipMovie	20	0	0	order	shared gUiCommandHandlers	0	1		no
 800D9680	UiCmd_PlayCreditsMusic	64	1	1	order	shared gUiCommandHandlers	0	1		ro-no
 800D96C0	UiCmd_PlayTallyMusic	64	1	1	order	shared gUiCommandHandlers	0	1		ro-no
 800D9700	UiCmd_PlayMainUiMusic	64	1	1	order	shared gUiCommandHandlers	0	1		ro-no
 800D9740	UiCmd_ShowPakDelete	48	1	1	order	shared gUiCommandHandlers	1	1		ro-no
-800D9770	func_800D9770	20	1	1	shared D_800B5E68	shared gUiCommandHandlers	0	1		ro-no
+800D9770	UiCmd_ReturnToLevelSelect	20	1	1	shared D_800B5E68	shared gUiCommandHandlers	0	1		ro-no
 800D9784	UiCmd_PakDelete	48	0	0	shared D_800B5E68	shared gUiCommandHandlers	1	1		no
 800D97B4	UiCmd_PakAbortDelete	48	0	0	shared D_800B5E68	shared gUiCommandHandlers	1	1		no
 800D97E4	UiCmd_LeaveFrontEnd	140	0	0	-	shared gUiCommandHandlers	0	1		no
-800D9870	func_800D9870	16	1	1	-	shared gUiCommandHandlers	0	1		ro-no
+800D9870	UiCmd_SetTurnSensitivity	16	1	1	-	shared gUiCommandHandlers	0	1		ro-no
 800D9880	UiCmd_SetThrowAngle	16	1	1	-	shared gUiCommandHandlers	0	1		ro-no
-800D9890	clearFlag__17UiCommandRegistry	8	1	1	-	-	0	0		open
+800D9890	clearCommandCount__17UiCommandRegistry	8	1	1	-	-	0	0		open
 800D9898	_._17UiCommandRegistry	132	0	0	-	-	0	0		no
 800D991C	__17UiCommandRegistry		0	0	-	-	0	0		no

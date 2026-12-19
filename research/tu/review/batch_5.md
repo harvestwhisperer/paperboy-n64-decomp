@@ -47,16 +47,16 @@ of unreferenced one-instruction getters/setters (offsets 0xD4-0x148 of the same 
 out-of-line inline accessors of this class.
 
 ## src/seg2/pulsing_object
-Purpose: three C2F00-derived classes: A (vtable _vt.13PulsingObject, advance__13PulsingObjectl-reset__13PulsingObject), B (_vt.12Unk_800B9720,
-render__12Unk_800B9720-reset__12Unk_800B9720), C (_vt.12Unk_800B9900, _._12Unk_800B9900-reset__12Unk_800B9900).
-- **Cut before render__12Unk_800B9720: proven.** `open+`. .rodata of A (floats D_800B9500-D_800B9520, vtable,
+Purpose: three C2F00-derived classes: A (vtable _vt.13PulsingObject, advance__13PulsingObjectl-reset__13PulsingObject), B (_vt.11HouseObject,
+render__11HouseObject-reset__11HouseObject), C (_vt.12BrightObject, _._12BrightObject-reset__12BrightObject).
+- **Cut before render__11HouseObject: proven.** `open+`. .rodata of A (floats D_800B9500-D_800B9520, vtable,
   floats D_800B9708-D_800B9710, used by advance__13PulsingObjectl/render__13PulsingObject/reset__13PulsingObject) ends with junk
   `0x53474532` ("SGE2") at 0x800B9718, before B's vtable at 0x800B9720. The vtables are disjoint, there are no
   cross calls, and each class has its own ctor/create pair.
-- **Cut before _._12Unk_800B9900: proven.** `open+`. Vtable _vt.12Unk_800B9900 holds only C's methods. No cross
+- **Cut before _._12BrightObject: proven.** `open+`. Vtable _vt.12BrightObject holds only C's methods. No cross
   calls. Same ctor/create layout as the single-class TUs of the family. No junk is expected: B's vtable
   ends at 0x800B9900, which is already aligned.
-- Rejected: reset__13PulsingObject and advance__12Unk_800B9720l (`open+`), and reset__12Unk_800B9900 (`open`). Each is a slot of
+- Rejected: reset__13PulsingObject and advance__11HouseObjectl (`open+`), and reset__12BrightObject (`open`). Each is a slot of
   its own class's vtable.
 
 ## src/seg2/tu_CA7B0
@@ -74,16 +74,16 @@ Nothing separates them.
 Purpose: one C2F00-derived class (vtable _vt.11Collectable). Candidate _._11Collectable rejected (the class ctor;
 its vtable is the same table).
 
-## src/seg2/tu_D01A0
-Purpose: one C2F00-derived class (vtable _vt.12Unk_800BAA70). Candidate reset__12Unk_800BAA70 rejected (vtable slot).
+## src/seg2/vehicle_object
+Purpose: one C2F00-derived class (vtable _vt.13VehicleObject). Candidate reset__13VehicleObject rejected (vtable slot).
 
 ## src/seg2/newspaper
 Purpose: one C2F00-derived class (vtable _vt.9Newspaper). It also has a lead function getThrowDistance__9Newspaper
 (called from scripted_object) and two unreferenced vec3 getters/setters at the end (fields 0x14C-0x154).
 Candidate advance__9Newspaperl rejected (vtable slot).
 
-## src/seg2/tu_D03F0
-Purpose: one C2F00-derived class (vtable _vt.12Unk_800BAE30). Candidate reset__12Unk_800BAE30 rejected (vtable slot).
+## src/seg2/character_object
+Purpose: one C2F00-derived class (vtable _vt.15CharacterObject). Candidate reset__15CharacterObject rejected (vtable slot).
 
 ## src/seg2/motion_state
 Purpose: the D0710 base class. It has vtable _vt.11MotionState, a ctor/dtor (_._11MotionState/__11MotionState,
@@ -175,7 +175,7 @@ in every family vtable. __6Visual is the base ctor (called from world_object/E14
 Candidates: release__6Visual and _._6Visual (`open`). Rejected: vtable slots of D_800BBAA0.
 
 ## src/seg2/text_renderer
-Purpose: (1) TextRenderer_Init-__12TextRenderer: the game data / front-end text module. Strings "GameData",
+Purpose: (1) init__12TextRendererll-__12TextRenderer: the game data / front-end text module. Strings "GameData",
 "FONTS", "MAINFONT", "PAPER", "TITLE", "Paperboy", "Papergirl", colour codes "%SBLK"/"%SWHT"/...;
 large .data tables gMainFontGlyphs/gTitleFontGlyphs/gPaperFontGlyphs; singleton gTextRenderer; called from cinema_state/89A50/
 89D80/8A2A0/8A720 and many object TUs.
@@ -253,14 +253,14 @@ __11ModelEffect).
   and the factory run.
 
 ## src/seg2/palette_cycle_effect
-Purpose: one E1460-derived class (vtable _vt.18PaletteCycleEffect). Candidates takeResource__18PaletteCycleEffectP12Unk_800CAA20, release__18PaletteCycleEffect and
+Purpose: one E1460-derived class (vtable _vt.18PaletteCycleEffect). Candidates takeResource__18PaletteCycleEffectP8TrackObj, release__18PaletteCycleEffect and
 _._18PaletteCycleEffect rejected (vtable slots).
 
 ## src/seg2/particle_effect
-Purpose: one E1460-derived class (vtable _vt.14ParticleEffect) and two global helpers. emitText__14ParticleEffectPCcl and
-emit__14ParticleEffectlP5Vec3fl are called from many object TUs; they use the text_renderer game-data singleton D_80129060.
-Candidate emitText__14ParticleEffectPCcl (`open`): rejected. The class's first method update__14ParticleEffectl would stay on the
-left with the rest of its vtable on the right, and it calls emit__14ParticleEffectlP5Vec3fl, which is on the right.
+Purpose: one E1460-derived class (vtable _vt.14ParticleEffect) and two global helpers. emitText__14ParticleEffectPCcP10GameObject and
+emit__14ParticleEffectP10GameObjectP5Vec3fl are called from many object TUs; they use the text_renderer game-data singleton D_80129060.
+Candidate emitText__14ParticleEffectPCcP10GameObject (`open`): rejected. The class's first method update__14ParticleEffectl would stay on the
+left with the rest of its vtable on the right, and it calls emit__14ParticleEffectP10GameObjectP5Vec3fl, which is on the right.
 Candidates getHeight__14ParticleEffect and setWidth__14ParticleEffectf (`open`): rejected, they are unreferenced inline accessors
 at the end.
 
@@ -289,7 +289,7 @@ They are created by the separate factories addType2__14EffectDatabasePCc and add
 ## src/seg2/effect_resource_list
 Purpose: one class: a named-entry list. Ctor __18EffectResourceList sets 0x0 = 7 and clears 0x4-0x10. There is
 an array of 16-byte entries at 0x4/0x8/0xC with names at +8 (Find claimByName__18EffectResourceListPCcP6Effect, Add/Grow
-addNamed__18EffectResourceListPCcP12Unk_800CAA20/add__18EffectResourceListP12Unk_800CAA20, Clear clear__18EffectResourceList, trivial dtor _._18EffectResourceList). It is used by
+addNamed__18EffectResourceListPCcP8TrackObj/add__18EffectResourceListP8TrackObj, Clear clear__18EffectResourceList, trivial dtor _._18EffectResourceList). It is used by
 effect_master/E27E0/E50C0/E3450/E4DB0.
 Candidates: claimAny__18EffectResourceListP6Effect (`open`). Rejected: it calls claimSlot__18EffectResourceListP6EffectUl, which has no outside callers
 and is on the left. update__18EffectResourceListPv and _._18EffectResourceList (`open`): rejected, they are the ctor/dtor and
@@ -307,7 +307,7 @@ rejected (vtable slots).
 
 ## src/seg2/gol_bsp_model_entity
 Purpose: one class derived from the gol_material/23450 class (25-slot vtable _vt.17GolBspModelEntity).
-Candidate setModelTree__17GolBspModelEntityP12GolModelBasePvf rejected (vtable slot).
+Candidate setModelTree__17GolBspModelEntityP12GolModelBaseP7BspTreef rejected (vtable slot).
 
 ## src/seg2/gol_bounding_volume
 Purpose: the ".bvb" file loader/renderer. Private .data gBoundingVolumeHeapId and .bss sRayDelta-D_80129680.
@@ -341,8 +341,8 @@ D_800BD150. findMaterial__19GolMaterialDatabasePCc and setNext__19GolMaterialDat
 ---
 
 ## cuts
-src/seg2/pulsing_object	render__12Unk_800B9720	proven	junk "SGE2" at 800B9718 ends class A rodata; vtables _vt.13PulsingObject/_vt.12Unk_800B9720 disjoint, no cross calls
-src/seg2/pulsing_object	_._12Unk_800B9900	proven	open+; vtable _vt.12Unk_800B9900 holds only this side; own ctor/create pair like the single-class C2F00-family TUs
+src/seg2/pulsing_object	render__11HouseObject	proven	junk "SGE2" at 800B9718 ends class A rodata; vtables _vt.13PulsingObject/_vt.11HouseObject disjoint, no cross calls
+src/seg2/pulsing_object	_._12BrightObject	proven	open+; vtable _vt.12BrightObject holds only this side; own ctor/create pair like the single-class C2F00-family TUs
 src/seg2/forward_motion	update__10GotoMotionl	proven	junk 42800000x2 after vtable _vt.13ForwardMotion ends class A rodata; class B vtable _vt.10GotoMotion, own ctor/create
 src/seg2/rotating_motion	update__11SlideMotionl	proven	junk 800F27C4.. at 800BB794 ends class A rodata; class B vtable _vt.11SlideMotion, own ctor/create
 src/seg2/smashing_motion	begin__16StationaryMotion	proven	ASCII junk at 800BB828 after vtable _vt.14SmashingMotion; class B vtable _vt.16StationaryMotion, own ctor/create
@@ -358,13 +358,13 @@ src/seg2/gol_image_database	open__16GolImgFileWriterPCc	proven	ASCII junk at 800
 ## purpose
 src/seg2/tu_C2E50	C2F00-derived world-object class (vtable _vt.12Unk_800B8DA0)
 src/seg2/scripted_object	world-object base class (vtable _vt.14ScriptedObject) shared by all 59-78-slot object vtables; big update interpret__14ScriptedObjectPUc
-src/seg2/pulsing_object	three C2F00-derived classes (vtables _vt.13PulsingObject, _vt.12Unk_800B9720, _vt.12Unk_800B9900)
+src/seg2/pulsing_object	three C2F00-derived classes (vtables _vt.13PulsingObject, _vt.11HouseObject, _vt.12BrightObject)
 src/seg2/tu_CA7B0	C2F00-derived class (vtable _vt.12Unk_800B9AE0)
 src/seg2/player	player (paperboy/papergirl) class: "gopapr", trick names, cheat strings, FX names (vtable _vt.6Player)
 src/seg2/collectable	C2F00-derived class (vtable _vt.11Collectable)
-src/seg2/tu_D01A0	C2F00-derived class (vtable _vt.12Unk_800BAA70)
+src/seg2/vehicle_object	C2F00-derived class (vtable _vt.13VehicleObject)
 src/seg2/newspaper	C2F00-derived class (vtable _vt.9Newspaper) plus lead function getThrowDistance__9Newspaper
-src/seg2/tu_D03F0	C2F00-derived class (vtable _vt.12Unk_800BAE30)
+src/seg2/character_object	C2F00-derived class (vtable _vt.15CharacterObject)
 src/seg2/motion_state	D0710 base class (vtable _vt.11MotionState, ctor/dtor, default virtuals) of the 6-slot object family
 src/seg2/aiming_motion	D0710-derived class (vtable _vt.12AimingMotion)
 src/seg2/attached_motion	D0710-derived class (vtable _vt.14AttachedMotion)
@@ -387,7 +387,7 @@ src/seg2/trail	unidentified graphics/2D routines (1/32 scaling), entry points fo
 src/seg2/effect	E1460 base class (vtable _vt.6Effect) and a trivial forwarding subclass (vtable _vt.11EffectType4)
 src/seg2/effect_master	E1460-family manager ("OBF", "Master.EDB", "FX"; factories) and an E1460-derived class (vtable _vt.11ModelEffect)
 src/seg2/palette_cycle_effect	E1460-derived class (vtable _vt.18PaletteCycleEffect)
-src/seg2/particle_effect	E1460-derived class (vtable _vt.14ParticleEffect) plus global helpers emitText__14ParticleEffectPCcl/emit__14ParticleEffectlP5Vec3fl
+src/seg2/particle_effect	E1460-derived class (vtable _vt.14ParticleEffect) plus global helpers emitText__14ParticleEffectPCcP10GameObject/emit__14ParticleEffectP10GameObjectP5Vec3fl
 src/seg2/effect_type2	E1460-derived class (vtable _vt.11EffectType2)
 src/seg2/effect_database	E3380-derived manager (singleton gEffectDatabase, named pointer array) with factories for the E3380 family
 src/seg2/effect_type_records	two E3380-derived classes (dtor/ctor pairs, no vtable)

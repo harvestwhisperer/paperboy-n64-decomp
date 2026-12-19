@@ -8,7 +8,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80048D48	rawClose__7RomFile	8	0	0	-	shared gRomFileDmaMQ	0	0		no
 80048D50	rawOpen__7RomFilePCc	8	1	1	-	shared gRomFileDmaMQ	0	0		ro-no
 80048D58	rawFindFile__7RomFilePc	8	0	0	-	shared gRomFileDmaMQ	0	0		no
-80048D60	RomFile_GetRomAddress	116	1	1	-	shared gRomFileDmaMQ	0	0		ro-no
+80048D60	getRomAddress__7RomFile	116	1	1	-	shared gRomFileDmaMQ	0	0		ro-no
 80048DD4	RomFile_InitDma	44	0	0	-	shared gRomFileDmaMQ	0	2		no
 80048E00	_._7RomFile	72	1	1	-	-	1	0		open
 80048E48	__7RomFile		0	0	shared _vt.7RomFile	-	1	0		no

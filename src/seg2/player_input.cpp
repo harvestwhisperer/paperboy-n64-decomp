@@ -39,7 +39,7 @@ ControllerButton gControllerButtons[10] = {
 
 u8 gLayoutSlotGlyphs[16] = { 6, 5, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1 };
 
-// The controller event of each button, by layout (GameSubContext::unk130); 0xFFFF: none.
+// The controller event of each button, by layout (GameSubContext::buttonLayout); 0xFFFF: none.
 u16 gButtonLayoutA[16] = { 32, 24, 22, 30, 28, 26, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 26, 20, 18 };
 u16 gButtonLayoutB[16] = { 32, 24, 22, 30, 28, 26, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 26, 18, 20 };
 u16 gButtonLayoutC[16] = { 28, 26, 24, 22, 20, 18, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 18, 32, 30 };
@@ -59,7 +59,7 @@ const u32 sDoublePressWindows[2] = { 300, 175 };
 
 // Whether button 11 is held and the player allows its combination.
 static inline s32 Controls_modifier(PlayerInput* c) {
-    return c->cur.down[11] && c->player->unk1B4 != 0;
+    return c->cur.down[11] && c->player->poseArmed != 0;
 }
 
 void ButtonState::clear() {
@@ -121,7 +121,7 @@ void PlayerInput::replayChanges(u32 now) {
     }
 }
 
-// vfunc1: forgets the player and resets.
+// Forgets the player and resets.
 void PlayerInput::reset() {
     s32 i;
     player = NULL;
@@ -135,19 +135,19 @@ void PlayerInput::reset() {
     snapshot(0);
 }
 
-// vfunc2: clears both button states.
+// Clears both button states.
 void PlayerInput::clearState() {
     cur.clear();
     prev.clear();
 }
 
-void PlayerInput::vfunc5() {
+void PlayerInput::release() {
 }
 
-// vfunc4: passes the stick (or the recording's) to the player.
+// Passes the stick (or the recording's) to the player.
 void PlayerInput::updateAnalog(s32 a1) {
     if (player != NULL) {
-        if (gGameSubContext->unk168 != 0) {
+        if (gGameSubContext->playingDemo != 0) {
             axes[0] = gDemoRecording->getFrame()->stick[0];
             axes[1] = gDemoRecording->getFrame()->stick[1];
         }
@@ -180,7 +180,7 @@ ControllerButton* PlayerInput::getButton(u16 i) {
 
 // The button layout setting of the game context.
 static inline s32 Controls_layout() {
-    return gGameSubContext->unk130;
+    return gGameSubContext->buttonLayout;
 }
 
 // Selects the button layout of the game context's setting.
@@ -203,7 +203,7 @@ void PlayerInput::selectLayout() {
 
 // The slot of `code` in the current button layout, or 0.
 u32 PlayerInput::findLayoutSlot(u16 code) {
-    u32 layout = gGameSubContext->unk130;
+    u32 layout = gGameSubContext->buttonLayout;
     u32 i;
     for (i = 0; i < 16; i++) {
         switch (layout) {
@@ -243,7 +243,7 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
         return result;
     }
     handled = FALSE;
-    if (player->unk1C0 == 0) {
+    if (player->looking == 0) {
         switch (event) {
             case -1:
                 break;
@@ -355,7 +355,7 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                 break;
             case 22:
                 player->windUpBunnyHop();
-                player->unk1B4 = 1;
+                player->poseArmed = 1;
                 break;
             case 23:
                 if (time - cur.stamp[11] < 175) {
@@ -408,14 +408,14 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
         case 32:
             if (gRoundClock->isPaused() == 0) {
                 handled = TRUE;
-                player->pause();
+                player->startLook();
                 snapshot(time);
                 cur.set(event, 1, time);
             }
             break;
         case 33:
-            if (player->unk1C0 != 0) {
-                player->resume();
+            if (player->looking != 0) {
+                player->stopLook();
                 cur.set(event, 0, time);
                 handled = TRUE;
                 replayChanges(time);
@@ -453,7 +453,7 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
     return result;
 }
 
-// vfunc3: hands the queued events (or, while a recording plays, the recorded ones) to
+// Hands the queued events (or, while a recording plays, the recorded ones) to
 // handleEvent until one ends the input; returns its result, or -1.
 s32 PlayerInput::processEvents() {
     DemoRecording* rec;
@@ -469,7 +469,7 @@ s32 PlayerInput::processEvents() {
     entry = NULL;
     item = NULL;
     recorder = NULL;
-    if (gGameSubContext->unk168 != 0) {
+    if (gGameSubContext->playingDemo != 0) {
         rec = gDemoRecording;
         entry = rec->getFrame();
         if (entry == NULL) {
@@ -517,7 +517,7 @@ s32 PlayerInput::processEvents() {
 // Whether the controller input mapped to `code` is held: a button of the layout (gButtonLayout) or
 // a stick direction (gStickLayout, beyond a quarter of its range).
 s32 PlayerInput_IsHeld(s32 code) {
-    ControllerDevice* dev = gGameContextPtr->unk48->getControllerSystem()->entries[0];
+    ControllerDevice* dev = gGameContextPtr->app->getControllerSystem()->entries[0];
     s32 held;
     s32 i;
 

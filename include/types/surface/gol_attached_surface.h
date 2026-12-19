@@ -6,7 +6,7 @@
 
 class GolAttachedSurface : public GolSurface {
   public:
-    /* 0x30 */ void* unk30;
+    /* 0x30 */ GolSurface* attachedTo;
 
     GolAttachedSurface();
 };

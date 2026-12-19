@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: a libmus sound-effect bank (0x1B24 bytes, paperboy-n64 `Node2`): `vfunc1(name)` loads
   `<name>.ptr` (pointer bank), `<name>.bfx` (effect bank) and `<name>.wbk` (wave bank, left in
-  ROM: `RomFile_GetRomAddress` returns its address) and initialises them in libmus
+  ROM: `getRomAddress__7RomFile` returns its address) and initialises them in libmus
   (`MusPtrBankInitialize`, `MusFxBankInitialize`, `MusFxBankSetPtrBank`,
   `MusFxBankNumberOfEffects`). It owns 48 pooled voices (`MusSoundVoice`, fire-and-forget:
   `vfunc5`), 48 pooled positioned sounds (`MusSoundSource`: `vfunc8(effect, pos, min, max,

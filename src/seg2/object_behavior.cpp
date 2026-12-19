@@ -148,7 +148,7 @@ BehaviorState* ObjectBehavior::getBehaviorState(s32 i) {
 }
 
 s32 ObjectBehavior::getBehaviorId(s32 i) {
-    return behaviors[i].unk0;
+    return behaviors[i].motionState;
 }
 
 u8 ObjectBehavior::findVariableIndex(s32 value) {
@@ -161,7 +161,7 @@ s32 ObjectBehavior::findVariable(s32 value) {
 
 s32 ObjectBehavior::getBehaviorToken(s32 i) {
     if (behaviors != NULL) {
-        return behaviors[i].unk8;
+        return behaviors[i].animState;
     }
     return 0x27;
 }

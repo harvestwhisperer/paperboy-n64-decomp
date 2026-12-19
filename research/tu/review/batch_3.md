@@ -108,7 +108,7 @@ ctor `__16GolKeywordParser` → `__13GolFileParser`), used by obb_loader.
 ### src/main/level_slot_flags
 Purpose: helpers for a 32-entry flag array (count bit31/bit30 flags, clear). All four are used by
 level_record.
-- Rejected `countFlag31__14LevelSlotFlags` (`open`): same struct and same single client. One object.
+- Rejected `countUsed__14LevelSlotFlags` (`open`): same struct and same single client. One object.
 
 ### src/main/heap
 Purpose: the heap allocator. Free-list blocks have packed headers: 25-bit size, flag bits, and a
@@ -235,7 +235,7 @@ Purpose: two chunk loaders. `Pgb_Read` is called from, and fills, seg3 ground_ta
 Purpose: track-object construction. `load__8TrackObjP10ObjectDesclll`/`unload__8TrackObjP10ObjectDescll` dispatch to track_obj_manager's creators.
 There are also vector/sqrt helpers used by seg3 objects.
 - Rejected `unload__8TrackObjP10ObjectDescll`, `update__8TrackObjl`, `getExtents__8TrackObjP5Vec3f`, `getPos__8TrackObjP5Vec3f`, `getSkeletonPos__8TrackObjP5Vec3f`,
-  `setTrail__8TrackObjPv`, `setBillboard__8TrackObjP12GolBillboard` and `setCulledEntity__8TrackObjP17GolBspModelEntity` (`open`). `load__8TrackObjP10ObjectDesclll` (first) is the only
+  `setTrail__8TrackObjP5Trail`, `setBillboard__8TrackObjP12GolBillboard` and `setBspEntity__8TrackObjP17GolBspModelEntity` (`open`). `load__8TrackObjP10ObjectDesclll` (first) is the only
   caller of the trailing helpers `setBounded__8TrackObjP16GolBoundedEntity`..`setTextures__8TrackObjP13N64TextureSet`, so the whole span is one object.
 
 ### src/seg2/track_obj_manager
@@ -258,7 +258,7 @@ level_table, world_level_db and ui_level_db.
 ### src/seg2/level_record
 Purpose: a settings/map object. It has a flag set at +0xB8 (level_slot_flags helpers) and five "NONE" name
 slots ("Map: On"). Ctor is `__11LevelRecord`, then come the bit set/test accessors.
-- Rejected `__11LevelRecord` (`open`): it builds the +0xB8 flag set that `countSubscribers__11LevelRecord`..`countMarked__11LevelRecord`
+- Rejected `__11LevelRecord` (`open`): it builds the +0xB8 flag set that `countSubscribers__11LevelRecord`..`countUsed__11LevelRecord`
   read.
   Rejected `setFlag__8FlagMaskll` and `testFlag__8FlagMaskl` (`open`): the trailing class-body accessors. One object.
 
@@ -301,8 +301,8 @@ Right, `indexOf__6IdListl`..`__6IdList`, is another singleton (`gIdList`) holdin
 ### src/seg2/level_table
 Purpose: the level loader (`levels\`, `*.LDB`/`*.LDF`) and level state. It holds seg2's only
 static-ctor entry, `LevelTable_InitFarClips`.
-- Rejected `func_800CDBF0`, `func_800CDC60`, `func_800CDCE0`, `func_800CDD10`, `getScore__10LevelTable`,
-  `pickRandomEntry__9LevelInfo`, `setStartSubscribers__9LevelInfol`, `func_800CDE30` and `__9LevelInfo` (`open`). All are in the
+- Rejected `addStuntScore__10LevelTablel`, `func_800CDC60`, `getDeliveryScore__10LevelTable`, `func_800CDD10`, `getScore__10LevelTable`,
+  `pickRandomEntry__9LevelInfo`, `setStartSubscribers__9LevelInfol`, `setTitle__9LevelInfoPCc` and `__9LevelInfo` (`open`). All are in the
   trailing run, whose members `setStartSubscribers__9LevelInfol`, `getUnlockScore__9LevelInfo`, `_._9LevelInfo` and `__9LevelInfo`
   are called only from `load__10LevelTablePCc`, `isLevelOpen__10LevelTableUc`, `unload__10LevelTable` and `addLevel__10LevelTable`. One
   object.
@@ -330,7 +330,7 @@ There are also cos/sin orientation helpers.
 - Rejected `getFarPoint__12CameraDriverP5Vec3f` (`open+`): sections agree with a cut, but the semantics are silent.
   `followTarget__12CameraDriverl` and `setViewAngle__12CameraDriverf` are both used by chase_camera, next to the base vtable. Weak
   alternative only.
-  Rejected `func_800D0B30` (`open+`) and `getCamera__12CameraDriver` (`open`): inside the trailing default-virtual
+  Rejected `yawMinusOff__12CameraDriver` (`open+`) and `getCamera__12CameraDriver` (`open`): inside the trailing default-virtual
   run. One object.
 
 ### src/seg2/chase_camera
@@ -410,7 +410,7 @@ early `jr $ra`, and spimdisasm split there. GCC 2.8 has no sibling calls, so a `
 `func_` label is always internal. Each of these labels should be merged into the function named
 after "in":
 - main: `func_80045CB0` and `func_80045CD8` (in `getEntry__14GolStringTableUs`); `func_800466C8` (in
-  `getExtension__13GolFileParser`); `func_800483A8`, `func_800483B4` and `func_800483BC` (in `mapPakResult__16ControllerDevicel`);
+  `getExtension__13GolFileParser`); `func_800483A8`, `func_800483B4` and `func_800483BC` (in `mapMotorResult__16ControllerDevicel`);
   `func_80048680` and `func_80048694` (in `getButtonState__16ControllerDevicel`); `func_80048D40` (in `seek__7RomFileUl`);
   `func_8004A770` (in `alloc__4HeapUl`); `func_8004AA4C` (in `free__4HeapPv`); `func_8004D6B0` (in
   `find__7SfxBankUs`).

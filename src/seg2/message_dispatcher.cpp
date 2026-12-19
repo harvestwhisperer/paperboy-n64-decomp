@@ -8,7 +8,7 @@ MessageDispatcher* gMessageDispatcher = NULL;
 // msg.c.
 static inline void MessageDispatcher_send(MessageDispatcher* self, DispatchMessage& msg) {
     msg.a->onMessage(msg);
-    s32 slot = msg.a->unk34;
+    s32 slot = msg.a->dispatchSlot;
     s32 type;
     if (slot == -1) {
         type = -1;
@@ -96,7 +96,7 @@ void MessageDispatcher::registerObject(DispatchEntity* obj, s32 type) {
     slots[i].obj = obj;
     gMessageDispatcherNextSlot = i + 1;
     slots[i].type = type;
-    obj->unk34 = i;
+    obj->dispatchSlot = i;
 }
 
 void MessageDispatcher::subscribeSlot(DispatchEntity* obj, s32 slot, s32 key) {

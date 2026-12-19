@@ -21,13 +21,13 @@ void CollideObject::advance(s32 dt) {
     obj->update(dt);
 }
 
-// Hands the carried object back to the factory; while its description has a count, it is released under
+// Hands the carried object back to the factory; when it is the track (ObjectDesc::isTrack), it is released under
 // the name "COLLIDE".
 void CollideObject::release() {
     char name[8];
 
     if (carried != NULL) {
-        if (desc->unk90 != 0) {
+        if (desc->isTrack != 0) {
             Name8_ToBaseName(name, desc->names[0].name[0]);
             Name8_Copy(desc->names[0].name[0], "COLLIDE");
             carried->release();

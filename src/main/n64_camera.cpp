@@ -67,8 +67,8 @@ void N64Camera::bindDevice(GolRenderDevice* device) {
         if (this->viewport.bottom == 0 || this->viewport.right == 0) {
             this->viewport.left = 0;
             this->viewport.top = 0;
-            this->viewport.right = surface->unk26;
-            this->viewport.bottom = surface->unk28;
+            this->viewport.right = surface->width;
+            this->viewport.bottom = surface->height;
         }
         this->updateVp();
         this->flags |= CAMERA_VIEW_DIRTY | CAMERA_PROJ_DIRTY;

@@ -1,0 +1,21 @@
+kind	old	new	status	why
+method	func_8000CA6C	usesZBuffer	tentative	GolApp flag 0x10: N64App::getVideoFlags turns it into 0x1000, which startRenderContext passes as useZBuffer
+method	func_8001AFC4	setTextured	tentative	TiledSurface flag 8: the flags are GolMaterial's (2 flat, 4 smooth, 8 textured, 0x10 decal, 0x20 modulate), as N64TiledSurface_DrawRegion uses them; clears 2 and 4, defaults to decal
+method	func_8001AFF0	setModulated	tentative	sets 0x20, clears 0x10: DrawRegion then uses G_CC_MODULATE*_PRIM with `color`
+method	func_8001B008	setDecal	tentative	sets 0x10, clears 0x20: DrawRegion then draws the texels as they are
+method	func_8001B020	setUnshaded	tentative	clears 2 and 4 (GolMaterial::isUnshaded)
+method	func_8001B034	setSmoothShaded	tentative	sets 4, clears 2: DrawRegion sets G_SHADING_SMOOTH
+method	func_8001B04C	setFlatShaded	tentative	sets 2, clears 4: DrawRegion clears G_SHADING_SMOOTH
+method	func_8001B064	isModulated	tentative	flag 0x20 (GolMaterial::isModulated)
+method	func_8001B070	isDecal	tentative	flag 0x10 (GolMaterial::isDecal), tested by DrawRegion
+method	func_8001B07C	isTextured	tentative	flag 8 (GolMaterial::isTextured); DrawRegion draws nothing without it
+method	func_8001B088	isSmoothShaded	tentative	flag 4 (GolMaterial::isSmoothShaded)
+method	func_8001B094	isFlatShaded	tentative	flag 2 (GolMaterial::isFlatShaded)
+method	func_8001B0A0	isUnshaded	tentative	neither 2 nor 4 (GolMaterial::isUnshaded)
+method	func_8001B170	setFlipped	tentative	sets texFlags bit 4: GolTexture::isFlipped, the IDB/TDB keyword Flip
+method	func_80026ADC	alphaTestsColorKey	tentative	device flag 0x100: GolMaterial::importFrom gives a colour-keyed texture's material an alpha test
+method	func_80026AE8	blendsColorKey	tentative	device flag 0x80: importFrom gives it blending (src alpha, inverse src alpha); drawSortedModel then draws back to front
+method	func_80026AF4	drawsColorKey	tentative	device flags 0x180: either of the two (importFrom tests the same mask)
+method	func_800376D4	setAlphaFunc	tentative	sets the field before alphaRef, srcBlend and dstBlend: GolMaterial's order
+method	func_800376F4	getAlphaFunc	tentative	gets the same field
+method	func_8003A518	setTextureParam	tentative	N64Texture: sets GolTexture::param, beside setTextureFlags

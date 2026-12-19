@@ -1,0 +1,80 @@
+kind	old	new	status	why
+# Accessors: named with their field (pass21_P_fields.tsv)
+method	func_801078BC	isStanding	tentative	state 51 of SCPBOY.OBB (AS_UPHILPED), entered on EV_Stand, left on EV_Sit
+method	func_801078B0	isPoseArmed	tentative	returns 0x1B4 (poseArmed)
+method	func_80107818	armPose	tentative	sets 0x1B4 (the hop press does this)
+method	func_80107810	disarmPose	tentative	clears 0x1B4; called when a wheel lands
+method	func_801078A4	isShadowVisible	tentative	returns 0x1B8 (shadowVisible)
+method	func_80107804	showShadow	tentative	sets 0x1B8, which render passes to placeShadow
+method	func_801077FC	hideShadow	tentative	clears 0x1B8
+method	func_80107824	setTurbo	tentative	sets 0x1BC (turbo: CUSTOM 4/5 in the turbo states)
+method	func_80107928	hasFrontContact	tentative	returns 0x198 (frontContact)
+method	func_8010791C	hasBackContact	tentative	returns 0x19C (backContact)
+method	func_80107910	isFrontGrounded	tentative	returns 0x1A0 (frontGrounded)
+method	func_80107904	isBackGrounded	tentative	returns 0x1A4 (backGrounded)
+method	func_801078E8	hasNoContact	tentative	neither wheel touches the ground this step (0x198, 0x19C)
+method	func_80107860	setFrontContact	tentative	sets 0x198; a contact disarms the pose
+method	func_8010783C	setBackContact	tentative	sets 0x19C; a contact disarms the pose
+method	func_80107884	getGroundObject	tentative	returns 0x234 (groundObject)
+method	func_80107890	setGroundObject	tentative	sets 0x234
+method	func_801077B4	getPoseTime	tentative	returns 0x238 (poseTime)
+method	func_801077A0	getLean	tentative	returns 0x22C (lean)
+method	func_801077AC	setLean	tentative	sets 0x22C
+method	func_80107714	getPitchRate	tentative	returns 0x230 (pitchRate)
+method	func_8010770C	setPitchRate	tentative	sets 0x230
+method	func_80107664	hasBounced	tentative	returns 0x1CC (bounced)
+method	func_8010765C	setBounced	tentative	sets 0x1CC
+method	func_80107624	getPathDir	tentative	copies 0x500 (pathDir)
+method	func_80107604	getNearPathPoint	tentative	copies 0x50C (nearPathPoint)
+method	func_80105F10	setRoundResult	tentative	RoundClock::endRound passes 0, 50, 75 or 100; V29 of SCPBOY.OBB, tested > 49 for the good ending (B 96) else the bad one (B 97)
+method	func_80105D48	isOnResetGround	tentative	whether the ground under either wheel has GroundType 0x20 (PGB Reset)
+method	func_800D0B50	yawPlus	tentative	0x1B0 (yawGoal) = 0.01, as CameraInput's code 10; named like strafePlus
+method	func_800D0B48	yawPlusOff	tentative	yawGoal = 0, code 11
+method	func_800D0B38	yawMinus	tentative	yawGoal = -0.01, code 12
+method	func_800D0B30	yawMinusOff	tentative	yawGoal = 0, code 13
+method	func_800D0B20	pitchMinus	tentative	0x1B8 (pitchGoal) = -0.01, code 14
+method	func_800D0B18	pitchMinusOff	tentative	pitchGoal = 0, code 15
+method	func_800D0B08	pitchPlus	tentative	pitchGoal = 0.01, code 16
+method	func_800D0B00	pitchPlusOff	tentative	pitchGoal = 0, code 17
+method	func_800D3714	getTrailPoint	tentative	copies 0x270 (trailPoint)
+method	func_800D3734	setTrailPoint	tentative	sets 0x270
+method	func_800D3754	setPathDir	tentative	sets 0x448 (pathDir)
+method	func_800D3774	setPathValue	tentative	sets 0x454 (pathValue)
+method	func_800D377C	setInterestPoint	tentative	sets 0x43C (interestPoint)
+method	func_800D37BC	setOrbitAngle	tentative	sets 0x2A0 (orbitAngle)
+method	func_800D37C4	disableAutoTurn	tentative	clears 0x2D8 (autoTurn)
+method	func_800D37CC	enableAutoTurn	tentative	sets 0x2D8
+method	func_800EF498	tick	tentative	CollisionGrid::tick calls it on each band; empty
+method	func_800EF490	shutdown	tentative	called on each band from CollisionManager::shutdown; empty
+method	func_800F6974	init	tentative	Route::load calls it on every house before it reads the route; empty
+method	func_800EA73C	testBundle	tentative	tutorial test: action bit 0x80000 (Collectable: a paper bundle picked up); makes room for it by taking a paper
+method	func_800EA570	testTurbo	tentative	tutorial test: action bit 0x100000 (Collectable: power-up 9, the rocket turbo, picked up)
+method	func_800EA514	testUsePowerup	tentative	tutorial test: action bit 0x02000000 (activatePowerup)
+method	func_800EA628	testWindow	tentative	tutorial test: action bit 0x800000 (script op TUTORIAL 2, only in GOWND.OBB, a window broken)
+method	func_800EA5CC	testTrashCan	tentative	tutorial test: action bit 0x01000000 (script op TUTORIAL 3, only in GOCAN.OBB, hit by the player)
+vslot	InputHandler::vfunc5	release	tentative	GameSession::destroy calls it on each handler just before delete; empty in all three (func_800D4C60, func_800D60D8, func_800D6F44)
+# Names the code contradicts (methods already named, not func_ rows: method_rename.py may not take them as they are)
+method	Player::hasNoTarget	isAirborne	tentative	neither wheel grounded (0x1A0, 0x1A4): tricks, poses and the stick's pitch need it
+method	Player::isFast	isMonster	tentative	mass > 100: only the monster potion sets it (SCPBOY.OBB E34: S_MONSTR, VAR_MASS = 255); no damage, no crash word
+method	Player::isOnRamp	isInTurbo	tentative	the animation is AS_TURBO, AS_TRBOPDL or AS_TRBOCOST (0x8D, 0x9F, 0xA0)
+method	Player::canThrow	isInControl	tentative	not stunned, not frozen (flag 0x10) and driving (MS_Driving); the script op GETPBOK ("paperboy OK") returns it
+method	Player::isInputLocked	isLooking	tentative	returns 0x1C0, the "Look" action (gControlActions 32)
+method	Player::pause	startLook	tentative	its only caller is the press of "Look" (PlayerInput::handleEvent 32): stops the round while the camera looks around
+method	Player::resume	stopLook	tentative	the release of "Look" (event 33)
+method	Player::unfreezeWithPapers	stopTime	tentative	CUSTOM 2, run with S_FREEZE by the "TimeStop" power-up: slow time for `ms`, the player and the papers exempt
+method	Player::showMarker	startHoming	tentative	CUSTOM 3, run with S_HOMING by the "HomingPaper" power-up: aims the papers for `ms`
+method	ChaseCamera::updateSlope	updateSideOffset	tentative	moves and clamps sideOffset (0x2B0) by the target's sideways step; no slope in it
+method	CollisionGrid::updateBands	shutdown	tentative	called only by CollisionManager::shutdown; passes it on to the bands
+method	CollisionGrid::getSphere	getMotion	tentative	returns GameObject::getMotion's values or the stand-in's velocity and speed
+method	WorldCollision::onFrame	shutdown	tentative	called only by CollisionManager::shutdown; empty
+method	WorldCollision::onReset	init	tentative	called only by CollisionManager::init; empty
+# data
+data	D_80128FDC	gPlayerRightPoint	tentative	custom 18: 2 units along dir x up, the right side (the declaration's comment has left and right swapped)
+data	D_80128FE8	gPlayerLeftPoint	tentative	custom 18: the opposite side
+data	D_80128FF4	gPlayerFrontPoint	tentative	custom 18: 2 units ahead
+data	D_80129000	gPlayerBackPoint	tentative	custom 18: 2 units behind
+data	D_80129620	sPoseName	tentative	render: "SUPERMAN", "TABLETOP", "HANDSTAND" or "TAILWHIP", shown by showAward
+data	D_80127640	gChaseCameraClear	tentative	updateView: 0 while the camera swings round the obstacle (0x458)
+data	D_80127644	gChaseCameraLastDir	tentative	updateView: the last view direction, blended into the next on the easy town levels
+data	D_80127654	gChaseCameraTurnPitch	tentative	updateTargets: the pitch added for the target's turning, then zeroed
+data	D_80127658	gChaseCameraLastYaw	tentative	updateTargets: the last angle about the vertical; not read

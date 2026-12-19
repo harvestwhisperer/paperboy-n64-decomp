@@ -9,18 +9,17 @@ class LevelSlotFlags;
 class LevelRecord;
 class LevelInfo;
 
-// level_sign's menu item (vtable D_8012AC58, constructor func_80139A14, destructor func_801399F0;
-// 0x190 bytes, made by the UI hub's makeLevelSign): a level's sign on the level-select screen.
+// level_sign's menu item (0x190 bytes, made by the UI hub's makeLevelSign): a level's sign on the level-select screen.
 // While shown it draws the level's name, its medal ("BRONZE"/"SILVER"/"GOLD"), the points it
 // still needs or its "TOTAL"/"of %d" counts and "LEVEL COMPLETE!", the arrows to the
 // neighbouring levels ("LRAR"/"LGAR"/"RRAR"/"RGAR", links 6 and 7) and its button prompts;
 // the actions turn to a neighbour (playing one of four turn animations, gLevelSignTurn) or start
-// the level (vfunc62).
+// the level (select).
 class LevelSign : public UiElement {
   public:
     /* 0x184 */ s32 shown;    // the sign is the shown one
     /* 0x188 */ s32 turning;  // a turn animation is playing
-    /* 0x18C */ s32 unk18C;
+    /* 0x18C */ s32 modelShown;
 
     LevelSign();
     virtual ~LevelSign();
@@ -39,10 +38,10 @@ class LevelSign : public UiElement {
     void releaseDown();
     s32 pressUp();
     void releaseUp();
-    void vfunc71() asm("func_80139DAC");
-    void vfunc72() asm("func_80139DA4");
-    void vfunc73() asm("func_80139D9C");
-    void vfunc74() asm("func_80139D94");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void drawArrows();  // the arrows and the points still needed
     void drawMedal();  // the medal

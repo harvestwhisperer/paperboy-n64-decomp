@@ -283,7 +283,7 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
             }
         }
         *(GolResourceName*)material->name = name;
-        material->importFrom((GolRenderDeviceCaps*)device, &exp);
+        material->importFrom(device, &exp);
     }
     file->expectToken(TOKEN_CLOSE_BRACE);
     file->close();
@@ -306,7 +306,7 @@ void GolMaterialDatabase::loadMaterials() {
             }
             source->getSettings(i, &exp);
             do {
-                material->importFrom((GolRenderDeviceCaps*)device, &exp);
+                material->importFrom(device, &exp);
             } while (0);
             loadMaterial(i);
         }

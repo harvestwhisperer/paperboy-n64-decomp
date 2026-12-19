@@ -25,9 +25,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E88F4	cheatHeadline__10CheatCodesl	72	0	0	shared D_800B7820	shared gCheatTable	1	1		no
 800E893C	cheatObvious__10CheatCodesl	104	0	0	shared D_800B7820	shared gCheatTable	2	1		no
 800E89A4	func_800E89A4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
-800E89B4	func_800E89B4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
-800E89C4	func_800E89C4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
-800E89D4	func_800E89D4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89B4	setUnlockAll__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89C4	setUnlockFirst19__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
+800E89D4	setUnlockFirst12__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
 800E89E4	func_800E89E4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
 800E89F4	func_800E89F4__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no
 800E8A04	func_800E8A04__10CheatCodesl	16	0	0	shared D_800B7820	shared gCheatTable	0	0		no

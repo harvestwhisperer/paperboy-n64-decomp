@@ -63,11 +63,11 @@ void DemoFrame::addEvent(s32 a, s32 b) {
 
 DemoRecording::DemoRecording() {
     seed = 1;
-    unk0 = 0;
+    lastFrame = 0;
     count = 0;
     entries = NULL;
     cur = 0;
-    sub = 0;
+    held = 0;
     unk14 = 0;
     done = 0;
     poolSize = 0;
@@ -145,15 +145,15 @@ DemoFrame* DemoRecording::getFrame() {
 }
 
 DemoFrame* DemoRecording::advance() {
-    if (sub >= entries[cur].hold) {
+    if (held >= entries[cur].hold) {
         if (count - 3 < cur) {
             done = 1;
         }
-        sub = 0;
+        held = 0;
         cur++;
         return &entries[cur];
     }
-    sub++;
+    held++;
     return &entries[cur];
 }
 
@@ -184,5 +184,5 @@ void DemoRecording::release() {
     cur = 0;
     entries = NULL;
     count = 0;
-    unk0 = 0;
+    lastFrame = 0;
 }

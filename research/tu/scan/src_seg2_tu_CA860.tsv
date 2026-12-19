@@ -18,20 +18,20 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80105AF0	rightIfFlipped__6Player	308	1	1	shared D_800BA384	-	1	0		ro-no
 80105C24	playSound__6Playerl	204	0	0	shared D_800BA384	-	1	0		no
 80105CF0	openSounds__6Player	88	1	1	shared D_800BA384	-	2	0		ro-no
-80105D48	func_80105D48	60	0	0	shared D_800BA384	-	0	0		no
+80105D48	isOnResetGround__6Player	60	0	0	shared D_800BA384	-	0	0		no
 80105D84	unpause__6Player	160	0	0	shared D_800BA384	-	0	0		no
-80105E24	isOnRamp__6Player	80	0	0	shared D_800BA384	-	0	0		no
-80105E74	spitEffect__6PlayerScl	64	0	0	shared D_800BA384	-	0	0		no
+80105E24	isInTurbo__6Player	80	0	0	shared D_800BA384	-	0	0		no
+80105E74	spitEffect__6PlayerScP10GameObject	64	0	0	shared D_800BA384	-	0	0		no
 80105EB4	showText__6PlayerPCc	92	0	0	shared D_800BA384	-	1	0		no
-80105F10	func_80105F10	32	1	1	shared D_800BA384	-	0	0		ro-no
+80105F10	setRoundResult__6Playerl	32	1	1	shared D_800BA384	-	0	0		ro-no
 80105F30	hideArrow__6Player	88	1	1	shared D_800BA384	-	1	0		ro-no
 80105F88	showArrowRight__6Player	92	0	0	shared D_800BA384	-	1	0		no
 80105FE4	showArrowLeft__6Player	92	0	0	shared D_800BA384	-	1	0		no
-80106040	resume__6Player	88	1	1	shared D_800BA384	-	0	0		ro-no
-80106098	pause__6Player	92	0	0	shared D_800BA384	-	0	0		no
+80106040	stopLook__6Player	88	1	1	shared D_800BA384	-	0	0		ro-no
+80106098	startLook__6Player	92	0	0	shared D_800BA384	-	0	0		no
 801060F4	bump__6PlayerP10GameObject	28	0	0	shared D_800BA384	-	1	0		no
-80106110	isFast__6Player	48	1	1	shared D_800BA384	-	0	0		ro-no
-80106140	canThrow__6Player	84	1	1	shared D_800BA384	-	0	0		ro-no
+80106110	isMonster__6Player	48	1	1	shared D_800BA384	-	0	0		ro-no
+80106140	isInControl__6Player	84	1	1	shared D_800BA384	-	0	0		ro-no
 80106194	Model_SwitchAnim	140	0	0	shared D_800BA384	-	0	0		no
 80106220	prevAnim__6Player	36	1	1	shared D_800BA384	-	1	0		ro-no
 80106244	nextAnim__6Player	36	0	0	shared D_800BA384	-	1	0		no
@@ -54,9 +54,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80106A18	findNearHouseTarget__6Player	52	0	0	shared D_800BA384	-	0	0		no
 80106A4C	isHouseTarget__6PlayerP10GameObject	96	0	0	shared D_800BA384	-	0	0		no
 80106AAC	canTakePaper__6PlayerP10GameObject	64	0	0	shared D_800BA384	-	0	0		no
-80106AEC	showMarker__6Playerl	52	0	0	shared D_800BA384	-	1	0		no
+80106AEC	startHoming__6Playerl	52	0	0	shared D_800BA384	-	1	0		no
 80106B20	unfreeze__6Player	116	1	1	shared D_800BA384	-	1	0		ro-no
-80106B94	unfreezeWithPapers__6Playerl	224	0	0	shared D_800BA384	-	0	0		no
+80106B94	stopTime__6Playerl	224	0	0	shared D_800BA384	-	0	0		no
 80106C74	earthquake__6Player	148	0	0	shared D_800BA384	-	2	0		no
 80106D08	playEffect__6PlayerPCc	60	0	0	shared D_800BA384	-	0	0		no
 80106D44	endStun__6Player	64	0	0	shared D_800BA384	-	0	0		no
@@ -93,15 +93,15 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80107430	release__6Player	76	1	1	shared D_800BA384	-	1	0		ro-no
 8010747C	setStick__6Playerlff	32	0	0	shared D_800BA384	-	1	0		no
 8010749C	reset__6Player	100	0	0	shared D_800BA384	-	1	0		no
-80107500	func_80107500	164	1	1	shared D_800BA384	-	2	0		ro-no
+80107500	showAward__12TrickCounterPCcll	164	1	1	shared D_800BA384	-	2	0		ro-no
 801075A4	startJump__12TrickCounter	48	0	0	align	-	1	0		no
 801075D4	__12TrickCounter	48	0	0	-	-	0	0		no
-80107604	func_80107604	32	0	0	-	-	0	0		no
-80107624	func_80107624	32	0	0	-	-	0	0		no
+80107604	getNearPathPoint__6PlayerP5Vec3f	32	0	0	-	-	0	0		no
+80107624	getPathDir__6PlayerP5Vec3f	32	0	0	-	-	0	0		no
 80107644	isArrowRight__6Player	12	0	0	-	-	0	0		no
 80107650	isArrowLeft__6Player	12	1	1	-	-	0	0		open
-8010765C	func_8010765C	8	0	0	-	-	0	0		no
-80107664	func_80107664	12	0	0	-	-	0	0		no
+8010765C	setBounced__6Playerl	8	0	0	-	-	0	0		no
+80107664	hasBounced__6Player	12	0	0	-	-	0	0		no
 80107670	addActions__6PlayerUl	16	1	1	-	-	0	0		open
 80107680	clearActions__6Player	8	1	1	-	-	0	0		open
 80107688	getActions__6Player	12	0	0	-	-	0	0		no
@@ -117,39 +117,39 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801076F0	getProbe1__6Player	8	1	1	-	-	0	0		open
 801076F8	getProbe0__6Player	8	0	0	-	-	0	0		no
 80107700	getStunTime__6Player	12	1	1	-	-	0	0		open
-8010770C	func_8010770C	8	0	0	-	-	0	0		no
-80107714	func_80107714	12	0	0	-	-	0	0		no
+8010770C	setPitchRate__6Playerf	8	0	0	-	-	0	0		no
+80107714	getPitchRate__6Player	12	0	0	-	-	0	0		no
 80107720	func_80107720	32	1	1	-	-	0	0		open
 80107740	func_80107740	32	1	1	-	-	0	0		open
 80107760	func_80107760	32	1	1	-	-	0	0		open
 80107780	func_80107780	32	1	1	-	-	0	0		open
-801077A0	func_801077A0	12	1	1	-	-	0	0		open
-801077AC	func_801077AC	8	0	0	-	-	0	0		no
-801077B4	func_801077B4	12	0	0	-	-	0	0		no
+801077A0	getLean__6Player	12	1	1	-	-	0	0		open
+801077AC	setLean__6Playerf	8	0	0	-	-	0	0		no
+801077B4	getPoseTime__6Player	12	0	0	-	-	0	0		no
 801077C0	getStickY__6Player	12	1	1	-	-	0	0		open
 801077CC	getStickX__6Player	12	0	0	-	-	0	0		no
 801077D8	isSkidTurning__6Player	36	0	0	-	-	0	0		no
-801077FC	func_801077FC	8	0	0	-	-	0	0		no
-80107804	func_80107804	12	0	0	-	-	0	0		no
-80107810	func_80107810	8	1	1	-	-	0	0		open
-80107818	func_80107818	12	0	0	-	-	0	0		no
-80107824	func_80107824	8	0	0	-	-	0	0		no
+801077FC	hideShadow__6Player	8	0	0	-	-	0	0		no
+80107804	showShadow__6Player	12	0	0	-	-	0	0		no
+80107810	disarmPose__6Player	8	1	1	-	-	0	0		open
+80107818	armPose__6Player	12	0	0	-	-	0	0		no
+80107824	setTurbo__6Playerl	8	0	0	-	-	0	0		no
 8010782C	func_8010782C	8	0	0	-	-	0	0		no
 80107834	setWheelieHeld__6Playerl	8	0	0	-	-	0	0		no
-8010783C	func_8010783C	36	0	0	-	-	0	0		no
-80107860	func_80107860	36	1	1	-	-	0	0		open
-80107884	func_80107884	12	0	0	-	-	0	0		no
-80107890	func_80107890	8	1	1	-	-	0	0		open
-80107898	isInputLocked__6Player	12	0	0	-	-	0	0		no
-801078A4	func_801078A4	12	0	0	-	-	0	0		no
-801078B0	func_801078B0	12	1	1	-	-	0	0		open
-801078BC	func_801078BC	16	0	0	-	-	0	0		no
-801078CC	hasNoTarget__6Player	28	0	0	-	-	0	0		no
-801078E8	func_801078E8	28	0	0	-	-	0	0		no
-80107904	func_80107904	12	0	0	-	-	0	0		no
-80107910	func_80107910	12	1	1	-	-	0	0		open
-8010791C	func_8010791C	12	0	0	-	-	0	0		no
-80107928	func_80107928	12	0	0	-	-	0	0		no
+8010783C	setBackContact__6Playerl	36	0	0	-	-	0	0		no
+80107860	setFrontContact__6Playerl	36	1	1	-	-	0	0		open
+80107884	getGroundObject__6Player	12	0	0	-	-	0	0		no
+80107890	setGroundObject__6PlayerP13CollideObject	8	1	1	-	-	0	0		open
+80107898	isLooking__6Player	12	0	0	-	-	0	0		no
+801078A4	isShadowVisible__6Player	12	0	0	-	-	0	0		no
+801078B0	isPoseArmed__6Player	12	1	1	-	-	0	0		open
+801078BC	isStanding__6Player	16	0	0	-	-	0	0		no
+801078CC	isAirborne__6Player	28	0	0	-	-	0	0		no
+801078E8	hasNoContact__6Player	28	0	0	-	-	0	0		no
+80107904	isBackGrounded__6Player	12	0	0	-	-	0	0		no
+80107910	isFrontGrounded__6Player	12	1	1	-	-	0	0		open
+8010791C	hasBackContact__6Player	12	0	0	-	-	0	0		no
+80107928	hasFrontContact__6Player	12	0	0	-	-	0	0		no
 80107934	isPosing__6Player	32	0	0	-	-	0	0		no
 80107954	isPose4Held__6Player	12	0	0	-	-	0	0		no
 80107960	isPose3Held__6Player	12	1	1	-	-	0	0		open

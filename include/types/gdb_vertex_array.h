@@ -6,22 +6,23 @@
 
 class GolFileParser;
 
+// How adjustColors changes a colour: each channel shifted right, then a value added (at most 255).
 struct VertexColorAdjust {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ s32 unk1C;
+    /* 0x00 */ s32 shiftR;
+    /* 0x04 */ s32 shiftG;
+    /* 0x08 */ s32 shiftB;
+    /* 0x0C */ s32 shiftA;
+    /* 0x10 */ s32 addR;
+    /* 0x14 */ s32 addG;
+    /* 0x18 */ s32 addB;
+    /* 0x1C */ s32 addA;
 };
 
 class GdbVertexArray {
   public:
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ Vec3f* unk4;
+    /* 0x00 */ u16 numVertices;
+    /* 0x02 */ u16 type;
+    /* 0x04 */ Vec3f* positions;
     /* 0x08 */ // vtable
 
     GdbVertexArray();

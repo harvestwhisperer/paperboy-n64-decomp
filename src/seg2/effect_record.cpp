@@ -2,13 +2,13 @@
 #include "types/effect_record.h"
 
 EffectRecord::EffectRecord() {
-    unk0 = 0x27;
-    unk4 = 0;
-    unk8 = 0;
-    unkC = 0;
-    unk10 = 0;
-    unk1C = 0;
-    unk14 = 0;
+    mode = 0x27;
+    used = 0;
+    handle = 0;
+    materials = 0;
+    textures = 0;
+    type = 0;
+    name[0] = 0;
 }
 
 EffectRecord::~EffectRecord() {

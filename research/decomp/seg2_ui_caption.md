@@ -14,7 +14,7 @@
   `_vt.9UiCaption` (76 slots). The tutorial texts after the vtable belong to tutorial (its
   `gTutorialTexts` points at them); the `.rodata` cut is wrong there (see seg2_tutorial.md).
 - Types: `include/types/ui_caption.h`; its properties block is type 5 (`ObjectRecord_Props5`,
-  `UiCaption_Style` in `unk_800F1B78_props.h`).
+  `UiCaption_Style` in `object_record_props.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -29,4 +29,4 @@
 | `advance__9UiCaptionl` | slot 26 (dt): model, blink, scroll | vtable | matching | |
 | `reset__9UiCaption` | slot 57: base's, then resets the state (shown) | vtable | matching | |
 | `setElapsed__9UiCaptionl` | sets the elapsed time | none in seg2 | matching | |
-| `func_800E9DC4`..`focusOut__9UiCaption` | slots 74..61: empty or `return 1` | vtable | matching | |
+| `pressCRight__9UiCaption`..`focusOut__9UiCaption` | slots 74..61: empty or `return 1` | vtable | matching | |

@@ -73,9 +73,9 @@ src/seg2/pulsing_object func_80101F60 coarse pad
 src/seg2/tu_CA7B0 func_801023D0 coarse pad
 src/seg2/player func_80102480 coarse pad
 src/seg2/collectable func_80107A40 coarse pad
-src/seg2/tu_D01A0 func_80107DC0 coarse pad
+src/seg2/vehicle_object func_80107DC0 coarse pad
 src/seg2/newspaper func_80107E70 coarse pad
-src/seg2/tu_D03F0 func_80108010 coarse pad
+src/seg2/character_object func_80108010 coarse pad
 src/seg2/collide_object func_801080C0 coarse pad
 src/seg2/motion_state func_80108330 coarse pad
 src/seg2/aiming_motion func_801083D0 coarse pad

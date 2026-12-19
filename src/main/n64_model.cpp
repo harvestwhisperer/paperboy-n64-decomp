@@ -1,5 +1,6 @@
 #include "common.h"
 #include "types/n64_model.h"
+#include "types/bsp_tree.h"
 #include "types/n64_tex_vertex_array.h"
 #include "types/n64_lit_vertex_array.h"
 #include "types/n64_color_normal_vertex_array.h"
@@ -73,7 +74,7 @@ void N64Model::create(GolRenderDevice* ctx, u16 type, s32 vertexCount, s32 faceC
     if (vertices == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    GolModelBase_AllocFacesAndCommands(this, faceCount, commandCount);
+    this->allocFacesAndCommands(faceCount, commandCount);
     vertices->allocate(vertexCount);
     maxDlSize = 0;
 }
@@ -147,7 +148,7 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = faces->unk8;
+        GdbModelIndexArray::Indices* indices = faces->triangles;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
@@ -159,7 +160,7 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
                     index = cmd & 0xFFFF;
                     u32 slot = (cmd >> 22) & 0x3F;
                     u32 count = ((cmd >> 16) & 0x3F) + 1;
-                    N64VertexArray_Vertex* v = vertices->unkC + index;
+                    N64VertexArray_Vertex* v = vertices->vertices + index;
                     gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
                     p++;
                     break;
@@ -212,9 +213,9 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
     if (size == 0) {
         size = computeDlSize(0, this->commandCount);
     }
-    if (dl->reserve(&gfx, size + vertices->unk0 * 4)) {
+    if (dl->reserve(&gfx, size + vertices->numVertices * 4)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = faces->unk8;
+        GdbModelIndexArray::Indices* indices = faces->triangles;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
@@ -228,7 +229,7 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                     index = cmd & 0xFFFF;
                     u32 slot = (cmd >> 22) & 0x3F;
                     u32 count = ((cmd >> 16) & 0x3F) + 1;
-                    N64VertexArray_Vertex* v = vertices->unkC + index;
+                    N64VertexArray_Vertex* v = vertices->vertices + index;
                     N64VertexArray_Vertex* vEnd = v + count;
                     gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
                     u32 n = slot;
@@ -262,9 +263,9 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                 case 0x40000000: {
                     index = cmd & 0xFFFF;
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
-                    GolSurface* tex = ctx->unk14C;
+                    GolSurface* tex = ctx->currentTexture;
                     if (tex != NULL) {
-                        u32 size = tex->unk26;
+                        u32 size = tex->width;
                         u32 bit;
                         shiftS = 0;
                         if (size <= 0x80) {
@@ -274,7 +275,7 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                                 shiftS++;
                             }
                         }
-                        size = tex->unk28;
+                        size = tex->height;
                         shiftT = 0;
                         if (size <= 0x80) {
                             bit = 0x80;
@@ -313,7 +314,7 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = faces->unk8;
+        GdbModelIndexArray::Indices* indices = faces->triangles;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
@@ -325,7 +326,7 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
                     index = cmd & 0xFFFF;
                     u32 slot = (cmd >> 22) & 0x3F;
                     u32 count = ((cmd >> 16) & 0x3F) + 1;
-                    N64VertexArray_Vertex* v = vertices->unkC + index;
+                    N64VertexArray_Vertex* v = vertices->vertices + index;
                     gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
                     p++;
                     break;
@@ -384,7 +385,7 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = faces->unk8;
+        GdbModelIndexArray::Indices* indices = faces->triangles;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
@@ -396,7 +397,7 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
                     index = cmd & 0xFFFF;
                     u32 slot = (cmd >> 22) & 0x3F;
                     u32 count = ((cmd >> 16) & 0x3F) + 1;
-                    N64VertexArray_Vertex* v = vertices->unkC + index;
+                    N64VertexArray_Vertex* v = vertices->vertices + index;
                     gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
                     p++;
                     break;
@@ -458,7 +459,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
     }
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = faces->unk8;
+        GdbModelIndexArray::Indices* indices = faces->triangles;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
@@ -472,7 +473,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                     index = cmd & 0xFFFF;
                     u32 slot = (cmd >> 22) & 0x3F;
                     u32 count = ((cmd >> 16) & 0x3F) + 1;
-                    N64VertexArray_Vertex* v = vertices->unkC + index;
+                    N64VertexArray_Vertex* v = vertices->vertices + index;
                     N64VertexArray_Vertex* vEnd = v + count;
                     gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
                     u32 n = slot;
@@ -513,9 +514,9 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                 case 0x40000000: {
                     index = cmd & 0xFFFF;
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
-                    GolSurface* tex = ctx->unk14C;
+                    GolSurface* tex = ctx->currentTexture;
                     if (tex != NULL) {
-                        u32 size = tex->unk26;
+                        u32 size = tex->width;
                         u32 bit;
                         shiftS = 0;
                         if (size <= 0x80) {
@@ -525,7 +526,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                                 shiftS++;
                             }
                         }
-                        size = tex->unk28;
+                        size = tex->height;
                         shiftT = 0;
                         if (size <= 0x80) {
                             bit = 0x80;
@@ -552,7 +553,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
 
 // Like buildDisplayList for one node's run of the command list (a BSP node of the world model),
 // with the display list reserved for the largest run (maxDlSize).
-void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override, SortedTreeNode* node) {
+void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override, BspTree_Leaf* node) {
     Gfx* gfx;
 
     if (override == NULL) {
@@ -560,7 +561,7 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
     }
     if (dl->reserve(&gfx, maxDlSize)) {
         Gfx* start = gfx;
-        GdbModelIndexArray::Indices* indices = faces->unk8;
+        GdbModelIndexArray::Indices* indices = faces->triangles;
         gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = &commands[node->first];
         u32* end = &commands[node->first + node->count];
@@ -572,7 +573,7 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
                     index = cmd & 0xFFFF;
                     u32 slot = (cmd >> 22) & 0x3F;
                     u32 count = ((cmd >> 16) & 0x3F) + 1;
-                    N64VertexArray_Vertex* v = vertices->unkC + index;
+                    N64VertexArray_Vertex* v = vertices->vertices + index;
                     gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
                     p++;
                     break;
@@ -649,15 +650,16 @@ u32 N64Model::computeDlSize(s32 unused, u32 count) {
     return n;
 }
 
-// The largest display-list size any used entry of `set` needs: 16 plus, per command word,
-// 1 (triangles), (n + 1) / 2 (type 1), 35 (material), 2 (type 5), 1 (end).
-void N64Model::computeMaxDlSize(N64Model_NodeList* set) {
+// The largest display-list size a leaf of `tree` needs: 16 plus, per command, 1 (vertex load),
+// (n + 1) / 2 (n faces), 35 (material), 2 (bone), 1 (end). Every leaf counts the whole command list,
+// not its own run.
+void N64Model::computeMaxDlSize(BspTree* tree) {
     maxDlSize = 0;
-    u32 count = set->count;
+    u32 count = tree->nodeCount;
     for (u32 i = 0; i < count; i++) {
-        N64Model_NodeList_Item* item = &set->items[i];
+        BspTree_Node* node = &tree->nodes[i];
         u32 n = 0x10;
-        if (item->unk0 == 0) {
+        if (node->type == 0) {
             continue;
         }
         u32* p = commands;
@@ -704,7 +706,7 @@ void N64Model::drawTransformed(N64RenderContext* ctx, GolModelBase* override) {
     if (override == NULL) {
         override = this;
     }
-    ctx->unkCC8.unk10 = (s32)faces->unk8;
+    ctx->drawBatch.triangles = faces->triangles;
     u32* p = commands;
     u32* end = p + this->commandCount;
     while (p < end) {

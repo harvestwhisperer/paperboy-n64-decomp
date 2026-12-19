@@ -49,7 +49,6 @@ class Path {
     void getPointInSegment(u32 seg, f32 dist, Vec3f* out);
     void copy(Path* other);
     void assign(Path* other);
-    void func_80113060() asm("func_80113060");
     void translate(Vec3f* offset);
     ~Path();
     Path();

@@ -85,7 +85,7 @@ def _main_segment() -> tuple[int, int]:
 
 @functools.cache
 def level_sets() -> list[list[str]]:
-    """Per level index (GameSubContext::unkE4) the sets SoundFrontEnd::start loads:
+    """Per level index (GameSubContext::levelIndex) the sets SoundFrontEnd::start loads:
     General, gLevelSoundSetsA[level], gLevelSoundSetsB[level] (empty names skipped)."""
     rom = (jamfs.ROOT / "baserom.z64").read_bytes()
     start, vram = _main_segment()

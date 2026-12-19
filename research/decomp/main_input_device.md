@@ -25,7 +25,7 @@ All 54 match (us and pal); `Input_GetCodeType` is a free function (`extern "C"`,
 | `sendAxisChange__11InputDeviceffUl` | axis value change → press/release of the axis's +/- codes | matching |
 | `updateRepeat__11InputDevicel` | key repeat: re-sends held buttons/axes to the callback | matching |
 | `pakCheck`, `disable`, `enable`, `isActive`, `poll`, `func_800414CC`, `getAxisCount`, `getButtonCount` | small virtuals | matching |
-| `removeListener__11InputDevicePv` / `addListener__11InputDevicePv` | remove / add a listener | matching |
+| `removeListener__11InputDeviceP12DirectionPad` / `addListener__11InputDeviceP12DirectionPad` | remove / add a listener | matching |
 | `getDirection__11InputDevicell` | direction 0-8 of two axes | matching |
 | `onInput__11InputDevicelll` | restarts the repeat delay on a press | matching |
 | `resetRepeatAxes__11InputDevice`, `getCodeName__11InputDevicel` .. `releaseAllButtons__11InputDevice` | repeat mask, code names, maps, name, repeat rates, update | matching |
@@ -34,5 +34,5 @@ All 54 match (us and pal); `Input_GetCodeType` is a free function (`extern "C"`,
 
 ## Proposed names
 - `atanf` (math) → `atanf` (tentative: paperboy-n64; called on y/x for an angle).
-- `DirectionPad_Tick` / `DirectionPad_OnKeyRepeat` (direction_pad): the listener update calls; paperboy-n64 has no
+- `tick__12DirectionPadlP11InputDevice` / `onKeyRepeat__12DirectionPadlP11InputDevice` (direction_pad): the listener update calls; paperboy-n64 has no
   names.

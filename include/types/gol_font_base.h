@@ -8,7 +8,7 @@
 class GolString;
 class GolRenderDevice;
 
-// The pen position at 0x2C: read as two aligned words, or copied as 8 unaligned bytes.
+// The font image's name at 0x2C: read as two aligned words, or copied as 8 unaligned bytes.
 struct GolFontBase_Coords {
     /* 0x0 */ s32 x;
     /* 0x4 */ s32 y;
@@ -27,9 +27,9 @@ union GolFontBase_Pos {
 struct GolFontBase_Glyph {
     /* 0x0 */ u16 charCode; // character code
     /* 0x2 */ u16 x; // x in the font image
-    /* 0x4 */ u16 unk4; // source surface index (vfunc3)
-    /* 0x6 */ u16 unk6;
-    /* 0x8 */ u16 unk8;
+    /* 0x4 */ u16 strip; // source surface index (getStrip)
+    /* 0x6 */ u16 stripX;
+    /* 0x8 */ u16 stripY;
     /* 0xA */ u16 width; // glyph width
 };
 SIZE_ASSERT(GolFontBase_Glyph, 0xC);
@@ -40,18 +40,18 @@ struct GolFontBase_DrawPos {
 };
 
 struct GolFontBase {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ u32 unk04;
-    /* 0x08 */ u32 unk08;
-    /* 0x0C */ u32 unk0C;
-    /* 0x10 */ u32 unk10;
+    /* 0x00 */ s32 stripCount;
+    /* 0x04 */ u32 stripWidth;
+    /* 0x08 */ u32 stripHeight;
+    /* 0x0C */ u32 lastStripWidth;
+    /* 0x10 */ u32 lastStripHeight;
     /* 0x14 */ s32 spaceWidth;
     /* 0x18 */ s32 height;
     /* 0x1C */ s32 spacing;
     /* 0x20 */ u32 glyphCount;
     /* 0x24 */ GolFontBase_Glyph* glyphs;
     /* 0x28 */ u32 flags;
-    /* 0x2C */ GolFontBase_Pos unk2C;
+    /* 0x2C */ GolFontBase_Pos imageName;
     /* 0x34 */ ColorRGBA colorKey;
     /* 0x38 */ ColorRGBA color;
     /* 0x3C */ // vptr

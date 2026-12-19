@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80123340	init__14ParticleSystemP12Unk_80123340llUl	436					4	1		start
+80123340	init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl	436					4	1		start
 801234F4	update__14ParticleSysteml	352	0	0	ok	shared gParticleSystemHeapId	1	0		no
 80123654	steerTowards__14ParticleSystemlffP5Vec3f	528	0	0	align	shared gParticleSystemHeapId	1	0		no
 80123864	takeParticle__14ParticleSystem	132	0	0	align	shared gParticleSystemHeapId	0	0		no
@@ -14,7 +14,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80124384	spawn__14ParticleSystemP5Vec3fT1Ul	304	0	0	align	-	2	0		no
 801244B4	setShape__14ParticleSystemfffffP5Vec3f	272	0	0	align	-	3	0		no
 801245C4	setShapeAndMaterial__14ParticleSystemP11GolMaterialfffffP5Vec3f	80	0	0	-	-	0	0		no
-80124614	setShapeAndColors__14ParticleSystemlllfffffP5Vec3f	76	0	0	-	-	0	0		no
+80124614	setShapeAndColors__14ParticleSystemP17MaterialAnimTrackP11MaterialKeylfffffP5Vec3f	76	0	0	-	-	0	0		no
 80124660	release__14ParticleSystem	236	1	1	-	-	0	0		open
 8012474C	clearFields__14ParticleSystem	124	0	0	-	-	0	0		no
 801247C8	_._14ParticleSystem	68	0	0	-	-	0	0		no

@@ -9,8 +9,8 @@
 #include "src/main/pak_note_name.h"
 #include "src/seg2/track_obj_manager.h"
 
-// The render device (GolApp::unk78, typed s32 in app.h).
-#define GAME_DEVICE() ((GolRenderDevice*)gGameContextPtr->unk48->unk78)
+// The render device.
+#define GAME_DEVICE() gGameContextPtr->app->renderDevice
 
 BillboardWorldObject::BillboardWorldObject() {
 }

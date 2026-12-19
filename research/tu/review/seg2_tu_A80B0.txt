@@ -5,45 +5,45 @@
 START | loadHouseStates__8RouteMapl | 800DFCD0 | 0x130 | - | loadHouses__8RouteMap | ui_round_results:2 | - | level_table route name_utils | 0 | -; shared 3 | - | -
 open ro:- da:- | drawMap__8RouteMap | 800DFE00 | 0x124 | - | drawScreen__8RouteMap | ui_manager:1 | setMapCamera | math | 1 | -; shared 2 | - | -
 no | setMapCamera | 800DFF24 | 0x104 | - | drawMap__8RouteMap | - | - | libc gol_camera_base | 2 | -; shared 3 | - | -
-no | updateNearest | 800E0028 | 0x1AC | - | checkNearHouse | - | - | ui_manager route | 1 | -; shared 3 | - | -
-no | drawArrow | 800E01D4 | 0x3AC | - | drawPointer | - | - | object_name_table game_object math | 11: RRAR | -; shared 3 | - | -
-ro-no ro:shared D_800B699C da:- | drawMarkers | 800E0580 | 0x644 | - | drawMiniMap | - | toMapFrame__8RouteMapP5Vec3fT1 | libc gol_camera_base object_name_table ui_manager route text_renderer math | 13: x | -; shared 8 | - | -
-no | drawMarkerText | 800E0BC4 | 0x280 | - | - | - | toMapFrame__8RouteMapP5Vec3fT1 | libc gol_camera_base object_name_table ui_manager route text_renderer | 8 | -; shared 6 | - | -
-no | drawMiniMap | 800E0E44 | 0x468 | - | - | ui_manager:1 | drawMarkers func_800E38A8 setScreenCamera | libc math | 8 | -; shared 6 | - | -
+no | updateNearest__8RouteMapP5Vec3f | 800E0028 | 0x1AC | - | checkNearHouse__8RouteMapl | - | - | ui_manager route | 1 | -; shared 3 | - | -
+no | drawArrow__8RouteMapP15GolRenderDevice | 800E01D4 | 0x3AC | - | drawPointer__8RouteMap | - | - | object_name_table game_object math | 11: RRAR | -; shared 3 | - | -
+ro-no ro:shared D_800B699C da:- | drawMarkers__8RouteMapl | 800E0580 | 0x644 | - | drawMiniMap__8RouteMap | - | toMapFrame__8RouteMapP5Vec3fT1 | libc gol_camera_base object_name_table ui_manager route text_renderer math | 13: x | -; shared 8 | - | -
+no | drawMarkerText__8RouteMap | 800E0BC4 | 0x280 | - | - | - | toMapFrame__8RouteMapP5Vec3fT1 | libc gol_camera_base object_name_table ui_manager route text_renderer | 8 | -; shared 6 | - | -
+no | drawMiniMap__8RouteMap | 800E0E44 | 0x468 | - | - | ui_manager:1 | drawMarkers__8RouteMapl func_800E38A8 setScreenCamera__8RouteMap | libc math | 8 | -; shared 6 | - | -
 no | drawLegend | 800E12AC | 0x288 | - | - | - | - | object_name_table game_object text_renderer | 15: NON SUBSCRIBER || HAPPY || SBAN || ANGRY || PAPR || DELIVERED | -; shared 2 | - | -
-no | drawHouses | 800E1534 | 0x334 | - | drawScreen__8RouteMap | - | drawPlayerIcon toMapFrame__8RouteMapP5Vec3fT1 | gol_camera_base object_name_table level_table ui_manager game_object name_utils math | 6 | -; shared 6 | - | -
-no | drawPlayerIcon | 800E1868 | 0x1A0 | - | drawHouses | - | toMapFrame__8RouteMapP5Vec3fT1 | object_name_table game_object math | 4: BFAC || GFAC | -; shared 3 | - | -
-no | RouteMap_Init | 800E1A08 | 0x1D4 | - | - | game_sub_context:1 | - | - | 4 | -; shared 1 | - | -
+no | drawHouses__8RouteMap | 800E1534 | 0x334 | - | drawScreen__8RouteMap | - | drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera toMapFrame__8RouteMapP5Vec3fT1 | gol_camera_base object_name_table level_table ui_manager game_object name_utils math | 6 | -; shared 6 | - | -
+no | drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera | 800E1868 | 0x1A0 | - | drawHouses__8RouteMap | - | toMapFrame__8RouteMapP5Vec3fT1 | object_name_table game_object math | 4: BFAC || GFAC | -; shared 3 | - | -
+no | init__8RouteMap | 800E1A08 | 0x1D4 | - | - | game_sub_context:1 | - | - | 4 | -; shared 1 | - | -
 no | loadLevelMap__8RouteMap | 800E1BDC | 0x4A0 | - | - | level_state:1 | - | libc object_record_list game_object_manager object_desc_db game_object name_utils | 29: igmap | -; shared 6 | - | -
 no | loadNeighborhoodMap__8RouteMap | 800E207C | 0x6CC | - | - | pregame_state:1 front_end_state:1 | - | libc object_record_list game_object_manager object_desc_db game_object name_utils | 40: GAMEDATA\\TRACKS\\HTMADSCI || GAMEDATA\\TRACKS\\DTISLAND || GAMEDATA\\TRACKS\\STCONS || GAMEDATA\\TRACKS\\TTJUNK || GAMEDATA\\TRACKS\\WTPARK | -; shared 6 | - | -
-no | readScb | 800E2748 | 0x270 | - | loadHouses__8RouteMap | - | - | libc sprintf gol_bin_parser gol_file_parser ui_manager | 2 | -; shared 3 | - | -
+no | readScb__8RouteMap | 800E2748 | 0x270 | - | loadHouses__8RouteMap | - | - | libc sprintf gol_bin_parser gol_file_parser ui_manager | 2 | -; shared 3 | - | -
 no | applyLevelPlacement__8RouteMap | 800E29B8 | 0x108 | - | - | front_end_state:1 level_sign:1 | - | object_name_table ui_element | 0 | -; shared 2 | - | -
-ro-no ro:shared D_800B699C da:- | loadHouses__8RouteMap | 800E2AC0 | 0x308 | - | - | game_session_frame:1 pregame_state:1 ui_commands:1 | loadHouseStates__8RouteMapl readScb | libc sprintf gol_bin_parser gol_file_parser object_desc_db route scripted_object name_utils | 3 | -; shared 5 | - | -
-no | updateMarkerKeys | 800E2DC8 | 0x18C | - | update__8RouteMapUl | - | - | scripted_object | 1 | -; shared 1 | - | -
-no | update__8RouteMapUl | 800E2F54 | 0x1A4 | - | - | ui_round_results:1 ui_manager:1 | updateMarkerKeys checkNearHouse updateBlinks__8RouteMapl | game_sub_context object_desc_db name_utils | 1 | -; shared 3 | - | -
-no | checkNearHouse | 800E30F8 | 0x168 | - | update__8RouteMapUl | - | updateNearest | tutorial | 1 | sFastBlinkTime; shared 5 | - | -
+ro-no ro:shared D_800B699C da:- | loadHouses__8RouteMap | 800E2AC0 | 0x308 | - | - | game_session_frame:1 pregame_state:1 ui_commands:1 | loadHouseStates__8RouteMapl readScb__8RouteMap | libc sprintf gol_bin_parser gol_file_parser object_desc_db route scripted_object name_utils | 3 | -; shared 5 | - | -
+no | updateMarkerKeys__8RouteMap | 800E2DC8 | 0x18C | - | update__8RouteMapUl | - | - | scripted_object | 1 | -; shared 1 | - | -
+no | update__8RouteMapUl | 800E2F54 | 0x1A4 | - | - | ui_round_results:1 ui_manager:1 | updateMarkerKeys__8RouteMap checkNearHouse__8RouteMapl updateBlinks__8RouteMapl | game_sub_context object_desc_db name_utils | 1 | -; shared 3 | - | -
+no | checkNearHouse__8RouteMapl | 800E30F8 | 0x168 | - | update__8RouteMapUl | - | updateNearest__8RouteMapP5Vec3f | tutorial | 1 | sFastBlinkTime; shared 5 | - | -
 ro-no ro:shared D_800B699C da:align | countShownHouses__8RouteMap | 800E3260 | 0x50 | - | - | ui_level_intro:1 | - | - | 0 | - | - | -
 ro-no ro:shared D_800B699C da:align | markLostSubscribers__8RouteMap | 800E32B0 | 0x9C | - | - | level_table:1 | - | route | 0 | -; shared 1 | - | -
 no | markDeliveries__8RouteMap | 800E334C | 0xAC | - | - | level_table:1 | - | route | 0 | -; shared 1 | - | -
 no | updateBlinks__8RouteMapl | 800E33F8 | 0xE8 | - | update__8RouteMapUl | - | - | object_name_table | 1 | sSlowBlinkTime; shared 1 | - | -
-ro-no ro:shared D_800B699C da:- | findHersHouse | 800E34E0 | 0xC4 | - | - | - | - | object_desc_db name_utils | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B699C da:- | findHersHouse__8RouteMap | 800E34E0 | 0xC4 | - | - | - | - | object_desc_db name_utils | 1 | -; shared 1 | - | -
 no | countNewSubscribers__8RouteMap | 800E35A4 | 0x7C | - | - | ui_round_results:1 | - | ui_manager | 0 | -; shared 2 | - | -
 ro-no ro:shared D_800B699C da:- | countLostSubscribers__8RouteMap | 800E3620 | 0x7C | - | - | ui_round_results:1 | - | ui_manager | 0 | -; shared 2 | - | -
-no | readScbFloats | 800E369C | 0xD8 | - | - | - | - | libc sprintf gol_bin_parser gol_file_parser | 2 | -; shared 2 | - | -
+no | readScbFloats__8RouteMap | 800E369C | 0xD8 | - | - | - | - | libc sprintf gol_bin_parser gol_file_parser | 2 | -; shared 2 | - | -
 no | updateMarkers__8RouteMap | 800E3774 | 0xB0 | - | - | - | - | scripted_object | 0 | - | - | -
 no | placeHersHouse__8RouteMapl | 800E3824 | 0x7C | - | - | level_state:1 | - | object_desc_db name_utils | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800B699C da:- | RouteMap_Release | 800E38A0 | 0x8 | - | - | game_sub_context:1 | - | - | 0 | - | - | -
-no | func_800E38A8 | 800E38A8 | 0x8 | - | drawMiniMap | - | - | - | 0 | - | - | -
-ro-no ro:shared D_800B699C da:- | toMapFrame__8RouteMapP5Vec3fT1 | 800E38B0 | 0xF4 | - | drawMarkers drawMarkerText drawHouses drawPlayerIcon drawScreen__8RouteMap | ui_round_results:1 | - | - | 8 | - | - | -
-no | drawScreen__8RouteMap | 800E39A4 | 0x88 | - | - | ui_level_intro:1 ui_round_results:1 | drawMap__8RouteMap drawHouses toMapFrame__8RouteMapP5Vec3fT1 | ui_manager | 0 | -; shared 2 | - | -
-no | drawPointer | 800E3A2C | 0x2C | - | - | - | drawArrow | - | 0 | -; shared 1 | - | -
+ro-no ro:shared D_800B699C da:- | release__8RouteMap | 800E38A0 | 0x8 | - | - | game_sub_context:1 | - | - | 0 | - | - | -
+no | func_800E38A8 | 800E38A8 | 0x8 | - | drawMiniMap__8RouteMap | - | - | - | 0 | - | - | -
+ro-no ro:shared D_800B699C da:- | toMapFrame__8RouteMapP5Vec3fT1 | 800E38B0 | 0xF4 | - | drawMarkers__8RouteMapl drawMarkerText__8RouteMap drawHouses__8RouteMap drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera drawScreen__8RouteMap | ui_round_results:1 | - | - | 8 | - | - | -
+no | drawScreen__8RouteMap | 800E39A4 | 0x88 | - | - | ui_level_intro:1 ui_round_results:1 | drawMap__8RouteMap drawHouses__8RouteMap toMapFrame__8RouteMapP5Vec3fT1 | ui_manager | 0 | -; shared 2 | - | -
+no | drawPointer__8RouteMap | 800E3A2C | 0x2C | - | - | - | drawArrow__8RouteMapP15GolRenderDevice | - | 0 | -; shared 1 | - | -
 no | getNearestHouse__8RouteMapP5Vec3f | 800E3A58 | 0x78 | - | - | player:2 | - | - | 0 | - | - | -
 ro-no ro:shared D_800B699C da:- | findNearestShown__8RouteMapP5Vec3f | 800E3AD0 | 0xFC | - | - | - | - | scripted_object | 1 | - | - | -
 no | collectMarkers__8RouteMapl | 800E3BCC | 0xC4 | - | - | level_state:1 | - | object_table scripted_object | 0 | -; shared 1 | - | -
 ro-no ro:shared D_800B699C da:- | drawModel__8RouteMap | 800E3C90 | 0x2C | - | - | - | - | - | 0 | - | - | -
 no | resetCamera | 800E3CBC | 0x60 | - | - | - | - | - | 0 | -; shared 2 | - | -
-no | setScreenCamera | 800E3D1C | 0xF8 | - | drawMiniMap drawMapModel | - | - | gol_camera_base | 4 | -; shared 2 | - | -
-no | drawMapModel | 800E3E14 | 0x58 | - | - | - | setScreenCamera | - | 0 | -; shared 1 | - | -
+no | setScreenCamera__8RouteMap | 800E3D1C | 0xF8 | - | drawMiniMap__8RouteMap drawMapModel__8RouteMap | - | - | gol_camera_base | 4 | -; shared 2 | - | -
+no | drawMapModel__8RouteMap | 800E3E14 | 0x58 | - | - | - | setScreenCamera__8RouteMap | - | 0 | -; shared 1 | - | -
 no | loadSubscriberStates__8RouteMap | 800E3E6C | 0xA8 | - | - | ui_round_results:1 | - | level_table name_utils | 0 | -; shared 2 | - | -
 no | _._8RouteMap | 800E3F14 | 0x2C | - | - | game_sub_context:1 | - | heap_pool_global | 0 | -; shared 1 | - | -
 open ro:- da:- | __8RouteMap | 800E3F40 | 0x4C | - | - | game_sub_context:1 | - | - | 0 | -; shared 1 | - | -

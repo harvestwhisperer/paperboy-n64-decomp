@@ -49,7 +49,7 @@
 | `__14UiRoundResults` | constructor (asm label) | matching (`__14UiRoundResults`) |
 | `release__14UiRoundResults` | slot 24 | matching |
 | `animateMedal__14UiRoundResultsl` | animates the medal object of the record's medal (`unk0` low byte 1-3) | matching |
-| `countMissedHouses__14UiRoundResults` | counts the missed houses | matching |
+| `countGainedSubscribers__14UiRoundResults` | counts the missed houses | matching |
 | `countMapHits__14UiRoundResults` | counts the hits after the map's `loadHouseStates__8RouteMapl` | matching |
 | `startHouseCount__14UiRoundResults`, `updateHouseCount__14UiRoundResults` | count the houses delivered to | matching |
 | `drawMap__14UiRoundResults` | draws the route map | matching |
@@ -59,7 +59,7 @@
 | `updateHitCount__14UiRoundResults` | counts the hits | matching |
 | `updateSubscriberCount__14UiRoundResults` | counts the subscribers, sound 0x101/0x102 | matching |
 | `reset__14UiRoundResults` | slot 57: resets | matching |
-| `func_8013F1CC`..`select__14UiRoundResults` | slots 74..62 | matching |
+| `pressCRight__14UiRoundResults`..`select__14UiRoundResults` | slots 74..62 | matching |
 
 ## Layout
 - `-O3`: the functions after `advanceStep` are the tail, in reverse order of definition (`select` first in the source, the
@@ -80,6 +80,6 @@
 - Renames: `_vt.14UiRoundResults -> _vt.14UiRoundResults`, `_._14UiRoundResults -> _._14UiRoundResults`,
   `__14UiRoundResults -> __14UiRoundResults` (auto).
 - Fields: `GameSubContext::unkF4` is read signed (`lb`); `GameSubContext` 0x15C (pad15C) is read
-  as a byte; `GameSubContext::countLevelFlags__14GameSubContextUc` returns a value its callers sign-extend (s8).
+  as a byte; `GameSubContext::countCoins__14GameSubContextUc` returns a value its callers sign-extend (s8).
 - Added: `RouteMap::loadHouseStates__8RouteMapl(s32)`, `loadSubscriberStates__8RouteMap()` (game.h), `gNextLevelIndex` (s8, in
   ui_commands.h).

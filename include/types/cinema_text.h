@@ -7,18 +7,18 @@
 
 struct GolFontBase;
 
-// The text scene element (cinema_text, vtable D_80129D10, ": Unable to find font"): draws a text
-// with the device's font `name`, either its own (token 0x41) or entry `unk6C` of the cinema
-// player's string table `unk50` (token 0x40).
+// The text scene element (cinema_text, ": Unable to find font"): draws a text
+// with the device's font `name`, either its own (token 0x41) or entry `stringIndex` of the cinema
+// scene's string table `stringTable` (token 0x40).
 class CinemaText : public CinemaScreenElement {
   public:
     /* 0x58 */ GolString string;  // the string-table entry
     /* 0x64 */ char* text;        // token 0x41
     /* 0x68 */ GolFontBase* font;
-    /* 0x6C */ s32 unk6C;         // the entry in string table unk50
+    /* 0x6C */ s32 stringIndex;         // the entry in string table stringTable
 
     CinemaText();
-    ~CinemaText();  // func_801335D4
+    ~CinemaText();
     virtual void measure(s32* width, s32* height);
     virtual void drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX, f32 scaleY);
 

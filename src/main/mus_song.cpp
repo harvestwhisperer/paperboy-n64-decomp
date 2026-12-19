@@ -83,7 +83,7 @@ s32 MusSong::play(s32 loop) {
         return 0;
     }
     this->handle = MusStartSong(this->data);
-    MusHandleSetVolume(this->handle, (s32)(this->volume * this->owner->getDriver()->unk10));
+    MusHandleSetVolume(this->handle, (s32)(this->volume * this->owner->getDriver()->musicVolume));
     flags = this->flags;
     this->flags = flags | 2;
     if (loop) {
@@ -106,7 +106,7 @@ void MusSong::pause() {
         s32 volume;
         this->flags |= 8;
         player = this->owner->getDriver();
-        volume = (s32)(this->volume * this->owner->getDriver()->unk10) - 0x20;
+        volume = (s32)(this->volume * this->owner->getDriver()->musicVolume) - 0x20;
         while (volume > 0) {
             player->syncAudioThread();
             MusHandleSetVolume(this->handle, volume);
@@ -127,7 +127,7 @@ void MusSong::resume() {
         while (MusHandleUnPause(this->handle) == 0) {
             player->syncAudioThread();
         }
-        MusHandleSetVolume(this->handle, (s32)(this->volume * this->owner->getDriver()->unk10));
+        MusHandleSetVolume(this->handle, (s32)(this->volume * this->owner->getDriver()->musicVolume));
     }
 }
 
@@ -144,7 +144,7 @@ void MusSong::setVolume(f32 volume) {
         this->volume = 0x100;
     }
     if (this->isPlaying()) {
-        MusHandleSetVolume(this->handle, (s32)(this->volume * this->owner->getDriver()->unk10));
+        MusHandleSetVolume(this->handle, (s32)(this->volume * this->owner->getDriver()->musicVolume));
     }
 }
 

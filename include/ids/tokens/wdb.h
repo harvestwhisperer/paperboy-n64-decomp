@@ -28,7 +28,7 @@ enum WdbToken {
     WDB_Radius = 0x3C,
     WDB_Mafs = 0x3D,
     WDB_Tracks = 0x3E,
-    WDB_Spin = 0x3F,
+    WDB_ScrollSpeed = 0x3F,
     WDB_BoundingVolume = 0x40,
     WDB_BoundedEntity = 0x41,
     WDB_Camera = 0x43,
@@ -40,7 +40,7 @@ enum WdbToken {
     WDB_DirectionalLight = 0x49,
     WDB_Color = 0x4A,
     WDB_Direction = 0x4B,
-    WDB_Rotated = 0x4C,
+    WDB_EnvMapped = 0x4C,
 };
 
 #endif

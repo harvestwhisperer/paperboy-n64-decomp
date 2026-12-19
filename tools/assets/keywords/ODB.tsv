@@ -3,10 +3,10 @@ value	name	context	status	evidence
 0x2c	AnimStates		tentative	Odb_Read: [n] { keyword ... }: entry i is the animation-state keyword of ADB animation i (TokenList::setAt; AnimWorldObject data->indexOf(state) -> setAnim); its entries use the AnimState context
 0x2d	Parts		tentative	Odb_Read: [n] { { ... } ... }: OdbRecord list, the object's child objects (GameObjectManager::makeObject makes one per record)
 0x2e	Name		tentative	Odb_Read: OdbRecord::name, the child's object description (gObjectDescDb->find)
-0x2f	Value		tentative	Odb_Read: OdbRecord::unk8 (an int; 0 in every file, use unknown)
-0x30	Position		tentative	Odb_Read: OdbRecord::unkC, the child's position (ObjectRecord::setPos)
-0x31	Forward		tentative	Odb_Read: OdbRecord::unk18, the child's forward vector (ObjectRecord::setOrientation)
-0x32	Up		tentative	Odb_Read: OdbRecord::unk24, the child's up vector (ObjectRecord::setOrientation)
+0x2f	Value		tentative	Odb_Read: OdbRecord::value (an int; 0 in every file, use unknown)
+0x30	Position		tentative	Odb_Read: OdbRecord::pos, the child's position (ObjectRecord::setPos)
+0x31	Forward		tentative	Odb_Read: OdbRecord::forward, the child's forward vector (ObjectRecord::setOrientation)
+0x32	Up		tentative	Odb_Read: OdbRecord::up, the child's up vector (ObjectRecord::setOrientation)
 0x27	AS_A0	AnimState	confirmed	gObbKeywords AS_ name (OBB.tsv context AS; GameObject::enterBehavior plays the animation whose table entry is the state) (gObbKeywords also gives AS_NONE, AS_NONAME this value); Odb_Read table entry; in 196 ODBs; ADB names at its index: a0 133, noname 31
 0x28	AS_ANGRY	AnimState	confirmed	gObbKeywords AS_ name (OBB.tsv context AS; GameObject::enterBehavior plays the animation whose table entry is the state); Odb_Read table entry; in 15 ODBs; ADB names at its index: angry 15
 0x29	AS_ATTACK	AnimState	confirmed	gObbKeywords AS_ name (OBB.tsv context AS; GameObject::enterBehavior plays the animation whose table entry is the state); Odb_Read table entry; in 20 ODBs; ADB names at its index: attack 20

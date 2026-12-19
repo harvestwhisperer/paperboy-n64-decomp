@@ -56,6 +56,6 @@ no | setVariantOnce__12ObjectRecordUc | 800F1AC8 | 0x28 | - | - | ldb_reader:1 g
 ro-no ro:align da:- | setName__12ObjectRecordPCc | 800F1AF0 | 0x1C | - | - | ui_scroll_list:1 ldb_reader:1 | - | libc | 0 | - | - | -
 no | setValue__12ObjectRecordlSc | 800F1B0C | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | getValue__12ObjectRecordl | 800F1B28 | 0x18 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800F1B40 | 800F1B40 | 0x14 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:align da:- | isCommandItem__12ObjectRecord | 800F1B40 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | _._12ObjectRecord | 800F1B54 | 0x24 | - | - | object_record_list:2 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
 no | __12ObjectRecord | 800F1B78 | 0xC4 | - | - | object_record_list:1 | - | - | 1 | - | - | -

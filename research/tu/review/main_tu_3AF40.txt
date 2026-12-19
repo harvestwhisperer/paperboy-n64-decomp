@@ -9,5 +9,5 @@ no | destroy__10N64Texture | 8003A354 | 0x44 | - | _._10N64Texture | tbl:_vt.10N
 no | create__10N64TextureP15GolRenderDeviceP16GolSurfaceFormatll | 8003A398 | 0x11C | - | - | tbl:_vt.10N64Texture | - | _op_vnew n64_palette heap_pool_global | 1 | gN64TextureHeapId | - | -
 no | _._10N64Texture | 8003A4B4 | 0x54 | - | - | tbl:_vt.10N64Texture | destroy__10N64Texture | gol_surface n64_palette | 1 | - | - | -
 no | getHeapId__10N64Texture | 8003A508 | 0x10 | - | - | - | - | - | 0 | gN64TextureHeapId | - | -
-no | func_8003A518 | 8003A518 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setTextureParam__10N64TextureUs | 8003A518 | 0x8 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setTextureFlags__10N64TextureUs | 8003A520 | 0x8 | - | - | - | - | - | 0 | - | - | -

@@ -2,7 +2,7 @@
 #include "types/gol_surface.h"
 
 GolDrawState* GolDisplaySurface::getDrawState() {
-    return this->unk30;
+    return this->drawState;
 }
 
 s32 GolDisplaySurface::func_80016C64() {
@@ -14,7 +14,7 @@ s32 GolDisplaySurface::func_80016C58() {
 }
 
 GolDisplaySurface::GolDisplaySurface() {
-    this->unk30 = NULL;
+    this->drawState = NULL;
     this->unk34 = 0;
 }
 
@@ -23,13 +23,13 @@ GolDisplaySurface::~GolDisplaySurface() {
 }
 
 void GolDisplaySurface::allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
-    this->unk30 = owner;
-    this->unk26 = w;
-    this->unk28 = h;
+    this->drawState = owner;
+    this->width = w;
+    this->height = h;
     this->hdr.bitDepth = bpp;
 }
 
 void GolDisplaySurface::release() {
-    this->unk30 = NULL;
+    this->drawState = NULL;
     this->unk34 = 0;
 }

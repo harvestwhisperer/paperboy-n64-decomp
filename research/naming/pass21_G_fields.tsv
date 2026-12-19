@@ -1,0 +1,229 @@
+# Pass 21, worker G: field names (tools/field_rename.py). Class = the class whose body declares the field.
+# Type changes that go with some of these rows are in pass21_G_notes.md.
+# class	old	new	why
+# --- GameSubContext
+GameSubContext	unk0	state	getState returns it; Game_RunState's switch (1 front end, 3 paper, 4 pre-game, 5 level, 6 cinema, 7 Controller Pak check)
+GameSubContext	unk4	nextState	setNextState/getNextState; advanceState moves it into unk0
+GameSubContext	unk8	pakMenuAtBoot	Game_RunState sets it when state 7 is kept: Start held at boot, no controller, the wrong TV; handleResult then returns to the pak menu "MCB0"
+GameSubContext	unkC	bootRepairTried	PakSaveMenu::startMode sets it in mode 1 when unk8; Game_RunState then no longer tests for leaving state 7, pollPak no longer re-checks
+GameSubContext	unk10	autoRun	updateResult walks through all 28 level signs (gDemoScreens) by itself; Udb_Read gives every level 1 s and no unlock score; GameSession::destroy steps character and difficulty
+GameSubContext	unk14	autoRunLoop	func_80008C94 copies it into unk10 after the last sign: the run goes on or ends
+GameSubContext	unk18	headlineRun	set by the cheat HEADLINE (cheatHeadline); loadPage then shows every headline page in turn
+GameSubContext	unk1C	cinemaRun	CinemaState::update: set, it plays the nine cinemas of `cinemas` one after another; nothing sets it
+GameSubContext	unk20	showAllObjects	House::hideNotToday hides nothing while set (and checkCoin drops no coins); set by func_80008C88 with the auto run
+GameSubContext	unk24	levelUnlocked	one per level: updateUnlockedLevels, resetUnlockedLevels, LevelSign::isLocked (== 0)
+GameSubContext	unk94	unlockTotal	updateUnlockedLevels sums subscribers and medal points into it and compares LevelInfo::getUnlockScore with it; "TOTAL" on the level sign
+GameSubContext	unk98	levelRecords	new LevelRecord[0x1C]
+GameSubContext	unk9C	cheats	new CheatCodes (gCheatCodes)
+GameSubContext	unkA0	pakSaveMenu	new PakSaveMenu (gPakSaveMenu)
+GameSubContext	unkA4	headlineDb	new HeadlineDb (gHeadlineDb)
+GameSubContext	unkA8	settings	new GameSettings (gGameSettings)
+GameSubContext	unkAC	routeMap	new RouteMap (gRouteMap)
+GameSubContext	unkB4	running	GameContext::mainLoop runs states while it is set; runFrame's event 0 (quit) clears it
+GameSubContext	unkB8	fov	80.0: CameraRig::setup's window = near * sin(fov / 2 in degrees)
+GameSubContext	unkBC	nearClip	4.0: Camera_setNear, CameraDriver::setViewAngle
+GameSubContext	unkC0	farClip	Camera_setFar; GameSession::create stores LevelTable::getFarClip's value
+GameSubContext	unkC8	timed	cheat UNTIMED stores !on; RoundClock::update ends a round on time only while it is set
+GameSubContext	unkD4	allowClockStop	GameSession::stopRoundClock does nothing unless it and the level's unk54 are set
+GameSubContext	unkE0	savedPowerUp	Player::release stores getVar(OBB_VAR_POWERUP) in it; never read
+GameSubContext	unkE8	highScoreLevel	index of the level the high-score screens show (UiCmd_NextLevelN/B, UiCmd_FillHighScoresN/B)
+GameSubContext	unkEC	nextLevelIndex	update stores gSelectedLevel in it; GameSession::destroy: levelIndex = unkEC
+GameSubContext	unkF4	subscribersGained	Route::finish clears it, Route::addSubscriber counts it up; ui_round_results plays the good or the bad sound by it
+GameSubContext	unkF8	timeLeft	storeResults: gRoundClock->shown; "You finished with %d seconds remaining"
+GameSubContext	unkFC	lives	addLife/addLives/resetLives; OBB_VAR_LIVES (Player::startObject)
+GameSubContext	unkFD	startLives	resetLives copies it into unkFC; OBB_VAR_LIVES
+GameSubContext	unkFE	health	takeDamage/addHealth/resetHealth; the "IHLT" bar's value
+GameSubContext	unkFF	maxHealth	100; resetHealth copies it into unkFE; the "IHLT" bar's maximum
+GameSubContext	unk100	stateDone	runFrame's loop ends when it is set, then clears it; set wherever setNextState leaves a state
+GameSubContext	unk104	deathEndsLevel	getVar(OBB_VAR_DEATHENDSLEVEL); killPlayer then ends the round
+GameSubContext	unk108	noLevelPicked	1 from init until a level is picked or started (update); GameSession::create then uses level 0
+GameSubContext	unk110	levelSignName	element name of the picked level's sign ("LV1"...): LevelSign::select stores it, showLevelSelect finds it
+GameSubContext	unk11C	useFrontEnd	1; 0 makes the boot and MemCardState_Leave go straight to state 5 (the level)
+GameSubContext	unk120	allLevelsOpen	cheat OBVIOUS and result 0x2A; isLevelOpen returns 1, LevelSign::select ignores the lock
+GameSubContext	unk124	useCharDefs	GameSession::create loads "CHARDEFS.OCB" instead of the level's .OCB; nothing sets it
+GameSubContext	unk128	tutorialPicked	LevelSign::select: 1 for the level "STTutor", else 0; never read
+GameSubContext	unk12C	resetLevelSign	LevelState::enter: set, unk110 goes back to "LV1" and it is cleared; nothing sets it
+GameSubContext	unk130	buttonLayout	0..3: UiCmd_ShowControls sets it, PlayerInput::selectLayout picks gButtonLayoutA..D
+GameSubContext	unk138	showFps	cheat NOFPS stores !on; never read
+GameSubContext	unk140	buildDate	init reads \GameData\nothing.txt, which holds "09/03/99", '/' made '-'; never read
+GameSubContext	unk158	headlinePage	Headline_LoadPage loads the entry with this id (see the method rename setHelpPage -> setHeadlinePage)
+GameSubContext	unk15C	coinsBefore	countLevelFlags (the level's coins) when the level was picked; gotAllCoins and gotNewCoins compare with it
+GameSubContext	unk164	recordingDemo	update calls DemoRecording::recordFrame (empty here) while it is set and fixes the frame time
+GameSubContext	unk168	playingDemo	GameSession::create loads demos\<unk16C>; PlayerInput plays gDemoRecording; "DEMO" is drawn
+GameSubContext	unk16C	demoName	strcat("demos\\", unk16C); set by UiCmd_CountdownToDemo
+GameSubContext	unk178	frontEndScreen	FrontEndState::enter: 1 TOP, 2/3 SBTY, 4 CRED, 5 LV1, 6 LIC0, 7 GMWM, else the Controller Pak check
+GameSubContext	unk17C	levelName	the current level's name, as its files have it (Name8_ToString of LevelInfo::name)
+GameSubContext	unk188	mapAngle	f32: route_map's mapAngle getter; LDB keyword MapAngle
+GameSubContext	unk18C	mapEye	Vec3f: the map camera's eye (setMapCamera); LDB keyword MapEye
+GameSubContext	pad198	mapScreenEye	Vec3f: the eye of the map screen's house icons (drawHouses, screenEye getter); LDB keyword MapScreenEye
+GameSubContext	unk1A4	miniMapOffset	Vec3f: added to the houses' positions by drawMarkers and drawMarkerText (the mini map)
+GameSubContext	unk1B0	cinemaName	"TITLES", "GAMEEND", a boss level's name: CinemaState::enter pushes MOVIES\<it>
+GameSubContext	unk5B0	stateAfterCinema	CinemaState::update: setNextState(unk5B0); startLevel stores 5, finishLevel 1
+GameSubContext	unk5B4	skipCinemas	set: no "TITLES" at boot, no boss-level cinema, no "GAMEEND"; nothing sets it
+GameSubContext	unk5BC	idleTimer	ms: resetIdleTimer sets 30000, UiCmd_CountdownToDemo counts it down to the demo
+GameSubContext	unk5C4	demoRequested	UiCmd_CountdownToDemo sets it at 0; update then starts level 1 with unk168 set
+GameSubContext	unk5C8	skipMovie	CinemaState::update goes on to the next movie; set by the cinema's command func_800D966C
+GameSubContext	unk5CC	clockPaused	RoundClock::setPaused / isPaused
+GameSubContext	unk5D0	lastHeadlinePage	HeadlineDb::loadPage keeps the page it showed (-1: none); the headline run goes on from it
+GameSubContext	unk5D4	repeatHeadline	set, loadPage shows unk5D0 again instead of picking a page; nothing sets it
+GameSubContext	unk5D8	controlsShown	FrontEndState::enter sets it after its first UiCmd_ShowControls (both branches do the same)
+GameSubContext	unk5DC	levelInfo	LevelState::enter: the current LevelInfo
+GameSubContext	unk5E0	cinemaRunIndex	index into `cinemas` during unk1C's run (CinemaState::update)
+GameSubContext	unk5E4	mapShowOthers	drawMarkers: show the houses that are no subscriber's; nothing sets it
+GameSubContext	unk5E8	mapShowServed	drawMarkers: show the subscribers already served; nothing sets it
+GameSubContext	unk5EC	maxSubs	cheat MAXSUBS: 30, or -1 when off; LevelTable::load passes it to setStartSubscribers
+GameSubContext	unk5F0	levelAbandoned	results 0x22 ("RESTART LEVEL") and 0x30 ("Exit Level") set it; LevelState::exit and LevelTable::unload then save nothing
+GameSubContext	unk5F4	waitForStart	runFrame: a level or cinema stands still until A or Start is held or 5 s passed; nothing sets it
+# --- LevelRecord and its parts
+LevelHighScore	unk0	score	enterHighScore, "%06d" on the high-score screens
+LevelRecord	unk0	roundGrade	storeResults: getGrade(); drawMedalResult's medal (0 No, 1 Bronze, 2 Silver, 3 Gold)
+LevelRecord	unk4	score	storeResults: getTotalScore()
+LevelRecord	unk8	objectScore	storeResults: LevelTable::unk6C
+LevelRecord	unkC	huntScore	storeResults: LevelTable::unk70
+LevelRecord	unk18	obstacleScore	storeResults: LevelTable::unk7C
+LevelRecord	unk1C	bossScore	storeResults: LevelTable::unk80
+LevelRecord	unk20	stuntScore	storeResults: LevelTable::unk84
+LevelRecord	unk24	deliveryScore	storeResults: LevelTable::unk88
+LevelRecord	unk2C	remaining	storeResults: calcRemaining(); drawCollected: got = total - it (a stunt level's points)
+LevelRecord	unk30	bonusTotal	storeResults: LevelTable::unk5C; "You got %d of %d"'s total
+LevelRecord	unk13C	coins	bit i: coin i has been found (GameObject::dropCoin "GIcoin"; LevelSign "CN1".."CN3")
+LevelRecord	unk140	bestGrade	RoundClock::endRound keeps the best grade in it; "BRONZE"/"SILVER"/"GOLD" on the level sign
+LevelSlotFlags	unk0	saved	0: no subscriptions saved, the level's first ones are used (Route::loadSubscriptions, initFromSave)
+LevelSlotFlags_Slot	unkBit31	used	Route::saveSubscriptions sets it for every house of the route
+LevelSlotFlags_Slot	unkBit30	subscribed	Route::saveSubscriptions: House::subscriber
+# --- The save image
+PakSaveMenu_SaveSlot	flag31	used	LevelSlotFlags_Slot::unkBit31
+PakSaveMenu_SaveSlot	flag30	subscribed	LevelSlotFlags_Slot::unkBit30
+PakSaveMenu_SaveRoute	unk20	saved	LevelSlotFlags::unk0
+PakSaveMenu_SaveBonus	unk0	grade1	LevelInfo::grade1
+PakSaveMenu_SaveBonus	unk1	grade2	LevelInfo::grade2
+PakSaveMenu_SaveBonus	unk2	grade3	LevelInfo::grade3
+PakSaveMenu_SaveBonus	unk4	saved	LevelSlotFlags::unk0
+PakSaveMenu_SaveRecord	unk13C	coins	LevelRecord::unk13C
+PakSaveMenu_SaveRecord	unk140	bestGrade	LevelRecord::unk140
+PakSaveMenu_Save	unk92E	turnSensitivity	GameSettings::unk1E
+PakSaveMenu_Save	settings20	goalMet	GameSettings::unk20
+PakSaveMenu_Save	sub24	levelUnlocked	GameSubContext::unk24
+PakSaveMenu_Save	summary0	summaryKind	RoundSummary::unk0
+PakSaveMenu_Save	summary1	summaryLevel	RoundSummary::unk1
+PakSaveMenu_Save	summary2	summaryBestGrade	RoundSummary::unk2
+PakSaveMenu_Save	summary4	summaryNewBest	RoundSummary::unk4
+PakSaveMenu_Save	summary8	summaryFirstCoin	RoundSummary::unk8
+PakSaveMenu_Save	summaryC	summarySecondCoin	RoundSummary::unkC
+PakSaveMenu_Save	summary10	summaryDeliveryPct	RoundSummary::unk10
+PakSaveMenu_Save	unkA21	buttonLayout	GameSubContext::unk130
+PakSaveMenu_Save	unkB04	unlockTotal	GameSubContext::unk94
+PakSaveMenu	unkC0C	quitAfterSave	set by "Save this game before quiting?" [Yes] (result 0x44); after the save (0x45) the progress is reset and "TOP" shown
+PakSaveMenu	unkC1C	newPakDetected	notePakChange/ackPakChange; UiManager::draw: "A NEW CONTROLLER PAK HAS BEEN DETECTED"
+PakSaveMenu	unkC20	pakDamaged	wasPakSwapped sets it on status 10 (PFS_ERR_ID_FATAL); its screens say "Controller Pak is damaged"
+# --- GameContext
+GameContext	unk4	screenWidth	gScreenWidth; N64App::openDisplay's width
+GameContext	unk8	screenHeight	gScreenHeight
+GameContext	unkC	screenDepth	gScreenDepth
+GameContext	unk10	binaryFiles	1: the binary files (.LDB) are loaded, else the text ones (.LDF) (LevelState::enter, LevelTable::load)
+GameContext	unk14	dmaQueue	osCreateMesgQueue; osPiStartDma's queue for seg2 and seg3
+GameContext	unk2C	dmaMesg	the queue's one message slot
+GameContext	unk30	dmaIoMesg	osPiStartDma's OSIoMesg
+GameContext	unk48	app	new N64App (getApp)
+GameContext	unk4C	music	new GameMusic
+GameContext	unk50	displayFlags	0x58: N64App::openDisplay merges its bits 0x78 into the app's flags
+GameContext	unk54	subContext	getSubContext returns its address
+# --- GameSession, GameSessionBase
+GameSessionBase	pad4	running	s32: runFrame sets it to 1 and loops while it is set; events 0 and 8 clear it
+GameSessionBase	unk8	active	isActive returns it; activate/deactivate
+GameSession	unk10	directories	new DirectoryStack
+GameSession	unk14	sound	new SoundFrontEnd
+GameSession	unk18	trackObjs	new TrackObjManager
+GameSession	unk1C	debugText	new DebugText
+GameSession	unk20	dispatcher	new MessageDispatcher
+GameSession	unk24	scripts	new ScriptCache
+GameSession	unk28	roundClock	new RoundClock (not `clock`: update has a local `clock = unk28`)
+GameSession	unk2C	collision	new CollisionManager
+GameSession	unk30	ground	new GroundTable
+GameSession	unk34	objects	new GameObjectManager
+GameSession	unk38	objectFactory	new WorldObjectFactory
+GameSession	unk3C	objectDescs	new ObjectDescDb
+GameSession	unk40	records	new ObjectRecordList
+GameSession	unk44	motionFactory	new MotionStateFactory
+GameSession	unk48	levels	new LevelTable
+GameSession	unk4C	inputRouter	new InputRouter
+GameSession	unk50	playerInput	new PlayerInput, InputRouter mode 1 (create's local is `player`)
+GameSession	unk54	freeCameraInput	new CameraInput for the free camera, mode 3
+GameSession	unk58	chaseCameraInput	new CameraInput for the chase camera, mode 2
+GameSession	unk5C	menuInput	new MenuInput, mode 0 (create's local is `menu`)
+GameSession	unk60	cameraRig	new CameraRig
+GameSession	unk64	freeCamera	new FreeCamera
+GameSession	unk68	chaseCamera	the ChaseCamera object (description class 0x18)
+GameSession	unk6C	demoRecording	new DemoRecording (not `demo`: create and destroy have locals of that name)
+GameSession	unk70	effectMaster	new EffectMaster
+GameSession	unk7C	renderDevice	N64App::unk78 (not `device`: create's local)
+GameSession	unk8C	waitTime	ms the session has waited for A or Start (GameSubContext::unk5F4), 5000 at most
+GameSession	unk90	pauseMenuState	getPauseMenuState returns it: 0 none, 1 camera control mode (RoundHud::drawCameraMode), 3 the pause menu
+# --- GameSettings, RoundSummary
+GameSettings	unk18	girl	setGirl; testCondition: 0 the boy, 1 the girl
+GameSettings	unk1C	cameraZoom	getCameraZoom/setCameraZoom: the player's preset
+GameSettings	unk1D	throwAngle	getThrowAngle; slider "SE3", label "Throwing Angle"
+GameSettings	unk1E	turnSensitivity	slider "SE4", label "Turning Sensitivity"; DrivingMotion scales the stick by it * 0.01 + 0.5
+GameSettings	unk20	goalMet	one per level: storeGoalMet stores isGoalMet()
+GameSettings	unk90	roundSummary	RoundSummary; beginRoundSummary/endRoundSummary
+GameSettings	unkA4	loadedFromPak	PakSaveMenu::loadGame sets it; never read
+GameSettings	unkA8	hintsOn	the delivery hints during a round (checkNearHouse starts tutorial steps 9 and 7); nothing sets it
+GameSettings	unkAC	mailboxHintDone	checkNearHouse: 0 starts step 7 ("Throw a paper at a mailbox"); nothing sets it
+GameSettings	unkB0	porchHintDone	checkNearHouse: 0 starts step 9 ("Throw a paper at a porch"); nothing sets it
+GameSettings	unkBC	poseHintDone	UiManager::updateIntro: 0 starts step 0x10 (pose stunts) after 6 idle seconds; nothing sets it
+RoundSummary	unk0	kind	beginRoundSummary: LevelInfo::kind
+RoundSummary	unk1	level	the level's index; testCondition compares it with the entry's operand
+RoundSummary	unk2	bestGrade	the record's best grade, raised by endRoundSummary; testCondition key 2: == 3
+RoundSummary	unk3	gradeBefore	the best grade before the round ("You already had a gold medal")
+RoundSummary	unk4	newBest	endRoundSummary: the round's grade beat unk2
+RoundSummary	unk8	firstCoin	endRoundSummary: the level's coins became one in this round (key 7)
+RoundSummary	unkC	secondCoin	endRoundSummary: the level's coins became two in this round (key 8)
+RoundSummary	unk10	deliveryPct	Route::subPct at the round's end; key 1 (HDB Perfect): 100
+# --- The game states
+GameState	unk0	entered	enter sets it
+GameState	unk4	exited	exit sets it
+CinemaState	unk18	commands	new UiCommandRegistry
+CinemaState	unk1C	text	new TextRenderer
+CinemaState	unk230	cameraIndex	Movie::draw's `camera`, an index into its camera stack; 0
+CinemaState	unk234	demoCountdown	set when "TITLES" has played to its end: update then runs UiCmd_CountdownToDemo
+FrontEndState	unk18	commands	new UiCommandRegistry
+FrontEndState	unk1C	text	new TextRenderer
+FrontEndState	unk24	screens	new ScreenTable
+LevelState	unk18	commands	new UiCommandRegistry
+LevelState	unk1C	text	new TextRenderer
+LevelState	unk24	tutorial	new Tutorial
+MemCardState	unk18	commands	new UiCommandRegistry
+MemCardState	unk1C	text	new TextRenderer
+PaperState	unk18	commands	new UiCommandRegistry
+PaperState	unk1C	text	new TextRenderer
+PaperState	unk24	sceneDb	new WorldLevelDb: loads LEVELS\<page's level>.LDB, the scene behind the paper
+PreGameState	unk18	commands	new UiCommandRegistry
+PreGameState	unk1C	text	new TextRenderer
+BehaviorState	unk0	motionState	OBB BehaviorStates record: MotionState (confirmed keyword); ObjectBehavior::getBehaviorId
+BehaviorState	unk8	animState	OBB BehaviorStates record: AnimationState (confirmed keyword); 0x27 none
+# --- The level databases
+LevelDb	unk0	objectDescs	gObjectDescDb
+LevelInfo	unk54	allowsClockStop	UDB keyword 0x45 (no file has it); GameSession::stopRoundClock needs it
+LevelTable	unk48	objects	gGameObjectManager (getObjectManager)
+LevelTable	unk58	remaining	calcRemaining returns it; 0 is the goal
+LevelTable	unk5C	bonusTotal	load: GameObjectManager::sumBonus() at the start; calcGrade: it - unk58 is what was got
+LevelTable	unk60	route	new Route
+LevelTable	unk64	grade	getGrade, updateGrade; "BRONZE!".."GOLD!!!"
+LevelTable	unk68	score	getScore; every add function raises it
+LevelTable	unk6C	objectScore	GameObject::addScore: the description's points of a hit object
+LevelTable	unk70	huntScore	addKindBonus kind 2 (Hunt), 250 each
+LevelTable	unk7C	obstacleScore	addKindBonus kind 3 (Obstacle), 1000 each
+LevelTable	unk80	bossScore	addKindBonus kind 7 (Boss), 2500
+LevelTable	unk84	stuntScore	tricks (DrivingMotion) and poses (Player); calcRemaining's measure on kind 1 (Stunt)
+LevelTable	unk88	deliveryScore	House::deliver 250, House::perfect 500
+LevelTable	unk8C	coinObjectCount	addId, called only by GameObject::checkCoin
+LevelTable	unk90	coinObjects	the level's objects that hold a coin; the index is the coin's bit in LevelRecord::unk13C
+WorldLevelDb	unk48	objects	gGameObjectManager (getWorld, createObject)
+WorldLevelDb	unk6C	dbName	setName/getName: Name8_ToBaseName; the name U gives UiLevelDb::unk6C (not `name`: setName's parameter)
+# --- RoundClock, DemoRecording
+RoundClock	unk8	held	GameSession::update's isHeld: clock, objects and collision stand still while it is set; nothing sets it
+RoundClock	unk18	endDelay	seconds the round goes on past its end: 4, or 9 after a boss level's goal
+RoundClock	unk30	timed	GameSession::create: !LevelInfo::untimed; without it no time is drawn, warned of or run out
+RoundClock	unk38	ending	set by func_800CF644 at the round's end, cleared after unk18 seconds: only the player runs on (GameObjectManager::update)
+DemoRecording	unk0	lastFrame	DMB keyword LastFrame; never read
+DemoRecording	sub	held	advance: frames the entry has lasted, against DemoFrame::hold

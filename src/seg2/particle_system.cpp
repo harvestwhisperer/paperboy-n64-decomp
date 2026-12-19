@@ -1,6 +1,8 @@
 #include "common.h"
 #include "types/particle_system.h"
 #include "types/render/gol_render_device.h"
+#include "types/app.h"
+#include "types/n64_model.h"
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
 #include "src/main/math.h"
@@ -50,17 +52,17 @@ void ParticleSystem::clearFields() {
     model = NULL;
     verts = NULL;
     indices = NULL;
-    maxVerts = 0;
-    unk98 = 0;
+    maxTris = 0;
+    maxMaterials = 0;
     particleCount = 0;
     particles = NULL;
     flags = 0;
     accel.x = 0.0f;
     accel.y = 0.0f;
     accel.z = 0.0f;
-    unkBC = 0;
-    unkC0 = 0;
-    unkC4 = 0;
+    animKeyCount = 0;
+    animKeys = 0;
+    animTrack = 0;
     material = NULL;
     width = 0.0f;
     height = 0.0f;
@@ -74,22 +76,22 @@ void ParticleSystem::clearFields() {
     batchIndex = 0;
     batchVerts = 0;
     batchTris = 0;
-    unk134 = 0;
-    unk138 = 0;
+    firstVert = 0;
+    nextFirstVert = 0;
 }
 
-void ParticleSystem::init(Unk_80123340* f, s32 arg2, s32 arg3, u32 count) {
+void ParticleSystem::init(N64Platform* f, GolRenderDevice* device, s32 materials, u32 count) {
     if (flags & 1) {
         release();
     }
     factory = f;
-    maxVerts = count * 2;
-    unk98 = arg3;
+    maxTris = count * 2;
+    maxMaterials = materials;
     particleCount = count;
-    model = factory->vfunc6();
-    u32 n = maxVerts;
-    u32 m = unk98;
-    model->create((GolRenderDevice*)arg2, 1, n * 4, n, (n / 10 + m) * 2 + m + 1, unk98);
+    model = factory->createModel();
+    u32 n = maxTris;
+    u32 m = maxMaterials;
+    model->create(device, 1, n * 4, n, (n / 10 + m) * 2 + m + 1, maxMaterials);
     GolModelEntity* e = &entity;
     e->GolModelEntity::setModel(model, 9.999999934e+36f);
     model->scale = 0.03125f;
@@ -112,7 +114,7 @@ void ParticleSystem::release() {
     entity.GolModelEntity::reset();
     if (factory != NULL) {
         if (model != NULL) {
-            factory->vfunc19(model);
+            factory->destroyModel((N64Model*)model);
             model = NULL;
         }
         factory = NULL;
@@ -120,18 +122,18 @@ void ParticleSystem::release() {
     clearFields();
 }
 
-void ParticleSystem::setShapeAndColors(s32 c4, s32 c0, s32 bc, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
-    unkC4 = c4;
-    unkBC = bc;
-    unkC0 = c0;
+void ParticleSystem::setShapeAndColors(MaterialAnimTrack* track, MaterialKey* keys, s32 keyCount, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
+    animTrack = track;
+    animKeyCount = keyCount;
+    animKeys = keys;
     setShape(w, h, wGrowth, hGrowth, radius, a);
 }
 
 void ParticleSystem::setShapeAndMaterial(GolMaterial* m, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* a) {
     material = m;
-    unkC4 = 0;
-    unkBC = 0;
-    unkC0 = 0;
+    animTrack = 0;
+    animKeyCount = 0;
+    animKeys = 0;
     setShape(w, h, wGrowth, hGrowth, radius, a);
 }
 
@@ -154,7 +156,7 @@ void ParticleSystem::setShape(f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius
     accel.y = a->y * 32.0f;
     accel.z = a->z * 32.0f;
     spawnCount = 0;
-    entity.animRadius[0] = radius * radius;
+    entity.lodDist2[0] = radius * radius;
     materialIndex = 0;
     cmdIndex = 0;
     flags |= 0xA;
@@ -202,7 +204,7 @@ void ParticleSystem::stop() {
 void ParticleSystem::reset() {
     if (flags & 2) {
         freeAll();
-        unkC4 = 0;
+        animTrack = 0;
         material = NULL;
         width = 0.0f;
         height = 0.0f;
@@ -358,11 +360,11 @@ void ParticleSystem::draw(GolRenderDevice* dev) {
         update(0);
     }
     flags |= 8;
-    camera = dev->unk8;
+    camera = dev->camera;
     e = &entity;
     e->GolOrientedEntity::getPosition(&origin);
     Camera_getPosition(camera, &camPos);
-    if (e->animRadius[0] < vec3_distSq(&camPos, &origin)) {
+    if (e->lodDist2[0] < vec3_distSq(&camPos, &origin)) {
         return;
     }
     camera->node->getRight(&right.x);
@@ -372,13 +374,13 @@ void ParticleSystem::draw(GolRenderDevice* dev) {
     {
         materialIndex = 0;
         cmdIndex = 0;
-        unk134 = unk138;
-        vertIndex = unk138;
-        batchVert = unk138;
-        if (unk138 == 0) {
-            unk138 = maxVerts * 2;
+        firstVert = nextFirstVert;
+        vertIndex = nextFirstVert;
+        batchVert = nextFirstVert;
+        if (nextFirstVert == 0) {
+            nextFirstVert = maxTris * 2;
         } else {
-            unk138 = 0;
+            nextFirstVert = 0;
         }
     }
     triIndex = 0;
@@ -388,7 +390,7 @@ void ParticleSystem::draw(GolRenderDevice* dev) {
     model->getVertexArray(&verts);
     model->getIndexArray(&indexArray);
     cur = NULL;
-    indices = indexArray->unk8;
+    indices = indexArray->triangles;
     p = active;
     while (p != NULL) {
         GolMaterial* m = p->material;
@@ -429,7 +431,7 @@ void ParticleSystem::buildQuad(Particle* p) {
     f32 uv[2];
 
     if ((u32)(batchTris + 1) >= 10) {
-        if ((u32)(triIndex + 1) >= maxVerts) {
+        if ((u32)(triIndex + 1) >= maxTris) {
             return;
         }
         flushBatch();
@@ -489,8 +491,8 @@ void ParticleSystem::buildQuad(Particle* p) {
 }
 
 void ParticleSystem::flushBatch() {
-    model->writeTriangleCmd(cmdIndex++, 0, batchVert, batchVerts);
-    model->writeStripCmd(cmdIndex++, batchIndex, batchTris);
+    model->writeLoadVerticesCmd(cmdIndex++, 0, batchVert, batchVerts);
+    model->writeFacesCmd(cmdIndex++, batchIndex, batchTris);
     batchVerts = 0;
     batchTris = 0;
     batchVert = vertIndex;

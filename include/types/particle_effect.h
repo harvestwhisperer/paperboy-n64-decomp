@@ -7,26 +7,26 @@
 #include "types/vector.h"
 
 // particle_effect: the effect for Master.EDB records of type 0x30000 (ParticleEffectRecord). It takes a
-// resource from list 2 of gEffectResources (the record's unk6C) and drives it every `period` time
+// resource from list 2 of gEffectResources (the record's `resource`) and drives it every `period` time
 // units while `enabled`; emitText lays out a string through emit, one
 // character at a time, along the owner's facing. The floats come from the record.
 class ParticleEffect : public Effect {
   public:
-    /* 0x20 */ f32 unk20;
-    /* 0x24 */ f32 unk24;
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ f32 unk2C;
-    /* 0x30 */ f32 unk30;
+    /* 0x20 */ f32 width;
+    /* 0x24 */ f32 widthGrowth;
+    /* 0x28 */ f32 height;
+    /* 0x2C */ f32 heightGrowth;
+    /* 0x30 */ f32 radius;
     /* 0x34 */ s32 unk34;
-    /* 0x38 */ EffectRecordVec3 unk38;
+    /* 0x38 */ Vec3f accel;
     /* 0x44 */ s32 unk44;
     /* 0x48 */ s32 enabled;
     /* 0x4C */ s32 unk4C;
     /* 0x50 */ u32 elapsed;
-    /* 0x54 */ EffectRecordVec3 offset; // added to the owner's position
-    /* 0x60 */ s32 unk60;
-    /* 0x64 */ f32 unk64;
-    /* 0x68 */ f32 unk68;
+    /* 0x54 */ Vec3f offset; // added to the owner's position
+    /* 0x60 */ s32 steer;
+    /* 0x64 */ f32 steerMaxSpeed;
+    /* 0x68 */ f32 steerStrength;
 
     ParticleEffect();
     void release();
@@ -38,11 +38,11 @@ class ParticleEffect : public Effect {
     void disable();
     void activate();
     void deactivate();
-    void takeResource(Unk_800CAA20* handle);
+    void takeResource(TrackObj* handle);
     void releaseResource();
 
-    void emitText(const char* str, s32 arg);
-    void emit(s32 arg, Vec3f* pos, s32 ch);
+    void emitText(const char* str, GameObject* obj);
+    void emit(GameObject* obj, Vec3f* pos, s32 ch);
     f32 getHeight();
     f32 getWidth();
     void setHeight(f32 v);

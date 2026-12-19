@@ -233,7 +233,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
     }
 }
 
-void GolModelBase_ComputePlanes(GolModelBase* self) {
+void GolModelBase::computePlanes() {
     Vec3f edge1;
     Vec3f edge2;
     Vec3f normal;
@@ -242,24 +242,24 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
     u32 cmdIdx;
 
     vertBase = NULL;
-    if (self->facePlanes != NULL) {
-        delete[] self->facePlanes;
+    if (this->facePlanes != NULL) {
+        delete[] this->facePlanes;
     }
 
     Heap_PushId(gModelHeap);
-    self->facePlanes = new GolFacePlane[self->faces->unk0];
+    this->facePlanes = new GolFacePlane[this->faces->count];
     Heap_PopId();
 
-    if (self->facePlanes == NULL) {
+    if (this->facePlanes == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
     cmdIdx = 0;
-    sp40 = self->vertexArray->unk4;
+    sp40 = this->vertexArray->positions;
 
     u32 startVertex;
-    for (; cmdIdx < self->commandCount; cmdIdx++) {
-        u32 cmd = self->commands[cmdIdx];
+    for (; cmdIdx < this->commandCount; cmdIdx++) {
+        u32 cmd = this->commands[cmdIdx];
         u32 masked = cmd & 0x70000000;
         // this dead reference keeps 0x10000000 in a register, as in the ROM
         u32 unused = masked + 0x10000000;
@@ -279,7 +279,7 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
 
                 while (i < vertexCount) {
                     s32 faceIdx = startVertex + i;
-                    GdbModelIndexArray::Indices* entry = &self->faces->unk8[faceIdx];
+                    GdbModelIndexArray::Indices* entry = &this->faces->triangles[faceIdx];
 
                     u8 idxA = entry->a;
                     u8 idxB = entry->b;
@@ -306,7 +306,7 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
 
                     vec3_normalize(&normal, &normal);
 
-                    GolFacePlane* plane = &self->facePlanes[faceIdx];
+                    GolFacePlane* plane = &this->facePlanes[faceIdx];
                     plane->normal.x = normal.x;
                     plane->normal.y = normal.y;
                     plane->normal.z = normal.z;
@@ -317,7 +317,7 @@ void GolModelBase_ComputePlanes(GolModelBase* self) {
                 break;
             }
             case 0x60000000: {
-                cmdIdx = self->commandCount;
+                cmdIdx = this->commandCount;
                 continue;
             }
         }
@@ -421,13 +421,13 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
     }
 }
 
-void GolModelBase_MirrorY(GolModelBase* self) {
+void GolModelBase::mirrorY() {
     GdbModelIndexArray* faces = NULL;
     GdbVertexArray* verts = NULL;
     u32 count;
     u32 i;
-    self->getVertexArray(&verts);
-    count = verts->unk0;
+    this->getVertexArray(&verts);
+    count = verts->numVertices;
     i = 0;
     if (count != 0) {
         do {
@@ -438,22 +438,22 @@ void GolModelBase_MirrorY(GolModelBase* self) {
             i++;
         } while (i < count);
     }
-    self->markDirtyAndBound(1, 1);
-    self->getIndexArray(&faces);
-    count = faces->unk0;
+    this->markDirtyAndBound(1, 1);
+    this->getIndexArray(&faces);
+    count = faces->count;
     i = 0;
     while (1) {
         if (i >= count) {
             break;
         }
-        GdbModelIndexArray::Indices* entry = &faces->unk8[i];
+        GdbModelIndexArray::Indices* entry = &faces->triangles[i];
         u8 a = entry->b;
         u8 b = entry->c;
         entry->b = b;
         entry->c = a;
         i++;
     }
-    self->markDirty(1);
+    this->markDirty(1);
 }
 
 GolModelBase::GolModelBase() {
@@ -478,20 +478,20 @@ GolModelBase::~GolModelBase() {
     this->free();
 }
 
-void GolModelBase_AllocFacesAndCommands(GolModelBase* self, s32 faceCount, u32 commandCount) {
-    self->commandCount = commandCount;
+void GolModelBase::allocFacesAndCommands(s32 faceCount, u32 commandCount) {
+    this->commandCount = commandCount;
     Heap_PushId(gModelHeap);
-    self->faces = new GdbModelIndexArray();
-    self->commands = new u32[self->commandCount];
+    this->faces = new GdbModelIndexArray();
+    this->commands = new u32[this->commandCount];
     Heap_PopId();
-    if (self->faces == NULL) {
+    if (this->faces == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    self->faces->allocate(faceCount);
-    if (self->commands == NULL) {
+    this->faces->allocate(faceCount);
+    if (this->commands == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    self->commands[0] = 0x60000000;
+    this->commands[0] = 0x60000000;
 }
 
 void GolModelBase::readIndices(GolFileParser* file) {
@@ -544,11 +544,11 @@ void GolModelBase::readVertices(GolFileParser* file) {
     this->vertexArray->read(file);
 }
 
-void GolModelBase::vfunc16(VertexColorAdjust* op) {
+void GolModelBase::adjustColors(VertexColorAdjust* op) {
     this->positions->adjustColors(op);
 }
 
-void GolModelBase::vfunc17() {
+void GolModelBase::restoreColors() {
     this->positions->restoreColors();
 }
 

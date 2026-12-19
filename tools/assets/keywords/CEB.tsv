@@ -6,7 +6,7 @@ value	name	context	status	evidence
 0x29	Fonts		tentative	CinemaScene::readFonts: names (N64FontSet)
 0x2a	ImageSets		tentative	CinemaScene::readImageSets: names (N64TiledSurfaceSet)
 0x2b	ColorRamp		tentative	CinemaScene::readColorRamps (CinemaColorRamp); effect element kind
-0x2c	Constants		tentative	CinemaColorRamp::parseRamp: unk18, three ints handed to the object with the values
+0x2c	Shift		tentative	CinemaColorRamp::parseRamp: shift, the r, g, b shifts given to adjustColors with the values
 0x2d	StartValues		tentative	CinemaColorRamp::parseRamp: start, three ints
 0x2e	Rate		tentative	CinemaColorRamp::parseRamp: rate per second, three floats
 0x2f	Sound		tentative	CinemaScene::readSounds (CinemaSound); effect element kind

@@ -31,12 +31,12 @@ void EffectResourceList::clear() {
 void EffectResourceList::update(void* arg) {
 }
 
-void EffectResourceList::add(Unk_800CAA20* handle) {
+void EffectResourceList::add(TrackObj* handle) {
     char name[8] = "";
     addNamed(name, handle);
 }
 
-void EffectResourceList::addNamed(const char* name, Unk_800CAA20* handle) {
+void EffectResourceList::addNamed(const char* name, TrackObj* handle) {
     if (count == capacity) {
         EffectResourceList_Entry* old = entries;
         entries = new EffectResourceList_Entry[count + 20];
@@ -62,7 +62,7 @@ s32 EffectResourceList::canClaim(s8 priority) {
     return priority >= entries[0].effect->priority;
 }
 
-Unk_800CAA20* EffectResourceList::claimAny(Effect* effect) {
+TrackObj* EffectResourceList::claimAny(Effect* effect) {
     if (active < count) {
         return claimSlot(effect, count - 1)->handle;
     } else {
@@ -70,7 +70,7 @@ Unk_800CAA20* EffectResourceList::claimAny(Effect* effect) {
     }
 }
 
-Unk_800CAA20* EffectResourceList::claimByName(const char* name, Effect* effect) {
+TrackObj* EffectResourceList::claimByName(const char* name, Effect* effect) {
     u32 i = 0;
     EffectResourceList_Entry* entry = NULL;
 
@@ -86,7 +86,7 @@ Unk_800CAA20* EffectResourceList::claimByName(const char* name, Effect* effect) 
     return entry->handle;
 }
 
-void EffectResourceList::removeHandle(Unk_800CAA20* handle) {
+void EffectResourceList::removeHandle(TrackObj* handle) {
     EffectResourceList_Entry* entry = entries;
     u32 i;
 
@@ -97,7 +97,7 @@ void EffectResourceList::removeHandle(Unk_800CAA20* handle) {
             entries[count - 1] = tmp;
             active--;
             entries[count - 1].effect = NULL;
-            gTrackObjManager->deleteTrackObj((TrackObj*)handle, NULL, 0, 0);
+            gTrackObjManager->deleteTrackObj(handle, NULL, 0, 0);
             return;
         }
     }

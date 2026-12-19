@@ -2,11 +2,11 @@
 #include "types/palette_cycle_record.h"
 
 PaletteCycleRecord::PaletteCycleRecord() {
-    unk20 = 0;
-    unk24 = 0;
-    unk28 = 0;
-    unk2C = 0;
-    unk1C = 0x60000;
+    first = 0;
+    last = 0;
+    rate = 0;
+    texture = 0;
+    type = 0x60000;
 }
 
 PaletteCycleRecord::~PaletteCycleRecord() {

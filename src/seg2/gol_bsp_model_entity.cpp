@@ -4,43 +4,43 @@
 #include "src/seg2/bsp_tree.h"
 #include "types/bsp_tree.h"
 
-void* GolBspModelEntity::getTree(s32 index) {
-    return unk84[index];
+BspTree* GolBspModelEntity::getTree(s32 index) {
+    return trees[index];
 }
 
 GolBspModelEntity::GolBspModelEntity() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
-        unk84[i] = NULL;
+        trees[i] = NULL;
     }
 }
 
-void GolBspModelEntity::setModelTree(GolModelBase* model, void* node, f32 radius) {
+void GolBspModelEntity::setModelTree(GolModelBase* model, BspTree* tree, f32 radius) {
     GolModelEntity::setModel(model, radius);
-    unk84[0] = node;
+    trees[0] = tree;
 }
 
 void GolBspModelEntity::reset() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
-        unk84[i] = NULL;
+        trees[i] = NULL;
     }
     GolModelEntity::reset();
 }
 
 // Sets the first free slot (or the last: there is one).
-void GolBspModelEntity::setFirstSlot(GolModelBase* model, void* node, f32 radius) {
+void GolBspModelEntity::setFirstSlot(GolModelBase* model, BspTree* tree, f32 radius) {
     s32 i;
     for (i = 0; i < N_ANIM_SLOTS - 1; i++) {
-        if (anim[i] == NULL) {
+        if (models[i] == NULL) {
             break;
         }
     }
-    anim[i] = model;
-    unk84[i] = node;
-    animRadius[i] = radius;
+    models[i] = model;
+    trees[i] = tree;
+    lodDist2[i] = radius;
 }
 
 void GolBspModelEntity::draw(GolRenderDevice* dev) {
@@ -51,8 +51,8 @@ void GolBspModelEntity::mirrorWithTrees() {
     u32 i;
 
     for (i = 0; i < N_ANIM_SLOTS; i++) {
-        if (unk84[i] != NULL) {
-            ((BspTree*)unk84[i])->mirrorY();
+        if (trees[i] != NULL) {
+            trees[i]->mirrorY();
         }
     }
     mirrorY();

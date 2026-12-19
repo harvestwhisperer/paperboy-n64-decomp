@@ -40,7 +40,7 @@ Route::~Route() {
 void Route::load(const char* name) {
     char base[0x10];
     for (u32 i = 0; i < 32; i++) {
-        houses[i].func_800F6974();
+        houses[i].init();
     }
     Name8_ToString(base, name);
     char path[0x20] = "levels\\";
@@ -157,7 +157,7 @@ void Route::leaveHouse(ScriptedObject* obj) {
 }
 
 void Route::initFromSave(LevelSlotFlags* save, s32 level) {
-    if (save->unk0 == 0) {
+    if (save->saved == 0) {
         restoreSaved(gLevelTable->levels[level]->getStartSubscribers(), save);
     }
 }
@@ -169,7 +169,7 @@ void Route::statsFromSave(s32 unused, LevelSlotFlags* save) {
     subscribers = 0;
     deliveredSubs = 0;
     total = 0;
-    if (save->unk0 != 0) {
+    if (save->saved != 0) {
         u32 n = count;
         for (u32 i = 0; i < n; i++) {
             House* h = order[i];
@@ -244,7 +244,7 @@ void Route::restoreSaved(u8 n, LevelSlotFlags* save) {
     LevelSlotFlags_Slot* slots = save->slots;
     for (; i < n && i < m; i++) {
         slot = &slots[i];
-        slot->unkBit30 = 1;
+        slot->subscribed = 1;
     }
     gRouteMap->shownCount = n;
     for (i = 0; i < m; i++) {
@@ -255,28 +255,28 @@ void Route::restoreSaved(u8 n, LevelSlotFlags* save) {
 // Loads the houses' subscriptions (none saved: the level's first ones).
 void Route::loadSubscriptions(LevelSlotFlags* save) {
     updateStats();
-    if (save->unk0 == 0) {
+    if (save->saved == 0) {
         subscribeFirst(gLevelTable->levels[gGameSubContext->levelIndex]->getStartSubscribers());
         return;
     }
     u32 i;
     LevelSlotFlags_Slot* slot;
     for (i = 0, slot = save->slots; i < count; i++) {
-        s32 subscribed = slot++->unkBit30;
+        s32 subscribed = slot++->subscribed;
         order[i]->setSubscriber(subscribed);
     }
 }
 
-// Saves the houses' subscriptions (save slot i's unkBit30; unkBit31 marks the slot).
+// Saves the houses' subscriptions (save slot i's `subscribed`; `used` marks the slot).
 void Route::saveSubscriptions(LevelSlotFlags* save) {
     updateStats();
     for (u32 i = 0; i < count; i++) {
-        slotsOf(save)[i].unkBit30 = getHouse(i)->subscriber;
-        slotsOf(save)[i].unkBit31 = 1;
+        slotsOf(save)[i].subscribed = getHouse(i)->subscriber;
+        slotsOf(save)[i].used = 1;
     }
     s32 r = gGameSubContext->getNextState();
     if (r == 1) {
-        save->unk0 = r;
+        save->saved = r;
     }
 }
 
@@ -285,7 +285,7 @@ void Route::saveSubscriptions(LevelSlotFlags* save) {
 void Route::finish(s32 unused) {
     updateStats();
     finished = 1;
-    gGameSubContext->unkF4 = 0;
+    gGameSubContext->subscribersGained = 0;
     if ((u32)pct < 100) {
         if (mode != 0) {
             s8 p = pct;
@@ -361,7 +361,7 @@ void Route::addSubscriber() {
         House* h = getHouse(i);
         if (h->subscriber == 0) {
             h->setSubscriber(1);
-            sub->unkF4++;
+            sub->subscribersGained++;
             return;
         }
     }

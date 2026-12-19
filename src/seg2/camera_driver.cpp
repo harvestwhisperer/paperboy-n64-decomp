@@ -26,36 +26,36 @@ GolCameraBase* CameraDriver::getCamera() {
     return camera;
 }
 
-void CameraDriver::func_800D0B50() {
-    unk1B0 = 0.01f;
+void CameraDriver::yawPlus() {
+    yawGoal = 0.01f;
 }
 
-void CameraDriver::func_800D0B48() {
-    unk1B0 = 0.0f;
+void CameraDriver::yawPlusOff() {
+    yawGoal = 0.0f;
 }
 
-void CameraDriver::func_800D0B38() {
-    unk1B0 = -0.01f;
+void CameraDriver::yawMinus() {
+    yawGoal = -0.01f;
 }
 
-void CameraDriver::func_800D0B30() {
-    unk1B0 = 0.0f;
+void CameraDriver::yawMinusOff() {
+    yawGoal = 0.0f;
 }
 
-void CameraDriver::func_800D0B20() {
-    unk1B8 = -0.01f;
+void CameraDriver::pitchMinus() {
+    pitchGoal = -0.01f;
 }
 
-void CameraDriver::func_800D0B18() {
-    unk1B8 = 0.0f;
+void CameraDriver::pitchMinusOff() {
+    pitchGoal = 0.0f;
 }
 
-void CameraDriver::func_800D0B08() {
-    unk1B8 = 0.01f;
+void CameraDriver::pitchPlus() {
+    pitchGoal = 0.01f;
 }
 
-void CameraDriver::func_800D0B00() {
-    unk1B8 = 0.0f;
+void CameraDriver::pitchPlusOff() {
+    pitchGoal = 0.0f;
 }
 
 void CameraDriver::func_800D0AF8() {
@@ -113,48 +113,48 @@ void CameraDriver::glideMinusOff() {
 }
 
 void CameraDriver::setSmoothedPos(Vec3f* v) {
-    unk150 = *v;
+    smoothedPos = *v;
 }
 
 void CameraDriver::setForward(Vec3f* v) {
-    unk15C = *v;
+    viewForward = *v;
 }
 
 f32 CameraDriver::getBlendRate() {
-    return unk1D8;
+    return blendRate;
 }
 
 CameraDriver::CameraDriver() {
     camera = NULL;
-    unk18C = 0;
-    unk190 = 0;
-    unk194 = 0;
-    unk198 = 0;
-    unk19C = 0;
-    unk1A0 = 0;
-    unk1A4 = 0;
-    unk1A8 = 0;
-    unk1AC = 0;
-    unk1B0 = 0;
-    unk1B4 = 0;
-    unk1B8 = 0;
-    unk1BC = 0;
-    unk1C0 = 0;
-    unk1C4 = 0;
-    unk1C8 = 0;
-    unk1CC = 0;
-    unk1D0 = 0;
-    unk1D4 = 0;
-    Vec3f_zero(&unk150);
-    unk15C.x = -1.0f;
-    unk15C.y = 0;
-    unk15C.z = 0;
-    unk168.x = 0;
-    unk168.y = 0;
-    unk168.z = -1.0f;
-    Vec3f_zero(&unk174);
-    Vec3f_zero(&unk180);
-    unk1D8 = 100.0f;
+    advanceSpeed = 0;
+    liftSpeed = 0;
+    strafeSpeed = 0;
+    glideSpeed = 0;
+    advanceGoal = 0;
+    liftGoal = 0;
+    strafeGoal = 0;
+    glideGoal = 0;
+    yawRate = 0;
+    yawGoal = 0;
+    pitchRate = 0;
+    pitchGoal = 0;
+    moveSpeed = 0;
+    turnScale = 0;
+    turnX = 0;
+    turnY = 0;
+    smoothTurnX = 0;
+    smoothTurnY = 0;
+    isSelected = 0;
+    Vec3f_zero(&smoothedPos);
+    viewForward.x = -1.0f;
+    viewForward.y = 0;
+    viewForward.z = 0;
+    viewUp.x = 0;
+    viewUp.y = 0;
+    viewUp.z = -1.0f;
+    Vec3f_zero(&goalPos);
+    Vec3f_zero(&goalDir);
+    blendRate = 100.0f;
 }
 
 CameraDriver::~CameraDriver() {
@@ -163,17 +163,17 @@ CameraDriver::~CameraDriver() {
 void CameraDriver::reset() {
     Vec3f v;
     ScriptedObject::reset();
-    GolCameraBase* cam = gCameraRig->unk8;
+    GolCameraBase* cam = gCameraRig->gameCamera;
     cam->node->getPosition((f32*)&v);
-    unk150.x = v.x;
-    unk150.y = v.y;
-    unk150.z = v.z;
-    unk15C.x = -1.0f;
-    unk15C.y = 0;
-    unk15C.z = 0;
-    unk168.x = 0;
-    unk168.y = 0;
-    unk168.z = -1.0f;
+    smoothedPos.x = v.x;
+    smoothedPos.y = v.y;
+    smoothedPos.z = v.z;
+    viewForward.x = -1.0f;
+    viewForward.y = 0;
+    viewForward.z = 0;
+    viewUp.x = 0;
+    viewUp.y = 0;
+    viewUp.z = -1.0f;
     setCamera(cam);
     resetSteering();
 }
@@ -193,103 +193,103 @@ void CameraDriver::setCamera(GolCameraBase* cam) {
 }
 
 void CameraDriver::resetSteering() {
-    unk18C = 0;
-    unk190 = 0;
-    unk194 = 0;
-    unk198 = 0;
-    unk1AC = 0;
-    unk1B4 = 0;
-    unk19C = 0;
-    unk1A0 = 0;
-    unk1A4 = 0;
-    unk1A8 = 0;
-    unk1B0 = 0;
-    unk1B8 = 0;
-    unk1CC = 0;
-    unk1D0 = 0;
-    unk1C4 = 0;
-    unk1C8 = 0;
-    unk174.x = 0;
-    unk174.y = 0;
-    unk174.z = 0;
-    unk180.x = 0;
-    unk180.y = 0;
-    unk180.z = 0;
-    unk1C0 = 0.25f;
-    unk1BC = 0.015625f;
+    advanceSpeed = 0;
+    liftSpeed = 0;
+    strafeSpeed = 0;
+    glideSpeed = 0;
+    yawRate = 0;
+    pitchRate = 0;
+    advanceGoal = 0;
+    liftGoal = 0;
+    strafeGoal = 0;
+    glideGoal = 0;
+    yawGoal = 0;
+    pitchGoal = 0;
+    smoothTurnX = 0;
+    smoothTurnY = 0;
+    turnX = 0;
+    turnY = 0;
+    goalPos.x = 0;
+    goalPos.y = 0;
+    goalPos.z = 0;
+    goalDir.x = 0;
+    goalDir.y = 0;
+    goalDir.z = 0;
+    turnScale = 0.25f;
+    moveSpeed = 0.015625f;
 }
 
 void CameraDriver::increaseSpeed() {
-    unk1BC += 0.00390625f;
-    if (unk19C > 0.0f) {
-        unk19C = unk1BC;
-    } else if (unk19C < 0.0f) {
-        unk19C = -unk1BC;
+    moveSpeed += 0.00390625f;
+    if (advanceGoal > 0.0f) {
+        advanceGoal = moveSpeed;
+    } else if (advanceGoal < 0.0f) {
+        advanceGoal = -moveSpeed;
     }
-    if (unk1A8 > 0.0f) {
-        unk1A8 = unk1BC;
-    } else if (unk1A8 < 0.0f) {
-        unk1A8 = -unk1BC;
+    if (glideGoal > 0.0f) {
+        glideGoal = moveSpeed;
+    } else if (glideGoal < 0.0f) {
+        glideGoal = -moveSpeed;
     }
-    if (unk1A0 > 0.0f) {
-        unk1A0 = unk1BC;
-    } else if (unk1A0 < 0.0f) {
-        unk1A0 = -unk1BC;
+    if (liftGoal > 0.0f) {
+        liftGoal = moveSpeed;
+    } else if (liftGoal < 0.0f) {
+        liftGoal = -moveSpeed;
     }
-    if (unk1A4 > 0.0f) {
-        unk1A4 = unk1BC;
-    } else if (unk1A4 < 0.0f) {
-        unk1A4 = -unk1BC;
+    if (strafeGoal > 0.0f) {
+        strafeGoal = moveSpeed;
+    } else if (strafeGoal < 0.0f) {
+        strafeGoal = -moveSpeed;
     }
 }
 
 void CameraDriver::decreaseSpeed() {
-    unk1BC -= 0.00390625f;
-    if (unk1BC < 0.00390625f) {
-        unk1BC = 0.00390625f;
+    moveSpeed -= 0.00390625f;
+    if (moveSpeed < 0.00390625f) {
+        moveSpeed = 0.00390625f;
     }
 }
 
 void CameraDriver::getForward(Vec3f* out) {
-    *out = unk15C;
+    *out = viewForward;
 }
 
 void CameraDriver::getUp(Vec3f* out) {
-    *out = unk168;
+    *out = viewUp;
 }
 
 void CameraDriver::getViewMatrix(Mat3f* out) {
-    Vec3f* up = &unk168;
-    Vec3f* fwd = &unk15C;
+    Vec3f* up = &viewUp;
+    Vec3f* fwd = &viewForward;
     Vec3f side;
     side.x = up->y * fwd->z - up->z * fwd->y;
-    side.y = up->z * unk15C.x - unk168.x * fwd->z;
-    side.z = unk168.x * fwd->y - up->y * unk15C.x;
+    side.y = up->z * viewForward.x - viewUp.x * fwd->z;
+    side.z = viewUp.x * fwd->y - up->y * viewForward.x;
     out->m[0][0] = side.x;
     out->m[0][1] = side.y;
     out->m[0][2] = side.z;
-    out->m[1][0] = -unk168.x;
-    out->m[1][1] = -unk168.y;
-    out->m[1][2] = -unk168.z;
-    out->m[2][0] = unk15C.x;
-    out->m[2][1] = unk15C.y;
-    out->m[2][2] = unk15C.z;
+    out->m[1][0] = -viewUp.x;
+    out->m[1][1] = -viewUp.y;
+    out->m[1][2] = -viewUp.z;
+    out->m[2][0] = viewForward.x;
+    out->m[2][1] = viewForward.y;
+    out->m[2][2] = viewForward.z;
 }
 
 void CameraDriver::getGoalPos(Vec3f* out) {
-    *out = unk174;
+    *out = goalPos;
 }
 
 void CameraDriver::setGoalPos(Vec3f* v) {
-    unk174 = *v;
+    goalPos = *v;
 }
 
 void CameraDriver::getGoalDir(Vec3f* out) {
-    *out = unk180;
+    *out = goalDir;
 }
 
 void CameraDriver::setGoalDir(Vec3f* v) {
-    unk180 = *v;
+    goalDir = *v;
 }
 
 f32 Math_Product3(f32 a, f32 b, f32 c) {
@@ -300,13 +300,13 @@ void CameraDriver::project(Vec3f* point, Vec3f* out) {
     camera->worldToScreen(&point->x, &out->x);
 }
 
-void CameraDriver::setViewAngle(f32 angle) {  // differs: float register allocation
+void CameraDriver::setViewAngle(f32 angle) {
     GameSubContext* game = gGameSubContext;
     CameraWindow w;
     f32 hw;
     f32 h;
-    unk1DC = angle;
-    h = game->unkBC * __sinf(angle * 0.008726646f);
+    viewAngle = angle;
+    h = game->nearClip * __sinf(angle * 0.008726646f);
     hw = h * 4.0f * 0.33333334f;
     w.left = -hw;
     w.top = -h;
@@ -322,7 +322,7 @@ f32 CameraDriver::getFarPoint(Vec3f* out) {
     Vec3f dir;
     Vec3f up;
     Vec3f d;
-    f32 a = unk1DC * 0.008726646f;
+    f32 a = viewAngle * 0.008726646f;
     p = pos;
     getOrientation(&dir, &up);
     f32 c = __cosf(a);
@@ -333,7 +333,7 @@ f32 CameraDriver::getFarPoint(Vec3f* out) {
 }
 
 void CameraDriver::setBlendRate(f32 value) {
-    unk1D8 = value;
+    blendRate = value;
 }
 
 static inline f32 absf(f32 x) {
@@ -354,16 +354,16 @@ static inline void vec3_blend(Vec3f* out, Vec3f* a, Vec3f* b, f32 t) {
     Vec3f_add(out, first, &q);
 }
 
-// Blends the position and the forward vector toward their goals; their share falls as exp(-dt / 1000 * unk1D8),
+// Blends the position and the forward vector toward their goals; their share falls as exp(-dt / 1000 * blendRate),
 // the sum of its series up to a term below 1/64.
 void CameraDriver::followTarget(s32 dt) {
     f32 t;
     f32 x = dt * 0.001f;
 
-    if (100.0f <= unk1D8) {
+    if (100.0f <= blendRate) {
         t = 0.0f;
     } else {
-        f32 k = -(x * unk1D8);
+        f32 k = -(x * blendRate);
         f32 term = k;
         t = 1.0f;
         t += term;
@@ -375,10 +375,10 @@ void CameraDriver::followTarget(s32 dt) {
             }
         }
     }
-    unk150 = pos;
-    vec3_blend(&unk150, &unk150, &unk174, t);
-    GameObject::moveTo(&unk150, 1);
-    getOrientation(&unk15C, &unk168);
-    vec3_blend(&unk15C, &unk15C, &unk180, t);
-    turnTo(&unk15C, &unk168);
+    smoothedPos = pos;
+    vec3_blend(&smoothedPos, &smoothedPos, &goalPos, t);
+    GameObject::moveTo(&smoothedPos, 1);
+    getOrientation(&viewForward, &viewUp);
+    vec3_blend(&viewForward, &viewForward, &goalDir, t);
+    turnTo(&viewForward, &viewUp);
 }

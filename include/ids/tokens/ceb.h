@@ -9,7 +9,7 @@ enum CebToken {
     CEB_Fonts = 0x29,
     CEB_ImageSets = 0x2A,
     CEB_ColorRamp = 0x2B,
-    CEB_Constants = 0x2C,
+    CEB_Shift = 0x2C,
     CEB_StartValues = 0x2D,
     CEB_Rate = 0x2E,
     CEB_Sound = 0x2F,

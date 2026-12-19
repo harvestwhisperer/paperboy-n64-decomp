@@ -7,24 +7,24 @@
   scale, ?}) and 64 images (`images0` 0x34, `images2` 0x134, `images1` 0x234); `scale` at 8.
   It measures strings (`getWidth__12TextRendererPCc`, `getAdvance__12TextRendererc`), counts their lines ("%C"), and draws
   them character by character (`drawChar__12TextRendererUcPvsfffff`, `drawCharAtObject__12TextRendererUcP10GameObjectsfP5Mat3f`; clipped `drawClipped__12TextRendererPCcPvffff`;
-  `draw__12TextRendererPCcPvfff`, `drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f`). `TextRenderer_Init(this, a, b)` sets it up (the tag names
+  `draw__12TextRendererPCcPvfff`, `drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f`). `init__12TextRendererll(this, a, b)` sets it up (the tag names
   "NULL", "F_BLACK" .. "F_PURPLE", "FUA", "FUB" through `sMainFontImageNames`; the factory
-  `gWorldObjectFactory`), `TextRenderer_Release` releases it.
+  `gWorldObjectFactory`), `release__12TextRenderer` releases it.
 - Data owned, all compiled ("NULL" through an unused inline function): `.rodata` the tag-name strings and the three
-  image-name tables (`sMainFontImageNames`.., the initialisers of `TextRenderer_Init`'s local arrays);
+  image-name tables (`sMainFontImageNames`.., the initialisers of `init__12TextRendererll`'s local arrays);
   `.data` the instance pointer, `gTextColorNames` and the glyph tables; `pad/` pieces after both.
 - Emission: built `-O3` (`O3_SRCS`): `countLines` to the constructor are the deferred small functions, in
   reverse order of definition; `draw` is inlined into `drawFormatted` and `getAdvance` into `getWidth`,
   which are defined after them. The large functions come out in place.
-- `TextRenderer_Init` passes `suffix[0]` ('A') to a `sprintf` whose formats (the colour names) take no argument.
+- `init__12TextRendererll` passes `suffix[0]` ('A') to a `sprintf` whose formats (the colour names) take no argument.
 - Types: `TextRenderer`, `TextRenderer_Glyph` (`include/types/text_renderer.h`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `TextRenderer_Init` | set-up: FONTS\\MAINFONT/PAPER/TITLE ("mfonts.mdf"/"nfonts.mdf"/"tfonts.mdf" material and texture sets, one `GolModelMaterialTable` per glyph image named by local tables), the seven colour objects (`gTextColorNames`, static world objects) | matching |
-| `TextRenderer_Release` | releases the colour objects and the fonts | matching |
+| `init__12TextRendererll` | set-up: FONTS\\MAINFONT/PAPER/TITLE ("mfonts.mdf"/"nfonts.mdf"/"tfonts.mdf" material and texture sets, one `GolModelMaterialTable` per glyph image named by local tables), the seven colour objects (`gTextColorNames`, static world objects) | matching |
+| `release__12TextRenderer` | releases the colour objects and the fonts | matching |
 | `getGlyphIndex__12TextRendererSc` | glyph index of a character | matching |
 | `drawShadowed__12TextRendererPCcPvfff` | draws a string twice: a black shadow (colour 0, scale +0.1, offset 0.1, alpha override 0x80) then the text | matching |
 | `drawChar__12TextRendererUcPvsfffff` | draws a character with the colour object, in the frame of the owning game object (alignment `unkC`), flipping the rotation when upside down | matching |

@@ -1,9 +1,9 @@
 # src/seg2/camera_input  us rom 9CD20-9D0A4  vram 800D4940-800D4CC4  5 functions
 # rodata: 6 labels 800B5610-800B5700
-# table _vt.11CameraInput (camera_input, 5 ptrs): reset__11CameraInput clearState__11CameraInput processEvents__11CameraInput updateAnalog__11CameraInputl func_800D4C60
+# table _vt.11CameraInput (camera_input, 5 ptrs): reset__11CameraInput clearState__11CameraInput processEvents__11CameraInput updateAnalog__11CameraInputl release__11CameraInput
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | processEvents__11CameraInput | 800D4940 | 0x2D8 | - | - | tbl:_vt.11CameraInput | - | input_event_queue camera_driver chase_camera input_handler | 5 | -; shared 2 | - | -
 no | updateAnalog__11CameraInputl | 800D4C18 | 0x40 | - | - | tbl:_vt.11CameraInput | - | - | 0 | - | - | -
 no | clearState__11CameraInput | 800D4C58 | 0x8 | - | - | tbl:_vt.11CameraInput | - | - | 0 | - | - | -
-ro-no ro:shared _vt.11CameraInput da:- | func_800D4C60 | 800D4C60 | 0x8 | - | - | tbl:_vt.11CameraInput | - | - | 0 | - | - | -
+ro-no ro:shared _vt.11CameraInput da:- | release__11CameraInput | 800D4C60 | 0x8 | - | - | tbl:_vt.11CameraInput | - | - | 0 | - | - | -
 no | reset__11CameraInput | 800D4C68 | 0x5C | - | - | tbl:_vt.11CameraInput | - | - | 0 | - | - | -

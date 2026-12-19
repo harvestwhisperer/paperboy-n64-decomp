@@ -3,7 +3,7 @@
 # data: 7 labels 801274D0-80127530
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | reset__10RoundClock | 800CEC50 | 0x100 | - | - | game_session:1 | freeEvent__10RoundClockP10TimedEvent | level_table | 1 | -; shared 2 | - | -
-ro-no ro:align da:- | endRound__10RoundClock | 800CED50 | 0x1AC | - | update__10RoundClockUl | game_sub_context:1 | onRoundEnd__10RoundClock func_800CF644 | level_table route player | 0 | -; shared 4 | - | -
+ro-no ro:align da:- | endRound__10RoundClock | 800CED50 | 0x1AC | - | update__10RoundClockUl | game_sub_context:1 | onRoundEnd__10RoundClock startEnding__10RoundClock | level_table route player | 0 | -; shared 4 | - | -
 no | update__10RoundClockUl | 800CEEFC | 0x294 | - | - | game_session_frame:1 | endRound__10RoundClock warnLastSeconds__10RoundClock warnThirtySeconds__10RoundClock fireDueEvents__10RoundClockUl endSlowTime__10RoundClock | level_table | 2 | -; shared 2 | - | -
 ro-no ro:align da:- | updateFrameRate__10RoundClockl | 800CF190 | 0x140 | - | - | game_session_frame:1 | - | _udivdi3 gettime | 4 | gFrameTimeIndex gLastFrameTime gFrameTimes | - | -
 ro-no ro:align da:order | reschedule__10RoundClockP10TimedEventl | 800CF2D0 | 0x194 | - | - | scripted_object:2 | unqueue__10RoundClockP10TimedEvent cancel__10RoundClockP10TimedEvent | - | 0 | - | - | -
@@ -20,7 +20,7 @@ no | warnLastSeconds__10RoundClock | 800CF5C8 | 0x34 | - | update__10RoundClockU
 no | func_800CF5FC | 800CF5FC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | warnThirtySeconds__10RoundClock | 800CF604 | 0x34 | - | update__10RoundClockUl | - | - | - | 0 | -; shared 1 | - | -
 no | stop__10RoundClock | 800CF638 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800CF644 | 800CF644 | 0xC4 | - | endRound__10RoundClock | game_session_clock:1 | - | camera_driver chase_camera input_router object_table game_object_manager | 0 | -; shared 4 | - | -
+no | startEnding__10RoundClock | 800CF644 | 0xC4 | - | endRound__10RoundClock | game_session_clock:1 | - | camera_driver chase_camera input_router object_table game_object_manager | 0 | -; shared 4 | - | -
 no | release__10RoundClock | 800CF708 | 0x8 | - | - | game_session:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | unqueue__10RoundClockP10TimedEvent | 800CF710 | 0x68 | - | reschedule__10RoundClockP10TimedEventl cancel__10RoundClockP10TimedEvent | - | - | - | 0 | - | - | -
 no | fireDueEvents__10RoundClockUl | 800CF778 | 0xD8 | - | update__10RoundClockUl | - | - | scripted_object | 0 | - | - | -

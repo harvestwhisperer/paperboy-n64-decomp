@@ -21,7 +21,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F677C	removeObject__5HouseP14ScriptedObject	144	0	0	-	-	0	0		no
 800F680C	freeLists__5House	140	0	0	-	-	0	0		no
 800F6898	joinObjects__5House	220	0	0	-	-	0	0		no
-800F6974	func_800F6974	8	0	0	-	-	0	0		no
+800F6974	init__5House	8	0	0	-	-	0	0		no
 800F697C	_._5House	80	0	0	-	-	0	0		no
 800F69CC	__5House	100	0	0	-	-	0	0		no
 800F6A30	updateStats__5Route	368	1	1	-	-	0	0		open

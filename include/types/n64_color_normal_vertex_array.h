@@ -6,7 +6,7 @@
 class GolFileParser;
 
 struct N64ColorNormalVertexArray : N64ColorVertexArray {
-    /* 0x18 */ Vec3f* unk18;
+    /* 0x18 */ Vec3f* normals;
 
     N64ColorNormalVertexArray();
 

@@ -36,10 +36,10 @@ static inline TrackObjManager* trackObjs() {
 FrontEndState::FrontEndState() {
     ui = NULL;
     ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
+    commands = NULL;
+    text = NULL;
     names = NULL;
-    unk24 = NULL;
+    screens = NULL;
     prepareSeg3();
 }
 
@@ -47,7 +47,7 @@ FrontEndState::~FrontEndState() {
 }
 
 // Starts the front end: black background, the UI, "UI.LDB" (".LDF" from the development
-// build's files), then the screen GameSubContext::unk178 names.
+// build's files), then the screen GameSubContext::frontEndScreen names.
 void FrontEndState::enter() {
     char name[16];
     char levelName[8];
@@ -62,30 +62,30 @@ void FrontEndState::enter() {
     names = new ObjectNameTable;
     ui = new UiManager;
     ui->setup();
-    GameSubContext* sub = &gGameContextPtr->unk54;
+    GameSubContext* sub = &gGameContextPtr->subContext;
     getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
-    gUiManager->unkB4 = 0;
-    unk18 = new UiCommandRegistry;
-    unk18->clearFlag();
+    gUiManager->paused = 0;
+    commands = new UiCommandRegistry;
+    commands->clearCommandCount();
     ldb = new UiLevelDb;
-    if (gGameContextPtr->unk10) {
+    if (gGameContextPtr->binaryFiles) {
         ldb->load("UI", "UI.LDB");
     } else {
         ldb->load("UI", "UI.LDF");
     }
     char dbName[8];
     Name8_Copy(dbName, "UI");
-    Name8_ToBaseName(ldb->unk6C, dbName);
+    Name8_ToBaseName(ldb->dbName, dbName);
     gInputRouter->setDeadZone(2.0f);
     ui->useFrontEndActions();
     ui->startObjects();
-    unk24 = new ScreenTable;
-    unk24->init();
-    unk1C = new TextRenderer;
-    TextRenderer_Init(unk1C, 1, 3);
+    screens = new ScreenTable;
+    screens->init();
+    text = new TextRenderer;
+    text->init(1, 3);
     gRoundClock->setPaused(1);
-    switch (sub->unk178) {
+    switch (sub->frontEndScreen) {
         case 3:
             gRouteMap->applyLevelPlacement();
             gRouteMap->loadNeighborhoodMap();
@@ -104,7 +104,7 @@ void FrontEndState::enter() {
             break;
         case 5:
             ui->showScreen("LV1");
-            ui->moveFocus((UiElement*)gObjectNameTable->find(gGameSubContext->unk110));
+            ui->moveFocus((UiElement*)gObjectNameTable->find(gGameSubContext->levelSignName));
             UiCmd_PlayMainUiMusic(0);
             break;
         case 2:
@@ -123,11 +123,11 @@ void FrontEndState::enter() {
             break;
     }
     ui->saveCamera();
-    if (gGameSubContext->unk5D8 == 0) {
-        UiCmd_ShowControls(sub->unk130);
-        sub->unk5D8 = 1;
+    if (gGameSubContext->controlsShown == 0) {
+        UiCmd_ShowControls(sub->buttonLayout);
+        sub->controlsShown = 1;
     } else {
-        UiCmd_ShowControls(sub->unk130);
+        UiCmd_ShowControls(sub->buttonLayout);
     }
     UiCmd_ResetAttract(0);
     sub->updateUnlockedLevels();
@@ -137,13 +137,13 @@ void FrontEndState::exit() {
     gInputRouter->setDeadZone(1.0f);
     ldb->clear();
     delete ldb;
-    delete unk18;
-    unk24->release();
-    delete unk24;
+    delete commands;
+    screens->release();
+    delete screens;
     ui->destroyElements();
     delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
+    text->release();
+    delete text;
     delete names;
     GameState::exit();
 }

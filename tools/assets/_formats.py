@@ -87,7 +87,7 @@ def from_map(m, v, what):
     raise FormatError(f"{what}: no keyword for {v!r}")
 
 
-# ObjectDesc::unk64, the class makeObject (game_object_manager) and buildElements (ui_manager)
+# ObjectDesc::objectClass, the class makeObject (game_object_manager) and buildElements (ui_manager)
 # build; Ocb_Read's 0x2B switch
 OCB_CLASS = {0x2C: 20, 0x51: 9, 0x77: 18, 0x65: 13, 0x6E: 15, 0x42: 4, 0x6A: 14, 0x70: 16,
              0x5E: 11, 0x62: 12, 0x2D: 1, 0x54: 10, 0x4A: 6, 0x30: 2, 0x41: 3, 0x72: 17,
@@ -107,10 +107,10 @@ OCB_NAMES = KeyNames("OCB")
 # fields (the JSON keeps the value keyword's name: "Yes", "No")
 OCB_MODELS = {0x58: (0, 0), 0x59: (0, 1), 0x68: (1, 0), 0x69: (1, 1), 0x63: (2, 0), 0x64: (2, 1)}
 OCB_STRS = {0x6C: "spawn", 0x5B: "script", 0x5C: "soundBank", 0x44: "comment", 0x3D: "unused3D"}
-OCB_INTS = {0x6B: "spawnCount", 0x52: "unk7C", 0x53: "unk7D", 0x55: "unk70", 0x6D: "unk78",
-            0x2F: "unk74", 0x60: "points", 0x45: "brightness"}
+OCB_INTS = {0x6B: "spawnCount", 0x52: "unk7C", 0x53: "unk7D", 0x55: "mass", 0x6D: "slamSpeed",
+            0x2F: "bumpSpeed", 0x60: "points", 0x45: "brightness"}
 OCB_ANY = {0x38: "unused38", 0x4E: "unused4E"}
-OCB_YESNO = {0x4D: "unk80", 0x5F: "passThrough", 0x28: "unk88", 0x61: "unk8C",
+OCB_YESNO = {0x4D: "fixed", 0x5F: "passThrough", 0x28: "alwaysActive", 0x61: "facePath",
              0x37: "followsGround", 0x5A: "upright", 0x50: "fullSize", 0x66: "hasBbb",
              0x3A: "unk3A", 0x3B: "house", 0x3C: "noGroundTilt"}
 OCB_SOURCE = {*OCB_STRS.values(), *OCB_INTS.values(), *OCB_ANY.values(), *OCB_YESNO.values(),
@@ -182,11 +182,11 @@ def read_ocb(data, load_flags=0x4100):
                 cname = OCB_KEYS.name(t, "class")
                 fields["className"] = f"Class{OCB_CLASS[t]}" if cname.startswith("k") else cname
             elif k == 0x7A:
-                fields["unk20"] = 1
+                fields["ownModel"] = 1
             elif k == 0x7B:
                 flags &= ~0x4000
             elif k in OCB_YESNO:
-                # 0x4D Yes: unk80 = 0; 0x5F Yes: passThrough; 0x28 Yes: unk88 = 1; 0x61: unk8C
+                # 0x4D Yes: movable = 0; 0x5F Yes: passThrough; 0x28 Yes: alwaysActive = 1; 0x61: facePath
                 t = p.key()
                 fields[OCB_YESNO[k]] = OCB_NAMES.name(t)
                 flags = _ocb_yesno(k, t, flags)
@@ -207,7 +207,7 @@ def read_ocb(data, load_flags=0x4100):
 
 def write_ocb(obj):
     """read_ocb's output back to the file: each description's `order` keywords, each with its
-    field's value (models from `models`); `className`, `flags` and `unk20` are derived."""
+    field's value (models from `models`); `className`, `flags` and `ownModel` are derived."""
     w = Writer()
     w.key(0x35)
     descs = obj["descriptions"]
@@ -270,7 +270,7 @@ def read_scb(data):
             h["keys"].append([p.read_str(), p.read_int()])
         k = p.key()
         if k == 0x2E:
-            h["pos"] = p.read_vec()  # House::unk14
+            h["pos"] = p.read_vec()  # the house's position
             p.expect("}")
         elif k != 6:
             raise FormatError(f"SCB: house ends with {k:#x}")
@@ -309,7 +309,8 @@ def write_scb(obj):
 
 # ------------------------------------------------------------------ PGB
 PGB_NAMES = KeyNames("PGB")
-PGB_FLOATS = {0x2B: "unk4", 0x2A: "unk8", 0x2C: "unkC", 0x2E: "unk24", 0x2F: "unk28"}
+PGB_FLOATS = {0x2B: "speedFactor", 0x2A: "turnFactor", 0x2C: "speedKeep", 0x2E: "slideThreshold",
+              0x2F: "slideDamping"}
 PGB_SOURCE = {"name", "id", "effect", *PGB_FLOATS.values()}
 
 
@@ -328,13 +329,13 @@ def read_pgb(data):
             order.append(k)
             if k == 0x28:
                 g["name"] = p.read_str()
-                g["id"] = p.key()  # GroundType::unk0: the keyword's value itself
+                g["id"] = p.key()  # GroundType::id: the keyword's value itself
             elif k == 0x29:
                 g["effect"] = p.read_str()  # name2: an effect of MASTER.EDB
             elif k in PGB_FLOATS:
                 g[PGB_FLOATS[k]] = p.read_float()
             elif k == 0x2D:
-                g["unk20"] = 1
+                g["resetsPlayer"] = 1
             else:
                 g.setdefault("ignored", []).append(f"{k:#x}")
         g["order"] = PGB_NAMES.order(order)
@@ -345,7 +346,7 @@ def read_pgb(data):
 
 
 def write_pgb(obj):
-    """read_pgb's output back to the file; `unk20` and `ignored` are derived from `order`."""
+    """read_pgb's output back to the file; `resetsPlayer` and `ignored` are derived from `order`."""
     w = Writer()
     w.key(0x27)
     w.begin_array(len(obj["grounds"]))
@@ -369,12 +370,12 @@ def write_pgb(obj):
 
 
 # ------------------------------------------------------------------ UDB
-# LevelInfo::unk24, the level's kind (Udb_Read's 0x33 switch)
+# LevelInfo::kind, the level's kind (Udb_Read's 0x33 switch)
 UDB_KIND = {0x39: 0, 0x3A: 1, 0x3B: 3, 0x3C: 2, 0x3D: 4, 0x3E: 5, 0x3F: 7, 0x40: 6}
 UDB_NAMES = KeyNames("UDB")
 UDB_STRS = {0x28: "title", 0x29: "name", 0x2A: "track"}
-# 0x2C: 0 when GameSubContext::unk10 is set; 0x31: 1 then
-UDB_INTS = {0x2B: "number", 0x2C: "unlockScore", 0x31: "unk1C", 0x2D: "unk2C",
+# 0x2C: 0 when GameSubContext::autoRun is set; 0x31: 1 then
+UDB_INTS = {0x2B: "number", 0x2C: "unlockScore", 0x31: "timeLimit", 0x2D: "houseCount",
             0x32: "startSubscribers", 0x34: "unk28"}
 UDB_COLORS = {0x35: "bgColor1", 0x36: "bgColor2", 0x37: "bgColor3", 0x38: "bgColor4"}
 UDB_SOURCE = {*UDB_STRS.values(), *UDB_INTS.values(), *UDB_COLORS.values(), "kind", "grades",
@@ -430,9 +431,9 @@ def read_udb(data):
             elif k in UDB_COLORS:
                 lv[UDB_COLORS[k]] = [p.read_int(), p.read_int(), p.read_int()]
             elif k == 0x45:
-                lv["unk54"] = 1
+                lv["allowsClockStop"] = 1
             elif k == 0x44:
-                lv["unk58"] = 1
+                lv["untimed"] = 1
             elif k in (0x41, 0x42, 0x43):
                 lv.setdefault("grades", [None] * 3)[k - 0x41] = p.read_int()
             elif k == 0x46:
@@ -451,7 +452,7 @@ def read_udb(data):
 
 def write_udb(obj):
     """read_udb's output back to the file. The route's mode keyword follows `mode` (0x48 for 1,
-    0x49 for 0); a level's `index`, `kindName`, `unk54` and `unk58` are derived."""
+    0x49 for 0); a level's `index`, `kindName`, `allowsClockStop` and `untimed` are derived."""
     w = Writer()
     w.key(0x47)
     w.punct("{")
@@ -535,13 +536,13 @@ def read_dmb(data):
         k = p.key()
         if k == 0x27:
             p.expect(0x28)
-            out["level"] = p.read_int()  # unk28 -> GameSubContext::unkE4
+            out["level"] = p.read_int()  # -> GameSubContext::levelIndex
             p.expect(0x29)
-            out["seed"] = p.read_int()  # unk2C -> srand
+            out["seed"] = p.read_int()  # -> srand
         elif k == 0x2A:
             out["eventPool"] = p.read_int()
         elif k == 0x2B:
-            out["unk0"] = p.read_int()
+            out["lastFrame"] = p.read_int()
         elif k == 0x2C:
             n = p.begin_array()
             frames = []
@@ -550,7 +551,7 @@ def read_dmb(data):
                 f = {}
                 while (t := p.key()) != 6:
                     if t == 0x2D:
-                        f["hold"] = p.read_int()  # DemoFrame::unkC: frames it lasts beyond the first
+                        f["hold"] = p.read_int()  # DemoFrame:: frames it lasts beyond the first
                     elif t == 0x2E:
                         f.setdefault("stick", []).append(p.read_float())
                     elif t == 0x2F:
@@ -578,10 +579,10 @@ def read_dmb(data):
 
 def write_dmb(d):
     """read_dmb's JSON back to the file. Counts: level/seed (one `Header` block), eventPool,
-    unk0, frames (last: Dmb_Read stops after them); per frame hold, stick (one `Stick` per
+    lastFrame, frames (last: Dmb_Read stops after them); per frame hold, stick (one `Stick` per
     axis), events by eventName (the code `event` is derived)."""
     w = Writer()
-    top = ("level", "seed", "eventPool", "unk0", "frames")
+    top = ("level", "seed", "eventPool", "lastFrame", "frames")
     for k, v in _fields(d, top):
         if k == "level":
             w.key(0x27)
@@ -595,7 +596,7 @@ def write_dmb(d):
         elif k == "eventPool":
             w.key(0x2A)
             w.int(v)
-        elif k == "unk0":
+        elif k == "lastFrame":
             w.key(0x2B)
             w.int(v)
         elif k == "frames":
@@ -639,7 +640,7 @@ EDB_FIELDS = {
                  0x31: ("velocity", _V), 0x32: ("spread", "spread"), 0x35: ("resource", _S),
                  0x29: ("offset", _V), 0x3D: ("mode", _K), 0x3C: ("unk24", _K),
                  0x36: ("steer", "steer")},
-    "type1": {0x38: ("unk24", _F), 0x39: ("unk28", _F), 0x2F: ("unk2C", _I),
+    "type1": {0x38: ("width", _F), 0x39: ("height", _F), 0x2F: ("unk2C", _I),
               0x35: ("resource", _S), 0x29: ("offset", _V)},
     "type2": {0x3B: ("unk20", _I), 0x3C: ("unk24", _K), 0x3D: ("mode", _K), 0x3E: ("unk34", _F),
               0x35: ("resource", _S), 0x29: ("offset", _V)},
@@ -649,7 +650,7 @@ EDB_FIELDS = {
     "paletteCycle": {0x45: ("first", _I), 0x46: ("last", _I), 0x47: ("rate", _I),
                      0x48: ("texture", _I)},
     "trail": {0x4A: ("sections", _I), 0x4B: ("width", _I), 0x4C: ("steps", _I), 0x39: ("scale", _F),
-              0x4D: ("offsets", "pairs"), 0x4E: ("unk68", "two"), 0x35: ("resource", _S),
+              0x4D: ("offsets", "pairs"), 0x4E: ("curve", "two"), 0x35: ("resource", _S),
               0x29: ("offset", _V)},
 }
 # sections whose `[n]` is not followed by an expectToken(5): the section's `{` passes as the

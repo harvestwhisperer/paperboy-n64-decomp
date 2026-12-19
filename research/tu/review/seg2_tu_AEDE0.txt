@@ -1,7 +1,7 @@
 # src/seg2/controller_pak_menu  us rom AEDE0-AFA24  vram 800E6A00-800E7644  29 functions
 # rodata: 48 labels 800B7150-800B7540
 # data: 1 labels 801284A0-801284B0
-# table D_800B731C (controller_pak_menu, 66 ptrs): _._17ControllerPakMenu release__17ControllerPakMenu advance__17ControllerPakMenul render__17ControllerPakMenu reset__17ControllerPakMenu focusIn__17ControllerPakMenu focusOut__17ControllerPakMenu select__17ControllerPakMenu pressRight__17ControllerPakMenu releaseRight__17ControllerPakMenu pressLeft__17ControllerPakMenu releaseLeft__17ControllerPakMenu pressUp__17ControllerPakMenu releaseUp__17ControllerPakMenu pressDown__17ControllerPakMenu releaseDown__17ControllerPakMenu func_800E75E0 func_800E75D8 func_800E75D0 func_800E75C8  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:9
+# table D_800B731C (controller_pak_menu, 66 ptrs): _._17ControllerPakMenu release__17ControllerPakMenu advance__17ControllerPakMenul render__17ControllerPakMenu reset__17ControllerPakMenu focusIn__17ControllerPakMenu focusOut__17ControllerPakMenu select__17ControllerPakMenu pressRight__17ControllerPakMenu releaseRight__17ControllerPakMenu pressLeft__17ControllerPakMenu releaseLeft__17ControllerPakMenu pressUp__17ControllerPakMenu releaseUp__17ControllerPakMenu pressDown__17ControllerPakMenu releaseDown__17ControllerPakMenu pressCLeft__17ControllerPakMenu pressCUp__17ControllerPakMenu pressCDown__17ControllerPakMenu pressCRight__17ControllerPakMenu  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | render__17ControllerPakMenu | 800E6A00 | 0x1BC | - | - | tbl:D_800B731C | drawDialogue__17ControllerPakMenu | sprintf text_renderer | 11: %d. || %d || CONTROLLER PAK MENU | -; shared 1 | - | -
 no | drawDialogue__17ControllerPakMenu | 800E6BBC | 0x2B8 | - | render__17ControllerPakMenu | - | - | sprintf text_renderer | 26: Delete file? || File will be lost forever! || Do you really want to delete it? || Delete Aborted || File deleted || Paperboy save uses 1 note, 12 pages | -; shared 1 | - | -
@@ -20,10 +20,10 @@ ro-no ro:shared D_800B7158 da:- | advance__17ControllerPakMenul | 800E73E0 | 0xE
 no | drawFreePages__17ControllerPakMenuP12TextRenderer | 800E74C4 | 0x84 | - | - | - | - | sprintf text_renderer | 4 | - | - | -
 no | reset__17ControllerPakMenu | 800E7548 | 0x78 | - | - | tbl:D_800B731C | - | ui_element | 1 | - | - | -
 ro-no ro:shared _vt.17ControllerPakMenu da:- | setState__17ControllerPakMenul | 800E75C0 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800E75C8 | 800E75C8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared _vt.17ControllerPakMenu da:- | func_800E75D0 | 800E75D0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-no | func_800E75D8 | 800E75D8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
-ro-no ro:shared _vt.17ControllerPakMenu da:- | func_800E75E0 | 800E75E0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+no | pressCRight__17ControllerPakMenu | 800E75C8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.17ControllerPakMenu da:- | pressCDown__17ControllerPakMenu | 800E75D0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+no | pressCUp__17ControllerPakMenu | 800E75D8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
+ro-no ro:shared _vt.17ControllerPakMenu da:- | pressCLeft__17ControllerPakMenu | 800E75E0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | releaseUp__17ControllerPakMenu | 800E75E8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 ro-no ro:shared _vt.17ControllerPakMenu da:- | releaseDown__17ControllerPakMenu | 800E75F0 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -
 no | releaseLeft__17ControllerPakMenu | 800E75F8 | 0x8 | - | - | tbl:D_800B731C | - | - | 0 | - | - | -

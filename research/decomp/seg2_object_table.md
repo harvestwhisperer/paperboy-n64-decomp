@@ -21,8 +21,8 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `growItems__11ObjectTable` | grow the object array by 20 | ui_manager, game_object_manager | matching | |
-| `func_800EB57C` | objects 1.. : vfunc37 | player | matching | |
-| `func_800EB5F0` | objects 1.. : vfunc36 | player | matching | |
+| `prevAnimAll__11ObjectTable` | objects 1.. : vfunc37 | player | matching | |
+| `nextAnimAll__11ObjectTable` | objects 1.. : vfunc36 | player | matching | |
 | `_._11ObjectTable` | destructor | ui_manager, game_object_manager | matching | `_._11ObjectTable` |
 | `__11ObjectTable` | constructor | ui_manager, game_object_manager | matching | `__11ObjectTable` |
 | `getItem__11ObjectTableUl` | object `i` | ui_title_screen, route_map | matching | |

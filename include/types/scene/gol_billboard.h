@@ -7,13 +7,13 @@
 
 struct GolBillboard : GolWorldEntity {
     /* 0x34 */ GolMaterial* material;
-    /* 0x38 */ GolModelMaterialTable* frames; // the material per frame (unk56)
-    /* 0x3C */ Vec3f unk3C;
-    /* 0x48 */ f32 unk48;
-    /* 0x4C */ f32 unk4C;
-    /* 0x50 */ f32 unk50;
-    /* 0x54 */ u16 unk54;
-    /* 0x56 */ u16 unk56;
+    /* 0x38 */ GolModelMaterialTable* frames; // the material per frame (frameIndex)
+    /* 0x3C */ Vec3f axis;
+    /* 0x48 */ f32 imageWidth;
+    /* 0x4C */ f32 imageHeight;
+    /* 0x50 */ f32 maxDistSq;
+    /* 0x54 */ u16 flags;
+    /* 0x56 */ u16 frameIndex;
 
     GolBillboard();
 
@@ -27,11 +27,11 @@ struct GolBillboard : GolWorldEntity {
     GolMaterial* getCurrentMaterial();
     void testRange(Vec3f* point, GolWorldEntity_FrustumResult* out);
     void setAnimatedImage(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius);
-    void* getFrames();
-    void setViewDistance(f32 val);
-    f32 getViewDistance();
-    void clearFacing();
-    void setFacing(Vec3f* v);
+    GolModelMaterialTable* getFrames();
+    void setMaxDistSq(f32 val);
+    f32 getMaxDistSq();
+    void clearAxis();
+    void setAxis(Vec3f* v);
     void setHeight(f32 val);
     void setWidth(f32 val);
     void getOrigin(Vec3f* out);
@@ -39,7 +39,7 @@ struct GolBillboard : GolWorldEntity {
     f32 getWidth();
     void setMaterial(GolMaterial* val);
     s32 isAnimated();
-    s32 hasFacing();
+    s32 hasAxis();
     s32 hasImage();
 };
 

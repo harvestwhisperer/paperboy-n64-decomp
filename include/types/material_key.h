@@ -1,5 +1,5 @@
-#ifndef TYPES_UNK_801216E4_H
-#define TYPES_UNK_801216E4_H
+#ifndef MATERIAL_KEY_H
+#define MATERIAL_KEY_H
 
 #include "common.h"
 

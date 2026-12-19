@@ -8,11 +8,13 @@ value	name	context	status	evidence
 0x32	Medal		tentative	testCondition key 2: a medal (RoundSummary unk2 3) on the level of the operand
 0x33	Medium		tentative	testCondition key 3: difficulty 1
 0x34	Hard		tentative	testCondition key 4: difficulty 2
-0x35	Boy		tentative	testCondition key 5: GameSettings::unk18 0 ("Paperboy", TextRenderer %P)
-0x36	Girl		tentative	testCondition key 6: GameSettings::unk18 1 ("Papergirl")
+0x35	Boy		tentative	testCondition key 5: GameSettings::girl 0 ("Paperboy", TextRenderer %P)
+0x36	Girl		tentative	testCondition key 6: GameSettings::girl 1 ("Papergirl")
+0x37	FirstCoin		tentative	testCondition key 7: the level's first coin found (no file uses it)
+0x38	SecondCoin		tentative	testCondition key 8: the level's second coin found (no file uses it)
 0x39	FewSubscribers		tentative	testCondition key 9: under 50% of the route's subscribers served
 0x3a	NotEasy		tentative	testCondition key 10: difficulty 1 or 2
-0x3b	LevelFlag		tentative	testCondition key 11 (kind 0x103 only): GameSettings::unk20[level] set for the operand's level
+0x3b	LevelFlag		tentative	testCondition key 11 (kind 0x103 only): GameSettings::goalMet[level] set for the operand's level
 0x3c	Always		tentative	testCondition key 0: always true
 0x101	Intro		tentative	HeadlineEntry kind 0x101: the kind a list starts with (HeadlineList::kind)
 0x102	Event		tentative	kind 0x102: taken when HeadlineDb::queueSpecial (a script) queued its value

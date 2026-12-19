@@ -6,10 +6,10 @@
 #include "src/main/pak_note_name.h"
 
 void N64ColorNormalVertexArray::read(GolFileParser* parser) {
-    if (unk0 != 0) {
+    if (numVertices != 0) {
         free();
     }
-    unk2 = 3;
+    type = 3;
     parser->expectToken(TOKEN_OPEN_BRACKET);
     s32 count = parser->readInt();
     if (count == 0) {
@@ -18,71 +18,71 @@ void N64ColorNormalVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
     allocate(count);
-    for (u32 i = 0; i < unk0; i++) {
-        unkC[i].x = (s16)parser->readFloat();
-        unkC[i].y = (s16)parser->readFloat();
-        unkC[i].z = (s16)parser->readFloat();
-        unkC[i].flag = 0;
-        unkC[i].s = (s16)(parser->readFloat() * 127.0f * 32.0f);
-        unkC[i].t = (s16)(parser->readFloat() * 127.0f * 32.0f);
-        unkC[i].r = 0xFF;
-        unkC[i].g = 0xFF;
-        unkC[i].b = 0xFF;
-        unkC[i].a = 0xFF;
-        unk18[i].x = parser->readFloat();
-        unk18[i].y = parser->readFloat();
-        unk18[i].z = parser->readFloat();
+    for (u32 i = 0; i < numVertices; i++) {
+        vertices[i].x = (s16)parser->readFloat();
+        vertices[i].y = (s16)parser->readFloat();
+        vertices[i].z = (s16)parser->readFloat();
+        vertices[i].flag = 0;
+        vertices[i].s = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        vertices[i].t = (s16)(parser->readFloat() * 127.0f * 32.0f);
+        vertices[i].r = 0xFF;
+        vertices[i].g = 0xFF;
+        vertices[i].b = 0xFF;
+        vertices[i].a = 0xFF;
+        normals[i].x = parser->readFloat();
+        normals[i].y = parser->readFloat();
+        normals[i].z = parser->readFloat();
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 N64ColorNormalVertexArray::N64ColorNormalVertexArray() {
-    unkC = NULL;
-    unk18 = NULL;
-    unk2 = 1;
+    vertices = NULL;
+    normals = NULL;
+    type = 1;
 }
 
 void N64ColorNormalVertexArray::allocate(s32 newCount) {
-    if (unk0 != 0) {
+    if (numVertices != 0) {
         free();
     }
-    unk2 = 3;
-    unk0 = newCount;
+    type = 3;
+    numVertices = newCount;
     Heap_PushId(gN64VertexArrayHeapId);
-    unkC = new N64VertexArray_Vertex[unk0];
-    unk18 = new Vec3f[unk0];
+    vertices = new N64VertexArray_Vertex[numVertices];
+    normals = new Vec3f[numVertices];
     Heap_PopId();
-    if (!unkC || !unk18) {
+    if (!vertices || !normals) {
         __assert("", NULL, 0, NULL);
     }
-    memset(unkC, 0, 4);
-    memset(unk18, 0, 4);
+    memset(vertices, 0, 4);
+    memset(normals, 0, 4);
 }
 
 void N64ColorNormalVertexArray::free(void) {
-    if (unkC != NULL) {
-        delete[] unkC;
-        unkC = NULL;
+    if (vertices != NULL) {
+        delete[] vertices;
+        vertices = NULL;
     }
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
+    if (normals != NULL) {
+        delete[] normals;
+        normals = NULL;
     }
-    unk2 = 1;
+    type = 1;
 }
 
 void N64ColorNormalVertexArray::getNormal(s32 index, Vec3f* out) {
-    *out = unk18[index];
+    *out = normals[index];
 }
 
 void N64ColorNormalVertexArray::setNormal(s32 index, Vec3f* src) {
-    unk18[index] = *src;
+    normals[index] = *src;
 }
 
 void N64ColorNormalVertexArray::freeNormals(void) {
-    if (unk18 != NULL) {
-        delete[] unk18;
-        unk18 = NULL;
+    if (normals != NULL) {
+        delete[] normals;
+        normals = NULL;
     }
-    unk2 = 1;
+    type = 1;
 }

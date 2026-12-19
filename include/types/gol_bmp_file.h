@@ -25,7 +25,7 @@ struct BmpHeader {
 
 struct GolBmpFile : public GolImgFile {
     /* 0x5B0 */ char pathBuf[0x40];
-    /* 0x5F0 */ u8 unk5F0[0x300];
+    /* 0x5F0 */ u8 paletteBuf[0x300];
     /* 0x8F0 */ u8 blockBuffer[0x5DC];
     /* 0xECC */ s32 dataOffset;
     /* 0xED0 */ s32 imageSize;

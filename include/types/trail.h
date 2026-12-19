@@ -22,13 +22,13 @@ struct TrailParams {
     /* 0x14 */ u32 steps;         // points along a curved segment (0: 1)
     /* 0x18 */ f32 scale;
     /* 0x1C */ f32 offsets[6][2]; // y/z offsets of the points across
-    /* 0x4C */ f32 unk4C;
-    /* 0x50 */ f32 unk50;
+    /* 0x4C */ f32 curveLift;
+    /* 0x50 */ f32 curveBulge;
 };
 
 // trail: a trail (a ribbon of strips) drawn with a model built at run time: its points are
 // written into the model's vertex array and its strips into the command list as the owner
-// moves (Unk_800CAA20::unk3C of the type-0x70000 effects; built by track_obj_manager).
+// moves (TrackObj::trail of the type-0x70000 effects; built by track_obj_manager).
 struct Trail {
     /* 0x000 */ N64Platform* platform;
     /* 0x004 */ N64Model* model;
@@ -37,13 +37,13 @@ struct Trail {
     /* 0x010 */ GolModelEntity entity;
     /* 0x094 */ u32 indexCount;
     /* 0x098 */ u32 vertexCount;
-    /* 0x09C */ u32 unk9C;         // first vertex of the current section
-    /* 0x0A0 */ u32 unkA0;         // first vertex of the previous section
+    /* 0x09C */ u32 curRow;         // first vertex of the current section
+    /* 0x0A0 */ u32 prevRow;         // first vertex of the previous section
     /* 0x0A4 */ u32 written;       // vertices written
-    /* 0x0A8 */ u32 unkA8;         // vertices left in the batch
-    /* 0x0AC */ u32 unkAC;
-    /* 0x0B0 */ s32 unkB0;
-    /* 0x0B4 */ s32 unkB4;         // indices written
+    /* 0x0A8 */ u32 batchLimit;         // where the batch must end
+    /* 0x0AC */ u32 batchVert;
+    /* 0x0B0 */ s32 batchTri;
+    /* 0x0B4 */ s32 trisWritten;         // triangles written
     /* 0x0B8 */ s32 command;       // next command-list word
     /* 0x0BC */ s32 sections;
     /* 0x0C0 */ u32 width;

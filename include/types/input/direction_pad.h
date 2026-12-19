@@ -1,5 +1,5 @@
-#ifndef INPUT_UNK_80004630_H
-#define INPUT_UNK_80004630_H
+#ifndef DIRECTION_PAD_H
+#define DIRECTION_PAD_H
 
 #include "common.h"
 #include "types/input/controller_device.h"
@@ -44,6 +44,9 @@ class DirectionPad : public DirectionPad_Base {
     void init();
     s32 getDirection();
     s32 isActive();
+
+    s32 tick(s32 timestamp, InputDevice* dev);
+    s32 onKeyRepeat(s32 timestamp, InputDevice* dev);
 };
 SIZE_ASSERT(DirectionPad, 0x24);
 

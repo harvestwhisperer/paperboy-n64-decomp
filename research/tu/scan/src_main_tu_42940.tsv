@@ -10,8 +10,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800420D8	__12InputManager	52	0	0	shared _vt.12InputManager	-	1	0		no
 8004210C	func_8004210C	16	0	0	-	-	0	0		no
 8004211C	getEntry__12InputManagerl	20	0	0	-	-	0	0		no
-80042130	getExtraDeviceB__12InputManager	12	1	1	-	-	0	0		open
-8004213C	getExtraDeviceA__12InputManager	12	0	0	-	-	0	0		no
+80042130	getMouse__12InputManager	12	1	1	-	-	0	0		open
+8004213C	getKeyboard__12InputManager	12	0	0	-	-	0	0		no
 80042148	func_80042148	20	0	0	-	-	0	0		no
 8004215C	getCount__12InputManager	12	0	0	-	-	0	0		no
 80042168	func_80042168	12	0	0	-	-	0	0		no

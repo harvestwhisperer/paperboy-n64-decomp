@@ -112,7 +112,7 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
     file->expectToken(TOKEN_CLOSE_BRACE);
     file->close();
     delete file;
-    func_8012110C();
+    loadImages();
 }
 
 // The atlas row of the destructor is still _._16GolImageDatabase (rename to _._16GolImageDatabase reported),
@@ -127,7 +127,7 @@ GolImageDatabase::~GolImageDatabase() {
     clear();
 }
 
-void GolImageDatabase::func_8012110C() {
+void GolImageDatabase::loadImages() {
     u32 i;
 
     for (i = 0; i < count; i++) {

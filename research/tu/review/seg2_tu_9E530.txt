@@ -1,7 +1,7 @@
 # src/seg2/player_input  us rom 9E530-9F5B4  vram 800D6150-800D71D4  19 functions
 # rodata: 6 labels 800B57F0-800B5960
 # data: 16 labels 80127730-80127950
-# table _vt.11PlayerInput (player_input, 5 ptrs): reset__11PlayerInput clearState__11PlayerInput processEvents__11PlayerInput updateAnalog__11PlayerInputl func_800D6F44
+# table _vt.11PlayerInput (player_input, 5 ptrs): reset__11PlayerInput clearState__11PlayerInput processEvents__11PlayerInput updateAnalog__11PlayerInputl release__11PlayerInput
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | handleEvent__11PlayerInputlUl | 800D6150 | 0x87C | - | processEvents__11PlayerInput replayChanges__11PlayerInputUl | - | - | input_event_queue round_clock chase_camera player | 2 | -; shared 2 | - | -
 no | processEvents__11PlayerInput | 800D69CC | 0x174 | - | - | tbl:_vt.11PlayerInput | handleEvent__11PlayerInputlUl | input_event_queue demo_recording input_handler | 0 | -; shared 2 | - | -
@@ -13,7 +13,7 @@ ro-no ro:shared _vt.11PlayerInput da:shared gControllerButtons | getButtonCode__
 no | getActionName__11PlayerInputUs | 800D6E4C | 0x44 | - | - | ui_commands:1 | - | - | 0 | gControlActions | - | -
 ro-no ro:shared _vt.11PlayerInput da:order | getSlotGlyph__11PlayerInputUs | 800D6E90 | 0x1C | - | - | text_renderer:1 | - | - | 0 | gLayoutSlotGlyphs | - | -
 no | updateAnalog__11PlayerInputl | 800D6EAC | 0x98 | - | - | tbl:_vt.11PlayerInput | - | demo_recording | 0 | -; shared 2 | - | -
-no | func_800D6F44 | 800D6F44 | 0x8 | - | - | tbl:_vt.11PlayerInput | - | - | 0 | - | - | -
+no | release__11PlayerInput | 800D6F44 | 0x8 | - | - | tbl:_vt.11PlayerInput | - | - | 0 | - | - | -
 no | clearState__11PlayerInput | 800D6F4C | 0x50 | - | - | tbl:_vt.11PlayerInput | - | - | 0 | - | - | -
 no | reset__11PlayerInput | 800D6F9C | 0x94 | - | - | tbl:_vt.11PlayerInput | - | - | 0 | - | - | -
 open ro:- da:- | replayChanges__11PlayerInputUl | 800D7030 | 0xE0 | - | - | input_router:1 | handleEvent__11PlayerInputlUl | - | 0 | - | - | -

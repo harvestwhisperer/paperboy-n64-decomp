@@ -16,7 +16,7 @@ struct N64Texture : public GolTexture {
 
     static void setHeapId(s32 val);
     static s32 getHeapId();
-    void func_8003A518(u16 val) asm("func_8003A518");
+    void setTextureParam(u16 val);
     void setTextureFlags(u16 val);
 };
 

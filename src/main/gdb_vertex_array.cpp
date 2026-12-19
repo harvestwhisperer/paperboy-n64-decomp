@@ -8,45 +8,45 @@
 s32 gVertexArrayHeapId = -1;
 
 void GdbVertexArray::read(GolFileParser* parser) {
-    if (unk0 != 0) {
+    if (numVertices != 0) {
         free();
     }
-    unk0 = parser->beginArray();
+    numVertices = parser->beginArray();
     Heap_PushId(gVertexArrayHeapId);
-    unk4 = new Vec3f[unk0];
+    positions = new Vec3f[numVertices];
     Heap_PopId();
-    if (unk4 == NULL) {
+    if (positions == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    memset(unk4, 0, unk0 * sizeof(Vec3f));
-    for (u32 i = 0; i < unk0; i++) {
-        unk4[i].x = parser->readFloat();
-        unk4[i].y = parser->readFloat();
-        unk4[i].z = parser->readFloat();
+    memset(positions, 0, numVertices * sizeof(Vec3f));
+    for (u32 i = 0; i < numVertices; i++) {
+        positions[i].x = parser->readFloat();
+        positions[i].y = parser->readFloat();
+        positions[i].z = parser->readFloat();
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 Vec3f* GdbVertexArray::getPositions() {
-    return unk4;
+    return positions;
 }
 
 s32 GdbVertexArray::hasVertices() {
-    return unk0 != 0;
+    return numVertices != 0;
 }
 
 u16 GdbVertexArray::getCount() {
-    return unk0;
+    return numVertices;
 }
 
 u16 GdbVertexArray::getType() {
-    return unk2;
+    return type;
 }
 
 GdbVertexArray::GdbVertexArray() {
-    unk0 = 0;
-    unk2 = 5;
-    unk4 = NULL;
+    numVertices = 0;
+    type = 5;
+    positions = NULL;
 }
 
 GdbVertexArray::~GdbVertexArray() {
@@ -54,27 +54,27 @@ GdbVertexArray::~GdbVertexArray() {
 }
 
 void GdbVertexArray::allocate(s32 newCount) {
-    if (unk0 != 0) {
+    if (numVertices != 0) {
         free();
     }
-    unk0 = newCount;
-    unk4 = new Vec3f[unk0];
-    if (unk4 == NULL) {
+    numVertices = newCount;
+    positions = new Vec3f[numVertices];
+    if (positions == NULL) {
         __assert("", NULL, 0, NULL);
     }
 }
 
 void GdbVertexArray::free(void) {
-    if (unk4 != NULL) {
-        delete[] unk4;
-        unk4 = NULL;
+    if (positions != NULL) {
+        delete[] positions;
+        positions = NULL;
     }
 }
 
 void GdbVertexArray::getPosition(s32 index, Vec3f* out) {
-    out->x = unk4[index].x;
-    out->y = unk4[index].y;
-    out->z = unk4[index].z;
+    out->x = positions[index].x;
+    out->y = positions[index].y;
+    out->z = positions[index].z;
 }
 
 void GdbVertexArray::getTexCoord(s32, Vec3f* out) {
@@ -96,9 +96,9 @@ void GdbVertexArray::getColor(s32, u8* out) {
 }
 
 void GdbVertexArray::setPosition(s32 index, Vec3f* src) {
-    unk4[index].x = src->x;
-    unk4[index].y = src->y;
-    unk4[index].z = src->z;
+    positions[index].x = src->x;
+    positions[index].y = src->y;
+    positions[index].z = src->z;
 }
 
 void GdbVertexArray::setTexCoord(s32, Vec3f*) {

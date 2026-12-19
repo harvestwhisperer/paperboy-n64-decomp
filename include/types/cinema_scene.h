@@ -41,7 +41,7 @@ class CinemaScene : public MovieListener {
     /* 0x00C */ AudioDriver* sound;
     /* 0x010 */ GolMovieSet* movies;
     /* 0x014 */ SoundListener listener;
-    /* 0x064 */ ScreenFadePool* unk64;       // made for the token-0x60 elements
+    /* 0x064 */ ScreenFadePool* fadePool;       // made for the token-0x60 elements
     /* 0x068 */ u32 embCount;              // token 0x27
     /* 0x06C */ ParticleEffectSet* embs;
     /* 0x070 */ MaterialAnim* mafs;        // one per .emb set

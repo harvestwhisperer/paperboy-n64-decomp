@@ -9,11 +9,4 @@ struct ObjectDesc;
 class GameObject;
 class ScriptedObject;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
-
 #endif

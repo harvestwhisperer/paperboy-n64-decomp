@@ -7,7 +7,7 @@ class GolString {
   public:
     /* 0x0 */ u16* data;
     /* 0x4 */ u16 capacity;
-    /* 0x6 */ u16 unk6;
+    /* 0x6 */ u16 start;
     /* 0x8 */ u16 length;
 
     s32 countLines();
@@ -30,7 +30,7 @@ class GolString {
     GolString();
 
     u16 size(void) {
-        u16 result = length - unk6;
+        u16 result = length - start;
         return result;
     }
 };

@@ -11,10 +11,10 @@ class GameObject;
 struct CollisionGrid_Entry {
     /* 0x00 */ GameObject* obj;
     /* 0x04 */ Vec3f pos;
-    /* 0x10 */ Vec3f unk10;
-    /* 0x1C */ Vec3f unk1C;
-    /* 0x28 */ f32 unk28;
-    /* 0x2C */ Vec3f unk2C;
+    /* 0x10 */ Vec3f dir;
+    /* 0x1C */ Vec3f up;
+    /* 0x28 */ f32 speed;
+    /* 0x2C */ Vec3f velocity;
 
     CollisionGrid_Entry() {
         obj = (GameObject*)-1;

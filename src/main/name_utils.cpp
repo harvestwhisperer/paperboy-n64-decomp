@@ -2,7 +2,7 @@
 #include "PR/os.h"
 #include "src/main/name_utils.h"
 
-// Random numbers 0..1023, read in turn at D_8006B5E0.
+// Random numbers 0..1023, read in turn at gRandIndex.
 u16 gRandTable[0x400] = {
     598, 512, 817, 129, 407, 58, 977, 765, 594, 438, 918, 321, 12, 819, 595, 421,
     587, 631, 459, 435, 3, 1007, 197, 229, 849, 918, 94, 175, 363, 279, 931, 448,

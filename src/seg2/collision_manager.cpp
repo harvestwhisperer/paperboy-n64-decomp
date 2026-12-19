@@ -13,13 +13,13 @@ CollisionManager::~CollisionManager() {
 }
 
 void CollisionManager::init() {
-    unk0.onReset();
+    ground.init();
     table.reset();
 }
 
 void CollisionManager::shutdown() {
-    unk0.onFrame();
-    table.updateBands();
+    ground.shutdown();
+    table.shutdown();
 }
 
 void CollisionManager::update(s32 n) {

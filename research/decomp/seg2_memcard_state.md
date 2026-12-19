@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: "MEMCARD.LDB"/".LDF"; then screen "LIC0" (licence) when
   `gPakSaveMenu->isPal__11PakSaveMenu()`, "NC00" when no controller is connected, the front end (state 1)
-  when wasPakSwapped__11PakSaveMenu, state 6 unless isPakReady__11PakSaveMenu, else screen "MCB0".
+  when isPakDamaged__11PakSaveMenu, state 6 unless isPakReady__11PakSaveMenu, else screen "MCB0".
 - Versions: pal takes the licence screen when isPal__11PakSaveMenu returns 0 (us: non-zero).
 - Types: `include/types/mem_card_state.h`.
 

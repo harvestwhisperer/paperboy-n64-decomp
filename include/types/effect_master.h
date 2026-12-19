@@ -8,7 +8,7 @@ class GameObject;
 class EffectResources;
 struct EffectDatabase;
 
-// effect_master: the effect master, the one instance D_80129570. Loads Master.EDB (directory "OBF")
+// effect_master: the effect master, the one instance gEffectMaster. Loads Master.EDB (directory "OBF")
 // into its record database (`records`), keeps the six resource lists (`lists`), makes an effect
 // from a record by name (create) and destroys it (destroy).
 class EffectMaster {

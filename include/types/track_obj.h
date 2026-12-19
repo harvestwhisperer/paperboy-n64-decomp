@@ -22,6 +22,9 @@ class GolAnimationTable;
 class GolBspModelEntity;
 class GolSkeletonBase;
 class GameObject;
+struct BbbRecord;
+class ParticleSystem;
+struct Trail;
 
 // The resource names of the two parts of one variant of an object.
 struct ObjectDesc_Names {
@@ -42,25 +45,25 @@ struct ObjectDesc {
     /* 0x10 */ char soundBank[8];
     /* 0x18 */ s32* unk18;
     /* 0x1C */ u8 unk1C;     // count of unk18
-    /* 0x20 */ s32 unk20;
+    /* 0x20 */ s32 ownModel;
     /* 0x24 */ u8 unk24;
     /* 0x28 */ s32 marked;   // set by mark
     /* 0x2C */ ObjectDesc_Names names[3];
-    /* 0x5C */ s32 kind;
+    /* 0x5C */ s32 kind;    // OBJKIND_*
     /* 0x60 */ s32 unk60;
-    /* 0x64 */ s32 objectClass;
+    /* 0x64 */ s32 objectClass; // OBJCLASS_*
     /* 0x68 */ s32 unk68;
     /* 0x6C */ s32 unk6C;
-    /* 0x70 */ s32 unk70;
-    /* 0x74 */ s32 unk74;
-    /* 0x78 */ s32 unk78;
+    /* 0x70 */ s32 mass;
+    /* 0x74 */ s32 bumpSpeed;
+    /* 0x78 */ s32 slamSpeed;
     /* 0x7C */ u8 unk7C;
     /* 0x7D */ u8 unk7D;
-    /* 0x80 */ s32 unk80;
+    /* 0x80 */ s32 movable;
     /* 0x84 */ s32 passThrough;
-    /* 0x88 */ s32 unk88;
-    /* 0x8C */ s32 unk8C;
-    /* 0x90 */ s32 unk90;
+    /* 0x88 */ s32 alwaysActive;
+    /* 0x8C */ s32 facePath;
+    /* 0x90 */ s32 isTrack;
     /* 0x94 */ u8 spawnCount;
     /* 0x95 */ u8 count;     // objects in the list
     /* 0x96 */ u8 made;      // objects ever added
@@ -87,8 +90,8 @@ struct ObjectDesc {
     void setSoundBank(const char* s);
     void setScript(const char* s);
     void setName(const char* name);
-    void func_800F4A8C() asm("func_800F4A8C");
-    void func_800F4AC4() asm("func_800F4AC4");
+    void release();
+    void init();
 };
 SIZE_ASSERT(ObjectDesc, 0xBC);
 
@@ -96,9 +99,12 @@ SIZE_ASSERT(ObjectDesc, 0xBC);
 #define TRACKOBJ_KIND 0x1FF0000
 #define TRACKOBJ_ANIMATED 0x10000     // animEntity, an animated model
 #define TRACKOBJ_MODEL 0x20000        // entity, a model
-#define TRACKOBJ_UNK24 0x40000        // unk24
+#define TRACKOBJ_BSP 0x40000          // bspEntity, a model sorted by a BSP tree
+#define TRACKOBJ_BILLBOARD 0x80000    // billboard
 #define TRACKOBJ_SKELETON 0x100000    // skeleton without an animated model
 #define TRACKOBJ_BOUNDED 0x400000     // bounded, a bounding-volume entity
+#define TRACKOBJ_PARTICLES 0x800000   // particles
+#define TRACKOBJ_TRAIL 0x1000000      // trail
 #define TRACKOBJ_ANIM_CHANGED 0x10000000
 #define TRACKOBJ_RADIUS_STALE 0x20000000
 
@@ -116,14 +122,17 @@ class TrackObj {
     /* 0x18 */ GolAnimatedEntity* animEntity;
     /* 0x1C */ GolSkeletonBase* skeleton;    // SDB
     /* 0x20 */ GolAnimationTable* anims;            // ADB
-    /* 0x24 */ GolBspModelEntity* unk24;
+    /* 0x24 */ GolBspModelEntity* bspEntity;
     /* 0x28 */ GolBoundingVolume* boundingVolume; // BVB
     /* 0x2C */ GolBoundedEntity* bounded;
-    /* 0x30 */ BspTree* unk30;            // BDB
+    /* 0x30 */ BspTree* bspTree;            // BDB
     /* 0x34 */ GolBillboard* billboard;
     /* 0x38 */ GolWorldEntity* world;          // the entity of the kind in flags
-    /* 0x3C */ void* unk3C;
-    /* 0x40 */ void* bbb;                      // the BBB file's data (Bbb_Read)
+    /* 0x3C */ union {
+        ParticleSystem* particles;
+        Trail* trail;
+    };
+    /* 0x40 */ BbbRecord* bbb;                 // the BBB file's boxes, one per skeleton node (Bbb_Read)
     /* 0x44 */ f32 radius;
 
     TrackObj();
@@ -144,11 +153,11 @@ class TrackObj {
     s32 getKind();
     void setBounded(GolBoundedEntity* e);
     void setBoundingVolume(GolBoundingVolume* v);
-    void setTrail(void* p);
-    void setParticles(void* p);
+    void setTrail(Trail* t);
+    void setParticles(ParticleSystem* p);
     void setBillboard(GolBillboard* b);
-    void setBdb(BspTree* p);
-    void setCulledEntity(GolBspModelEntity* e);
+    void setBspTree(BspTree* p);
+    void setBspEntity(GolBspModelEntity* e);
     void setAnims(GolAnimationTable* a);
     void setSkeleton(GolSkeletonBase* s);
     void setAnimEntity(GolAnimatedEntity* e);

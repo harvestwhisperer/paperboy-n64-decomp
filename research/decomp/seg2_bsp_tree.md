@@ -40,7 +40,7 @@
   level changes the weight of the references and with it the float registers of the plane tests.
 - The pass-8 drafts had the logic right (comparisons, loop starts, which side is marked when). `cullSphere` marks both sides of a split the
   sphere does not cross, so the other side is never visited.
-- `FrustumNearData::header` (`gol_camera_base.h`) is the eye's position: `cullFrustum` tests it and the four corners after it as one
+- `FrustumFarData::header` (`gol_camera_base.h`) is the eye's position: `cullFrustum` tests it and the four corners after it as one
   `Vec3f` array, in the order 1, 4, 2, 3.
 
 ## Functions (ROM order)

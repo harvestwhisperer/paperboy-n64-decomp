@@ -4,9 +4,9 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// ui_scroll_list: a scrolling list of captions (vtable D_8012AF28, constructor func_8013AC24, made by
+// ui_scroll_list: a scrolling list of captions (made by
 // UiManager::makeCaptionList): its items are the element chain under links[UI_LINK_CHILD],
-// `rows` of them shown at a time, `spacing` apart; up/down (vfunc67/vfunc69) move the
+// `rows` of them shown at a time, `spacing` apart; up/down move the
 // selection and scroll, and the "SCUA"/"SCDA" arrows show whether there is more above or
 // below. Its properties block is type 3 (spacing at 0x54, rows at 0x58).
 class UiScrollList : public UiElement {
@@ -34,10 +34,10 @@ class UiScrollList : public UiElement {
     void releaseUp();
     s32 pressDown(); // down
     void releaseDown();
-    void vfunc71() asm("func_8013ADD0");
-    void vfunc72() asm("func_8013ADC8");
-    void vfunc73() asm("func_8013ADC0");
-    void vfunc74() asm("func_8013ADB8");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void updateScrollArrows();
     void scrollItems(s8 dir);

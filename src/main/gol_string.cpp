@@ -11,7 +11,7 @@ static inline s32 wideLength(const u16* str) {
 }
 
 static inline u16* wideAt(GolString* str, s32 index) {
-    return str->data + str->unk6 + index;
+    return str->data + str->start + index;
 }
 
 s32 WStr_Length(u16* s) {
@@ -64,14 +64,14 @@ void WStr_ToAscii(u16* a, u8* b) {
 GolString::GolString() {
     this->data = NULL;
     this->length = 0;
-    this->unk6 = 0;
+    this->start = 0;
     this->capacity = 0;
 }
 
 GolString::~GolString() {
     this->data = NULL;
     this->length = 0;
-    this->unk6 = 0;
+    this->start = 0;
     this->capacity = 0;
 }
 
@@ -82,7 +82,7 @@ u16* GolString::charAt(s32 index) {
 s32 GolString::attachBuffer(u16* d, u16 cap) {
     this->data = NULL;
     this->length = 0;
-    this->unk6 = 0;
+    this->start = 0;
     this->capacity = 0;
     this->data = d;
     this->selectAll();
@@ -90,7 +90,7 @@ s32 GolString::attachBuffer(u16* d, u16 cap) {
         if (size() >= cap) {
             this->data = NULL;
             this->length = 0;
-            this->unk6 = 0;
+            this->start = 0;
             this->capacity = 0;
             return 0;
         }
@@ -105,7 +105,7 @@ s32 GolString::attachBuffer(u16* d, u16 cap) {
 s32 GolString::attach(GolString* src) {
     this->data = NULL;
     this->length = 0;
-    this->unk6 = 0;
+    this->start = 0;
     this->capacity = 0;
     this->data = src->data;
     this->capacity = src->capacity;
@@ -115,7 +115,7 @@ s32 GolString::attach(GolString* src) {
 
 void GolString::selectAll() {
     this->length = 0;
-    this->unk6 = 0;
+    this->start = 0;
     while (this->data[this->length] != 0) {
         this->length++;
     }
@@ -123,7 +123,7 @@ void GolString::selectAll() {
 
 void GolString::firstLine() {
     this->length = 0;
-    this->unk6 = 0;
+    this->start = 0;
     while (this->data[this->length] != 0 && this->data[this->length] != 0xA) {
         this->length++;
     }
@@ -134,7 +134,7 @@ void GolString::nextLine() {
         return;
     }
     this->length++;
-    this->unk6 = this->length;
+    this->start = this->length;
     while (this->data[this->length] != 0 && this->data[this->length] != 0xA) {
         this->length++;
     }
@@ -145,7 +145,7 @@ s32 GolString::appendString(GolString* src) {
     if (newSize >= this->capacity) {
         return 0;
     }
-    memcpy(&this->data[this->length], &src->data[src->unk6], src->size() * 2);
+    memcpy(&this->data[this->length], &src->data[src->start], src->size() * 2);
     this->length = newSize;
     this->data[this->length] = 0;
     return 1;
@@ -194,7 +194,7 @@ s32 GolString::copyFromString(GolString* src) {
         return 0;
     }
     memcpy(this->data, src->data, srcLen * 2);
-    this->unk6 = src->unk6;
+    this->start = src->start;
     this->length = src->length;
     return 1;
 }

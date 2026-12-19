@@ -37,64 +37,64 @@ void N64TiledSurface::reset() {
     this->TiledSurface::reset();
 }
 
-// Allocates the tile widths, one per row.
+// Allocates the tile widths, one per column.
 void N64TiledSurface::allocTileWidths() {
     Heap_PushId(gTiledSurfaceHeapId);
-    this->tileWidths = new s32[this->rowCount];
+    this->tileWidths = new s32[this->colCount];
     Heap_PopId();
     if (this->tileWidths == NULL) {
         __assert("", NULL, 0, NULL);
     }
 }
 
-// Allocates the tile heights, one per column.
+// Allocates the tile heights, one per row.
 void N64TiledSurface::allocTileHeights() {
     Heap_PushId(gTiledSurfaceHeapId);
-    this->tileHeights = new s32[this->colCount];
+    this->tileHeights = new s32[this->rowCount];
     Heap_PopId();
     if (this->tileHeights == NULL) {
         __assert("", NULL, 0, NULL);
     }
 }
 
-// Allocates the tiles, one per row and column.
+// Allocates the tiles, column by column.
 void N64TiledSurface::allocTiles() {
     Heap_PushId(gTiledSurfaceHeapId);
-    this->tiles = new N64Texture[this->rowCount * this->colCount];
+    this->tiles = new N64Texture[this->colCount * this->rowCount];
     Heap_PopId();
     if (this->tiles == NULL) {
         __assert("", NULL, 0, NULL);
     }
 }
 
-// The size of tile (row, col).
-static inline void tileDims(TiledSurface* ts, u32 row, u32 col, s32* w, s32* h) {
-    *w = ts->tileWidths[row];
-    *h = ts->tileHeights[col];
+// The size of tile (col, row).
+static inline void tileDims(TiledSurface* ts, u32 col, u32 row, s32* w, s32* h) {
+    *w = ts->tileWidths[col];
+    *h = ts->tileHeights[row];
 }
 
-// Sets up tile (row, col) in the device's format, at its size.
-void N64TiledSurface::setupTile(u32 row, u32 col, GolSurfaceFormat* format) {
+// Sets up tile (col, row) in the device's format, at its size.
+void N64TiledSurface::setupTile(u32 col, u32 row, GolSurfaceFormat* format) {
     s32 w;
     s32 h;
 
-    tileDims(this, row, col, &w, &h);
-    this->tiles[row * this->colCount + col].create(this->device, format, w, h);
+    tileDims(this, col, row, &w, &h);
+    this->tiles[col * this->rowCount + row].create(this->device, format, w, h);
 }
 
 // Draws the whole image (N64TiledSurface_DrawRegion with the image's own rectangle as the source).
 void N64TiledSurface_Draw(void* src, N64RenderContext* ctx, N64DisplayList* dl, f32 a3, GolRect* a4, GolRect* a5) {
     GolRect whole;
 
-    whole.unk0 = 0;
-    whole.unk4 = 0;
-    whole.unk8 = ((TiledSurface*)src)->totalWidth;
-    whole.unkC = ((TiledSurface*)src)->totalHeight;
+    whole.left = 0;
+    whole.top = 0;
+    whole.right = ((TiledSurface*)src)->totalWidth;
+    whole.bottom = ((TiledSurface*)src)->totalHeight;
     N64TiledSurface_DrawRegion(src, ctx, dl, a3, a4, &whole, a5);
 }
 
-GolTexture* N64TiledSurface::getTile(u32 row, u32 col) {
-    return &this->tiles[row * this->colCount + col];
+GolTexture* N64TiledSurface::getTile(u32 col, u32 row) {
+    return &this->tiles[col * this->rowCount + row];
 }
 
 // Sets the heap the tiles and size arrays are allocated from.
@@ -103,19 +103,19 @@ void N64TiledSurface_SetHeapId(s32 heapId) {
 }
 
 static inline u32 surfaceWidth(GolSurface* surface) {
-    return surface->unk26;
+    return surface->width;
 }
 
 static inline u32 surfaceHeight(GolSurface* surface) {
-    return surface->unk28;
+    return surface->height;
 }
 
 // Draws the source rectangle `area` (texels) of the tiled image `src` into the screen rectangle
 // `dst`, clipped to `clip` (else the render target), as one texture rectangle per tile in view:
 // the render state as N64Font::beginDraw has it (no perspective, point filtering, flat shading;
-// the colour unk46 modulates the texture unless flag 0x10 draws it as is; the alpha test with
+// `color` modulates the texture unless flag 0x10 draws it as is; the alpha test with
 // texFlags 0x20), the first tile's palette, then each tile's texture load and texrect scaled
-// by the screen/texel ratio. Only while the surface is shown (flags & 8).
+// by the screen/texel ratio. Only while the surface is textured (flag 8).
 void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList* dl, f32 a3, GolRect* dst, GolRect* area, GolRect* clip) {
     TiledSurface* ts = (TiledSurface*)src;
     f32 view[4];  // x0, y0, x1, y1 of the clip rectangle
@@ -142,39 +142,39 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
     view[2] = width;
     view[3] = height;
     if (clip != NULL) {
-        if (clip->unk0 > 0) {
-            view[0] = clip->unk0;
+        if (clip->left > 0) {
+            view[0] = clip->left;
         }
-        if (clip->unk4 > 0) {
-            view[1] = clip->unk4;
+        if (clip->top > 0) {
+            view[1] = clip->top;
         }
-        if (clip->unk8 < width) {
-            view[2] = clip->unk8;
+        if (clip->right < width) {
+            view[2] = clip->right;
         }
-        if (clip->unkC < height) {
-            view[3] = clip->unkC;
+        if (clip->bottom < height) {
+            view[3] = clip->bottom;
         }
         if (view[2] <= view[0] || view[3] <= view[1]) {
             return;
         }
     }
-    if (dst->unk8 <= dst->unk0 || dst->unkC <= dst->unk4) {
+    if (dst->right <= dst->left || dst->bottom <= dst->top) {
         return;
     }
-    to[0] = dst->unk0;
-    to[1] = dst->unk4;
-    to[2] = dst->unk8;
-    to[3] = dst->unkC;
+    to[0] = dst->left;
+    to[1] = dst->top;
+    to[2] = dst->right;
+    to[3] = dst->bottom;
     if (view[2] < to[0] || view[3] < to[1] || to[2] <= view[0] || to[3] <= view[1]) {
         return;
     }
-    if (area->unk8 <= area->unk0 || area->unkC <= area->unk4) {
+    if (area->right <= area->left || area->bottom <= area->top) {
         return;
     }
-    from[0] = area->unk0;
-    from[1] = area->unk4;
-    from[2] = area->unk8;
-    from[3] = area->unkC;
+    from[0] = area->left;
+    from[1] = area->top;
+    from[2] = area->right;
+    from[3] = area->bottom;
     scaleX = (to[2] - to[0]) / (from[2] - from[0]);
     scaleY = (to[3] - to[1]) / (from[3] - from[1]);
     f32 stepX = 1.0f / scaleX;
@@ -201,12 +201,12 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
         from[3] += dy * stepY;
         to[3] = view[3];
     }
-    if (!dl->reserve(&gfx, ts->rowCount * ts->colCount * 19 + 40)) {
+    if (!dl->reserve(&gfx, ts->colCount * ts->rowCount * 19 + 40)) {
         return;
     }
     start = gfx;
     GolTexture* first = ts->getTile(0, 0);
-    u32 state = ctx->unk130;
+    u32 state = ctx->stateFlags;
     gDPPipeSync(gfx++);
     gDPSetTexturePersp(gfx++, G_TP_NONE);
     if (!(state & 0x800)) {
@@ -250,7 +250,7 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
         gDPSetBlendColor(gfx++, 0, 0, 0, 0);
         state |= 0x2240;
         state &= ~0x1180;
-        ctx->unk140 = 0;
+        ctx->alphaRef = 0;
     } else {
         if (state & 0x40) {
             gDPSetAlphaCompare(gfx++, G_AC_NONE);
@@ -273,7 +273,7 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
         gSPTexture(gfx++, 1, 1, 0, G_TX_RENDERTILE, G_ON);
         state |= 8;
     }
-    ctx->unk130 = state;
+    ctx->stateFlags = state;
     if (first->hdr.paletteMask != 0) {
         gDPSetTextureLUT(gfx++, G_TT_RGBA16);
         N64Palette* palette = (N64Palette*)first->getPalette();
@@ -286,10 +286,10 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
         gDPSetTextureLUT(gfx++, G_TT_NONE);
     }
     f32 tileX = 0.0f;
-    for (u32 row = 0; row < ts->rowCount; row++) {
+    for (u32 col = 0; col < ts->colCount; col++) {
         f32 tileY = 0.0f;
-        for (u32 col = 0; col < ts->colCount; col++) {
-            tileDims(ts, row, col, &w, &h);
+        for (u32 row = 0; row < ts->rowCount; row++) {
+            tileDims(ts, col, row, &w, &h);
             tileX1 = tileX + w;
             f32 tileY1 = tileY + h;
             if (tileX < from[2] && from[0] < tileX1 && tileY < from[3] && from[1] < tileY1) {
@@ -319,7 +319,7 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
                 s32 right = (s32)((to[0] + dx * scaleX) * 4.0f);
                 dy = part[3] - from[1];
                 s32 bottom = (s32)((to[1] + dy * scaleY) * 4.0f);
-                ctx->emitTextureLoad(&gfx, ts->getTile(row, col));
+                ctx->emitTextureLoad(&gfx, ts->getTile(col, row));
                 gSPTextureRectangle(gfx++, left, top, right, bottom, G_TX_RENDERTILE, texS, texT, dsdx, dtdy);
             }
             tileY = tileY1;
@@ -329,5 +329,5 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
     gDPPipeSync(gfx++);
     gDPSetTexturePersp(gfx++, G_TP_PERSP);
     dl->commit(gfx - start);
-    ctx->unk14C = NULL;
+    ctx->currentTexture = NULL;
 }

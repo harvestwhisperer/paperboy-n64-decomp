@@ -18,9 +18,9 @@ struct N64VertexArray_Vertex {
 };
 
 struct N64VertexArray : public GdbVertexArray {
-    /* 0x0C */ N64VertexArray_Vertex* unkC;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ u8* unk14;
+    /* 0x0C */ N64VertexArray_Vertex* vertices;
+    /* 0x10 */ s32 colorsAdjusted;
+    /* 0x14 */ u8* savedColors;
 
     N64VertexArray();
     ~N64VertexArray();

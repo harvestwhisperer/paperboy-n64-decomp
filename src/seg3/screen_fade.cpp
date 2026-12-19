@@ -89,8 +89,8 @@ void ScreenFade::draw(GolRenderDevice* dev) {
         } else {
             vp.top = 0;
             vp.left = 0;
-            vp.bottom = dev->getSurface()->unk28;
-            vp.right = dev->getSurface()->unk26;
+            vp.bottom = dev->getSurface()->height;
+            vp.right = dev->getSurface()->width;
         }
         t = (f32)(s32)remaining / (f32)(s32)duration;
         if (!(flags & 2)) {

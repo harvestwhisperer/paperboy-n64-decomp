@@ -17,10 +17,10 @@ class PaperState : public GameState {
   public:
     /* 0x10 */ UiManager* ui;
     /* 0x14 */ UiLevelDb* ldb;
-    /* 0x18 */ UiCommandRegistry* unk18;
-    /* 0x1C */ TextRenderer* unk1C;
+    /* 0x18 */ UiCommandRegistry* commands;
+    /* 0x1C */ TextRenderer* text;
     /* 0x20 */ ObjectNameTable* names;
-    /* 0x24 */ WorldLevelDb* unk24;
+    /* 0x24 */ WorldLevelDb* sceneDb;
 
     PaperState();
     virtual ~PaperState();

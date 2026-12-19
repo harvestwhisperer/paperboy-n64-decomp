@@ -8,6 +8,6 @@ no | turnTo__15BillboardObjectP5Vec3fT1 | 800F5474 | 0x44 | - | - | tbl:_vt.15Bi
 no | getOrientation__15BillboardObjectP5Vec3fT1 | 800F54B8 | 0x38 | - | - | tbl:_vt.15BillboardObject | - | - | 0 | - | - | -
 ro-no ro:shared _vt.15BillboardObject da:- | _._15BillboardObject | 800F54F0 | 0x24 | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 1 | - | - | -
 no | __15BillboardObject | 800F5514 | 0x54 | - | - | - | - | scripted_object | 2 | - | - | -
-no | release__15BillboardObject | 800F5568 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element tu_C2E50 pulsing_object tu_CA5E0 tu_CA700
-no | advance__15BillboardObjectl | 800F5584 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 8: ui_element tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-ro-no ro:shared _vt.15BillboardObject da:- | reset__15BillboardObject | 800F55A0 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 6: tu_C2E50 tu_CA700 tu_CA7B0 collectable tu_D01A0 tu_D03F0
+no | release__15BillboardObject | 800F5568 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element tu_C2E50 pulsing_object house_object bright_object
+no | advance__15BillboardObjectl | 800F5584 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 8: ui_element tu_C2E50 house_object bright_object tu_CA7B0 vehicle_object
+ro-no ro:shared _vt.15BillboardObject da:- | reset__15BillboardObject | 800F55A0 | 0x1C | - | - | tbl:_vt.15BillboardObject | - | scripted_object | 0 | - | - | 6: tu_C2E50 bright_object tu_CA7B0 collectable vehicle_object character_object

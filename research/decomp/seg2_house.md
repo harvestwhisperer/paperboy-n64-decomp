@@ -35,15 +35,15 @@ All 32 match.
 | `Route_HouseIndex` | route index of a house (free function) |
 | `hasKey__5HousePCcl` | house has key |
 | `isShownToday__5Housel`, `isShownOnDay__5Housel` | shown-today tests |
-| `isHouseObject__5HouseP14ScriptedObject`..`func_800F6974` | first object, name, subscriber, messages 0x4C/0x4D/0x49 (damaged, player vfunc43 0x29), player sound 0xF0, rank, variables, materials, empty, remove, keys, release, join |
+| `isHouseObject__5HouseP14ScriptedObject`..`init__5House` | first object, name, subscriber, messages 0x4C/0x4D/0x49 (damaged, player vfunc43 0x29), player sound 0xF0, rank, variables, materials, empty, remove, keys, release, join |
 | `_._5House`, `__5House` | destructor, constructor |
 
 ## Reported to the coordinator
 - The player (`Player`, R3) is a `ScriptedObject` (cast here for `handleEvent__14ScriptedObjectl`) and has
-  an object at 0x520 that `func_80107500` (newspaper, declared in a new `newspaper.h`) shows
+  an object at 0x520 that `showAward__12TrickCounterPCcll` (newspaper, declared in a new `newspaper.h`) shows
   scores with.
 - `GameObject::unkCC` (R1) is a `u16` (the days an object is shown).
-- New declarations: `gPerfectTimeBonus`/`gDeliveryTimeBonus` (game_settings.h), `flashHighlight__8RoundHud` (ui_manager.h),
+- New declarations: `gPerfectTimeBonus`/`gDeliveryTimeBonus` (game_settings.h), `flashCount__8RoundHud` (ui_manager.h),
   `Unk_800B49A4::addSeconds__10RoundClockl(sound, level)`.
 - Pass 14: the file should be `src/seg2/house`; `findObject__12ObjectDescDbPCcl` takes an `s32`
   (`findObject__12ObjectDescDbPCcl`; it has an asm label until then).

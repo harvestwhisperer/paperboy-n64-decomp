@@ -66,7 +66,7 @@ static inline LevelTable* levelTable() {
 
 // Writes `str` on `e` in colour 5, one word per line.
 static inline void drawCaption(TextRenderer* text, UiElement* e, const char* str) {
-    text->unk14 = 5;
+    text->color = 5;
     text->scale = 1.8f;
     e->drawTextLines(str, 1.6f);
 }
@@ -97,15 +97,15 @@ void UiLevelIntro::reset() {
     gLevelIntroStartRequest = 0;
     RouteMap* map = gRouteMap;
     focused = 0;
-    unk1A0 = 0.0f;
-    unk1A4.unk0 = 0;
-    unk1A4.unk4 = 0;
-    unk1AC.unk0 = 0;
-    unk1AC.unk4 = 0;
-    unk1AC.unk8 = 0;
+    this->mapAngle = 0.0f;
+    mapOffset.x = 0;
+    mapOffset.y = 0;
+    this->miniMapOffset.x = 0;
+    this->miniMapOffset.y = 0;
+    this->miniMapOffset.z = 0;
     started = 0;
-    map->unk58 = 1;
-    map->unk54 = 0;
+    map->playerIconOn = 1;
+    map->blinkPlayerIcon = 0;
 }
 
 void UiLevelIntro::release() {
@@ -124,14 +124,14 @@ UiLevelIntro::~UiLevelIntro() {
 void UiLevelIntro::focusIn() {
     RouteMap* map = gRouteMap;
     focused = 1;
-    unk1B8 = *(GameSubContext_Sub*)getSub()->pad198;
-    unk194 = getSub()->unk18C;
-    unk1A4 = *(UiLevelIntro_Pair*)&map->pad647[1];
-    unk1A0 = *(f32*)&getSub()->unk188;
-    unk1AC = getSub()->unk1A4;
+    this->mapScreenEye = getSub()->mapScreenEye;
+    this->mapEye = getSub()->mapEye;
+    mapOffset = map->mapOffset;
+    this->mapAngle = getSub()->mapAngle;
+    this->miniMapOffset = getSub()->miniMapOffset;
     UiCommandRegistry* events = gUiCommandRegistry;
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
-    map->unk44 = 1;
+    map->blinkSubscribers = 1;
     map->countShownHouses();
 }
 
@@ -146,8 +146,8 @@ void UiLevelIntro::select() {
     UiCommandRegistry* events = gUiCommandRegistry;
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
     RouteMap* map = gRouteMap;
-    map->unk44 = 0;
-    map->unk54 = 0;
+    map->blinkSubscribers = 0;
+    map->blinkPlayerIcon = 0;
     gLevelIntroStartRequest = 1;
 }
 
@@ -159,16 +159,16 @@ s32 UiLevelIntro::pressDown() {
     return 1;
 }
 
-void UiLevelIntro::vfunc74() {
+void UiLevelIntro::pressCRight() {
 }
 
-void UiLevelIntro::vfunc71() {
+void UiLevelIntro::pressCLeft() {
 }
 
-void UiLevelIntro::vfunc72() {
+void UiLevelIntro::pressCUp() {
 }
 
-void UiLevelIntro::vfunc73() {
+void UiLevelIntro::pressCDown() {
 }
 
 s32 UiLevelIntro::pressRight() {
@@ -193,19 +193,19 @@ s32 UiLevelIntro::render() {
     gObjectNameTable->find("BY")->obj->obj->animEntity->speed = 0.0f;
     LevelInfo* level = table->levels[gGameSubContext->levelIndex];
     if (level->kind == 0) {
-        GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+        GolRenderDevice* dev = gGameContextPtr->app->renderDevice;
         dev->disableZBuffer(0);
         map->drawScreen();
         dev->enableZBuffer();
     }
     TextRenderer* text = gTextRenderer;
-    text->unk14 = 1;
+    text->color = 1;
     text->scale = 1.7f;
     text->drawFormatted("%VABT:GO", this, 10.0f, -9.0f, 1.0f, 0);
     text->scale = 1.2f;
     UiElement* caption = (UiElement*)gObjectNameTable->find("NEOV");
     char name[8];
-    Name8_Copy(name, gGameSubContext->unk17C);
+    Name8_Copy(name, gGameSubContext->levelName);
     level = table->find(name);
     drawCaption(text, caption, level->title);
     drawGoalAndTargets();
@@ -229,7 +229,7 @@ void UiLevelIntro::drawHousesToHit(LevelInfo* level) {
         if (hit != map->count) {
             char buf[0x68];
             sprintf(buf, "%d", hit);
-            text->unk14 = 5;
+            text->color = 5;
             text->scale = 2.0f;
             text->drawShadowed("HIT", this, -9.0f, -6.0f, 1.5f);
             text->drawShadowed(buf, this, -10.0f, -8.5f, 1.5f);
@@ -244,7 +244,7 @@ void UiLevelIntro::drawHousesToHit(LevelInfo* level) {
             box->render();
             box->disappear();
         } else {
-            t2->unk14 = 5;
+            t2->color = 5;
             t2->scale = 2.0f;
             t2->drawShadowed("LEVEL", this, 1.0f, 3.0f, 1.5f);
             t2->drawShadowed("COMPLETE!", this, 1.0f, 1.0f, 1.5f);
@@ -264,7 +264,7 @@ void UiLevelIntro::drawGoalAndTargets() {
     char buf[0x28];
     char unit[0x18];
     text->scale = 1.5f;
-    text->unk14 = 1;
+    text->color = 1;
     text->drawFormatted(gLevelGoalTexts[index], this, 0.0f, 3.0f, 1.8f, 1);
     switch (index) {
         case 2:
@@ -308,35 +308,35 @@ void UiLevelIntro::drawGoalAndTargets() {
             break;
     }
     if (strlen(unit) != 0) {
-        text->unk14 = 5;
+        text->color = 5;
         sprintf(buf, "GOLD:");
-        text->unkC = 2;
+        text->align = 2;
         text->draw(buf, this, -3.0f, -3.75f, 1.5f);
         sprintf(buf, "%d", level->grade1);
-        text->unkC = 2;
+        text->align = 2;
         text->draw(buf, this, 2.0f, -3.75f, 1.5f);
         sprintf(buf, "%s", unit);
-        text->unkC = 0;
+        text->align = 0;
         text->draw(buf, this, 3.0f, -3.75f, 1.5f);
-        text->unk14 = 1;
+        text->color = 1;
         sprintf(buf, "SILVER:");
-        text->unkC = 2;
+        text->align = 2;
         text->draw(buf, this, -3.0f, -5.25f, 1.5f);
         sprintf(buf, "%d", level->grade2);
-        text->unkC = 2;
+        text->align = 2;
         text->draw(buf, this, 2.0f, -5.25f, 1.5f);
         sprintf(buf, "%s", unit);
-        text->unkC = 0;
+        text->align = 0;
         text->draw(buf, this, 3.0f, -5.25f, 1.5f);
-        text->unk14 = 6;
+        text->color = 6;
         sprintf(buf, "BRONZE:");
-        text->unkC = 2;
+        text->align = 2;
         text->draw(buf, this, -3.0f, -6.75f, 1.5f);
         sprintf(buf, "%d", level->grade3);
-        text->unkC = 2;
+        text->align = 2;
         text->draw(buf, this, 2.0f, -6.75f, 1.5f);
         sprintf(buf, "%s", unit);
-        text->unkC = 0;
+        text->align = 0;
         text->draw(buf, this, 3.0f, -6.75f, 1.5f);
     }
 }

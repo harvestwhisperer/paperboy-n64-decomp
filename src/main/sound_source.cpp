@@ -132,11 +132,11 @@ void SoundSource::setPriority(s32) {
 }
 
 void SoundSource::setVolume(f32 volume) {
-    this->volume = volume * this->getBank()->getDriver()->unkC;
+    this->volume = volume * this->getBank()->getDriver()->soundVolume;
 }
 
 f32 SoundSource::getVolume() {
-    f32 master = this->getBank()->getDriver()->unkC;
+    f32 master = this->getBank()->getDriver()->soundVolume;
     return this->volume / master;
 }
 
@@ -232,7 +232,7 @@ void SoundSource::computeForListener(SoundListener* listener) {
             this->outPan = 0.0f;
             this->outPitch = this->pitch;
         } else {
-            axis = listener->unk30;
+            axis = listener->left;
             side = dot(&axis, &rel);
             if (side > 0.0f) {
                 pan = side * -0.7f * (side / dist2);

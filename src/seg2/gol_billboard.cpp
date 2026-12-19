@@ -6,15 +6,15 @@
 #include "ultra_gu.h"
 
 s32 GolBillboard::hasImage() {
-    return unk54 & 1;
+    return this->flags & 1;
 }
 
-s32 GolBillboard::hasFacing() {
-    return unk54 & 2;
+s32 GolBillboard::hasAxis() {
+    return this->flags & 2;
 }
 
 s32 GolBillboard::isAnimated() {
-    return unk54 & 4;
+    return this->flags & 4;
 }
 
 void GolBillboard::setMaterial(GolMaterial* val) {
@@ -22,11 +22,11 @@ void GolBillboard::setMaterial(GolMaterial* val) {
 }
 
 f32 GolBillboard::getWidth() {
-    return unk48;
+    return imageWidth;
 }
 
 f32 GolBillboard::getHeight() {
-    return unk4C;
+    return imageHeight;
 }
 
 void GolBillboard::getOrigin(Vec3f* out) {
@@ -34,83 +34,83 @@ void GolBillboard::getOrigin(Vec3f* out) {
 }
 
 void GolBillboard::setWidth(f32 val) {
-    unk48 = val;
+    imageWidth = val;
 }
 
 void GolBillboard::setHeight(f32 val) {
-    unk4C = val;
+    imageHeight = val;
 }
 
 void GolBillboard::setPosition(Vec3f* v) {
     placeAt(v);
 }
 
-void GolBillboard::setFacing(Vec3f* v) {
-    unk54 |= 2;
-    unk3C = *v;
+void GolBillboard::setAxis(Vec3f* v) {
+    this->flags |= 2;
+    axis = *v;
 }
 
-void GolBillboard::clearFacing() {
-    unk54 &= ~2;
+void GolBillboard::clearAxis() {
+    this->flags &= ~2;
 }
 
-f32 GolBillboard::getViewDistance() {
-    return unk50;
+f32 GolBillboard::getMaxDistSq() {
+    return maxDistSq;
 }
 
-void GolBillboard::setViewDistance(f32 val) {
-    unk50 = val;
+void GolBillboard::setMaxDistSq(f32 val) {
+    maxDistSq = val;
 }
 
-void* GolBillboard::getFrames() {
+GolModelMaterialTable* GolBillboard::getFrames() {
     return frames;
 }
 
 GolBillboard::GolBillboard() {
     material = NULL;
     frames = NULL;
-    unk3C.x = 0;
-    unk3C.y = 0;
-    unk54 = 0;
-    unk56 = 0;
-    unk48 = 0;
-    unk4C = 0;
-    unk3C.z = 1.0f;
-    unk50 = 9.999999934e+36f;
+    axis.x = 0;
+    axis.y = 0;
+    this->flags = 0;
+    frameIndex = 0;
+    imageWidth = 0;
+    imageHeight = 0;
+    axis.z = 1.0f;
+    maxDistSq = 9.999999934e+36f;
 }
 
 void GolBillboard::setImage(GolMaterial* obj, f32 width, f32 height, f32 radius) {
     f32 hw = width * 0.5f;
     f32 hh = height * 0.5f;
     material = obj;
-    unk54 = 1;
-    unk48 = width;
-    unk4C = height;
-    unk50 = radius;
+    this->flags = 1;
+    imageWidth = width;
+    imageHeight = height;
+    maxDistSq = radius;
     setRadius(sqrtf(hw * hw + hh * hh));
 }
 
 void GolBillboard::setAnimatedImage(GolModelMaterialTable* data, s32 index, f32 width, f32 height, f32 radius) {
-    unk56 = index;
+    frameIndex = index;
     frames = data;
     GolMaterial* entry = data->entries[index];
     setImage(entry, width, height, radius);
-    unk54 |= 4;
+    this->flags |= 4;
 }
 
 void GolBillboard::clearImage() {
     material = NULL;
-    unk54 = 0;
-    unk48 = 0;
-    unk4C = 0;
+    this->flags = 0;
+    imageWidth = 0;
+    imageHeight = 0;
 }
 
 void GolBillboard::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* out) {
-    Vec3f* eye = (Vec3f*)frustum->near.header;
+    Vec3f* eye = &frustum->far.eye;
     Vec3f myPos;
     getCenter(&myPos);
-    out->pad = 0;
-    f32 radius = unk50;
+    out->lod = 0;
+    f32 radius = maxDistSq;
     if (radius != 9.999999934e+36f) {
         Vec3f* p = &myPos;
         f32 dx = eye->x - p->x;
@@ -131,7 +131,7 @@ void GolBillboard::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResul
 
 void GolBillboard::testRange(Vec3f* point, GolWorldEntity_FrustumResult* out) {
     Vec3f myPos;
-    out->pad = 0;
+    out->lod = 0;
     getCenter(&myPos);
     Vec3f* p = &myPos;
     f32 dx = point->x - p->x;
@@ -142,7 +142,7 @@ void GolBillboard::testRange(Vec3f* point, GolWorldEntity_FrustumResult* out) {
         out->result = 0;
         return;
     }
-    if (unk50 < distSq) {
+    if (maxDistSq < distSq) {
         out->result = 0;
         return;
     }
@@ -150,8 +150,8 @@ void GolBillboard::testRange(Vec3f* point, GolWorldEntity_FrustumResult* out) {
 }
 
 GolMaterial* GolBillboard::getCurrentMaterial() {
-    if (unk54 & 4) {
-        material = frames->entries[unk56];
+    if (this->flags & 4) {
+        material = frames->entries[frameIndex];
     }
     return material;
 }
@@ -161,8 +161,8 @@ void GolBillboard::draw(GolRenderDevice* dev) {
 }
 
 s32 GolBillboard::isTranslucent() {
-    if (unk54 & 4) {
-        material = frames->entries[unk56];
+    if (this->flags & 4) {
+        material = frames->entries[frameIndex];
     }
     return material->flags & 0x1100;
 }

@@ -4,13 +4,13 @@
 #include "common.h"
 
 // A game state (title, level, ...): Game_RunState creates one for the state it enters, runs it
-// (vfunc3), ends it (vfunc4) and deletes it. Its one instance is D_801258D0. A state that runs
-// seg3's code (vfunc1) has the overlay loaded; otherwise the overlay's memory is a heap
+// (enter), ends it (exit) and deletes it. Its one instance is gGameState. A state that runs
+// seg3's code (usesSeg3) has the overlay loaded; otherwise the overlay's memory is a heap
 // (prepareSeg3). Subclasses: cinema_state, level_state, pregame_state, front_end_state, memcard_state, paper_state.
 class GameState {
   public:
-    /* 0x00 */ s32 unk0; // set by the base vfunc3
-    /* 0x04 */ s32 unk4; // set by the base vfunc4
+    /* 0x00 */ s32 entered; // set by the base enter
+    /* 0x04 */ s32 exited; // set by the base exit
     /* 0x08 */ s32 state;
     /* 0x0C */ // vtable
 
@@ -20,7 +20,7 @@ class GameState {
     virtual ~GameState();
     virtual void enter();
     virtual void exit();
-    // Each frame: draw (vfunc5), then update by dt (vfunc6).
+    // Each frame: draw, then update by dt.
     virtual void draw();
     virtual void update(s32 dt);
     virtual s32 loadsLevelData();

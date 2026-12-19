@@ -1,5 +1,5 @@
-#ifndef UNK_800EAEE4_H
-#define UNK_800EAEE4_H
+#ifndef COMPILED_SCRIPT_H
+#define COMPILED_SCRIPT_H
 
 #include "common.h"
 

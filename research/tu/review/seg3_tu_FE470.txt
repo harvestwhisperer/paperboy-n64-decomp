@@ -1,6 +1,6 @@
 # src/seg3/menu_text_scroller  us rom FE470-FE878  vram 80136140-80136548  21 functions
 # rodata: 15 labels 8012A1E0-8012A490
-# table _vt.16MenuTextScroller (menu_text_scroller, 76 ptrs): _._16MenuTextScroller release__16MenuTextScroller advance__16MenuTextScrollerl render__16MenuTextScroller reset__16MenuTextScroller focusIn__16MenuTextScroller focusOut__16MenuTextScroller select__16MenuTextScroller pressRight__16MenuTextScroller releaseRight__16MenuTextScroller pressLeft__16MenuTextScroller releaseLeft__16MenuTextScroller pressUp__16MenuTextScroller releaseUp__16MenuTextScroller pressDown__16MenuTextScroller releaseDown__16MenuTextScroller func_80136510 func_80136508 func_80136500 func_801364F8  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.16MenuTextScroller (menu_text_scroller, 76 ptrs): _._16MenuTextScroller release__16MenuTextScroller advance__16MenuTextScrollerl render__16MenuTextScroller reset__16MenuTextScroller focusIn__16MenuTextScroller focusOut__16MenuTextScroller select__16MenuTextScroller pressRight__16MenuTextScroller releaseRight__16MenuTextScroller pressLeft__16MenuTextScroller releaseLeft__16MenuTextScroller pressUp__16MenuTextScroller releaseUp__16MenuTextScroller pressDown__16MenuTextScroller releaseDown__16MenuTextScroller pressCLeft__16MenuTextScroller pressCUp__16MenuTextScroller pressCDown__16MenuTextScroller pressCRight__16MenuTextScroller  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | render__16MenuTextScroller | 80136140 | 0x1D8 | - | - | tbl:_vt.16MenuTextScroller | - | text_renderer | 7 | -; shared 2 | - | -
 no | pressLeft__16MenuTextScroller | 80136318 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
@@ -13,10 +13,10 @@ no | __16MenuTextScroller | 801363FC | 0x34 | - | - | ui_manager:1 | - | ui_elem
 ro-no ro:shared _vt.16MenuTextScroller da:- | release__16MenuTextScroller | 80136430 | 0x1C | - | - | tbl:_vt.16MenuTextScroller | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_round_results ui_background_item ui_command_item
 no | advance__16MenuTextScrollerl | 8013644C | 0x90 | - | - | tbl:_vt.16MenuTextScroller | - | ui_manager | 2 | -; shared 1 | - | -
 no | reset__16MenuTextScroller | 801364DC | 0x1C | - | - | tbl:_vt.16MenuTextScroller | - | ui_element | 0 | - | - | 1: ui_option_item
-no | func_801364F8 | 801364F8 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
-ro-no ro:shared _vt.16MenuTextScroller da:- | func_80136500 | 80136500 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
-no | func_80136508 | 80136508 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
-ro-no ro:shared _vt.16MenuTextScroller da:- | func_80136510 | 80136510 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
+no | pressCRight__16MenuTextScroller | 801364F8 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
+ro-no ro:shared _vt.16MenuTextScroller da:- | pressCDown__16MenuTextScroller | 80136500 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
+no | pressCUp__16MenuTextScroller | 80136508 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
+ro-no ro:shared _vt.16MenuTextScroller da:- | pressCLeft__16MenuTextScroller | 80136510 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 no | releaseUp__16MenuTextScroller | 80136518 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 ro-no ro:shared _vt.16MenuTextScroller da:- | pressUp__16MenuTextScroller | 80136520 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -
 no | releaseDown__16MenuTextScroller | 80136528 | 0x8 | - | - | tbl:_vt.16MenuTextScroller | - | - | 0 | - | - | -

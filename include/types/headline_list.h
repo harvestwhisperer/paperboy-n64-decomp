@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* One entry of an HeadlineList list (constructor __13HeadlineEntry), read by Headline_LoadLists from
+/* One entry of an HeadlineList list, read by Headline_LoadLists from
  * headline.hdb: a kind token (0x101..0x107), a value (the headline's number), the condition
  * key testCondition tests (0..11) and its operand. */
 class HeadlineEntry {
@@ -20,7 +20,7 @@ class HeadlineEntry {
 };
 SIZE_ASSERT(HeadlineEntry, 0x14);
 
-/* A named list of HeadlineEntry entries (constructor __12HeadlineList), kept in HeadlineDb's
+/* A named list of HeadlineEntry entries, kept in HeadlineDb's
  * table: the headlines of one level. */
 class HeadlineList {
   public:

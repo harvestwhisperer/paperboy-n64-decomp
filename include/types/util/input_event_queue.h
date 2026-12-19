@@ -1,5 +1,5 @@
-#ifndef UTIL_UNK_80004458_H
-#define UTIL_UNK_80004458_H
+#ifndef INPUT_EVENT_QUEUE_H
+#define INPUT_EVENT_QUEUE_H
 
 #include "common.h"
 #include "types/input/input_device.h"
@@ -11,11 +11,13 @@ struct InputEvent {
     /* 0x08 */ s32 time;    // the device's timestamp
     /* 0x0C */ u8 pressed;  // set by onPressed and onRepeat
     /* 0x0D */ u8 repeat;   // set by onRepeat
+
+    u32 getCodeType(); // the code's top four bits, the kind of control (Input_GetCodeType)
 };
 SIZE_ASSERT(InputEvent, 0x10);
 
-// A fixed-size ring buffer of input events (FIFO, with a LIFO pop), allocated by vfunc5 from
-// the heap D_80076170. As a device's callback it queues every event it receives.
+// A fixed-size ring buffer of input events (FIFO, with a LIFO pop), allocated from
+// the heap gInputEventQueueHeapId. As a device's callback it queues every event it receives.
 class InputEventQueue : public InputDevice::Callback {
   public:
     /* 0x04 */ u8 allocated;

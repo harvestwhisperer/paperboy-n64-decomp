@@ -26,7 +26,7 @@
 |---|---|---|---|---|
 | `processEvents__9MenuInput` | `vfunc3`: drain the queue into the UI hub | vtable | matching | |
 | `updateAnalog__9MenuInputl` | `vfunc4`: empty | vtable | matching | |
-| `func_800D60D8` | `vfunc5`: empty | vtable | matching | |
+| `release__9MenuInput` | `vfunc5`: empty | vtable | matching | |
 | `clearState__9MenuInput` | `vfunc2`: empty | vtable | matching | |
 | `reset__9MenuInput` | `vfunc1`: reset | vtable, `game_session` | matching | |
 | `func_800D6148` | set `unk6C` | | matching | |

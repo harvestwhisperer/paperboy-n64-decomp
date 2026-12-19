@@ -11,16 +11,16 @@ class TextRenderer;
 class ObjectNameTable;
 class ScreenTable;
 
-// Game state 1 (front_end_state): the front end ("UI.LDB"), opening the screen GameSubContext::unk178
+// Game state 1 (front_end_state): the front end ("UI.LDB"), opening the screen GameSubContext::frontEndScreen
 // asks for (licence, title, credits, ...).
 class FrontEndState : public GameState {
   public:
     /* 0x10 */ UiManager* ui;
     /* 0x14 */ UiLevelDb* ldb;
-    /* 0x18 */ UiCommandRegistry* unk18;
-    /* 0x1C */ TextRenderer* unk1C;
+    /* 0x18 */ UiCommandRegistry* commands;
+    /* 0x1C */ TextRenderer* text;
     /* 0x20 */ ObjectNameTable* names;
-    /* 0x24 */ ScreenTable* unk24;
+    /* 0x24 */ ScreenTable* screens;
 
     FrontEndState();
     virtual ~FrontEndState();

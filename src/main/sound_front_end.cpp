@@ -60,7 +60,7 @@ void SoundFrontEnd::start() {
 
 SoundFrontEnd::SoundFrontEnd() {
     this->active = 0;
-    this->unk4 = 0;
+    this->paused = 0;
     this->sounds = NULL;
     this->music = NULL;
     this->unk10 = 0;
@@ -99,22 +99,22 @@ void SoundFrontEnd::update(s32 dt) {
 
 // Pauses the sound effects.
 void SoundFrontEnd::pause() {
-    if (this->unk4 == 0) {
+    if (this->paused == 0) {
         this->sounds->pauseAll();
-        this->unk4 = 1;
+        this->paused = 1;
     }
 }
 
 // Resumes the sound effects.
 void SoundFrontEnd::resume() {
-    if (this->unk4 != 0) {
+    if (this->paused != 0) {
         this->sounds->resumeAll();
-        this->unk4 = 0;
+        this->paused = 0;
     }
 }
 
 s32 SoundFrontEnd::isPaused() {
-    return this->unk4;
+    return this->paused;
 }
 
 void SoundFrontEnd::stopAllSounds() {

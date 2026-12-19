@@ -9,5 +9,5 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `func_8002EB00` | unload: empty | `N64MaterialSet::vfunc4`, `func_8002EB08` | matching | |
-| `func_8002EB08` | load: unload if loaded, mark loaded | `N64MaterialSet::vfunc7` | matching | |
+| `unload__11N64Material` | unload: empty | `N64MaterialSet::vfunc4`, `load__11N64Material` | matching | |
+| `load__11N64Material` | load: unload if loaded, mark loaded | `N64MaterialSet::vfunc7` | matching | |

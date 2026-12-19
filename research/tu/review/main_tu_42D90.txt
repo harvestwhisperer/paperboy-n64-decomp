@@ -2,14 +2,14 @@
 # rodata: 1 labels 80004630-80004660
 # table _vt.12DirectionPad (direction_pad, 5 ptrs): onPressed__12DirectionPadP11InputDevicell onReleased__12DirectionPadP11InputDevicell onRepeat__12DirectionPadP11InputDevicell _._12DirectionPad  + elsewhere n64_offscreen_device:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | getHeldDirection__12DirectionPadP11InputDevice | 80042190 | 0x114 | - | onReleased__12DirectionPadP11InputDevicell DirectionPad_Tick | - | - | - | 0 | - | - | -
+START | getHeldDirection__12DirectionPadP11InputDevice | 80042190 | 0x114 | - | onReleased__12DirectionPadP11InputDevicell tick__12DirectionPadlP11InputDevice | - | - | - | 0 | - | - | -
 no | onPressed__12DirectionPadP11InputDevicell | 800422A4 | 0x1A0 | - | - | tbl:_vt.12DirectionPad | - | - | 0 | - | - | -
 no | onRepeat__12DirectionPadP11InputDevicell | 80042444 | 0x164 | - | - | tbl:_vt.12DirectionPad | - | - | 0 | - | - | -
 no | onReleased__12DirectionPadP11InputDevicell | 800425A8 | 0xD4 | - | - | tbl:_vt.12DirectionPad | getHeldDirection__12DirectionPadP11InputDevice | - | 0 | - | - | -
 no | getCodeDirection__12DirectionPadP11InputDevicel | 8004267C | 0x110 | - | - | - | - | - | 0 | - | - | -
-no | DirectionPad_OnKeyRepeat | 8004278C | 0x58 | - | - | input_device:1 | - | - | 0 | - | - | -
+no | onKeyRepeat__12DirectionPadlP11InputDevice | 8004278C | 0x58 | - | - | input_device:1 | - | - | 0 | - | - | -
 no | wrapIndex__12DirectionPadl | 800427E4 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | DirectionPad_Tick | 80042804 | 0x10C | - | - | input_device:1 | getHeldDirection__12DirectionPadP11InputDevice | - | 0 | - | - | -
+no | tick__12DirectionPadlP11InputDevice | 80042804 | 0x10C | - | - | input_device:1 | getHeldDirection__12DirectionPadP11InputDevice | - | 0 | - | - | -
 ro-no ro:shared _vt.12DirectionPad da:- | shutdown__12DirectionPad | 80042910 | 0x4C | - | _._12DirectionPad | - | - | libc | 0 | - | - | -
 no | bind__12DirectionPadlllll | 8004295C | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | init__12DirectionPad | 80042984 | 0x30 | - | __12DirectionPad | - | - | libc | 0 | - | - | -

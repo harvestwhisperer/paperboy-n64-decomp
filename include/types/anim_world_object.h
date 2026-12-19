@@ -11,7 +11,7 @@ struct TokenList;
 // part named like an earlier one is skipped), each with an optional object database.
 class AnimWorldObject : public WorldObject {
   public:
-    /* 0x18 */ TokenList* data;    // the shown part's database's table (OdbFile::unk8)
+    /* 0x18 */ TokenList* data;    // the shown part's database's table (OdbFile::animStates)
     /* 0x1C */ TokenList* datas[2];
     /* 0x24 */ OdbFile* odbs[2]; // `.ODB` databases from gGameObjectManager->getOdb
 

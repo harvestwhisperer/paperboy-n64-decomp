@@ -24,9 +24,9 @@ Open from phase 1:
   `garbage.py`)
 - [x] `.ctors`/`.dtors`-like tables at the end of main's `.rodata` (0x6B40–0x6BD0): the static
   constructor/destructor lists (phase 5, `docs/rom_layout.md`)
-- [ ] Vtables in the `.rodata` regions (`{0, fn}` pairs): label them (phase 4/5)
-- [ ] seg2/seg3 roles and names; seg3 `.data` junk vs real data
-- [ ] `D_72C30` (physical address of `D_80072C30`): an atlas row computed from its symbol?
+- [x] Vtables in the `.rodata` regions (`{0, fn}` pairs): label them (phase 4/5)
+- [x] seg2/seg3 roles and names; seg3 `.data` junk vs real data
+- [x] `D_72C30` (physical address of `D_80072C30`): an atlas row computed from its symbol?
 - [ ] `config/n64_fixed_syms.ld`: regenerate from spimdisasm if symbols are missing
 
 ## 2. Compiler identification
@@ -41,7 +41,7 @@ Open from phase 1:
 Open from phase 2:
 - [x] `-O2` vs `-O3`: the game is `-O3` (pass 19)
 - [ ] Builtins (`sqrtf`/`fabsf` as calls or inline? 50 `sqrt.s` in game code)
-- [ ] C++: exceptions/RTTI (none seen), vtable/destructor conventions (paperboy-n64's notes)
+- [x] C++: exceptions/RTTI (none seen), vtable/destructor conventions (paperboy-n64's notes)
 - [x] First C++ TU (phase 6): INCLUDE_ASM/INCLUDE_RODATA stubs through `cc1pln64` end to end (all
   game TUs); real C++ code is phase 7 (open from phase 6)
 - [ ] Junk-filled linker pads: which linker (psylink version)?
@@ -99,7 +99,7 @@ Open from phase 4:
   resolve): symbolize them once TUs are cut
 - [ ] `D_800B67C0`/`D_800B67F0` (`us`) vs 0x800B6890/0x800B68DC (`pal`): pair by hand once the
   changed function using them is read
-- [ ] Labels inside big `.data` blocks (vtables, tables) beyond the ones code refers to (phase 5)
+- [x] Labels inside big `.data` blocks (vtables, tables) beyond the ones code refers to (phase 5)
 - [ ] What the `pal` changes do (`docs/version_diffs.md`): the class that grows by 4 bytes, the
   extra switch case, 110 → 112
 
@@ -129,17 +129,17 @@ Open from phase 4:
 
 Open from phase 5:
 - [x] `D_80127950`…`D_80127974` now `tu_9FDA0`'s, `D_80127AC0` `tu_A2470`'s (vtable/table rule)
-- [ ] `.data` owners still questioned: `D_800740B0` (`tu_3B720`?), the unreferenced 0x1000-byte
+- [x] `.data` owners still questioned: `D_800740B0` (`tu_3B720`?), the unreferenced 0x1000-byte
   cosine table inside `D_8006B5E0` (0x8006B5F0, now `tu_DD50`'s; `tu_E2C0`'s first `.data`?)
-- [ ] `D_80148214`: raw pointers into `tu_102110`'s `.rodata` strings, which have no labels
+- [x] `D_80148214`: raw pointers into `tu_102110`'s `.rodata` strings, which have no labels
   (shiftability); `D_80129690` is the string ": unable to find jointed model", shown as words
-- [ ] Name evidence from the review (purpose blocks of `research/tu/review/batch_*.md`): chunk-file
+- [x] Name evidence from the review (purpose blocks of `research/tu/review/batch_*.md`): chunk-file
   loaders (`.adb`, `.gdb`, `.sdb`, `.emb`, `.ceb`, `.cdb`, `.wdb`, `.mab`, `.bvb`, `.idb`, `.mdb`),
   the scheduler from SDK `sched.c` (`tu_7660`), the controller/Pak thread (`tu_477C0`), heap
   (`tu_4B2F0`), operator new/delete (`tu_4BF70`), the player class (`tu_CA860`): phase 8
 - [x] libultra/libmus/n_audio `.data`/`.bss` owners from the library objects (phase 6), not
   from the monotone assignment; libc keeps the assigned ones until it is C
-- [ ] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol
+- [x] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol
 
 ## 6. C skeleton
 - [x] Game TUs are `cpp` subsegments: `src/<seg>/tu_<rom>.cpp` of `INCLUDE_ASM`/`INCLUDE_RODATA`
@@ -184,12 +184,12 @@ libmus/n_audio/libgcc from source 3.8%) and the boot stub; game code 0% (321 TUs
 Open from phase 6:
 - [x] First real C++ TU (phase 7): `tu_D260`, its vtable compiled into `.rodata` (modern-asn64
   maps `.rdata`), the junk after it a `pad/` piece (`tools/obj_fit.py`)
-- [ ] The modern-asn64 switches (`--keep-commons`, `--bss-align4`) and a C++ `.data`/`.bss` from
+- [x] The modern-asn64 switches (`--keep-commons`, `--bss-align4`) and a C++ `.data`/`.bss` from
   the object end to end (the first TU that defines its data in C)
 - [x] `gen_c.py --check` recognizes `Class::method(` definitions, placeholder methods with asm
   labels, and mangled atlas names (ctor, dtor, method, vtable)
 - [ ] libc `.data`/`.bss` owners come from the assignment until libc is C
-- [ ] Still open from phase 5: `D_800740B0`, the cosine table in `D_8006B5E0`, `D_80148214`,
+- [x] Still open from phase 5: `D_800740B0`, the cosine table in `D_8006B5E0`, `D_80148214`,
   `D_80129690`, `D_800B1700` as a linker symbol; from phase 3: the 0x60 zero bytes
   `pad/main_80062E00`
 
@@ -234,7 +234,7 @@ Open from phase 6:
   | W7 app, game, audio | 18 | 206 | 4 | 99 |
 
   Open from pass 1:
-  - [ ] TU cuts: `tu_7FE0`'s static init/fini (`func_80007898`, `func_800078B8`) sit mid-TU and
+  - [x] TU cuts: `tu_7FE0`'s static init/fini (`func_80007898`, `func_800078B8`) sit mid-TU and
     `"game.jam"` is 16-aligned, so cuts before `func_80007660` and `func_80007A60` (then
     `func_800078DC`, `__assert`, `func_800079F4` are inline bodies of the middle TU);
     `tu_D730`'s `func_8000CB30`/`func_8000CB60` (global ctor/dtor of `D_80079460`) probably end
@@ -243,7 +243,7 @@ Open from phase 6:
     an unreferenced 0x2000-byte object of `tu_29ED0`, `tu_2A4A0` or `tu_2A500`
   - [ ] `D_8006F628` (`tu_18120` `.data`) points at the charset string in `tu_17910`'s `.rodata`:
     check the owners
-  - [ ] Reported class changes: `SceneRenderer` is `GolRenderDevice` (`GolWorldEntity::vfunc8`,
+  - [x] Reported class changes: `SceneRenderer` is `GolRenderDevice` (`GolWorldEntity::vfunc8`,
     `GolBillboard`); `GolRenderDevice::vfunc35/41/43` take the entity; `GolWorldEntity::vfunc6`
     takes a `FrustumData*`; `Unk_80003278` embeds an `Unk_800025D0` at +8 (and
     `Unk_80000B78::inner`/`subA8` are probably one member); `Unk_80003BF8::vfunc1(s32)` and
@@ -251,11 +251,11 @@ Open from phase 6:
     `Unk_800025D0`/`GolCommonDrawState`; `GolStream::setCurrentDir`'s inline body belongs in
     `gol_stream.h` (now in `tu_9E10` and `tu_7FE0`); `Unk_80002918` carries
     `Unk_8002BD80`'s constructor label; `Unk_80016840` is probably `GolDisplaySurface`
-  - [ ] `HeapPool::alloc`/`bind` (`tu_4B7D0`): paperboy-n64's C matches now that `__assert` has a
+  - [x] `HeapPool::alloc`/`bind` (`tu_4B7D0`): paperboy-n64's C matches now that `__assert` has a
     row (then `D_80005410` literal + `RODATA_JUNK`, `obj_fit --apply`)
-  - [ ] `GolNameTable::init` (`init__12GolNameTableUl`'s draft) and other inline placeholder methods need
+  - [x] `GolNameTable::init` (`init__12GolNameTableUl`'s draft) and other inline placeholder methods need
     real names before they can be emitted (an asm-labelled inline is never emitted)
-  - [ ] Names proposed, not applied: `func_80046E40` (controller thread entry), `func_800473B8`
+  - [x] Names proposed, not applied: `func_80046E40` (controller thread entry), `func_800473B8`
     (sets the per-read callback), `func_8004A00C` (a static qsort comparator)
   - [x] Leftover paperboy-n64 nicknames: `otter.h`/`marsupial.h` → `unk_800051A0.h`/
     `unk_80003978.h`, `DingoFrustumResult`/`BunyipTrack` → `GolWorldEntity_FrustumResult`/
@@ -264,7 +264,7 @@ Open from phase 6:
     `Cmb*` names (`research/pn64/README.md`)
   - [ ] Check those names against the Lego Racers PC executable paperboy-n64 used (not on this
     machine)
-  - [ ] `osWritebackDCache`/`osInvalDCache` implicitly declared in `tu_2C6A0`/`tu_49630`: include
+  - [x] `osWritebackDCache`/`osInvalDCache` implicitly declared in `tu_2C6A0`/`tu_49630`: include
     libultra's header in `extern "C"` (`include/ultra_gu.h` pattern)
   - [ ] Tools: `gen_c --check` doesn't know implicit destructors; lint `EXTERN_FUNC` misfires on
     `extern "C" void f() {` when the next statement ends in `);`; workers need their own
@@ -297,19 +297,19 @@ Open from phase 6:
   | W6 | audio: songs, banks, voices, listener | 131 (+7) | 13 | 0 |
 
   Open from pass 2:
-  - [ ] TU cuts with evidence: `tu_7FE0` before `func_80007660` and `func_80007A60` (static
+  - [x] TU cuts with evidence: `tu_7FE0` before `func_80007660` and `func_80007A60` (static
     init/fini mid-TU, `"game.jam"` 16-aligned); `tu_4BF70` at 0x4BF90 (its first function is
     `D_800768F0`'s static constructor); `tu_D730`'s static ctor/dtor are a TU of their own
     (0xD79C); `tu_18120` before `func_80018F90`; `tu_1AA60` at 0x1B9A0 (static init/fini
     `func_8001AD40`/`AD6C` mid-TU); `tu_1F7F0` probably at 0x205DC (its vtable sits between two
     functions' literals)
-  - [ ] Types to unify: `Unk_80025E7C_Item` is `WorldNode`; `Unk_80025E7C_Skeleton` is
+  - [x] Types to unify: `Unk_80025E7C_Item` is `WorldNode`; `Unk_80025E7C_Skeleton` is
     `Unk_80003140` (and W3's `Unk_8001EBF0`); `SceneTarget` is `GolModelEntity`; split
     `Unk_80024F30` into a node base and per-list classes (the seg2 class with vtable
     `_vt.12Unk_800BCE78`; `Unk_800BD420` may be it); `Unk_8004D350_Voice`/`_Listener` are views of
     `tu_4C630`'s voice class and `Unk_8003C700`; `Unk_800051A0_Sub` is `Unk_800050C0`;
     `Unk_8000C780` survives only as a forward declaration
-  - [ ] Reported class changes: `GolTransform` local/world matrices at 0x10/0x50 (lets
+  - [x] Reported class changes: `GolTransform` local/world matrices at 0x10/0x50 (lets
     `func_80037840`/`func_80037CCC` match); `GolCameraBase` `CameraWindow` and `Viewport`
     edges; `InputDevice::Callback` takes `InputDevice*`; `Unk_80004028` slots 1/5/6/9 (then
     three `tu_4C370` functions); `Unk_80128620` flags at 0x24C/0x250; `Unk_801274A0` +1 is the
@@ -318,12 +318,12 @@ Open from phase 6:
     `GolSurface`/`GolStream`/`HeapPool` inline accessors (now file-local copies); `tu_2A500`
     should pass `&D_80072BA0`; which argument of `func_8004DBAC` is the name (W5's method vs
     W6's call)
-  - [ ] Data owners: `D_8006F5F8` is an address (the boot stack's end), not an object;
+  - [x] Data owners: `D_8006F5F8` is an address (the boot stack's end), not an object;
     `D_80076D40` sits in `tu_4C630`'s piece but is `tu_4D0D0`'s
-  - [ ] Parked for emission order: `Unk_80003140`'s constructor/destructor (`tu_38440`);
+  - [x] Parked for emission order: `Unk_80003140`'s constructor/destructor (`tu_38440`);
     `tu_318E0`'s `vfunc1` and constructor (wait for `func_80034F64`); `tu_49D50`-style key
     functions; `tu_1F7F0`'s vtable behind `#pragma interface`
-  - [ ] Game bugs seen: `func_80031B58` gives the pre-NMI thread its stack base as the top;
+  - [x] Game bugs seen: `func_80031B58` gives the pre-NMI thread its stack base as the top;
     `func_800383C0` may use an uninitialised TMEM address (start `docs/game_bugs.md`)
   - [ ] Tools: `gen_c`'s label regex misses parameters with parentheses (`f32 (*m)[4]`);
     `compare_func -D NON_MATCHING` fails when a draft emits a symbol that is also a stub, and
@@ -360,27 +360,27 @@ Open from phase 6:
   Open from pass 3:
   - [x] Cut `tu_E5AB0` at 0xE7450 (`GolBoundedEntity`, now `tu_E7450`; pass 4); `tu_E4630` (two record classes) has no section
     evidence
-  - [ ] Static constructor/destructor pairs: cc1pln64 `-O2` emits `_GLOBAL_.D` before
+  - [x] Static constructor/destructor pairs: cc1pln64 `-O2` emits `_GLOBAL_.D` before
     `_GLOBAL_.I`, the ROM has the constructor first (four pairs in main); only `-O3`/
     `-finline-functions` flips it, and that reverses the whole TU
-  - [ ] Types to unify: ~~`Unk_801274A0` is `Unk_800CE964`~~ (pass 4); `Unk_800CAA20` (S5's view) is
+  - [x] Types to unify: ~~`Unk_801274A0` is `Unk_800CE964`~~ (pass 4); `Unk_800CAA20` (S5's view) is
     probably `Unk_800C87D8`; `Unk_800300CC` is `Unk_800BCC90` and `Unk_8011DC28_Node` its
     `_Leaf`; rename the types `Unk_80024F30` → `Unk_800BCE78` and `Unk_800316E4` → `Unk_800BCB00`;
     `Unk_80002AC8` derives from `Unk_800BCE78`; ~~the player derives from `Unk_800B4700`~~ (pass 4:
     `Unk_800BA688 : Unk_800B9300 : Unk_800B8BC8 : Unk_800B4700`); `func_800CAAAC`'s colour
     has a constructor (S4; S1's `Unk_801215CC`?), declared `ColorRGBA` for now
-  - [ ] Class changes: `Particle` age/lifetime/material/next at 0x34–0x40; `GolMaterial::unk14`
+  - [x] Class changes: `Particle` age/lifetime/material/next at 0x34–0x40; `GolMaterial::unk14`
     an 8-byte name copied as a struct; `GolMaterial::func_80020FA4`'s context is the device;
     `GolApp::unk78` is a `GolRenderDevice*`; `GolModelEntity::overrideAnim[0]` a
     `GolModelMaterialTable*`; `Unk_8011AFC4` `char name[8]` at 0x14; `GameSubContext` 0x12C a
     flag (pass 4); `Unk_800023D0::vfunc11`'s return; ~~`Unk_800CDEF0`'s fields, `D_80127950`
     (`Unk_800DA834*`), `D_801274D0` (`Unk_800CFBA0*`, not `Unk_800B49A4`)~~ (pass 4);
     `func_800081A0` (`Unk_800B1938*`)
-  - [ ] Data owners: ~~`D_80129580`, `D_80129590`, `D_801294E0`, `D_800B1930`~~ (pass 4);
+  - [x] Data owners: ~~`D_80129580`, `D_80129590`, `D_801294E0`, `D_800B1930`~~ (pass 4);
     `D_8006F5F8` (boot stack end) as `D_8006D5F8 + 0x2000` in `boot/entry.s`
-  - [ ] Vtable homes: `_vt.12Unk_800031C0` moves to `tu_38BD0` (its key function), then
+  - [x] Vtable homes: `_vt.12Unk_800031C0` moves to `tu_38BD0` (its key function), then
     `tu_39890`'s `vfunc1` and `.data`; `tu_318E0`'s pal 1.0f literal between its vtables
-  - [ ] Cleanups: ~~`tu_48AD0`'s `func_pal_80048A54`/`A5C` are pal linker junk~~ (pass 8: in `pad/main_80048A24`);
+  - [x] Cleanups: ~~`tu_48AD0`'s `func_pal_80048A54`/`A5C` are pal linker junk~~ (pass 8: in `pad/main_80048A24`);
     the umbrella headers `tu_7FE0.h`/`tu_4BF70.h`/`tu_18120.h` (their includers move to the cut
     TUs' headers); S3's inline setters `func_800C867C`…`func_800C87AC` (mangled names in notes)
   - [ ] Tools: `tu_owner.py --apply` re-owns unrelated rows; `obj_fit --apply` adds no pad after a
@@ -422,15 +422,15 @@ Open from phase 6:
     `Unk_800EAE7C`, `Unk_800F7678` → `Unk_800F79A8` (constructors; no vtables)
   - [x] Types to unify (pass 5: every class pass 4's notes named has one definition; the merges'
     casts are gone except real downcasts)
-  - [ ] `#pragma interface`/`implementation` layouts: tu_BFF50 switches to the ROM's layout once
+  - [x] `#pragma interface`/`implementation` layouts: tu_BFF50 switches to the ROM's layout once
     `func_800F9BF8`/`func_800F9EEC` match (frees 51 accessors; `vfuncNN__12Unk_800B8BC8` aliases
     go); tu_B4920 needs `Unk_800EF238_Entry` out of the interface header; `Unk_800B72C0`,
     `Unk_800B78B0`, `Unk_800B7DD8`, `Unk_800B1938`, `Unk_800BC810` vtables land in the wrong place
     when compiled; tu_8FDA0's inline setters `func_800C867C`..`func_800C87AC` (pass 3)
-  - [ ] TU sections: tu_CA860's `.rodata` starts at 0x800B9CC0 (a `D_800B9CC0` row), tu_B2220's at
+  - [x] TU sections: tu_CA860's `.rodata` starts at 0x800B9CC0 (a `D_800B9CC0` row), tu_B2220's at
     0x800B8040 (its step texts); `D_80127680` (in tu_9C470's piece, used only by tu_9D0B0's data);
     the owner of `pad/seg2_801294E4` (0x8C zero bytes); tu_86D20's `.rodata` starts 8-aligned
-  - [ ] Asm left in seg2 (302) by blocker: `tu_A80B0` (`GameSubContext` 0x188 a float, 0x18C/0x1A4
+  - [x] Asm left in seg2 (302) by blocker: `tu_A80B0` (`GameSubContext` 0x188 a float, 0x18C/0x1A4
     `Vec3f`s; `Unk_800CAFA0` 0xBC; the render device behind `GolApp::unk78`); `tu_9F5C0`/`tu_9F7C0`
     (subclasses of `Unk_800B7570`, now merged); `tu_A2C70`'s and `tu_BA380`'s factories (seg3
     classes); the big state machines (`func_800FBA94`, `func_80109894`, tu_CA860's four, tu_98F50's
@@ -456,11 +456,11 @@ Open from phase 6:
   `Unk_800B8BC8`s), `(Unk_800BC8F8*)` on effect lookups, `(Unk_800BC418*)obj`, `(u8)` on
   `Unk_80113180::count` (the ROM reads the low byte of a word other code reads whole)
   Open from pass 5:
-  - [ ] The player's `unk234` (passed to `func_800EFCCC`) is an `Unk_800BB018*`, still `s32`;
+  - [x] The player's `unk234` (passed to `func_800EFCCC`) is an `Unk_800BB018*`, still `s32`;
     `GameSubContext::unk5DC` is a pointer typed `u32` (tu_CA860 reads +0x24 through `FIELD()`)
-  - [ ] Which properties-block kind "TIME" has (tu_A2C70 reads its 0x54 as Props3, a guess);
+  - [x] Which properties-block kind "TIME" has (tu_A2C70 reads its 0x54 as Props3, a guess);
     Props3's 0x54 is an `f32`, 0x58 a `u8` (seg3 tu_102110)
-  - [ ] `func_800F8064` still differs after its call's third argument was fixed (frame 0x50
+  - [x] `func_800F8064` still differs after its call's third argument was fixed (frame 0x50
     larger, the flag test, registers)
 - [x] Pass 6: seg3 (6 workers, `research/decomp/pass6.md`; merges in `pass6_merge_notes.md`).
   Game code is 4,822 / 5,539 functions (87.1%, was 75.3%), 58.5% of the code bytes matched (was
@@ -482,35 +482,35 @@ Open from phase 6:
   | W2 | the `.wdb` world (`tu_10B520`) | 63 of 67 | 4 | 0 |
 
   Open from pass 6:
-  - [ ] Vtables: most seg3 classes keep theirs as `INCLUDE_RODATA` stubs under `#pragma
+  - [x] Vtables: most seg3 classes keep theirs as `INCLUDE_RODATA` stubs under `#pragma
     interface`; compiled, `Unk_8012C960`'s and `Unk_8012D0D0`'s destructors (the key functions)
     emit the vtable out of the ROM's `.rodata` order, so they stay parked. Implicit destructors
     (tu_FA220, FA860, FAC90, FB9B0, FBD10; tu_108210, 108580, 108B60 drafts) wait on the same.
     The leaf parsers' local copies (`D_80129E20`/`func_801357B0`, `D_8012CA50`/`func_80142DC0`,
     `D_8012D020`/`func_80147DC4`) keep static placeholder rows; tu_10A650's and tu_10FA40's
     loaders are parked until those copies can be compiled in place
-  - [ ] `tu_88A80`'s four functions on the cinema's scene (`Unk_801299F0` is on master now)
-  - [ ] Fields the workers read through casts: `GolApp::unk78` is a `GolRenderDevice*`;
+  - [x] `tu_88A80`'s four functions on the cinema's scene (`Unk_801299F0` is on master now)
+  - [x] Fields the workers read through casts: `GolApp::unk78` is a `GolRenderDevice*`;
     `GolModelEntity::overrideAnim` and `GolBoundedEntity` +0x68 are `GolModelMaterialTable*`;
     `Unk_800263C0` (the render device's light) is `Unk_801476D4`; `Unk_800F1B78_Props6::entries`
     is `char[0x8C][0x20]` (count `unk54`, u32); `Props3::unk54` is `s32` (TIME) or `f32` (row
     spacing); `GameSubContext` `unk188` f32, 0x198 a 12-byte value, `unkF4` signed, 0x15C u8,
     byte 0xE7 the current level; `func_80008F50` returns `s8`; `Unk_800E3F40` 0x648 holds 8
     bytes, `shownCount` a byte at 0x63F; `Unk_800B47B0` 0x1C/0x28/0x34 eye/target/up `Vec3f`s
-  - [ ] Signatures: `GolRenderDevice::vfunc34` takes a 6th `s32` (tu_FC110 parks on it);
+  - [x] Signatures: `GolRenderDevice::vfunc34` takes a 6th `s32` (tu_FC110 parks on it);
     `Unk_801299F0::func_801308A8`/`8C8`/`888` return entity types; `Unk_8012480C::func_80123340`/
     `func_80124614` argument types
-  - [ ] Data: `D_80148214` (tu_103130) is 28 goal-text pointers stored as raw words (wrong in a
+  - [x] Data: `D_80148214` (tu_103130) is 28 goal-text pointers stored as raw words (wrong in a
     shifted build until the TU defines it); `D_80129690` is seg3's load address used by
     tu_885D0/tu_8660 (a segsym); heap ids stay asm `.data` while their TUs have stubs
-  - [ ] `Unk_801422F8` (the movie) shares `unk_8012CB00.h` with the movie set
+  - [x] `Unk_801422F8` (the movie) shares `unk_8012CB00.h` with the movie set
 - [x] Pass 8: the asm that was left (4 workers, `research/decomp/pass8.md`; merges in
   `pass8_merge_notes.md`). Every game function has C/C++: 5,010 / 5,539 matched (90.4%, was
   87.1%), 529 `NON_MATCHING` drafts, no asm; 65.3% of code bytes done; 199 game TUs fully
   matched. GameObject is in its original `#pragma implementation` layout. The main TUs with a
   static pair were built `-O3`: the Makefile's `O3_SRCS` (n64_app matches whole)
   - [x] `-O3` for `game_main` (pass 13), `gol_font_base` (pass 11) and `tiled_surface` (pass 12)
-  - [ ] Layouts the workers proved but read through casts (`pass8_merge_notes.md`):
+  - [x] Layouts the workers proved but read through casts (`pass8_merge_notes.md`):
     `GameSubContext` 0x15C/0x188/0x18C..0x1A4, `RouteMap` 0x0/0x64/0x648, `LevelDb`, the effect
     records' floats (done: pass 16), `GolRenderDevice::drawScreenTriangle`'s fifth argument
 - [x] Pass 9: the HUD and the screen manager (`research/decomp/pass9.md`): 5,035 / 5,539 matched
@@ -525,7 +525,7 @@ Open from phase 6:
 - [x] Pass 13: `game_main` and the parked drafts (5 workers with the coordinator, `research/decomp/pass13.md`):
   5,231 / 5,539 matched (94.4%), 308 drafts, 226 of 327 game TUs fully matched. The game was probably built `-O3`
   throughout: most of the 25 TUs this pass completed (201 -> 226) came out whole with that flag
-  - [ ] From pass 13: `RouteMap` 0x648 `Vec2f`, `pad0`/`pad64` `s32`; `GameSubContext` 0x15C `u8` (done: pass 16), 0x188 `f32`,
+  - [x] From pass 13: `RouteMap` 0x648 `Vec2f`, `pad0`/`pad64` `s32`; `GameSubContext` 0x15C `u8` (done: pass 16), 0x188 `f32`,
     0x18C/0x198/0x1A4 `Vec3f`; `countLevelFlags` returns `s8`; route_map's free functions as `RouteMap` methods
 - [x] Pass 14: the TUs in `-O3` order (4 workers, `research/decomp/pass14.md`): 5,369 / 5,539 matched (96.9%), 170
   drafts, 250 of 331 game TUs fully matched. The script interpreter, the player, the world, houses and route, the
@@ -533,11 +533,11 @@ Open from phase 6:
 - [x] Pass 15: collision, animation, effects, rounds and cheats (4 workers, `research/decomp/pass15.md`): 5,453 / 5,539
   matched (98.4%), 86 drafts, 273 of 332 game TUs fully matched. The contact handler, the BSP traversals, the animated
   entity, the audio driver, the particle system and the level reader but one function match
-  - [ ] From pass 15: the type and name notes under "Open" in `pass15.md`
+  - [x] From pass 15: the type and name notes under "Open" in `pass15.md`
 - [x] Pass 16: motions, game objects, the near TUs (4 workers, `research/decomp/pass16.md`): 5,497 / 5,539 matched
   (99.2%), 42 drafts, 305 of 332 game TUs fully matched. Every motion class with the 3,228-instruction `DrivingMotion::update`,
   `GameObject`, `WorldObject`, the session's frame, the effect database reader and the tiled surfaces match whole
-  - [ ] From pass 16: the notes under "Open" in `pass16.md`
+  - [x] From pass 16: the notes under "Open" in `pass16.md`
 - [x] Pass 17: the last 42 drafts (4 workers, `research/decomp/pass17.md`): 5,536 / 5,539 matched (99.9%), 3 drafts, 329 of 332 game
   TUs fully matched
   - [x] The three drafts left: pass 20
@@ -549,6 +549,8 @@ Open from phase 6:
   `frustum`, `object_behavior`, `boot_ctors`), 337 game TUs
 - [x] Pass 20: the last three drafts (`research/decomp/pass20.md`): every game function matches, 337 of 337 game TUs, no drafts
 
+The notes of passes 1 to 16 ticked without a pass of their own were settled by full matching (passes 17 to 20) or by pass 21.
+
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in
   `research/naming/pass7_*.tsv`, decisions in `pass7_overrides.tsv`, merge in
@@ -558,17 +560,11 @@ Open from phase 6:
   (`atlas.py class-rename --map`), 321 of 327 game TUs (`atlas.py tu-rename --map`).
   Left: 487 `func_` (local copies, unknown flag accessors, empty stubs), 14 `Unk_` classes,
   6 TUs, 86 `.data`/`.bss` labels; `.rodata` labels of asm-only functions become literals.
-  - [ ] Type unifications: GolTiledSurfaceSet into GolImageDatabase, `Unk_80003018` into
-    N64Material, `Unk_800CAA20` into TrackObj, `Unk_80129DA0_Arg` into VertexColorAdjust,
-    `Unk_801476D4` into DirectionalLight, ParrotDriver (GolStream), PeacockContext
-    (GolRenderDevice), PossumInfo (unused); `func_8002EB00`/`EB08` declared in two classes
-  - [ ] Field names the workers proposed (pass7_merge_notes.md): phase 9
-  - [ ] Notes the workers found wrong (chase camera, poses, LOD models, pause/resume, ...)
-  - [ ] Data owners: `D_80129040`, `D_80127680`, `D_80127710`, `D_801282C0`; the tutorial texts'
-    `.rodata` cut (0x800B8040); `D_80129690` as a segsym
-  - [ ] Methods that are also `extern "C"` functions (`func_80107500`, `func_8012110C`,
-    `func_800BD7E0`, `func_8012100C`): one declaration each
-
+  - [x] The type unifications, field names and wrong notes of pass 7: pass 21
+- [x] Pass 21: readability (6 research workers, `research/decomp/pass21.md`; proposals and notes in `research/naming/pass21_*`):
+  unnamed fields 964 → 180, `func_` rows 457 → 242, `Unk_` classes 15 → 4; 13 duplicate types folded, 63 free functions made
+  methods, misleading names corrected (chase camera, texture scroll, player states, object flags)
+  - [ ] What it left open: "Open" in `pass21.md`; the unnamed rest with its reasons: "Left unnamed" in the workers' notes
 
 ## 11. Assets
 - [x] The LJAM archive (`game.jam`) extracted by `make split` and rebuilt by the build from
@@ -584,8 +580,7 @@ Open from phase 6:
   sounds, songs and UI constants, keyword constants `include/ids/tokens/<ext>.h` generated from
   the keyword tables (`make lint` checks them); every format reader and the script interpreter
   compare named keywords (over 1,000 literals named)
-- [ ] Left from the code naming: `GolFontBase::unk2C` (pen position or image name), `Props4`
-  map fields, three UI command handlers, sound ids 0xE8..0x106, the `.emb`/`.mab` readers
+- [ ] Left from the code naming: sound ids 0xE8..0x106, the `.emb`/`.mab` readers
   (no files), FACE/AWAY in the interpreter (comments may be inverted)
 - [x] Images rebuild from PNG byte-identically (`tools/assets/rebuild.py`, `make assets-check`):
   the BMP LZSS encoder recovered from the archive (`research/assets/lzss.md`)
@@ -597,7 +592,6 @@ Open from phase 6:
 - [ ] Rebuild the rest: WDB and the model formats (their struct rules: compact member types),
   ODB, volumes, models from glTF; audio banks; the binary effect banks (BFX)
 - [ ] From the rebuild work: 30 `ROTATE I180` statements send 0xB4, which `readArg` reads signed
-  (-76): check when `ScriptedObject::interpret` matches (HEADLINE 131..134 the same); UDB JSON
-  `unk1C`/`unk2C`/`unk58` could take the names `timeLimit`/`houseCount`/`untimed`; PGB
-  0x2A-0x2C/0x2E/0x2F and UDB 0x34 have no names; SRB rebuild takes the keyword from `id`
+  (-76): check when `ScriptedObject::interpret` matches (HEADLINE 131..134 the same); UDB 0x34
+  has no name (never read); SRB rebuild takes the keyword from `id`
 - [ ] Open questions per family (`research/assets/*.md`)

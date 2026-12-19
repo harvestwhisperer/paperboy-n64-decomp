@@ -45,11 +45,11 @@
 | `updateObject__13CollisionGridP10GameObjectl` | update an object's bands after it moved; collide if moved | game_object (`vfunc32`), scripted_object | matching | |
 | `findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf` | nearest object accept() takes around an object (searches band lo twice: a bug, the second search was meant for hi) | player | matching | |
 | `findTouching__13CollisionGridP5Vec3ffP10GameObject` | first object touching a sphere, skipping one | chase_motion | matching | |
-| `getSphere__13CollisionGridP10GameObjectP5Vec3fPf`, `getOrientation__13CollisionGridP10GameObjectP5Vec3fT2`, `getPosition__13CollisionGridP10GameObjectP5Vec3f` | an object's vfunc33 / vfunc30 / position, or its stand-in's | scripted_object, newspaper | matching | |
+| `getMotion__13CollisionGridP10GameObjectP5Vec3fPf`, `getOrientation__13CollisionGridP10GameObjectP5Vec3fT2`, `getPosition__13CollisionGridP10GameObjectP5Vec3f` | an object's vfunc33 / vfunc30 / position, or its stand-in's | scripted_object, newspaper | matching | |
 | `findEntry__13CollisionGridP10GameObject` | an object's stand-in | none | matching | |
 | `remove__13CollisionGridP10GameObject` | take an object out of the grid | game_object | matching | |
 | `insert__13CollisionGridP10GameObject` | put an object into the grid | game_object | matching | |
-| `updateBands__13CollisionGrid`, `tick__13CollisionGridl` | per-band empty calls; the latter advances the clock | collision_manager | matching | |
+| `shutdown__13CollisionGrid`, `tick__13CollisionGridl` | per-band empty calls; the latter advances the clock | collision_manager | matching | |
 | `reset__13CollisionGrid` | reset the bands | collision_manager | matching | |
 | `_._13CollisionGrid` | destructor | collision_manager | matching | `_._13CollisionGrid` |
 | `__13CollisionGrid` | constructor | collision_manager | matching | |
@@ -58,7 +58,7 @@
 | `testContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4` | band: contact test (a pair that last hit each other both ways is skipped when nested) | `collideNeighbors__13CollisionBandP10GameObject` | matching | |
 | `reportContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4` | band: hand a contact to the grid | `collideNeighbors__13CollisionBandP10GameObject` | matching | |
 | `testAndSeparate__14WorldCollisionP10GameObjectT1` | `WorldCollision`: test and separate a pair (this unused) | chase_camera | matching | |
-| `func_800EF490__13CollisionBand`..`__13CollisionBand` | the band's in-class members, out of line (two empty, set, destructor, constructor) | none | matching (pass 8: `#pragma interface` in `collision_grid.h`, `#pragma implementation` here) | |
+| `shutdown__13CollisionBand`..`__13CollisionBand` | the band's in-class members, out of line (two empty, set, destructor, constructor) | none | matching (pass 8: `#pragma interface` in `collision_grid.h`, `#pragma implementation` here) | |
 
 ## Build flag
 - Built `-O3`: the small functions stand in reverse order from `getSphere` to the band's in-class members; `resort` is

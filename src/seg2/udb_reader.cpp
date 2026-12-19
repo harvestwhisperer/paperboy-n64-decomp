@@ -82,7 +82,7 @@ void Udb_Read(const char* path, s32 create) {
         p->expectToken(TOKEN_OPEN_BRACE);
     }
     table = gLevelTable;
-    noFlags = gGameSubContext->unk10;
+    noFlags = gGameSubContext->autoRun;
     for (i = 0; i < count; i++) {
         if (create) {
             level = table->addLevel();
@@ -94,7 +94,7 @@ void Udb_Read(const char* path, s32 create) {
             switch (token) {
                 case UDB_Title:
                     nextString(&parser);
-                    level->func_800CDE30((const char*)parser.stringValue);
+                    level->setTitle((const char*)parser.stringValue);
                     break;
                 case UDB_Level:
                     nextString(&parser);
@@ -181,7 +181,7 @@ void Udb_Read(const char* path, s32 create) {
                     level->bgColor4.b = parser.readInt();
                     break;
                 case 0x45:
-                    level->unk54 = 1;
+                    level->allowsClockStop = 1;
                     break;
                 case UDB_Untimed:
                     level->untimed = 1;

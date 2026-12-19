@@ -1,0 +1,42 @@
+kind	old	new	status	why
+# Placeholders. Not listed: func_80041D0C (belongs to InputEvent, see the notes).
+method	func_8003C970	isMono	tentative	AudioDriver flag 4: MusSoundVoice::setPan forces pan 0 while it is set
+method	func_8003C97C	setStereo	tentative	clears the mono flag (4)
+method	func_8003C990	setMono	tentative	sets the mono flag (4)
+method	func_8003C9B8	getMusicVolume	tentative	returns AudioDriver::unk10, the scale MusSong::play/setVolume apply
+method	func_8003C9C4	getSoundVolume	tentative	returns AudioDriver::unkC, the scale MusSoundVoice::start/setVolume apply
+method	func_8003C9D0	setMusicVolume	tentative	sets AudioDriver::unk10
+method	func_8003C9D8	setSoundVolume	tentative	sets AudioDriver::unkC
+method	func_80021168	getTextureParam	tentative	GolMaterial: the texture's `param`, 1 without a texture (the field's meaning is unknown: TDB Param)
+method	func_80021368	isLoaded	tentative	GolMaterial flags & 1: N64Material's load sets it, GolMaterialDatabase::loadMaterials skips such materials
+vslot	GolModelBase::vfunc16	adjustColors	tentative	forwards to positions->adjustColors; GolModelEntity::adjustColors calls it on each model
+vslot	GolModelBase::vfunc17	restoreColors	tentative	forwards to positions->restoreColors; GolModelEntity::restoreColors calls it
+method	func_80029194	setParam	tentative	setter of GolTexture::param
+method	func_800292A8	getParam	tentative	getter of GolTexture::param
+method	func_8002929C	hasParam	tentative	GolTexture flags & 1: GolTextureSet::load sets it with TDB Param
+method	func_800291B0	getImageName	tentative	copies GolTexture::imageName out
+method	func_800291D8	setImageName	tentative	sets GolTexture::imageName
+method	func_8012100C	clear	tentative	the identifier is `clear` already (GolNameTable::clear's override); only the asm label is left
+method	func_8012110C	loadImages	tentative	GolImageDatabase: loads every image not loaded yet (as GolTextureSet::loadImages)
+method	func_80041CDC	getNumAxes	tentative	returns InputDevice::unk48 (ControllerDevice::init: 2)
+method	func_80041CE8	getNumButtons	tentative	returns InputDevice::unk44 (ControllerDevice::init: 14)
+# Named already, but wrongly. method_rename.py does not take these (no placeholder label): the identifier changes by hand.
+method	setSectorSize__9GolStreaml	setHeapId	tentative	sets gGolStreamHeapId; Game_InitHeaps passes gFileHeap
+method	getExtraDeviceA__12InputManager	getKeyboard	tentative	returns InputManager::unk38, the keyboard (InputRouter::calcAxes)
+method	getExtraDeviceB__12InputManager	getMouse	tentative	returns InputManager::unk3C, the mouse (InputRouter::calcAxes)
+method	writeTriangleCmd__12GolModelBasellll	writeLoadVerticesCmd	tentative	writes command 0 (slot, first vertex, count): GDB_LoadVertices in readCommands, gSPVertex in N64Model::buildDisplayList
+method	writeStripCmd__12GolModelBaselll	writeFacesCmd	tentative	writes command 1 (first face, count): GDB_Faces in readCommands, separate triangles in N64Model::buildDisplayList
+method	writeTextureCmd__12GolModelBasell	writeBoneCmd	tentative	writes command 5: GDB_Bone in readCommands, a bone matrix in N64Model::buildSkinnedDisplayList
+method	getYaw__14GolModelEntity	getScrollS	tentative	draw passes it to drawModelScrolled as the texture's s offset (N64Model::buildDisplayListScrolled)
+method	getPitch__14GolModelEntity	getScrollT	tentative	as getScrollS, for t
+method	setYaw__14GolModelEntityf	setScrollS	tentative	sets the s offset
+method	setPitch__14GolModelEntityf	setScrollT	tentative	sets the t offset
+method	getYawSpeed__14GolModelEntity	getScrollSpeedS	tentative	the s offset's speed (update), per 1000 time units
+method	getPitchSpeed__14GolModelEntity	getScrollSpeedT	tentative	the t offset's speed
+method	setYawSpeed__14GolModelEntityf	setScrollSpeedS	tentative	World: WDB 0x3F's first value
+method	setPitchSpeed__14GolModelEntityf	setScrollSpeedT	tentative	World: WDB 0x3F's second value
+method	hasSpin__14GolModelEntity	hasScrollSpeed	tentative	either scroll speed is not 0
+method	isSpinning__14GolModelEntity	isScrolling	tentative	the same test as hasSpin
+method	isRotated__14GolModelEntity	isEnvMapped	tentative	flags & 4: draw calls GolRenderDevice::drawModelEnvMapped
+method	setRotated__14GolModelEntity	setEnvMapped	tentative	sets flag 4
+method	clearRotated__14GolModelEntity	clearEnvMapped	tentative	clears flag 4

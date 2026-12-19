@@ -107,7 +107,7 @@ void SlideMotion::update(s32 dt) {
     if (probe.ground.z > next.z || obj->followsGround()) {
         next.z = probe.ground.z;
         normal = probe.normal;
-        if (obj->keepsSoundVolume()) {
+        if (obj->isPlayerObject()) {
             up = probe.normal;
             vec3_normalize(&up, &n);
             vec3_scaleTo(&along, &n, vec3_dot(&dir, &n));
@@ -133,6 +133,6 @@ void SlideMotion::update(s32 dt) {
         }
     }
     if (effect != -1) {
-        ((ParticleEffect*)gPlayer->findScriptEffect(effect))->emit((s32)obj, NULL, -1);
+        ((ParticleEffect*)gPlayer->findScriptEffect(effect))->emit(obj, NULL, -1);
     }
 }

@@ -212,12 +212,12 @@ EmitterSlot* ParticleEffectSet::startEffect(const char* name, Vec3f* pos, Vec3f*
     u32 s;
     u32 i;
 
-    for (s = 0; s < UNK_80129ED0_SLOTS; s++) {
+    for (s = 0; s < EMITTER_SLOT_COUNT; s++) {
         if (!slotInUse(&slots[s])) {
             break;
         }
     }
-    if (s == UNK_80129ED0_SLOTS) {
+    if (s == EMITTER_SLOT_COUNT) {
         return NULL;
     }
     for (i = 0; i < emitterCount; i++) {

@@ -106,7 +106,7 @@ s32 SoundMenuSlider::render() {
         if (strcmp(desc->names[0], "SDM") == 0) {
             TextRenderer* text = gTextRenderer;
             text->scale = 1.2f;
-            text->unk14 = 1;
+            text->color = 1;
             text->draw("BACK", anchor, -1.0f, -5.3f, 4.0f);
         }
         anchor->obj->obj->getSkeletonPos(&root);

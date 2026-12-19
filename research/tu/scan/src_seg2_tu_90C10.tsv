@@ -5,36 +5,36 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C8D94	acquireTextures__15TrackObjManagerPCc	340	0	0	ok	-	2	0		no
 800C8EE8	releaseTextures__15TrackObjManagerPCcP13N64TextureSet	272	0	0	shared D_800B4680	-	2	0		no
 800C8FF8	acquireMaterials__15TrackObjManagerPCc	312	0	0	align	-	2	0		no
-800C9130	acquireSkeleton__15TrackObjManagerPCcPPv	552	1	1	shared D_800B4688	-	4	0		ro-no
-800C9358	releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePPv	524	0	0	shared D_800B4688	-	4	0		no
+800C9130	acquireSkeleton__15TrackObjManagerPCcPP9BbbRecord	552	1	1	shared D_800B4688	-	4	0		ro-no
+800C9358	releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePP9BbbRecord	524	0	0	shared D_800B4688	-	4	0		no
 800C9564	acquireAnims__15TrackObjManagerPCcl	548	0	0	shared D_800B4688	-	3	0		no
 800C9788	releaseAnims__15TrackObjManagerPCcP17GolAnimationTable	284	0	0	shared D_800B4688	-	2	0		no
-800C98A4	acquireBdb__15TrackObjManagerPCc	308	0	0	shared D_800B4688	-	2	0		no
+800C98A4	acquireBspTree__15TrackObjManagerPCc	308	0	0	shared D_800B4688	-	2	0		no
 800C99D8	acquireModel__15TrackObjManagerPCcl	396	0	0	shared D_800B4688	-	2	0		no
 800C9B64	releaseModel__15TrackObjManagerPCclP8N64Model	280	0	0	shared D_800B4688	-	2	0		no
 800C9C7C	drawWorld__15TrackObjManager	728	0	0	shared D_800B4688	-	1	4		no
 800C9F54	acquireBoundingVolume__15TrackObjManagerPCc	312	0	0	shared D_800B4688	-	2	0		no
 800CA08C	makeBillboard__15TrackObjManagerPCc	296	0	0	shared D_800B4688	-	3	0		no
-800CA1B4	deleteTrail__15TrackObjManagerPv	44	0	0	shared D_800B4688	-	0	0		no
+800CA1B4	deleteTrail__15TrackObjManagerP5Trail	44	0	0	shared D_800B4688	-	0	0		no
 800CA1E0	makeTrail__15TrackObjManager	36	1	1	shared D_800B4688	-	0	0		ro-no
-800CA204	deleteParticles__15TrackObjManagerPv	44	0	0	shared D_800B4688	-	0	0		no
+800CA204	deleteParticles__15TrackObjManagerP14ParticleSystem	44	0	0	shared D_800B4688	-	0	0		no
 800CA230	makeParticles__15TrackObjManager	36	1	1	shared D_800B4688	-	0	0		ro-no
 800CA254	deleteBillboard__15TrackObjManagerP12GolBillboard	36	0	0	shared D_800B4688	-	0	0		no
 800CA278	deleteBounded__15TrackObjManagerP16GolBoundedEntity	28	0	0	shared D_800B4688	-	0	0		no
 800CA294	makeBounded__15TrackObjManager	72	0	0	shared D_800B4688	-	0	0		no
 800CA2DC	releaseBoundingVolume__15TrackObjManagerPCcP17GolBoundingVolume	252	0	0	shared D_800B4688	-	2	0		no
-800CA3D8	func_800CA3D8	8	0	0	shared D_800B4688	-	0	0		no
-800CA3E0	func_800CA3E0	44	1	1	shared D_800B4688	-	0	0		ro-no
-800CA40C	func_800CA40C	76	0	0	shared D_800B4688	-	0	0		no
+800CA3D8	update__15TrackObjManagerl	8	0	0	shared D_800B4688	-	0	0		no
+800CA3E0	endScene__15TrackObjManager	44	1	1	shared D_800B4688	-	0	0		ro-no
+800CA40C	beginScene__15TrackObjManager	76	0	0	shared D_800B4688	-	0	0		no
 800CA458	deleteEntity__15TrackObjManagerP14GolModelEntity	60	0	0	shared D_800B4688	-	0	0		no
 800CA494	makeEntity__15TrackObjManagerl	204	0	0	shared D_800B4688	-	1	0		no
-800CA560	deleteCulledEntity__15TrackObjManagerP17GolBspModelEntity	60	1	1	shared D_800B4688	-	0	0		ro-no
-800CA59C	makeCulledEntity__15TrackObjManager	104	0	0	shared D_800B4688	-	0	0		no
+800CA560	deleteBspEntity__15TrackObjManagerP17GolBspModelEntity	60	1	1	shared D_800B4688	-	0	0		ro-no
+800CA59C	makeBspEntity__15TrackObjManager	104	0	0	shared D_800B4688	-	0	0		no
 800CA604	deleteAnimEntity__15TrackObjManagerP17GolAnimatedEntity	60	0	0	shared D_800B4688	-	0	0		no
 800CA640	makeAnimEntity__15TrackObjManager	92	1	1	shared D_800B4688	-	1	0		ro-no
 800CA69C	deleteMaterialTable__15TrackObjManagerP21GolModelMaterialTable	56	0	0	shared D_800B4688	-	0	0		no
 800CA6D4	makeMaterialTable__15TrackObjManager	88	0	0	shared D_800B4688	-	0	0		no
-800CA72C	releaseBdb__15TrackObjManagerPCcP7BspTree	272	0	0	shared D_800B4688	-	2	0		no
+800CA72C	releaseBspTree__15TrackObjManagerPCcP7BspTree	272	0	0	shared D_800B4688	-	2	0		no
 800CA83C	releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet	272	0	0	shared D_800B4688	-	2	0		no
 800CA94C	findResource__15TrackObjManagerPCc	136	0	0	order	-	0	0		no
 800CA9D4	deleteTrackObj__15TrackObjManagerP8TrackObjP10ObjectDescUcUc	76	0	0	order	-	0	0		no

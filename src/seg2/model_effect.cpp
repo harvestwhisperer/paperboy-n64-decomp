@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/model_effect.h"
-#include "types/unk_800CAA20.h"
+#include "types/track_obj.h"
 #include "types/effect_record.h"
 #include "types/game.h"
 #include "types/gol_model_entity.h"
@@ -18,7 +18,6 @@
 #include "types/game_object.h"
 #include "types/game_settings.h"
 #include "types/player.h"
-#include "types/track_obj.h"
 #include "types/n64_material_set.h"
 #include "types/gol_material.h"
 #include "types/effect_resources.h"
@@ -55,7 +54,7 @@ void ModelEffect::deactivate() {
     Effect::deactivate();
 }
 
-void ModelEffect::takeResource(Unk_800CAA20* handle) {
+void ModelEffect::takeResource(TrackObj* handle) {
     Effect::takeResource(handle);
 }
 
@@ -65,12 +64,12 @@ void ModelEffect::releaseResource() {
 
 void ModelEffect::enable() {
     enabled = 1;
-    switch (record->unk0) {
+    switch (record->mode) {
         case 0x27:
             break;
         case 0x28:
-            if (unk1C != 0 && obj != 0) {
-                GolModelEntity* model = ((Unk_800CAA20*)obj)->model;
+            if (active != 0 && obj != 0) {
+                GolModelEntity* model = obj->entity;
                 model->halfExtent = -1.0f;
                 model->scale = 1.0f;
             }
@@ -98,7 +97,7 @@ static inline s32 vec3_isZero(Vec3f* v) {
 // and pushed toward the motion, two up-vectors above the owner. Without a model it claims the
 // record's model from list 1.
 s32 ModelEffect::update(s32 dt) {
-    if (unk1C != 0 && enabled != 0) {
+    if (active != 0 && enabled != 0) {
         if (obj != NULL) {
             Vec3f fwd;
             Vec3f up;
@@ -111,7 +110,7 @@ s32 ModelEffect::update(s32 dt) {
             owner->getMotion(&motion, &speed);
             pos = owner->pos;
             GolModelEntity* model = obj->entity;
-            if (record->unk0 == EDB_Grow) {
+            if (record->mode == EDB_Grow) {
                 GolMaterialSettings settings;
                 f32 scale = (u32)(dt * 30) * 0.001f;
                 scale += model->scale;
@@ -119,7 +118,7 @@ s32 ModelEffect::update(s32 dt) {
 
                 mat->exportTo(&settings);
                 settings.dstBlend = -0x1C - (s32)(scale * 7.0f);
-                mat->importFrom((GolRenderDeviceCaps*)gGameContextPtr->unk48->unk78, &settings);
+                mat->importFrom(gGameContextPtr->app->renderDevice, &settings);
                 if (scale >= 30.0f) {
                     disable();
                 } else {
@@ -145,7 +144,7 @@ s32 ModelEffect::update(s32 dt) {
                 dir = fwd;
                 angle = (gGameSettings->getThrowAngle() & 0xFF) - 50;
                 angle = angle * 0.9f * 0.017453292519944444;
-                if (gPlayer->unk1C4 != 0) {
+                if (gPlayer->arrowLeft != 0) {
                     angle = -angle;
                     dir.x -= side.x;
                     dir.y -= side.y;
@@ -177,7 +176,7 @@ s32 ModelEffect::update(s32 dt) {
                 model->setPosition(&pos);
             }
         } else {
-            takeResource(gEffectResources->lists[1].claimByName((const char*)&record->unk14, this));
+            takeResource(gEffectResources->lists[1].claimByName(record->name, this));
         }
     }
     return Effect::update(dt);
@@ -185,20 +184,19 @@ s32 ModelEffect::update(s32 dt) {
 
 s32 ModelEffect::draw() {
     Effect::draw();
-    if (unk1C != 0 && obj != 0) {
-        if (record->unk0 == EDB_Grow) {
+    if (active != 0 && obj != 0) {
+        if (record->mode == EDB_Grow) {
             if (enabled != 0) {
-                ((Unk_800CAA20*)obj)->model->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
+                obj->entity->draw(gGameContextPtr->app->renderDevice);
             }
         } else {
             s32 show = FALSE;
-            // Player 0x94, bit 4
-            if (gRouteMap->unk60 != 0 && enabled != 0) {
-                s32 bit = (*(u32*)((u8*)gPlayer + 0x94) >> 4) & 1;
+            if (gRouteMap->arrowsShown != 0 && enabled != 0) {
+                s32 bit = gPlayer->isFrozen();
                 show = bit == 0;
             }
             if (show) {
-                ((Unk_800CAA20*)obj)->model->draw((GolRenderDevice*)gGameContextPtr->unk48->unk78);
+                obj->entity->draw(gGameContextPtr->app->renderDevice);
             }
         }
     }

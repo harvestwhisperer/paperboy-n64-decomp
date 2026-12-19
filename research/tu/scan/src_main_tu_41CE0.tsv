@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800410E0	sendAxisChange__11InputDeviceffUl	400					0	0		start
 80041270	updateRepeat__11InputDevicel	520	1	1	-	-	0	0		open
-80041478	pakCheck__11InputDevice	40	0	0	-	-	1	0		no
+80041478	motorReset__11InputDevice	40	0	0	-	-	1	0		no
 800414A0	disable__11InputDevice	12	1	1	shared _vt.11InputDevice	-	0	0		ro-no
 800414AC	enable__11InputDevice	12	0	0	shared _vt.11InputDevice	-	0	0		no
 800414B8	isActive__11InputDevice	12	0	0	shared _vt.11InputDevice	-	0	0		no
@@ -9,8 +9,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800414CC	func_800414CC	8	0	0	shared _vt.11InputDevice	-	0	0		no
 800414D4	getAxisCount__11InputDevice	8	0	0	shared _vt.11InputDevice	-	1	0		no
 800414DC	getButtonCount__11InputDevice	8	0	0	shared _vt.11InputDevice	-	1	0		no
-800414E4	removeListener__11InputDevicePv	128	0	0	shared _vt.11InputDevice	-	0	0		no
-80041564	addListener__11InputDevicePv	28	0	0	shared _vt.11InputDevice	-	0	0		no
+800414E4	removeListener__11InputDeviceP12DirectionPad	128	0	0	shared _vt.11InputDevice	-	0	0		no
+80041564	addListener__11InputDeviceP12DirectionPad	28	0	0	shared _vt.11InputDevice	-	0	0		no
 80041580	getDirection__11InputDevicell	348	1	1	shared _vt.11InputDevice	-	4	0		ro-no
 800416DC	onInput__11InputDevicelll	28	0	0	shared _vt.11InputDevice	-	1	0		no
 800416F8	resetRepeatAxes__11InputDevice	120	0	0	shared _vt.11InputDevice	-	0	0		no
@@ -45,11 +45,11 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80041CBC	getDeviceType__11InputDevice	12	0	0	-	-	0	0		no
 80041CC8	getRepeatMask__11InputDevice	12	0	0	-	-	0	0		no
 80041CD4	getName__11InputDevice	8	0	0	-	-	0	0		no
-80041CDC	func_80041CDC	12	0	0	-	-	0	0		no
-80041CE8	func_80041CE8	12	0	0	-	-	0	0		no
+80041CDC	getNumAxes__11InputDevice	12	0	0	-	-	0	0		no
+80041CE8	getNumButtons__11InputDevice	12	0	0	-	-	0	0		no
 80041CF4	getRepeatRate__11InputDevice	12	0	0	-	-	0	0		no
 80041D00	getHandler__11InputDevice	12	1	1	-	-	0	0		open
-80041D0C	func_80041D0C	16	0	0	-	-	0	0		no
+80041D0C	getCodeType__10InputEvent	16	0	0	-	-	0	0		no
 80041D1C	Input_GetCodeType	12	0	0	-	-	0	0		no
 80041D28	getAnalogHooks__11InputDevice	12	0	0	-	-	0	0		no
 80041D34	isEnabled__11InputDevice		0	0	-	-	0	0		no

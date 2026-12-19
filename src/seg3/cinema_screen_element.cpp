@@ -63,11 +63,11 @@ void CinemaScreenElement::parseScreenToken(GolFileParser* parser, u32 token, Cin
 // Draws the element while running: lays it out first if needed, then has the subclass draw
 // its content into the rectangle when that lies on the screen.
 static inline u32 surfaceWidth(GolSurface* s) {
-    return s->unk26;
+    return s->width;
 }
 
 static inline u32 surfaceHeight(GolSurface* s) {
-    return s->unk28;
+    return s->height;
 }
 
 void CinemaScreenElement::draw(GolRenderDevice* dev) {
@@ -186,7 +186,7 @@ void CinemaScreenElement::update(f32 dt) {
 // Centres the element in the camera's viewport, in screen fractions, on the axes and sizes the
 // file did not give.
 void CinemaScreenElement::layout(GolRenderDevice* dev, f32 width, f32 height) {
-    Viewport vp = dev->unk8->viewport;
+    Viewport vp = dev->camera->viewport;
     s32 contentW;
     s32 contentH;
     s32 vw = vp.right - vp.left;

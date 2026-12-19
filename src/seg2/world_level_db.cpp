@@ -15,19 +15,19 @@ WorldLevelDb* WorldLevelDb::getInstance() {
 }
 
 void* WorldLevelDb::getWorld() {
-    return unk48;
+    return objects;
 }
 
 void WorldLevelDb::setName(const char* name) {
-    Name8_ToBaseName(unk6C, name);
+    Name8_ToBaseName(baseName, name);
 }
 
 void WorldLevelDb::getName(char* out) {
-    Name8_ToBaseName(out, unk6C);
+    Name8_ToBaseName(out, baseName);
 }
 
 WorldLevelDb::WorldLevelDb() {
-    unk48 = NULL;
+    objects = NULL;
     gWorldLevelDb = this;
 }
 
@@ -36,8 +36,8 @@ WorldLevelDb::~WorldLevelDb() {
 }
 
 void WorldLevelDb::load(const char* path, const char* name) {
-    unk0 = gObjectDescDb;
-    unk48 = gGameObjectManager;
+    objectDescs = gObjectDescDb;
+    objects = gGameObjectManager;
     Ldb_Read(path, this, 0, 1);
 }
 
@@ -48,7 +48,7 @@ void WorldLevelDb::clear() {
 void* WorldLevelDb::createObject(ObjectRecord* arg, s32 a2) {
     u8 a = arg->poseAnim;
     u8 b = arg->poseTime;
-    ScriptedObject* obj = unk48->makeObject(arg, a2);
+    ScriptedObject* obj = objects->makeObject(arg, a2);
     if ((obj->flags >> 5) & 1) {
         obj->setPose(a, b);
     }

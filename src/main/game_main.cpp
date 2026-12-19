@@ -71,7 +71,7 @@ void Game_InitHeaps(void) {
     N64FrameBuffer_SetHeapId(gFrameBufferHeap);
     N64DisplayList::setHeapId(gDisplayListHeap);
     N64RenderContext_SetHeapId(gDisplayListHeap);
-    GolStream::setSectorSize(gFileHeap);
+    GolStream::setHeapId(gFileHeap);
     GolDirEntry_SetHeapId(gFileHeap);
     MusAudioDriver_SetHeapId(gMusicHeap);
     N64ZBuffer::setHeapId(gSurfaceHeap);

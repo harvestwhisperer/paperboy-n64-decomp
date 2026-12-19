@@ -5,7 +5,7 @@
 
 class ScriptedObject;
 
-// vfunc2's parameter, which each behaviour reads its own way (passed in a register).
+// setParam's parameter, which each behaviour reads its own way (passed in a register).
 union MotionState_Arg {
     void* p;
     f32 f;

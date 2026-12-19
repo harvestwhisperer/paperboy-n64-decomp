@@ -9,7 +9,7 @@
   (`findTexture__15GolRenderDevicePCc`; asserts `"Mat def file references unknown texture: "` + name when
   missing), 0x2F a mode (tokens 0x30–0x37 → `unk10` 0–7, then a number unless 0 or 6), 0x38
   two modes (tokens 0x39–0x43 → `unk12`/`unk13` 0–10), 0x46/0x4D–0x50 a number into `unk13`.
-  The material gets the name (`unk14`) and `GolMaterial::importFrom__11GolMaterialP19GolRenderDeviceCapsP19GolMaterialSettings(device, &export)`.
+  The material gets the name (`unk14`) and `GolMaterial::importFrom__11GolMaterialP15GolRenderDeviceP19GolMaterialSettings(device, &export)`.
   `vfunc9` copies the settings from a source object instead (`MaterialSource`, slot 1:
   `(index, GolMaterialSettings*)`), `vfunc10` makes `count` default materials; `loadMaterials__19GolMaterialDatabase` loads
   (`vfunc7`) every material whose flag bit 0 is clear, applying the source's settings first.

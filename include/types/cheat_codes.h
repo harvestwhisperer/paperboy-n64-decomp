@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-#define UNK_800E84B4_CHEATS 23
+#define CHEAT_COUNT 23
 
 // One cheat code of the table gCheatTable (cheat_codes): its name and the function that turns it on
 // or off.
@@ -13,7 +13,7 @@ struct CheatCodes_Cheat {
 };
 SIZE_ASSERT(CheatCodes_Cheat, 0x10);
 
-// A cheat the player has entered (constructor __10CheatEntry): its index in the table.
+// A cheat the player has entered: its index in the table.
 class CheatEntry {
   public:
     /* 0x00 */ s32 index; // -1: none
@@ -32,15 +32,15 @@ class CheatEntry {
 };
 SIZE_ASSERT(CheatEntry, 0x18);
 
-// cheat_codes: the cheat codes (its one instance is gCheatCodes, GameSubContext::unk9C): the
+// cheat_codes: the cheat codes (its one instance is gCheatCodes, GameSubContext::cheats): the
 // entered cheats and the flags the cheat functions set, named after the cheats of the table.
 class CheatCodes {
   public:
     /* 0x000 */ u32 count;
-    /* 0x004 */ CheatEntry entries[UNK_800E84B4_CHEATS];
-    /* 0x22C */ s32 unk22C;
-    /* 0x230 */ s32 unk230;
-    /* 0x234 */ s32 unk234;
+    /* 0x004 */ CheatEntry entries[CHEAT_COUNT];
+    /* 0x22C */ s32 unlockFirst12;
+    /* 0x230 */ s32 unlockFirst19;
+    /* 0x234 */ s32 unlockAll;
     /* 0x238 */ s32 noBundle;
     /* 0x23C */ s32 unk23C;
     /* 0x240 */ s32 invinc;
@@ -88,9 +88,9 @@ class CheatCodes {
     static void cheatHeadline(s32 on);
     static void cheatObvious(s32 on);
     static void func_800E89A4(s32 on);
-    static void func_800E89B4(s32 on);
-    static void func_800E89C4(s32 on);
-    static void func_800E89D4(s32 on);
+    static void setUnlockAll(s32 on);
+    static void setUnlockFirst19(s32 on);
+    static void setUnlockFirst12(s32 on);
     static void func_800E89E4(s32 on);
     static void func_800E89F4(s32 on);
     static void func_800E8A04(s32 on);

@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80136790	select__13MenuNameEntry	384	1	1	shared _vt.13MenuNameEntry	-	5	0		ro-no
 80136910	finishEntry__13MenuNameEntry	1116	1	1	shared _vt.13MenuNameEntry	-	9	0		ro-no
 80136D6C	decLength__13MenuNameEntry	24	0	0	shared _vt.13MenuNameEntry	-	0	0		no
-80136D84	func_80136D84	28	0	0	shared _vt.13MenuNameEntry	-	0	0		no
+80136D84	setName2__13MenuNameEntryPCc	28	0	0	shared _vt.13MenuNameEntry	-	0	0		no
 80136DA0	setName__13MenuNameEntryPCc	28	1	1	shared _vt.13MenuNameEntry	-	0	0		ro-no
 80136DBC	deleteLetter__13MenuNameEntry	40	0	0	shared _vt.13MenuNameEntry	-	0	0		no
 80136DE4	appendText__13MenuNameEntryPCc	96	0	0	shared _vt.13MenuNameEntry	-	0	0		no
@@ -24,10 +24,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80137094	getLength__13MenuNameEntry	12	0	0	shared _vt.13MenuNameEntry	-	0	0		no
 801370A0	getName__13MenuNameEntry	8	1	1	shared _vt.13MenuNameEntry	-	0	0		ro-no
 801370A8	incLength__13MenuNameEntry	16	0	0	shared _vt.13MenuNameEntry	-	0	0		no
-801370B8	func_801370B8	8	0	0	shared _vt.13MenuNameEntry	-	1	0		no
-801370C0	func_801370C0	8	1	1	shared _vt.13MenuNameEntry	-	1	0		ro-no
-801370C8	func_801370C8	8	0	0	shared _vt.13MenuNameEntry	-	1	0		no
-801370D0	func_801370D0	8	1	1	shared _vt.13MenuNameEntry	-	1	0		ro-no
+801370B8	pressCRight__13MenuNameEntry	8	0	0	shared _vt.13MenuNameEntry	-	1	0		no
+801370C0	pressCDown__13MenuNameEntry	8	1	1	shared _vt.13MenuNameEntry	-	1	0		ro-no
+801370C8	pressCUp__13MenuNameEntry	8	0	0	shared _vt.13MenuNameEntry	-	1	0		no
+801370D0	pressCLeft__13MenuNameEntry	8	1	1	shared _vt.13MenuNameEntry	-	1	0		ro-no
 801370D8	releaseUp__13MenuNameEntry	8	0	0	shared _vt.13MenuNameEntry	-	1	0		no
 801370E0	releaseDown__13MenuNameEntry	8	1	1	shared _vt.13MenuNameEntry	-	1	0		ro-no
 801370E8	releaseLeft__13MenuNameEntry	8	0	0	shared _vt.13MenuNameEntry	-	1	0		no

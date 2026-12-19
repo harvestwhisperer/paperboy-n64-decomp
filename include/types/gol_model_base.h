@@ -36,9 +36,9 @@ struct GolModelBase {
     u32 getCommand(s32 idx);
     u32* getCommands();
     void setCommand(s32 idx, u32 val);
-    void writeTriangleCmd(s32 idx, s32 arg2, s32 arg3, s32 arg4);
-    void writeStripCmd(s32 idx, s32 arg2, s32 arg3);
-    void writeTextureCmd(s32 idx, s32 val);
+    void writeLoadVerticesCmd(s32 idx, s32 arg2, s32 arg3, s32 arg4);
+    void writeFacesCmd(s32 idx, s32 arg2, s32 arg3);
+    void writeBoneCmd(s32 idx, s32 val);
     void writeMaterialCmd(s32 idx, s32 val);
     void writeEndCmd(s32 idx);
     s32 isDirty();
@@ -68,8 +68,12 @@ struct GolModelBase {
     virtual void getIndexArray(GdbModelIndexArray** out);
     virtual void markDirty(s32 flags);
     virtual void computeBounds(Vec3f* center, f32* radius, f32 scale);
-    virtual void vfunc16(VertexColorAdjust* op) asm("func_800237B4");
-    virtual void vfunc17() asm("func_80023788");
+    virtual void adjustColors(VertexColorAdjust* op);
+    virtual void restoreColors();
+
+    void computePlanes();
+    void mirrorY();
+    void allocFacesAndCommands(s32 faceCount, u32 commandCount);
 };
 
 inline s32 GolModelBase::hasCommands() {
@@ -110,7 +114,7 @@ inline void GolModelBase::setCommand(s32 idx, u32 val) {
     commands[idx] = val;
 }
 
-inline void GolModelBase::writeTriangleCmd(s32 idx, s32 arg2, s32 arg3, s32 arg4) {
+inline void GolModelBase::writeLoadVerticesCmd(s32 idx, s32 arg2, s32 arg3, s32 arg4) {
     commands[idx] = 0;
     commands[idx] |= (arg2 & 0x3F) << 22;
     commands[idx] |= ((arg4 - 1) & 0x3F) << 16;
@@ -118,14 +122,14 @@ inline void GolModelBase::writeTriangleCmd(s32 idx, s32 arg2, s32 arg3, s32 arg4
     dirtyFlags = 1;
 }
 
-inline void GolModelBase::writeStripCmd(s32 idx, s32 arg2, s32 arg3) {
+inline void GolModelBase::writeFacesCmd(s32 idx, s32 arg2, s32 arg3) {
     commands[idx] = 0x10000000;
     commands[idx] |= (arg3 & 0xFFF) << 16;
     commands[idx] |= arg2 & 0xFFFF;
     dirtyFlags = 1;
 }
 
-inline void GolModelBase::writeTextureCmd(s32 idx, s32 val) {
+inline void GolModelBase::writeBoneCmd(s32 idx, s32 val) {
     commands[idx] = 0x50000000;
     commands[idx] |= val & 0xFFFFFF;
     dirtyFlags = 1;
@@ -159,7 +163,7 @@ inline GolFacePlane* GolModelBase::getPlane(s32 idx) {
 }
 
 inline s32 GolModelBase::hasNormals() {
-    u16 val = positions->unk2;
+    u16 val = positions->type;
     // the named constant keeps the compiler from turning this into a range test
     s32 two = 2;
     s32 result = 0;
@@ -170,7 +174,7 @@ inline s32 GolModelBase::hasNormals() {
 }
 
 inline u32 GolModelBase::getFaceCount() {
-    return faces->unk0;
+    return faces->count;
 }
 
 inline GdbModelIndexArray* GolModelBase::getIndexArrayPtr() {

@@ -7,7 +7,7 @@
 
 extern "C" {
 extern CheatCodes* gCheatCodes;
-extern CheatCodes_Cheat gCheatTable[UNK_800E84B4_CHEATS];
+extern CheatCodes_Cheat gCheatTable[CHEAT_COUNT];
 }
 
 #endif

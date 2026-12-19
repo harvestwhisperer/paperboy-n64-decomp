@@ -13,9 +13,9 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `countFlag30__14LevelSlotFlags` | counts slots with flag 30 | `countSubscribers__11LevelRecord`, `isTargetReached__10LevelTableUc`, `drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol` | matching | |
-| `countFlag31__14LevelSlotFlags` | counts slots with flag 31 | `countMarked__11LevelRecord` | matching | |
-| `countFlag30Copy__14LevelSlotFlags` | the same as `countFlag30__14LevelSlotFlags` | `getSubscriberCount__11LevelRecord` | matching | |
+| `countSubscribed__14LevelSlotFlags` | counts slots with flag 30 | `countSubscribers__11LevelRecord`, `isTargetReached__10LevelTableUc`, `drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol` | matching | |
+| `countUsed__14LevelSlotFlags` | counts slots with flag 31 | `countUsed__11LevelRecord` | matching | |
+| `countSubscribedCopy__14LevelSlotFlags` | the same as `countSubscribed__14LevelSlotFlags` | `getSubscriberCount__11LevelRecord` | matching | |
 | `__14LevelSlotFlags` | constructor (asm label; mangled `__14LevelSlotFlags`) | `__11LevelRecord` | matching | `__14LevelSlotFlags` |
 
 ## Reported to the coordinator

@@ -1,0 +1,27 @@
+# Pass 21, worker U: functions and data. Every method is in its `func_<vram>` spelling.
+# Rows marked [no label] are declared without an asm label (the atlas row is already func_X__<class>).
+kind	old	new	status	why
+# The pad's C buttons: MenuInput's button map is indexed by the N64 button bit (bit 0 CONT_F = C right, 1 C left, 2 C down, 3 C up)
+vslot	UiElement::vfunc71	pressCLeft	tentative	gMenuInputButtonMap[1] (L_CBUTTONS) = 24 -> handleAction(11) -> vfunc71; every override is empty
+vslot	UiElement::vfunc72	pressCUp	tentative	gMenuInputButtonMap[3] (U_CBUTTONS) = 28 -> handleAction(13) -> vfunc72; every override is empty
+vslot	UiElement::vfunc73	pressCDown	tentative	gMenuInputButtonMap[2] (D_CBUTTONS) = 26 -> handleAction(15) -> vfunc73; every override is empty
+vslot	UiElement::vfunc74	pressCRight	tentative	gMenuInputButtonMap[0] (R_CBUTTONS) = 22 -> handleAction(17) -> vfunc74; every override is empty
+vslot	UiElement::vfunc75	playSelectAnim	tentative	plays animation 0xB8; called by UiCmd_SelectSnd/SelectSdls/SelectSdlm; sibling of playIdleAnim
+func	func_800D966C	UiCmd_SkipMovie	tentative	sets GameSubContext::unk5C8, which CinemaState::update takes as a request for the next movie
+func	func_800D9770	UiCmd_ReturnToLevelSelect	tentative	result 0x2F: game_session_frame calls UiManager::returnToLevelSelect; "GMQ"/"GMMC" Back
+func	func_800D9870	UiCmd_SetTurnSensitivity	named	command of slider "SE4", labelled "Turning Sensitivity" in UI.LDB; DrivingMotion scales the steering by it
+method	func_pal_800DFCAC	isInsertPakShown	tentative	getter of UiManager::unk12C ("INSERT CONTROLLER%CPAK NOW")
+method	func_pal_800DFCB8	setInsertPakShown	tentative	its setter
+method	func_800EB57C	prevAnimAll	tentative	ObjectTable: prevAnim on every object but the first; Player::prevAnim
+method	func_800EB5F0	nextAnimAll	tentative	ObjectTable: nextAnim on every object but the first; Player::nextAnim
+method	func_800F1B40	isCommandItem	tentative	ObjectRecord: objectClass == 2, the class buildElements gives to makeCommandItem; no caller
+method	func_800F469C	getBoss	tentative	getter of GameObjectManager::unk4DC
+method	func_800F9838	tiltsToGround	tentative	!(desc->flags & 0x2000), OCB keyword NoGroundTilt (forward_motion); sibling of followsGround, staysUpright
+method	func_800FA9FC	isCollideObject	tentative	GameObject flag 0x100, set only by CollideObject::reset [no label]
+method	func_800FA9EC	isHouseObject	tentative	GameObject flag 0x400, set only by HouseObject::reset [no label]
+method	func_800FA9E0	isPaper	tentative	GameObject flag 0x10000, set only on "gopapr" objects; coins and S_PAPHIT need it [no label]
+method	func_800FA9CC	setPaper	tentative	sets flag 0x10000 [no label]
+method	func_800FA9BC	isScored	tentative	flag 0x20000, set by ScriptedObject::addScore the first time [no label]
+method	func_800FA9A8	setScored	tentative	sets flag 0x20000 [no label]
+method	func_80136D84	setName2	tentative	MenuNameEntry: setter of name2; no caller
+data	D_80127964	gCoinsNeededTimer	tentative	LevelSign::pressDown sets 3000 ms; drawInfoPanel shows "GET n" coins while it runs; pair of gLockedLevelTimer

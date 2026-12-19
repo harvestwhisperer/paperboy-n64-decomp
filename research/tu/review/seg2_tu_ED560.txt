@@ -13,10 +13,10 @@ no | setAnimatedImage__12GolBillboardP21GolModelMaterialTablelfff | 801253CC | 0
 no | setImage__12GolBillboardP11GolMaterialfff | 80125434 | 0x84 | - | - | tbl:_vt.12GolBillboard n64_billboard:1 | - | sqrtf gol_world_entity | 1 | - | - | -
 no | __12GolBillboard | 801254B8 | 0x6C | - | - | n64_platform:1 n64_scene:1 track_obj_manager:1 | - | gol_world_entity | 3 | - | - | -
 no | getFrames__12GolBillboard | 80125524 | 0xC | - | - | - | - | - | 0 | - | - | 5: world tiled_surface mus_sound_source input_manager gol_file_parser
-open ro:- da:- | setViewDistance__12GolBillboardf | 80125530 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | getViewDistance__12GolBillboard | 80125538 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | clearFacing__12GolBillboard | 80125544 | 0x10 | - | - | - | - | - | 0 | - | - | -
-no | setFacing__12GolBillboardP5Vec3f | 80125554 | 0x2C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setMaxDistSq__12GolBillboardf | 80125530 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getMaxDistSq__12GolBillboard | 80125538 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | clearAxis__12GolBillboard | 80125544 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | setAxis__12GolBillboardP5Vec3f | 80125554 | 0x2C | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setPosition__12GolBillboardP5Vec3f | 80125580 | 0x1C | - | - | tbl:_vt.12N64Billboard tbl:_vt.12GolBillboard | - | gol_world_entity | 0 | - | - | 1: gol_world_entity
 no | setHeight__12GolBillboardf | 8012559C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | setWidth__12GolBillboardf | 801255A4 | 0x8 | - | - | - | - | - | 0 | - | - | -
@@ -25,5 +25,5 @@ no | getHeight__12GolBillboard | 801255C8 | 0xC | - | - | - | - | - | 0 | - | - 
 no | getWidth__12GolBillboard | 801255D4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | setMaterial__12GolBillboardP11GolMaterial | 801255E0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | isAnimated__12GolBillboard | 801255E8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | hasFacing__12GolBillboard | 801255F4 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | hasAxis__12GolBillboard | 801255F4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | hasImage__12GolBillboard | 80125600 | 0xC | - | - | - | - | - | 0 | - | - | -

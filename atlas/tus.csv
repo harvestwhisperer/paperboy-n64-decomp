@@ -590,8 +590,8 @@ pad/seg2_800FAB1C,pad,C2EFC-C2F00,C30FC-C3100,split,linker padding: junk bytes
 src/seg2/scripted_object,game,C2F00-CA334,C3100-CA534,split,pad
 pad/seg2_80101F54,pad,CA334-CA340,CA534-CA540,split,linker padding: junk bytes
 src/seg2/pulsing_object,game,CA340-CA5E0,CA540-CA7E0,split,pad
-src/seg2/tu_CA5E0,game,CA5E0-CA700,CA7E0-CA900,split,junk
-src/seg2/tu_CA700,game,CA700-CA7AC,CA900-CA9AC,split,review
+src/seg2/house_object,game,CA5E0-CA700,CA7E0-CA900,split,junk
+src/seg2/bright_object,game,CA700-CA7AC,CA900-CA9AC,split,review
 pad/seg2_801023CC,pad,CA7AC-CA7B0,CA9AC-CA9B0,split,linker padding: junk bytes
 src/seg2/tu_CA7B0,game,CA7B0-CA85C,CA9B0-CAA5C,split,pad
 pad/seg2_8010247C,pad,CA85C-CA860,CAA5C-CAA60,split,linker padding: junk bytes
@@ -599,11 +599,11 @@ src/seg2/player,game,CA860-CFE14,CAA60-D0014,split,pad
 pad/seg2_80107A34,pad,CFE14-CFE20,D0014-D0020,split,linker padding: junk bytes
 src/seg2/collectable,game,CFE20-D0198,D0020-D0398,split,pad
 pad/seg2_80107DB8,pad,D0198-D01A0,D0398-D03A0,split,linker padding: junk bytes
-src/seg2/tu_D01A0,game,D01A0-D024C,D03A0-D044C,split,pad
+src/seg2/vehicle_object,game,D01A0-D024C,D03A0-D044C,split,pad
 pad/seg2_80107E6C,pad,D024C-D0250,D044C-D0450,split,linker padding: junk bytes
 src/seg2/newspaper,game,D0250-D03EC,D0450-D05EC,split,pad
 pad/seg2_8010800C,pad,D03EC-D03F0,D05EC-D05F0,split,linker padding: junk bytes
-src/seg2/tu_D03F0,game,D03F0-D049C,D05F0-D069C,split,pad
+src/seg2/character_object,game,D03F0-D049C,D05F0-D069C,split,pad
 pad/seg2_801080BC,pad,D049C-D04A0,D069C-D06A0,split,linker padding: junk bytes
 src/seg2/collide_object,game,D04A0-D0704,D06A0-D0904,split,pad
 pad/seg2_80108324,pad,D0704-D0710,D0904-D0910,split,linker padding: junk bytes

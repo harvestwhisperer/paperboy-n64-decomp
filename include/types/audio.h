@@ -177,9 +177,9 @@ class MusAudioDriver : public AudioDriver {
     /* 0x5C */ u8* heap;
     /* 0x60 */ u8* ptrbank;
     /* 0x64 */ u8* wbk;
-    /* 0x68 */ MusMusicBank* unk68;
-    /* 0x6C */ class MusSoundBank* unk6C;
-    /* 0x70 */ s32 unk70;
+    /* 0x68 */ MusMusicBank* musicBanks;
+    /* 0x6C */ class MusSoundBank* soundBanks;
+    /* 0x70 */ s32 paused;
     /* 0x74 */ void* sched;
 
     MusAudioDriver();
@@ -197,6 +197,11 @@ class MusAudioDriver : public AudioDriver {
     virtual void update(s32 dt);
 
     void syncAudioThread();
+
+    void setScheduler(void* arg);
+    s32 getChannelCount();
+    s32 isPaused();
+    void clear();
 };
 
 class GameMusic : public MusAudioDriver {

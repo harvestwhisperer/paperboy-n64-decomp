@@ -14,7 +14,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8000CA48	func_8000CA48	12	0	0	shared D_80000AE0	-	0	0		no
 8000CA54	getArchiveCount__6GolApp	12	0	0	shared D_80000AE0	-	0	0		no
 8000CA60	func_8000CA60	12	1	1	shared D_80000AE0	-	0	0		ro-no
-8000CA6C	func_8000CA6C	12	0	0	shared D_80000AE0	-	0	0		no
+8000CA6C	usesZBuffer__6GolApp	12	0	0	shared D_80000AE0	-	0	0		no
 8000CA78	func_8000CA78	12	0	0	shared D_80000AE0	-	0	0		no
 8000CA84	setMaxFrameTicks__6GolAppl	8	0	0	shared D_80000AE0	-	0	0		no
 8000CA8C	getMaxFrameTicks__6GolApp	12	0	0	shared D_80000AE0	-	0	0		no

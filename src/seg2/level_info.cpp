@@ -13,7 +13,7 @@ LevelInfo::LevelInfo() {
     timeLimit = 0;
     startSubscribers = 0;
     this->kind = 0;
-    unk54 = 0;
+    allowsClockStop = 0;
     untimed = 0;
     grade1 = 0;
     grade2 = 0;
@@ -47,8 +47,8 @@ LevelInfo::~LevelInfo() {
     }
 }
 
-// Sets unk0 to a copy of s.
-void LevelInfo::func_800CDE30(const char* s) {
+// Sets the title to a copy of s.
+void LevelInfo::setTitle(const char* s) {
     if (title != NULL) {
         delete[] title;
     }
@@ -72,7 +72,7 @@ s32 LevelInfo::getTimeLimit() {
     return timeLimit;
 }
 
-// One of the unk3C entries of unk40, at random (the gRandTable table).
+// One of the pickCount entries of `picks`, at random (the gRandTable table).
 u8 LevelInfo::pickRandomEntry() {
     gRandIndex = (gRandIndex + 1) & 0x3FF;
     return picks[(u8)gRandTable[gRandIndex] % pickCount];

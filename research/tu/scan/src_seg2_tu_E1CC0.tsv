@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80119ED4	disable__11ModelEffect	8	0	0	shared _vt.11ModelEffect	-	1	0		no
 80119EDC	enable__11ModelEffect	96	0	0	shared _vt.11ModelEffect	-	3	0		no
 80119F3C	releaseResource__11ModelEffect	28	0	0	shared _vt.11ModelEffect	-	1	0		no
-80119F58	takeResource__11ModelEffectP12Unk_800CAA20	28	0	0	shared _vt.11ModelEffect	-	1	0		no
+80119F58	takeResource__11ModelEffectP8TrackObj	28	0	0	shared _vt.11ModelEffect	-	1	0		no
 80119F74	deactivate__11ModelEffect	28	0	0	shared _vt.11ModelEffect	-	1	0		no
 80119F90	activate__11ModelEffect	28	1	1	shared _vt.11ModelEffect	-	1	0		ro-no
 80119FAC	release__11ModelEffect	28	0	0	shared _vt.11ModelEffect	-	1	0		no

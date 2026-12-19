@@ -28,8 +28,8 @@ void ObjectTable::startObjects() {
 }
 
 void ObjectTable::bindWorld() {
-    unk18 = gWorldObjectFactory;
-    unk1C = gCameraRig;
+    factory = gWorldObjectFactory;
+    cameraRig = gCameraRig;
 }
 
 void ObjectTable::func_800EB834() {
@@ -49,7 +49,7 @@ s32 ObjectTable::touchesPlayer(Vec3f* pos, f32 radius) {
     return player.overlaps(&sphere);
 }
 
-// Every object: vfunc41(arg, 1/6).
+// Every object: freeze(arg, 1/6).
 void ObjectTable::slowAll(s32 arg) {
     for (u32 i = 0; i < count; i++) {
         items[i]->freeze(arg, 1.0f / 6.0f);
@@ -63,7 +63,7 @@ void ObjectTable::draw() {
 }
 
 void ObjectTable::clearItems() {
-    unk18 = NULL;
+    factory = NULL;
     count = 0;
     capacity = 0;
 }
@@ -80,21 +80,21 @@ ObjectTable::ObjectTable() {
     items = NULL;
     capacity = 0;
     count = 0;
-    unk18 = NULL;
+    factory = NULL;
 }
 
 ObjectTable::~ObjectTable() {
 }
 
-// Every object but the first: vfunc36.
-void ObjectTable::func_800EB5F0() {
+// Every object but the first: nextAnim.
+void ObjectTable::nextAnimAll() {
     for (u32 i = 1; i < count; i++) {
         items[i]->nextAnim();
     }
 }
 
-// Every object but the first: vfunc37.
-void ObjectTable::func_800EB57C() {
+// Every object but the first: prevAnim.
+void ObjectTable::prevAnimAll() {
     for (u32 i = 1; i < count; i++) {
         items[i]->prevAnim();
     }

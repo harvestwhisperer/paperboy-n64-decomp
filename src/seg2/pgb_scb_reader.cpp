@@ -26,7 +26,7 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 }
 
 // Reads the records of the table gGroundTable (ground_table) from path: per record Name (a name and
-// the id keyword), Effect (a second name), the floats 0x2A..0x2C, 0x2E, 0x2F and the Reset flag.
+// the id keyword), Effect (a second name), the five driving factors and the Reset flag.
 void Pgb_Read(const char* path) {
     GolBinParser parser;
     parser.selectDriver(path);
@@ -53,23 +53,23 @@ void Pgb_Read(const char* path) {
                 case PGB_Effect:
                     strncpy(rec->effect, (char*)nextString(&parser), 8);
                     break;
-                case 0x2B:
-                    rec->unk4 = parser.readFloat();
+                case PGB_SpeedFactor:
+                    rec->speedFactor = parser.readFloat();
                     break;
-                case 0x2A:
-                    rec->unk8 = parser.readFloat();
+                case PGB_TurnFactor:
+                    rec->turnFactor = parser.readFloat();
                     break;
-                case 0x2C:
-                    rec->unkC = parser.readFloat();
+                case PGB_SpeedKeep:
+                    rec->speedKeep = parser.readFloat();
                     break;
                 case PGB_Reset:
-                    rec->unk20 = 1;
+                    rec->resetsPlayer = 1;
                     break;
-                case 0x2E:
-                    rec->unk24 = parser.readFloat();
+                case PGB_SlideThreshold:
+                    rec->slideThreshold = parser.readFloat();
                     break;
-                case 0x2F:
-                    rec->unk28 = parser.readFloat();
+                case PGB_SlideDamping:
+                    rec->slideDamping = parser.readFloat();
                     break;
             }
         }
@@ -79,7 +79,7 @@ void Pgb_Read(const char* path) {
 }
 
 // Reads path into gRoute's slots (route): an optional PlayerMark vector (dropped), then per slot
-// a name, `[n]` (key, value) pairs and an optional Position vector for its unk14.
+// a name, `[n]` (key, value) pairs and an optional Position vector for its position.
 void Scb_Read(const char* path) {
     Vec3f v;
     GolBinParser parser;
@@ -119,7 +119,7 @@ void Scb_Read(const char* path) {
             v.x = parser.readFloat();
             v.y = parser.readFloat();
             v.z = parser.readFloat();
-            slot->unk14 = v;
+            slot->position = v;
             parser.expectToken(TOKEN_CLOSE_BRACE);
         }
     }

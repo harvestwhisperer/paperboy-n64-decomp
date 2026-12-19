@@ -1,4 +1,4 @@
 # src/main/n64_material  us rom 2F700-2F74C  vram 8002EB00-8002EB4C  2 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | func_8002EB00 | 8002EB00 | 0x8 | - | func_8002EB08 | n64_material_set:1 n64_render_context:1 | - | - | 0 | - | - | -
-no | func_8002EB08 | 8002EB08 | 0x44 | - | - | n64_material_set:1 n64_render_context:1 | func_8002EB00 | - | 0 | - | - | -
+START | unload__11N64Material | 8002EB00 | 0x8 | - | load__11N64Material | n64_material_set:1 n64_render_context:1 | - | - | 0 | - | - | -
+no | load__11N64Material | 8002EB08 | 0x44 | - | - | n64_material_set:1 n64_render_context:1 | unload__11N64Material | - | 0 | - | - | -

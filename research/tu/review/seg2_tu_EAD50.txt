@@ -1,13 +1,13 @@
 # src/seg2/gol_entity_group  us rom EAD50-EB720  vram 80122970-80123340  25 functions
 # rodata: 7 labels 800BD260-800BD320
 # data: 1 labels 801295C0-801295D0
-# table _vt.14GolEntityGroup (gol_entity_group, 20 ptrs): computeBounds__14GolEntityGroup getPosition__14GolEntityGroupP5Vec3f setPosition__14GolEntityGroupP5Vec3f update__14GolEntityGroupl draw__14GolEntityGroupP15GolRenderDevice adjustColors__14GolEntityGroupPv restoreColors__14GolEntityGroup localToWorld__14GolEntityGroupP5Vec3fT1 worldToLocal__14GolEntityGroupP5Vec3fT1 localToWorldDir__14GolEntityGroupP5Vec3fT1 worldToLocalDir__14GolEntityGroupP5Vec3fT1 setOrientation__14GolEntityGroupP5Vec3fT1 getAxes__14GolEntityGroupP5Vec3fT1 getRotation__14GolEntityGroupP5Mat3f setRotation__14GolEntityGroupP5Mat3f _._14GolEntityGroup  + elsewhere gol_world_entity:4
+# table _vt.14GolEntityGroup (gol_entity_group, 20 ptrs): computeBounds__14GolEntityGroup getPosition__14GolEntityGroupP5Vec3f setPosition__14GolEntityGroupP5Vec3f update__14GolEntityGroupl draw__14GolEntityGroupP15GolRenderDevice adjustColors__14GolEntityGroupP17VertexColorAdjust restoreColors__14GolEntityGroup localToWorld__14GolEntityGroupP5Vec3fT1 worldToLocal__14GolEntityGroupP5Vec3fT1 localToWorldDir__14GolEntityGroupP5Vec3fT1 worldToLocalDir__14GolEntityGroupP5Vec3fT1 setOrientation__14GolEntityGroupP5Vec3fT1 getAxes__14GolEntityGroupP5Vec3fT1 getRotation__14GolEntityGroupP5Mat3f setRotation__14GolEntityGroupP5Mat3f _._14GolEntityGroup  + elsewhere gol_world_entity:4
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | computeBounds__14GolEntityGroup | 80122970 | 0x23C | - | - | tbl:_vt.14GolEntityGroup | - | sqrtf gol_world_entity | 0 | - | - | -
 no | update__14GolEntityGroupl | 80122BAC | 0x13C | - | - | tbl:_vt.14GolEntityGroup | - | - | 1 | - | - | -
 no | EntityGroup_SetHeapId | 80122CE8 | 0xC | - | - | - | - | - | 0 | gEntityGroupHeapId | - | -
 no | restoreColors__14GolEntityGroup | 80122CF4 | 0x6C | - | - | tbl:_vt.14GolEntityGroup | - | - | 0 | - | - | -
-ro-no ro:shared _vt.14GolEntityGroup da:shared gEntityGroupHeapId | adjustColors__14GolEntityGroupPv | 80122D60 | 0x7C | - | - | tbl:_vt.14GolEntityGroup | - | - | 0 | - | - | -
+ro-no ro:shared _vt.14GolEntityGroup da:shared gEntityGroupHeapId | adjustColors__14GolEntityGroupP17VertexColorAdjust | 80122D60 | 0x7C | - | - | tbl:_vt.14GolEntityGroup | - | - | 0 | - | - | -
 no | getRotation__14GolEntityGroupP5Mat3f | 80122DDC | 0x34 | - | - | tbl:_vt.14GolEntityGroup | - | - | 0 | - | - | -
 ro-no ro:shared _vt.14GolEntityGroup da:shared gEntityGroupHeapId | setRotation__14GolEntityGroupP5Mat3f | 80122E10 | 0x7C | - | - | tbl:_vt.14GolEntityGroup | - | - | 0 | - | - | -
 no | getAxes__14GolEntityGroupP5Vec3fT1 | 80122E8C | 0x34 | - | - | tbl:_vt.14GolEntityGroup | - | - | 0 | - | - | -

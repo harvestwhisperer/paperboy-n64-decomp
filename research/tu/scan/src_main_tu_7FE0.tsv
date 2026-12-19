@@ -24,4 +24,4 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80008164	isAppOpen__11GameContext	16	0	0	-	-	0	0		no
 80008174	exists__11GameContext	16	0	0	-	-	0	0		no
 80008184	instance__11GameContext	16	0	0	-	-	0	0		no
-80008194	func_80008194		0	0	-	-	0	0		no
+80008194	usesBinaryFiles__11GameContext		0	0	-	-	0	0		no

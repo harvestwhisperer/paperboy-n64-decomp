@@ -23,12 +23,12 @@
 ## Functions (ROM order)
 | Function | What | Status |
 |---|---|---|
-| `askDeleteSave__11PakSaveMenu` | delete the save file first (modes 4/5) | matching |
+| `overwriteSave__11PakSaveMenu` | delete the save file first (modes 4/5) | matching |
 | `handleResult__11PakSaveMenul` | handle a screen's result code | matching |
-| `isPakUnreadable__11PakSaveMenu` | pak has files but no readable save | matching |
+| `isSaveMissing__11PakSaveMenu` | pak has files but no readable save | matching |
 | `isPakFull__11PakSaveMenu` | pak too full (free pages < 12 or 16 files) | matching |
-| `wasPakSwapped__11PakSaveMenu` | pak swapped (status 10) | matching |
-| `startMode__11PakSaveMenu` | open the screen that starts the mode | matching |
+| `isPakDamaged__11PakSaveMenu` | pak swapped (status 10) | matching |
+| `repairPak__11PakSaveMenu` | open the screen that starts the mode | matching |
 | `loadGame__11PakSaveMenu` | load the game, go to "LV1" | matching |
 | `saveGame__11PakSaveMenu`, `startSave__11PakSaveMenu` | save the game (modes 5, 4) | matching |
 | `buildSaveImage__11PakSaveMenu` | build the save image (`PakSaveMenu_Save`): options, entered cheats, each level's progress, high scores with their names pooled (ten at most), magic 12345 | matching |

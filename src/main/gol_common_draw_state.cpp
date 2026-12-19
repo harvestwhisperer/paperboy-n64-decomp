@@ -14,12 +14,12 @@ s32 GolCommonDrawState::vfunc33() {
 }
 
 GolRenderDevice* GolCommonDrawState::getCurrentDevice() {
-    return this->unk1C;
+    return this->currentDevice;
 }
 
 GolCommonDrawState::GolCommonDrawState() {
-    this->unk18 = NULL;
-    this->unk1C = NULL;
+    this->devices = NULL;
+    this->currentDevice = NULL;
 }
 
 s32 GolCommonDrawState::resetMode(s32 a, s32 b, s32 c, s32 d) {
@@ -37,7 +37,7 @@ s32 GolCommonDrawState::resetMode(s32 a, s32 b, s32 c, s32 d) {
 }
 
 void GolCommonDrawState::close() {
-    GolRenderDevice* node = this->unk18;
+    GolRenderDevice* node = this->devices;
     while (node != NULL) {
         GolRenderDevice* nx = node->next;
         node->close();
@@ -47,7 +47,7 @@ void GolCommonDrawState::close() {
 }
 
 void GolCommonDrawState::suspend() {
-    GolRenderDevice* node = this->unk18;
+    GolRenderDevice* node = this->devices;
     while (node != NULL) {
         node->release();
         node = node->next;
@@ -63,9 +63,9 @@ s32 GolCommonDrawState::setMode(s32 a, s32 b, s32 c, s32 d) {
         return ret;
     }
 
-    GolRenderDevice* node = this->unk18;
+    GolRenderDevice* node = this->devices;
     while (node != NULL) {
-        if (node != this->unk1C) {
+        if (node != this->currentDevice) {
             node->restore();
         }
         node = node->next;
@@ -75,17 +75,17 @@ s32 GolCommonDrawState::setMode(s32 a, s32 b, s32 c, s32 d) {
 }
 
 void GolCommonDrawState::addDevice(GolRenderDevice* node) {
-    node->next = this->unk18;
-    this->unk18 = node;
+    node->next = this->devices;
+    this->devices = node;
 }
 
 void GolCommonDrawState::removeDevice(GolRenderDevice* node) {
-    GolRenderDevice* head = this->unk18;
+    GolRenderDevice* head = this->devices;
     if (head == NULL) {
         return;
     }
     if (node == head) {
-        this->unk18 = node->next;
+        this->devices = node->next;
         return;
     }
     GolRenderDevice* prev = head;

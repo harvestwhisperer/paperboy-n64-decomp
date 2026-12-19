@@ -64,16 +64,16 @@ s32 MenuSlider::pressUp() {
 void MenuSlider::releaseUp() {
 }
 
-void MenuSlider::vfunc71() {
+void MenuSlider::pressCLeft() {
 }
 
-void MenuSlider::vfunc72() {
+void MenuSlider::pressCUp() {
 }
 
-void MenuSlider::vfunc73() {
+void MenuSlider::pressCDown() {
 }
 
-void MenuSlider::vfunc74() {
+void MenuSlider::pressCRight() {
 }
 
 s8 MenuSlider::getStep() {
@@ -87,12 +87,12 @@ s32 MenuSlider::render() {
     TextRenderer* text = gTextRenderer;
     if (desc != NULL) {
         if (focused) {
-            text->unkC = 1;
-            text->unk14 = 5;
+            text->align = 1;
+            text->color = 5;
             text->scale = 1.1f;
         } else {
-            text->unkC = 1;
-            text->unk14 = 1;
+            text->align = 1;
+            text->color = 1;
             text->scale = 1.0f;
         }
         text->draw(desc->text, this, 3.0f, 1.5f, 1.5f);

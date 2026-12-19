@@ -27,7 +27,7 @@
 | `release__16MenuTextScroller` | slot 24: the base's | vtable | matching | |
 | `advance__16MenuTextScrollerl` | slot 26: the model's vfunc3, scrolls, wraps | vtable | matching | |
 | `reset__16MenuTextScroller` | slot 57: the base's | vtable | matching | |
-| `func_801364F8`..`releaseRight__16MenuTextScroller` | slots 74..64: empty or `return 1` | vtable | matching | |
+| `pressCRight__16MenuTextScroller`..`releaseRight__16MenuTextScroller` | slots 74..64: empty or `return 1` | vtable | matching | |
 
 ## Open questions
 - `ObjectRecord_Props6::entries` are text lines (`char[0x20]`); the struct still calls them

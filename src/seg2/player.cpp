@@ -59,10 +59,10 @@
 #include "types/route.h"
 #include "ids/sounds.h"
 #include "ids/songs.h"
+#include "ids/objects.h"
 #include "ids/tokens/obb.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
-#define FIELD(type, obj, off) (*(type*)((u8*)(obj) + (off)))
 
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
@@ -213,14 +213,14 @@ Trick gTricks[137] = {
 s32 gTrickCount = 137;
 s32 gRidingSoundDelay = 0;
 Player* gPlayer = NULL;
-// Ground points around the player that event 18 levels it on (left, right, front, back).
-Vec3f D_80128FDC = { 0.0f, 0.0f, 0.0f };
-Vec3f D_80128FE8 = { 0.0f, 0.0f, 0.0f };
-Vec3f D_80128FF4 = { 0.0f, 0.0f, 0.0f };
-Vec3f D_80129000 = { 0.0f, 0.0f, 0.0f };
+// Ground points around the player that event 18 levels it on (right, left, front, back).
+Vec3f gPlayerRightPoint = { 0.0f, 0.0f, 0.0f };
+Vec3f gPlayerLeftPoint = { 0.0f, 0.0f, 0.0f };
+Vec3f gPlayerFrontPoint = { 0.0f, 0.0f, 0.0f };
+Vec3f gPlayerBackPoint = { 0.0f, 0.0f, 0.0f };
 
 // The name of the pose held, for the score display.
-static char D_80129620[0x30];
+static char sPoseName[0x30];
 
 static inline s32 Vec_isZero(Vec3f* v) {
     s32 zero = FALSE;
@@ -266,10 +266,10 @@ static inline void Vec_scaleBy(Vec3f* v, f32 s) {
 
 // Drops `p` onto the ground under it (probe 0x3A4) when there is one.
 static inline void Player_dropCorner(Player* pl, Vec3f* p) {
-    pl->unk3A4.onGround = 0;
-    pl->unk3A4.pos = *p;
-    if (gWorldCollision->followGround(&pl->unk3A4)) {
-        *p = pl->unk3A4.ground;
+    pl->frontProbe.onGround = 0;
+    pl->frontProbe.pos = *p;
+    if (gWorldCollision->followGround(&pl->frontProbe)) {
+        *p = pl->frontProbe.ground;
     }
 }
 
@@ -292,185 +292,185 @@ s32 Player::exists() {
 }
 
 s32 Player::isAccelerateHeld() {
-    return unk154;
+    return accelerateHeld;
 }
 
 s32 Player::isBrakeHeld() {
-    return unk158;
+    return brakeHeld;
 }
 
 s32 Player::isTurnLeftHeld() {
-    return unk15C;
+    return turnLeftHeld;
 }
 
 s32 Player::isTurnRightHeld() {
-    return unk160;
+    return turnRightHeld;
 }
 
 s32 Player::isSkidLeftHeld() {
-    return unk164;
+    return skidLeftHeld;
 }
 
 s32 Player::isSkidRightHeld() {
-    return unk168;
+    return skidRightHeld;
 }
 
 s32 Player::isSkidForwardHeld() {
-    return unk16C;
+    return skidForwardHeld;
 }
 
 s32 Player::isSkidBackHeld() {
-    return unk170;
+    return skidBackHeld;
 }
 
 s32 Player::isWheelieHeld() {
-    return unk174;
+    return wheelieHeld;
 }
 
 s32 Player::isBunnyHopHeld() {
-    return unk178;
+    return bunnyHopHeld;
 }
 
 s32 Player::isThrowLeftHeld() {
-    return unk17C;
+    return throwLeftHeld;
 }
 
 s32 Player::isThrowRightHeld() {
-    return unk180;
+    return throwRightHeld;
 }
 
 s32 Player::isPose1Held() {
-    return unk184;
+    return pose1Held;
 }
 
 s32 Player::isPose2Held() {
-    return unk188;
+    return pose2Held;
 }
 
 s32 Player::isPose3Held() {
-    return unk18C;
+    return pose3Held;
 }
 
 s32 Player::isPose4Held() {
-    return unk190;
+    return pose4Held;
 }
 
 s32 Player::isPosing() {
-    return unk184 | unk188 | unk18C | unk190;
+    return pose1Held | pose2Held | pose3Held | pose4Held;
 }
 
-s32 Player::func_80107928() {
-    return unk198;
+s32 Player::hasFrontContact() {
+    return frontContact;
 }
 
-s32 Player::func_8010791C() {
-    return unk19C;
+s32 Player::hasBackContact() {
+    return backContact;
 }
 
-s32 Player::func_80107910() {
-    return unk1A0;
+s32 Player::isFrontGrounded() {
+    return frontGrounded;
 }
 
-s32 Player::func_80107904() {
-    return unk1A4;
+s32 Player::isBackGrounded() {
+    return backGrounded;
 }
 
-s32 Player::func_801078E8() {
-    return unk19C == 0 && unk198 == 0;
+s32 Player::hasNoContact() {
+    return backContact == 0 && frontContact == 0;
 }
 
-s32 Player::hasNoTarget() {
-    return unk1A4 == 0 && unk1A0 == 0;
+s32 Player::isAirborne() {
+    return backGrounded == 0 && frontGrounded == 0;
 }
 
-s32 Player::func_801078BC() {
+s32 Player::isStanding() {
     return state == 0x33;
 }
 
-s32 Player::func_801078B0() {
-    return unk1B4;
+s32 Player::isPoseArmed() {
+    return poseArmed;
 }
 
-s32 Player::func_801078A4() {
-    return unk1B8;
+s32 Player::isShadowVisible() {
+    return shadowVisible;
 }
 
-s32 Player::isInputLocked() {
-    return unk1C0;
+s32 Player::isLooking() {
+    return looking;
 }
 
-void Player::func_80107890(CollideObject* v) {
-    unk234 = v;
+void Player::setGroundObject(CollideObject* v) {
+    groundObject = v;
 }
 
-CollideObject* Player::func_80107884() {
-    return unk234;
+CollideObject* Player::getGroundObject() {
+    return groundObject;
 }
 
-void Player::func_80107860(s32 v) {
-    unk198 = v;
+void Player::setFrontContact(s32 v) {
+    frontContact = v;
     if (v != 0) {
-        func_80107810();
+        disarmPose();
     }
 }
 
-void Player::func_8010783C(s32 v) {
-    unk19C = v;
+void Player::setBackContact(s32 v) {
+    backContact = v;
     if (v != 0) {
-        func_80107810();
+        disarmPose();
     }
 }
 
 void Player::setWheelieHeld(s32 v) {
-    unk174 = v;
+    wheelieHeld = v;
 }
 
 void Player::func_8010782C(s32 v) {
     unk1B0 = v;
 }
 
-void Player::func_80107824(s32 v) {
-    unk1BC = v;
+void Player::setTurbo(s32 v) {
+    turbo = v;
 }
 
-void Player::func_80107818() {
-    unk1B4 = 1;
+void Player::armPose() {
+    poseArmed = 1;
 }
 
-void Player::func_80107810() {
-    unk1B4 = 0;
+void Player::disarmPose() {
+    poseArmed = 0;
 }
 
-void Player::func_80107804() {
-    unk1B8 = 1;
+void Player::showShadow() {
+    shadowVisible = 1;
 }
 
-void Player::func_801077FC() {
-    unk1B8 = 0;
+void Player::hideShadow() {
+    shadowVisible = 0;
 }
 
 s32 Player::isSkidTurning() {
-    return unk164 != 0 || unk168 != 0;
+    return skidLeftHeld != 0 || skidRightHeld != 0;
 }
 
 f32 Player::getStickX() {
-    return unk1D0;
+    return stickX;
 }
 
 f32 Player::getStickY() {
-    return unk1D4;
+    return stickY;
 }
 
-s32 Player::func_801077B4() {
-    return unk238;
+s32 Player::getPoseTime() {
+    return poseTime;
 }
 
-void Player::func_801077AC(f32 v) {
-    unk22C = v;
+void Player::setLean(f32 v) {
+    lean = v;
 }
 
-f32 Player::func_801077A0() {
-    return unk22C;
+f32 Player::getLean() {
+    return lean;
 }
 
 void Player::func_80107780(Vec3f* out) {
@@ -489,24 +489,24 @@ void Player::func_80107720(Vec3f* v) {
     unk248 = *v;
 }
 
-f32 Player::func_80107714() {
-    return unk230;
+f32 Player::getPitchRate() {
+    return pitchRate;
 }
 
-void Player::func_8010770C(f32 v) {
-    unk230 = v;
+void Player::setPitchRate(f32 v) {
+    pitchRate = v;
 }
 
 s32 Player::getStunTime() {
-    return unk1D8;
+    return stunTime;
 }
 
 GroundProbe* Player::getProbe0() {
-    return &unk260;
+    return &frontObjectProbe;
 }
 
 GroundProbe* Player::getProbe1() {
-    return &unk2CC;
+    return &backObjectProbe;
 }
 
 GroundProbe* Player::getProbe2() {
@@ -514,31 +514,31 @@ GroundProbe* Player::getProbe2() {
 }
 
 GroundProbe* Player::getProbe3() {
-    return &unk3A4;
+    return &frontProbe;
 }
 
 GroundProbe* Player::getProbe4() {
-    return &unk410;
+    return &backProbe;
 }
 
 GroundProbe* Player::getProbe5() {
-    return &unk47C;
+    return &headProbe;
 }
 
 s32 Player::getBumpDamage() {
-    return unk4E8;
+    return bumpDamage;
 }
 
 s32 Player::getHitDamage() {
-    return unk4EC;
+    return hitDamage;
 }
 
 s32 Player::getSlamDamage() {
-    return unk4F0;
+    return slamDamage;
 }
 
 s32 Player::getSmashDamage() {
-    return unk4F4;
+    return smashDamage;
 }
 
 s32 Player::func_80107694() {
@@ -557,28 +557,28 @@ void Player::addActions(u32 bits) {
     actions |= bits;
 }
 
-s32 Player::func_80107664() {
-    return unk1CC;
+s32 Player::hasBounced() {
+    return bounced;
 }
 
-void Player::func_8010765C(s32 v) {
-    unk1CC = v;
+void Player::setBounced(s32 v) {
+    bounced = v;
 }
 
 s32 Player::isArrowLeft() {
-    return unk1C4;
+    return arrowLeft;
 }
 
 s32 Player::isArrowRight() {
-    return unk1C8;
+    return arrowRight;
 }
 
-void Player::func_80107624(Vec3f* out) {
-    *out = unk500;
+void Player::getPathDir(Vec3f* out) {
+    *out = pathDir;
 }
 
-void Player::func_80107604(Vec3f* out) {
-    *out = unk50C;
+void Player::getNearPathPoint(Vec3f* out) {
+    *out = nearPathPoint;
 }
 
 TrickCounter::TrickCounter() {
@@ -666,8 +666,8 @@ s32 TrickCounter::award() {
             if (turns[0] >= forward && turns[1] >= gTricks[i].count[1] && turns[2] >= gTricks[i].count[2] &&
                 turns[3] >= gTricks[i].count[3]) {
                 pts = gTricks[i].points;
-                gRoundClock->addSecondsWhileRunning(gTricks[i].sfx);
-                func_80107500(gTricks[i].label, pts, gTricks[i].sfx);
+                gRoundClock->addSecondsWhileRunning(gTricks[i].seconds);
+                showAward(gTricks[i].label, pts, gTricks[i].seconds);
                 name = gTricks[i].name;
                 break;
             }
@@ -678,12 +678,12 @@ s32 TrickCounter::award() {
 }
 
 // Shows a trick's label and points ("+%d", "%d") on the HUD (gUiManager).
-void TrickCounter::func_80107500(const char* lbl, s32 a2, s32 a3) {
+void TrickCounter::showAward(const char* lbl, s32 a2, s32 a3) {
     UiManager* hud = gUiManager;
     char buf[0x18];
 
     shown = a2;
-    unk2C = a3;
+    shownSeconds = a3;
     label = lbl;
     hud->setTrickName(lbl);
     if (shown != 0) {
@@ -692,44 +692,44 @@ void TrickCounter::func_80107500(const char* lbl, s32 a2, s32 a3) {
         buf[0] = 0;
     }
     hud->setTrickPoints(buf);
-    if (unk2C != 0) {
-        sprintf(buf, "%d", unk2C);
+    if (shownSeconds != 0) {
+        sprintf(buf, "%d", shownSeconds);
     } else {
         buf[0] = 0;
     }
-    hud->setTrickScore(buf);
+    hud->setTrickTime(buf);
 }
 
-// vfunc57: the base's, then a fresh round state (flag 0x200).
+// The base's, then a fresh round state (flag 0x200).
 void Player::reset() {
     ScriptedObject::reset();
     speed = 0;
-    unk22C = 0.0f;
-    unk230 = 0.0f;
+    lean = 0.0f;
+    pitchRate = 0.0f;
     unk23C.x = 0.0f;
     unk23C.y = 0.0f;
     unk23C.z = 0.0f;
     unk248.x = 0.0f;
     unk248.y = 0.0f;
     unk248.z = 0.0f;
-    unk258 = 0;
-    unk25C = 0;
-    unk238 = 0;
+    aimTime = 0;
+    aimTarget = NULL;
+    poseTime = 0;
     actions = 0;
     flags |= 0x200;
 }
 
-// vfunc60: the stick, then the throw arrows.
+// The stick, then the throw arrows.
 void Player::setStick(s32 a1, f32 x, f32 y) {
-    unk1D0 = x;
-    unk1D4 = y;
+    stickX = x;
+    stickY = y;
     updateArrows();
 }
 
-// vfunc24: keeps the power-up (property 0x3A) in the game context, then the base's.
+// Keeps the power-up (property 0x3A) in the game context, then the base's.
 void Player::release() {
     GameSubContext* ctx = gGameSubContext;
-    ctx->unkE0 = getVar(OBB_VAR_POWERUP);
+    ctx->savedPowerUp = getVar(OBB_VAR_POWERUP);
     ScriptedObject::release();
 }
 
@@ -737,149 +737,149 @@ Player::~Player() {
     gPlayer = NULL;
 }
 
-// Action 0x154 pressed (message 0x8B): on the bike's states 0, 1, 0x40, 0x41 with a target, a
-// wheelie (kind 0x49) and two effect-3 bursts.
+// Action 0x154 pressed (message 0x8B): on the bike's states 0, 1, 0x40, 0x41 on the ground, a
+// turbo push (kind 0x49) and two effect-3 bursts.
 void Player::pressAccelerate() {
     u32 state;
 
-    unk154 = 1;
+    accelerateHeld = 1;
     state = this->state;
     actions |= 1;
     if (state < 2 || state == 0x40 || state == 0x41) {
-        if (!hasNoTarget()) {
+        if (!isAirborne()) {
             ScriptedObject::perform(0x49, 10);
             handleEvent(OBB_EV_Stand);
-            spitEffect(3, (s32)this);
-            spitEffect(3, (s32)this);
+            spitEffect(3, this);
+            spitEffect(3, this);
         }
     }
 }
 
 void Player::releaseAccelerate() {
-    unk154 = 0;
+    accelerateHeld = 0;
     actions &= ~0x1;
     sendInput(0x63);
 }
 
 void Player::pressBrake() {
-    unk158 = 1;
+    brakeHeld = 1;
     actions |= 0x2;
     sendInput(0x64);
 }
 
 void Player::releaseBrake() {
-    unk158 = 0;
+    brakeHeld = 0;
     actions &= ~0x2;
     sendInput(0x65);
 }
 
 void Player::pressTurnLeft() {
-    unk15C = 1;
+    turnLeftHeld = 1;
     actions |= 0x4;
     sendInput(0x66);
 }
 
 void Player::releaseTurnLeft() {
-    unk15C = 0;
+    turnLeftHeld = 0;
     actions &= ~0x4;
     sendInput(0x67);
 }
 
 void Player::pressTurnRight() {
-    unk160 = 1;
+    turnRightHeld = 1;
     actions |= 0x8;
     sendInput(0x68);
 }
 
 void Player::releaseTurnRight() {
-    unk160 = 0;
+    turnRightHeld = 0;
     actions &= ~0x8;
     sendInput(0x69);
 }
 
 void Player::pressSkidLeft() {
-    unk164 = 1;
+    skidLeftHeld = 1;
     actions |= 0x10;
     sendInput(0x6A);
 }
 
 void Player::releaseSkidLeft() {
-    unk164 = 0;
+    skidLeftHeld = 0;
     actions &= ~0x10;
     sendInput(0x6B);
 }
 
 void Player::pressSkidRight() {
-    unk168 = 1;
+    skidRightHeld = 1;
     actions |= 0x20;
     sendInput(0x6C);
 }
 
 void Player::releaseSkidRight() {
-    unk168 = 0;
+    skidRightHeld = 0;
     actions &= ~0x20;
     sendInput(0x6D);
 }
 
 void Player::pressSkidForward() {
-    unk16C = 1;
+    skidForwardHeld = 1;
 }
 
 void Player::releaseSkidForward() {
-    unk16C = 0;
+    skidForwardHeld = 0;
 }
 
 void Player::pressSkidBack() {
-    unk170 = 1;
+    skidBackHeld = 1;
 }
 
 void Player::releaseSkidBack() {
-    unk170 = 0;
+    skidBackHeld = 0;
 }
 
 void Player::windUpBunnyHop() {
-    unk178 = 1;
+    bunnyHopHeld = 1;
     sendInput(0x6E);
 }
 
 void Player::shortBunnyHop() {
-    unk178 = 0;
+    bunnyHopHeld = 0;
     actions |= 0x200;
     sendInput(0x6F);
 }
 
 void Player::fullBunnyHop() {
-    unk178 = 0;
+    bunnyHopHeld = 0;
     actions |= 0x400;
     sendInput(0x70);
 }
 
 void Player::pressLeanForward() {
-    unk14C = 1;
+    leanForwardHeld = 1;
     actions |= 0x4000000;
     sendInput(0x71);
 }
 
 void Player::releaseLeanForward() {
-    unk14C = 0;
+    leanForwardHeld = 0;
     actions &= ~0x4000000;
     sendInput(0x72);
 }
 
 void Player::pressLeanBack() {
-    unk150 = 1;
+    leanBackHeld = 1;
     actions |= 0x8000000;
     sendInput(0x73);
 }
 
 void Player::releaseLeanBack() {
-    unk150 = 0;
+    leanBackHeld = 0;
     actions &= ~0x8000000;
     sendInput(0x74);
 }
 
 void Player::pressWheelie() {
-    unk174 = 1;
+    wheelieHeld = 1;
     sendInput(0x75);
 }
 
@@ -890,17 +890,17 @@ void Player::windUpPowerup() {
 // The single-action presses and releases (PlayerInput::handleEvent): each sets its held
 // state, its `actions` bit and sends its message.
 void Player::activatePowerup() {
-    unk194 = getVar(OBB_VAR_POWERUP);
+    usedPowerup = getVar(OBB_VAR_POWERUP);
     sendInput(0x77);
     actions |= 0x2000000;
 }
 
-// Whether a throw can start: no target and no throw held.
-static inline s32 Player_canThrow(Player* p) {
-    return p->hasNoTarget() && p->isPosing() == 0;
+// Whether a pose can start: airborne and no pose held.
+static inline s32 Player_canPose(Player* p) {
+    return p->isAirborne() && p->isPosing() == 0;
 }
 
-// vfunc28: starts the round: the paper objects ("gopapr", faster when 0x280 of gCheatCodes is set),
+// Starts the round: the paper objects ("gopapr", faster when 0x280 of gCheatCodes is set),
 // the paper counts and the round's settings from the player's properties 0x43..0x4A.
 void Player::startObject() {
     Vec3f p = pos;
@@ -918,10 +918,10 @@ void Player::startObject() {
             case 7:
             case 9: {
                 f32 out;
-                unk518 = 0;
-                items->project(&unk518, p, &unk500, &unk50C, &out);
-                gChaseCamera->unk454 = out;
-                gChaseCamera->unk448 = unk500;
+                pathNode = 0;
+                items->project(&pathNode, p, &pathDir, &nearPathPoint, &out);
+                gChaseCamera->pathValue = out;
+                gChaseCamera->pathDir = pathDir;
                 break;
             }
         }
@@ -931,8 +931,8 @@ void Player::startObject() {
     if (gGameSettings->difficulty == 0) {
         speed = 2.0f;
     }
-    Name8_Copy(unk1E0, "gopapr");
-    list = gObjectDescDb->find(unk1E0);
+    Name8_Copy(paperName, "gopapr");
+    list = gObjectDescDb->find(paperName);
     first = (ScriptedObject*)list->nextObject();
     if (gCheatCodes->sunday != 0) {
         first->scaleParts(4.0f);
@@ -953,30 +953,30 @@ void Player::startObject() {
             break;
         }
     }
-    unk4EC = 10;
-    unk4F0 = 25;
-    unk4E8 = 0;
-    unk4F4 = 40;
+    hitDamage = 10;
+    slamDamage = 25;
+    bumpDamage = 0;
+    smashDamage = 40;
     if (hasVar(OBB_VAR_BUMPDAMAGE)) {
-        unk4E8 = getVar(OBB_VAR_BUMPDAMAGE);
+        bumpDamage = getVar(OBB_VAR_BUMPDAMAGE);
     }
     if (hasVar(OBB_VAR_HITDAMAGE)) {
-        unk4EC = getVar(OBB_VAR_HITDAMAGE);
+        hitDamage = getVar(OBB_VAR_HITDAMAGE);
     }
     if (hasVar(OBB_VAR_SLAMDAMAGE)) {
-        unk4F0 = getVar(OBB_VAR_SLAMDAMAGE);
+        slamDamage = getVar(OBB_VAR_SLAMDAMAGE);
     }
     if (hasVar(OBB_VAR_SMASHDAMAGE)) {
-        unk4F4 = getVar(OBB_VAR_SMASHDAMAGE);
+        smashDamage = getVar(OBB_VAR_SMASHDAMAGE);
     }
-    subContext()->unkFC = 1;
+    subContext()->lives = 1;
     if (hasVar(OBB_VAR_LIVES)) {
-        subContext()->unkFD = getVar(OBB_VAR_LIVES);
-        subContext()->unkFC = getVar(OBB_VAR_LIVES);
+        subContext()->startLives = getVar(OBB_VAR_LIVES);
+        subContext()->lives = getVar(OBB_VAR_LIVES);
     }
-    subContext()->unk104 = 1;
+    subContext()->deathEndsLevel = 1;
     if (hasVar(OBB_VAR_DEATHENDSLEVEL)) {
-        subContext()->unk104 = getVar(OBB_VAR_DEATHENDSLEVEL);
+        subContext()->deathEndsLevel = getVar(OBB_VAR_DEATHENDSLEVEL);
     }
     again = 1;
     if (hasVar(OBB_VAR_RESETHEALTH)) {
@@ -993,7 +993,7 @@ void Player::startObject() {
         subContext()->resetLives();
     }
     enterBehavior(1);
-    if (gGameSettings->unk18 == 0) {
+    if (gGameSettings->girl == 0) {
         setBrightness(0x200);
     }
     if (gCheatCodes->little != 0) {
@@ -1001,10 +1001,10 @@ void Player::startObject() {
     }
 }
 
-// vfunc26: the update. Cheats start a jump/turbo; the riding animation follows the speed and
+// advance: the update. Cheats start a jump/turbo; the riding animation follows the speed and
 // the music's tempo the turbo; the paper count shows as the bike's transparency (key 0x37);
 // throws enter and leave the throwing behaviour; time spent in the style animations (0x94..0x9D)
-// adds score and seconds and is rated ("POSER".."CHEAT") when it ends; ramps (0x8D) puff
+// adds score and seconds and is rated ("POSER".."CHEAT") when it ends; the turbo (0x8D) puffs
 // turbo smoke; stun and aim timers run down; on easy levels 1-9 (odd) the camera follows the
 // route; the throw buttons' edges are latched.
 static inline void setBlend(GolMaterial* material, u8* blend) {
@@ -1017,7 +1017,7 @@ void Player::advance(s32 dt) {
     u8 papers;
 
     if (!func_800FA900()) {
-        if (!hasNoTarget()) {
+        if (!isAirborne()) {
             if ((s8)getVar(OBB_VAR_POWERUP) == 0) {
                 go = TRUE;
             }
@@ -1034,10 +1034,10 @@ void Player::advance(s32 dt) {
         obj->obj->animEntity->speed = speed * 0.003f;
     }
     MusicPlayer* music = gMusicPlayer;
-    if (isFast()) {
-        MusicPlayer_SetTempoFlag(music, 4);
+    if (isMonster()) {
+        music->setTempoFlag(4);
     } else {
-        MusicPlayer_ClearTempoFlag(music, 4);
+        music->clearTempoFlag(4);
     }
     papers = getVar(OBB_VAR_PAPERS);
     if (papers > 10) {
@@ -1045,11 +1045,11 @@ void Player::advance(s32 dt) {
     }
     papers *= 25;
     setBlend(obj->obj->materials->getMaterial(0), &papers);
-    if (!hasNoTarget()) {
+    if (!isAirborne()) {
         if (state == 0x6A) {
             enterBehavior(0);
         }
-    } else if ((actions & 2) || hasNoTarget()) {
+    } else if ((actions & 2) || isAirborne()) {
         if (state == 1) {
             enterBehavior(0);
         }
@@ -1057,24 +1057,24 @@ void Player::advance(s32 dt) {
         enterBehavior(1);
     }
     if (action != 0) {
-        gChaseCamera->unk2D8 = 0;
+        gChaseCamera->autoTurn = 0;
     } else {
-        gChaseCamera->unk2D8 = 1;
+        gChaseCamera->autoTurn = 1;
     }
     kind = ((AnimWorldObject*)obj)->data->getAt(anim);
     if (kind == 0x94 || kind == 0x97 || kind == 0x9A || kind == 0x9D) {
-        unk238 += dt;
+        poseTime += dt;
     } else if (kind == 0x95 || kind == 0x98 || kind == 0x9B || kind == 0x9E) {
     } else if (kind == 0xA3 || kind == 0xA9 || kind == 0xA7 || kind == 0xA5) {
-        unk238 = 0;
+        poseTime = 0;
     } else {
-        if (unk238 != 0) {
-            u32 points = (u32)unk238 / 6;
+        if (poseTime != 0) {
+            u32 points = poseTime / 6;
 
-            gLevelTable->unk68 += points;
-            gLevelTable->unk84 += points;
-            gRoundClock->addSecondsWhileRunning((u32)unk238 / 500);
-            switch ((u32)unk238 / 500) {
+            gLevelTable->score += points;
+            gLevelTable->stuntScore += points;
+            gRoundClock->addSecondsWhileRunning(poseTime / 500);
+            switch (poseTime / 500) {
                 case 0:
                     showText("POSER");
                     break;
@@ -1103,30 +1103,30 @@ void Player::advance(s32 dt) {
                     showText("CHEAT");
                     break;
             }
-            unk238 = 0;
+            poseTime = 0;
         }
     }
     if (kind == 0x8D) {
         char name[8];
 
         Name8_Copy(name, "FXturbo");
-        ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
+        ((ParticleEffect*)findEffect(name))->emit(NULL, NULL, -1);
     }
-    if (unk1D8 > 0) {
-        unk1D8 -= dt;
-        if (unk1D8 <= 0) {
+    if (stunTime > 0) {
+        stunTime -= dt;
+        if (stunTime <= 0) {
             endStun();
         } else {
-            unk1DC = unk1DC == 0;
+            stunBlink = stunBlink == 0;
         }
     }
-    if (unk258 > 0) {
-        unk258 -= dt;
-        if (unk258 <= 0) {
+    if (aimTime > 0) {
+        aimTime -= dt;
+        if (aimTime <= 0) {
             gObjectNameTable->find("TAR")->disappear();
-            unk25C = 0;
+            aimTarget = NULL;
         } else {
-            unk25C = (s32)findAimTarget();
+            aimTarget = findAimTarget();
         }
     }
     ScriptedObject::advance(dt);
@@ -1140,24 +1140,24 @@ void Player::advance(s32 dt) {
                 Vec3f p = pos;
                 f32 along;
 
-                items->project(&unk518, p, &unk500, &unk50C, &along);
-                gChaseCamera->unk454 = along;
-                gChaseCamera->unk448 = unk500;
+                items->project(&pathNode, p, &pathDir, &nearPathPoint, &along);
+                gChaseCamera->pathValue = along;
+                gChaseCamera->pathDir = pathDir;
                 break;
             }
         }
     }
-    if (unk1A8 != 0) {
-        unk1A8 = 0;
-        unk1A0 = unk198;
-    } else if (unk198 != unk1A0) {
-        unk1A8 = 1;
+    if (frontChanging != 0) {
+        frontChanging = 0;
+        frontGrounded = frontContact;
+    } else if (frontContact != frontGrounded) {
+        frontChanging = 1;
     }
-    if (unk1AC != 0) {
-        unk1AC = 0;
-        unk1A4 = unk19C;
-    } else if (unk19C != unk1A4) {
-        unk1AC = 1;
+    if (backChanging != 0) {
+        backChanging = 0;
+        backGrounded = backContact;
+    } else if (backContact != backGrounded) {
+        backChanging = 1;
     }
     updateRiding();
 }
@@ -1170,7 +1170,7 @@ s32 Player::takePowerup(s32 n) {
         playSound(S_POWRGT);
         setVar(OBB_VAR_POWERUP, n);
         Name8_Copy(name, "FXpowrup");
-        ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
+        ((ParticleEffect*)findEffect(name))->emit(NULL, NULL, -1);
         return 1;
     }
     return 0;
@@ -1198,7 +1198,7 @@ s32 Player::pickUpBundle(s32 n) {
     {
         char name[8];
         Name8_Copy(name, "FXbundle");
-        ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
+        ((ParticleEffect*)findEffect(name))->emit(NULL, NULL, -1);
     }
     cur += n;
     if (max < cur) {
@@ -1217,7 +1217,7 @@ void Player::updateArrows() {
     s32 r = 0;
     s32 ok = 0;
 
-    if (gRouteMap->unk60 != 0 && gRoundClock->running != 0) {
+    if (gRouteMap->arrowsShown != 0 && gRoundClock->running != 0) {
         ok = (u32)vars[3] > 0;
     }
     if (left) {
@@ -1232,11 +1232,11 @@ void Player::updateArrows() {
             r = handlesEvent(0x7C, state) != 0;
         }
     }
-    if (unk1C4 != 0) {
+    if (arrowLeft != 0) {
         if (!l) {
             hideArrow();
         }
-    } else if (unk1C8 != 0) {
+    } else if (arrowRight != 0) {
         if (!r) {
             hideArrow();
             if (l) {
@@ -1252,33 +1252,33 @@ void Player::updateArrows() {
 
 // Reads the held control inputs into the action states.
 void Player::readInputs() {
-    unk154 = PlayerInput_IsHeld(0x12);
-    unk158 = PlayerInput_IsHeld(0x14);
-    unk15C = PlayerInput_IsHeld(0xC);
-    unk160 = PlayerInput_IsHeld(0xA);
-    unk164 = unk154 && unk158 && unk15C;
-    unk168 = unk154 && unk158 && unk160;
-    unk16C = unk154 && unk158 && PlayerInput_IsHeld(0x10);
-    unk170 = unk154 && unk158 && PlayerInput_IsHeld(0xE);
-    unk174 = 0;
-    unk178 = PlayerInput_IsHeld(0x16);
-    unk17C = PlayerInput_IsHeld(0x1A);
-    unk180 = PlayerInput_IsHeld(0x1C);
-    unk184 = 0;
-    unk188 = 0;
-    unk18C = 0;
-    unk190 = 0;
+    accelerateHeld = PlayerInput_IsHeld(0x12);
+    brakeHeld = PlayerInput_IsHeld(0x14);
+    turnLeftHeld = PlayerInput_IsHeld(0xC);
+    turnRightHeld = PlayerInput_IsHeld(0xA);
+    skidLeftHeld = accelerateHeld && brakeHeld && turnLeftHeld;
+    skidRightHeld = accelerateHeld && brakeHeld && turnRightHeld;
+    skidForwardHeld = accelerateHeld && brakeHeld && PlayerInput_IsHeld(0x10);
+    skidBackHeld = accelerateHeld && brakeHeld && PlayerInput_IsHeld(0xE);
+    wheelieHeld = 0;
+    bunnyHopHeld = PlayerInput_IsHeld(0x16);
+    throwLeftHeld = PlayerInput_IsHeld(0x1A);
+    throwRightHeld = PlayerInput_IsHeld(0x1C);
+    pose1Held = 0;
+    pose2Held = 0;
+    pose3Held = 0;
+    pose4Held = 0;
 }
 
 Player::Player()
-    : unk154(0), unk158(0), unk15C(0), unk160(0), unk164(0), unk168(0), unk16C(0), unk170(0),
-      unk174(0), unk178(0), unk17C(0), unk180(0), unk184(0), unk188(0), unk18C(0), unk190(0),
-      unk198(0), unk19C(0), unk1A0(0), unk1A4(0), unk1A8(0), unk1AC(0), unk1B0(0), unk1B4(0),
-      unk1B8(1), unk1BC(0), unk1C0(0), unk1CC(0), unk1D8(0), unk1DC(0), unk234(NULL), unk51C(0xA0) {
+    : accelerateHeld(0), brakeHeld(0), turnLeftHeld(0), turnRightHeld(0), skidLeftHeld(0), skidRightHeld(0), skidForwardHeld(0), skidBackHeld(0),
+      wheelieHeld(0), bunnyHopHeld(0), throwLeftHeld(0), throwRightHeld(0), pose1Held(0), pose2Held(0), pose3Held(0), pose4Held(0),
+      frontContact(0), backContact(0), frontGrounded(0), backGrounded(0), frontChanging(0), backChanging(0), unk1B0(0), poseArmed(0),
+      shadowVisible(1), turbo(0), looking(0), bounced(0), stunTime(0), stunBlink(0), groundObject(NULL), ridingSound(0xA0) {
     gPlayer = this;
 }
 
-// vfunc35: throws a paper object `name` (the one kept for the player's paper kind 0x1E0 is reused,
+// shoot: throws a paper object `name` (the one kept for the player's paper kind 0x1E0 is reused,
 // others are made from the object database): `v` and `offset` are in the player's level frame;
 // the throw turns by the throw angle (mirrored for a throw to the left), is doubled forward for
 // a long throw (offset over 50 units) and lifted toward the ground ahead within 7.5 units. The
@@ -1306,7 +1306,7 @@ void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {
         do { far = TRUE; } while (0);
     }
     Name8_Copy(paper, name);
-    if (Name8_ICompare(paper, unk1E0) != 0) {
+    if (Name8_ICompare(paper, paperName) != 0) {
         obj = gGameObjectManager->makeObject(gObjectRecordList->add(gObjectDescDb->find(paper)), 1);
         obj->makeGroups();
         obj->startObject();
@@ -1320,9 +1320,9 @@ void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {
         obj->enterBehavior(0);
     }
     other = obj;
-    if (unk258 > 0 && unk25C != 0) {
+    if (aimTime > 0 && aimTarget != NULL) {
         obj->setVar(OBB_VAR_POWERUP, 4);
-        obj->setTargetObject((ScriptedObject*)unk25C);
+        obj->setTargetObject((ScriptedObject*)aimTarget);
     } else {
         obj->setVar(OBB_VAR_POWERUP, 0);
     }
@@ -1384,12 +1384,12 @@ void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {
     obj->moveTo(&pos, 1);
     obj->setMotion(&vel, speed);
     obj->unfreeze();
-    if (Name8_ICompare(paper, unk1E0) == 0) {
+    if (Name8_ICompare(paper, paperName) == 0) {
         ((Newspaper*)obj)->start = pos;
     }
 }
 
-// vfunc59: the round events: 0 stop the clock and stun, 1 earthquake, 2 papers, 3 marker,
+// The round events: 0 stop the clock and stun, 1 earthquake, 2 papers, 3 marker,
 // 4/5 set/clear 0x1BC, 6 end the stun, 7 level the heading (or event 0x88 when aiming), 8 pick the
 // riding behaviour from the held actions, 9-11 damage (bump, hit, slam), 12 spit the ground's
 // effect, 13 crash behaviour, 14 one driving step, 15 face the nearest house (level kinds 2/4),
@@ -1410,23 +1410,23 @@ void Player::custom(u8 event) {
             earthquake();
             return;
         case 2:
-            unfreezeWithPapers(10000);
+            stopTime(10000);
             return;
         case 3:
-            showMarker(10000);
+            startHoming(10000);
             return;
         case 4:
-            unk1BC = 1;
+            turbo = 1;
             return;
         case 5:
-            unk1BC = 0;
+            turbo = 0;
             return;
         case 6:
-            unk1B8 = 0;
+            shadowVisible = 0;
             endStun();
             return;
         case 7:
-            if (!hasNoTarget()) {
+            if (!isAirborne()) {
                 handleEvent(OBB_EV_LandSoft);
                 return;
             }
@@ -1441,23 +1441,23 @@ void Player::custom(u8 event) {
             turnTo(&pos, &dir);
             return;
         case 8:
-            if (isFast()) {
+            if (isMonster()) {
                 return;
             }
-            if (func_801078E8()) {
+            if (hasNoContact()) {
                 if (state != 0x6A) {
                     enterBehavior(0x6A);
                 }
-            } else if (unk178 != 0) {
+            } else if (bunnyHopHeld != 0) {
                 if (state != 6) {
                     enterBehavior(6);
                 }
-            } else if (unk164 != 0) {
+            } else if (skidLeftHeld != 0) {
                 if (state != 9) {
                     enterBehavior(9);
                     setAnimDelay(10);
                 }
-            } else if (unk168 != 0) {
+            } else if (skidRightHeld != 0) {
                 if (state != 11) {
                     enterBehavior(11);
                     setAnimDelay(10);
@@ -1471,41 +1471,41 @@ void Player::custom(u8 event) {
             }
             break;
         case 9:
-            if (!isFast()) {
-                unk238 = 0;
+            if (!isMonster()) {
+                poseTime = 0;
                 gUiManager->timer = 0;
-                gGameSubContext->takeDamage(unk4E8);
+                gGameSubContext->takeDamage(bumpDamage);
             }
             break;
         case 10:
-            if (!isFast()) {
-                unk238 = 0;
+            if (!isMonster()) {
+                poseTime = 0;
                 gUiManager->timer = 0;
-                gGameSubContext->takeDamage(unk4EC);
+                gGameSubContext->takeDamage(hitDamage);
             }
             break;
         case 11:
-            if (!isFast()) {
-                unk238 = 0;
+            if (!isMonster()) {
+                poseTime = 0;
                 gUiManager->timer = 0;
-                gGameSubContext->takeDamage(unk4F0);
+                gGameSubContext->takeDamage(slamDamage);
             }
             break;
         case 12:
-            if (unk3A4.surface != NULL) {
-                if (unk3A4.surface->id == 0x2C) {
-                    spitEffect(4, (s32)this);
-                    spitEffect(4, (s32)this);
-                    spitEffect(4, (s32)this);
+            if (frontProbe.surface != NULL) {
+                if (frontProbe.surface->id == 0x2C) {
+                    spitEffect(4, this);
+                    spitEffect(4, this);
+                    spitEffect(4, this);
                 } else {
-                    spitEffect(11, (s32)this);
+                    spitEffect(11, this);
                 }
                 return;
             }
             break;
         case 13:
-            if (!hasNoTarget()) {
-                if (!isFast()) {
+            if (!isAirborne()) {
+                if (!isMonster()) {
                     enterBehavior(6);
                 }
             }
@@ -1539,8 +1539,8 @@ void Player::custom(u8 event) {
             break;
         }
         case 16:
-            unk238 = 0;
-            if (!isFast()) {
+            poseTime = 0;
+            if (!isMonster()) {
                 enterBehavior(0);
                 return;
             }
@@ -1552,23 +1552,23 @@ void Player::custom(u8 event) {
             pos = this->pos;
             getOrientation(&dir, &up);
             Vec_cross(&dir, &up, &side);
-            Vec_addScaled(&D_80128FDC, &pos, &side, 2.0f);
-            Vec_addScaled(&D_80128FE8, &pos, &side, -2.0f);
-            Vec_addScaled(&D_80128FF4, &pos, &dir, 2.0f);
-            Vec_addScaled(&D_80129000, &pos, &dir, -2.0f);
-            Player_dropCorner(this, &D_80128FDC);
-            Player_dropCorner(this, &D_80128FE8);
-            Player_dropCorner(this, &D_80128FF4);
-            Player_dropCorner(this, &D_80129000);
-            Vec_sub(&dir, &D_80128FF4, &D_80129000);
-            Vec_sub(&side, &D_80128FDC, &D_80128FE8);
+            Vec_addScaled(&gPlayerRightPoint, &pos, &side, 2.0f);
+            Vec_addScaled(&gPlayerLeftPoint, &pos, &side, -2.0f);
+            Vec_addScaled(&gPlayerFrontPoint, &pos, &dir, 2.0f);
+            Vec_addScaled(&gPlayerBackPoint, &pos, &dir, -2.0f);
+            Player_dropCorner(this, &gPlayerRightPoint);
+            Player_dropCorner(this, &gPlayerLeftPoint);
+            Player_dropCorner(this, &gPlayerFrontPoint);
+            Player_dropCorner(this, &gPlayerBackPoint);
+            Vec_sub(&dir, &gPlayerFrontPoint, &gPlayerBackPoint);
+            Vec_sub(&side, &gPlayerRightPoint, &gPlayerLeftPoint);
             Vec_cross(&side, &dir, &up);
             if (!Vec_isZero(&dir) && !Vec_isZero(&up)) {
                 vec3_normalize(&dir, &dir);
                 vec3_normalize(&up, &up);
                 turnTo(&dir, &up);
             }
-            Vec_add(&pos, &D_80128FDC, &D_80128FE8);
+            Vec_add(&pos, &gPlayerRightPoint, &gPlayerLeftPoint);
             Vec_scaleBy(&pos, 0.5f);
             pos.z += 0.25f;
             moveTo(&pos, 1);
@@ -1582,14 +1582,14 @@ void Player::custom(u8 event) {
 
 // Stuns the player for `t` ticks.
 void Player::stun(s32 t) {
-    unk1D8 = t;
+    stunTime = t;
     setPassThrough();
 }
 
 // Ends a stun: camera back to 100.
 void Player::endStun() {
-    unk1D8 = 0;
-    unk1DC = 0;
+    stunTime = 0;
+    stunBlink = 0;
     gChaseCamera->setBlendRate(100.0f);
     clearPassThrough();
 }
@@ -1597,11 +1597,11 @@ void Player::endStun() {
 // Plays the effect `name` if it is not empty.
 void Player::playEffect(const char* name) {
     if (*name != 0) {
-        ((ParticleEffect*)findEffect(name))->emit(0, NULL, -1);
+        ((ParticleEffect*)findEffect(name))->emit(NULL, NULL, -1);
     }
 }
 
-// An earthquake: removes the player from the object manager, drops the camera, plays
+// An earthquake: slams the objects around the player, drops the camera, plays
 // "FXQUAKE" and sound 0xC4.
 void Player::earthquake() {
     char name[8];
@@ -1613,8 +1613,8 @@ void Player::earthquake() {
     playSound(S_EARTHQ);
 }
 
-// Stops the player and every paper object ("gopapr" list), after sound `a1`.
-void Player::unfreezeWithPapers(s32 a1) {
+// Slows the rest of the world for `ms`: the player and the papers ("gopapr" list) are unfrozen out of it.
+void Player::stopTime(s32 ms) {
     Vec3f p;
     f32 angle;
     ObjectDesc* list;
@@ -1622,10 +1622,10 @@ void Player::unfreezeWithPapers(s32 a1) {
     ScriptedObject* o;
 
     getMotion(&p, &angle);
-    gRoundClock->startSlowTime(a1);
+    gRoundClock->startSlowTime(ms);
     unfreeze();
     setMotion(&p, angle);
-    list = gObjectDescDb->find(unk1E0);
+    list = gObjectDescDb->find(paperName);
     o = (ScriptedObject*)list->nextObject();
     if (o != NULL) {
         first = o;
@@ -1636,11 +1636,11 @@ void Player::unfreezeWithPapers(s32 a1) {
     }
 }
 
-// vfunc42: event 8 when the player can throw, the base's, then a stop where it stands.
+// Event 8 when the player is in control, the base's, then a stop where it stands.
 void Player::unfreeze() {
     Vec3f v;
 
-    if (canThrow() != 0) {
+    if (isInControl() != 0) {
         custom(8);
     }
     ScriptedObject::unfreeze();
@@ -1648,26 +1648,26 @@ void Player::unfreeze() {
     setMotion(&v, 0.0f);
 }
 
-// Aims at nothing for `a1` ticks: shows the marker ("TAR").
-void Player::showMarker(s32 a1) {
-    unk258 = a1;
+// Aims the papers at findAimTarget's object for `ms`: shows the marker ("TAR").
+void Player::startHoming(s32 ms) {
+    aimTime = ms;
     gObjectNameTable->find("TAR")->appear();
 }
 
-// Whether `obj` (flag 0x20) can take a paper: its kind is not 0xE or 0xA.
+// Whether `obj` (flag 0x20) can take a paper: its class is neither newspaper nor bright (door, step).
 s32 Player::canTakePaper(GameObject* obj) {
     s32 kind;
     if (!((obj->flags >> 5) & 1)) {
         return 0;
     }
     kind = obj->desc->objectClass;
-    if (kind == 0xE) {
+    if (kind == OBJCLASS_NEWSPAPER) {
         return 0;
     }
-    return kind != 0xA;
+    return kind != OBJCLASS_BRIGHT;
 }
 
-// Whether `obj` (flag 0x20) is linked to itself through its link's slot 1.
+// Whether `obj` (flag 0x20) is the second object (slot 1) of its own house.
 s32 Player::isHouseTarget(GameObject* obj) {
     if (!((obj->flags >> 5) & 1)) {
         return 0;
@@ -1735,11 +1735,11 @@ GameObject* Player::findAimTarget() {
 
 // Places the target marker ("TAR") on the screen over the aimed object (0x25C).
 void Player::placeMarker() {
-    if (unk25C != 0) {
+    if (aimTarget != NULL) {
         Vec3f p;
         Vec3f s;
         GameObject* mark = gObjectNameTable->find("TAR");
-        ((GameObject*)unk25C)->getObjectCenter(&p);
+        aimTarget->getObjectCenter(&p);
         gCameraRig->project(&p, &s);
         s.x = s.x * 32.0f / (s32)gScreenWidth - 16.0f;
         s.y = 12.0f - s.y * 24.0f / (s32)gScreenHeight;
@@ -1756,14 +1756,14 @@ void Player::sendInput(s32 msg) {
 }
 
 void Player::windUpLeft() {
-    unk17C = 1;
+    throwLeftHeld = 1;
     if (gRoundClock->isPaused() == 0) {
         handleEvent(OBB_EV_ThrowPaperLeftWindup);
     }
 }
 
 void Player::throwLeft() {
-    unk17C = 0;
+    throwLeftHeld = 0;
     if (!((flags >> 4) & 1)) {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_ThrowPaperLeft);
@@ -1776,7 +1776,7 @@ void Player::throwLeft() {
 }
 
 void Player::throwPowerLeft() {
-    unk17C = 0;
+    throwLeftHeld = 0;
     if (gRoundClock->isPaused() == 0) {
         handleEvent(OBB_EV_ThrowPowerPaperLeft);
     }
@@ -1787,14 +1787,14 @@ void Player::throwPowerLeft() {
 }
 
 void Player::windUpRight() {
-    unk180 = 1;
+    throwRightHeld = 1;
     if (gRoundClock->isPaused() == 0) {
         handleEvent(OBB_EV_ThrowPaperRightWindup);
     }
 }
 
 void Player::throwRight() {
-    unk180 = 0;
+    throwRightHeld = 0;
     if (!((flags >> 4) & 1)) {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_ThrowPaperRight);
@@ -1807,9 +1807,9 @@ void Player::throwRight() {
 }
 
 // Action 0x180 released: message 0x7D (0x7C when double-tapped, throwRight, only on the
-// ground); a counted use in game mode 0x238 of D_80128620.
+// ground); a counted use in game mode 0x238 of gCheatCodes.
 void Player::throwPowerRight() {
-    unk180 = 0;
+    throwRightHeld = 0;
     if (gRoundClock->isPaused() == 0) {
         handleEvent(OBB_EV_ThrowPowerPaperRight);
     }
@@ -1820,8 +1820,8 @@ void Player::throwPowerRight() {
 }
 
 void Player::pressPose1() {
-    if (Player_canThrow(this)) {
-        unk184 = 1;
+    if (Player_canPose(this)) {
+        pose1Held = 1;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose1);
         }
@@ -1830,8 +1830,8 @@ void Player::pressPose1() {
 }
 
 void Player::releasePose1() {
-    if (unk184 != 0) {
-        unk184 = 0;
+    if (pose1Held != 0) {
+        pose1Held = 0;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose1);
         }
@@ -1840,8 +1840,8 @@ void Player::releasePose1() {
 }
 
 void Player::pressPose2() {
-    if (Player_canThrow(this)) {
-        unk188 = 1;
+    if (Player_canPose(this)) {
+        pose2Held = 1;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose2);
         }
@@ -1850,8 +1850,8 @@ void Player::pressPose2() {
 }
 
 void Player::releasePose2() {
-    if (unk188 != 0) {
-        unk188 = 0;
+    if (pose2Held != 0) {
+        pose2Held = 0;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose2);
         }
@@ -1860,8 +1860,8 @@ void Player::releasePose2() {
 }
 
 void Player::pressPose3() {
-    if (Player_canThrow(this)) {
-        unk18C = 1;
+    if (Player_canPose(this)) {
+        pose3Held = 1;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose3);
         }
@@ -1870,8 +1870,8 @@ void Player::pressPose3() {
 }
 
 void Player::releasePose3() {
-    if (unk18C != 0) {
-        unk18C = 0;
+    if (pose3Held != 0) {
+        pose3Held = 0;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose3);
         }
@@ -1880,8 +1880,8 @@ void Player::releasePose3() {
 }
 
 void Player::pressPose4() {
-    if (Player_canThrow(this)) {
-        unk190 = 1;
+    if (Player_canPose(this)) {
+        pose4Held = 1;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose4);
         }
@@ -1889,12 +1889,12 @@ void Player::pressPose4() {
     }
 }
 
-// The throw actions: each pair releases / presses one (action 0x190, 0x18C, 0x188, 0x184),
+// The poses: each pair releases / presses one (action 0x190, 0x18C, 0x188, 0x184),
 // with its message to the player and its bit in `actions`. A press needs a target and no other
 // throw held.
 void Player::releasePose4() {
-    if (unk190 != 0) {
-        unk190 = 0;
+    if (pose4Held != 0) {
+        pose4Held = 0;
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose4);
         }
@@ -1903,12 +1903,12 @@ void Player::releasePose4() {
 }
 
 void Player::nextAnim() {
-    gGameObjectManager->func_800EB5F0();
+    gGameObjectManager->nextAnimAll();
 }
 
-// vfunc37, vfunc36: the object manager's func_800EB57C / func_800EB5F0 (gGameObjectManager).
+// The object manager's prevAnimAll / nextAnimAll (gGameObjectManager).
 void Player::prevAnim() {
-    gGameObjectManager->func_800EB57C();
+    gGameObjectManager->prevAnimAll();
 }
 
 // Switches `model` to animation `anim`, keeping the phase of the current one.
@@ -1937,18 +1937,18 @@ void Player::placeShadow(s32 a1) {
     if (gRoundClock->isPaused()) {
         return;
     }
-    if (canThrow()) {
+    if (isInControl()) {
         shadow = gObjectNameTable->find("SHAD");
         if (!(shadow->flags & 1)) {
             shadow->appear();
         }
         getObjectCenter(&me);
-        GroundProbe* left = &unk3A4;
-        GroundProbe* right = &unk410;
+        GroundProbe* left = &frontProbe;
+        GroundProbe* right = &backProbe;
         at.x = (left->ground.x + right->ground.x) * 0.5f;
         at.y = (left->ground.y + right->ground.y) * 0.5f;
         at.z = (left->ground.z + right->ground.z) * 0.5f + 0.1f;
-        up = unk3A4.normal;
+        up = frontProbe.normal;
         vec3_normalize(&up, &n);
         d = dir.x * n.x + dir.y * n.y + dir.z * n.z;
         p.x = n.x * d;
@@ -1971,7 +1971,7 @@ void Player::placeShadow(s32 a1) {
     }
 }
 
-// vfunc58: kind 0x48 starts a jump (no targets, message 0x86, flag 0x10000000, the trick
+// Kind 0x48 starts a jump (clears both wheels' contacts, message 0x86, flag 0x10000000, the trick
 // counter reset) and pushes the player by `value` * 0.4 along its stick; then the base's.
 void Player::perform(s32 kind, u8 value) {
     if (kind == 0x48) {
@@ -1984,15 +1984,15 @@ void Player::perform(s32 kind, u8 value) {
         f32 fwd;
         f32 lat;
 
-        unk19C = 0;
-        unk198 = 0;
+        backContact = 0;
+        frontContact = 0;
         handleEvent(OBB_EV_Launched);
         actions |= 0x10000000;
         tricks.startJump();
         getMotion(&p, &angle);
         s = value * 0.4f;
-        fwd = s * -unk1D4;
-        lat = s * unk1D0;
+        fwd = s * -stickY;
+        lat = s * stickX;
         getOrientation(&dir, &up);
         side.x = dir.y * up.z - dir.z * up.y;
         side.y = dir.z * up.x - dir.x * up.z;
@@ -2007,7 +2007,7 @@ void Player::perform(s32 kind, u8 value) {
     ScriptedObject::perform(kind, value);
 }
 
-// vfunc27: draws the player and its markers: on delivery levels (kind 0) the bobbing arrows
+// render: draws the player and its markers: on delivery levels (kind 0) the bobbing arrows
 // ("RRAR") over the nearest house's objects within 50 units (shrinking from 40), on scored levels
 // an arrow toward the nearest house; the style trick's name and points while one runs
 // ("SUPERMAN", "TABLETOP", "HANDSTAND", "TAILWHIP" by the throw held); the aim marker over the
@@ -2044,7 +2044,7 @@ s32 Player::render() {
     }
     show = FALSE;
     if (gRoundClock->running != 0) {
-        show = (u32)gRouteMap->unk60 > 0;
+        show = (u32)gRouteMap->arrowsShown > 0;
     }
     if (show) {
         Vec3f p;
@@ -2091,7 +2091,7 @@ s32 Player::render() {
                         o->copyPosition(&p);
                         o->getOrientation(&f, &g);
                         Vec_cross(&f, &g, &side);
-                        switch (o->desc->unk70) {
+                        switch (o->desc->mass) {
                             case 1:
                                 Vec_scaleTo(&step, &f, 2.0f);
                                 Vec_add(&p, &p, &step);
@@ -2123,7 +2123,7 @@ s32 Player::render() {
                 }
             }
         }
-        if (gLevelTable->isScoredLevel()) {
+        if (gLevelTable->showsTargetArrow()) {
             if (gRouteMap->getNearestHouse(&p) != -1) {
                 GameObject* arrow = gObjectNameTable->find("RRAR");
                 f32 scale;
@@ -2146,29 +2146,29 @@ s32 Player::render() {
             }
         }
     }
-    if (unk238 != 0) {
+    if (poseTime != 0) {
         char text[0x18];
 
-        sprintf(text, "%d", unk238);
-        if (unk184 != 0) {
-            strcpy(D_80129620, "SUPERMAN");
-        } else if (unk188 != 0) {
-            strcpy(D_80129620, "TABLETOP");
-        } else if (unk18C != 0) {
-            strcpy(D_80129620, "HANDSTAND");
-        } else if (unk190 != 0) {
-            strcpy(D_80129620, "TAILWHIP");
+        sprintf(text, "%d", poseTime);
+        if (pose1Held != 0) {
+            strcpy(sPoseName, "SUPERMAN");
+        } else if (pose2Held != 0) {
+            strcpy(sPoseName, "TABLETOP");
+        } else if (pose3Held != 0) {
+            strcpy(sPoseName, "HANDSTAND");
+        } else if (pose4Held != 0) {
+            strcpy(sPoseName, "TAILWHIP");
         }
-        tricks.func_80107500(D_80129620, (u32)unk238 / 6, (u32)unk238 / 500);
+        tricks.showAward(sPoseName, poseTime / 6, poseTime / 500);
     } else {
-        gUiManager->unkC8 = 0;
+        gUiManager->scoreNoteShown = 0;
     }
-    if (unk258 > 0 && unk25C != 0) {
+    if (aimTime > 0 && aimTarget != NULL) {
         Vec3f p;
         Vec3f d;
         GameObject* mark = gObjectNameTable->find("TAR");
 
-        ((GameObject*)unk25C)->getObjectCenter(&p);
+        aimTarget->getObjectCenter(&p);
         projectTo(&p, &d);
         d.x = d.x * 32.0f / (s32)gScreenWidth - 16.0f;
         d.y = 12.0f - d.y * 24.0f / (s32)gScreenHeight;
@@ -2176,17 +2176,17 @@ s32 Player::render() {
         mark->render();
     }
     ctx = gGameContextPtr;
-    ((GolRenderDevice*)ctx->unk48->unk78)->disableZBuffer(0);
-    placeShadow(unk1B8);
-    ((GolRenderDevice*)ctx->unk48->unk78)->enableZBuffer();
-    if (gRoundClock->unk38 != 0) {
-        unk1D8 = 0;
+    ctx->app->renderDevice->disableZBuffer(0);
+    placeShadow(shadowVisible);
+    ctx->app->renderDevice->enableZBuffer();
+    if (gRoundClock->ending != 0) {
+        stunTime = 0;
     }
-    if (unk1D8 > 0) {
-        gChaseCamera->setBlendRate((5000 - unk1D8) * 0.0194f + 3.0f);
-        ((GolRenderDevice*)ctx->unk48->unk78)->setAlphaOverride(0x40, 1);
+    if (stunTime > 0) {
+        gChaseCamera->setBlendRate((5000 - stunTime) * 0.0194f + 3.0f);
+        ctx->app->renderDevice->setAlphaOverride(0x40, 1);
         r = obj->draw();
-        ((GolRenderDevice*)ctx->unk48->unk78)->clearAlphaOverride();
+        ctx->app->renderDevice->clearAlphaOverride();
     } else {
         r = obj->draw();
     }
@@ -2199,7 +2199,7 @@ s32 Player::render() {
     return r;
 }
 
-// vfunc54: a crash into `other`: unless the player is on a ramp, a comic-book word ("OW",
+// crash: a crash into `other`: unless the player is in turbo, a comic-book word ("OW",
 // "CRASH", "KAPOW", "SMACK", from the random table) in the "FXfont2" effect, sized by the
 // camera's setting; then the base's.
 static inline s32 isHeavy(Player* p) {
@@ -2211,53 +2211,53 @@ void Player::crash(GameObject* other) {
     ParticleEffect* fx;
     s32 show;
 
-    if (isOnRamp() == 0) {
+    if (isInTurbo() == 0) {
         unfreeze();
         show = 0;
         if (!isHeavy(this)) {
             show = !isPassThrough();
         }
         if (show) {
-            unk230 = 0.0f;
+            pitchRate = 0.0f;
             Name8_Copy(name, "FXfont2");
             tricks.startJump();
             fx = (ParticleEffect*)findEffect(name);
             if (fx != NULL) {
-                switch (gChaseCamera->gear) {
+                switch (gChaseCamera->zoomPreset) {
                     case 0:
-                        fx->unk20 = 1.5f;
-                        fx->unk28 = 2.0f;
+                        fx->width = 1.5f;
+                        fx->height = 2.0f;
                         break;
                     case 1:
-                        fx->unk20 = 2.0f;
-                        fx->unk28 = 2.5f;
+                        fx->width = 2.0f;
+                        fx->height = 2.5f;
                         break;
                     case 2:
-                        fx->unk20 = 2.5f;
-                        fx->unk28 = 3.0f;
+                        fx->width = 2.5f;
+                        fx->height = 3.0f;
                         break;
                     case 3:
-                        fx->unk20 = 3.0f;
-                        fx->unk28 = 3.5f;
+                        fx->width = 3.0f;
+                        fx->height = 3.5f;
                         break;
                     case 4:
-                        fx->unk20 = 3.5f;
-                        fx->unk28 = 4.0f;
+                        fx->width = 3.5f;
+                        fx->height = 4.0f;
                         break;
                 }
                 gRandIndex = (gRandIndex + 1) & 0x3FF;
                 switch ((u32)(gRandTable[gRandIndex] & 3)) {
                     case 0:
-                        fx->emitText("OW", (s32)this);
+                        fx->emitText("OW", this);
                         break;
                     case 1:
-                        fx->emitText("CRASH", (s32)this);
+                        fx->emitText("CRASH", this);
                         break;
                     case 2:
-                        fx->emitText("KAPOW", (s32)this);
+                        fx->emitText("KAPOW", this);
                         break;
                     case 3:
-                        fx->emitText("SMACK", (s32)this);
+                        fx->emitText("SMACK", this);
                         break;
                 }
             }
@@ -2266,11 +2266,10 @@ void Player::crash(GameObject* other) {
     }
 }
 
-// Whether the player can throw: not stunned (0x1D8), not in the air (flag 0x10) and with a
-// behaviour of kind 0x3A in use.
-s32 Player::canThrow() {
+// Whether the player is in control: not stunned, not frozen, and driving (MS_Driving).
+s32 Player::isInControl() {
     MotionState* cur = ScriptedObject::actions[action];
-    if (unk1D8 > 0) {
+    if (stunTime > 0) {
         return 0;
     }
     if ((flags >> 4) & 1) {
@@ -2279,31 +2278,31 @@ s32 Player::canThrow() {
     return cur->kind == 0x3A;
 }
 
-// Whether the player is fast (vfunc29 above 100).
-s32 Player::isFast() {
+// Whether the player is the monster (mass above 100, from the potion).
+s32 Player::isMonster() {
     return getMass() > 100;
 }
 
-// vfunc53: the base's.
+// The base's.
 void Player::bump(GameObject* other) {
     GameObject::bump(other);
 }
 
-// Starts a pause when the round allows one: pauses the music and the round.
-void Player::pause() {
+// The "Look" action held: pauses the music and the round while the camera looks round.
+void Player::startLook() {
     if (gRoundClock->running != 0) {
         gSoundFrontEnd->pause();
-        gRoundClock->setPaused(unk1C0 = 1);
+        gRoundClock->setPaused(looking = 1);
     }
 }
 
-// Ends the pause: resumes the music and the round.
-void Player::resume() {
+// The "Look" action released: resumes the music and the round.
+void Player::stopLook() {
     RoundClock* r;
 
     gSoundFrontEnd->resume();
     r = gRoundClock;
-    unk1C0 = 0;
+    looking = 0;
     if (r->isPaused() != 0) {
         r->setPaused(0);
     }
@@ -2313,8 +2312,8 @@ void Player::resume() {
 void Player::showArrowLeft() {
     char name[8];
 
-    unk1C4 = 1;
-    unk1C8 = 0;
+    arrowLeft = 1;
+    arrowRight = 0;
     Name8_Copy(name, "GIarrow");
     findEffect(name)->enable();
 }
@@ -2323,8 +2322,8 @@ void Player::showArrowLeft() {
 void Player::showArrowRight() {
     char name[8];
 
-    unk1C4 = 0;
-    unk1C8 = 1;
+    arrowLeft = 0;
+    arrowRight = 1;
     Name8_Copy(name, "GIarrow");
     findEffect(name)->enable();
 }
@@ -2333,13 +2332,13 @@ void Player::showArrowRight() {
 void Player::hideArrow() {
     char name[8];
 
-    unk1C4 = 0;
-    unk1C8 = 0;
+    arrowLeft = 0;
+    arrowRight = 0;
     Name8_Copy(name, "GIarrow");
     findEffect(name)->disable();
 }
 
-void Player::func_80105F10(s32 a1) {
+void Player::setRoundResult(s32 a1) {
     if (varCount >= 30) {
         vars[29] = a1;
     }
@@ -2353,17 +2352,17 @@ void Player::showText(const char* str) {
     Name8_Copy(name, "FXfont");
     fx = (ParticleEffect*)findEffect(name);
     if (fx != NULL) {
-        fx->emitText(str, (s32)this);
+        fx->emitText(str, this);
     }
 }
 
-// Shows effect `id` at `a2`.
-void Player::spitEffect(s8 id, s32 a2) {
-    ((ParticleEffect*)findScriptEffect(id))->emit(a2, NULL, -1);
+// Shows effect `id` at `target` (NULL: the player).
+void Player::spitEffect(s8 id, GameObject* target) {
+    ((ParticleEffect*)findScriptEffect(id))->emit(target, NULL, -1);
 }
 
-// Whether the ground under the player is a ramp (0x8D, 0x9F, 0xA0).
-s32 Player::isOnRamp() {
+// Whether the player is in turbo (animations AS_TURBO, AS_TRBOPDL, AS_TRBOCOST).
+s32 Player::isInTurbo() {
     s32 kind = ((AnimWorldObject*)obj)->data->getAt(anim);
     if (kind == 0x8D || kind == 0x9F || kind == 0xA0) {
         return 1;
@@ -2375,11 +2374,11 @@ s32 Player::isOnRamp() {
 // the round, clears the controls and resets the held states; message 0x37.
 void Player::unpause() {
     actions = 0;
-    if (unk1C0 != 0) {
+    if (looking != 0) {
         RoundClock* r;
         gSoundFrontEnd->resume();
         r = gRoundClock;
-        unk1C0 = 0;
+        looking = 0;
         if (r->isPaused() != 0) {
             r->setPaused(0);
         }
@@ -2390,11 +2389,11 @@ void Player::unpause() {
 }
 
 // Whether either wheel touches something with a nonzero 0x20.
-s32 Player::func_80105D48() {
-    if (unk3A4.surface != NULL && unk3A4.surface->unk20 != 0) {
+s32 Player::isOnResetGround() {
+    if (frontProbe.surface != NULL && frontProbe.surface->resetsPlayer != 0) {
         return 1;
     }
-    if (unk410.surface != NULL && unk410.surface->unk20 != 0) {
+    if (backProbe.surface != NULL && backProbe.surface->resetsPlayer != 0) {
         return 1;
     }
     return 0;
@@ -2413,15 +2412,15 @@ void Player::updateRiding() {
         gRidingSoundDelay--;
     }
     id = getGroundSound();
-    if (id != unk51C) {
+    if (id != ridingSound) {
         stopLoops();
     }
     if (id != 0xA0) {
-        if (id != unk51C) {
-            unk51C = id;
+        if (id != ridingSound) {
+            ridingSound = id;
             playSound(id);
             gRidingSoundDelay = 5;
-            if (unk51C == 0xBB) {
+            if (ridingSound == 0xBB) {
                 playSound(S_SPLASH);
             }
         }
@@ -2436,8 +2435,8 @@ void Player::updateRiding() {
         }
         setSoundVolume(id, t);
     }
-    if (gRidingSoundDelay == 0 && isSoundPlaying(unk51C) == 0) {
-        unk51C = 0xA0;
+    if (gRidingSoundDelay == 0 && isSoundPlaying(ridingSound) == 0) {
+        ridingSound = 0xA0;
     }
 }
 
@@ -2447,13 +2446,13 @@ static inline s32 surfaceKind(GroundProbe* probe) {
 }
 
 s32 Player::getGroundSound() {
-    if (unk410.surface == NULL || hasNoTarget()) {
+    if (backProbe.surface == NULL || isAirborne()) {
         return 0xA0;
     }
     if (isSkidTurning()) {
         return 0xE6;
     }
-    switch (surfaceKind(&unk410)) {
+    switch (surfaceKind(&backProbe)) {
         case 0x28:
         case 0x2F:
             return 0xBD;
@@ -2479,7 +2478,7 @@ s32 Player::getGroundSound() {
 }
 
 // Rights the player when it lies upside down (its up below the horizon): up becomes +z and the
-// facing is kept level; it crashes into itself (vfunc54) and gets message 0x2E. Returns
+// facing is kept level; it crashes into itself (crash) and gets message 0x2E. Returns
 // whether it did.
 s32 Player::rightIfFlipped() {
     Vec3f dir;
@@ -2496,13 +2495,13 @@ s32 Player::rightIfFlipped() {
         turnTo(&dir, &up);
         crash(gPlayer);
         handleEvent(OBB_EV_Slam);
-        unk1B8 = 0;
+        shadowVisible = 0;
         return 1;
     }
     return 0;
 }
 
-// vfunc44: the base's, then (outside a recording) the music for events 0xCB and 0xCC.
+// playSound: the base's, then (outside a recording) the music for events 0xCB and 0xCC.
 static inline SfxPlayer* sfxPlayer() {
     return gSfxPlayer;
 }
@@ -2513,30 +2512,30 @@ static inline MusicPlayer* musicPlayer() {
 
 void Player::playSound(s32 id) {
     GameObject::playSound(id);
-    if (subContext()->unk168 == 0) {
+    if (subContext()->playingDemo == 0) {
         switch (id) {
             case 0xCB:
-                sfxPlayer()->unk4 = 1;
-                if (FIELD(s32, subContext()->unk5DC, 0x24) == 7) {
+                sfxPlayer()->fadeVoices = 1;
+                if (subContext()->levelInfo->kind == 7) {
                     musicPlayer()->play(SONG_WINBOSS9, 0);
                 } else {
                     musicPlayer()->play(SONG_WINLEV, 0);
                 }
-                MusicPlayer_SetTempoFlag(musicPlayer(), 0x10);
+                musicPlayer()->setTempoFlag(0x10);
                 break;
             case 0xCC:
-                sfxPlayer()->unk4 = 1;
+                sfxPlayer()->fadeVoices = 1;
                 musicPlayer()->play(SONG_LOSELEV, 0);
-                MusicPlayer_SetTempoFlag(musicPlayer(), 0x10);
+                musicPlayer()->setTempoFlag(0x10);
                 break;
         }
     }
 }
 
-// vfunc22: the base's, with the model name "SCPGIRL" (the girl) in game mode 1.
+// The base's, with the model name "SCPGIRL" (the girl) in game mode 1.
 void Player::openSounds() {
     desc->soundBank[0] = 0;
-    if (gGameSettings->unk18 == 1) {
+    if (gGameSettings->girl == 1) {
         Name8_Copy(desc->soundBank, "SCPGIRL");
     }
     GameObject::openSounds();

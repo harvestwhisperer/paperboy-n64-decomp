@@ -113,7 +113,7 @@ TextRenderer_Glyph gPaperFontGlyphs[124] = {
 
 // The render device of the game's app.
 static inline GolRenderDevice* renderDevice() {
-    return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+    return gGameContextPtr->app->renderDevice;
 }
 
 // The material `name` of a material set, if it has any.
@@ -127,12 +127,12 @@ static inline GolMaterial* findFontMaterial(N64MaterialSet* set, const char* nam
 // Sets the text drawer up: the fonts of `fonts` (1 main "MAINFONT", 4 paper "PAPER", 2 title
 // "TITLE", each a material set and a texture set from FONTS\, one material table per glyph image)
 // and the seven colour objects (gTextColorNames).
-void TextRenderer_Init(TextRenderer* text, s32 unused, s32 fonts) {
+void TextRenderer::init(s32 unused, s32 fonts) {
     char suffix[1] = { 'A' };
     char tag[16];
     char name[8];
 
-    text->factory = gWorldObjectFactory;
+    this->factory = gWorldObjectFactory;
     const char* mainNames[64] = {
         "FUA", "FUB", "FUC", "FUD", "FUE", "FUF", "FUG", "FUH", "FUI", "FUJ", "FUK", "FUL", "FUM",
         "FUN", "FUO", "FUP", "FUQ", "FUR", "FUS", "FUT", "FUU", "FUV", "FUW", "FUX", "FUY", "FUZ",
@@ -162,56 +162,56 @@ void TextRenderer_Init(TextRenderer* text, s32 unused, s32 fonts) {
     GolStream::setCurrentDir("GameData");
     DirectoryStack* dirs = gDirectoryStack;
     dirs->push("FONTS");
-    text->fonts = fonts;
+    this->fonts = fonts;
     if (fonts & 1) {
         dirs->push("MAINFONT");
         Name8_Copy(name, "mfonts.mdf");
-        text->mainTextures = gTrackObjManager->acquireTextures(name);
-        text->mainMaterials = gTrackObjManager->acquireMaterials(name);
+        this->mainTextures = gTrackObjManager->acquireTextures(name);
+        this->mainMaterials = gTrackObjManager->acquireMaterials(name);
         for (i = 0; i < 64; i++) {
-            text->images0[i] = new GolModelMaterialTable;
-            text->images0[i]->alloc(renderDevice(), 1);
+            this->images0[i] = new GolModelMaterialTable;
+            this->images0[i]->alloc(renderDevice(), 1);
             Name8_Copy(name, mainNames[i]);
-            GolMaterial* material = findFontMaterial(text->mainMaterials, name);
-            text->images0[i]->setMaterial(0, material);
+            GolMaterial* material = findFontMaterial(this->mainMaterials, name);
+            this->images0[i]->setMaterial(0, material);
         }
         dirs->pop();
     }
     if (fonts & 4) {
         dirs->push("PAPER");
         Name8_Copy(name, "nfonts.mdf");
-        text->paperTextures = gTrackObjManager->acquireTextures(name);
-        text->paperMaterials = gTrackObjManager->acquireMaterials(name);
+        this->paperTextures = gTrackObjManager->acquireTextures(name);
+        this->paperMaterials = gTrackObjManager->acquireMaterials(name);
         for (i = 0; i < 47; i++) {
-            text->images2[i] = new GolModelMaterialTable;
-            text->images2[i]->alloc(renderDevice(), 1);
+            this->images2[i] = new GolModelMaterialTable;
+            this->images2[i]->alloc(renderDevice(), 1);
             Name8_Copy(name, paperNames[i]);
-            GolMaterial* material = findFontMaterial(text->paperMaterials, name);
-            text->images2[i]->setMaterial(0, material);
+            GolMaterial* material = findFontMaterial(this->paperMaterials, name);
+            this->images2[i]->setMaterial(0, material);
         }
         dirs->pop();
     }
     if (fonts & 2) {
         dirs->push("TITLE");
         Name8_Copy(name, "tfonts.mdf");
-        text->titleTextures = gTrackObjManager->acquireTextures(name);
-        text->titleMaterials = gTrackObjManager->acquireMaterials(name);
+        this->titleTextures = gTrackObjManager->acquireTextures(name);
+        this->titleMaterials = gTrackObjManager->acquireMaterials(name);
         for (i = 0; i < 47; i++) {
-            text->images1[i] = new GolModelMaterialTable;
-            text->images1[i]->alloc(renderDevice(), 1);
+            this->images1[i] = new GolModelMaterialTable;
+            this->images1[i]->alloc(renderDevice(), 1);
             Name8_Copy(name, titleNames[i]);
-            GolMaterial* material = findFontMaterial(text->titleMaterials, name);
-            text->images1[i]->setMaterial(0, material);
+            GolMaterial* material = findFontMaterial(this->titleMaterials, name);
+            this->images1[i]->setMaterial(0, material);
         }
         dirs->pop();
     }
-    text->objs = new WorldObject*[7];
+    this->objs = new WorldObject*[7];
     i = 0;
     do {
-        text->objs[i] = NULL;
+        this->objs[i] = NULL;
         i++;
     } while (i < 7);
-    text->scale = 1.0f;
+    this->scale = 1.0f;
     i = 0;
     do {
         ObjectDesc* desc = descs->add();
@@ -220,63 +220,63 @@ void TextRenderer_Init(TextRenderer* text, s32 unused, s32 fonts) {
         Name8_ToBaseName(desc->names[0].name[0], desc);
         desc->unk60 = 8;
         desc->flags = 0x4000;
-        text->objs[i] = text->factory->createStatic(desc, 0);
-        text->objs[i]->init();
+        this->objs[i] = this->factory->createStatic(desc, 0);
+        this->objs[i]->init();
         i++;
     } while (i < 7);
     dirs->pop();
-    text->font = 0;
+    this->font = 0;
 }
 
 // Releases the colour objects and the loaded fonts.
-void TextRenderer_Release(TextRenderer* text) {
+void TextRenderer::release() {
     WorldObjectFactory* factory = gWorldObjectFactory;
     char name[8];
     u32 i = 0;
 
     do {
-        WorldObject* obj = text->objs[i];
+        WorldObject* obj = this->objs[i];
         if (obj != NULL) {
             obj->release();
             factory->destroy(obj);
         }
         i++;
     } while (i < 7);
-    if (text->objs != NULL) {
-        delete[] text->objs;
+    if (this->objs != NULL) {
+        delete[] this->objs;
     }
-    if (text->fonts & 1) {
+    if (this->fonts & 1) {
         Name8_Copy(name, "mfonts.mdf");
         i = 0;
         do {
-            text->images0[i]->free();
-            delete text->images0[i];
+            this->images0[i]->free();
+            delete this->images0[i];
             i++;
         } while (i < 64);
-        gTrackObjManager->releaseMaterials(name, text->mainMaterials);
-        gTrackObjManager->releaseTextures(name, text->mainTextures);
+        gTrackObjManager->releaseMaterials(name, this->mainMaterials);
+        gTrackObjManager->releaseTextures(name, this->mainTextures);
     }
-    if (text->fonts & 4) {
+    if (this->fonts & 4) {
         Name8_Copy(name, "nfonts.mdf");
         i = 0;
         do {
-            text->images2[i]->free();
-            delete text->images2[i];
+            this->images2[i]->free();
+            delete this->images2[i];
             i++;
         } while (i < 47);
-        gTrackObjManager->releaseMaterials(name, text->paperMaterials);
-        gTrackObjManager->releaseTextures(name, text->paperTextures);
+        gTrackObjManager->releaseMaterials(name, this->paperMaterials);
+        gTrackObjManager->releaseTextures(name, this->paperTextures);
     }
-    if (text->fonts & 2) {
+    if (this->fonts & 2) {
         Name8_Copy(name, "tfonts.mdf");
         i = 0;
         do {
-            text->images1[i]->free();
-            delete text->images1[i];
+            this->images1[i]->free();
+            delete this->images1[i];
             i++;
         } while (i < 47);
-        gTrackObjManager->releaseMaterials(name, text->titleMaterials);
-        gTrackObjManager->releaseTextures(name, text->titleTextures);
+        gTrackObjManager->releaseMaterials(name, this->titleMaterials);
+        gTrackObjManager->releaseTextures(name, this->titleTextures);
     }
 }
 
@@ -316,7 +316,7 @@ TextRenderer::TextRenderer() {
     paperMaterials = NULL;
     titleTextures = NULL;
     titleMaterials = NULL;
-    unk14 = 1;
+    color = 1;
     fonts = 0;
 }
 
@@ -357,12 +357,12 @@ void TextRenderer::drawShadowed(const char* str, void* dev, f32 x, f32 y, f32 si
     s16 len = strlen(s);
     f32 width = getWidth(s);
     GameContext* ctx = gGameContextPtr;
-    s32 colour = unk14;
+    s32 colour = color;
     s16 i;
     f32 offset;
 
-    ((GolRenderDevice*)ctx->unk48->unk78)->setAlphaOverride(0x80, 1);
-    unk14 = 0;
+    ctx->app->renderDevice->setAlphaOverride(0x80, 1);
+    color = 0;
     scale += 0.1f;
     offset = 0.0f;
     for (i = 0; i < len; i++, s++) {
@@ -372,11 +372,11 @@ void TextRenderer::drawShadowed(const char* str, void* dev, f32 x, f32 y, f32 si
         scale += 0.1f;
     }
     scale -= 0.1f;
-    ((GolRenderDevice*)ctx->unk48->unk78)->clearAlphaOverride();
+    ctx->app->renderDevice->clearAlphaOverride();
     s = str;
     len = strlen(s);
     width = getWidth(s);
-    unk14 = colour;
+    color = colour;
     offset = 0.0f;
     for (i = 0; i < len; i++) {
         drawChar(*s, dev, i, width, x, y, offset, size + 0.2f);
@@ -398,7 +398,7 @@ void TextRenderer::drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f3
     Vec3f pos;
     f32 left;
 
-    switch (unkC) {
+    switch (align) {
     case 1:
         if (!(width <= 1.0f)) {
             goto centred;
@@ -420,7 +420,7 @@ void TextRenderer::drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f3
     if (getGlyphIndex(ch) == -1) {
         return;
     }
-    WorldObject* glyph = objs[unk14];
+    WorldObject* glyph = objs[color];
     if (glyph == NULL) {
         return;
     }
@@ -459,7 +459,7 @@ void TextRenderer::drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f3
     } else if (font == 2) {
         image = images2[getGlyphIndex(ch)];
     }
-    entity->overrideAnim[0] = (GolModelBase*)image;
+    entity->overrideModels[0] = (GolModelBase*)image;
     if (!(rot.m[1][1] >= 0.0f)) {
         rot.m[1][1] = -rot.m[1][1];
         glyph->obj->entity->setRotation(&rot);
@@ -479,7 +479,7 @@ void TextRenderer::drawCharAtObject(u8 ch, GameObject* owner, s16 i, f32 len, Ma
     Vec3f center;
     f32 left;
 
-    switch (unkC) {
+    switch (align) {
     case 0:
         left = 0.0f;
         break;
@@ -546,8 +546,8 @@ void TextRenderer::drawFormatted(const char* str, void* dev, f32 x, f32 y, f32 s
             char c = text[i + 1];
             if (c == 'C') {
                 line[n] = '\0';
-                s32 colour = drawer->unk14;
-                drawer->unk14 = colour;
+                s32 colour = drawer->color;
+                drawer->color = colour;
                 if (shadowed) {
                     drawer->drawShadowed(line, dev, x, y + dy, 0.3f);
                 } else {
@@ -568,12 +568,12 @@ void TextRenderer::drawFormatted(const char* str, void* dev, f32 x, f32 y, f32 s
                 line[n] = ' ';
                 line[n + 1] = '\0';
                 n++;
-                strcat(line, gGameSubContext->unk17C);
+                strcat(line, gGameSubContext->levelName);
                 i++;
-                n += strlen(gGameSubContext->unk17C);
+                n += strlen(gGameSubContext->levelName);
             } else if (c == 'P') {
                 line[n] = '\0';
-                if (settings->unk18 == 0) {
+                if (settings->girl == 0) {
                     strcat(line, "Paperboy");
                     n += 8;
                 } else {
@@ -585,19 +585,19 @@ void TextRenderer::drawFormatted(const char* str, void* dev, f32 x, f32 y, f32 s
                 strncpy(tag, &text[i], 5);
                 tag[5] = '\0';
                 if (strcmp(tag, "%SBLK") == 0) {
-                    unk14 = 0;
+                    color = 0;
                 } else if (strcmp(tag, "%SWHT") == 0) {
-                    unk14 = 1;
+                    color = 1;
                 } else if (strcmp(tag, "%SBLU") == 0) {
-                    unk14 = 2;
+                    color = 2;
                 } else if (strcmp(tag, "%SGRN") == 0) {
-                    unk14 = 3;
+                    color = 3;
                 } else if (strcmp(tag, "%SRED") == 0) {
-                    unk14 = 4;
+                    color = 4;
                 } else if (strcmp(tag, "%SYEL") == 0) {
-                    unk14 = 5;
+                    color = 5;
                 } else if (strcmp(tag, "%SPRP") == 0) {
-                    unk14 = 6;
+                    color = 6;
                 }
                 i += 4;
             } else if (c == 'V') {
@@ -692,7 +692,7 @@ void TextRenderer::drawClipped(const char* str, void* dev, f32 x, f32 y, f32 lo,
 }
 
 // The image of character `ch` in the current font.
-void* TextRenderer::getGlyphImage(char ch) {
+GolModelMaterialTable* TextRenderer::getGlyphImage(char ch) {
     if (font == 0) {
         return images0[getGlyphIndex(ch)];
     }

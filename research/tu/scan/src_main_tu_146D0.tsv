@@ -40,7 +40,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80015344	getBackward__13GolCameraBasePf	92	0	0	-	-	0	0		no
 800153A0	getUp__13GolCameraBasePf	48	1	1	-	-	0	0		open
 800153D0	getDown__13GolCameraBasePf	92	1	1	-	-	0	0		open
-8001542C	getFrustumNear__13GolCameraBaseP15FrustumNearData	80	0	0	-	-	0	0		no
+8001542C	getFrustumFar__13GolCameraBaseP14FrustumFarData	80	0	0	-	-	0	0		no
 8001547C	getFrustum__13GolCameraBase	8	0	0	-	-	0	0		no
 80015484	copyFrustum__13GolCameraBaseP11FrustumData	80	0	0	-	-	0	0		no
 800154D4	transformPoint__13GolCameraBasePfT1		0	0	-	-	0	0		no

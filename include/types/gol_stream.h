@@ -41,7 +41,7 @@ class GolStream {
     static s32 findFile(const char*);
     static void buildPath(const char*, const char*);
     void setBuffer(s32, s32, u8*);
-    static void setSectorSize(s32);
+    static void setHeapId(s32);
     static void resetAllBuffers();
     static void addSearchPath(const char*);
     static void clearSearchPaths();
@@ -71,7 +71,7 @@ class GolStream {
 
 class RomFile : public GolStream {
   public:
-    /* 0x2C */ u32 unk2C;
+    /* 0x2C */ u32 romAddress;
 
     RomFile();
 
@@ -86,6 +86,8 @@ class RomFile : public GolStream {
     static s32 haltReads();
     s32 openRom(s32, s32, s32, s32);
     static s32 rawFindFile(char* path);
+
+    s32 getRomAddress();
 };
 
 class GolFile : public RomFile {};

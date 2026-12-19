@@ -26,7 +26,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D2FF0	moveTo__11ChaseCameraP5Vec3fl	248	1	1	shared _vt.11ChaseCamera	shared gChaseCameraSnap	2	0		ro-no
 800D30E8	render__11ChaseCamera	80	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	1	0		no
 800D3138	stepSpring__11ChaseCameral	96	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	1	0		no
-800D3198	updateSlope__11ChaseCamera	140	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	1	0		no
+800D3198	updateSideOffset__11ChaseCamera	140	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	1	0		no
 800D3224	attachToPlayer__11ChaseCamera	204	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	0	0		no
 800D32F0	func_800D32F0	36	1	1	shared _vt.11ChaseCamera	shared gChaseCameraSnap	0	0		ro-no
 800D3314	Math_TriangleAngle	168	0	0	shared _vt.11ChaseCamera	shared gChaseCameraSnap	5	0		no
@@ -39,14 +39,14 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D358C	_._11ChaseCamera	44	0	0	shared _vt.11ChaseCamera	-	1	0		no
 800D35B8	setZoomStep__11ChaseCameral	128	0	0	align	-	1	0		no
 800D3638	cycleZoom__11ChaseCamera	220	0	0	align	-	1	0		no
-800D3714	func_800D3714	32	0	0	-	-	0	0		no
-800D3734	func_800D3734	32	0	0	-	-	0	0		no
-800D3754	func_800D3754	32	0	0	-	-	0	0		no
-800D3774	func_800D3774	8	0	0	-	-	0	0		no
-800D377C	func_800D377C	32	0	0	-	-	0	0		no
+800D3714	getTrailPoint__11ChaseCameraP5Vec3f	32	0	0	-	-	0	0		no
+800D3734	setTrailPoint__11ChaseCameraP5Vec3f	32	0	0	-	-	0	0		no
+800D3754	setPathDir__11ChaseCameraP5Vec3f	32	0	0	-	-	0	0		no
+800D3774	setPathValue__11ChaseCameraf	8	0	0	-	-	0	0		no
+800D377C	setInterestPoint__11ChaseCameraP5Vec3f	32	0	0	-	-	0	0		no
 800D379C	addSpringVelocity__11ChaseCameraf	20	0	0	-	-	0	0		no
 800D37B0	getZoomPreset__11ChaseCamera	12	1	1	-	-	0	0		open
-800D37BC	func_800D37BC	8	0	0	-	-	0	0		no
-800D37C4	func_800D37C4	8	0	0	-	-	0	0		no
-800D37CC	func_800D37CC	12	0	0	-	-	0	0		no
+800D37BC	setOrbitAngle__11ChaseCameraf	8	0	0	-	-	0	0		no
+800D37C4	disableAutoTurn__11ChaseCamera	8	0	0	-	-	0	0		no
+800D37CC	enableAutoTurn__11ChaseCamera	12	0	0	-	-	0	0		no
 800D37D8	ChaseCamera_GetInstance		0	0	-	-	0	0		no

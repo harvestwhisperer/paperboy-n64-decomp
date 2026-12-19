@@ -28,8 +28,8 @@ static inline void getLevelName(LevelInfo* level, char* out) {
 PreGameState::PreGameState() {
     ui = NULL;
     ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
+    commands = NULL;
+    text = NULL;
     names = NULL;
     prepareSeg3();
 }
@@ -48,21 +48,21 @@ void PreGameState::enter() {
     ui = new UiManager;
     ui->setup();
     ui->saveCamera();
-    GameSubContext* sub = &gGameContextPtr->unk54;
+    GameSubContext* sub = &gGameContextPtr->subContext;
     LevelInfo* level = gLevelTable->levels[sub->levelIndex];
     getLevelName(level, levelName);
     Name8_ToString(name, levelName);
-    strcpy(gGameSubContext->unk17C, name);
-    unk18 = new UiCommandRegistry;
-    unk18->clearFlag();
+    strcpy(gGameSubContext->levelName, name);
+    commands = new UiCommandRegistry;
+    commands->clearCommandCount();
     ldb = new UiLevelDb;
     ldb->load("UI", "PREGAME.LDB");
     Name8_Copy(dbName, "PREGAME");
-    Name8_ToBaseName(ldb->unk6C, dbName);
+    Name8_ToBaseName(ldb->dbName, dbName);
     ui->usePreGameActions();
     ui->startObjects();
-    unk1C = new TextRenderer;
-    TextRenderer_Init(unk1C, 1, 3);
+    text = new TextRenderer;
+    text->init(1, 3);
     RouteMap* obj = gRouteMap;
     if (level->kind == 0) {
         obj->loadHouses();
@@ -70,18 +70,18 @@ void PreGameState::enter() {
     }
     gRoundClock->setPaused(1);
     ui->showScreen("NEIG");
-    ui->unk70 = 1;
+    ui->screenShown = 1;
     ui->saveCamera();
 }
 
 void PreGameState::exit() {
     ldb->clear();
     delete ldb;
-    delete unk18;
+    delete commands;
     ui->destroyElements();
     delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
+    text->release();
+    delete text;
     delete names;
     GameState::exit();
 }

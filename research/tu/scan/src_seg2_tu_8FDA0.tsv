@@ -13,11 +13,11 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800C867C	getKind__8TrackObj	16	0	0	-	-	0	0		no
 800C868C	setBounded__8TrackObjP16GolBoundedEntity	28	0	0	-	-	0	0		no
 800C86A8	setBoundingVolume__8TrackObjP17GolBoundingVolume	8	0	0	-	-	0	0		no
-800C86B0	setTrail__8TrackObjPv	24	1	1	-	-	0	0		open
-800C86C8	setParticles__8TrackObjPv	24	0	0	-	-	0	0		no
+800C86B0	setTrail__8TrackObjP5Trail	24	1	1	-	-	0	0		open
+800C86C8	setParticles__8TrackObjP14ParticleSystem	24	0	0	-	-	0	0		no
 800C86E0	setBillboard__8TrackObjP12GolBillboard	24	1	1	-	-	0	0		open
-800C86F8	setBdb__8TrackObjP7BspTree	8	0	0	-	-	0	0		no
-800C8700	setCulledEntity__8TrackObjP17GolBspModelEntity	28	1	1	-	-	0	0		open
+800C86F8	setBspTree__8TrackObjP7BspTree	8	0	0	-	-	0	0		no
+800C8700	setBspEntity__8TrackObjP17GolBspModelEntity	28	1	1	-	-	0	0		open
 800C871C	setAnims__8TrackObjP17GolAnimationTable	8	0	0	-	-	0	0		no
 800C8724	setSkeleton__8TrackObjP15GolSkeletonBase	36	0	0	-	-	0	0		no
 800C8748	setAnimEntity__8TrackObjP17GolAnimatedEntity	48	0	0	-	-	0	0		no

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/ui_command_item.h"
 
-// ui_option_item's menu item (vtable _vt.12UiOptionItem, constructor __12UiOptionItem, destructor _._12UiOptionItem):
+// ui_option_item's menu item:
 // an option that steps through its list when chosen; "Paperboy" and "Papergirl" select the
 // player's character (setGirl). Its properties block is type 2
 // (ObjectRecord_Props2).

@@ -8,6 +8,8 @@
 class GameObject;
 class WorldObjectFactory;
 
+class CameraRig;
+
 // object_table: a name table (LongNameTable) that also keeps a growing array of game objects and
 // runs per-object virtuals over it. Base of the UI hub's screen object (UiManager, ui_manager)
 // and of game_object_manager's object manager (GameObjectManager).
@@ -16,8 +18,8 @@ class ObjectTable : public LongNameTable {
     /* 0x0C */ GameObject** items;
     /* 0x10 */ u32 capacity;
     /* 0x14 */ u32 count;
-    /* 0x18 */ WorldObjectFactory* unk18; // the world-object factory (gWorldObjectFactory)
-    /* 0x1C */ void* unk1C;         // gCameraRig
+    /* 0x18 */ WorldObjectFactory* factory; // the world-object factory (gWorldObjectFactory)
+    /* 0x1C */ CameraRig* cameraRig;    // gCameraRig
 
     ObjectTable();
     virtual ~ObjectTable();
@@ -26,8 +28,8 @@ class ObjectTable : public LongNameTable {
     virtual void startObjects();
 
     void growItems();
-    void func_800EB57C() asm("func_800EB57C");
-    void func_800EB5F0() asm("func_800EB5F0");
+    void prevAnimAll();
+    void nextAnimAll();
     GameObject* getItem(u32 i);
     u32 getCount();
     void clearItems();

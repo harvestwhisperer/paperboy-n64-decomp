@@ -48,7 +48,7 @@
 | `getItemCount__12UiScrollList` | counts the items with a caption | none | matching | |
 | `reset__12UiScrollList` | slot 57: starts: rows and spacing from the properties | vtable | matching | |
 | `getSelected__12UiScrollList` | `selected` | none | matching | |
-| `func_8013ADB8`..`select__12UiScrollList` | slots 74..62: nothing | vtable | matching | |
+| `pressCRight__12UiScrollList`..`select__12UiScrollList` | slots 74..62: nothing | vtable | matching | |
 
 ## Open questions
 - The item walks peel their first item (`i = 0`, then a loop from 1) and test the item at the

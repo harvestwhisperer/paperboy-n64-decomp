@@ -4,7 +4,7 @@
 #include "src/main/pak_note_name.h"
 
 inline PakFileSystem::PakFileSystem() {
-    unkC = NULL;
+    manager = NULL;
     port = 0;
     memset(&pfs, 0, sizeof(pfs));
 }
@@ -32,8 +32,8 @@ s32 PakFileSystem::deleteFile(const char* name) {
         return 8;
     }
 
-    this->unkC->system->pfsFileState(&this->pfs, i, &entry);
-    PakManager* s = this->unkC;
+    this->manager->system->pfsFileState(&this->pfs, i, &entry);
+    PakManager* s = this->manager;
     N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, entry.company_code, entry.game_code, (u8*)entry.game_name, (u8*)entry.ext_name);
@@ -106,7 +106,7 @@ s32 PakFileSystem::deleteFileInfo(FileInfo* arg1) {
         Pak_AsciiToNoteName(arg1->name + len, extPtr, extLen);
     }
 
-    PakManager* s = this->unkC;
+    PakManager* s = this->manager;
     N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, (u16)arg1->companyCode, arg1->gameCode, (u8*)nameBuf, (u8*)extBuf);
@@ -144,7 +144,7 @@ s32 PakFileSystem::deleteFileInfo(FileInfo* arg1) {
 }
 
 inline void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
-    this->unkC = arg0;
+    this->manager = arg0;
     this->port = mode;
     if (hasInit) {
         this->mount();
@@ -155,7 +155,7 @@ inline void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
 
 inline s32 PakFileSystem::mount() {
     s32 success = 0;
-    N64ControllerSystem* x = this->unkC->system;
+    N64ControllerSystem* x = this->manager->system;
     N64ControllerSystem* y = x;
     if (x->isJoyport(this->port) != 0) {
         success = x->isAbsolute(this->port) != 0;
@@ -169,7 +169,7 @@ inline s32 PakFileSystem::mount() {
 }
 
 inline s32 PakFileSystem::repair() {
-    s32 status = this->unkC->system->pfsRepairId(&this->pfs);
+    s32 status = this->manager->system->pfsRepairId(&this->pfs);
     this->setStateFromPfsError(status);
     if (this->state == 0) {
         return this->mount();
@@ -208,7 +208,7 @@ inline void PakFileSystem::setStateFromPfsError(s32 mode) {
 }
 
 inline void PakFileSystem::detach() {
-    this->unkC = NULL;
+    this->manager = NULL;
 }
 
 inline s32 PakFileSystem::findFile(const char* path) {
@@ -216,7 +216,7 @@ inline s32 PakFileSystem::findFile(const char* path) {
     char name[0x10];
     s32 header[2];
     splitPath(path, name, ext);
-    PakManager* s = this->unkC;
+    PakManager* s = this->manager;
     OSPfs* pfs = &this->pfs;
     N64ControllerSystem* unk4 = s->system;
     u16 unkA = s->companyCode;
@@ -294,7 +294,7 @@ inline void PakFileSystem::splitPath(const char* path, char* name, char* ext) {
 inline s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
     s32 outSecond;
     s32 outFirst;
-    s32 status = this->unkC->system->pfsNumFiles(&this->pfs, &outFirst, &outSecond);
+    s32 status = this->manager->system->pfsNumFiles(&this->pfs, &outFirst, &outSecond);
     *out1 = outSecond;
     if (out2) {
         *out2 = outFirst;
@@ -331,7 +331,7 @@ inline s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
 
 inline s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
     OSPfsState entry;
-    s32 status = this->unkC->system->pfsFileState(&this->pfs, arg1, &entry);
+    s32 status = this->manager->system->pfsFileState(&this->pfs, arg1, &entry);
     if (status == 0) {
         info->fileSize = entry.file_size;
         info->companyCode = entry.company_code;
@@ -376,7 +376,7 @@ inline s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
 
 inline s32 PakFileSystem::getFreeBlocks(s32* out) {
     s32 outVal;
-    s32 status = this->unkC->system->pfsFreeBlocks(&this->pfs, &outVal);
+    s32 status = this->manager->system->pfsFreeBlocks(&this->pfs, &outVal);
     if (status == 0) {
         *out = outVal;
     }

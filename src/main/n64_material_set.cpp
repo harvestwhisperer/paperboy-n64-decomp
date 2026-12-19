@@ -10,7 +10,6 @@ N64MaterialSet::N64MaterialSet() {
     materials = NULL;
 }
 
-// The vtable _vt.14N64MaterialSet is the compiler's _vt.12Unk_80002BC8.
 N64MaterialSet::~N64MaterialSet() {
     N64MaterialSet::clear();
 }
@@ -26,7 +25,7 @@ void N64MaterialSet::allocMaterials() {
 
 void N64MaterialSet::unloadMaterials() {
     for (u32 i = 0; i < count; i++) {
-        materials[i].func_8002EB00();
+        materials[i].unload();
     }
 }
 
@@ -52,5 +51,5 @@ GolMaterial* N64MaterialSet::getMaterial(u32 index) {
 }
 
 void N64MaterialSet::loadMaterial(u32 index) {
-    materials[index].func_8002EB08();
+    materials[index].load();
 }

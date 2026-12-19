@@ -15,7 +15,7 @@
 - Strings: none. Data owned: `.rodata` literals (among them the vectors (0,0,1) and (0,0,-1), one label each for
   every function that copies them), the vtable `_vt.11ChaseCamera`, two jump tables; `.data`
   `gChaseCameraZoomPresets` (7 rows of 9 floats), `gChaseCameraSnap` (set by `requestSnap__11ChaseCamera`),
-  `D_80127640`..`D_80127658`, `gChaseCamera`. All compiled.
+  `gChaseCameraClear`..`gChaseCameraLastYaw`, `gChaseCamera`. All compiled.
 - Emission: built `-O3` (`O3_SRCS`): eight functions in place (`applyZoomPreset`, the constructor, `trackTarget`,
   `updateView`, `calcHeading`, `updateTargets`, `updateCamera`, `pushOutOf`), the rest, the destructor among them, after
   the vtable in reverse source order. The constructor comes first because it is too large to defer.
@@ -38,7 +38,7 @@
 | `moveTo__11ChaseCameraP5Vec3fl` | `vfunc32`: set position, update the camera | matching |
 | `render__11ChaseCamera` | `vfunc27`: draw the world object while active and `unk1D4` clear | matching (pass 8) |
 | `stepSpring__11ChaseCameral` | damped spring step | matching |
-| `updateSlope__11ChaseCamera` | `unk2B0` from the slope, clamped | matching |
+| `updateSideOffset__11ChaseCamera` | `unk2B0` from the slope, clamped | matching |
 | `attachToPlayer__11ChaseCamera` | the player's nearest group-3 object: carried if flag 0x100 (Player 0x234), else separated (`testAndSeparate` called on `&gCollisionManager->table`) | matching (pass 8) |
 | `func_800D32F0` | `desc->unk64` is 6 or 20 | matching (pass 8) |
 | `Math_TriangleAngle` | law-of-cosines angle (free) | matching |
@@ -49,7 +49,7 @@
 | `setCamera__11ChaseCameraP13GolCameraBase` | `vfunc62`: set the camera, move to it | matching |
 | `_._11ChaseCamera` | destructor | matching |
 | `setZoomStep__11ChaseCameral`, `cycleZoom__11ChaseCamera` | selector to gear | matching |
-| `func_800D3714`..`ChaseCamera_GetInstance` | accessors; `ChaseCamera_GetInstance` returns `gChaseCamera` (free) | matching |
+| `getTrailPoint__11ChaseCameraP5Vec3f`..`ChaseCamera_GetInstance` | accessors; `ChaseCamera_GetInstance` returns `gChaseCamera` (free) | matching |
 
 ## Reported to the coordinator
 - `calcHeading` is called with the step's `dt` and ignores it: `calcHeading(s32 dt)` (`calcHeading__11ChaseCameral`). It
@@ -58,7 +58,7 @@
 
 ## Pass 8
 - `unk22C` is a `Vec3f` (the centre of `unk458`, with its radius `unk238`), typed so.
-- `D_80127640`: the camera is clear of `unk458`; `D_80127644`: the last view direction.
+- `gChaseCameraClear`: the camera is clear of `unk458`; `gChaseCameraLastDir`: the last view direction.
 - `Player::unk234` holds a `GameObject*` (what the player carries): proposed type.
 - `testAndSeparate__14WorldCollisionP10GameObjectT1` is called with the grid as `this` here and the
   manager in collision_grid: it is likely not a WorldCollision method (see collision_grid).

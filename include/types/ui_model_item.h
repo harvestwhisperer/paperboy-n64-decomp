@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// ui_model_item's menu item (vtable _vt.11UiModelItem, constructor __11UiModelItem, destructor _._11UiModelItem):
+// ui_model_item's menu item:
 // a model placed on the skeleton root of its object 9 with a caption; "EOVAL" items write the
 // caption one word per line. Its "BY"/"SBBY"/"BYWV" objects play the boy's or the girl's
 // animation when shown (playCharacterAnim). Its caption is its properties block's `text`.
@@ -27,10 +27,10 @@ class UiModelItem : public UiElement {
     void releaseDown();
     s32 pressUp();
     void releaseUp();
-    void vfunc71() asm("func_800E9898");
-    void vfunc72() asm("func_800E9890");
-    void vfunc73() asm("func_800E9888");
-    void vfunc74() asm("func_800E9880");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void playCharacterAnim();
 };

@@ -12,33 +12,33 @@ s32 GolModelEntity::hasModel() {
 }
 
 GolModelBase* GolModelEntity::getDrawModel(s32 index) {
-    GolModelBase* result = overrideAnim[index];
+    GolModelBase* result = overrideModels[index];
     if (result != NULL) {
         return result;
     }
-    return anim[index];
+    return models[index];
 }
 
 GolModelBase* GolModelEntity::getOverrideModel(s32 index) {
-    return overrideAnim[index];
+    return overrideModels[index];
 }
 
 void GolModelEntity::setOverrideModel(GolModelBase* model, s32 index) {
     if (index == 0) {
-        overrideAnim[0] = model;
+        overrideModels[0] = model;
     }
 }
 
 GolModelBase* GolModelEntity::getModel(s32 index) {
-    return anim[index];
+    return models[index];
 }
 
 f32 GolModelEntity::getLodDistance(s32 index) {
-    return animRadius[index];
+    return lodDist2[index];
 }
 
 void GolModelEntity::setLodDistance(s32 index, f32 radius) {
-    animRadius[index] = radius;
+    lodDist2[index] = radius;
 }
 
 f32 GolModelEntity::getScale() {
@@ -46,7 +46,7 @@ f32 GolModelEntity::getScale() {
 }
 
 f32 GolModelEntity::getModelScale(s32 index) {
-    f32 extent = anim[index]->scale;
+    f32 extent = models[index]->scale;
     return scale * extent;
 }
 
@@ -57,24 +57,24 @@ void GolModelEntity::setScale(f32 s) {
 
 s32 GolModelEntity::getLodForDistance(f32 dist) {
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
-        if (dist <= animRadius[i]) {
+        if (dist <= lodDist2[i]) {
             return i;
         }
     }
     return 1;
 }
 
-s32 GolModelEntity::hasSpin() {
+s32 GolModelEntity::hasScrollSpeed() {
     s32 result = 0;
-    if (yawVel != 0 || pitchVel != 0) {
+    if (scrollSpeedS != 0 || scrollSpeedT != 0) {
         result = 1;
     }
     return result;
 }
 
-s32 GolModelEntity::isSpinning() {
+s32 GolModelEntity::isScrolling() {
     s32 result = 0;
-    if (yawVel != 0 || pitchVel != 0) {
+    if (scrollSpeedS != 0 || scrollSpeedT != 0) {
         result = 1;
     }
     return result;
@@ -92,15 +92,15 @@ void GolModelEntity::func_80024908() {
     flags &= ~2;
 }
 
-s32 GolModelEntity::isRotated() {
+s32 GolModelEntity::isEnvMapped() {
     return flags & 4;
 }
 
-void GolModelEntity::setRotated() {
+void GolModelEntity::setEnvMapped() {
     flags |= 4;
 }
 
-void GolModelEntity::clearRotated() {
+void GolModelEntity::clearEnvMapped() {
     flags &= ~4;
 }
 
@@ -113,7 +113,7 @@ void GolModelEntity::func_800248BC() {
 }
 
 void GolModelEntity::getMatrix34Scaled(f32* out) {
-    f32 s = scale * anim[0]->scale;
+    f32 s = scale * models[0]->scale;
     out[0] = rotation.m[0][0];
     out[3] = rotation.m[1][0];
     out[6] = rotation.m[2][0];
@@ -139,16 +139,16 @@ void GolModelEntity::getMatrix34Scaled(f32* out) {
 
 GolModelEntity::GolModelEntity() {
     flags = 0;
-    yawRate = 0;
-    pitchRate = 0;
-    yawVel = 0;
-    pitchVel = 0;
+    scrollS = 0;
+    scrollT = 0;
+    scrollSpeedS = 0;
+    scrollSpeedT = 0;
     scale = 1.0f;
     halfExtent = -1.0f;
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
-        anim[i] = NULL;
-        animRadius[i] = -1.0f;
-        overrideAnim[i] = NULL;
+        models[i] = NULL;
+        lodDist2[i] = -1.0f;
+        overrideModels[i] = NULL;
     }
 }
 
@@ -156,12 +156,12 @@ void GolModelEntity::setModel(GolModelBase* model, f32 radius) {
     if (flags & 1) {
         reset();
     }
-    anim[0] = model;
-    animRadius[0] = radius;
-    yawRate = 0;
-    pitchRate = 0;
-    yawVel = 0;
-    pitchVel = 0;
+    models[0] = model;
+    lodDist2[0] = radius;
+    scrollS = 0;
+    scrollT = 0;
+    scrollSpeedS = 0;
+    scrollSpeedT = 0;
     scale = 1.0f;
     halfExtent = -1.0f;
     flags |= 1;
@@ -169,15 +169,15 @@ void GolModelEntity::setModel(GolModelBase* model, f32 radius) {
 
 void GolModelEntity::reset() {
     flags = 0;
-    yawRate = 0;
-    pitchRate = 0;
-    yawVel = 0;
-    pitchVel = 0;
+    scrollS = 0;
+    scrollT = 0;
+    scrollSpeedS = 0;
+    scrollSpeedT = 0;
     scale = 1.0f;
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
-        anim[i] = NULL;
-        animRadius[i] = -1.0f;
-        overrideAnim[i] = NULL;
+        models[i] = NULL;
+        lodDist2[i] = -1.0f;
+        overrideModels[i] = NULL;
     }
     resetTransform();
 }
@@ -185,24 +185,24 @@ void GolModelEntity::reset() {
 void GolModelEntity::addLodModel(GolModelBase* model, f32 radius) {
     u32 i;
     for (i = 0; i < N_ANIM_SLOTS - 1; i++) {
-        if (anim[i] == NULL)
+        if (models[i] == NULL)
             break;
-        if (radius < animRadius[i]) {
+        if (radius < lodDist2[i]) {
             for (u32 j = N_ANIM_SLOTS - 1; j > i; j--) {
-                anim[j] = anim[j - 1];
-                animRadius[j] = animRadius[j - 1];
+                models[j] = models[j - 1];
+                lodDist2[j] = lodDist2[j - 1];
             }
             break;
         }
     }
-    anim[i] = model;
-    animRadius[i] = radius;
+    models[i] = model;
+    lodDist2[i] = radius;
 }
 
 void GolModelEntity::selectLod(Vec3f* point, GolWorldEntity_FrustumResult* result) {
-    result->pad = 0;
+    result->lod = 0;
     u32 i = 0;
-    if (animRadius[0] != 1e37f) {
+    if (lodDist2[0] != 1e37f) {
         Vec3f pos;
         getPosition(&pos);
         Vec3f* p = &pos;
@@ -210,25 +210,25 @@ void GolModelEntity::selectLod(Vec3f* point, GolWorldEntity_FrustumResult* resul
         f32 dy = point->y - p->y;
         f32 dz = point->z - p->z;
         f32 distSq = dx * dx + dy * dy + dz * dz;
-        while (animRadius[i] < distSq) {
+        while (lodDist2[i] < distSq) {
             i++;
             if (i >= N_ANIM_SLOTS) {
-                result->pad = N_ANIM_SLOTS;
+                result->lod = N_ANIM_SLOTS;
                 result->result = 0;
                 return;
             }
         }
     }
-    result->pad = i;
-    if (anim[i] == NULL) {
+    result->lod = i;
+    if (models[i] == NULL) {
         result->result = 0;
     }
 }
 
 void GolModelEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* result) {
-    Vec3f* point = (Vec3f*)frustum->near.header;
+    Vec3f* point = &frustum->far.eye;
     u32 i = 0;
-    if (animRadius[0] != 1e37f) {
+    if (lodDist2[0] != 1e37f) {
         Vec3f pos;
         getPosition(&pos);
         Vec3f* p = &pos;
@@ -236,7 +236,7 @@ void GolModelEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumRes
         f32 dy = point->y - p->y;
         f32 dz = point->z - p->z;
         f32 distSq = dx * dx + dy * dy + dz * dz;
-        f32 r = animRadius[0];
+        f32 r = lodDist2[0];
         while (r < distSq) {
             i++;
             if (i >= N_ANIM_SLOTS) {
@@ -245,8 +245,8 @@ void GolModelEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumRes
             }
         }
     }
-    result->pad = i;
-    if (anim[i] == NULL) {
+    result->lod = i;
+    if (models[i] == NULL) {
         result->result = 0;
         return;
     }
@@ -263,7 +263,7 @@ void GolModelEntity::poseSkeleton(s32) {
 }
 
 void GolModelEntity::getLodMatrix(Mat4f* out, s32 index) {
-    f32 extent = anim[index]->scale;
+    f32 extent = models[index]->scale;
     getScaledMatrix(out, scale * extent);
 }
 
@@ -272,7 +272,7 @@ void GolModelEntity::computeBounds() {
 }
 
 void GolModelEntity::updateBounds(s32 index) {
-    GolModelBase* a = anim[index];
+    GolModelBase* a = models[index];
     if (a == NULL) {
         setHalfExtent(0.0f);
         return;
@@ -305,9 +305,9 @@ void GolModelEntity::update(s32 dt) {
     p->z += delta.z;
     setPosition(p);
     halfExtent = -1.0f;
-    if (yawVel != 0 || pitchVel != 0) {
-        yawRate = (u16)(yawRate + dt * yawVel);
-        pitchRate = (u16)(pitchRate + dt * pitchVel);
+    if (scrollSpeedS != 0 || scrollSpeedT != 0) {
+        scrollS = (u16)(scrollS + dt * scrollSpeedS);
+        scrollT = (u16)(scrollT + dt * scrollSpeedT);
     }
 }
 
@@ -327,9 +327,9 @@ void GolModelEntity::getLodBounds(s32 index, Vec3f* outPos, f32* outRadius) {
 void GolModelEntity::draw(GolRenderDevice* dev) {
     s32 f = flags;
     if (f & 0xC) {
-        if (*(s32*)&yawRate != 0) {
-            f32 yaw = getYaw();
-            f32 pitch = getPitch();
+        if (*(s32*)&scrollS != 0) {
+            f32 yaw = getScrollS();
+            f32 pitch = getScrollT();
             dev->drawModelScrolled(this, yaw, pitch);
             return;
         }
@@ -341,66 +341,66 @@ void GolModelEntity::draw(GolRenderDevice* dev) {
     dev->drawModel(this);
 }
 
-void GolModelEntity::adjustColors(void* arg) {
+void GolModelEntity::adjustColors(VertexColorAdjust* arg) {
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
-        if (anim[i] == NULL)
+        if (models[i] == NULL)
             return;
-        anim[i]->vfunc16((VertexColorAdjust*)arg);
+        models[i]->adjustColors(arg);
     }
 }
 
 void GolModelEntity::restoreColors() {
     for (u32 i = 0; i < N_ANIM_SLOTS; i++) {
-        if (anim[i] == NULL)
+        if (models[i] == NULL)
             return;
-        anim[i]->vfunc17();
+        models[i]->restoreColors();
     }
 }
 
-f32 GolModelEntity::getYaw() {
-    return yawRate * 0.000015258789f;
+f32 GolModelEntity::getScrollS() {
+    return scrollS * 0.000015258789f;
 }
 
-f32 GolModelEntity::getPitch() {
-    return pitchRate * 0.000015258789f;
+f32 GolModelEntity::getScrollT() {
+    return scrollT * 0.000015258789f;
 }
 
-void GolModelEntity::setYaw(f32 val) {
+void GolModelEntity::setScrollS(f32 val) {
     flags |= 8;
-    yawRate = (s32)(val * 65536.0f);
+    scrollS = (s32)(val * 65536.0f);
 }
 
-void GolModelEntity::setPitch(f32 val) {
+void GolModelEntity::setScrollT(f32 val) {
     flags |= 8;
-    pitchRate = (s32)(val * 65536.0f);
+    scrollT = (s32)(val * 65536.0f);
 }
 
-f32 GolModelEntity::getYawSpeed() {
-    return yawVel * 0.015258789f;
+f32 GolModelEntity::getScrollSpeedS() {
+    return scrollSpeedS * 0.015258789f;
 }
 
-f32 GolModelEntity::getPitchSpeed() {
-    return pitchVel * 0.015258789f;
+f32 GolModelEntity::getScrollSpeedT() {
+    return scrollSpeedT * 0.015258789f;
 }
 
-void GolModelEntity::setYawSpeed(f32 val) {
+void GolModelEntity::setScrollSpeedS(f32 val) {
     flags |= 8;
-    yawVel = (s32)(val * 65.536f);
+    scrollSpeedS = (s32)(val * 65.536f);
 }
 
-void GolModelEntity::setPitchSpeed(f32 val) {
+void GolModelEntity::setScrollSpeedT(f32 val) {
     flags |= 8;
-    pitchVel = (s32)(val * 65.536f);
+    scrollSpeedT = (s32)(val * 65.536f);
 }
 
 s32 GolModelEntity::isTranslucent() {
     GolModelBase* a;
-    if (overrideAnim[0] != NULL) {
-        a = overrideAnim[0];
-    } else if (anim[0] == NULL) {
+    if (overrideModels[0] != NULL) {
+        a = overrideModels[0];
+    } else if (models[0] == NULL) {
         return 0;
     } else {
-        a = anim[0];
+        a = models[0];
     }
     u32 count = a->materialTable.count;
     for (u32 i = 0; i < count; i++) {

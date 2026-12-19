@@ -14,7 +14,7 @@ struct N64ControllerSystem : public InputManager {
     /* 0x006C */ OSContStatus status[4];
     /* 0x007C */ s32 changeCount;
     /* 0x0080 */ s32 pollReady;
-    /* 0x0084 */ u8 unk84[4];
+    /* 0x0084 */ u8 pad84[4];
     /* 0x0088 */ OSThread thread;
     /* 0x????*/ u8 stack[0x4000];
     /* 0x4238 */ OSContPad pads[2][4];

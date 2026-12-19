@@ -6,7 +6,7 @@
   bit 9, its direction's part along the normal) and 5% a frame; landing on ground with normal
   z > 0.45 sends key 0x88 (and 0x87 below -0.5 vertical speed). Each update it drives the
   player's effect `effect` (key 0x42) on the object (`ScriptedObject::findScriptEffect__14ScriptedObjectSc`, then
-  `ParticleEffect::emit__14ParticleEffectlP5Vec3fl`). A zero frame time counts as 30 ms.
+  `ParticleEffect::emit__14ParticleEffectP10GameObjectP5Vec3fl`). A zero frame time counts as 30 ms.
 - Data owned: `.rodata` vfunc4's literals, `_vt.11SlideMotion` (vtable, compiled).
 - Types: `SlideMotion` (`include/types/slide_motion.h`).
 - Versions: identical.

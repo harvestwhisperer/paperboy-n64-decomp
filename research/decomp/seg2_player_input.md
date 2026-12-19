@@ -44,7 +44,7 @@
 | `getActionName__11PlayerInputUs` | action name by id | ui_commands | matching | |
 | `getSlotGlyph__11PlayerInputUs` | `gLayoutSlotGlyphs[i]` | text_renderer | matching | |
 | `updateAnalog__11PlayerInputl` | `vfunc4`: pass the stick (or the recording's) to the player's `vfunc60` | vtable | matching | |
-| `func_800D6F44` | `vfunc5`: nothing | vtable | matching | |
+| `release__11PlayerInput` | `vfunc5`: nothing | vtable | matching | |
 | `clearState__11PlayerInput` | `vfunc2`: clear both button states | vtable, `vfunc1` | matching | |
 | `reset__11PlayerInput` | `vfunc1`: reset (no player, base words, buttons, snapshot) | vtable, game_session | matching | |
 | `replayChanges__11PlayerInputUl` | replay the changes since the snapshot | input_router | matching | |

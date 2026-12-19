@@ -10,7 +10,7 @@
   `handleEvent__14ScriptedObjectl(arg, kind)` (scripted_object). `update__10RoundClockUl` is the per-frame update: warning calls
   on the player (`vfunc44(0xD8)` at 30 s, `0xA1` in the last 6 s) and the round's end
   (`endRound__10RoundClock`: best grade into `GameSubContext::unk98[level].unk140`, the player's
-  reaction 0/0x32/0x4B/0x64 through `func_80105F10`, then `func_800CF644` stops the clock).
+  reaction 0/0x32/0x4B/0x64 through `setRoundResult__6Playerl`, then `startEnding__10RoundClock` stops the clock).
   `SpanTimer_Now`..`SpanTimer_Reset` are free span timers on `osGetTime` (`gSpanTimerTotal`..`E8`).
 - Strings: none. Floats: 1.0 (reset), 2^32 and 0.001 (update), 15e6, 30, 0.5, 1.5 (frame rate),
   1.0 (constructor), then two junk words (`pad/` after the object).
@@ -37,7 +37,7 @@
 | `onRoundEnd__10RoundClock`, `CF5C0`, `CF5FC`, `CF708` | empty | | matching | |
 | `warnLastSeconds__10RoundClock`, `warnThirtySeconds__10RoundClock` | player warnings 0xA1 / 0xD8 | update | matching | |
 | `stop__10RoundClock` | stop | | matching | |
-| `func_800CF644` | stop the clock (limit = time taken) | end of round, game_session_clock | matching | |
+| `startEnding__10RoundClock` | stop the clock (limit = time taken) | end of round, game_session_clock | matching | |
 | `unqueue__10RoundClockP10TimedEvent` | unqueue an event | | matching | |
 | `fireDueEvents__10RoundClockUl` | fire due events | update | matching | |
 | `cancel__10RoundClockP10TimedEvent`, `CF8A8`, `CF8DC`, `CF9B0`, `CF9CC` | cancel, find, queue, alloc, free | scripted_object | matching | |
@@ -50,7 +50,7 @@
 | `copy__10TimedEventP10TimedEvent`, `CFC58`, `CFC7C` | event copy, destructor, constructor (inline) | object_table, scripted_object | matching (aliases) | `copy__10TimedEventP10TimedEvent`, `_._10TimedEvent`, `__10TimedEvent` |
 
 ## Open questions
-- `func_800CF644` takes no argument but game_session_clock passes the session in `$a1`: the class declares
+- `startEnding__10RoundClock` takes no argument but game_session_clock passes the session in `$a1`: the class declares
   both forms under one asm label.
 - `GameSubContext::unk5DC` is the current level (`LevelInfo*`; cast in the update);
   `LevelRecord::unk140` is compared signed (cast).

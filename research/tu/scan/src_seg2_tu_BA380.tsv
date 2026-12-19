@@ -16,12 +16,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F36A4	makeAllGroups__17GameObjectManager	108	0	0	shared D_800B86C0	-	0	0		no
 800F3710	makeChaseCamera__17GameObjectManagerP12ObjectRecord	100	1	1	shared D_800B86C0	-	0	0		ro-no
 800F3774	makeCameraDriver__17GameObjectManagerP12ObjectRecord	36	0	0	shared D_800B86C0	-	0	0		no
-800F3798	makeClass6Object__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
+800F3798	makeHouseObject__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
 800F37FC	makeBrightObject__17GameObjectManagerP12ObjectRecord	112	0	0	shared D_800B86C0	-	0	0		no
 800F386C	makeNewspaper__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
 800F38D0	makePulsingObject__17GameObjectManagerP12ObjectRecord	100	1	1	shared D_800B86C0	-	0	0		ro-no
-800F3934	makeClass15Object__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
-800F3998	makeClass13Object__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
+800F3934	makeCharacterObject__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
+800F3998	makeVehicleObject__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
 800F39FC	makeScriptedObject__17GameObjectManagerP12ObjectRecord	152	0	0	shared D_800B86C0	-	0	0		no
 800F3A94	makeBackdrop__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
 800F3AF8	makeCollectable__17GameObjectManagerP12ObjectRecord	100	0	0	shared D_800B86C0	-	0	0		no
@@ -44,5 +44,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F45E8	setup__17GameObjectManager	52	0	0	shared _vt.17GameObjectManager	-	0	0		no
 800F461C	_._17GameObjectManager	44	0	0	shared _vt.17GameObjectManager	-	1	0		no
 800F4648	__17GameObjectManager	84	0	0	shared _vt.17GameObjectManager	-	1	0		no
-800F469C	func_800F469C	12	0	0	-	-	0	0		no
+800F469C	getBoss__17GameObjectManager	12	0	0	-	-	0	0		no
 800F46A8	GameObjectManager_Get		0	0	-	-	0	0		no

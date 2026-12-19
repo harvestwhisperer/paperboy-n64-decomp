@@ -15,7 +15,7 @@
 static N64Platform gN64Platform;
 
 N64App::N64App() {
-    this->unk11AA8 = 0;
+    this->lastFrameTime = 0;
 }
 
 N64App::~N64App() {
@@ -23,52 +23,52 @@ N64App::~N64App() {
 }
 
 void N64App::open(const char* name, s32 doInit) {
-    if (this->unk0 & 1) {
+    if (this->flags & 1) {
         this->close();
     }
     if (doInit) {
         this->openRomArchive();
     }
     this->createDrawState();
-    this->unk0 |= 1;
+    this->flags |= 1;
     u32 t = osGetTime();
-    this->unk11AA8 = t;
-    this->unk8C = t / 1000000;
+    this->lastFrameTime = t;
+    this->timeStamp = t / 1000000;
 }
 
 void N64App::closeDisplay() {
-    N64DrawState* h = this->unk70;
-    this->unk74 = 0;
-    this->unk78 = 0;
-    if (h != NULL && (h->unkC & 1)) {
+    N64DrawState* h = this->drawState;
+    this->renderSurface = NULL;
+    this->renderDevice = NULL;
+    if (h != NULL && (h->flags & 1)) {
         h->close();
     }
-    this->unk0 &= ~2;
+    this->flags &= ~2;
 }
 
 void N64App::close() {
     this->closeDisplay();
-    this->unk0 = 0;
+    this->flags = 0;
 }
 
 void N64App::startControllers() {
-    N64ControllerSystem* sub = &this->subD0E8;
-    sub->sched = &this->unk70->scheduler;
+    N64ControllerSystem* sub = &this->controllers;
+    sub->sched = &this->drawState->scheduler;
     sub->start();
 }
 
 void N64App::stopControllers() {
-    this->subD0E8.shutdown();
+    this->controllers.shutdown();
 }
 
 void N64App::createDrawState() {
-    this->unk6C = &this->inner;
-    this->unk70 = (N64DrawState*)this->inner.getDrawState();
+    this->platform = &this->n64Platform;
+    this->drawState = (N64DrawState*)this->n64Platform.getDrawState();
 }
 
 void N64App::releaseDrawState() {
-    this->unk6C = 0;
-    this->unk70 = NULL;
+    this->platform = 0;
+    this->drawState = NULL;
 }
 
 void N64App::openRomArchive() {
@@ -77,27 +77,27 @@ void N64App::openRomArchive() {
         __assert("", 0, 0, 0);
     }
     GolFileSource* archive = &this->archives[0];
-    this->unk68 = 1;
+    this->archiveCount = 1;
     archive->open(io);
     gGolStreamArchives = archive;
     gGolStreamArchiveCount = 1;
 }
 
 s32 N64App::openDisplay(s32 a, s32 b, s32 c, s32 d) {
-    if (this->unk0 & 2) {
+    if (this->flags & 2) {
         this->stopControllers();
         this->closeDisplay();
     }
-    this->unk7C = a;
-    this->unk80 = b;
-    this->unk84 = c;
-    this->unk0 = (this->unk0 & ~0x7A) | (d & 0x78);
-    s32 r = this->getVideoFlags(this->unk0);
-    s32 result = this->unk70->resetMode(a, b, c, r);
-    GolRenderDevice* device = this->unk70->unk1C;
-    this->unk78 = (s32)device;
-    this->unk74 = (s32)device->getSurface();
-    this->unk0 |= 2;
+    this->displayWidth = a;
+    this->displayHeight = b;
+    this->displayDepth = c;
+    this->flags = (this->flags & ~0x7A) | (d & 0x78);
+    s32 r = this->getVideoFlags(this->flags);
+    s32 result = this->drawState->resetMode(a, b, c, r);
+    GolRenderDevice* device = this->drawState->currentDevice;
+    this->renderDevice = device;
+    this->renderSurface = device->getSurface();
+    this->flags |= 2;
     this->startControllers();
     return result;
 }
@@ -108,19 +108,19 @@ void N64App::vfunc11() {
 s32 N64App::updateFrame(void* session) {
     OSTime t = osGetTime();
     u32 lo = t;
-    u64 dt = lo - this->unk11AA8;
-    this->unk90 = dt / 0xB71B;
-    if (this->unk94 < this->unk90) {
-        this->unk90 = this->unk94;
+    u64 dt = lo - this->lastFrameTime;
+    this->frameTicks = dt / 0xB71B;
+    if (this->maxFrameTicks < this->frameTicks) {
+        this->frameTicks = this->maxFrameTicks;
     }
-    this->unk11AA8 = lo;
-    this->unk8C = lo / 1000000;
-    this->subD0E8.poll(this->unk90);
+    this->lastFrameTime = lo;
+    this->timeStamp = lo / 1000000;
+    this->controllers.poll(this->frameTicks);
     return 1;
 }
 
 N64ControllerSystem* N64App::getControllerSystem() {
-    return &this->subD0E8;
+    return &this->controllers;
 }
 
 s32 N64App::getVideoFlags(s32 flags) {

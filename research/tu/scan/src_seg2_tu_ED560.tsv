@@ -9,10 +9,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80125434	setImage__12GolBillboardP11GolMaterialfff	132	0	0	order	-	2	0		no
 801254B8	__12GolBillboard	108	0	0	shared _vt.12GolBillboard	-	3	0		no
 80125524	getFrames__12GolBillboard	12	0	0	-	-	0	0		no
-80125530	setViewDistance__12GolBillboardf	8	1	1	-	-	0	0		open
-80125538	getViewDistance__12GolBillboard	12	0	0	-	-	0	0		no
-80125544	clearFacing__12GolBillboard	16	0	0	-	-	0	0		no
-80125554	setFacing__12GolBillboardP5Vec3f	44	0	0	-	-	0	0		no
+80125530	setMaxDistSq__12GolBillboardf	8	1	1	-	-	0	0		open
+80125538	getMaxDistSq__12GolBillboard	12	0	0	-	-	0	0		no
+80125544	clearAxis__12GolBillboard	16	0	0	-	-	0	0		no
+80125554	setAxis__12GolBillboardP5Vec3f	44	0	0	-	-	0	0		no
 80125580	setPosition__12GolBillboardP5Vec3f	28	1	1	-	-	0	0		open
 8012559C	setHeight__12GolBillboardf	8	0	0	-	-	0	0		no
 801255A4	setWidth__12GolBillboardf	8	0	0	-	-	0	0		no
@@ -21,5 +21,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801255D4	getWidth__12GolBillboard	12	0	0	-	-	0	0		no
 801255E0	setMaterial__12GolBillboardP11GolMaterial	8	1	1	-	-	0	0		open
 801255E8	isAnimated__12GolBillboard	12	0	0	-	-	0	0		no
-801255F4	hasFacing__12GolBillboard	12	0	0	-	-	0	0		no
+801255F4	hasAxis__12GolBillboard	12	0	0	-	-	0	0		no
 80125600	hasImage__12GolBillboard		1	1	-	-	0	0		open

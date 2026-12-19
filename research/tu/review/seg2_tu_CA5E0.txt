@@ -1,10 +1,10 @@
-# src/seg2/tu_CA5E0  us rom CA5E0-CA700  vram 80102200-80102320  6 functions
+# src/seg2/house_object  us rom CA5E0-CA700  vram 80102200-80102320  6 functions
 # rodata: 1 labels 800B9720-800B9900
-# table _vt.12Unk_800B9720 (tu_CA5E0, 59 ptrs): _._12Unk_800B9720 release__12Unk_800B9720 advance__12Unk_800B9720l render__12Unk_800B9720 reset__12Unk_800B9720  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.11HouseObject (house_object, 59 ptrs): _._11HouseObject release__11HouseObject advance__11HouseObjectl render__11HouseObject reset__11HouseObject  + elsewhere game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | render__12Unk_800B9720 | 80102200 | 0x6C | - | - | tbl:_vt.12Unk_800B9720 | - | - | 0 | - | - | 2: game_object scripted_object
-no | _._12Unk_800B9720 | 8010226C | 0x24 | - | - | tbl:_vt.12Unk_800B9720 | - | scripted_object | 1 | - | - | -
-ro-no ro:shared _vt.12Unk_800B9720 da:- | __12Unk_800B9720 | 80102290 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
-no | release__12Unk_800B9720 | 801022C4 | 0x1C | - | - | tbl:_vt.12Unk_800B9720 | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 pulsing_object tu_CA700
-ro-no ro:shared _vt.12Unk_800B9720 da:- | advance__12Unk_800B9720l | 801022E0 | 0x1C | - | - | tbl:_vt.12Unk_800B9720 | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_C2E50 tu_CA700 tu_CA7B0 tu_D01A0
-no | reset__12Unk_800B9720 | 801022FC | 0x24 | - | - | tbl:_vt.12Unk_800B9720 | - | scripted_object | 0 | - | - | -
+START | render__11HouseObject | 80102200 | 0x6C | - | - | tbl:_vt.11HouseObject | - | - | 0 | - | - | 2: game_object scripted_object
+no | _._11HouseObject | 8010226C | 0x24 | - | - | tbl:_vt.11HouseObject | - | scripted_object | 1 | - | - | -
+ro-no ro:shared _vt.11HouseObject da:- | __11HouseObject | 80102290 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
+no | release__11HouseObject | 801022C4 | 0x1C | - | - | tbl:_vt.11HouseObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 pulsing_object bright_object
+ro-no ro:shared _vt.11HouseObject da:- | advance__11HouseObjectl | 801022E0 | 0x1C | - | - | tbl:_vt.11HouseObject | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_C2E50 bright_object tu_CA7B0 vehicle_object
+no | reset__11HouseObject | 801022FC | 0x24 | - | - | tbl:_vt.11HouseObject | - | scripted_object | 0 | - | - | -

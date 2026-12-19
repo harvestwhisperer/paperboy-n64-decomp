@@ -6,8 +6,8 @@
   `2i+1`, with its previous neighbour held `2i`, with its next `2i+2`; the last held button
   wins, so `codes[3]` with `codes[0]` gives 8 (directions 1..8, 0 for none). Changes are
   sent to the device's `InputDevice::Callback` as released/pressed codes
-  `0x50000000 | id << 24 | dir`; `InputDevice` calls `DirectionPad_OnKeyRepeat` on key repeat and
-  `DirectionPad_Tick` every tick, which reports a direction change after it has held for 50 time
+  `0x50000000 | id << 24 | dir`; `InputDevice` calls `onKeyRepeat__12DirectionPadlP11InputDevice` on key repeat and
+  `tick__12DirectionPadlP11InputDevice` every tick, which reports a direction change after it has held for 50 time
   units (debounce for releases). Its three virtual slots take the device's button events.
 - Strings: none.
 - Data owned: `.rodata` `_vt.12DirectionPad` (compiled); in `pal` the vtable has four entries and
@@ -21,14 +21,14 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `getHeldDirection__12DirectionPadP11InputDevice` | direction of the held buttons | `vfunc2`, `DirectionPad_Tick` | matching | |
+| `getHeldDirection__12DirectionPadP11InputDevice` | direction of the held buttons | `vfunc2`, `tick__12DirectionPadlP11InputDevice` | matching | |
 | `onPressed__12DirectionPadP11InputDevicell` | `vfunc1`: a press | vtable | matching | |
 | `onRepeat__12DirectionPadP11InputDevicell` | `vfunc3`: a repeat | vtable | matching | |
 | `onReleased__12DirectionPadP11InputDevicell` | `vfunc2`: a release | vtable | matching | |
 | `getCodeDirection__12DirectionPadP11InputDevicel` | direction a code makes | | matching | |
-| `DirectionPad_OnKeyRepeat` | key repeat: resend the direction | `input_device` | matching | |
+| `onKeyRepeat__12DirectionPadlP11InputDevice` | key repeat: resend the direction | `input_device` | matching | |
 | `wrapIndex__12DirectionPadl` | index mod 4 | | matching | |
-| `DirectionPad_Tick` | per tick: settle and report | `input_device` | matching | |
+| `tick__12DirectionPadlP11InputDevice` | per tick: settle and report | `input_device` | matching | |
 | `shutdown__12DirectionPad`, `init__12DirectionPad` | shut down / init | destructor / constructor | matching | |
 | `bind__12DirectionPadlllll` | set id and codes, activate | | matching | |
 | `_._12DirectionPad`, `__12DirectionPad` | destructor, constructor | | matching | |

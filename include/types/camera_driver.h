@@ -7,40 +7,40 @@
 
 struct GolCameraBase;
 
-// camera_driver's round object with a camera (unk14C): the base of chase_camera's ChaseCamera (the
-// paperboy's bike, gChaseCamera) and free_camera's FreeCamera (gFreeCamera). It keeps a position,
+// camera_driver's round object with a camera (`camera`): the base of chase_camera's ChaseCamera (behind
+// the player, gChaseCamera) and free_camera's FreeCamera (gFreeCamera). It keeps a position,
 // two direction vectors (0x15C, 0x168: the rows of its orientation, getViewMatrix) and two
 // offsets (0x174, 0x180) blended by followTarget, and steering state (0x18C..0x1D4) that the
-// rider's input handler (camera_input's CameraInput) drives through slots 61 and 63..78.
+// camera's input handler (camera_input's CameraInput) drives through slots 61 and 63..78.
 class CameraDriver : public ScriptedObject {
   public:
     /* 0x14C */ GolCameraBase* camera;
-    /* 0x150 */ Vec3f unk150;
-    /* 0x15C */ Vec3f unk15C;
-    /* 0x168 */ Vec3f unk168;
-    /* 0x174 */ Vec3f unk174;
-    /* 0x180 */ Vec3f unk180;
-    /* 0x18C */ f32 unk18C;
-    /* 0x190 */ f32 unk190;
-    /* 0x194 */ f32 unk194;
-    /* 0x198 */ f32 unk198;
-    /* 0x19C */ f32 unk19C;
-    /* 0x1A0 */ f32 unk1A0;
-    /* 0x1A4 */ f32 unk1A4;
-    /* 0x1A8 */ f32 unk1A8;
-    /* 0x1AC */ f32 unk1AC;
-    /* 0x1B0 */ f32 unk1B0;
-    /* 0x1B4 */ f32 unk1B4;
-    /* 0x1B8 */ f32 unk1B8;
-    /* 0x1BC */ f32 unk1BC;
-    /* 0x1C0 */ f32 unk1C0;
-    /* 0x1C4 */ f32 unk1C4;
-    /* 0x1C8 */ f32 unk1C8;
-    /* 0x1CC */ f32 unk1CC;
-    /* 0x1D0 */ f32 unk1D0;
-    /* 0x1D4 */ s32 unk1D4;
-    /* 0x1D8 */ f32 unk1D8;
-    /* 0x1DC */ f32 unk1DC;
+    /* 0x150 */ Vec3f smoothedPos;
+    /* 0x15C */ Vec3f viewForward;
+    /* 0x168 */ Vec3f viewUp;
+    /* 0x174 */ Vec3f goalPos;
+    /* 0x180 */ Vec3f goalDir;
+    /* 0x18C */ f32 advanceSpeed;
+    /* 0x190 */ f32 liftSpeed;
+    /* 0x194 */ f32 strafeSpeed;
+    /* 0x198 */ f32 glideSpeed;
+    /* 0x19C */ f32 advanceGoal;
+    /* 0x1A0 */ f32 liftGoal;
+    /* 0x1A4 */ f32 strafeGoal;
+    /* 0x1A8 */ f32 glideGoal;
+    /* 0x1AC */ f32 yawRate;
+    /* 0x1B0 */ f32 yawGoal;
+    /* 0x1B4 */ f32 pitchRate;
+    /* 0x1B8 */ f32 pitchGoal;
+    /* 0x1BC */ f32 moveSpeed;
+    /* 0x1C0 */ f32 turnScale;
+    /* 0x1C4 */ f32 turnX;
+    /* 0x1C8 */ f32 turnY;
+    /* 0x1CC */ f32 smoothTurnX;
+    /* 0x1D0 */ f32 smoothTurnY;
+    /* 0x1D4 */ s32 isSelected;
+    /* 0x1D8 */ f32 blendRate;
+    /* 0x1DC */ f32 viewAngle;
 
     CameraDriver();
     virtual ~CameraDriver();
@@ -86,14 +86,14 @@ class CameraDriver : public ScriptedObject {
     void setSmoothedPos(Vec3f* v);
     void func_800D0AF0() asm("func_800D0AF0");
     void func_800D0AF8() asm("func_800D0AF8");
-    void func_800D0B00() asm("func_800D0B00");
-    void func_800D0B08() asm("func_800D0B08");
-    void func_800D0B18() asm("func_800D0B18");
-    void func_800D0B20() asm("func_800D0B20");
-    void func_800D0B30() asm("func_800D0B30");
-    void func_800D0B38() asm("func_800D0B38");
-    void func_800D0B48() asm("func_800D0B48");
-    void func_800D0B50() asm("func_800D0B50");
+    void pitchPlusOff();
+    void pitchPlus();
+    void pitchMinusOff();
+    void pitchMinus();
+    void yawMinusOff();
+    void yawMinus();
+    void yawPlusOff();
+    void yawPlus();
     GolCameraBase* getCamera();
 };
 SIZE_ASSERT(CameraDriver, 0x1E0);

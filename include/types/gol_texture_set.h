@@ -9,7 +9,7 @@
 class GolRenderDevice;
 
 // A named table of textures (`.tdb`, or text), on GolRenderDevice's textureSets list. The textures
-// themselves come from the subclass (vfunc6 allocates them, vfunc11 returns one). gol_texture_set.
+// themselves come from the subclass (allocTextures allocates them, getTexture returns one). gol_texture_set.
 class GolTextureSet : public GolNameTable {
   public:
     /* 0x0C */ GolRenderDevice* device;

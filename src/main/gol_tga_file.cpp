@@ -5,9 +5,9 @@
 #include "src/main/gol_tga_file.h"
 #include "src/main/pak_note_name.h"
 
-static inline void tileDims(TiledSurface* ts, u32 row, u32 col, s32* w, s32* h) {
-    *w = ts->tileWidths[row];
-    *h = ts->tileHeights[col];
+static inline void tileDims(TiledSurface* ts, u32 col, u32 row, s32* w, s32* h) {
+    *w = ts->tileWidths[col];
+    *h = ts->tileHeights[row];
 }
 
 char* gTgaExtension = ".tga";
@@ -194,15 +194,15 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
     u8* decodeBuf;
     GolSurfaceFormat* pf;
 
-    s32 oob = (dstSurface->unk28 < this->height || dstSurface->unk26 < this->width);
+    s32 oob = (dstSurface->height < this->height || dstSurface->width < this->width);
     if (oob) {
         __assert("", NULL, 0, NULL);
     }
 
-    s32 needScale = (this->height != dstSurface->unk28 || this->width != dstSurface->unk26);
+    s32 needScale = (this->height != dstSurface->height || this->width != dstSurface->width);
     if (needScale) {
-        scaleX = dstSurface->unk26 / this->width;
-        scaleY = dstSurface->unk28 / this->height;
+        scaleX = dstSurface->width / this->width;
+        scaleY = dstSurface->height / this->height;
     }
 
     localPf = dstSurface->hdr;
@@ -231,7 +231,7 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
     }
 
     if (flipFlag == 0) {
-        dstPtr += (dstSurface->unk28 - 1) * step;
+        dstPtr += (dstSurface->height - 1) * step;
         step = -step;
     }
 
@@ -251,7 +251,7 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
         this->convertRow(decodeBuf, dstPtr, &localPf);
 
         if (scaleX >= 2) {
-            this->scaleRow(dstPtr, scaleX, dstSurface->unk26, pf->bitDepth);
+            this->scaleRow(dstPtr, scaleX, dstSurface->width, pf->bitDepth);
         }
         if (scaleY >= 2) {
             for (s32 i = 1; i < scaleY; i++) {
@@ -340,8 +340,8 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     s32 tileW;
     s32 tileH;
     s32 dummy;
-    s32 rowWidth;
-    s32 colH;
+    s32 colWidth;
+    s32 rowH;
     u32 scanLine;
     s32 fileOff;
     s32* pitchArr;
@@ -350,13 +350,13 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     u8* lineBuf;
     s32 scaleX;
     s32 rowPos;
-    u32 colIdx;
+    u32 rowIdx;
     s32 step;
     s32 sentinel;
     u8* decodeBuf;
 
-    u32 r;
     u32 c;
+    u32 r;
 
     u32 dstDim;
     u32 srcDim;
@@ -373,34 +373,34 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
 
     if (pfPtr->paletteMask != 0) {
         if (this->paletteCount != 0) {
-            for (r = 0; r < dstSurface->rowCount; r++) {
-                for (c = 0; c < dstSurface->colCount; c++) {
-                    GolSurface* tile = dstSurface->getTile(r, c);
+            for (c = 0; c < dstSurface->colCount; c++) {
+                for (r = 0; r < dstSurface->rowCount; r++) {
+                    GolSurface* tile = dstSurface->getTile(c, r);
                     this->mapPalette(tile->getPalette(), transColor);
                 }
             }
         }
     }
 
-    ptrArr = new u8*[dstSurface->rowCount * dstSurface->colCount];
+    ptrArr = new u8*[dstSurface->colCount * dstSurface->rowCount];
     if (ptrArr == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    pitchArr = new s32[dstSurface->rowCount * dstSurface->colCount];
+    pitchArr = new s32[dstSurface->colCount * dstSurface->rowCount];
     if (pitchArr == NULL) {
         __assert("", NULL, 0, NULL);
     }
 
-    r = 0;
-    while (r < dstSurface->rowCount) {
-        c = 0;
-        while (c < dstSurface->colCount) {
-            GolSurface* tile = dstSurface->getTile(r, c);
-            tile->lock(&ptrArr[r * dstSurface->colCount + c], &lockPitch, 3);
-            pitchArr[r * dstSurface->colCount + c] = lockPitch;
-            c++;
+    c = 0;
+    while (c < dstSurface->colCount) {
+        r = 0;
+        while (r < dstSurface->rowCount) {
+            GolSurface* tile = dstSurface->getTile(c, r);
+            tile->lock(&ptrArr[c * dstSurface->rowCount + r], &lockPitch, 3);
+            pitchArr[c * dstSurface->rowCount + r] = lockPitch;
+            r++;
         }
-        r++;
+        c++;
     }
 
     fileOff = this->dataOffset;
@@ -425,7 +425,7 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     }
 
     rowPos = 0;
-    colIdx = rowPos;
+    rowIdx = rowPos;
     scaleX = localPf.bitDepth >> 3;
 
     step = 1;
@@ -433,11 +433,11 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
     if (flipFlag == 0) {
         step = -1;
         s32 totalH = 0;
-        c = 0;
-        colIdx = dstSurface->colCount - 1;
-        while (c < dstSurface->colCount) {
-            tileDims(dstSurface, 0, c, &tileW, &tileH);
-            c++;
+        r = 0;
+        rowIdx = dstSurface->rowCount - 1;
+        while (r < dstSurface->rowCount) {
+            tileDims(dstSurface, 0, r, &tileW, &tileH);
+            r++;
             totalH += tileH;
         }
         rowPos = (dstSurface->totalHeight - (totalH - tileH)) - 1;
@@ -448,9 +448,9 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
 
     while (scanLine < this->height) {
         if (this->file.readAt(fileOff, readBuf, this->stride, &dummy) != 0) {
-            for (r = 0; r < dstSurface->rowCount; r++) {
-                for (c = 0; c < dstSurface->colCount; c++) {
-                    GolSurface* tile = dstSurface->getTile(r, c);
+            for (c = 0; c < dstSurface->colCount; c++) {
+                for (r = 0; r < dstSurface->rowCount; r++) {
+                    GolSurface* tile = dstSurface->getTile(c, r);
                     tile->unlock();
                 }
             }
@@ -464,39 +464,39 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
         this->convertRow(decodeBuf, lineBuf, &localPf);
 
         u32 xAccum = 0;
-        u32 tileRow = 0;
-        colH = 0;
+        u32 tileCol = 0;
+        rowH = 0;
 
-        while (tileRow < dstSurface->rowCount) {
-            tileDims(dstSurface, tileRow, colIdx, &rowWidth, &colH);
+        while (tileCol < dstSurface->colCount) {
+            tileDims(dstSurface, tileCol, rowIdx, &colWidth, &rowH);
 
             if (rowPos == sentinel) {
-                rowPos = colH - 1;
+                rowPos = rowH - 1;
             }
 
-            u32 nPix = rowWidth * scaleX;
+            u32 nPix = colWidth * scaleX;
             u32 nPixEnd = nPix + xAccum;
             u32 maxPix = this->width * scaleX;
             if (maxPix < nPixEnd) {
                 nPix = maxPix - xAccum;
             }
 
-            u32 ti = tileRow * dstSurface->colCount + colIdx;
+            u32 ti = tileCol * dstSurface->rowCount + rowIdx;
             u8* pixPtr = ptrArr[ti];
             s32 pitch = pitchArr[ti];
             memcpy(pixPtr + pitch * rowPos, lineBuf + xAccum, nPix);
             xAccum += nPix;
-            tileRow++;
+            tileCol++;
         }
 
         fileOff += dummy;
         rowPos += step;
-        if (rowPos == colH) {
+        if (rowPos == rowH) {
             rowPos = 0;
-            colIdx++;
+            rowIdx++;
         } else if (rowPos == -1) {
             rowPos = 0x7FFFFFFF;
-            colIdx--;
+            rowIdx--;
         }
         scanLine++;
     }
@@ -518,9 +518,9 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
         delete[] decodeBuf;
     }
 
-    for (r = 0; r < dstSurface->rowCount; r++) {
-        for (c = 0; c < dstSurface->colCount; c++) {
-            GolSurface* tile = dstSurface->getTile(r, c);
+    for (c = 0; c < dstSurface->colCount; c++) {
+        for (r = 0; r < dstSurface->rowCount; r++) {
+            GolSurface* tile = dstSurface->getTile(c, r);
             tile->unlock();
         }
     }

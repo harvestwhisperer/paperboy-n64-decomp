@@ -22,12 +22,6 @@ WorldCollision* gWorldCollision = NULL;
         out = v;                      \
     }
 
-static inline void zero(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
-
 WorldCollision::WorldCollision() {
     gWorldCollision = this;
 }
@@ -42,15 +36,15 @@ GroundProbe::GroundProbe() {
 
 void GroundProbe::reset() {
     surface = NULL;
-    zero(&pos);
-    zero(&prev);
-    zero(&ground);
+    pos.clear();
+    prev.clear();
+    ground.clear();
     normal.x = 0.0f;
     normal.y = 0.0f;
     normal.z = 1.0f;
-    zero(&tri.v0);
-    zero(&tri.v1);
-    zero(&tri.v2);
+    tri.v0.clear();
+    tri.v1.clear();
+    tri.v2.clear();
     tri.normal.x = 0.0f;
     tri.normal.y = 0.0f;
     tri.normal.z = 0.0f;
@@ -80,10 +74,10 @@ s32 WorldCollision::liftToGround(Vec3f* pos) {
     return 0;
 }
 
-void WorldCollision::onReset() {
+void WorldCollision::init() {
 }
 
-void WorldCollision::onFrame() {
+void WorldCollision::shutdown() {
 }
 
 void WorldCollision::setWorld(CollideObject* w) {
@@ -196,7 +190,7 @@ void WorldCollision::snapToGround(Vec3f* pos, GolTriangle* tri, Vec3f* out, s32 
 }
 
 // Casts a ray from a to b: the hit point, the triangle, its normal (in world space) and the
-// hit triangle's material index (unk10); returns whether it hit.
+// hit triangle's material index; returns whether it hit.
 s32 WorldCollision::rayCast(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit, Vec3f* normal, s32* index) {
     GolBoundedEntity* geo = world->carried->obj->bounded;
     Vec3f local;

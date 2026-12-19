@@ -2,12 +2,12 @@
 # rodata: 1 labels 800BC9E0-800BC9F0
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | claimSlot__18EffectResourceListP6EffectUl | 8011C3F0 | 0x1CC | - | claimByName__18EffectResourceListPCcP6Effect claimAny__18EffectResourceListP6Effect | - | - | effect_master | 0 | -; shared 1 | - | -
-no | removeHandle__18EffectResourceListP12Unk_800CAA20 | 8011C5BC | 0x110 | - | - | - | - | string track_obj_manager | 0 | -; shared 1 | - | -
+no | removeHandle__18EffectResourceListP8TrackObj | 8011C5BC | 0x110 | - | - | - | - | string track_obj_manager | 0 | -; shared 1 | - | -
 no | claimByName__18EffectResourceListPCcP6Effect | 8011C6CC | 0xA4 | - | - | model_effect:1 | claimSlot__18EffectResourceListP6EffectUl | name_utils | 0 | - | - | -
 open ro:- da:- | claimAny__18EffectResourceListP6Effect | 8011C770 | 0x38 | - | - | particle_effect:1 trail_effect:1 | claimSlot__18EffectResourceListP6EffectUl | - | 0 | - | - | -
 no | canClaim__18EffectResourceListSc | 8011C7A8 | 0x4C | - | - | - | - | - | 0 | - | - | -
-no | addNamed__18EffectResourceListPCcP12Unk_800CAA20 | 8011C7F4 | 0xE4 | - | add__18EffectResourceListP12Unk_800CAA20 | effect_database:1 | - | _op_vdel _op_vnew libc string name_utils | 0 | - | - | -
-no | add__18EffectResourceListP12Unk_800CAA20 | 8011C8D8 | 0x58 | - | - | effect_database:2 | addNamed__18EffectResourceListPCcP12Unk_800CAA20 | libc | 1 | - | - | -
+no | addNamed__18EffectResourceListPCcP8TrackObj | 8011C7F4 | 0xE4 | - | add__18EffectResourceListP8TrackObj | effect_database:1 | - | _op_vdel _op_vnew libc string name_utils | 0 | - | - | -
+no | add__18EffectResourceListP8TrackObj | 8011C8D8 | 0x58 | - | - | effect_database:2 | addNamed__18EffectResourceListPCcP8TrackObj | libc | 1 | - | - | -
 open ro:- da:- | update__18EffectResourceListPv | 8011C930 | 0x8 | - | - | effect_resources:1 | - | - | 0 | - | - | -
 no | clear__18EffectResourceList | 8011C938 | 0x40 | - | - | effect_resources:1 | - | _op_vdel | 0 | - | - | -
 no | setKind__18EffectResourceListl | 8011C978 | 0x8 | - | - | effect_resources:1 | - | - | 0 | - | - | -

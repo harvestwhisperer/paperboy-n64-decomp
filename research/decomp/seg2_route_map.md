@@ -9,7 +9,7 @@
   blinking flags (100 ms and 500 ms timers `sFastBlinkTime`, `sSlowBlinkTime`; a "NEIG" sound 0xEA on
   each blink), the map screen drawn with its own camera (`lookAt__13GolCameraBasePfN21`, far clip 3000) and the
   markers projected into the map frame (`toMapFrame__8RouteMapP5Vec3fT1`: origin `originX`/`originY`, scale
-  16x12, then 0.64/0.66). `readScbFloats` reads three floats from `LEVELS\<level>.scb`
+  16x12, then 0.64/0.66). `readScbFloats__8RouteMap` reads three floats from `LEVELS\<level>.scb`
   (GameData).
 - Strings: "RRAR", "DUMY", "x", "HVhers3", "GameData", "LEVELS\%s.scb", "NEIG", and the
   track names of `loadLevelMap__8RouteMap`/`loadNeighborhoodMap__8RouteMap`.
@@ -27,49 +27,49 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
 | `loadHouseStates__8RouteMapl` | house states from the level's save slots (flag 30): with `start` into unk70/shown and the route's counts, else unkE8/shown | matching (pass 13) | |
 | `drawMap__8RouteMap` | the map model (unk8) with the map camera, turned by GameSubContext 0x188 | matching (pass 13) | |
 | `setMapCamera` | screen camera looking down at GameSubContext 0x18C, far clip 3000 | matching (pass 13) | |
-| `updateNearest` | nearest house still waiting for its paper | matching (pass 13) | |
-| `drawArrow` | the "RRAR" arrow pointing to the nearest house, relative to the camera's heading | matching (pass 13) | |
-| `drawMarkers` | mini map markers: screen-triangle quads, grey/green/blue by house state | matching (pass 13) | |
-| `drawMarkerText` | "TEXT" for damaged subscribers (a debug leftover) | matching (pass 13) | |
-| `drawMiniMap` | mini map: model, player arrow, markers (called by `RoundHud::drawMiniMap`) | matching (pass 13) | `RouteMap::drawMiniMap` |
+| `updateNearest__8RouteMapP5Vec3f` | nearest house still waiting for its paper | matching (pass 13) | |
+| `drawArrow__8RouteMapP15GolRenderDevice` | the "RRAR" arrow pointing to the nearest house, relative to the camera's heading | matching (pass 13) | |
+| `drawMarkers__8RouteMapl` | mini map markers: screen-triangle quads, grey/green/blue by house state | matching (pass 13) | |
+| `drawMarkerText__8RouteMap` | "TEXT" for damaged subscribers (a debug leftover) | matching (pass 13) | |
+| `drawMiniMap__8RouteMap` | mini map: model, player arrow, markers (called by `RoundHud::drawMiniMap__8RouteMap`) | matching (pass 13) | `RouteMap::drawMiniMap__8RouteMap` |
 | `drawLegend` | legend icons "SBNO"/"SBHP"/"SBAN"/"PAPR" with "NON SUBSCRIBER", "HAPPY", "ANGRY", "DELIVERED" | matching (literals compiled) | |
-| `drawHouses` | house icons on the map screen, blinking, then `drawPlayerIcon` | matching (pass 13) | |
-| `drawPlayerIcon` | "BFAC"/"GFAC" face while unk58 blinks | matching (pass 13) | |
-| `RouteMap_Init` | clears the map, layout by screen width | matching (pass 13) | |
+| `drawHouses__8RouteMap` | house icons on the map screen, blinking, then `drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera` | matching (pass 13) | |
+| `drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera` | "BFAC"/"GFAC" face while unk58 blinks | matching (pass 13) | |
+| `init__8RouteMap` | clears the map, layout by screen width | matching (pass 13) | |
 | `loadLevelMap__8RouteMap` | "igmap" object from `GAMEDATA\TRACKS\<track>` (bonus levels use their track) | matching (pass 13) | |
 | `loadNeighborhoodMap__8RouteMap` | "nhmap" object in kind-0 levels | matching (pass 13) | |
-| `readScb` | `LEVELS\<level>.scb`: floats, then per house a name, ints and position | matching (pass 13) | |
+| `readScb__8RouteMap` | `LEVELS\<level>.scb`: floats, then per house a name, ints and position | matching (pass 13) | |
 | `applyLevelPlacement__8RouteMap` | map placement from the start object's props (GameSubContext 0x188..0x1AC, RouteMap 0x648) | matching (pass 13) | |
-| `loadHouses__8RouteMap` | houses by level kind, route from the save, states | matching (inlines `readScbFloats`, `placeHersHouse`, `updateMarkers`) | |
-| `updateMarkerKeys` | markers' states and nearest shown marker | matching (pass 13) | |
+| `loadHouses__8RouteMap` | houses by level kind, route from the save, states | matching (inlines `readScbFloats__8RouteMap`, `placeHersHouse`, `updateMarkers`) | |
+| `updateMarkerKeys__8RouteMap` | markers' states and nearest shown marker | matching (pass 13) | |
 | `update__8RouteMapUl` | per frame by state and level kind | matching (pass 13) | |
-| `checkNearHouse` | fast blink; nearest house; tutorial steps 9/7 within 40 units | matching (pass 13) | |
+| `checkNearHouse__8RouteMapl` | fast blink; nearest house; tutorial steps 9/7 within 40 units | matching (pass 13) | |
 | `countShownHouses__8RouteMap` | counts the shown houses | matching | |
 | `markLostSubscribers__8RouteMap` | unk4F8: damaged subscribers | matching | `RouteMap::markLostSubscribers` (tentative) |
 | `markDeliveries__8RouteMap` | unk480: 1 hit, 2 missed, 0 delivered | matching | `RouteMap::markDeliveries` (tentative) |
 | `updateBlinks__8RouteMapl` | the 500 ms blinks, "NEIG" sound | matching | |
-| `findHersHouse` | "HVhers3"'s house, nearest | matching | |
+| `findHersHouse__8RouteMap` | "HVhers3"'s house, nearest | matching | |
 | `countNewSubscribers__8RouteMap`, `countLostSubscribers__8RouteMap` | counts | matching | |
-| `readScbFloats` | the `.scb`'s three floats | matching | |
+| `readScbFloats__8RouteMap` | the `.scb`'s three floats | matching | |
 | `updateMarkers__8RouteMap` | markers' positions; shown = key 0x41 | matching | |
 | `placeHersHouse__8RouteMapl` | the "HVhers3" house | matching | |
-| `RouteMap_Release`, `func_800E38A8` | empty | matching | |
+| `release__8RouteMap`, `func_800E38A8` | empty | matching | |
 | `toMapFrame__8RouteMapP5Vec3fT1` | map-screen point to map frame | matching | |
 | `drawScreen__8RouteMap` | map, player, houses | matching | |
-| `drawPointer` | `drawArrow(map, device)` | matching | |
+| `drawPointer__8RouteMap` | `drawArrow__8RouteMapP15GolRenderDevice(map, device)` | matching | |
 | `getNearestHouse__8RouteMapP5Vec3f` | nearest house's position | matching | |
 | `findNearestShown__8RouteMapP5Vec3f` | nearest shown marker | matching (pass 13) | |
 | `collectMarkers__8RouteMapl` | collects the markers | matching | |
 | `drawModel__8RouteMap` | `unk8->render()` | matching | |
 | `resetCamera` | the device's camera back to the screen camera | matching | |
-| `setScreenCamera` | fixed screen camera at the map model | matching (pass 13) | |
-| `drawMapModel` | map model (unk4) with the screen camera | matching (pass 13) | |
+| `setScreenCamera__8RouteMap` | fixed screen camera at the map model | matching (pass 13) | |
+| `drawMapModel__8RouteMap` | map model (unk4) with the screen camera | matching (pass 13) | |
 | `loadSubscriberStates__8RouteMap` | unkE8 from the save slots | matching | |
 | `_._8RouteMap`, `__8RouteMap` | destructor, constructor | matching (pass 13) | |
 
 ## Open questions
 - `GolRenderDevice::drawScreenTriangle` takes a fifth argument (both mini map calls pass 0 on the
-  stack); the header has four. `drawMarkers` gets `gRoundClock->running` as an unused second argument.
+  stack); the header has four. `drawMarkers__8RouteMapl` gets `gRoundClock->running` as an unused second argument.
 - RouteMap 0x0 (loaded flag), 0x64 (pause menu "Map" option) and 0x648/0x64C (the houses' map
   offset) are written through `pad0`/`pad64`/`pad647` casts, as route.cpp and ui_level_intro.cpp
   already do; typing them needs those TUs changed in the same commit.
@@ -77,18 +77,18 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
   positions as this TU reads them; game.h has them as u32 / `GameSubContext_Sub`.
 
 ## Pass 13: built `-O3`, 44 of 45 functions match (all 45 since pass 20), `.rodata` complete
-- The methods written twice (`placeHersHouse`, `updateMarkers`, `readScbFloats`, `findNearestShown`, `findHersHouse`) are
+- The methods written twice (`placeHersHouse`, `updateMarkers`, `readScbFloats__8RouteMap`, `findNearestShown`, `findHersHouse__8RouteMap`) are
   the methods themselves, inlined; the constant vectors are local initialisers, which the compiler shares across the TU
-  (the eye and target stand after `setMapCamera`'s literal because `aimScreenCamera`, inlined in `setScreenCamera` and
-  `drawMarkers`, is defined there).
+  (the eye and target stand after `setMapCamera`'s literal because `aimScreenCamera`, inlined in `setScreenCamera__8RouteMap` and
+  `drawMarkers__8RouteMapl`, is defined there).
 - `setMapCamera` and `applyLevelPlacement` stay in place only with getters (64 and 72 RTL instructions).
-- `setScreenCamera` and `func_800E38A8` take arguments they ignore (the map; two vectors). Most free functions here pass the map
+- `setScreenCamera__8RouteMap` and `func_800E38A8` take arguments they ignore (the map; two vectors). Most free functions here pass the map
   as their first argument and are probably `RouteMap` methods.
-- `drawMarkers` draws a small "x" on each house when a local flag is set; it is always 0. Its two triangles stand two loops
+- `drawMarkers__8RouteMapl` draws a small "x" on each house when a local flag is set; it is always 0. Its two triangles stand two loops
   deeper than the rest (two nested macros): with `cc1pln64 -dl -dg`, the references of the device and the two vertices
   need a weight of 4 to come before `sub`, `onRoute` and `house` in the allocator's order, as in the ROM.
-- `drawArrow` computes the player's heading and drops it.
-- `updateMarkerKeys` (pass 20): it and `findNearestShown` share an inline `findNearestMarker(map, var, pos)`. The -1 is its argument ahead of the position, the
+- `drawArrow__8RouteMapP15GolRenderDevice` computes the player's heading and drops it.
+- `updateMarkerKeys__8RouteMap` (pass 20): it and `findNearestShown` share an inline `findNearestMarker(map, var, pos)`. The -1 is its argument ahead of the position, the
   marker count is read into a local, and a note (`DEBUG_ASSERT`) stands before the store of `nearest`; each of the three is needed. The name and the
   assertion's condition are guesses.
 - Layout requests: `RouteMap` 0x648 is a `Vec2f` (the houses' offset; `ui_level_intro` reads it too), `pad0` and `pad64` are

@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801192F0	releaseResource__11EffectType4	28					1	0		start
-8011930C	takeResource__11EffectType4P12Unk_800CAA20	28	0	0	shared _vt.11EffectType4	-	1	0		no
+8011930C	takeResource__11EffectType4P8TrackObj	28	0	0	shared _vt.11EffectType4	-	1	0		no
 80119328	deactivate__11EffectType4	28	0	0	shared _vt.11EffectType4	-	1	0		no
 80119344	activate__11EffectType4	28	0	0	shared _vt.11EffectType4	-	1	0		no
 80119360	draw__11EffectType4	32	1	1	shared _vt.11EffectType4	-	1	0		ro-no

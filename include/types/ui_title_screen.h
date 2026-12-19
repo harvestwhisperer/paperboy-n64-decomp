@@ -5,9 +5,9 @@
 #include "types/gol_camera_base.h"
 #include "types/ui_element.h"
 
-// ui_title_screen: the title screen's element (vtable D_8012B938, constructor func_8013C454, made by
+// ui_title_screen: the title screen's element (made by
 // UiManager::makeTitleFlight): it flies the menu camera from the level's start view
-// (gWorldLevelDb's eye, target and up) while turning the scene round `axis` by `angle` until the
+// (gWorldLevelDb's eye, up and direction) while turning the scene round `axis` by `angle` until the
 // view has faced forward six times, closing the camera window to its final size; then it
 // starts music track 0x38. After two seconds it shows "%VABT:GO", and while no Rumble Pak is
 // found (gInputRouter->hasRumblePak, polled each second) "If Using a Rumble Pak%Cinsert it now".
@@ -18,9 +18,9 @@ class UiTitleScreen : public UiElement {
     /* 0x194 */ Vec3f startEye;
     /* 0x1A0 */ Vec3f unk1A0;
     /* 0x1AC */ f32 unk1AC;      // 0.05
-    /* 0x1B0 */ Vec3f axis;      // the camera's up
-    /* 0x1BC */ Vec3f target;
-    /* 0x1C8 */ Vec3f startTarget;
+    /* 0x1B0 */ Vec3f viewDir;      // the camera's up
+    /* 0x1BC */ Vec3f viewUp;
+    /* 0x1C8 */ Vec3f startViewUp;
     /* 0x1D4 */ f32 angle;       // the scene's turn
     /* 0x1D8 */ CameraWindow window;
     /* 0x1E8 */ s32 unk1E8;
@@ -51,10 +51,10 @@ class UiTitleScreen : public UiElement {
     void releaseUp();
     s32 pressDown();
     void releaseDown();
-    void vfunc71() asm("func_8013C638");
-    void vfunc72() asm("func_8013C630");
-    void vfunc73() asm("func_8013C628");
-    void vfunc74() asm("func_8013C620");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void placeCamera();
     void skipFlight();

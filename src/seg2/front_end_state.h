@@ -4,7 +4,4 @@
 #include "common.h"
 #include "types/game_state.h"
 
-extern "C" {
-}
-
 #endif

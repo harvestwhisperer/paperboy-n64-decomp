@@ -79,7 +79,7 @@
 | `emitProjection__16N64RenderContextP3Mtx`...`N64RenderContext_SetDisplayListSize` | projection matrix, display lists, `vfunc7`, model matrix, `vfunc44`, `vfunc35`, `vfunc9`, `vfunc5`, dl size | | matching | |
 | `_._16N64RenderContext` | destructor | | matching | |
 | `__16N64RenderContext` | constructor | | matching | |
-| `func_800376D4`...`allocViewport__16N64RenderContext` | accessors, ring allocators | | matching | |
+| `setAlphaFunc__16N64RenderContextl`...`allocViewport__16N64RenderContext` | accessors, ring allocators | | matching | |
 | `func_80037824` | local copy of `Unk_80003018`'s destructor | `D_80003018` | matching (compiler-generated) | |
 
 ## Open questions

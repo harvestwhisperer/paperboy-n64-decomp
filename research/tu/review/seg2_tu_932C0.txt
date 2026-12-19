@@ -3,7 +3,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | countSubscribers__11LevelRecord | 800CAEE0 | 0x34 | - | - | game_sub_context:1 | - | level_slot_flags | 0 | - | - | -
 no | getSubscriberCount__11LevelRecord | 800CAF14 | 0x34 | - | - | game_sub_context:2 | - | level_slot_flags | 0 | - | - | -
-no | countMarked__11LevelRecord | 800CAF48 | 0x34 | - | - | - | - | level_slot_flags | 0 | - | - | -
+no | countUsed__11LevelRecord | 800CAF48 | 0x34 | - | - | - | - | level_slot_flags | 0 | - | - | -
 no | _._11LevelRecord | 800CAF7C | 0x24 | - | - | game_sub_context:2 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj demo_recording game_settings
 open ro:- da:- | __11LevelRecord | 800CAFA0 | 0xA0 | - | - | game_sub_context:2 | - | level_slot_flags | 1: NONE || Map: On | - | - | -
 open ro:- da:- | setFlag__8FlagMaskll | 800CB040 | 0x40 | - | - | - | - | - | 0 | - | - | -

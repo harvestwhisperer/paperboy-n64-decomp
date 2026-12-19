@@ -14,7 +14,7 @@ class TrailEffect : public Effect {
     /* 0x28 */ f32 step;       // 1 / the record's section count
     /* 0x2C */ TrailParams params;  // the trail it builds
     /* 0x80 */ f32* jitter;       // jitterCount random offsets, refilled one at a time
-    /* 0x84 */ void* unk84;       // an array deleted by slot 2
+    /* 0x84 */ Vec3f* unk84;       // never filled; deleted by release
     /* 0x88 */ u8 pad88[0x24];
     /* 0xAC */ u32 jitterIndex;
     /* 0xB0 */ u32 jitterCount;
@@ -30,7 +30,7 @@ class TrailEffect : public Effect {
     void disable();
     void activate();
     void deactivate();
-    void takeResource(Unk_800CAA20* handle);
+    void takeResource(TrackObj* handle);
     void releaseResource();
 
     void refillJitter();

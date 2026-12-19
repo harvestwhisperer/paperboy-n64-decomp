@@ -12,10 +12,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D78A0	release__13UiCommandItem	28	1	1	shared _vt.13UiCommandItem	-	1	0		ro-no
 800D78BC	advance__13UiCommandIteml	108	0	0	shared _vt.13UiCommandItem	-	1	0		no
 800D7928	reset__13UiCommandItem	84	0	0	shared _vt.13UiCommandItem	-	1	0		no
-800D797C	func_800D797C	8	0	0	-	-	0	0		no
-800D7984	func_800D7984	8	0	0	-	-	0	0		no
-800D798C	func_800D798C	8	0	0	-	-	0	0		no
-800D7994	func_800D7994	8	0	0	-	-	0	0		no
+800D797C	pressCRight__13UiCommandItem	8	0	0	-	-	0	0		no
+800D7984	pressCDown__13UiCommandItem	8	0	0	-	-	0	0		no
+800D798C	pressCUp__13UiCommandItem	8	0	0	-	-	0	0		no
+800D7994	pressCLeft__13UiCommandItem	8	0	0	-	-	0	0		no
 800D799C	releaseUp__13UiCommandItem	8	0	0	-	-	0	0		no
 800D79A4	releaseDown__13UiCommandItem	8	0	0	-	-	0	0		no
 800D79AC	releaseLeft__13UiCommandItem	8	0	0	-	-	0	0		no

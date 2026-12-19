@@ -38,7 +38,7 @@ PATH_TYPE = {0x45: "type0", 0x46: "polyline", 0x47: "spline", 0x48: "type3"}
 HEADER = {0x27: "sourceFile", 0x28: "levelName", 0x29: "description", 0x2A: "date",
           0x2B: "unused2B", 0x2C: "textureFile"}
 
-# ObjectRecord::unk48 (GameObject::unkCC) bits: house/route (day flags),
+# ObjectRecord::useFlags (GameObject::useFlags) bits: house/route (day flags),
 # game_object_manager (difficulty, subscriber count)
 USE_BITS = ((0x1, "subscriberDay1"), (0x2, "subscriberDay2"), (0x4, "subscriberDay3"),
             (0x10, "otherDay1"), (0x20, "otherDay2"), (0x40, "otherDay3"),
@@ -246,7 +246,7 @@ def _read_props(p, slot, rec):
         _marker(p, marks)
         props["mapOffset"] = [p.read_float(), p.read_float()]
         _marker(p, marks)
-        props["unk94"] = p.read_vec()
+        props["miniMapOffset"] = p.read_vec()
         _marker(p, marks)
         props["mapScreenEye"] = p.read_vec()
         p.expect("}")
@@ -317,7 +317,7 @@ def _write_block(w, props, t):
         marker()
         w.vec(props["mapOffset"], 2)
         marker()
-        w.vec(props["unk94"])
+        w.vec(props["miniMapOffset"])
         marker()
         w.vec(props["mapScreenEye"])
     elif t == 5:
@@ -354,7 +354,7 @@ def _object(p):
             field, kind = OBJ_FIELDS[k]
             rec[field] = any_value(p.next()) if kind == "any" else getattr(p, f"read_{kind}")()
         elif k == 0x34:
-            rec["id"] = [p.read_str(), p.read_int()]  # the name is skipped; the number -> unk9
+            rec["id"] = [p.read_str(), p.read_int()]  # the name is skipped; the number -> id
         elif k == 0x3A:
             rec["pos"] = p.read_vec()
             rec["dir"] = p.read_vec()

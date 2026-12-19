@@ -13,10 +13,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80135FF0	reset__10MenuSlider	68	1	1	shared _vt.10MenuSlider	-	1	0		ro-no
 80136034	render__10MenuSlider	144	0	0	shared _vt.10MenuSlider	-	4	0		no
 801360C4	getStep__10MenuSlider	12	0	0	shared _vt.10MenuSlider	-	0	0		no
-801360D0	func_801360D0	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
-801360D8	func_801360D8	8	0	0	shared _vt.10MenuSlider	-	0	0		no
-801360E0	func_801360E0	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
-801360E8	func_801360E8	8	0	0	shared _vt.10MenuSlider	-	0	0		no
+801360D0	pressCRight__10MenuSlider	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
+801360D8	pressCDown__10MenuSlider	8	0	0	shared _vt.10MenuSlider	-	0	0		no
+801360E0	pressCUp__10MenuSlider	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
+801360E8	pressCLeft__10MenuSlider	8	0	0	shared _vt.10MenuSlider	-	0	0		no
 801360F0	releaseUp__10MenuSlider	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no
 801360F8	pressUp__10MenuSlider	8	0	0	shared _vt.10MenuSlider	-	1	0		no
 80136100	releaseDown__10MenuSlider	8	1	1	shared _vt.10MenuSlider	-	0	0		ro-no

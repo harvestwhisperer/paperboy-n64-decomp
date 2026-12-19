@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80020F40	exportTo__11GolMaterialP19GolMaterialSettings	100					0	0		start
-80020FA4	importFrom__11GolMaterialP19GolRenderDeviceCapsP19GolMaterialSettings	272	0	0	-	-	0	0		no
+80020FA4	importFrom__11GolMaterialP15GolRenderDeviceP19GolMaterialSettings	272	0	0	-	-	0	0		no
 800210B4	_._11GolMaterial	48	0	0	-	-	1	0		no
 800210E4	__11GolMaterial	100	0	0	shared _vt.11GolMaterial	-	1	0		no
 80021148	func_80021148	16	0	0	-	-	0	0		no
 80021158	func_80021158	16	0	0	-	-	0	0		no
-80021168	func_80021168	24	0	0	-	-	0	0		no
+80021168	getTextureParam__11GolMaterial	24	0	0	-	-	0	0		no
 80021180	setTexture__11GolMaterialP10GolTexture	8	1	1	-	-	0	0		open
 80021188	getTexture__11GolMaterial	12	0	0	-	-	0	0		no
 80021194	func_80021194	16	0	0	-	-	0	0		no
@@ -38,5 +38,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8002132C	getAlphaRef__11GolMaterial	12	0	0	-	-	0	0		no
 80021338	getDiffuse__11GolMaterialPc	24	0	0	-	-	0	0		no
 80021350	getAmbient__11GolMaterialPc	24	1	1	-	-	0	0		open
-80021368	func_80021368	12	0	0	-	-	0	0		no
+80021368	isLoaded__11GolMaterial	12	0	0	-	-	0	0		no
 80021374	getFlags__11GolMaterial		0	0	-	-	0	0		no

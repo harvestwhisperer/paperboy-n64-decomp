@@ -19,7 +19,7 @@ order.
 | `runFrame__11GameSession` | `vfunc13` (`GameSession::runFrame`): the session loop until `GameSubContext::unk100` or `unk4` ends it: input events (0 quit, 8 stop, 2 toggles the pause menu "PARG", its options "PAGA" arrows / "PAGM" map from `RouteMap::unk60`/`unk64`), the level title screen (`unk5F4`, closed by A/Start or after 5000 ms), vfunc14, the track's drawing; then `waitIdle` | matching | |
 | `update__11GameSession` | `vfunc14`: the frame: dt (rush x2, waking /2, at most 100 ms, 40 ms in demos), the child state, the UI's command (level pick, difficulty, Controller Pak results, pause menu, title screen "SPNP", "Map: On/Off", "Arrows: On/Off", results "SBTY", music test), then the subsystems; the round ends when the clock stops ("TITLES" cinema after a demo) | matching | |
 | `startLevel__11GameSession` | start the current level (state 6 cinema for a kind-7 level, else state 5 with a random music track 0x26..0x30) | matching | |
-| `func_800BE8D8` | GameSubContext::unk100 = 1 | matching | |
+| `Game_EndState` | GameSubContext::unk100 = 1 | matching | |
 | `run__11GameSession` | `vfunc18`: vfunc13 | matching | |
 | `func_800BE914`, `getPauseMenuState__11GameSession` | set unk88, get unk90 | matching | |
 | `GameSession_Get` | the instance `gGameSession` | matching | |

@@ -73,14 +73,14 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80037598	N64RenderContext_SetDisplayListSize	12	0	1	shared _vt.16N64RenderContext	shared gDisplayListSize	0	1		no
 800375A4	_._16N64RenderContext	156	0	0	shared _vt.16N64RenderContext	-	1	0		no
 80037640	__16N64RenderContext	148	1	0	shared _vt.16N64RenderContext	-	2	0		no
-800376D4	func_800376D4	8	0	0	shared D_80003018	-	0	0		no
+800376D4	setAlphaFunc__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
 800376DC	setAlphaRef__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
-800376E4	setBlendParam__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
-800376EC	setBlendMode__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
-800376F4	func_800376F4	12	0	0	shared D_80003018	-	0	0		no
+800376E4	setDstBlend__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
+800376EC	setSrcBlend__16N64RenderContextl	8	0	0	shared D_80003018	-	0	0		no
+800376F4	getAlphaFunc__16N64RenderContext	12	0	0	shared D_80003018	-	0	0		no
 80037700	getAlphaRef__16N64RenderContext	12	1	0	shared D_80003018	-	0	0		no
-8003770C	getBlendParam__16N64RenderContext	12	0	0	shared D_80003018	-	0	0		no
-80037718	getBlendMode__16N64RenderContext	12	0	1	shared D_80003018	-	0	0		no
+8003770C	getDstBlend__16N64RenderContext	12	0	0	shared D_80003018	-	0	0		no
+80037718	getSrcBlend__16N64RenderContext	12	0	1	shared D_80003018	-	0	0		no
 80037724	setStateFlags__16N64RenderContextUl	8	0	0	shared D_80003018	-	0	0		no
 8003772C	getStateFlags__16N64RenderContext	12	0	0	shared D_80003018	-	0	0		no
 80037738	setCurrentTexture__16N64RenderContextP10GolSurface	8	0	1	shared D_80003018	-	0	0		no

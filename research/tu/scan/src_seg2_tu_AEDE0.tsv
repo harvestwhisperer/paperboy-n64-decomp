@@ -16,10 +16,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E74C4	drawFreePages__17ControllerPakMenuP12TextRenderer	132	0	0	shared D_800B7158	-	4	0		no
 800E7548	reset__17ControllerPakMenu	120	0	0	shared D_800B7158	-	2	0		no
 800E75C0	setState__17ControllerPakMenul	8	1	1	shared _vt.17ControllerPakMenu	-	0	0		ro-no
-800E75C8	func_800E75C8	8	0	0	shared _vt.17ControllerPakMenu	-	1	0		no
-800E75D0	func_800E75D0	8	1	1	shared _vt.17ControllerPakMenu	-	1	0		ro-no
-800E75D8	func_800E75D8	8	0	0	shared _vt.17ControllerPakMenu	-	1	0		no
-800E75E0	func_800E75E0	8	1	1	shared _vt.17ControllerPakMenu	-	1	0		ro-no
+800E75C8	pressCRight__17ControllerPakMenu	8	0	0	shared _vt.17ControllerPakMenu	-	1	0		no
+800E75D0	pressCDown__17ControllerPakMenu	8	1	1	shared _vt.17ControllerPakMenu	-	1	0		ro-no
+800E75D8	pressCUp__17ControllerPakMenu	8	0	0	shared _vt.17ControllerPakMenu	-	1	0		no
+800E75E0	pressCLeft__17ControllerPakMenu	8	1	1	shared _vt.17ControllerPakMenu	-	1	0		ro-no
 800E75E8	releaseUp__17ControllerPakMenu	8	0	0	shared _vt.17ControllerPakMenu	-	1	0		no
 800E75F0	releaseDown__17ControllerPakMenu	8	1	1	shared _vt.17ControllerPakMenu	-	1	0		ro-no
 800E75F8	releaseLeft__17ControllerPakMenu	8	0	0	shared _vt.17ControllerPakMenu	-	1	0		no

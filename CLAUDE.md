@@ -121,6 +121,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - Check code against the ROM: `tools/compare_func.py [-v ver] file.cpp func [mangled:func_<vram>]`
   (masks relocations, reads the Makefile's flags; the full build is the final check).
 - Check whole TUs, every section, relocations applied, in seconds: `tools/tu_check.py [-O3] TU ...`.
+- Rename fields and named methods with `tools/field_rename.py MAP` (`Class old new why`; finds every access with a compiler);
+  placeholder methods with `tools/atlas/method_rename.py`. After a signature or method name changes, compile and run
+  `tools/atlas/sync_mangled.py "why" [--map MAP] --apply`, then re-split (the generated asm uses the names).
 - cc1pln64 compiles a call to an undeclared function as an implicit `int f(...)` with only a
   warning, which changes the code: the C++ rule and `make check-nm` fail on it. Declare it.
 - First drafts: `tools/m2c.py FUNC` runs m2c with a C context generated from the compiler's own

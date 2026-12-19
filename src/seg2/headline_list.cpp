@@ -53,13 +53,13 @@ static inline s32 difficultyOf(GameSettings* s) {
 }
 
 // Whether entry `index`'s condition holds. Kind 0x102 needs a pending special headline; the
-// others test their key: 0 always, 1 the round's rating at 100, 2 a medal (unk2 3) for the
-// level of the operand, 3/4 difficulty 1/2, 5/6 the boy/the girl, 7/8 the round summary's
-// unk8/unkC, 9 under 50% of the subscribers served, 10 difficulty 1 or 2, 11 the operand's
-// level flagged in GameSettings::unk20.
+// others test their key: 0 always, 1 all subscribers served, 2 a new gold medal (bestGrade 3) on the
+// level of the operand, 3/4 difficulty 1/2, 5/6 the boy/the girl, 7/8 the level's first/second
+// coin found in the round, 9 under 50% of the subscribers served, 10 difficulty 1 or 2, 11 the operand's
+// level flagged in GameSettings::goalMet.
 s32 HeadlineList::testCondition(u8 index) {
     GameSettings* settings = gGameSettings;
-    RoundSummary* summary = &settings->unk90;
+    RoundSummary* summary = &settings->roundSummary;
     switch (entries[index].kind) {
     case HDB_Intro:
     case HDB_Conditional:
@@ -68,23 +68,23 @@ s32 HeadlineList::testCondition(u8 index) {
     case HDB_Random2:
         switch (entries[index].key) {
         case 1:
-            return summary->unk10 == 100;
+            return summary->deliveryPct == 100;
         case 2: {
             s32 medal = FALSE;
-            if (summary->unk4 != 0) {
-                medal = summary->unk2 == 3;
+            if (summary->newBest != 0) {
+                medal = summary->bestGrade == 3;
             }
             if (medal) {
-                if (summary->unk1 == (u8)entries[index].value2) {
+                if (summary->level == (u8)entries[index].value2) {
                     return 1;
                 }
             }
             return 0;
         }
         case 11: {
-            u8 level = summary->unk1;
+            u8 level = summary->level;
             if (level == (u8)entries[index].value2) {
-                if (settings->unk20[level] != 0) {
+                if (settings->goalMet[level] != 0) {
                     return 1;
                 }
             }
@@ -97,13 +97,13 @@ s32 HeadlineList::testCondition(u8 index) {
         case 4:
             return settings->difficulty == 2;
         case 5:
-            return settings->unk18 == 0;
+            return settings->girl == 0;
         case 6:
-            return settings->unk18 == 1;
+            return settings->girl == 1;
         case 7:
-            return summary->unk8 != 0;
+            return summary->firstCoin != 0;
         case 8:
-            return summary->unkC != 0;
+            return summary->secondCoin != 0;
         case 9: {
             Route* route = gRoute;
             route->updateStats();
@@ -114,7 +114,7 @@ s32 HeadlineList::testCondition(u8 index) {
         }
         break;
     case HDB_Event:
-        return gHeadlineDb->unk84 != 0;
+        return gHeadlineDb->queuedEvent != 0;
     case HDB_General:
         break;
     }
@@ -143,7 +143,7 @@ static inline s32 isAvailable(HeadlineList* list, u8 i, s32 kind) {
 
 // Picks the first available entry of the kind, marks it used and returns its value (0: none).
 // Kinds 0x105 and 0x106 are taken only one time in four; kind 0x102 only the entry whose value
-// is the headlines' unk84; kind 0x107 is a random general headline (0..80).
+// is the headlines' pending one; kind 0x107 is a random general headline (0..80).
 s32 HeadlineList::pick(s32 kind) {
     HeadlineDb* h = gHeadlineDb;
     u8 i;
@@ -159,7 +159,7 @@ s32 HeadlineList::pick(s32 kind) {
             break;
         case HDB_Event:
             for (i = 0; i < count; i++) {
-                if (isAvailable(this, i, kind) && entries[i].value == h->unk84) {
+                if (isAvailable(this, i, kind) && entries[i].value == h->queuedEvent) {
                     if (kind == 0x105 || kind == 0x106) {
                         if ((random() & 3) == 0) {
                             entries[i].setUsed(1);

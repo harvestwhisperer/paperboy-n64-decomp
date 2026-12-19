@@ -1,6 +1,6 @@
 # src/seg3/ui_scroll_list  us rom 102110-103130  vram 80139DE0-8013AE00  33 functions
 # rodata: 10 labels 8012AEE0-8012B1A0
-# table _vt.12UiScrollList (ui_scroll_list, 76 ptrs): _._12UiScrollList release__12UiScrollList advance__12UiScrollListl render__12UiScrollList reset__12UiScrollList focusIn__12UiScrollList focusOut__12UiScrollList select__12UiScrollList pressRight__12UiScrollList releaseRight__12UiScrollList pressLeft__12UiScrollList releaseLeft__12UiScrollList pressUp__12UiScrollList releaseUp__12UiScrollList pressDown__12UiScrollList releaseDown__12UiScrollList func_8013ADD0 func_8013ADC8 func_8013ADC0 func_8013ADB8  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.12UiScrollList (ui_scroll_list, 76 ptrs): _._12UiScrollList release__12UiScrollList advance__12UiScrollListl render__12UiScrollList reset__12UiScrollList focusIn__12UiScrollList focusOut__12UiScrollList select__12UiScrollList pressRight__12UiScrollList releaseRight__12UiScrollList pressLeft__12UiScrollList releaseLeft__12UiScrollList pressUp__12UiScrollList releaseUp__12UiScrollList pressDown__12UiScrollList releaseDown__12UiScrollList pressCLeft__12UiScrollList pressCUp__12UiScrollList pressCDown__12UiScrollList pressCRight__12UiScrollList  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | pressUp__12UiScrollList | 80139DE0 | 0xE8 | - | - | tbl:_vt.12UiScrollList | scrollItems__12UiScrollListSc | ui_element | 0 | - | - | -
 no | updateScrollArrows__12UiScrollList | 80139EC8 | 0x10C | - | scrollItems__12UiScrollListSc focusIn__12UiScrollList | - | - | gol_animated_entity object_name_table token_list | 2 | -; shared 1 | - | -
@@ -26,10 +26,10 @@ no | UiScrollList_Relayout | 8013ACDC | 0x1C | - | - | ui_manager:4 | scrollItem
 no | getItemCount__12UiScrollList | 8013ACF8 | 0x6C | - | - | - | - | ui_element | 0 | - | - | -
 no | reset__12UiScrollList | 8013AD64 | 0x48 | - | - | tbl:_vt.12UiScrollList | getRowsShown__12UiScrollList getRowSpacing__12UiScrollList | ui_element | 0 | - | - | -
 no | getSelected__12UiScrollList | 8013ADAC | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8013ADB8 | 8013ADB8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12UiScrollList da:- | func_8013ADC0 | 8013ADC0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
-no | func_8013ADC8 | 8013ADC8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
-ro-no ro:shared _vt.12UiScrollList da:- | func_8013ADD0 | 8013ADD0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | pressCRight__12UiScrollList | 8013ADB8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | pressCDown__12UiScrollList | 8013ADC0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+no | pressCUp__12UiScrollList | 8013ADC8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
+ro-no ro:shared _vt.12UiScrollList da:- | pressCLeft__12UiScrollList | 8013ADD0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
 no | releaseUp__12UiScrollList | 8013ADD8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
 ro-no ro:shared _vt.12UiScrollList da:- | releaseDown__12UiScrollList | 8013ADE0 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -
 no | releaseLeft__12UiScrollList | 8013ADE8 | 0x8 | - | - | tbl:_vt.12UiScrollList | - | - | 0 | - | - | -

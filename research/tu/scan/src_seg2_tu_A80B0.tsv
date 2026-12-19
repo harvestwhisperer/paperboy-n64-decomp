@@ -2,45 +2,45 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DFCD0	loadHouseStates__8RouteMapl	304					0	0		start
 800DFE00	drawMap__8RouteMap	292	1	1	-	-	1	0		open
 800DFF24	setMapCamera	260	0	0	align	-	2	0		no
-800E0028	updateNearest	428	0	0	shared D_800B699C	-	1	0		no
-800E01D4	drawArrow	940	0	0	shared D_800B699C	-	11	0		no
-800E0580	drawMarkers	1604	1	1	shared D_800B699C	-	13	0		ro-no
-800E0BC4	drawMarkerText	640	0	0	shared D_800B699C	-	8	0		no
-800E0E44	drawMiniMap	1128	0	0	shared D_800B699C	-	8	0		no
+800E0028	updateNearest__8RouteMapP5Vec3f	428	0	0	shared D_800B699C	-	1	0		no
+800E01D4	drawArrow__8RouteMapP15GolRenderDevice	940	0	0	shared D_800B699C	-	11	0		no
+800E0580	drawMarkers__8RouteMapl	1604	1	1	shared D_800B699C	-	13	0		ro-no
+800E0BC4	drawMarkerText__8RouteMap	640	0	0	shared D_800B699C	-	8	0		no
+800E0E44	drawMiniMap__8RouteMap	1128	0	0	shared D_800B699C	-	8	0		no
 800E12AC	drawLegend	648	0	0	shared D_800B699C	-	15	0		no
-800E1534	drawHouses	820	0	0	shared D_800B699C	-	6	0		no
-800E1868	drawPlayerIcon	416	0	0	shared D_800B699C	-	4	0		no
-800E1A08	RouteMap_Init	468	0	0	shared D_800B699C	-	4	0		no
+800E1534	drawHouses__8RouteMap	820	0	0	shared D_800B699C	-	6	0		no
+800E1868	drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera	416	0	0	shared D_800B699C	-	4	0		no
+800E1A08	init__8RouteMap	468	0	0	shared D_800B699C	-	4	0		no
 800E1BDC	loadLevelMap__8RouteMap	1184	0	0	shared D_800B699C	-	29	0		no
 800E207C	loadNeighborhoodMap__8RouteMap	1740	0	0	shared D_800B699C	-	40	0		no
-800E2748	readScb	624	0	0	shared D_800B699C	-	2	0		no
+800E2748	readScb__8RouteMap	624	0	0	shared D_800B699C	-	2	0		no
 800E29B8	applyLevelPlacement__8RouteMap	264	0	0	shared D_800B699C	-	0	0		no
 800E2AC0	loadHouses__8RouteMap	776	1	1	shared D_800B699C	-	3	0		ro-no
-800E2DC8	updateMarkerKeys	396	0	0	shared D_800B699C	-	1	0		no
+800E2DC8	updateMarkerKeys__8RouteMap	396	0	0	shared D_800B699C	-	1	0		no
 800E2F54	update__8RouteMapUl	420	0	0	shared D_800B699C	-	1	0		no
-800E30F8	checkNearHouse	360	0	0	shared D_800B699C	-	1	1		no
+800E30F8	checkNearHouse__8RouteMapl	360	0	0	shared D_800B699C	-	1	1		no
 800E3260	countShownHouses__8RouteMap	80	1	1	shared D_800B699C	align	0	0		ro-no
 800E32B0	markLostSubscribers__8RouteMap	156	1	1	shared D_800B699C	align	0	0		ro-no
 800E334C	markDeliveries__8RouteMap	172	0	0	shared D_800B699C	align	0	0		no
 800E33F8	updateBlinks__8RouteMapl	232	0	0	shared D_800B699C	align	1	1		no
-800E34E0	findHersHouse	196	1	1	shared D_800B699C	-	1	0		ro-no
+800E34E0	findHersHouse__8RouteMap	196	1	1	shared D_800B699C	-	1	0		ro-no
 800E35A4	countNewSubscribers__8RouteMap	124	0	0	shared D_800B699C	-	0	0		no
 800E3620	countLostSubscribers__8RouteMap	124	1	1	shared D_800B699C	-	0	0		ro-no
-800E369C	readScbFloats	216	0	0	shared D_800B699C	-	2	0		no
+800E369C	readScbFloats__8RouteMap	216	0	0	shared D_800B699C	-	2	0		no
 800E3774	updateMarkers__8RouteMap	176	0	0	shared D_800B699C	-	0	0		no
 800E3824	placeHersHouse__8RouteMapl	124	0	0	shared D_800B699C	-	1	0		no
-800E38A0	RouteMap_Release	8	1	1	shared D_800B699C	-	0	0		ro-no
+800E38A0	release__8RouteMap	8	1	1	shared D_800B699C	-	0	0		ro-no
 800E38A8	func_800E38A8	8	0	0	shared D_800B699C	-	0	0		no
 800E38B0	toMapFrame__8RouteMapP5Vec3fT1	244	1	1	shared D_800B699C	-	8	0		ro-no
 800E39A4	drawScreen__8RouteMap	136	0	0	shared D_800B699C	-	0	0		no
-800E3A2C	drawPointer	44	0	0	shared D_800B699C	-	0	0		no
+800E3A2C	drawPointer__8RouteMap	44	0	0	shared D_800B699C	-	0	0		no
 800E3A58	getNearestHouse__8RouteMapP5Vec3f	120	0	0	shared D_800B699C	-	0	0		no
 800E3AD0	findNearestShown__8RouteMapP5Vec3f	252	1	1	shared D_800B699C	-	1	0		ro-no
 800E3BCC	collectMarkers__8RouteMapl	196	0	0	shared D_800B699C	-	0	0		no
 800E3C90	drawModel__8RouteMap	44	1	1	shared D_800B699C	-	0	0		ro-no
 800E3CBC	resetCamera	96	0	0	shared D_800B699C	-	0	0		no
-800E3D1C	setScreenCamera	248	0	0	shared D_800B699C	-	4	0		no
-800E3E14	drawMapModel	88	0	0	-	-	0	0		no
+800E3D1C	setScreenCamera__8RouteMap	248	0	0	shared D_800B699C	-	4	0		no
+800E3E14	drawMapModel__8RouteMap	88	0	0	-	-	0	0		no
 800E3E6C	loadSubscriberStates__8RouteMap	168	0	0	-	-	0	0		no
 800E3F14	_._8RouteMap	44	0	0	-	-	0	0		no
 800E3F40	__8RouteMap		1	1	-	-	0	0		open

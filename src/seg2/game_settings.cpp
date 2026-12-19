@@ -36,74 +36,74 @@ static inline void setDefaultName(GameSettings* p) {
     strcpy(p->name, "PLAYER");
 }
 
-// The per-level byte of level `index` (-1: the default).
+// The camera zoom of level `index` (-1: the default).
 s32 GameSettings::getCameraZoom(s8 index) {
     s32 v;
 
     if (index == -1) {
-        return unk1C;
+        return cameraZoom;
     }
     v = gLevelZoomOverrides[index];
     if (v == -1) {
-        v = unk1C;
+        v = cameraZoom;
     }
     return v;
 }
 
-// Sets the per-level byte: level `index`'s override when it has one, else the default.
+// Sets the camera zoom: level `index`'s override when it has one, else the default.
 void GameSettings::setCameraZoom(u8 v, s8 index) {
     if (index == -1) {
-        unk1C = v;
+        cameraZoom = v;
         return;
     }
     if (gLevelZoomOverrides[index] == -1) {
-        unk1C = v;
+        cameraZoom = v;
         return;
     }
     gLevelZoomOverrides[index] = v;
 }
 
 GameSettings::GameSettings()
-    : sfxVolume(0x55), musicVolume(0x5A), difficulty(0), unk8(0), unk18(0), unk1C(1), unk1D(0x32),
-      unk1E(0x2D) {
+    : sfxVolume(0x55), musicVolume(0x5A), difficulty(0), unk8(0), girl(0), cameraZoom(1), throwAngle(0x32),
+      turnSensitivity(0x2D) {
     u8 i;
 
     gGameSettings = this;
-    unkA4 = 0;
-    unkA8 = 0;
-    unkAC = 0;
-    unkB0 = 0;
+    loadedFromPak = 0;
+    hintsOn = 0;
+    mailboxHintDone = 0;
+    porchHintDone = 0;
     unkB4 = 0;
     unkB8 = 0;
-    unkBC = 0;
+    poseHintDone = 0;
     setDefaultName(this);
     for (i = 0; i < 0x1C; i++) {
-        unk20[i] = 0;
+        goalMet[i] = 0;
     }
-    unk90.clear();
+    roundSummary.clear();
 }
 
 void RoundSummary::clear() {
-    unk0 = 0;
-    unk1 = 0;
-    unk2 = 0;
-    unk3 = 0;
-    unk4 = 0;
-    unk8 = 0;
-    unkC = 0;
+    kind = 0;
+    level = 0;
+    bestGrade = 0;
+    gradeBefore = 0;
+    newBest = 0;
+    firstCoin = 0;
+    secondCoin = 0;
 }
 
 RoundSummary::RoundSummary() {
-    unk0 = 0;
-    unk1 = 0;
-    unk2 = 0;
-    unk4 = 0;
-    unk8 = 0;
-    unkC = 0;
-    unk10 = 0;
+    kind = 0;
+    level = 0;
+    bestGrade = 0;
+    newBest = 0;
+    firstCoin = 0;
+    secondCoin = 0;
+    deliveryPct = 0;
 }
 
-// An empty destructor of a class the ROM shows nothing else of (no constructor, no callers).
+// Empty, and not called.
 RoundSummary::~RoundSummary() {
 }
 
@@ -116,7 +116,7 @@ GameSettings::~GameSettings() {
 }
 
 void GameSettings::setGirl(s32 v) {
-    unk18 = v;
+    girl = v;
 }
 
 // Sets animation `id` of the UI object's model.
@@ -138,12 +138,12 @@ void GameSettings::applyCharacterAnims() {
     GameObject* e;
 
     if (gGameSubContext->getState() == 1) {
-        if (unk18 == 0) {
+        if (girl == 0) {
             e = gObjectNameTable->find("BY");
             setModelAnim(e, 0xBD);
             e = gObjectNameTable->find("BYWV");
             setModelAnim(e, 0xBD);
-        } else if (unk18 == 1) {
+        } else if (girl == 1) {
             e = gObjectNameTable->find("BY");
             setModelAnim(e, 0xBF);
             e = gObjectNameTable->find("BYWV");
@@ -159,7 +159,7 @@ void GameSettings::blendCharacterAnims() {
     s32 anim;
 
     if (gGameSubContext->getState() == 1) {
-        if (unk18 == 0) {
+        if (girl == 0) {
             e = gObjectNameTable->find("BY");
             setModelAnim(e, 0xC0);
             anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
@@ -168,7 +168,7 @@ void GameSettings::blendCharacterAnims() {
             setModelAnim(e, 0xC0);
             anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
             blendTo(e->obj->obj->animEntity, anim);
-        } else if (unk18 == 1) {
+        } else if (girl == 1) {
             e = gObjectNameTable->find("BY");
             setModelAnim(e, 0xBE);
             anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
@@ -199,7 +199,7 @@ void GameSettings::setDifficulty(s32 d) {
     }
 }
 
-// The per-level byte unk1D, unless one of the cheats sides, fronts, backward, random forces 0x5A, 0, 0xB4
+// The throw angle, unless one of the cheats sides, fronts, backward, random forces 0x5A, 0, 0xB4
 // or a random 0x1C..0x5B.
 u8 GameSettings::getThrowAngle() {
     CheatCodes* c = gCheatCodes;
@@ -217,7 +217,7 @@ u8 GameSettings::getThrowAngle() {
         gRandIndex = (gRandIndex + 1) & 0x3FF;
         return (gRandTable[gRandIndex] & 0x3F) + 0x1C;
     }
-    return unk1D;
+    return throwAngle;
 }
 
 // Sets the music's volume.

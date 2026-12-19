@@ -5,184 +5,184 @@
 // Built -O3 (Makefile O3_SRCS): the functions small enough to inline come out at the end of the TU in
 // reverse order of definition; only fill and blitRaw are emitted in place.
 
-u16 GolSurface_GetNumColumns(GolSurface* self) {
-    return self->unk26;
+u16 GolSurface::getNumColumns() {
+    return this->width;
 }
 
-u16 GolSurface_GetWidth(GolSurface* self) {
-    return self->unk26;
+u16 GolSurface::getWidth() {
+    return this->width;
 }
 
-u16 GolSurface_GetNumRows(GolSurface* self) {
-    return self->unk28;
+u16 GolSurface::getNumRows() {
+    return this->height;
 }
 
-u16 GolSurface_GetHeight(GolSurface* self) {
-    return self->unk28;
+u16 GolSurface::getHeight() {
+    return this->height;
 }
 
-u16 GolSurface_GetBitDepth(GolSurface* self) {
-    return self->hdr.bitDepth;
+u16 GolSurface::getBitDepth() {
+    return this->hdr.bitDepth;
 }
 
-void GolSurface_CopyFormat(GolSurface* self, GolSurface* dst) {
-    dst->hdr = self->hdr;
+void GolSurface::copyFormat(GolSurface* dst) {
+    dst->hdr = this->hdr;
 }
 
-s32 GolSurface_IsAllocated(GolSurface* self) {
-    return self->unk22 & 1;
+s32 GolSurface::isAllocated() {
+    return this->surfaceFlags & 1;
 }
 
-s32 GolSurface_IsLocked(GolSurface* self) {
-    return self->unk22 & 2;
+s32 GolSurface::isLocked() {
+    return this->surfaceFlags & 2;
 }
 
-s32 GolSurface_IsBackLocked(GolSurface* self) {
-    return self->unk24 & 2;
+s32 GolSurface::isBackLocked() {
+    return this->backFlags & 2;
 }
 
-s32 func_8001679C(GolSurface* self) {
-    return self->unk22 & 4;
+s32 GolSurface::func_8001679C() {
+    return this->surfaceFlags & 4;
 }
 
-s32 GolSurface_IsPaletted(GolSurface* self) {
-    return self->hdr.paletteMask != 0;
+s32 GolSurface::isPaletted() {
+    return this->hdr.paletteMask != 0;
 }
 
-s32 GolSurface_HasAlpha(GolSurface* self) {
-    return self->hdr.maskAlpha != 0;
+s32 GolSurface::hasAlpha() {
+    return this->hdr.maskAlpha != 0;
 }
 
-s32 GolSurface_HasIntensity(GolSurface* self) {
-    return self->hdr.unk10 != 0;
+s32 GolSurface::hasIntensity() {
+    return this->hdr.maskIntensity != 0;
 }
 
-s32 GolSurface_GetRedBits(GolSurface* self) {
-    return self->hdr.bitWidthMaskRed();
+s32 GolSurface::getRedBits() {
+    return this->hdr.bitWidthMaskRed();
 }
 
-s32 GolSurface_GetGreenBits(GolSurface* self) {
-    return self->hdr.bitWidthMaskGreen();
+s32 GolSurface::getGreenBits() {
+    return this->hdr.bitWidthMaskGreen();
 }
 
-s32 GolSurface_GetBlueBits(GolSurface* self) {
-    return self->hdr.bitWidthMaskBlue();
+s32 GolSurface::getBlueBits() {
+    return this->hdr.bitWidthMaskBlue();
 }
 
-s32 GolSurface_GetAlphaBits(GolSurface* self) {
-    return self->hdr.bitWidthMaskAlpha();
+s32 GolSurface::getAlphaBits() {
+    return this->hdr.bitWidthMaskAlpha();
 }
 
-s32 GolSurface_GetIntensityBits(GolSurface* self) {
-    return self->hdr.bitWidthUnk10();
+s32 GolSurface::getIntensityBits() {
+    return this->hdr.bitWidthMaskIntensity();
 }
 
-s32 GolSurface_GetPaletteBits(GolSurface* self) {
-    return self->hdr.bitWidthPaletteMask();
+s32 GolSurface::getPaletteBits() {
+    return this->hdr.bitWidthPaletteMask();
 }
 
-s32 GolSurface_GetRedShift(GolSurface* self) {
-    return self->hdr.ctzMaskRed();
+s32 GolSurface::getRedShift() {
+    return this->hdr.ctzMaskRed();
 }
 
-s32 GolSurface_GetGreenShift(GolSurface* self) {
-    return self->hdr.ctzMaskGreen();
+s32 GolSurface::getGreenShift() {
+    return this->hdr.ctzMaskGreen();
 }
 
-s32 GolSurface_GetBlueShift(GolSurface* self) {
-    return self->hdr.ctzMaskBlue();
+s32 GolSurface::getBlueShift() {
+    return this->hdr.ctzMaskBlue();
 }
 
-s32 GolSurface_GetAlphaShift(GolSurface* self) {
-    return self->hdr.ctzMaskAlpha();
+s32 GolSurface::getAlphaShift() {
+    return this->hdr.ctzMaskAlpha();
 }
 
-s32 GolSurface_GetIntensityShift(GolSurface* self) {
-    return self->hdr.ctzUnk10();
+s32 GolSurface::getIntensityShift() {
+    return this->hdr.ctzMaskIntensity();
 }
 
-s32 GolSurface_GetPaletteShift(GolSurface* self) {
-    return self->hdr.ctzPaletteMask();
+s32 GolSurface::getPaletteShift() {
+    return this->hdr.ctzPaletteMask();
 }
 
-s32 GolSurface_GetRedMask(GolSurface* self) {
-    return self->hdr.maskRed;
+s32 GolSurface::getRedMask() {
+    return this->hdr.maskRed;
 }
 
-s32 GolSurface_GetGreenMask(GolSurface* self) {
-    return self->hdr.maskGreen;
+s32 GolSurface::getGreenMask() {
+    return this->hdr.maskGreen;
 }
 
-s32 GolSurface_GetBlueMask(GolSurface* self) {
-    return self->hdr.maskBlue;
+s32 GolSurface::getBlueMask() {
+    return this->hdr.maskBlue;
 }
 
-s32 GolSurface_GetAlphaMask(GolSurface* self) {
-    return self->hdr.maskAlpha;
+s32 GolSurface::getAlphaMask() {
+    return this->hdr.maskAlpha;
 }
 
-s32 GolSurface_GetIntensityMask(GolSurface* self) {
-    return self->hdr.unk10;
+s32 GolSurface::getIntensityMask() {
+    return this->hdr.maskIntensity;
 }
 
-u16 GolSurface_GetPaletteMask(GolSurface* self) {
-    return self->hdr.paletteMask;
+u16 GolSurface::getPaletteMask() {
+    return this->hdr.paletteMask;
 }
 
-s32 GolSurface_PackColor(GolSurface* self, const u8* rgba) {
-    return self->hdr.packColor(rgba);
+s32 GolSurface::packColor(const u8* rgba) {
+    return this->hdr.packColor(rgba);
 }
 
 GolSurface::GolSurface() {
-    this->unk18 = NULL;
-    this->unk1C = 0;
-    this->unk20 = 0;
-    this->unk22 = 0;
-    this->unk24 = 0;
-    this->unk26 = 0;
-    this->unk28 = 0;
+    this->pixels = NULL;
+    this->backPixels = NULL;
+    this->pitch = 0;
+    this->surfaceFlags = 0;
+    this->backFlags = 0;
+    this->width = 0;
+    this->height = 0;
 }
 
 GolSurface::~GolSurface() {
 }
 
 void GolSurface::lock(u8** outAddr, s32* outPitch, s32 mode) {
-    *outPitch = this->unk20;
-    *outAddr = this->unk18;
-    u16 v = this->unk22;
-    this->unk22 = v | 2;
+    *outPitch = this->pitch;
+    *outAddr = this->pixels;
+    u16 v = this->surfaceFlags;
+    this->surfaceFlags = v | 2;
     if (mode & 1) {
-        this->unk22 = v | 0xA;
+        this->surfaceFlags = v | 0xA;
     }
     if (mode & 2) {
-        this->unk22 = this->unk22 | 0x10;
+        this->surfaceFlags = this->surfaceFlags | 0x10;
     }
 }
 
 void GolSurface::unlock() {
-    u16 v = this->unk22;
+    u16 v = this->surfaceFlags;
     if (v & 2) {
-        this->unk22 = v & 0xFFE5;
+        this->surfaceFlags = v & 0xFFE5;
     }
 }
 
 void GolSurface::lockBack(u8** outAddr, s32* outPitch, s32 mode) {
-    *outPitch = this->unk20;
-    *outAddr = (u8*)this->unk1C;
-    u16 v = this->unk24;
-    this->unk24 = v | 2;
+    *outPitch = this->pitch;
+    *outAddr = this->backPixels;
+    u16 v = this->backFlags;
+    this->backFlags = v | 2;
     if (mode & 1) {
-        this->unk24 = v | 0xA;
+        this->backFlags = v | 0xA;
     }
     if (mode & 2) {
-        this->unk24 = this->unk24 | 0x10;
+        this->backFlags = this->backFlags | 0x10;
     }
 }
 
 void GolSurface::unlockBack() {
-    u16 v = this->unk24;
+    u16 v = this->backFlags;
     if (v & 2) {
-        this->unk24 = v & 0xFFE5;
+        this->backFlags = v & 0xFFE5;
     }
 }
 
@@ -206,11 +206,11 @@ void GolSurface::blit(s32 a1, s32 a2, GolSurface* src, GolRect* clip) {
     if (this->hdr.bitDepth != src->hdr.bitDepth) {
         return;
     }
-    if ((s32)src->unk26 < clip->unk8) {
-        clip->unk8 = src->unk26;
+    if ((s32)src->width < clip->right) {
+        clip->right = src->width;
     }
-    if ((s32)src->unk28 < clip->unkC) {
-        clip->unkC = src->unk28;
+    if ((s32)src->height < clip->bottom) {
+        clip->bottom = src->height;
     }
     if (this->hdr.paletteMask) {
         this->getPalette()->copyFrom(src->getPalette());
@@ -218,9 +218,9 @@ void GolSurface::blit(s32 a1, s32 a2, GolSurface* src, GolRect* clip) {
     u8* addr;
     s32 pitch;
     s32 didLock = 0;
-    if (src->unk22 & 2) {
-        addr = src->unk18;
-        pitch = src->unk20;
+    if (src->surfaceFlags & 2) {
+        addr = src->pixels;
+        pitch = src->pitch;
     } else {
         src->lock(&addr, &pitch, 1);
         didLock = 1;
@@ -236,20 +236,20 @@ void GolSurface::fill(u32 fill) {
     s32 pitch;
     s32 didLock;
     u32 y;
-    if (this->unk22 & 2) {
-        addr = this->unk18;
-        pitch = this->unk20;
+    if (this->surfaceFlags & 2) {
+        addr = this->pixels;
+        pitch = this->pitch;
         didLock = 0;
     } else {
         this->lock(&addr, &pitch, 2);
         didLock = 1;
     }
-    u32 width = this->unk26;
-    u32 height = this->unk28;
+    u32 width = this->width;
+    u32 height = this->height;
     switch (this->hdr.bitDepth) {
         case 4:
             fill &= 0xF;
-            width = this->unk26 / 2;
+            width = this->width / 2;
             fill = fill | fill << 4;
             // fallthrough
         case 8: {
@@ -340,25 +340,25 @@ void GolSurface::fill(u32 fill) {
 }
 
 void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect* clip) {
-    if (clip->unk0 >= clip->unk8) {
+    if (clip->left >= clip->right) {
         return;
     }
-    u32 srcW = clip->unk8 - clip->unk0;
-    if (clip->unk4 >= clip->unkC) {
+    u32 srcW = clip->right - clip->left;
+    if (clip->top >= clip->bottom) {
         return;
     }
-    u32 srcH = clip->unkC - clip->unk4;
-    if ((u32)dstX >= this->unk26) {
+    u32 srcH = clip->bottom - clip->top;
+    if ((u32)dstX >= this->width) {
         return;
     }
-    if ((u32)dstY >= this->unk28) {
+    if ((u32)dstY >= this->height) {
         return;
     }
-    if (dstX + srcW > this->unk26) {
-        srcW = this->unk26 - dstX;
+    if (dstX + srcW > this->width) {
+        srcW = this->width - dstX;
     }
-    if (dstY + srcH > this->unk28) {
-        srcH = this->unk28 - dstY;
+    if (dstY + srcH > this->height) {
+        srcH = this->height - dstY;
     }
     u8* dstAddr;
     s32 dstPitch;
@@ -366,16 +366,16 @@ void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect*
     u8* d;
     u8* s;
     u32 y;
-    if (this->unk22 & 2) {
-        dstAddr = this->unk18;
-        dstPitch = this->unk20;
+    if (this->surfaceFlags & 2) {
+        dstAddr = this->pixels;
+        dstPitch = this->pitch;
         didLock = 0;
     } else {
         this->lock(&dstAddr, &dstPitch, 2);
         didLock = 1;
     }
     if (this->hdr.bitDepth == 4) {
-        srcAddr += srcPitch * clip->unk4;
+        srcAddr += srcPitch * clip->top;
         dstAddr += dstPitch * dstY;
         u32 dstMaskInit;
         u32 dstShiftInit;
@@ -388,7 +388,7 @@ void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect*
         }
         u32 srcMaskInit;
         u32 srcShiftInit;
-        if (clip->unk0 & 1) {
+        if (clip->left & 1) {
             srcMaskInit = 0x0F;
             srcShiftInit = 0;
         } else {
@@ -406,7 +406,7 @@ void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect*
                 if (srcW != 0) {
                     do {
                         d = dstAddr + ((dstX + x) >> 1);
-                        s = srcAddr + ((clip->unk0 + x) >> 1);
+                        s = srcAddr + ((clip->left + x) >> 1);
                         x++;
                         u32 dVal = *d & dstMask;
                         dstMask = ~dstMask;
@@ -426,8 +426,8 @@ void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect*
     } else {
         u32 dstRow;
         u32 bpp = this->hdr.bitDepth >> 3;
-        srcAddr += bpp * clip->unk0;
-        srcAddr += srcPitch * clip->unk4;
+        srcAddr += bpp * clip->left;
+        srcAddr += srcPitch * clip->top;
         dstAddr += bpp * dstX;
         u32 rowBytes = srcW * bpp;
         dstRow = dstPitch * dstY;

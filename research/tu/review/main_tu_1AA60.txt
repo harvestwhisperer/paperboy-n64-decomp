@@ -20,18 +20,18 @@ ro-no ro:shared _vt.12TiledSurface da:- | __12TiledSurface | 8001AF10 | 0x54 | -
 no | getColor__12TiledSurfaceP9ColorRGBA | 8001AF64 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | setColor__12TiledSurfaceP9ColorRGBA | 8001AF7C | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | getTileSize__12TiledSurfaceUlUlPlT3 | 8001AF94 | 0x30 | - | - | - | - | - | 0 | - | - | -
-no | func_8001AFC4 | 8001AFC4 | 0x2C | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001AFF0 | 8001AFF0 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B008 | 8001B008 | 0x18 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B020 | 8001B020 | 0x14 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B034 | 8001B034 | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B04C | 8001B04C | 0x18 | - | - | - | - | - | 0 | - | - | -
-no | func_8001B064 | 8001B064 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B070 | 8001B070 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001B07C | 8001B07C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001B088 | 8001B088 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8001B094 | 8001B094 | 0xC | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8001B0A0 | 8001B0A0 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | setTextured__12TiledSurface | 8001AFC4 | 0x2C | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setModulated__12TiledSurface | 8001AFF0 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setDecal__12TiledSurface | 8001B008 | 0x18 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setUnshaded__12TiledSurface | 8001B020 | 0x14 | - | - | - | - | - | 0 | - | - | -
+no | setSmoothShaded__12TiledSurface | 8001B034 | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | setFlatShaded__12TiledSurface | 8001B04C | 0x18 | - | - | - | - | - | 0 | - | - | -
+no | isModulated__12TiledSurface | 8001B064 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isDecal__12TiledSurface | 8001B070 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isTextured__12TiledSurface | 8001B07C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isSmoothShaded__12TiledSurface | 8001B088 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | isFlatShaded__12TiledSurface | 8001B094 | 0xC | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isUnshaded__12TiledSurface | 8001B0A0 | 0x10 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | isLoaded__12TiledSurface | 8001B0B0 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getName__12TiledSurfacePc | 8001B0BC | 0x28 | - | - | - | - | libc | 0 | - | - | -
 no | getFlags__12TiledSurface | 8001B0E4 | 0xC | - | - | - | - | - | 0 | - | - | 5: world mus_sound_source input_manager gol_file_parser gol_billboard
@@ -40,9 +40,9 @@ no | getAvgTileHeight__12TiledSurface | 8001B0F8 | 0x24 | - | - | - | - | - | 0 
 no | getAvgTileWidth__12TiledSurface | 8001B11C | 0x24 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getTotalHeight__12TiledSurface | 8001B140 | 0xC | - | - | - | - | - | 0 | - | - | 4: input_device input_manager gol_file_parser gol_entity_group
 no | getTotalWidth__12TiledSurface | 8001B14C | 0xC | - | - | - | - | - | 0 | - | - | 3: world gol_display_surface input_manager
-no | getColCount__12TiledSurface | 8001B158 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_animation_table input_manager gol_file_source
-no | getRowCount__12TiledSurface | 8001B164 | 0xC | - | - | - | - | - | 0 | - | - | 3: world gol_camera_base input_manager
-open ro:- da:- | func_8001B170 | 8001B170 | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | getRowCount__12TiledSurface | 8001B158 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_animation_table input_manager gol_file_source
+no | getColCount__12TiledSurface | 8001B164 | 0xC | - | - | - | - | - | 0 | - | - | 3: world gol_camera_base input_manager
+open ro:- da:- | setFlipped__12TiledSurface | 8001B170 | 0x10 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | useTga__12TiledSurface | 8001B180 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | useBmp__12TiledSurface | 8001B194 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | getColorKey__12TiledSurfaceP9ColorRGBA | 8001B1A8 | 0x18 | - | - | - | - | - | 0 | - | - | -

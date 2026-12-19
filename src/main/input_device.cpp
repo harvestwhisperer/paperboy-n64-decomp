@@ -1,5 +1,7 @@
 #include "common.h"
 #include "types/input/input_device.h"
+#include "types/input/direction_pad.h"
+#include "types/util/input_event_queue.h"
 #include "types/gol_string_table.h"
 #include "src/main/input_device.h"
 #include "src/main/direction_pad.h"
@@ -97,7 +99,7 @@ void InputDevice::updateRepeat(s32 delta) {
         this->repeatTimer = this->repeatDelay;
     }
     for (s32 k = 0; k < this->listenerCount; k++) {
-        DirectionPad_OnKeyRepeat(this->listeners[k], this->timestamp, this);
+        this->listeners[k]->onKeyRepeat(this->timestamp, this);
     }
 }
 
@@ -113,8 +115,8 @@ u32 Input_GetCodeType(u32 id) {
     return id & 0xF0000000;
 }
 
-u32 InputDevice::func_80041D0C() {
-    return (u32)this->listeners[1] & 0xF0000000;
+u32 InputEvent::getCodeType() {
+    return (u32)code & 0xF0000000;
 }
 
 InputDevice::Callback* InputDevice::getHandler() {
@@ -125,12 +127,12 @@ s32 InputDevice::getRepeatRate() {
     return this->repeatRate;
 }
 
-s32 InputDevice::func_80041CE8() {
-    return this->unk44;
+s32 InputDevice::getNumButtons() {
+    return this->numButtons;
 }
 
-s32 InputDevice::func_80041CDC() {
-    return this->unk48;
+s32 InputDevice::getNumAxes() {
+    return this->numAxes;
 }
 
 char* InputDevice::getName() {
@@ -174,11 +176,11 @@ void InputDevice::setRepeatRate(s32 a1) {
 }
 
 void InputDevice::setButtonNames(GolStringTable* val) {
-    this->buttonDevice = val;
+    this->buttonNames = val;
 }
 
 void InputDevice::setAnalogNames(GolStringTable* val) {
-    this->analogDevice = val;
+    this->analogNames = val;
 }
 
 void InputDevice::disableAnalogHooks() {
@@ -229,10 +231,10 @@ void InputDevice::init() {
     this->buttonMap = gIdentityCodeMap;
     memset(this, 0, 0x10);
     this->unk10 = 0;
-    this->buttonDevice = 0;
-    this->analogDevice = 0;
-    this->unk44 = 0;
-    this->unk48 = 0;
+    this->buttonNames = 0;
+    this->analogNames = 0;
+    this->numButtons = 0;
+    this->numAxes = 0;
     this->listenerCount = 0;
     this->deviceType = 0;
     this->unk50 = 0;
@@ -281,7 +283,7 @@ s32 InputDevice::update(s32 delta) {
     s32 i = 0;
     this->timestamp += delta;
     while (i < this->listenerCount) {
-        DirectionPad_Tick(this->listeners[i], this->timestamp, this);
+        this->listeners[i]->tick(this->timestamp, this);
         i++;
     }
     this->updateRepeat(delta);
@@ -343,10 +345,10 @@ const u16* InputDevice::getCodeName(s32 code) {
         case 0x10000000:
         case 0x20000000:
         case 0x30000000:
-            device = this->buttonDevice;
+            device = this->buttonNames;
             break;
         case 0x40000000:
-            device = this->analogDevice;
+            device = this->analogNames;
             break;
         default:
             return emptyEntry();
@@ -409,12 +411,12 @@ s32 InputDevice::getDirection(s32 axis1, s32 axis2) {
     return (s32)angle + 1;
 }
 
-s32 InputDevice::addListener(void* listener) {
+s32 InputDevice::addListener(DirectionPad* listener) {
     this->listeners[this->listenerCount++] = listener;
     return this->listenerCount;
 }
 
-s32 InputDevice::removeListener(void* listener) {
+s32 InputDevice::removeListener(DirectionPad* listener) {
     s32 i = 0;
     while (i < this->listenerCount) {
         if (this->listeners[i] == listener) {
@@ -459,6 +461,6 @@ s32 InputDevice::disable() {
     return 0;
 }
 
-s32 InputDevice::pakCheck() {
+s32 InputDevice::motorReset() {
     return this->motorStop();
 }

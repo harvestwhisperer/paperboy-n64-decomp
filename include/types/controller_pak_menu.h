@@ -13,8 +13,7 @@ struct ControllerPakMenu_Entry {
     /* 0x20 */ u8 pages;
 };
 
-// controller_pak_menu's menu item, the CONTROLLER PAK MENU (vtable _vt.17ControllerPakMenu, constructor __17ControllerPakMenu,
-// destructor _._17ControllerPakMenu; 0x3A8 bytes, made by the UI hub's makePakMenu): the pak's 16
+// controller_pak_menu's menu item, the CONTROLLER PAK MENU (0x3A8 bytes, made by the UI hub's makePakMenu): the pak's 16
 // notes and free pages, a cursor, and the delete dialogue ("MCB7"/"MCB6" are its buttons,
 // "MCB0" the menu's).
 class ControllerPakMenu : public UiElement {
@@ -22,10 +21,10 @@ class ControllerPakMenu : public UiElement {
     /* 0x184 */ ControllerPakMenu_Entry entries[16];
     /* 0x394 */ u8 cursor;
     /* 0x395 */ u8 freePages;
-    /* 0x398 */ s32 unk398;
+    /* 0x398 */ s32 focused;
     /* 0x39C */ s32 refresh; // read the pak's notes at the next update
     /* 0x3A0 */ s32 state;   // -1 none, 0 "Delete file?", 1 confirm, 2 aborted, 3 deleted
-    /* 0x3A4 */ s32 unk3A4;
+    /* 0x3A4 */ s32 needsConfirm;
 
     ControllerPakMenu();
     virtual ~ControllerPakMenu();
@@ -37,10 +36,10 @@ class ControllerPakMenu : public UiElement {
     void release();
     void advance(s32 dt);
     void reset();
-    void vfunc74() asm("func_800E75C8");
-    void vfunc73() asm("func_800E75D0");
-    void vfunc72() asm("func_800E75D8");
-    void vfunc71() asm("func_800E75E0");
+    void pressCRight();
+    void pressCDown();
+    void pressCUp();
+    void pressCLeft();
     void releaseUp();
     void releaseDown();
     void releaseLeft();

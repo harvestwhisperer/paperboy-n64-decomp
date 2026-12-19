@@ -2,16 +2,16 @@
 #include "types/audio.h"
 #include "src/main/mus_audio_driver.h"
 
-void MusAudioDriver_SetScheduler(MusAudioDriver* self, void* arg) {
-    self->sched = arg;
+void MusAudioDriver::setScheduler(void* arg) {
+    this->sched = arg;
 }
 
-s32 MusAudioDriver_GetChannelCount(MusAudioDriver* self) {
-    return self->config.channels;
+s32 MusAudioDriver::getChannelCount() {
+    return this->config.channels;
 }
 
-s32 MusAudioDriver_IsPaused(MusAudioDriver* self) {
-    return self->unk70;
+s32 MusAudioDriver::isPaused() {
+    return this->paused;
 }
 
 // After the accessors: the compiler puts the local copy of GolFile's destructor (init's file) between
@@ -37,29 +37,29 @@ static OSThread gAudioThread;
 static u8 gAudioThreadStack[0x400];
 
 MusAudioDriver::MusAudioDriver() {
-    MusAudioDriver_Clear(this);
+    this->clear();
 }
 
 MusAudioDriver::~MusAudioDriver() {
     this->shutdown();
 }
 
-void MusAudioDriver_Clear(MusAudioDriver* self) {
-    memset(&self->config, 0, sizeof(self->config));
-    self->heap = NULL;
-    self->ptrbank = NULL;
-    self->wbk = NULL;
-    self->unk6C = 0;
-    self->unk68 = 0;
-    self->unk70 = 0;
-    self->sched = NULL;
+void MusAudioDriver::clear() {
+    memset(&this->config, 0, sizeof(this->config));
+    this->heap = NULL;
+    this->ptrbank = NULL;
+    this->wbk = NULL;
+    this->soundBanks = 0;
+    this->musicBanks = 0;
+    this->paused = 0;
+    this->sched = NULL;
 }
 
 s32 MusAudioDriver::init(s32 channels) {
     GolFile file;
     s32 nread;
     s32 size;
-    if (this->unk0 & 1) {
+    if (this->flags & 1) {
         this->shutdown();
     }
     if (file.open("genmidi.ptr", 2, 0)) {
@@ -78,7 +78,7 @@ s32 MusAudioDriver::init(s32 channels) {
     if (file.open("genmidi.wbk", 2, 0)) {
         __assert("", 0, 0, 0);
     }
-    this->wbk = (u8*)RomFile_GetRomAddress(&file);
+    this->wbk = (u8*)file.getRomAddress();
     file.close();
     Heap_PushId(gAudioDriverHeapId);
     size = gHeapPool.maxFree(gAudioDriverHeapId) - 0x1000;
@@ -120,7 +120,7 @@ s32 MusAudioDriver::init(s32 channels) {
         osStartThread(&gAudioThread);
         gAudioThreadStarted = 1;
     }
-    this->unk0 |= 1;
+    this->flags |= 1;
     return 1;
 }
 
@@ -129,7 +129,7 @@ void MusAudioDriver::shutdown() {
     while (MusAsk(3) != 0) {
     }
     {
-        MusMusicBank* node = this->unk68;
+        MusMusicBank* node = this->musicBanks;
         while (node != NULL) {
             MusMusicBank* next = node->next;
             delete node;
@@ -137,7 +137,7 @@ void MusAudioDriver::shutdown() {
         }
     }
     {
-        MusSoundBank* node = this->unk6C;
+        MusSoundBank* node = this->soundBanks;
         while (node != NULL) {
             MusSoundBank* next = node->next;
             delete node;
@@ -150,7 +150,7 @@ void MusAudioDriver::shutdown() {
     if (this->ptrbank != NULL) {
         delete[] this->ptrbank;
     }
-    MusAudioDriver_Clear(this);
+    this->clear();
     this->AudioDriver::shutdown();
 }
 
@@ -163,24 +163,24 @@ MusMusicBank* MusAudioDriver::createMusicBank() {
         __assert("", 0, 0, 0);
     }
     node->owner = this;
-    node->next = this->unk68;
-    this->unk68 = node;
+    node->next = this->musicBanks;
+    this->musicBanks = node;
     return node;
 }
 
 void MusAudioDriver::destroyMusicBank(MusMusicBank* bank) {
-    if (bank == NULL || this->unk68 == NULL) {
+    if (bank == NULL || this->musicBanks == NULL) {
         return;
     }
     MusMusicBank* node = bank;
     MusMusicBank* prev;
     MusMusicBank* cur;
-    if (this->unk68 == node) {
-        this->unk68 = node->next;
+    if (this->musicBanks == node) {
+        this->musicBanks = node->next;
         delete node;
         return;
     }
-    prev = this->unk68;
+    prev = this->musicBanks;
     cur = prev->next;
     while (1) {
         if (cur == NULL) {
@@ -205,24 +205,24 @@ MusSoundBank* MusAudioDriver::createSoundBank() {
         __assert("", 0, 0, 0);
     }
     node->owner = this;
-    node->next = this->unk6C;
-    this->unk6C = node;
+    node->next = this->soundBanks;
+    this->soundBanks = node;
     return node;
 }
 
 void MusAudioDriver::destroySoundBank(MusSoundBank* bank) {
-    if (bank == NULL || this->unk6C == NULL) {
+    if (bank == NULL || this->soundBanks == NULL) {
         return;
     }
     MusSoundBank* node = bank;
     MusSoundBank* prev;
     MusSoundBank* cur;
-    if (this->unk6C == node) {
-        this->unk6C = node->next;
+    if (this->soundBanks == node) {
+        this->soundBanks = node->next;
         delete node;
         return;
     }
-    prev = this->unk6C;
+    prev = this->soundBanks;
     cur = prev->next;
     while (1) {
         if (cur == NULL) {
@@ -259,13 +259,13 @@ void MusAudioDriver::destroyListener(SoundListener* l) {
 }
 
 void MusAudioDriver::pauseAll() {
-    MusMusicBank* sv = this->unk68;
-    this->unk70 = 1;
+    MusMusicBank* sv = this->musicBanks;
+    this->paused = 1;
     while (sv != NULL) {
         sv->pauseSongs();
         sv = sv->next;
     }
-    MusSoundBank* n2 = this->unk6C;
+    MusSoundBank* n2 = this->soundBanks;
     while (n2 != NULL) {
         n2->pause();
         n2 = n2->next;
@@ -273,13 +273,13 @@ void MusAudioDriver::pauseAll() {
 }
 
 void MusAudioDriver::resumeAll() {
-    MusMusicBank* sv = this->unk68;
-    this->unk70 = 0;
+    MusMusicBank* sv = this->musicBanks;
+    this->paused = 0;
     while (sv != NULL) {
         sv->resumeSongs();
         sv = sv->next;
     }
-    MusSoundBank* n2 = this->unk6C;
+    MusSoundBank* n2 = this->soundBanks;
     while (n2 != NULL) {
         n2->resume();
         n2 = n2->next;
@@ -287,9 +287,9 @@ void MusAudioDriver::resumeAll() {
 }
 
 void MusAudioDriver::update(s32) {
-    MusSoundBank* node = this->unk6C;
+    MusSoundBank* node = this->soundBanks;
     while (node != NULL) {
-        node->update(this->unk8);
+        node->update(this->activeListeners);
         node = node->next;
     }
 }

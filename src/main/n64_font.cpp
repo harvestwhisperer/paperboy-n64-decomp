@@ -7,41 +7,31 @@
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
 
-// N64RenderContext fields used here (past GolRenderDevice; the class's layout is n64_render_context's):
-// the cached RDP state bits, two state words and the display lists.
-static inline u32* ctxRenderState(GolRenderDevice* ctx) {
-    return (u32*)((u8*)ctx + 0x130);
-}
-
-static inline s32* ctxField140(GolRenderDevice* ctx) {
-    return (s32*)((u8*)ctx + 0x140);
-}
-
-static inline s32* ctxField14C(GolRenderDevice* ctx) {
-    return (s32*)((u8*)ctx + 0x14C);
+static inline N64RenderContext* n64Context(GolRenderDevice* ctx) {
+    return (N64RenderContext*)ctx;
 }
 
 static inline N64DisplayList* ctxDisplayList(GolRenderDevice* ctx) {
-    return (N64DisplayList*)((u8*)ctx + 0x204) + *(s32*)((u8*)ctx + 0x308);
+    return &n64Context(ctx)->dl[n64Context(ctx)->frame];
 }
 
 void N64Font::createStrips(GolRenderDevice* device, GolSurfaceFormat* format) {
     Heap_PushId(gFontHeap);
-    this->surfaces = new N64Texture[this->unk00];
+    this->surfaces = new N64Texture[this->stripCount];
     Heap_PopId();
     if (this->surfaces == NULL)
         __assert("", NULL, 0, NULL);
 
     u32 i;
-    for (i = 0; i < this->unk00 - 1; i++) {
-        this->surfaces[i].create(device, format, this->unk04, this->unk08);
+    for (i = 0; i < this->stripCount - 1; i++) {
+        this->surfaces[i].create(device, format, this->stripWidth, this->stripHeight);
     }
-    this->surfaces[this->unk00 - 1].create(device, format, this->unk0C, this->unk10);
+    this->surfaces[this->stripCount - 1].create(device, format, this->lastStripWidth, this->lastStripHeight);
 }
 
 void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
     this->device = device;
-    if (!ctxDisplayList(device)->reserve(&this->dlStart, this->unk00 * 19 + numChars * 3 + 40)) {
+    if (!ctxDisplayList(device)->reserve(&this->dlStart, this->stripCount * 19 + numChars * 3 + 40)) {
         this->dlStart = NULL;
         this->dl = NULL;
         return;
@@ -51,7 +41,7 @@ void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
     gDPPipeSync(this->dl++);
     gDPSetTexturePersp(this->dl++, G_TP_NONE);
 
-    u32 state = *ctxRenderState(this->device);
+    u32 state = n64Context(this->device)->stateFlags;
     if (!(state & 0x800)) {
         gDPSetTextureFilter(this->dl++, G_TF_POINT);
         state |= 0x800;
@@ -81,7 +71,7 @@ void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
         gDPSetBlendColor(this->dl++, 0, 0, 0, 0);
         state |= 0x2240;
         state &= ~0x1180;
-        *ctxField140(this->device) = 0;
+        n64Context(this->device)->alphaRef = 0;
     } else {
         if (state & 0x40) {
             gDPSetAlphaCompare(this->dl++, G_AC_NONE);
@@ -100,7 +90,7 @@ void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
         state |= 0x2280;
         state &= ~0x1140;
     }
-    *ctxRenderState(this->device) = state;
+    n64Context(this->device)->stateFlags = state;
 }
 
 void N64Font::selectStrip(s32 idx) {
@@ -152,16 +142,16 @@ void N64Font::drawGlyph(GolRect* src, GolRect* dst) {
     if (this->dlStart != NULL) {
         s32 dv;
         s32 du;
-        s32 x1 = dst->unk8;
-        s32 x0 = dst->unk0;
-        s32 s1 = src->unk8;
-        s32 s = src->unk0;
-        s32 t = src->unk4;
+        s32 x1 = dst->right;
+        s32 x0 = dst->left;
+        s32 s1 = src->right;
+        s32 s = src->left;
+        s32 t = src->top;
         f32 w = x1 - x0;
         du = (s1 - s) << 10;
-        dv = (src->unkC - t) << 10;
-        s32 y1 = dst->unkC;
-        s32 y0 = dst->unk4;
+        dv = (src->bottom - t) << 10;
+        s32 y1 = dst->bottom;
+        s32 y0 = dst->top;
         f32 h = y1 - y0;
         if (w <= 0.0f || h <= 0.0f) {
             return;
@@ -181,6 +171,6 @@ void N64Font::endDraw() {
         gDPPipeSync(this->dl++);
         gDPSetTexturePersp(this->dl++, G_TP_PERSP);
         ctxDisplayList(this->device)->commit(this->dl - this->dlStart);
-        *ctxField14C(this->device) = 0;
+        n64Context(this->device)->currentTexture = 0;
     }
 }

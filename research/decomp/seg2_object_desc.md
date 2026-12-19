@@ -35,8 +35,8 @@
 | `allocParts__10ObjectDescl` | allocate the part names (0x30 each) | none | matching | |
 | `setSpawnName__10ObjectDescPCc`/`49D8`/`49F4` | copy strings into `unk9E`/`unk10`/`unk8` | ocb_reader | matching | |
 | `setName__10ObjectDescPCc` | set the name; empty resource names take it | ocb_reader | matching | |
-| `func_800F4A8C` | free `unk18` | object_desc_db | matching | |
-| `func_800F4AC4` | empty | object_desc_db | matching | |
+| `release__10ObjectDesc` | free `unk18` | object_desc_db | matching | |
+| `init__10ObjectDesc` | empty | object_desc_db | matching | |
 | `_._10ObjectDesc` | `ObjectDesc` deleting destructor | object_desc_db | matching (as `_._10ObjectDesc`, aliased) | `_._10ObjectDesc` |
 | `__10ObjectDesc` | `ObjectDesc` constructor | object_desc_db | matching | |
 

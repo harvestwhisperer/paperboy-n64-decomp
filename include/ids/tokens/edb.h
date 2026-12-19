@@ -20,6 +20,7 @@ enum EdbToken {
     EDB_Resource = 0x35,
     EDB_Steer = 0x36,
     EDB_Type1s = 0x37,
+    EDB_BillboardWidth = 0x38,
     EDB_Scale = 0x39,
     EDB_Type2s = 0x3A,
     EDB_Mode = 0x3D,

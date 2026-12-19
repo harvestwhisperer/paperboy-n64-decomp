@@ -73,7 +73,7 @@ void N64ControllerSystem::startThread() {
 }
 
 s32 N64ControllerSystem::shutdown() {
-    if (unk28 == 0) {
+    if (started == 0) {
         return 1;
     }
     s32 i = 0;
@@ -334,7 +334,7 @@ void N64ControllerSystem::start() {
             entries[idx++] = &devices[i];
         }
     }
-    unk28 = 1;
+    started = 1;
 }
 
 s32 N64ControllerSystem::restart() {
@@ -373,7 +373,7 @@ void ControllerSystem_ThreadMain(void* arg) {
         s16 type = *(s16*)sp24;
         switch (type) {
             case 1: {
-                if (this_->unk28 != 0) {
+                if (this_->started != 0) {
                     osContStartQuery(&sContSiMQ);
                     osRecvMesg(&sContSiMQ, NULL, OS_MESG_BLOCK);
                     osContGetQuery(this_->status);
@@ -396,7 +396,7 @@ void ControllerSystem_ThreadMain(void* arg) {
             case 4: {
                 for (i = 0; i < 4; i++) {
                     ControllerDevice* d = this_->entries[i];
-                    if (d != NULL && d->pakPresent != 0) {
+                    if (d != NULL && d->rumblePakPresent != 0) {
                         osMotorInit(&sContSiMQ, &d->pfs, d->port);
                         osMotorStop(&d->pfs);
                         osMotorStop(&d->pfs);

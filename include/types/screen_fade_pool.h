@@ -16,7 +16,7 @@ class ScreenFadePool {
     /* 0x04 */ u32 count;
 
     ScreenFadePool();
-    ~ScreenFadePool();  // func_80134678
+    ~ScreenFadePool();
 
     void init(s32 count);
     void stopAll();

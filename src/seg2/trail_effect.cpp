@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/trail_effect.h"
-#include "types/unk_800CAA20.h"
+#include "types/track_obj.h"
 #include "types/effect_resources.h"
 #include "src/main/name_utils.h"
 #include "src/seg2/trail.h"
@@ -10,7 +10,6 @@
 #include "types/game.h"
 #include "types/game_object.h"
 #include "types/scripted_object.h"
-#include "types/track_obj.h"
 #include "types/n64_material_set.h"
 #include "types/trail_effect_record.h"
 #include "src/main/math.h"
@@ -27,11 +26,11 @@ static inline EffectRecord* recordOf(Effect* e) {
 }
 
 static inline N64App* app() {
-    return gGameContextPtr->unk48;
+    return gGameContextPtr->app;
 }
 
 static inline N64MaterialSet* materialsOf(EffectRecord* rec) {
-    return (N64MaterialSet*)rec->unkC;
+    return rec->materials;
 }
 
 static inline void vec3_add(Vec3f* v, Vec3f* d) {
@@ -93,7 +92,7 @@ TrailEffect::~TrailEffect() {
 
 void TrailEffect::release() {
     if (unk84 != NULL) {
-        delete[] (u8*)unk84;
+        delete[] unk84;
     }
     unk84 = NULL;
     Effect::release();
@@ -103,7 +102,7 @@ s32 TrailEffect::update(s32 dt) {
     if (next != NULL) {
         next->update(dt);
     }
-    if (unk1C != 0 && obj == 0) {
+    if (active != 0 && obj == 0) {
         takeResource(gEffectResources->lists[5].claimAny(this));
     }
     return 0;
@@ -120,10 +119,10 @@ void TrailEffect::deactivate() {
     Effect::deactivate();
 }
 
-void TrailEffect::takeResource(Unk_800CAA20* handle) {
+void TrailEffect::takeResource(TrackObj* handle) {
     Effect::takeResource(handle);
-    ((Trail*)handle->unk3C)->build(&params);
-    ((Trail*)handle->unk3C)->setColors(&sTrailColor0, &sTrailColor1, &sTrailColor2);
+    handle->trail->build(&params);
+    handle->trail->setColors(&sTrailColor0, &sTrailColor1, &sTrailColor2);
 }
 
 void TrailEffect::releaseResource() {
@@ -147,8 +146,6 @@ void TrailEffect::refillJitter() {
 
 // Sets the trail up from the record: material 0 of its material set, the section count,
 // width, steps and scale, the offsets across; one jitter entry per point along.
-// Sets the trail up from the record: material 0 of its material set, the section count,
-// width, steps and scale, the offsets across; one jitter entry per point along.
 void TrailEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
     TrailEffectRecord* rec = (TrailEffectRecord*)record;
     u32 i;
@@ -156,20 +153,20 @@ void TrailEffect::setup(s32 type, GameObject* owner, EffectRecord* record) {
     this->record = record;
     unk20 = 50;
     unk24 = 0;
-    params.platform = app()->unk6C;
-    params.device = (GolRenderDevice*)app()->unk78;
+    params.platform = app()->platform;
+    params.device = app()->renderDevice;
     params.material = materialsOf(recordOf(this))->getMaterial(0);
-    params.sections = rec->unk28;
-    params.width = rec->unk2C;
-    params.scale = rec->unk34;
-    params.steps = rec->unk30;
-    *(TrailEffectRecord_Item*)&params.unk4C = *(TrailEffectRecord_Item*)&rec->unk68;
-    step = 1.0f / rec->unk28;
-    jitterCount = rec->unk28 * rec->unk30;
+    params.sections = rec->sections;
+    params.width = rec->width;
+    params.scale = rec->scale;
+    params.steps = rec->steps;
+    *(TrailEffectRecord_Item*)&params.curveLift = *(TrailEffectRecord_Item*)&rec->curveLift;
+    step = 1.0f / rec->sections;
+    jitterCount = rec->sections * rec->steps;
     jitterScale = 5.0f;
-    unk84 = new u8[rec->unk28 * 12];
+    unk84 = new Vec3f[rec->sections];
     for (i = 0; i < 6; i++) {
-        *(TrailEffectRecord_Item*)params.offsets[i] = rec->unk38[i];
+        *(TrailEffectRecord_Item*)params.offsets[i] = rec->offsets[i];
     }
     Effect::setup(type, owner, record);
 }
@@ -194,7 +191,7 @@ s32 TrailEffect::draw() {
     u32 i;
 
     Effect::draw();
-    if (unk1C == 0 || obj == NULL) {
+    if (active == 0 || obj == NULL) {
         return 0;
     }
     rec = (TrailEffectRecord*)record;
@@ -206,16 +203,16 @@ s32 TrailEffect::draw() {
         return 0;
     }
     pos = owner->pos;
-    vec3_add(&pos, (Vec3f*)&rec->unk70);
+    vec3_add(&pos, (Vec3f*)&rec->offset);
     owner->getOrientation(&dir, &up);
     tgt->getPosition(&target);
     dist = vec3_diff(&delta, &target, &pos);
     vec3_normalize(&delta, &dir);
     vec3_scale(&delta, step);
     phaseStep = step * 3.1415927f;
-    ((Trail*)obj->unk3C)->start(&pos, &dir);
+    obj->trail->start(&pos, &dir);
     phase = phaseStep;
-    for (i = 0; i < (u32)rec->unk28; i++) {
+    for (i = 0; i < (u32)rec->sections; i++) {
         f32 s;
         f32 d;
 
@@ -234,9 +231,9 @@ s32 TrailEffect::draw() {
         perp.z = r.z - proj.z;
         vec3_sum(&r, &pos, &perp);
         phase += phaseStep;
-        ((Trail*)obj->unk3C)->addLine(&r);
+        obj->trail->addLine(&r);
     }
-    ((Trail*)obj->unk3C)->end();
-    ((Trail*)obj->unk3C)->draw((GolRenderDevice*)app()->unk78);
+    obj->trail->end();
+    obj->trail->draw(app()->renderDevice);
     return 0;
 }

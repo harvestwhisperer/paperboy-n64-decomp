@@ -8,7 +8,7 @@ class GolFileParser;
 class MaterialKey;
 class MaterialAnimTrack;
 
-// A `.mab` resource of a world (material_anim; vtable D_8012D0D0; the scene's .maf resources,
+// A `.mab` resource of a world (material_anim; the scene's .maf resources,
 // N64Scene): material animation keys (materials by name, with the frame they start on)
 // and the tracks (material_anim_track) that play ranges of them.
 class MaterialAnim {

@@ -18,7 +18,7 @@ struct InputRouter;
 #define UI_ACTIONS_END 0x6E
 #endif
 
-// One entry of a screen manager's action tables (D_80128014..D_80128028, UI_ACTIONS_END ends a
+// One entry of a screen manager's action tables (gFrontEndActions..gPakCheckActions, UI_ACTIONS_END ends a
 // table): a result code, an element's name and the element, found by name when the table is
 // chosen.
 struct UiManager_Action {
@@ -28,7 +28,7 @@ struct UiManager_Action {
 };
 SIZE_ASSERT(UiManager_Action, 0xC);
 
-// ui_manager: the menu/HUD screen manager (constructor __9UiManager, one instance gUiManager):
+// ui_manager: the menu/HUD screen manager (one instance gUiManager):
 // each game state makes one; it builds the UI's elements from the level data (buildElements),
 // shows a screen's elements (a chain through links[UI_LINK_NEXT]) by its four-letter name
 // (showScreen), routes the pad's actions to the focused element and draws the round's HUD
@@ -36,43 +36,43 @@ SIZE_ASSERT(UiManager_Action, 0xC);
 class UiManager : public ObjectTable {
   public:
     /* 0x020 */ s32 unk20;
-    /* 0x024 */ s32 actionCounts[6]; // entries of the action tables D_80128014..D_80128028
+    /* 0x024 */ s32 actionCounts[6]; // entries of the action tables gFrontEndActions..gPakCheckActions
     /* 0x03C */ s32 result;
-    /* 0x040 */ InputRouter* unk40; // gInputRouter
+    /* 0x040 */ InputRouter* inputRouter; // gInputRouter
     /* 0x044 */ ObjectNameTable* names; // gObjectNameTable
     /* 0x048 */ UiElement* screen;  // first element of the shown screen
     /* 0x04C */ UiElement* focus;
     /* 0x050 */ UiElement* prevFocus;
     /* 0x054 */ UiElement* prevScreen;
     /* 0x058 */ RoundHud* hud;
-    /* 0x05C */ UiElement* unk5C;
+    /* 0x05C */ UiElement* keptFocus;
     /* 0x060 */ s32 unk60;
     /* 0x064 */ s32 unk64;
     /* 0x068 */ f32 unk68;
     /* 0x06C */ s32 unk6C;
-    /* 0x070 */ s32 unk70;
-    /* 0x074 */ s32 unk74;
-    /* 0x078 */ s32 unk78;
-    /* 0x07C */ s32 unk7C;
-    /* 0x080 */ char unk80[0x9E - 0x80];
-    /* 0x09E */ char unk9E[0xAA - 0x9E];
-    /* 0x0AA */ char unkAA[0xB0 - 0xAA];
+    /* 0x070 */ s32 screenShown;
+    /* 0x074 */ s32 introRunning;
+    /* 0x078 */ s32 introStep;
+    /* 0x07C */ s32 introTime;
+    /* 0x080 */ char trickName[0x9E - 0x80];
+    /* 0x09E */ char trickPoints[0xAA - 0x9E];
+    /* 0x0AA */ char trickTime[0xB0 - 0xAA];
     /* 0x0B0 */ s32 unkB0;
-    /* 0x0B4 */ s32 unkB4;
+    /* 0x0B4 */ s32 paused;
     /* 0x0B8 */ s32 unkB8;
     /* 0x0BC */ s32 unkBC;
     /* 0x0C0 */ s32 unkC0;
-    /* 0x0C4 */ s32 unkC4;
-    /* 0x0C8 */ s32 unkC8;
-    /* 0x0CC */ char unkCC[0xD6 - 0xCC];
-    /* 0x0D6 */ char unkD6[0xEC - 0xD6];
+    /* 0x0C4 */ s32 mapShown;
+    /* 0x0C8 */ s32 scoreNoteShown;
+    /* 0x0CC */ char scoreNoteTitle[0xD6 - 0xCC];
+    /* 0x0D6 */ char scoreNoteText[0xEC - 0xD6];
     /* 0x0EC */ Vec3f camForward;   // the HUD camera saved by saveCamera, set by setHudCamera
     /* 0x0F8 */ Vec3f camUp;
     /* 0x104 */ Vec3f camPos;
     /* 0x110 */ u8 pad110[0x128 - 0x110];
     /* 0x128 */ f32 camFar;
 #if defined(VERSION_PAL)
-    /* 0x12C */ s32 unk12C;
+    /* 0x12C */ s32 insertPakShown;
     /* 0x130 */ s32 timer;
 #else
     /* 0x12C */ s32 timer;
@@ -94,7 +94,7 @@ class UiManager : public ObjectTable {
     void enterScreen(UiElement* screen);
     void showLevelSelect();
     void placeAtPlayer(UiElement* e, GameObject* anchor, Vec3f offset);
-    void setTrickScore(const char* text);
+    void setTrickTime(const char* text);
     void setTrickPoints(const char* text);
     void setTrickName(const char* text);
     void returnToLevelSelect();
@@ -128,7 +128,7 @@ class UiManager : public ObjectTable {
     UiElement* makeSoundSlider(ObjectRecord* desc);
     UiElement* makeOptionItem(ObjectRecord* desc);
     UiElement* makeLevelSign(ObjectRecord* desc);
-    UiElement* func_800DF504(ObjectRecord* desc) asm("func_800DF504");
+    UiElement* makeBackgroundItem(ObjectRecord* desc);
     UiElement* makeScrollLines(ObjectRecord* desc);
     UiElement* makeTitleFlight(ObjectRecord* desc);
     UiElement* makePakMenu(ObjectRecord* desc);
@@ -145,7 +145,7 @@ class UiManager : public ObjectTable {
     s32 isScoreNoteShown();
     s32 isMapShown();
     s32 getIntroStep();
-    char* getTrickScore();
+    char* getTrickTime();
     char* getTrickPoints();
     char* getTrickName();
     s32 isIntroRunning();
@@ -181,10 +181,10 @@ class UiManager : public ObjectTable {
     UiElement* getScreen();
     static UiManager* getInstance();
 #if defined(VERSION_PAL)
-    s32 func_pal_800DFCAC() asm("func_pal_800DFCAC");
+    s32 isInsertPakShown();
 #endif
 #if defined(VERSION_PAL)
-    void func_pal_800DFCB8(s32 value) asm("func_pal_800DFCB8");
+    void setInsertPakShown(s32 value);
 #endif
     s32 isLevelPlayable(u8 level);
     s32 getTimeValue();

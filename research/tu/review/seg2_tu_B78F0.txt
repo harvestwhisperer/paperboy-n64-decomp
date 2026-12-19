@@ -7,8 +7,8 @@ no | snapToGround__14WorldCollisionP5Vec3fP11GolTriangleT1ll | 800EF828 | 0x2B8 
 ro-no ro:align da:- | rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl | 800EFAE0 | 0x160 | - | - | driving_motion:1 falling_motion:1 animation_motion:1 | - | bsp_tree | 1 | - | - | -
 open+ ro:ok da:- | rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1 | 800EFC40 | 0x8C | - | - | chase_camera:1 driving_motion:1 | - | bsp_tree | 1 | - | - | -
 no | setWorld__14WorldCollisionP13CollideObject | 800EFCCC | 0x8 | - | - | game_session:1 driving_motion:1 | - | - | 0 | - | - | -
-no | onFrame__14WorldCollision | 800EFCD4 | 0x8 | - | - | collision_manager:1 | - | - | 0 | - | - | -
-no | onReset__14WorldCollision | 800EFCDC | 0x8 | - | - | collision_manager:1 | - | - | 0 | - | - | -
+no | shutdown__14WorldCollision | 800EFCD4 | 0x8 | - | - | collision_manager:1 | - | - | 0 | - | - | -
+no | init__14WorldCollision | 800EFCDC | 0x8 | - | - | collision_manager:1 | - | - | 0 | - | - | -
 no | liftToGround__14WorldCollisionP5Vec3f | 800EFCE4 | 0x14C | - | - | collision_grid:2 | - | libc bsp_tree | 2 | - | - | -
 ro-no ro:align da:- | reset__11GroundProbe | 800EFE30 | 0x8C | - | __11GroundProbe | chase_motion:1 falling_motion:1 forward_motion:1 goto_motion:1 slide_motion:1 wander_motion:1 animation_motion:1 homing_motion:1 | - | - | 1 | - | - | -
 no | __11GroundProbe | 800EFEBC | 0x28 | - | - | chase_camera:1 player:1 chase_motion:2 falling_motion:1 forward_motion:1 goto_motion:1 slide_motion:1 smashing_motion:1 wander_motion:1 animation_motion:1 homing_motion:1 | reset__11GroundProbe | - | 0 | - | - | -

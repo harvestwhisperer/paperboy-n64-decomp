@@ -40,7 +40,7 @@ decision depended on. Read-only; nothing but this file was written.
   `D_80001D3C` (used by A's constructor). Class B's .rodata starts at `_vt.14GolModelEntity`, aligned.
   A's inline tail comes right before. Every vtable entry of A lies before the cut and every
   entry of B after it.
-- Rejected: `getFaceCount__12GolModelBase`, `hasNormals__12GolModelBase`, `isDirty__12GolModelBase` and `writeTriangleCmd__12GolModelBasellll` are inside A's
+- Rejected: `getFaceCount__12GolModelBase`, `hasNormals__12GolModelBase`, `isDirty__12GolModelBase` and `writeLoadVerticesCmd__12GolModelBasellll` are inside A's
   tail. `func_80023E60` belongs to the `isTranslucent__14GolModelEntity` body (see Outside scope).
   `getDrawModel__14GolModelEntityl` and `func_80024A70` are inside B's tail.
 
@@ -49,7 +49,7 @@ decision depended on. Read-only; nothing but this file was written.
   n64_render_context, n64_offscreen_device and gol_surface_device. The TU also has helper triplets called from seg2
   (`findMaterial__15GolRenderDevicePCc`..`addFontSet__15GolRenderDeviceP12GolFontTable`) and a long tail.
 - Rejected: `release__15GolRenderDevice` is in the same vtable as `destroyResources__15GolRenderDevice`'s class.
-  `hasAlphaOverride__15GolRenderDevice`, `getCameraNearFrustum__15GolRenderDeviceP15FrustumNearData`, `getLightCount__15GolRenderDevice`, `usesAlphaColorKey__15GolRenderDevice`, `isAntiAliased__15GolRenderDevice` and
+  `hasAlphaOverride__15GolRenderDevice`, `getCameraFarFrustum__15GolRenderDeviceP14FrustumFarData`, `getLightCount__15GolRenderDevice`, `usesAlphaColorKey__15GolRenderDevice`, `isAntiAliased__15GolRenderDevice` and
   `getNext__15GolRenderDevice` are inside the tail.
 
 ### src/main/gol_paletted_texture (1 object)
@@ -77,7 +77,7 @@ decision depended on. Read-only; nothing but this file was written.
 
 ### src/main/gol_texture (2 objects, maybe 3)
 - Object F: `loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile`, constructor `__10GolTexture` (vtable `_vt.10GolTexture`, flags at
-  0x34/0x36), an inline tail of flag getters `func_80029194`-`func_800292A8`, and the inline
+  0x34/0x36), an inline tail of flag getters `setParam__10GolTextureUs`-`getParam__10GolTexture`, and the inline
   virtual `_._10GolTexture`.
 - Then two frustum tests, `Frustum_TestBox` and `Frustum_TestSphere`. They check a point or box
   against 6 planes at +0x6C..+0xCC and have no section data. Callers pass `obj+0x30`.
@@ -89,7 +89,7 @@ decision depended on. Read-only; nothing but this file was written.
   before. The new side does not use F.
 - Alternative, weak (not proposed): a cut at `read__14GdbVertexArrayP13GolFileParser` would separate the frustum pair
   from G. The subjects differ, but the pair has no sections, so the cut could not be checked.
-- Rejected: `func_800291B0`, `getColorKey__10GolTextureP9ColorRGBA`, `isBmp__10GolTexture` and `func_80029290` are inside F's
+- Rejected: `getImageName__10GolTextureP15GolResourceName`, `getColorKey__10GolTextureP9ColorRGBA`, `isBmp__10GolTexture` and `func_80029290` are inside F's
   tail. `getPositions__14GdbVertexArray` is inside G's tail.
 
 ### src/main/n64_draw_state (1 object)
@@ -180,14 +180,14 @@ decision depended on. Read-only; nothing but this file was written.
 - Object 1: child-list add/remove (`deactivateListener__11AudioDriverP13SoundListener`, `activateListener__11AudioDriverP13SoundListener`, `removeListener__11AudioDriverP13SoundListener`,
   `addListener__11AudioDriverP13SoundListener`) and class Q (vtable `_vt.11AudioDriver` at +0x14, flags at 0x0, floats at 0xC and
   0x10, constructor `__11AudioDriver`), plus P's destructor `_._4Song` (vtable `_vt.4Song`).
-  Then Q's inline accessors `func_8003C970`-`func_8003C9D8`, which match Q's fields.
+  Then Q's inline accessors `isMono__11AudioDriver`-`setSoundVolume__11AudioDriverf`, which match Q's fields.
 - Object 2: class R (vtable `_vt.9MusicBank`, flags at 0x0 and vtable at 0x4), with destructor
   `_._9MusicBank`, constructor `__9MusicBank` and getter `getSongCount__9MusicBank`.
 - **Cut at `_._9MusicBank` (proven):** verdict `open+`. A junk word (`0x800303E8`, a stale
   function pointer) at `80003C7C` pads Q's .rodata to R's `_vt.9MusicBank`. Q's inline tail comes
   right before.
 - Rejected: `activateListener__11AudioDriverP13SoundListener` is a base method that sits in three vtables. `addListener__11AudioDriverP13SoundListener`,
-  `func_8003C970`, `func_8003C990`, `func_8003C9A0` and `func_8003C9D0` are inside the tail.
+  `isMono__11AudioDriver`, `setMono__11AudioDriver`, `func_8003C9A0` and `setMusicVolume__11AudioDriverf` are inside the tail.
 
 ### src/main/sound_source (2 objects, maybe 3)
 - Object S: geometry code using `sqrtf` (`computeWithoutListener__11SoundSource`, `computeForListener__11SoundSourceP13SoundListener`), vtable
@@ -201,7 +201,7 @@ decision depended on. Read-only; nothing but this file was written.
   crosses the cut.
 - Not proposed (verdict `ro-no`): `readSongNames__12MusMusicBankP7RomFile` may be the T/U boundary. T has its own
   16-entry vtable copy `D_80003DB0` and inline copy `func_8003DCA4`, followed by accessors
-  `MusAudioDriver_IsPaused`-`MusAudioDriver_SetScheduler`; U has its own copy `D_80003F00`/`func_8003E22C`. See
+  `isPaused__14MusAudioDriver`-`setScheduler__14MusAudioDriverPv`; U has its own copy `D_80003F00`/`func_8003E22C`. See
   Outside scope.
 - Rejected: the `open+` starts `getVelocity__11SoundSourceP5Vec3f`, `getPitch__11SoundSource`, `getBank__14NullSoundVoice`..
   `stop__14NullSoundVoice` are inside S's tail. `setOwner__12MusMusicBankP14MusAudioDriver` and `getNext__12MusMusicBank` are inside the last
@@ -255,7 +255,7 @@ decision depended on. Read-only; nothing but this file was written.
   aligned start in that range.
 - Rejected: `updateRepeat__11InputDevicel`, `disable__11InputDevice` and `getDirection__11InputDevicell` belong to AA, sharing its
   vtable and helpers. The other `open+` starts from `isDirty__11InputDevice` to `getHandler__11InputDevice` are
-  inside AA's tail. `getExtraDeviceB__12InputManager` and `isStarted__12InputManager` are inside BB's tail.
+  inside AA's tail. `getMouse__12InputManager` and `isStarted__12InputManager` are inside BB's tail.
 
 ### src/main/direction_pad (2 objects)
 - Object CC: vtable `_vt.12DirectionPad`, called from input_device, with inline copies `getDirection__12DirectionPad`

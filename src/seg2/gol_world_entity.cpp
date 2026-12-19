@@ -80,7 +80,7 @@ void GolWorldEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumRes
     if (halfExtent < 0.0f) {
         computeBounds();
     }
-    out->pad = 0;
+    out->lod = 0;
     out->result = Frustum_TestSphere(frustum, &pos, halfExtent);
 }
 
@@ -225,7 +225,7 @@ void GolWorldEntity::getRotation(Mat3f* out) {
 void GolWorldEntity::setRotation(Mat3f* mat) {
 }
 
-void GolWorldEntity::adjustColors(void*) {
+void GolWorldEntity::adjustColors(VertexColorAdjust*) {
 }
 
 void GolWorldEntity::restoreColors() {

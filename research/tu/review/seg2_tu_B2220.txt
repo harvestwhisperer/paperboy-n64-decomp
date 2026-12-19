@@ -10,13 +10,13 @@ no | testFastSpin__8Tutoriall | 800EA33C | 0x94 | - | update__8Tutoriall | - | -
 ro-no ro:shared D_800B8578 da:- | testBackFlip__8Tutoriall | 800EA3D0 | 0x70 | - | update__8Tutoriall | - | - | object_name_table | 1 | -; shared 1 | - | -
 ro-no ro:shared D_800B8578 da:- | testSpin__8Tutoriall | 800EA440 | 0x6C | - | update__8Tutoriall | - | - | object_name_table | 1 | -; shared 1 | - | -
 no | testRampJump__8Tutoriall | 800EA4AC | 0x68 | - | update__8Tutoriall | - | - | object_name_table | 1 | -; shared 1 | - | -
-no | func_800EA514 | 800EA514 | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
-ro-no ro:shared D_800B8578 da:- | func_800EA570 | 800EA570 | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
-no | func_800EA5CC | 800EA5CC | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
-no | func_800EA628 | 800EA628 | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
+no | testUsePowerup__8Tutoriall | 800EA514 | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
+ro-no ro:shared D_800B8578 da:- | testTurbo__8Tutoriall | 800EA570 | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
+no | testTrashCan__8Tutoriall | 800EA5CC | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
+no | testWindow__8Tutoriall | 800EA628 | 0x5C | - | - | - | - | object_name_table | 1 | -; shared 1 | - | -
 no | testPorchDelivery__8Tutoriall | 800EA684 | 0x5C | - | update__8Tutoriall | - | - | object_name_table | 1 | -; shared 1 | - | -
 ro-no ro:shared D_800B8578 da:- | testMailboxDelivery__8Tutoriall | 800EA6E0 | 0x5C | - | update__8Tutoriall | - | - | object_name_table | 1 | -; shared 1 | - | -
-no | func_800EA73C | 800EA73C | 0xA8 | - | - | - | - | object_name_table scripted_object | 1 | -; shared 1 | - | -
+no | testBundle__8Tutoriall | 800EA73C | 0xA8 | - | - | - | - | object_name_table scripted_object | 1 | -; shared 1 | - | -
 no | nextStep__8Tutorial | 800EA7E4 | 0x10 | - | runTimedStep__8Tutorialll | - | - | - | 0 | - | - | -
 no | addTime__8Tutoriall | 800EA7F4 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | runTimedStep__8Tutorialll | 800EA80C | 0x78 | - | update__8Tutoriall | - | nextStep__8Tutorial | - | 0 | - | - | -

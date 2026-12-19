@@ -27,7 +27,7 @@
 | `rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl` | ray cast a→b: hit, triangle, world normal, material index | driving_motion, falling_motion, animation_motion | matching | |
 | `rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1` | ray cast a→b in the geometry's space | chase_camera, driving_motion | matching | |
 | `setWorld__14WorldCollisionP13CollideObject` | set the world object | game_session, driving_motion | matching | |
-| `onFrame__14WorldCollision`, `onReset__14WorldCollision` | empty (called by `CollisionManager`'s per-frame and reset methods) | collision_manager | matching | |
+| `shutdown__14WorldCollision`, `init__14WorldCollision` | empty (called by `CollisionManager`'s per-frame and reset methods) | collision_manager | matching | |
 | `liftToGround__14WorldCollisionP5Vec3f` | lift a point onto the ground if the ground is above it | collision_grid | matching | |
 | `reset__11GroundProbe` | reset a ground point (normal +z) | chase_motion..homing_motion | matching | |
 | `__11GroundProbe` | `GroundProbe` constructor | chase_camera, player, chase_motion.. | matching | |

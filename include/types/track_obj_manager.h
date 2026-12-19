@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/long_name_table.h"
 #include "types/surface/color.h"
-#include "types/effect_type4_record.h"
+#include "types/effect_type2_record.h"
 
 class GolRenderDevice;
 class GolModelBase;
@@ -27,19 +27,9 @@ struct Trail;
 class ParticleSystem;
 struct ObjectDesc;
 class GolSkeletonBase;
+struct BbbRecord;
 
 #define TRACKOBJ_MAX_RESOURCES 1500
-
-// The Master.EDB record TrackObjManager::makeBillboard reads (one of the EffectRecord kinds; which
-// one is open): the billboard's size and a vector it copies but does not use.
-struct Unk_800CA08C : EffectRecord {
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ f32 width;
-    /* 0x28 */ f32 height;
-    /* 0x2C */ u8 pad2C[0xC];
-    /* 0x38 */ EffectRecordVec3 unk38;
-};
-SIZE_ASSERT(Unk_800CA08C, 0x44);
 
 // The track-object manager (gTrackObjManager): loads the resources of track objects by name, each
 // once, counting its users (`refs`, `items`, indexed by the name table's value - 1), and
@@ -71,36 +61,36 @@ class TrackObjManager : public LongNameTable {
     N64TextureSet* acquireTextures(const char* name);
     void releaseTextures(const char* name, N64TextureSet* textures);
     N64MaterialSet* acquireMaterials(const char* name);
-    GolSkeletonBase* acquireSkeleton(const char* name, void** bbb);
-    void releaseSkeleton(const char* name, GolSkeletonBase* skeleton, void** bbb);
+    GolSkeletonBase* acquireSkeleton(const char* name, BbbRecord** bbb);
+    void releaseSkeleton(const char* name, GolSkeletonBase* skeleton, BbbRecord** bbb);
     GolAnimationTable* acquireAnims(const char* name, s32 fullSize);
     void releaseAnims(const char* name, GolAnimationTable* anims);
-    BspTree* acquireBdb(const char* name);
+    BspTree* acquireBspTree(const char* name);
     N64Model* acquireModel(const char* name, s32 shared);
     void releaseModel(const char* name, s32 shared, N64Model* model);
     void drawWorld();
     GolBoundingVolume* acquireBoundingVolume(const char* name);
     GolBillboard* makeBillboard(const char* name);
-    void deleteTrail(void* p);
+    void deleteTrail(Trail* t);
     Trail* makeTrail();
-    void deleteParticles(void* p);
+    void deleteParticles(ParticleSystem* p);
     ParticleSystem* makeParticles();
     void deleteBillboard(GolBillboard* b);
     void deleteBounded(GolBoundedEntity* e);
     GolBoundedEntity* makeBounded();
     void releaseBoundingVolume(const char* name, GolBoundingVolume* v);
-    void func_800CA3D8(s32 dt) asm("func_800CA3D8");
-    void func_800CA3E0() asm("func_800CA3E0");
-    void func_800CA40C() asm("func_800CA40C");
+    void update(s32 dt);
+    void endScene();
+    void beginScene();
     void deleteEntity(GolModelEntity* e);
     GolModelEntity* makeEntity(s32 fullSize);
-    void deleteCulledEntity(GolBspModelEntity* e);
-    GolBspModelEntity* makeCulledEntity();
+    void deleteBspEntity(GolBspModelEntity* e);
+    GolBspModelEntity* makeBspEntity();
     void deleteAnimEntity(GolAnimatedEntity* e);
     GolAnimatedEntity* makeAnimEntity();
     void deleteMaterialTable(GolModelMaterialTable* t);
     GolModelMaterialTable* makeMaterialTable();
-    void releaseBdb(const char* name, BspTree* p);
+    void releaseBspTree(const char* name, BspTree* p);
     void releaseMaterials(const char* name, N64MaterialSet* materials);
     s32 findResource(const char* name);
     void deleteTrackObj(TrackObj* obj, ObjectDesc* desc, u8 variant, u8 part);

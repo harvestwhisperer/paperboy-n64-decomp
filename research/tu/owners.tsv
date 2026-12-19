@@ -1583,7 +1583,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B5918	_vt.11PlayerInput	rodata	src/seg2/player_input	slots	
 800B5948	D_800B5948	data	src/seg2/game_session_frame	inside	
 800B5960	D_800B5960	rodata	src/seg2/ui_background_item	edge	
-800B5968	_vt.12Unk_800B5968	rodata	src/seg2/ui_background_item	slots	
+800B5968	_vt.16UiBackgroundItem	rodata	src/seg2/ui_background_item	slots	
 800B5BD0	D_800B5BD0	rodata	src/seg2/ui_command_item	edge	
 800B5BD8	D_800B5BD8	rodata	src/seg2/ui_command_item	ref	src/seg2/ui_command_item
 800B5BDC	D_800B5BDC	rodata	src/seg2/ui_command_item	ref	src/seg2/ui_command_item
@@ -2234,8 +2234,8 @@ us_vram	name	section	tu	basis	referenced_by
 800B970C	D_800B970C	rodata	src/seg2/pulsing_object	ref	src/seg2/pulsing_object
 800B9710	D_800B9710	rodata	src/seg2/pulsing_object	ref	src/seg2/pulsing_object
 800B9714	D_800B9714	data	src/seg2/game_session_frame	inside	
-800B9720	_vt.12Unk_800B9720	rodata	src/seg2/tu_CA5E0	slots	
-800B9900	_vt.12Unk_800B9900	rodata	src/seg2/tu_CA700	slots	
+800B9720	_vt.11HouseObject	rodata	src/seg2/house_object	slots	
+800B9900	_vt.12BrightObject	rodata	src/seg2/bright_object	slots	
 800B9AE0	_vt.12Unk_800B9AE0	rodata	src/seg2/tu_CA7B0	slots	
 800B9CC0	D_800B9CC0	rodata	src/seg2/player	edge	
 800B9CDC	D_800B9CDC	rodata	src/seg2/player	ref	src/seg2/player
@@ -2349,9 +2349,9 @@ us_vram	name	section	tu	basis	referenced_by
 800BA884	D_800BA884	rodata	src/seg2/player	ref	src/seg2/player
 800BA888	D_800BA888	data	src/seg2/game_session_frame	inside	
 800BA890	_vt.11Collectable	rodata	src/seg2/collectable	slots	
-800BAA70	_vt.12Unk_800BAA70	rodata	src/seg2/tu_D01A0	slots	
+800BAA70	_vt.13VehicleObject	rodata	src/seg2/vehicle_object	slots	
 800BAC50	_vt.9Newspaper	rodata	src/seg2/newspaper	slots	
-800BAE30	_vt.12Unk_800BAE30	rodata	src/seg2/tu_D03F0	slots	
+800BAE30	_vt.15CharacterObject	rodata	src/seg2/character_object	slots	
 800BB010	D_800BB010	rodata	src/seg2/collide_object	ref	src/seg2/collide_object
 800BB018	_vt.13CollideObject	rodata	src/seg2/collide_object	slots	
 800BB1F8	D_800BB1F8	data	src/seg2/game_session_frame	inside	
@@ -2968,8 +2968,8 @@ us_vram	name	section	tu	basis	referenced_by
 80127244	gObbKeywordIndex	data	src/seg2/obb_loader	ref	src/seg2/obb_loader
 801272B0	D_801272B0	data	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
 801272B4	D_801272B4	data	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
-801272C0	D_801272C0	data	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
-801272C4	D_801272C4	data	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
+801272C0	gDrawObjects	data	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
+801272C4	gDrawCollisionWorld	data	src/seg2/track_obj_manager	ref	src/seg2/track_obj_manager
 801272D0	gTrackObjManager	data	src/seg2/track_obj_manager	ref	src/seg2/anim_world_object src/seg2/billboard_world_object src/seg2/bsp_world_object src/seg2/camera_rig src/seg2/cinema_state src/seg2/collision_world_object src/seg2/debug_text src/seg2/effect_database src/seg2/effect_resource_list src/seg2/front_end_state src/seg2/hidden_world_object src/seg2/level_state src/seg2/memcard_state src/seg2/paper_state src/seg2/scripted_object src/seg2/static_world_object src/seg2/text_renderer src/seg2/track_obj src/seg2/track_obj_manager src/seg2/ui_background_item
 801272E0	gDemoRecording	data	src/seg2/demo_recording	ref	src/seg2/demo_recording src/seg2/dmb_reader src/seg2/player_input
 801272F0	gDirectoryStack	data	src/seg2/directory_stack	ref	src/seg2/cinema_state src/seg2/directory_stack src/seg2/effect_master src/seg2/game_object_manager src/seg2/headline_db src/seg2/object_desc_db src/seg2/text_renderer src/seg2/track_obj_manager src/seg2/ui_level_db src/seg2/ui_manager
@@ -3000,11 +3000,11 @@ us_vram	name	section	tu	basis	referenced_by
 80127530	gUiLevelDb	data	src/seg2/ui_level_db	ref	src/seg2/ui_level_db
 80127540	gChaseCameraZoomPresets	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 8012763C	gChaseCameraSnap	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
-80127640	D_80127640	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
-80127644	D_80127644	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
+80127640	gChaseCameraClear	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
+80127644	gChaseCameraLastDir	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 80127650	D_80127650	data	src/seg2/chase_camera	inside	
-80127654	D_80127654	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
-80127658	D_80127658	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
+80127654	gChaseCameraTurnPitch	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
+80127658	gChaseCameraLastYaw	data	src/seg2/chase_camera	ref	src/seg2/chase_camera
 8012765C	gChaseCamera	data	src/seg2/chase_camera	ref	src/seg2/camera_input src/seg2/chase_camera src/seg2/driving_motion src/seg2/game_object_manager src/seg2/particle_effect src/seg2/player src/seg2/player_input src/seg2/pulsing_object src/seg2/round_clock src/seg2/ui_manager
 80127660	gFreeCamera	data	src/seg2/free_camera	ref	src/seg2/free_camera
 80127670	gCameraRig	data	src/seg2/camera_rig	ref	src/seg2/camera_driver src/seg2/camera_rig src/seg2/object_table src/seg2/player src/seg2/route_map src/seg2/track_obj_manager src/seg2/ui_manager src/seg3/ui_round_results src/seg3/ui_title_screen
@@ -3038,7 +3038,7 @@ us_vram	name	section	tu	basis	referenced_by
 80127958	gNextLevelIndex	data	src/seg2/ui_commands	conflict	src/seg2/ui_manager src/seg3/level_sign src/seg3/ui_round_results
 8012795C	D_8012795C	data	src/seg2/ui_commands	conflict	src/seg2/ui_manager src/seg3/level_sign
 80127960	gLockedLevelTimer	data	src/seg2/ui_commands	conflict	src/seg3/level_sign
-80127964	D_80127964	data	src/seg2/ui_commands	conflict	src/seg3/level_sign
+80127964	gCoinsNeededTimer	data	src/seg2/ui_commands	conflict	src/seg3/level_sign
 80127968	gNextLevelName	data	src/seg2/ui_commands	conflict	src/seg2/ui_manager src/seg3/level_sign
 80127970	gUiCommandRegistry	data	src/seg2/ui_commands	ref	src/seg2/controller_pak_menu src/seg2/ldb_reader src/seg2/ui_caption src/seg2/ui_command_item src/seg2/ui_commands src/seg2/ui_manager src/seg2/ui_model_item src/seg2/ui_option_item src/seg3/level_sign src/seg3/menu_text_scroller src/seg3/sound_menu_slider src/seg3/ui_level_intro src/seg3/ui_round_results src/seg3/ui_vertical_slider
 80127974	gUiCommandHandlers	data	src/seg2/ui_commands	ref	src/seg2/ui_commands
@@ -3064,8 +3064,8 @@ us_vram	name	section	tu	basis	referenced_by
 80128028	gPakCheckActions	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 8012802C	sDemoPulse	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 80128030	gLastScreenName	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
-80128230	gDemoScreenIndex	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
-80128234	gDemoScreens	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
+80128230	gAutoRunIndex	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
+80128234	gAutoRunSigns	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 801282A4	sHintIdleTime	data	src/seg2/ui_manager	ref	src/seg2/ui_manager
 801282B0	gRouteMap	data	src/seg2/route_map	ref	src/seg2/front_end_state src/seg2/game_session_frame src/seg2/level_state src/seg2/level_table src/seg2/model_effect src/seg2/player src/seg2/pregame_state src/seg2/round_hud src/seg2/route src/seg2/route_map src/seg2/ui_commands src/seg2/ui_manager src/seg3/level_sign src/seg3/ui_level_intro src/seg3/ui_round_results
 801282B4	sFastBlinkTime	data	src/seg2/route_map	ref	src/seg2/route_map
@@ -3092,10 +3092,10 @@ us_vram	name	section	tu	basis	referenced_by
 80128FD0	gTrickCount	data	src/seg2/player	ref	src/seg2/player
 80128FD4	gRidingSoundDelay	data	src/seg2/player	ref	src/seg2/player
 80128FD8	gPlayer	data	src/seg2/player	ref	src/main/game_sub_context src/main/sfx_player src/main/sfx_voice src/seg2/camera_input src/seg2/chase_camera src/seg2/collectable src/seg2/collision_grid src/seg2/driving_motion src/seg2/falling_motion src/seg2/game_object_manager src/seg2/game_session src/seg2/game_session_frame src/seg2/homing_motion src/seg2/house src/seg2/model_effect src/seg2/object_table src/seg2/player src/seg2/round_clock src/seg2/round_hud src/seg2/route_map src/seg2/scripted_object src/seg2/slide_motion src/seg2/tutorial src/seg2/ui_manager
-80128FDC	D_80128FDC	data	src/seg2/player	ref	src/seg2/player
-80128FE8	D_80128FE8	data	src/seg2/player	ref	src/seg2/player
-80128FF4	D_80128FF4	data	src/seg2/player	ref	src/seg2/player
-80129000	D_80129000	data	src/seg2/player	ref	src/seg2/player
+80128FDC	gPlayerRightPoint	data	src/seg2/player	ref	src/seg2/player
+80128FE8	gPlayerLeftPoint	data	src/seg2/player	ref	src/seg2/player
+80128FF4	gPlayerFrontPoint	data	src/seg2/player	ref	src/seg2/player
+80129000	gPlayerBackPoint	data	src/seg2/player	ref	src/seg2/player
 80129010	sDrivingClampedLen	data	src/seg2/driving_motion	ref	src/seg2/driving_motion
 80129014	D_80129014	data	src/seg2/driving_motion	inside	
 80129018	D_80129018	data	src/seg2/driving_motion	edge	
@@ -3117,10 +3117,10 @@ us_vram	name	section	tu	basis	referenced_by
 801295C0	gEntityGroupHeapId	data	src/seg2/gol_entity_group	ref	src/seg2/gol_entity_group
 801295D0	gParticleSystemHeapId	data	src/seg2/particle_system	ref	src/seg2/particle_system
 801295E0	sSessionRunner	bss	src/seg2/game_state_machine	ref	src/seg2/game_state_machine
-801295F0	gScreenShownTime	bss	src/seg2/ui_manager	ref	src/seg2/ui_manager
+801295F0	gShownFrontEndScreen	bss	src/seg2/ui_manager	ref	src/seg2/ui_manager
 80129600	sAddTimeText	bss	src/seg2/scripted_object	ref	src/seg2/scripted_object
 80129610	sScriptPoint	bss	src/seg2/scripted_object	ref	src/seg2/scripted_object
-80129620	D_80129620	bss	src/seg2/player	ref	src/seg2/player
+80129620	sPoseName	bss	src/seg2/player	ref	src/seg2/player
 80129650	sRayDelta	bss	src/seg2/gol_bounding_volume	ref	src/seg2/gol_bounding_volume
 8012965C	D_8012965C	bss	src/seg2/gol_bounding_volume	inside	
 80129660	sEdge0	bss	src/seg2/gol_bounding_volume	ref	src/seg2/gol_bounding_volume

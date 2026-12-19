@@ -4,7 +4,7 @@
 #include "types/object_record_list.h"
 #include "types/object_desc_db.h"
 #include "types/track_obj.h"
-#include "types/unk_800F1B78_props.h"
+#include "types/object_record_props.h"
 #include "types/path.h"
 #include "types/region.h"
 #include "types/group_def.h"
@@ -85,7 +85,7 @@ void Ldb_ReadValues(GolFileParser* parser, ObjectRecord* rec) {
 }
 
 // Reads the section's camera placement: `{` position, direction, a third vector `}` into
-// LevelDb 0x1C, 0x34, 0x28.
+// the section's cameraPos, cameraDir and cameraUp.
 void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section) {
     Vec3f a;
     Vec3f b;
@@ -93,15 +93,15 @@ void Ldb_ReadPlacement(GolFileParser* parser, LevelDb* section) {
     a.x = parser->readFloat();
     a.y = parser->readFloat();
     a.z = parser->readFloat();
-    *(Vec3f*)&section->unk1C = a;
+    section->cameraPos = a;
     b.x = parser->readFloat();
     b.y = parser->readFloat();
     b.z = parser->readFloat();
-    *(Vec3f*)&section->unk34 = b;
+    section->cameraDir = b;
     b.x = parser->readFloat();
     b.y = parser->readFloat();
     b.z = parser->readFloat();
-    *(Vec3f*)&section->unk28 = b;
+    section->cameraUp = b;
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
@@ -176,7 +176,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {
             if (slot == 13) {
                 parser->expectToken(TOKEN_OPEN_BRACE);
                 parser->nextToken();
-                *(f32*)&block->rowSpacing = parser->readFloat();
+                block->rowSpacing = parser->readFloat();
                 parser->nextToken();
                 block->rowsShown = parser->readInt();
                 parser->expectToken(TOKEN_CLOSE_BRACE);
@@ -194,7 +194,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {
                 u32 n = parser->readInt();
                 block->lineCount = n;
                 for (u8 i = 0; i < n; i++) {
-                    strcpy((char*)&props->entries[i], (char*)nextString(parser));
+                    strcpy(props->lines[i], (char*)nextString(parser));
                 }
                 parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
@@ -212,7 +212,7 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {
                 c.g = parser->readInt();
                 c.b = parser->readInt();
                 c.a = parser->readInt();
-                *(ColorRGBA*)block->color2 = c;
+                block->clearColor = c;
                 parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
@@ -233,21 +233,21 @@ void Ldb_ReadProps(s32 slot, ObjectRecord* rec, GolFileParser* parser) {
                 v.z = parser->readFloat();
                 block->setStartPos(&v);
                 parser->nextToken();
-                block->unk88.x = parser->readFloat();
+                block->mapAngle = parser->readFloat();
                 parser->nextToken();
                 pair.x = parser->readFloat();
                 pair.y = parser->readFloat();
-                *(Vec2f*)&block->unk88.y = pair;
+                block->mapOffset = pair;
                 parser->nextToken();
                 v.x = parser->readFloat();
                 v.y = parser->readFloat();
                 v.z = parser->readFloat();
-                block->unk94 = v;
+                block->miniMapOffset = v;
                 parser->nextToken();
                 v.x = parser->readFloat();
                 v.y = parser->readFloat();
                 v.z = parser->readFloat();
-                *(Vec3f*)&block->unkA4 = v;
+                block->mapScreenEye = v;
                 parser->expectToken(TOKEN_CLOSE_BRACE);
             } else {
                 strcpy(props->names[slot], (char*)nextString(parser));
@@ -649,7 +649,7 @@ s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s3
                     rec->poseTime = parser->readInt();
                     break;
                 case LDB_Scale:
-                    rec->unk40 = parser->readFloat();
+                    rec->scale = parser->readFloat();
                     break;
                 case LDB_Unk40:
                     parser->nextToken();
@@ -764,7 +764,7 @@ void Ldb_ReadCommand(GolFileParser* parser) {
     UiCommandRegistry* reg = gUiCommandRegistry;
     parser->expectToken(TOKEN_OPEN_BRACKET);
     u8 n = parser->readInt();
-    reg->unk8C4 = n;
+    reg->commandCount = n;
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
     for (u8 i = 0; i < n; i++) {

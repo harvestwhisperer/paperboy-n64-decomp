@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80107DC0	_._12Unk_800BAA70	36					1	0		start
-80107DE4	__12Unk_800BAA70	52	0	0	shared _vt.12Unk_800BAA70	-	1	0		no
-80107E18	release__12Unk_800BAA70	28	0	0	shared _vt.12Unk_800BAA70	-	1	0		no
-80107E34	advance__12Unk_800BAA70l	28	0	0	shared _vt.12Unk_800BAA70	-	1	0		no
-80107E50	reset__12Unk_800BAA70		1	1	shared _vt.12Unk_800BAA70	-	1	0		ro-no
+80107DC0	_._13VehicleObject	36					1	0		start
+80107DE4	__13VehicleObject	52	0	0	shared _vt.13VehicleObject	-	1	0		no
+80107E18	release__13VehicleObject	28	0	0	shared _vt.13VehicleObject	-	1	0		no
+80107E34	advance__13VehicleObjectl	28	0	0	shared _vt.13VehicleObject	-	1	0		no
+80107E50	reset__13VehicleObject		1	1	shared _vt.13VehicleObject	-	1	0		ro-no

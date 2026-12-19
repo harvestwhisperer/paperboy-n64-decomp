@@ -11,7 +11,7 @@ struct GolTextureSource_Info {
     /* 0x00 */ s32 width;
     /* 0x04 */ s32 height;
     /* 0x08 */ GolSurfaceFormat format;
-    /* 0x20 */ s32 unk20;
+    /* 0x20 */ s32 param;
     /* 0x24 */ u16 flags;
     /* 0x26 */ ColorRGBA color;
 };

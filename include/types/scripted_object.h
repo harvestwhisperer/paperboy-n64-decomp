@@ -17,8 +17,8 @@ struct CompiledScript;
 // A round object driven by a script (scripted_object): the script (`script`) maps message keys to
 // command lists run by interpret, per state (`state`); it can follow a target, keeps
 // variables (`vars`), timers, groups of objects it reacts to and its actions (one per state).
-// Subclasses: billboard_object, tu_C2E50, pulsing_object, tu_CA5E0, tu_CA700, tu_CA7B0, collectable, tu_D01A0,
-// newspaper, tu_D03F0, collide_object.
+// Subclasses: billboard_object, tu_C2E50, pulsing_object, house_object, bright_object, tu_CA7B0, collectable, vehicle_object,
+// newspaper, character_object, collide_object.
 class ScriptedObject : public GameObject {
   public:
     /* 0x0D4 */ u8 state;

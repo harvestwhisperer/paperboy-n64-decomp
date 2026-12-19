@@ -65,7 +65,7 @@ void MusSoundVoice::start(s32 loop) {
         DEBUG_ASSERT(effect >= 0);
         this->handle = MusStartEffect2(effect, this->volume, this->pan, 0, this->priority);
         MusHandleSetFreqOffset(this->handle, this->freqOffset);
-        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->unkC));
+        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->soundVolume));
         MusHandleSetPan(this->handle, this->pan);
         flags = this->flags & ~8;
         this->flags = flags | 2;
@@ -95,12 +95,12 @@ void MusSoundVoice::setVolume(f32 volume) {
         this->volume = 0x100;
     }
     if (this->flags & 2) {
-        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->unkC));
+        MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->soundVolume));
     }
 }
 
 void MusSoundVoice::setPan(f32 pan) {
-    if (this->bank->owner->unk0 & 4) {
+    if (this->bank->owner->flags & 4) {
         pan = 0.0f;
     }
     this->pan = (s32)(pan * 128.0f) + 0x80;

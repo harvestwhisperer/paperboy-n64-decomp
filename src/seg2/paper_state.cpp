@@ -37,10 +37,10 @@ static inline TrackObjManager* trackObjs() {
 PaperState::PaperState() {
     ui = NULL;
     ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
+    commands = NULL;
+    text = NULL;
     names = NULL;
-    unk24 = NULL;
+    sceneDb = NULL;
     prepareSeg3();
 }
 
@@ -64,26 +64,26 @@ void PaperState::enter() {
     ui = new UiManager;
     ui->setup();
     ui->saveCamera();
-    GameSubContext* sub = &gGameContextPtr->unk54;
+    GameSubContext* sub = &gGameContextPtr->subContext;
     getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
-    strcpy(gGameSubContext->unk17C, name);
-    unk18 = new UiCommandRegistry;
-    unk18->clearFlag();
+    strcpy(gGameSubContext->levelName, name);
+    commands = new UiCommandRegistry;
+    commands->clearCommandCount();
     ldb = new UiLevelDb;
     ldb->load("UI", "PAPER.LDB");
     char dbName[8];
     Name8_Copy(dbName, "PAPER");
-    Name8_ToBaseName(ldb->unk6C, dbName);
+    Name8_ToBaseName(ldb->dbName, dbName);
     ui->usePaperActions();
     ui->startObjects();
-    unk1C = new TextRenderer;
-    TextRenderer_Init(unk1C, 1, 5);
-    unk24 = new WorldLevelDb;
+    text = new TextRenderer;
+    text->init(1, 5);
+    sceneDb = new WorldLevelDb;
     strcpy(path, "LEVELS\\");
-    strcat(path, gHeadlineDb->unkC4);
+    strcat(path, gHeadlineDb->pageName);
     strcat(path, ".LDB");
-    unk24->load(path, "STBASIC");
+    sceneDb->load(path, "STBASIC");
     gEffectMaster->loadResources();
     gRoundClock->setPaused(1);
     gUiManager->showScreen("SPNP");
@@ -93,14 +93,14 @@ void PaperState::enter() {
 void PaperState::exit() {
     ldb->clear();
     delete ldb;
-    delete unk18;
+    delete commands;
     ui->destroyElements();
     delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
+    text->release();
+    delete text;
     delete names;
-    unk24->clear();
-    delete unk24;
+    sceneDb->clear();
+    delete sceneDb;
     GameState::exit();
 }
 

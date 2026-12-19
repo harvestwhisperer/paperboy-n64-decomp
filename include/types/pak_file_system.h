@@ -7,12 +7,12 @@
 class PakManager;
 
 struct PakFileSystem : public SaveFileSystem {
-    /* 0xC  */ PakManager* unkC;
+    /* 0xC  */ PakManager* manager;
     /* 0x10 */ s32 port;
     /* 0x14 */ OSPfs pfs;
 
     s32 hasManager() {
-        return this->unkC != NULL;
+        return this->manager != NULL;
     }
 
     OSPfs* getPfs() {
@@ -20,7 +20,7 @@ struct PakFileSystem : public SaveFileSystem {
     }
 
     PakManager* getManager() {
-        return this->unkC;
+        return this->manager;
     }
 
     // Defined inline in pak_file_system.cpp: other TUs call them out of line.

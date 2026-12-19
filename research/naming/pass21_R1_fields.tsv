@@ -1,0 +1,115 @@
+# Pass 21 R1 field renames (render, surface, camera, scene, app). tools/field_rename.py
+# class	old	new	why
+GolApp	unk0	flags	getFlags; bits 1 open, 2 display open, 0x78 the mode bits openDisplay keeps (0x10 z-buffer, 0x40 antialias: N64App::getVideoFlags)
+GolApp	unk68	archiveCount	getArchiveCount; openRomArchive sets 1, closeArchives' loop bound
+GolApp	unk6C	platform	getPlatform; createDrawState points it at N64App::inner
+GolApp	unk70	drawState	getDrawState; createDrawState takes it from the platform
+GolApp	unk74	renderSurface	getRenderSurface; openDisplay: device->getSurface() (type: notes)
+GolApp	unk78	renderDevice	getRenderDevice; openDisplay: the draw state's current device (type: notes)
+GolApp	unk7C	displayWidth	openDisplay's first argument, passed on to GolDrawState::resetMode as the width
+GolApp	unk80	displayHeight	openDisplay's second argument, resetMode's height
+GolApp	unk84	displayDepth	openDisplay's third argument, resetMode's bit depth
+GolApp	unk8C	timeStamp	getTimeStamp; updateFrame: osGetTime() / 1000000 (about 21 ms units)
+GolApp	unk90	frameTicks	getFrameTicks; updateFrame: count delta / 46875, so milliseconds
+GolApp	unk94	maxFrameTicks	get/setMaxFrameTicks; updateFrame caps the frame ticks with it (100 ms)
+N64App	unk11AA8	lastFrameTime	updateFrame: osGetTime() of the last frame, subtracted from the new one
+N64App	inner	n64Platform	an N64Platform; createDrawState stores its address in GolApp's platform pointer (not `platform`: the base has it)
+N64App	subD0E8	controllers	the N64ControllerSystem getControllerSystem returns
+GolSurfaceFormat	unk10	maskIntensity	GolSurface_GetIntensityMask/Bits/Shift; N64RenderContext::initFormats sets it only for I and IA formats
+GolRect	unk0	left	drawImage: x; blitRaw: width = unk8 - unk0
+GolRect	unk4	top	drawImage: y; blitRaw: source row to start at
+GolRect	unk8	right	drawImage: x + w (exclusive)
+GolRect	unkC	bottom	drawImage: y + h (exclusive)
+GolSurface	unk18	pixels	lock returns it; N64Texture::create allocates pitch * height bytes there
+GolSurface	unk1C	backPixels	lockBack returns it; never set (type: notes)
+GolSurface	unk20	pitch	lock returns it as the pitch; N64Texture::create: bytes per row
+GolSurface	unk22	surfaceFlags	bits 1 allocated, 2 locked, 8 locked to read, 0x10 locked to write (IsAllocated, IsLocked, lock); not `flags`: GolTexture has it
+GolSurface	unk24	backFlags	the same bits for lockBack/unlockBack (GolSurface_IsBackLocked)
+GolSurface	unk26	width	GolSurface_GetWidth
+GolSurface	unk28	height	GolSurface_GetHeight
+GolDisplaySurface	unk30	drawState	getDrawState; allocate stores its owner
+GolAttachedSurface	unk30	attachedTo	N64ZBuffer::allocate stores the surface it is sized to (the frame buffer), free clears it (type: notes)
+N64FrameBuffer	unk38	backBuffer	swapBuffers exchanges it with the pixels on show; lock hands it out to draw into
+GolTextureSource_Info	unk20	param	GolTextureSet::loadImages copies it to GolTexture::param
+GolDrawState	unk0	width	getWidth
+GolDrawState	unk4	height	getHeight
+GolDrawState	unk8	depth	getDepth (bits per pixel)
+GolDrawState	unkC	flags	isOpen .. isDivotOn test its bits; setMode's last argument
+GolDrawState	unk10	surface	getSurface
+GolCommonDrawState	unk18	devices	addDevice/removeDevice: head of the list linked by GolRenderDevice::next
+GolCommonDrawState	unk1C	currentDevice	getCurrentDevice; N64DrawState points it at its render context
+N64DrawState	inner1	frameBuffer	the N64FrameBuffer the constructor makes the surface
+N64DrawState	inner2	renderContext	the N64RenderContext the constructor makes the current device
+N64DrawState	unkD038	schedulerCreated	applyVideoMode: osCreateScheduler the first time, osViSetMode after that
+N64DrawState	unkD03C	unblankOnSwap	isUnblankOnSwap/clearUnblankOnSwap; N64FrameBuffer::allocate un-blacks the VI if set
+GolRenderDevice	unk4	alphaOverrideMode	getAlphaOverrideMode; setAlphaOverride's second argument
+GolRenderDevice	unk6	alphaOverride	getAlphaOverride; setAlphaOverride's first argument
+GolRenderDevice	unk8	camera	getCamera, setCamera
+GolRenderDevice	unkC	lastFormat	findFormat: index in the format list of the last request's result, reused if the bit widths are the same
+GolRenderDevice	unk10	lastRedBits	findFormat: the last request's red width
+GolRenderDevice	unk14	lastGreenBits	findFormat: the last request's green width
+GolRenderDevice	unk18	lastBlueBits	findFormat: the last request's blue width
+GolRenderDevice	unk1C	lastAlphaBits	findFormat: the last request's alpha width
+GolRenderDevice	unk20	lastIntensityBits	findFormat: the last request's intensity width
+GolRenderDevice	unk24	lastPaletteBits	findFormat: the last request's palette width
+GolRenderDevice	unk2C	formatCount	findFormat's loop bound; N64RenderContext::initFormats sets 9
+GolRenderDevice	unk30	formats	the supported pixel formats (N64RenderContext::initFormats)
+GolRenderDevice	unk48	frustum	getFrustum; copied from the camera's frustum by emitCamera
+GolRenderDevice	unk118	lightCount	getLightCount; addLight, at most 3
+GolRenderDevice	unk11C	ambientLight	getAmbientLight, setAmbientLight
+GolRenderDevice	unk120	lights	getLight(i), addLight (N64RenderContext::emitLights has a local `lights`; it does not read this field)
+SortedTreeNode	unk1A	clip	BspTree_Leaf::clip, the same struct; drawSortedModel turns clipping off when 0
+DrawCallback_Batch	unk14	start	transformVertices: first source vertex; runCallbackDraw: first triangle of the command
+DrawCallback_Batch	unk18	count	transformVertices: vertices; runCallbackDraw: triangles
+N64RenderContext	unk130	stateFlags	get/setStateFlags: the material flags last emitted (emitMaterial)
+N64RenderContext	unk134	fogAlpha	emitMaterial: the alpha last given to gDPSetFogColor, -1 none
+N64RenderContext	unk138	fogAlphaOverride	setAlphaOverride's alpha, sent as the fog alpha while the override is on (base has alphaOverride)
+N64RenderContext	unk13C	alphaFunc	caches run alphaFunc, alphaRef, srcBlend, dstBlend, in GolMaterial's order 0x1C..0x1F; only reset and the uncalled accessors touch it
+N64RenderContext	unk140	alphaRef	getAlphaRef; emitMaterial: material->alphaRef
+N64RenderContext	unk144	srcBlend	emitMaterial: material->srcBlend
+N64RenderContext	unk148	dstBlend	emitMaterial: material->dstBlend
+N64RenderContext	unk14C	currentTexture	getCurrentTexture: the texture loaded last
+N64RenderContext	unk150	alphaOverrideOn	setAlphaOverride sets it, clearAlphaOverride clears it
+N64RenderContext	unk154	frameFlags	1 frame open (beginSceneOnTarget), 8 waitIdle asked for during the frame (endScene does it)
+N64RenderContext	unk200	clearColor	setClearColor; beginScene passes it to setupFrame's clearColor
+N64RenderContext	unk348	triangleVerts	drawScreenTriangle loads 3 vertices from it, then overwrites their screen values (type: notes)
+N64RenderContext	unk3A0	projMtxs	allocProjMtx: the ring of projection matrices
+N64RenderContext	unkBA0	viewports	allocViewport: the ring of RSP viewports
+N64RenderContext	unkCA0	projMtxIndex	allocProjMtx: the last one given out
+N64RenderContext	unkCA4	viewportIndex	allocViewport: the last one given out
+N64RenderContext	unkCA8	callback	drawModelTransformed: the DrawCallback of the current draw
+N64RenderContext	unkCAC	vertexBatch	what onVertices gets (transformVertices)
+N64RenderContext	unkCC8	drawBatch	what onDraw gets (runCallbackDraw)
+N64RenderContext	unkCE4	callbackVerts	transformVertices writes the transformed vertices here; both batches' verts
+N64RenderContext	unk10E4	skeleton	the drawn entity's skeleton (drawModelTransformed, drawModelScrolled)
+N64RenderContext	unk10E8	callbackVertexArray	drawModelTransformed: the model's vertex array transformVertices reads
+N64RenderContext	unk10EC	callbackMtx	the matrix transformVertices applies: the model's, or setBoneMatrix's bone
+N64RenderContext	unk10F0	callbackOn	drawModelWithCallback sets it: call the DrawCallback
+N64RenderContext	unk10F4	modelScale	drawModelTransformed: entity scale * model scale, for lit models
+N64RenderContext	unk10F8	lightingOn	enableLighting/disableLighting (G_LIGHTING); emitMaterial then emits the lights
+N64RenderContext	unk10FC	numLightsSent	emitLights: gSPNumLights only when 0; addLight and the lighting switches clear it
+N64RenderContext	unk1100	lightDirs	addLight: the lights' RSP directions, copied into each emitted Lights3 (only l[i].l.dir is used)
+N64RenderContext	unk1138	lightsIndex	emitLights: next entry of the Lights3 ring
+N64RenderContext	unk1140	lightsPool	emitLights: ring of 128 Lights3, one per lit material
+N64RenderContext	unk2D40	ambientColor	setAmbientLight copies the colour; emitLights scales the material's ambient by it
+N64RenderContext	unk2D44	lightColors	addLight copies the colours; emitLights scales the material's diffuse by them
+GolBillboard	unk3C	axis	N64Billboard::buildMatrix: the fixed up axis the quad turns about (flag 2); World_Billboard::axis fills it
+GolBillboard	unk48	imageWidth	getWidth (world units); not `width`: setImage's parameter would shadow it (implicit this)
+GolBillboard	unk4C	imageHeight	getHeight; not `height`, for the same reason
+GolBillboard	unk50	maxDistSq	testFrustum/testRange: hidden when the squared distance is larger; N64Scene::loadResources passes radius * radius
+GolBillboard	unk54	flags	hasImage 1, hasFacing 2 (own axis), isAnimated 4
+GolBillboard	unk56	frameIndex	setAnimatedImage: index of the current material in `frames`
+GolBspModelEntity	unk84	trees	getTree; setModelTree's BspTree per model slot (type: notes)
+N64Scene	unk104	skeletons	getSkeleton; loaded from .sdf
+N64Scene	unk108	bspTrees	getBspTree; loaded from .bdf
+N64Scene	unk110	mafs	getMaf; the MaterialAnims loaded from .maf (beside World::mafCount, mafNames)
+# gol_camera_base.h is in no worker's list; its field_NN come with camera/*
+GolCameraBase	field_14	nearHalfWidth	getNearHalfWidth; buildFrustum
+GolCameraBase	field_18	nearHalfHeight	getNearHalfHeight; buildFrustum
+GolCameraBase	field_1C	farHalfWidth	getFarHalfWidth; buildFrustum (buildWindowFrustum stores the full width)
+GolCameraBase	field_20	farHalfHeight	getFarHalfHeight; buildFrustum (buildWindowFrustum stores the full height)
+GolCameraBase	field_28	targetNode	getTargetNode; snapToTarget: node index in the target's skeleton
+# the corner names are swapped: buildFrustum writes the farClip corners at 0x0C and the nearClip ones at 0x3C
+FrustumNearData	header	eye	buildFrustum writes node->getPosition there; every reader casts it to Vec3f* eye (type: notes)
+FrustumNearData	nearCorners	farCorners	buildFrustum/buildWindowFrustum: out + 3..14 are made with dir[2] = farClip
+FrustumData	farCorners	nearCorners	buildFrustum/buildWindowFrustum: out + 15..26 are made with dir[2] = nearClip

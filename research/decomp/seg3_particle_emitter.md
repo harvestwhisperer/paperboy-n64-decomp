@@ -40,7 +40,7 @@ TU boundary: 80134D30/80134D5C (the slot's constructor and destructor) end this 
 the slot class is used only by particle_effect_set, but nothing marks a cut before them.
 
 ## Reported to the coordinator
-- `ParticleSystem::init__14ParticleSystemP12Unk_80123340llUl(Unk_80123340* factory, s32 arg2, ...)`: the caller passes the
+- `ParticleSystem::init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl(Unk_80123340* factory, s32 arg2, ...)`: the caller passes the
   platform (`N64Platform*`, as cinema_scene and effect_database do) and a `GolRenderDevice*` for arg2
-  (its body casts it so); `setShapeAndColors__14ParticleSystemlllfffffP5Vec3f(s32 c4, ...)`: c4 is a frame pointer
+  (its body casts it so); `setShapeAndColors__14ParticleSystemP17MaterialAnimTrackP11MaterialKeylfffffP5Vec3f(s32 c4, ...)`: c4 is a frame pointer
   (`EmitterDesc_Frame*`).

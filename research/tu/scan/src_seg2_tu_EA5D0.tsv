@@ -1,7 +1,7 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801221F0	isTranslucent__14GolWorldEntity	8					0	0		start
 801221F8	restoreColors__14GolWorldEntity	8	0	0	-	-	0	0		no
-80122200	adjustColors__14GolWorldEntityPv	8	1	1	-	-	0	0		open
+80122200	adjustColors__14GolWorldEntityP17VertexColorAdjust	8	1	1	-	-	0	0		open
 80122208	setRotation__14GolWorldEntityP5Mat3f	8	0	0	-	-	0	0		no
 80122210	getRotation__14GolWorldEntityP5Mat3f	48	1	1	-	-	1	0		open
 80122240	getAxes__14GolWorldEntityP5Vec3fT1	36	1	1	order	-	1	0		ro-no

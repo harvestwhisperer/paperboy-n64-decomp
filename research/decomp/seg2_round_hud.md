@@ -31,16 +31,16 @@
 | `drawPowerUp__8RoundHudP15ObjectNameTable` | power-up icon "PU3".."PU9" with "PUF", the "IHLT" pulse | matching |
 | `drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager` | the level's hazard icon ("LIAL".."MBOX") | matching |
 | `setBar__8RoundHudUlUlPCc` | fill a bar texture's palette (green/yellow/red) | matching |
-| `flashHighlight__8RoundHud` | `unk0 = 15` | matching |
+| `flashCount__8RoundHud` | `unk0 = 15` | matching |
 | `resetBar__8RoundHudPCc` | a `RoundHud` method (asm label): the bar element's material set `getMaterial(0)` | matching |
 | `drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager` | "READY/SET/GO" | matching |
 | `func_800DC160`, `func_800DC1EC`, `release__8RoundHud` | empty | matching |
 | `formatTally__8RoundHudUcPc` | tally marks ('+' ones, '*' tens) | matching |
-| `drawMiniMap__8RoundHud` | route_map's `drawMiniMap` while `RouteMap` 0x64 is set | matching |
+| `drawMiniMap__8RoundHud` | route_map's `drawMiniMap__8RouteMap` while `RouteMap` 0x64 is set | matching |
 | `drawMapScreen__8RoundHud`, `initHouseCount__8RoundHud` | | matching |
 | `drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager` | score note's two lines | matching |
 | `drawCameraMode__8RoundHud` | "CAMERA CONTROL MODE" | matching |
-| `offsetPowerUpIcon__8RoundHud`, `offsetScoreText__8RoundHud`, `pulseIbos__8RoundHud`, `pulseIhlt__8RoundHud` | text offsets/pulses | matching |
-| `offsetSubText__8RoundHud` | "SUB" offset by level kind | matching |
+| `offsetPowerUpIcon__8RoundHud`, `offsetTimeText__8RoundHud`, `pulseIbos__8RoundHud`, `pulseIhlt__8RoundHud` | text offsets/pulses | matching |
+| `offsetPointsText__8RoundHud` | "SUB" offset by level kind | matching |
 | `findElements__8RoundHud` | find the HUD's elements | matching |
 | `_._8RoundHud`, `__8RoundHud` | HUD destructor, constructor | matching (rename pending `_._8RoundHud`) |

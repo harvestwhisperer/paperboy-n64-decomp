@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80113A40	TextRenderer_Init	1440					13	1		start
-80113FE0	TextRenderer_Release	520	1	1	shared D_800BC20C	ok	3	0		ro-no
+80113A40	init__12TextRendererll	1440					13	1		start
+80113FE0	release__12TextRenderer	520	1	1	shared D_800BC20C	ok	3	0		ro-no
 801141E8	getGlyphIndex__12TextRendererSc	184	0	0	align	ok	0	3		no
 801142A0	drawShadowed__12TextRendererPCcPvfff	620	1	1	align	shared gMainFontGlyphs	3	0		ro-no
 8011450C	drawChar__12TextRendererUcPvsfffff	1000	0	0	ok	shared gMainFontGlyphs	2	0		no

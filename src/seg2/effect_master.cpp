@@ -19,7 +19,7 @@ EffectMaster* gEffectMaster = NULL;
 
 static inline EffectRecord* useRecord(const char* name) {
     EffectRecord* r = gEffectDatabase->findByName(name);
-    r->unk4 = 1;
+    r->used = 1;
     return r;
 }
 
@@ -29,7 +29,7 @@ Effect* EffectMaster::create(const char* name, GameObject* owner) {
     Effect* effect = NULL;
 
     record = useRecord(name);
-    type = record->unk1C;
+    type = record->type;
     switch (type & 0xFFFF0000) {
         case 0x10000:
             effect = new EffectType1;

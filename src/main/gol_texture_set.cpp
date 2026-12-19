@@ -119,7 +119,7 @@ void GolTextureSet::loadImages() {
     if (this->source != NULL) {
         for (; i < this->count; i++) {
             GolTexture* tex = this->getTexture(i);
-            if (tex->unk22 & 1) {
+            if (tex->surfaceFlags & 1) {
                 continue;
             }
             this->source->getInfo(i, &info);
@@ -131,7 +131,7 @@ void GolTextureSet::loadImages() {
                 flags |= 0x80;
             }
             tex->flags = flags;
-            s32 unk34 = info.unk20;
+            s32 unk34 = info.param;
             tex->param = unk34;
             tex->colorKey = info.color;
             tex->colorKey.a = 0;
@@ -143,7 +143,7 @@ void GolTextureSet::loadImages() {
     } else {
         for (; i < this->count; i++) {
             GolTexture* tex = this->getTexture(i);
-            if (tex->unk22 & 1) {
+            if (tex->surfaceFlags & 1) {
                 continue;
             }
             texName = tex->imageName;

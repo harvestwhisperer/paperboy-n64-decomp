@@ -1,15 +1,15 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80023E30	isTranslucent__14GolModelEntity	120					0	0		start
-80023EA8	setPitchSpeed__14GolModelEntityf	44	0	0	-	-	1	0		no
-80023ED4	setYawSpeed__14GolModelEntityf	44	0	0	order	-	1	0		no
-80023F00	getPitchSpeed__14GolModelEntity	28	1	1	order	-	1	0		ro-no
-80023F1C	getYawSpeed__14GolModelEntity	28	0	0	order	-	1	0		no
-80023F38	setPitch__14GolModelEntityf	44	0	0	order	-	1	0		no
-80023F64	setYaw__14GolModelEntityf	44	0	0	order	-	1	0		no
-80023F90	getPitch__14GolModelEntity	32	1	1	order	-	1	0		ro-no
-80023FB0	getYaw__14GolModelEntity	32	1	1	order	-	1	0		ro-no
+80023EA8	setScrollSpeedT__14GolModelEntityf	44	0	0	-	-	1	0		no
+80023ED4	setScrollSpeedS__14GolModelEntityf	44	0	0	order	-	1	0		no
+80023F00	getScrollSpeedT__14GolModelEntity	28	1	1	order	-	1	0		ro-no
+80023F1C	getScrollSpeedS__14GolModelEntity	28	0	0	order	-	1	0		no
+80023F38	setScrollT__14GolModelEntityf	44	0	0	order	-	1	0		no
+80023F64	setScrollS__14GolModelEntityf	44	0	0	order	-	1	0		no
+80023F90	getScrollT__14GolModelEntity	32	1	1	order	-	1	0		ro-no
+80023FB0	getScrollS__14GolModelEntity	32	1	1	order	-	1	0		ro-no
 80023FD0	restoreColors__14GolModelEntity	88	1	1	order	-	0	0		ro-no
-80024028	adjustColors__14GolModelEntityPv	104	0	0	order	-	0	0		no
+80024028	adjustColors__14GolModelEntityP17VertexColorAdjust	104	0	0	order	-	0	0		no
 80024090	draw__14GolModelEntityP15GolRenderDevice	188	1	1	order	-	0	0		ro-no
 8002414C	getLodBounds__14GolModelEntitylP5Vec3fPf	136	0	0	order	-	0	0		no
 800241D4	update__14GolModelEntityl	256	0	0	order	-	1	0		no
@@ -27,14 +27,14 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800247DC	getMatrix34Scaled__14GolModelEntityPf	224	0	0	align	-	0	0		no
 800248BC	func_800248BC	16	0	0	align	-	0	0		no
 800248CC	func_800248CC	12	0	0	align	-	0	0		no
-800248D8	clearRotated__14GolModelEntity	20	0	0	align	-	0	0		no
-800248EC	setRotated__14GolModelEntity	16	0	0	align	-	0	0		no
-800248FC	isRotated__14GolModelEntity	12	0	0	align	-	0	0		no
+800248D8	clearEnvMapped__14GolModelEntity	20	0	0	align	-	0	0		no
+800248EC	setEnvMapped__14GolModelEntity	16	0	0	align	-	0	0		no
+800248FC	isEnvMapped__14GolModelEntity	12	0	0	align	-	0	0		no
 80024908	func_80024908	20	0	0	align	-	0	0		no
 8002491C	func_8002491C	16	0	0	align	-	0	0		no
 8002492C	func_8002492C	12	0	0	align	-	0	0		no
-80024938	isSpinning__14GolModelEntity	36	0	0	align	-	0	0		no
-8002495C	hasSpin__14GolModelEntity	36	0	0	align	-	0	0		no
+80024938	isScrolling__14GolModelEntity	36	0	0	align	-	0	0		no
+8002495C	hasScrollSpeed__14GolModelEntity	36	0	0	align	-	0	0		no
 80024980	getLodForDistance__14GolModelEntityf	52	1	1	align	-	0	0		ro-no
 800249B4	setScale__14GolModelEntityf	20	0	0	align	-	1	0		no
 800249C8	getModelScale__14GolModelEntityl	32	0	0	-	-	0	0		no

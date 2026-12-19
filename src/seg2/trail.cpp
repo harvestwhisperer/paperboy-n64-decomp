@@ -9,7 +9,7 @@
 // Writes the command that loads `count` vertices from `first`.
 #define LOAD_VERTICES(first, count) \
     do { \
-        model->writeTriangleCmd(command++, 0, first, count); \
+        model->writeLoadVerticesCmd(command++, 0, first, count); \
     } while (0)
 
 static inline void Entity_setScale(GolModelEntity* e, f32 scale) {
@@ -26,19 +26,19 @@ Trail::~Trail() {
 }
 
 void Trail::clear() {
-    unkA8 = 0x20;
+    batchLimit = 0x20;
     platform = NULL;
     model = NULL;
     vertices = NULL;
     indices = NULL;
     indexCount = 0;
     vertexCount = 0;
-    unk9C = 0;
-    unkA0 = 0;
+    curRow = 0;
+    prevRow = 0;
     written = 0;
-    unkAC = 0;
-    unkB0 = 0;
-    unkB4 = 0;
+    batchVert = 0;
+    batchTri = 0;
+    trisWritten = 0;
     command = 0;
     sections = 0;
     width = 0;
@@ -85,8 +85,8 @@ void Trail::build(TrailParams* params) {
     stepSize = 1.0f / (s32)steps;
     f32 s = params->scale;
     scale = s;
-    curveLift = params->unk4C * s;
-    curveBulge = params->unk50 * s;
+    curveLift = params->curveLift * s;
+    curveBulge = params->curveBulge * s;
     for (i = 0; i < width; i++) {
         offsets[i][0] = params->offsets[i][0];
         offsets[i][1] = params->offsets[i][1];
@@ -124,15 +124,15 @@ void Trail::start(Vec3f* pos, Vec3f* dir) {
 
     model->getVertexArray(&vertices);
     model->getIndexArray(&idx);
-    indices = idx->unk8;
-    unk9C = -width;
+    indices = idx->triangles;
+    curRow = -width;
     command = 0;
-    unkA0 = 0;
-    unkB4 = 0;
+    prevRow = 0;
+    trisWritten = 0;
     written = 0;
-    unkAC = 0;
-    unkB0 = 0;
-    unkA8 = 0x20;
+    batchVert = 0;
+    batchTri = 0;
+    batchLimit = 0x20;
     flags &= ~1;
     model->writeMaterialCmd(command++, 0);
     origin.x = pos->x;
@@ -162,7 +162,7 @@ void Trail::addLine(Vec3f* p) {
 
 // Ends the trail: closes the batch with an end command and resets the model's arrays.
 void Trail::end() {
-    if (unkB4 != 0) {
+    if (trisWritten != 0) {
         writeBatch();
         model->writeEndCmd(command);
         flags |= 1;
@@ -177,20 +177,20 @@ void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {
     Vec3f v;
     u32 i;
 
-    if (unkA8 < unk9C + width + width) {
+    if (batchLimit < curRow + width + width) {
         writeBatch();
-        if (unkA8 < 0x20) {
-            unkA0 = 0;
-            unkA8 = 0x20;
-            unk9C = width;
+        if (batchLimit < 0x20) {
+            prevRow = 0;
+            batchLimit = 0x20;
+            curRow = width;
         } else {
-            unkA0 = unk9C;
-            unkA8 = unk9C;
-            unk9C = 0;
+            prevRow = curRow;
+            batchLimit = curRow;
+            curRow = 0;
         }
     } else {
-        unkA0 = unk9C;
-        unk9C += width;
+        prevRow = curRow;
+        curRow += width;
     }
     if (flags & 2) {
         for (i = 0; i < width; i++) {
@@ -220,20 +220,20 @@ void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {
 // Closes the batch: a vertex-load command for the vertices written since the last one, then a
 // strip command for the indices.
 void Trail::writeBatch() {
-    s32 n = unkB4 - unkB0;
+    s32 n = trisWritten - batchTri;
 
     if (n != 0) {
         u32 end = written;
-        u32 first = unkAC;
+        u32 first = batchVert;
         u32 count = end - first;
-        if (unkA8 >= 0x20 && first >= width) {
+        if (batchLimit >= 0x20 && first >= width) {
             LOAD_VERTICES(first - width, count + width);
         } else {
             LOAD_VERTICES(first, count);
         }
-        model->writeStripCmd(command++, unkB0, n);
-        unkAC = written;
-        unkB0 = unkB4;
+        model->writeFacesCmd(command++, batchTri, n);
+        batchVert = written;
+        batchTri = trisWritten;
     }
 }
 
@@ -242,12 +242,12 @@ void Trail::writeIndices() {
     u32 i;
     u32 a;
     u32 b;
-    GdbModelIndexArray::Indices* t = &indices[unkB4];
-    unkB4 += width * 2;
+    GdbModelIndexArray::Indices* t = &indices[trisWritten];
+    trisWritten += width * 2;
 
     for (i = 0; i < width - 1; i++) {
-        a = unkA0 + i;
-        b = unk9C + i;
+        a = prevRow + i;
+        b = curRow + i;
         t->c = a;
         t->b = b + 1;
         t->a = b;
@@ -257,15 +257,15 @@ void Trail::writeIndices() {
         t->a = b + 1;
         t++;
     }
-    a = unkA0 + i;
-    b = unk9C + i;
+    a = prevRow + i;
+    b = curRow + i;
     t->c = a;
-    t->b = unk9C;
+    t->b = curRow;
     t->a = b;
     t++;
     t->c = a;
-    t->b = unkA0;
-    t->a = unk9C;
+    t->b = prevRow;
+    t->a = curRow;
 }
 
 // Adds a curved segment to `p`: from the last point through a control point to its side

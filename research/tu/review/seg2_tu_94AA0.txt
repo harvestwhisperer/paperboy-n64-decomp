@@ -16,12 +16,12 @@ no | beginRoundSummary__10LevelTable | 800CD188 | 0xF0 | - | - | level_state:1 |
 no | endRoundSummary__10LevelTable | 800CD278 | 0x120 | - | - | level_state:1 | - | game_sub_context route | 0 | -; shared 3 | - | -
 no | LevelTable_InitFarClips | 800CD398 | 0x8C | - | - | - | - | - | 1 | gLevelFarClip; shared 1 | ctor | -
 no | isTargetReached__10LevelTableUc | 800CD424 | 0x88 | - | - | ui_manager:1 | - | level_slot_flags | 0 | -; shared 2 | - | -
-no | isScoredLevel__10LevelTable | 800CD4AC | 0xC0 | - | - | player:1 | - | game_sub_context | 0 | -; shared 3 | - | -
+no | showsTargetArrow__10LevelTable | 800CD4AC | 0xC0 | - | - | player:1 | - | game_sub_context | 0 | -; shared 3 | - | -
 no | getHudType__10LevelTableUc | 800CD56C | 0x20 | - | - | ui_level_db:1 ui_manager:1 | - | - | 0 | gLevelHudTypes | - | -
 no | storeGoalMet__10LevelTable | 800CD58C | 0x4C | - | - | level_state:1 | isGoalMet__10LevelTable | - | 0 | -; shared 2 | - | -
-no | countAcceptedIds__10LevelTable | 800CD5D8 | 0x80 | - | - | - | - | game_sub_context | 0 | -; shared 1 | - | -
-no | findId__10LevelTablel | 800CD658 | 0x38 | - | - | collision_grid:1 game_object:2 | - | - | 0 | - | - | -
-ro-no ro:ok da:shared gLevelFarClip | addId__10LevelTablel | 800CD690 | 0x20 | - | - | game_object:1 | - | - | 0 | - | - | -
+no | countFoundCoins__10LevelTable | 800CD5D8 | 0x80 | - | - | - | - | game_sub_context | 0 | -; shared 1 | - | -
+no | findCoinObject__10LevelTableP10GameObject | 800CD658 | 0x38 | - | - | collision_grid:1 game_object:2 | - | - | 0 | - | - | -
+ro-no ro:ok da:shared gLevelFarClip | addCoinObject__10LevelTableP10GameObject | 800CD690 | 0x20 | - | - | game_object:1 | - | - | 0 | - | - | -
 ro-no ro:ok da:shared gLevelFarClip | sumBestScores__10LevelTable | 800CD6B0 | 0x38 | - | - | - | - | - | 0 | -; shared 1 | - | 1: level_table
 no | getTotalBestScore__10LevelTable | 800CD6E8 | 0x38 | - | - | ui_commands:1 level_sign:1 | - | - | 0 | -; shared 1 | - | 1: level_table
 ro-no ro:ok da:shared gLevelFarClip | LevelTable_CompareScores | 800CD720 | 0x2C | - | enterHighScore__10LevelTableUl | - | - | - | 0 | - | - | -
@@ -39,26 +39,26 @@ ro-no ro:shared _vt.10LevelTable da:- | addLevel__10LevelTable | 800CDA70 | 0xB0
 ro-no ro:shared _vt.10LevelTable da:- | _._10LevelTable | 800CDB20 | 0x2C | - | - | game_session:1 | - | level_db | 1 | -; shared 1 | - | -
 no | __10LevelTable | 800CDB4C | 0x7C | - | - | game_session:1 | - | level_db | 1 | -; shared 1 | - | -
 no | getCount__10LevelTable | 800CDBC8 | 0xC | - | - | - | - | - | 0 | - | - | 5: world gol_img_file n64_model input_device ui_manager
-no | func_800CDBD4 | 800CDBD4 | 0x1C | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10LevelTable da:- | func_800CDBF0 | 800CDBF0 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_800CDC0C | 800CDC0C | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_800CDC28 | 800CDC28 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | addDeliveryScore__10LevelTablel | 800CDBD4 | 0x1C | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10LevelTable da:- | addStuntScore__10LevelTablel | 800CDBF0 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | addBossScore__10LevelTablel | 800CDC0C | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | addObstacleScore__10LevelTablel | 800CDC28 | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | func_800CDC44 | 800CDC44 | 0x1C | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.10LevelTable da:- | func_800CDC60 | 800CDC60 | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_800CDC7C | 800CDC7C | 0x1C | - | - | - | - | - | 0 | - | - | -
-no | func_800CDC98 | 800CDC98 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | addHuntScore__10LevelTablel | 800CDC7C | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | addObjectScore__10LevelTablel | 800CDC98 | 0x1C | - | - | - | - | - | 0 | - | - | -
 no | getTotalScore__10LevelTable | 800CDCB4 | 0x2C | - | - | - | getExtraScore__10LevelTable | - | 0 | - | - | -
-ro-no ro:shared _vt.10LevelTable da:- | func_800CDCE0 | 800CDCE0 | 0xC | - | - | - | - | - | 0 | - | - | 3: world input_device game_object
-no | func_800CDCEC | 800CDCEC | 0xC | - | - | - | - | - | 0 | - | - | 1: cinema_scene
-no | func_800CDCF8 | 800CDCF8 | 0xC | - | - | - | - | - | 0 | - | - | 2: world game_object
-no | func_800CDD04 | 800CDD04 | 0xC | - | - | - | - | - | 0 | - | - | 2: n64_controller_system game_object
+ro-no ro:shared _vt.10LevelTable da:- | getDeliveryScore__10LevelTable | 800CDCE0 | 0xC | - | - | - | - | - | 0 | - | - | 3: world input_device game_object
+no | getStuntScore__10LevelTable | 800CDCEC | 0xC | - | - | - | - | - | 0 | - | - | 1: cinema_scene
+no | getBossScore__10LevelTable | 800CDCF8 | 0xC | - | - | - | - | - | 0 | - | - | 2: world game_object
+no | getObstacleScore__10LevelTable | 800CDD04 | 0xC | - | - | - | - | - | 0 | - | - | 2: n64_controller_system game_object
 ro-no ro:shared _vt.10LevelTable da:- | func_800CDD10 | 800CDD10 | 0xC | - | - | - | - | - | 0 | - | - | 5: world ui_manager game_object game_component cinema_scene
 no | func_800CDD1C | 800CDD1C | 0xC | - | - | - | - | - | 0 | - | - | 3: ui_manager game_object game_component
-no | func_800CDD28 | 800CDD28 | 0xC | - | - | - | - | - | 0 | - | - | 5: world mus_audio_driver ui_manager game_object game_component
-no | func_800CDD34 | 800CDD34 | 0xC | - | - | - | - | - | 0 | - | - | 4: ui_manager ui_element game_object game_component
+no | getHuntScore__10LevelTable | 800CDD28 | 0xC | - | - | - | - | - | 0 | - | - | 5: world mus_audio_driver ui_manager game_object game_component
+no | getObjectScore__10LevelTable | 800CDD34 | 0xC | - | - | - | - | - | 0 | - | - | 4: ui_manager ui_element game_object game_component
 ro-no ro:shared _vt.10LevelTable da:- | getScore__10LevelTable | 800CDD40 | 0xC | - | - | - | - | - | 0 | - | - | 3: world game_component cinema_scene
 no | getGrade__10LevelTable | 800CDD4C | 0xC | - | - | - | - | - | 0 | - | - | 1: level_table
-no | func_800CDD58 | 800CDD58 | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_model_event gol_img_file ui_manager game_object
+no | getBonusTotal__10LevelTable | 800CDD58 | 0xC | - | - | - | - | - | 0 | - | - | 4: movie_model_event gol_img_file ui_manager game_object
 no | getLevel__10LevelTablel | 800CDD64 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | getWorld__10LevelTable | 800CDD7C | 0xC | - | - | tbl:_vt.10LevelTable | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table world_level_db
 no | getObjectManager__10LevelTable | 800CDD88 | 0xC | - | - | - | - | - | 0 | - | - | 9: world gol_img_file input_device pak_note_name level_table world_level_db
@@ -69,6 +69,6 @@ no | getTimeLimit__9LevelInfo | 800CDE04 | 0xC | - | - | round_clock:1 | - | - |
 open ro:- da:- | setStartSubscribers__9LevelInfol | 800CDE10 | 0x8 | - | load__10LevelTablePCc | - | - | - | 0 | - | - | -
 no | getStartSubscribers__9LevelInfo | 800CDE18 | 0xC | - | - | route:2 | - | - | 0 | - | - | 6: movie_model_event movie_camera_event world gol_model_base input_device bsp_tree
 no | getUnlockScore__9LevelInfo | 800CDE24 | 0xC | - | isLevelOpen__10LevelTableUc | game_sub_context:1 level_sign:1 | - | - | 0 | - | - | 11: movie_event movie_set world gol_font_base gol_texture_set n64_skeleton
-open ro:- da:- | func_800CDE30 | 800CDE30 | 0x5C | - | - | udb_reader:1 | - | _op_vdel _op_vnew libc string | 0 | - | - | -
+open ro:- da:- | setTitle__9LevelInfoPCc | 800CDE30 | 0x5C | - | - | udb_reader:1 | - | _op_vdel _op_vnew libc string | 0 | - | - | -
 no | _._9LevelInfo | 800CDE8C | 0x64 | - | unload__10LevelTable | - | - | _op_vdel heap_pool_global | 0 | - | - | -
 open ro:- da:- | __9LevelInfo | 800CDEF0 | 0xA8 | - | addLevel__10LevelTable | - | - | - | 0 | - | - | -

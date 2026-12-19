@@ -18,7 +18,7 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
     strncpy(name, (char*)parser->stringValue, 8);
     switch (token) {
         case CEB_AttachJointed:
-            entity = unk4 = jointed = (GolModelEntity*)player->findJointedModel(name);
+            entity = model = jointed = (GolModelEntity*)player->findJointedModel(name);
             if (jointed == NULL) {
                 strncpy(msg, name, 8);
                 msg[8] = '\0';
@@ -27,8 +27,8 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
             }
             break;
         case CEB_AttachModel:
-            entity = unk4 = (GolWorldEntity*)player->findModel(name);
-            if (unk4 == NULL) {
+            entity = model = (GolWorldEntity*)player->findModel(name);
+            if (model == NULL) {
                 strncpy(msg, name, 8);
                 msg[8] = '\0';
                 strcat(msg, ": unable to find model");
@@ -36,8 +36,8 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
             }
             break;
         case CEB_AttachBsp:
-            entity = unk4 = (GolWorldEntity*)player->findBspModel(name);
-            if (unk4 == NULL) {
+            entity = model = (GolWorldEntity*)player->findBspModel(name);
+            if (model == NULL) {
                 strncpy(msg, name, 8);
                 msg[8] = '\0';
                 strcat(msg, ": unable to find bsp model");
@@ -174,7 +174,7 @@ CinemaElement::~CinemaElement() {
 
 void CinemaElement::reset() {
     entity = NULL;
-    unk4 = NULL;
+    model = NULL;
     jointed = NULL;
     started = FALSE;
 }
@@ -221,7 +221,7 @@ void CinemaElement::getJointPosition(s32 joint, Vec3f* out) {
     origin.y = 0.0f;
     origin.z = 0.0f;
     skeleton->pointToRoot(joint, &origin, &local);
-    f32 extent = jointed->anim[0]->scale;
+    f32 extent = jointed->models[0]->scale;
     f32 scale = jointed->scale * extent;
     local.x *= scale;
     local.y *= scale;

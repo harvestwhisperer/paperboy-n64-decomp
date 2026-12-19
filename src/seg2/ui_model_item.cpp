@@ -45,16 +45,16 @@ s32 UiModelItem::pressUp() {
 void UiModelItem::releaseUp() {
 }
 
-void UiModelItem::vfunc71() {
+void UiModelItem::pressCLeft() {
 }
 
-void UiModelItem::vfunc72() {
+void UiModelItem::pressCUp() {
 }
 
-void UiModelItem::vfunc73() {
+void UiModelItem::pressCDown() {
 }
 
-void UiModelItem::vfunc74() {
+void UiModelItem::pressCRight() {
 }
 
 void UiModelItem::reset() {
@@ -144,18 +144,18 @@ s32 UiModelItem::render() {
     UiElement::render();
     TextRenderer* text = gTextRenderer;
     ObjectRecord_Props* desc = props;
-    text->unkC = 1;
+    text->align = 1;
     if (desc != NULL) {
         char shape[8];
         Name8_ToString(shape, this->desc);
         if (strcmp(shape, "EOVAL") == 0) {
-            text->unk14 = 5;
+            text->color = 5;
             text->scale = 1.6f;
             drawTextLines(desc->text, 1.6f);
         } else {
             char* caption = desc->text;
             if (caption != NULL) {
-                text->unk14 = 1;
+                text->color = 1;
                 text->draw(caption, this, 0.0f, 0.0f, 1.5f);
             }
         }
@@ -174,7 +174,7 @@ static inline s32 isCharacterItem(UiModelItem* e) {
 void UiModelItem::playCharacterAnim() {
     if (isCharacterItem(this)) {
         AnimWorldObject* model = (AnimWorldObject*)obj;
-        if (gGameSettings->unk18 == 0) {
+        if (gGameSettings->girl == 0) {
             obj->obj->animEntity->setAnim((u8)model->data->indexOf(0xBD));
             u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xBD);
             blendTo(obj->obj->animEntity, anim);

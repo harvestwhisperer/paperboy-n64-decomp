@@ -25,6 +25,9 @@ class MusicPlayer {
     void activate();
     ~MusicPlayer();
     MusicPlayer();
+
+    void setTempoFlag(s32 flag);
+    void clearTempoFlag(s32 flag);
 };
 SIZE_ASSERT(MusicPlayer, 0x10);
 
@@ -56,7 +59,7 @@ SIZE_ASSERT(SfxSetTable, 0x14);
 class SoundFrontEnd {
   public:
     /* 0x00 */ s32 active;
-    /* 0x04 */ s32 unk4;
+    /* 0x04 */ s32 paused;
     /* 0x08 */ SfxPlayer* sounds;
     /* 0x0C */ MusicPlayer* music;
     /* 0x10 */ s32 unk10;

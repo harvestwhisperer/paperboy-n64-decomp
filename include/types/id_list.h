@@ -4,7 +4,7 @@
 #include "common.h"
 
 // id_list: ten words (cleared by reset) and a short list of ids (at least three);
-// its instance is D_80127320. Nothing calls its functions.
+// its instance is gIdList. Nothing calls its functions.
 class IdList {
   public:
     /* 0x00 */ s32 unk0;

@@ -2,7 +2,7 @@
 #include "types/dispatch_entity.h"
 
 DispatchEntity::DispatchEntity() {
-    unk34 = -1;
+    dispatchSlot = -1;
 }
 
 DispatchEntity::~DispatchEntity() {

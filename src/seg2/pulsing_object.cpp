@@ -11,6 +11,7 @@
 #include "src/main/game_context.h"
 #include "src/seg2/round_clock.h"
 #include "src/seg2/chase_camera.h"
+#include "ids/objects.h"
 
 void PulsingObject::reset() {
     ScriptedObject::reset();
@@ -27,15 +28,15 @@ PulsingObject::PulsingObject() {
 PulsingObject::~PulsingObject() {
 }
 
-// Draws with the render device's vfunc46 set from the pulse.
+// Draws with the render device's alpha override set from the pulse.
 s32 PulsingObject::render() {
-    if (desc->kind == 9) {
+    if (desc->kind == OBJKIND_SKY) {
         return 0;
     }
     GameContext* game = gGameContextPtr;
-    ((GolRenderDevice*)game->unk48->unk78)->setAlphaOverride((pulse - 1.0f) * 200.0f, 1);
+    game->app->renderDevice->setAlphaOverride((pulse - 1.0f) * 200.0f, 1);
     s32 drawn = GameObject::render();
-    ((GolRenderDevice*)game->unk48->unk78)->clearAlphaOverride();
+    game->app->renderDevice->clearAlphaOverride();
     return drawn;
 }
 

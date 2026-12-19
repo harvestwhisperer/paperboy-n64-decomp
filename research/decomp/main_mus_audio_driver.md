@@ -33,13 +33,13 @@
 | `createSoundBank__14MusAudioDriver` | `vfunc7`: new `MusSoundBank`, push on `unk6C` | matching |
 | `destroyMusicBank__14MusAudioDriverP12MusMusicBank` | `vfunc6(group)`: unlink and delete a music group | matching |
 | `createMusicBank__14MusAudioDriver` | `vfunc5`: new music group, push on `unk68` | matching |
-| `MusAudioDriver_Clear` | clears the fields | matching |
+| `clear__14MusAudioDriver` | clears the fields | matching |
 | `_._14MusAudioDriver` | destructor (`vfunc2`) | matching (was asm in paperboy-n64) |
 | `__14MusAudioDriver` | constructor | matching |
 | `func_8003DCA4` | local copy of `GolFile`'s implicit destructor (with `init`'s local `GolFile`) | matching |
-| `MusAudioDriver_IsPaused` | `unk70` (paused) | matching |
-| `MusAudioDriver_GetChannelCount` | channel count | matching |
-| `MusAudioDriver_SetScheduler` | set the scheduler | matching |
+| `isPaused__14MusAudioDriver` | `unk70` (paused) | matching |
+| `getChannelCount__14MusAudioDriver` | channel count | matching |
+| `setScheduler__14MusAudioDriverPv` | set the scheduler | matching |
 
 ## Notes
 - Pass 2: `vfunc1` takes the channel count (`GameMusic::open__9GameMusicl` passes its argument

@@ -39,9 +39,9 @@ class CollisionBand {
         }
         depth = 0;
     }
-    void func_800EF498() {
+    void tick() {
     }
-    void func_800EF490() {
+    void shutdown() {
     }
 
     s32 collideNeighbors(GameObject* obj);
@@ -60,8 +60,8 @@ SIZE_ASSERT(CollisionBand, 0x18);
 // instance at gCollisionManager): 32 bands of 64 units along y over -1024..1024, each sorted by x.
 class CollisionGrid {
   public:
-    /* 0x000 */ s32 unk0;
-    /* 0x004 */ s32 unk4;
+    /* 0x000 */ s32 enabled;
+    /* 0x004 */ s32 clock;
     /* 0x008 */ CollisionBand bands[32];
     /* 0x308 */ CollisionGrid_Entry entries[2];
 
@@ -72,13 +72,13 @@ class CollisionGrid {
     void updateObject(GameObject* obj, s32 moved);
     GameObject* findNearestAround(GameObject* obj, s32 (*accept)(GameObject*), f32 range);
     GameObject* findTouching(Vec3f* pos, f32 radius, GameObject* skip);
-    void getSphere(GameObject* obj, Vec3f* v, f32* f);
+    void getMotion(GameObject* obj, Vec3f* v, f32* f);
     void getOrientation(GameObject* obj, Vec3f* a, Vec3f* b);
     void getPosition(GameObject* obj, Vec3f* out);
     CollisionGrid_Entry* findEntry(GameObject* obj);
     void remove(GameObject* obj);
     void insert(GameObject* obj);
-    void updateBands();
+    void shutdown();
     void tick(s32 dt);
     void reset();
 };

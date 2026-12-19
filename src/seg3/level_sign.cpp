@@ -50,20 +50,19 @@ static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->flags |= 0x400000;
 }
 
-// Whether GameSubContext::countLevelFlags of the current level is 3 or more and above the byte at
-// 0x15C.
-// The GameSettings word of level `level`.
+// The goalMet word of level `level`.
 static inline s32 levelSetting(u8 level) {
-    return gGameSettings->unk20[level];
+    return gGameSettings->goalMet[level];
 }
 
-// Whether a sign's level is open.
+// Whether a sign's level is not open yet.
 static inline s32 isLocked(u8 level) {
-    return gGameSubContext->unk24[level] == 0;
+    return gGameSubContext->levelUnlocked[level] == 0;
 }
 
+// Whether the current level's three coins are all found, and were not when it was picked.
 static inline s32 beatenLevel(GameSubContext* sub) {
-    return (s8)sub->countLevelFlags((u8)sub->levelIndex) >= 3 && (s8)sub->countLevelFlags((u8)sub->levelIndex) > sub->unk15C;
+    return (s8)sub->countCoins((u8)sub->levelIndex) >= 3 && (s8)sub->countCoins((u8)sub->levelIndex) > sub->coinsBefore;
 }
 
 // A UI element by name.
@@ -88,16 +87,16 @@ void LevelSign::releaseDown() {
 void LevelSign::releaseUp() {
 }
 
-void LevelSign::vfunc71() {
+void LevelSign::pressCLeft() {
 }
 
-void LevelSign::vfunc72() {
+void LevelSign::pressCUp() {
 }
 
-void LevelSign::vfunc73() {
+void LevelSign::pressCDown() {
 }
 
-void LevelSign::vfunc74() {
+void LevelSign::pressCRight() {
 }
 
 s8 LevelSign::getNextLevel() {
@@ -118,7 +117,7 @@ char* LevelSign::getNextLevelName() {
 
 void LevelSign::clearPromptTimers() {
     gLockedLevelTimer = 0;
-    D_80127964 = 0;
+    gCoinsNeededTimer = 0;
 }
 
 // Hidden: everything back to rest, the model on animation 0x4D.
@@ -127,13 +126,13 @@ void LevelSign::reset() {
     shown = 0;
     turning = 0;
     gLevelSignTurning = 0;
-    unk18C = 0;
+    modelShown = 0;
     GolAnimatedEntity* e = obj->obj->animEntity;
     gLevelSignTurnEnded = 0;
     gLevelSignBlink = 0;
     e->flags |= 0x10000;
     gLockedLevelTimer = 0;
-    D_80127964 = 0;
+    gCoinsNeededTimer = 0;
     e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0x4D));
 }
 
@@ -145,8 +144,8 @@ void LevelSign::drawName(const char* name) {
     char buf[0x68];
     strcpy(buf, name);
     TextRenderer* text = gTextRenderer;
-    text->unkC = 1;
-    text->unk14 = 5;
+    text->align = 1;
+    text->color = 5;
     text->scale = 1.7f;
     if (shown || turning) {
         ((UiElement*)gObjectNameTable->find("OVMM"))->drawTextLines(name, 1.6f);
@@ -222,9 +221,9 @@ void LevelSign::drawArrows() {
         LevelInfo* level = levels->find(code);
         u32 index = levels->findIndex(code);
         u8 i = index;
-        s32 open = sub->unk24[i] != 0;
+        s32 open = sub->levelUnlocked[i] != 0;
         s32 known = levels->isAllowedAtDifficulty(i) != 0;
-        if ((i == 12 || i == 19) && levelSetting(index - 1) == 0 && sub->unk5EC == -1) {
+        if ((i == 12 || i == 19) && levelSetting(index - 1) == 0 && sub->maxSubs == -1) {
             open = FALSE;
             show = FALSE;
         }
@@ -241,8 +240,8 @@ void LevelSign::drawArrows() {
                     sprintf(text, "%d", need);
                     TextRenderer* t = gTextRenderer;
                     t->scale = 1.5f;
-                    t->unk14 = 5;
-                    t->unkC = 1;
+                    t->color = 5;
+                    t->align = 1;
                     t->draw("NEED", e, 0.5f, 0.8f, 1.5f);
                     t->draw(text, e, 0.5f, -0.8f, 1.5f);
                     if (gLockedLevelTimer != 0) {
@@ -257,15 +256,15 @@ void LevelSign::drawArrows() {
                         next->moveTo(&boxPos, 1);
                         next->render();
                         next->disappear();
-                        t->unkC = 0;
-                        t->unk14 = 3;
+                        t->align = 0;
+                        t->color = 3;
                         t->scale = 2.5f;
                         t->draw("GET", this, -2.0f, 1.7f, 8.0f);
-                        sprintf(text, "%d", need - sub->unk94);
-                        t->unkC = 2;
+                        sprintf(text, "%d", need - sub->unlockTotal);
+                        t->align = 2;
                         t->scale = 2.7f;
                         t->draw(text, this, 1.0f, -1.25f, 8.0f);
-                        t->unkC = 1;
+                        t->align = 1;
                         next = element("MBOX");
                         next->appear();
                         memset(&markPos, 0, sizeof(markPos));
@@ -288,7 +287,7 @@ void LevelSign::drawArrows() {
     }
 }
 
-// Draws the level's medal (record unk140: 0 none, 1 bronze, 2 silver, 3 gold) and "+n".
+// Draws the level's medal (LevelRecord::bestGrade: 0 none, 1 bronze, 2 silver, 3 gold) and "+n".
 void LevelSign::drawMedal() {
     GameObject* medal = NULL;
     Vec3f pos = {0.0f, -8.0f, 1.0f};
@@ -297,30 +296,30 @@ void LevelSign::drawMedal() {
     TextRenderer* t = gTextRenderer;
     Name8_Copy(code, levelCode(this));
     s32 points = 0;
-    LevelRecord* rec = &sub->unk98[(u8)gLevelTable->findIndex(code)];
-    t->unk14 = 1;
+    LevelRecord* rec = &sub->levelRecords[(u8)gLevelTable->findIndex(code)];
+    t->color = 1;
     t->scale = 1.3f;
     GameObject* box = gObjectNameTable->find("DUMY");
-    switch ((s32)rec->unk140) {
+    switch ((s32)rec->bestGrade) {
         case 0:
             points = 0;
             medal = gObjectNameTable->find("UABL");
             break;
         case 1:
             points = 1;
-            t->unk14 = 6;
+            t->color = 6;
             medal = gObjectNameTable->find("UABZ");
             t->draw("BRONZE", box, 0.5f, -8.5f, 1.5f);
             break;
         case 2:
             points = 2;
-            t->unk14 = 1;
+            t->color = 1;
             medal = gObjectNameTable->find("UASR");
             t->draw("SILVER", box, 0.5f, -8.2f, 1.5f);
             break;
         case 3:
             points = 3;
-            t->unk14 = 5;
+            t->color = 5;
             medal = gObjectNameTable->find("UAGD");
             t->draw("GOLD", box, 0.5f, -8.2f, 1.5f);
             break;
@@ -351,35 +350,35 @@ void LevelSign::drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* le
     GameSubContext* sub = gGameSubContext;
     GameObject* box = gObjectNameTable->find("DUMY");
     gRoute->initFromSave(save, index);
-    if (save->unk0 == 0) {
+    if (save->saved == 0) {
         got = gLevelTable->levels[index]->startSubscribers;
     } else {
-        got = save->countFlag30();
+        got = save->countSubscribed();
     }
     s32 total = gLevelTable->levels[index]->houseCount;
-    t->unkC = 1;
+    t->align = 1;
     t->scale = 1.3f;
-    t->unk14 = 1;
+    t->color = 1;
     sprintf(buf, "TOTAL");
     t->drawShadowed(buf, box, 9.2f, 7.75f, 5.0f);
-    sprintf(buf, "%d", sub->unk94);
-    t->unk14 = 3;
+    sprintf(buf, "%d", sub->unlockTotal);
+    t->color = 3;
     t->drawShadowed(buf, box, 10.5f, 5.95f, 5.0f);
-    t->unkC = 1;
+    t->align = 1;
     if (total == 0) {
         got = 0;
     }
-    t->unkC = 2;
-    t->unk14 = 3;
+    t->align = 2;
+    t->color = 3;
     t->scale = 1.5f;
     sprintf(buf, "%d", got);
     t->drawShadowed(buf, box, -8.0f, -5.5f, 5.0f);
-    t->unkC = 0;
+    t->align = 0;
     t->scale = 1.3f;
     sprintf(buf, "of %d", total);
     t->drawShadowed(buf, box, -10.0f, -7.5f, 5.0f);
-    if (got >= total && gLockedLevelTimer == 0 && D_80127964 == 0 && gLevelSignTurning == 0 && gLevelSignTurnEnded == 0) {
-        t->unkC = 1;
+    if (got >= total && gLockedLevelTimer == 0 && gCoinsNeededTimer == 0 && gLevelSignTurning == 0 && gLevelSignTurnEnded == 0) {
+        t->align = 1;
         t->drawShadowed("LEVEL", box, 0.0f, 1.0f, 1.5f);
         t->drawShadowed("COMPLETE!", box, 0.0f, -1.0f, 1.5f);
     }
@@ -398,18 +397,18 @@ void LevelSign::drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* le
 void LevelSign::drawScore(LevelRecord* rec) {
     char buf[0x20];
     TextRenderer* t = gTextRenderer;
-    s32 score = rec->entries[0].unk0;
+    s32 score = rec->entries[0].score;
     s32 total = gLevelTable->getTotalBestScore();
     GameObject* box = gObjectNameTable->find("DUMY");
-    t->unkC = 1;
-    t->unk14 = 1;
+    t->align = 1;
+    t->color = 1;
     t->scale = 1.3f;
     strcpy(buf, "SCORE");
     t->drawShadowed(buf, box, -11.0f, -8.5f, 1.5f);
     strcpy(buf, "TOTAL");
     t->drawShadowed(buf, box, -11.0f, -10.0f, 1.5f);
-    t->unkC = 0;
-    t->unk14 = 2;
+    t->align = 0;
+    t->color = 2;
     sprintf(buf, "%d", score);
     t->drawShadowed(buf, box, -7.0f, -8.5f, 1.5f);
     sprintf(buf, "%d", total);
@@ -434,7 +433,7 @@ s32 LevelSign::render() {
     pos.y = -0.7f;
     pos.z = -9.0f;
     moveTo(&pos, 1);
-    if (unk18C) {
+    if (modelShown) {
         f32 scale = getScale();
         setScale(scale * 1.5714285f);
         UiElement::render();
@@ -448,11 +447,11 @@ s32 LevelSign::render() {
     drawName(level->title);
     GameSubContext* sub = gGameSubContext;
     u32 index = levels->findIndex(code);
-    LevelRecord* rec = &sub->unk98[index];
+    LevelRecord* rec = &sub->levelRecords[index];
     LevelSlotFlags* save = &rec->slots;
     if (shown) {
         gObjectNameTable->find("INFO");
-        t->unk14 = 1;
+        t->color = 1;
         t->scale = 0.6f;
         e = getLink(UI_LINK_DOWN);
         if (e != NULL) {
@@ -460,7 +459,7 @@ s32 LevelSign::render() {
         }
     }
     t->scale = 0.8f;
-    if (sub->unk24[(u8)index] != 0 && (shown == 1 || turning)) {
+    if (sub->levelUnlocked[(u8)index] != 0 && (shown == 1 || turning)) {
         if (level->kind == 0) {
             drawCounts(save, rec, level, index);
         } else if (level->kind != 7) {
@@ -475,7 +474,7 @@ s32 LevelSign::render() {
     memset(&zero, 0, sizeof(zero));
     e->moveTo(&zero, 1);
     t->scale = 1.7f;
-    t->unk14 = 1;
+    t->color = 1;
     char button[7] = "\x02:MENU";
     t->drawShadowed(button, e, 8.7f, -8.5f, 1.5f);
     button[2] = 'G';
@@ -498,15 +497,15 @@ void LevelSign::drawInfoPanel(UiElement* info, s32 index) {
     u32 i = gLevelTable->findIndex(code);
     s32 done = 0;
     u8 idx = index;
-    LevelRecord* rec = &sub->unk98[i];
+    LevelRecord* rec = &sub->levelRecords[i];
     pos.x = 0.0f;
     pos.y = -9.0f;
     pos.z = 1.0f;
-    if (sub->unk24[idx] != 0) {
-        done = sub->unk24[(u8)i] != 0;
+    if (sub->levelUnlocked[idx] != 0) {
+        done = sub->levelUnlocked[(u8)i] != 0;
     }
     if (done) {
-        switch ((s32)rec->unk140) {
+        switch ((s32)rec->bestGrade) {
             case 0:
                 e = gObjectNameTable->find("DABL");
                 break;
@@ -532,32 +531,32 @@ void LevelSign::drawInfoPanel(UiElement* info, s32 index) {
         e->disappear();
         TextRenderer* t = gTextRenderer;
         char coin[2];
-        t->unk14 = 1;
+        t->color = 1;
         t->scale = 1.0f;
         coin[0] = 7;
         coin[1] = '\0';
-        if (sub->testLevelFlagAt(0, index)) {
+        if (sub->isCoinFoundAt(0, index)) {
             e = gObjectNameTable->find("CN1");
             e->moveTo(&pos, 1);
             e->appear();
             e->render();
             e->disappear();
         }
-        if (sub->testLevelFlagAt(1, index)) {
+        if (sub->isCoinFoundAt(1, index)) {
             e = gObjectNameTable->find("CN2");
             e->moveTo(&pos, 1);
             e->appear();
             e->render();
             e->disappear();
         }
-        if (sub->testLevelFlagAt(2, index)) {
+        if (sub->isCoinFoundAt(2, index)) {
             e = gObjectNameTable->find("CN3");
             e->moveTo(&pos, 1);
             e->appear();
             e->render();
             e->disappear();
         }
-        if (D_80127964 != 0) {
+        if (gCoinsNeededTimer != 0) {
             Vec3f boxPos;
             char text[0x20];
             e = gObjectNameTable->find("TBOX");
@@ -569,14 +568,14 @@ void LevelSign::drawInfoPanel(UiElement* info, s32 index) {
             e->moveTo(&boxPos, 1);
             e->render();
             e->disappear();
-            t->unkC = 0;
-            t->unk14 = 3;
+            t->align = 0;
+            t->color = 3;
             t->scale = 2.5f;
             t->draw("GET", this, -2.0f, 1.7f, 8.0f);
-            sprintf(text, "%d", 3 - (s8)ctx->countLevelFlags((u8)index));
+            sprintf(text, "%d", 3 - (s8)ctx->countCoins((u8)index));
             t->draw(text, this, -2.0f, -1.0f, 8.0f);
             sprintf(text, "%c", 7);
-            t->unk14 = 1;
+            t->color = 1;
             t->draw(text, this, 1.0f, -1.0f, 8.0f);
         }
     }
@@ -589,7 +588,7 @@ void LevelSign::advance(s32 dt) {
         gRandIndex = (gRandIndex + 1) & 0x3FF;
         GameSubContext* sub = gGameSubContext;
         updateArrows(dt);
-        if (strcmp(sub->unk110, getProps()->names[UI_LINK_NAME]) == 0) {
+        if (strcmp(sub->levelSignName, getProps()->names[UI_LINK_NAME]) == 0) {
             if (gLevelSignBlink != 0) {
                 if (beatenLevel(sub)) {
                     gLevelSignBlinkTimer += dt;
@@ -606,10 +605,10 @@ void LevelSign::advance(s32 dt) {
                 gLockedLevelTimer = 0;
             }
         }
-        if (D_80127964 != 0) {
-            D_80127964 -= dt;
-            if (D_80127964 < 0) {
-                D_80127964 = 0;
+        if (gCoinsNeededTimer != 0) {
+            gCoinsNeededTimer -= dt;
+            if (gCoinsNeededTimer < 0) {
+                gCoinsNeededTimer = 0;
             }
         }
     }
@@ -624,22 +623,22 @@ void LevelSign::advance(s32 dt) {
             obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC8));
             u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
             blendTo(obj->obj->animEntity, anim);
-            unk18C = 1;
+            modelShown = 1;
         } else if (kind == 1) {
             obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC6));
             u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
             blendTo(obj->obj->animEntity, anim);
-            unk18C = 1;
+            modelShown = 1;
         } else if (kind == 2) {
             obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xCC));
             u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
             blendTo(obj->obj->animEntity, anim);
-            unk18C = 1;
+            modelShown = 1;
         } else if (kind == 3) {
             obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xCA));
             u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
             blendTo(obj->obj->animEntity, anim);
-            unk18C = 1;
+            modelShown = 1;
         }
         gLevelSignTurnEnded = 0;
     }
@@ -648,18 +647,18 @@ void LevelSign::advance(s32 dt) {
 // Gains the focus: becomes the hub's shown sign, starts the idle animation, event 0x7A.
 void LevelSign::focusIn() {
     gLockedLevelTimer = 0;
-    D_80127964 = 0;
-    gUiManager->unk5C = this;
+    gCoinsNeededTimer = 0;
+    gUiManager->keptFocus = this;
     GameSubContext* sub = gGameSubContext;
     shown = 1;
     if (gLevelSignTurnEnded == 0 && gLevelSignTurning == 0) {
-        unk18C = 1;
+        modelShown = 1;
         GolAnimatedEntity* e = obj->obj->animEntity;
         e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0x4D));
     }
     UiCommandRegistry* events = gUiCommandRegistry;
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
-    if (strcmp(sub->unk110, getProps()->names[UI_LINK_NAME]) == 0) {
+    if (strcmp(sub->levelSignName, getProps()->names[UI_LINK_NAME]) == 0) {
         if (gLevelSignBlink == 0) {
             if (beatenLevel(sub)) {
                 gLevelSignBlink = 1;
@@ -668,7 +667,7 @@ void LevelSign::focusIn() {
     }
 }
 
-// Pressed: starts the level if it is open (or the cheat unk120 is set).
+// Pressed: starts the level if it is open (or allLevelsOpen is set).
 void LevelSign::select() {
     char code[8];
     ObjectRecord_Props4* p = (ObjectRecord_Props4*)props;
@@ -677,10 +676,10 @@ void LevelSign::select() {
     Name8_Copy(code, p->level);
     s32 go = TRUE;
     u32 i = levels->findIndex(code);
-    strcpy(sub->unk17C, p->level);
+    strcpy(sub->levelName, p->level);
     u8 l = i;
     s32 locked = FALSE;
-    if (sub->unk24[l] == 0 || levels->isAllowedAtDifficulty((u8)i) == 0) {
+    if (sub->levelUnlocked[l] == 0 || levels->isAllowedAtDifficulty((u8)i) == 0) {
         locked = TRUE;
     }
     if (locked) {
@@ -689,15 +688,15 @@ void LevelSign::select() {
     if (levels->isLevelOpen((u8)i) == 0) {
         go = FALSE;
     }
-    if (sub->unk120) {
+    if (sub->allLevelsOpen) {
         go = TRUE;
     }
     if (go) {
         playSound(0x106);
-        strcpy(sub->unk110, getLink(UI_LINK_NAME)->getProps()->names[UI_LINK_NAME]);
-        sub->unk128 = 0;
+        strcpy(sub->levelSignName, getLink(UI_LINK_NAME)->getProps()->names[UI_LINK_NAME]);
+        sub->tutorialPicked = 0;
         if (strcmp(p->level, "STTutor") == 0) {
-            gGameSubContext->unk128 = 1;
+            gGameSubContext->tutorialPicked = 1;
         }
         gRouteMap->applyLevelPlacement();
         gHeadlineDb->loadPage();
@@ -740,7 +739,7 @@ void LevelSign::findNextLocked() {
 s32 LevelSign::pressRight() {
     char code[8];
     GameSubContext* sub = gGameSubContext;
-    D_80127964 = 0;
+    gCoinsNeededTimer = 0;
     UiElement* next = getLink(UI_LINK_RIGHT);
     if (next != NULL) {
         if (gLevelSignTurning != 0 || gLevelSignTurnEnded != 0) {
@@ -753,18 +752,18 @@ s32 LevelSign::pressRight() {
         u32 index = levels->findIndex(code);
         u8 i = index;
         if (levels->isAllowedAtDifficulty(i) == 0) {
-            hidden = gGameSubContext->unk120 < 1;
+            hidden = gGameSubContext->allLevelsOpen < 1;
         }
         if (hidden) {
             go = FALSE;
         }
-        if (sub->unk24[(u8)index] == 0) {
+        if (sub->levelUnlocked[(u8)index] == 0) {
             go = FALSE;
         }
         if (levels->isLevelOpen(i) == 0) {
             go = FALSE;
         }
-        if (sub->unk120) {
+        if (sub->allLevelsOpen) {
             go = TRUE;
         }
         if (!go) {
@@ -791,7 +790,7 @@ s32 LevelSign::pressRight() {
 // Action 1: turns to link 6.
 s32 LevelSign::pressLeft() {
     gLockedLevelTimer = 0;
-    D_80127964 = 0;
+    gCoinsNeededTimer = 0;
     UiElement* e = getLink(UI_LINK_LEFT);
     if (e != NULL) {
         if (gLevelSignTurning != 0 || gLevelSignTurnEnded != 0) {
@@ -836,7 +835,7 @@ s32 LevelSign::pressDown() {
     s32 go = TRUE;
     GameSubContext* sub = gGameSubContext;
     gLockedLevelTimer = 0;
-    D_80127964 = 0;
+    gCoinsNeededTimer = 0;
     playSound(S_CURSMOVE);
     UiElement* next = getLink(UI_LINK_DOWN);
     if (next != NULL) {
@@ -849,21 +848,21 @@ s32 LevelSign::pressDown() {
         u32 index = levels->findIndex(code);
         u8 i = index;
         if (levels->isAllowedAtDifficulty(i) == 0) {
-            hidden = gGameSubContext->unk120 == 0;
+            hidden = gGameSubContext->allLevelsOpen == 0;
         }
         if (hidden) {
             go = FALSE;
         }
         s32 closed = FALSE;
-        if (sub->unk24[(u8)index] == 0) {
-            closed = sub->unk120 == 0;
+        if (sub->levelUnlocked[(u8)index] == 0) {
+            closed = sub->allLevelsOpen == 0;
         }
         if (closed) {
             go = FALSE;
         }
         if (!go) {
             playSound(0xFB);
-            D_80127964 = 3000;
+            gCoinsNeededTimer = 3000;
             return 0;
         }
         turning = 1;

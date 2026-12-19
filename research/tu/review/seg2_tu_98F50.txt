@@ -6,9 +6,9 @@
 START | applyZoomPreset__11ChaseCameral | 800D0B70 | 0xD8 | - | __11ChaseCamera updateView__11ChaseCameral updateCamera__11ChaseCamerall setZoomStep__11ChaseCameral cycleZoom__11ChaseCamera | round_clock:1 | - | camera_driver | 1 | gChaseCameraZoomPresets; shared 1 | - | -
 no | __11ChaseCamera | 800D0C48 | 0x32C | - | - | game_object_manager:1 | applyZoomPreset__11ChaseCameral moveTo__11ChaseCameraP5Vec3fl requestSnap__11ChaseCamera | game_settings camera_driver world_collision | 8 | -; shared 5 | - | -
 no | trackTarget__11ChaseCamera | 800D0F74 | 0x25C | - | updateCamera__11ChaseCamerall | - | - | player | 2 | -; shared 1 | - | -
-ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraZoomPresets | updateView__11ChaseCameral | 800D11D0 | 0xC18 | - | updateCamera__11ChaseCamerall | - | applyZoomPreset__11ChaseCameral | sqrtf level_table round_clock camera_driver game_object math | 31 | D_80127640 D_80127644; shared 7 | - | -
+ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraZoomPresets | updateView__11ChaseCameral | 800D11D0 | 0xC18 | - | updateCamera__11ChaseCamerall | - | applyZoomPreset__11ChaseCameral | sqrtf level_table round_clock camera_driver game_object math | 31 | gChaseCameraClear gChaseCameraLastDir; shared 7 | - | -
 no | calcHeading__11ChaseCameral | 800D1DE8 | 0x184 | - | updateCamera__11ChaseCamerall | - | - | math | 1 | - | - | -
-no | updateTargets__11ChaseCameral | 800D1F6C | 0x720 | - | updateCamera__11ChaseCamerall | - | - | level_table camera_driver math | 18 | gChaseCameraSnap D_80127654 D_80127658; shared 3 | - | -
+no | updateTargets__11ChaseCameral | 800D1F6C | 0x720 | - | updateCamera__11ChaseCamerall | - | - | level_table camera_driver math | 18 | gChaseCameraSnap gChaseCameraTurnPitch gChaseCameraLastYaw; shared 3 | - | -
 no | updateCamera__11ChaseCamerall | 800D268C | 0x768 | - | - | tbl:_vt.11ChaseCamera | applyZoomPreset__11ChaseCameral trackTarget__11ChaseCamera updateView__11ChaseCameral calcHeading__11ChaseCameral updateTargets__11ChaseCameral | cosf round_clock camera_driver collision_grid scripted_object math | 28 | gChaseCameraZoomPresets gChaseCameraSnap; shared 5 | - | -
 no | pushOutOf__11ChaseCameraP10GameObject | 800D2DF4 | 0x13C | - | - | - | - | sqrtf game_object math | 1 | - | - | -
 ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | glideMinusOff__11ChaseCamera | 800D2F30 | 0x8 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
@@ -30,7 +30,7 @@ ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | strafePlus__11Cha
 ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | moveTo__11ChaseCameraP5Vec3fl | 800D2FF0 | 0xF8 | - | __11ChaseCamera | tbl:_vt.11ChaseCamera | - | game_object | 1 | - | - | -
 no | render__11ChaseCamera | 800D30E8 | 0x50 | - | - | tbl:_vt.11ChaseCamera | - | - | 0 | - | - | -
 no | stepSpring__11ChaseCameral | 800D3138 | 0x60 | - | - | - | - | - | 1 | - | - | -
-no | updateSlope__11ChaseCamera | 800D3198 | 0x8C | - | - | - | - | - | 1 | - | - | -
+no | updateSideOffset__11ChaseCamera | 800D3198 | 0x8C | - | - | - | - | - | 1 | - | - | -
 no | attachToPlayer__11ChaseCamera | 800D3224 | 0xCC | - | - | - | - | collision_grid scripted_object | 0 | -; shared 2 | - | -
 ro-no ro:shared _vt.11ChaseCamera da:shared gChaseCameraSnap | func_800D32F0 | 800D32F0 | 0x24 | - | - | - | - | - | 0 | - | - | -
 no | Math_TriangleAngle | 800D3314 | 0xA8 | - | - | - | - | - | 5 | -; shared 1 | - | -
@@ -43,14 +43,14 @@ no | setCamera__11ChaseCameraP13GolCameraBase | 800D351C | 0x70 | - | - | tbl:_v
 no | _._11ChaseCamera | 800D358C | 0x2C | - | - | tbl:_vt.11ChaseCamera | - | camera_driver | 1 | -; shared 1 | - | -
 no | setZoomStep__11ChaseCameral | 800D35B8 | 0x80 | - | - | ui_manager:1 | applyZoomPreset__11ChaseCameral | - | 1 | - | - | -
 no | cycleZoom__11ChaseCamera | 800D3638 | 0xDC | - | - | camera_input:1 player_input:1 | applyZoomPreset__11ChaseCameral | game_settings | 1 | -; shared 2 | - | -
-no | func_800D3714 | 800D3714 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D3734 | 800D3734 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D3754 | 800D3754 | 0x20 | - | - | - | - | - | 0 | - | - | -
-no | func_800D3774 | 800D3774 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D377C | 800D377C | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | getTrailPoint__11ChaseCameraP5Vec3f | 800D3714 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setTrailPoint__11ChaseCameraP5Vec3f | 800D3734 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setPathDir__11ChaseCameraP5Vec3f | 800D3754 | 0x20 | - | - | - | - | - | 0 | - | - | -
+no | setPathValue__11ChaseCameraf | 800D3774 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setInterestPoint__11ChaseCameraP5Vec3f | 800D377C | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | addSpringVelocity__11ChaseCameraf | 800D379C | 0x14 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getZoomPreset__11ChaseCamera | 800D37B0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800D37BC | 800D37BC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D37C4 | 800D37C4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D37CC | 800D37CC | 0xC | - | - | - | - | - | 0 | - | - | -
+no | setOrbitAngle__11ChaseCameraf | 800D37BC | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | disableAutoTurn__11ChaseCamera | 800D37C4 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | enableAutoTurn__11ChaseCamera | 800D37CC | 0xC | - | - | - | - | - | 0 | - | - | -
 no | ChaseCamera_GetInstance | 800D37D8 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -

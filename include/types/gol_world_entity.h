@@ -6,10 +6,11 @@
 
 struct GolWorldEntity_FrustumResult {
     s32 result;
-    s32 pad;
+    s32 lod;
 };
 
 class GolRenderDevice;
+struct VertexColorAdjust;
 struct FrustumData;
 
 struct GolWorldEntity {
@@ -31,7 +32,7 @@ struct GolWorldEntity {
     virtual s32 overlaps(GolWorldEntity* other);
     virtual void draw(GolRenderDevice* dev);
     virtual s32 isTranslucent();
-    virtual void adjustColors(void* arg);
+    virtual void adjustColors(VertexColorAdjust* arg);
     virtual void restoreColors();
     virtual void localToWorld(Vec3f* a, Vec3f* out);
     virtual void worldToLocal(Vec3f* a, Vec3f* out);

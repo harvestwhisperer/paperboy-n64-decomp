@@ -3,9 +3,9 @@
 
 #include "common.h"
 
-#define UNK_800D991C_ENTRIES 0x70
+#define UI_COMMAND_MAX 0x70
 
-// One named command of UiCommandRegistry (constructor func_800D8A54): its name, kind, key and the
+// One named command of UiCommandRegistry: its name, kind, key and the
 // handler the key selects from gUiCommandHandlers (ui_commands's table of 41 handlers).
 class UiCommand {
   public:
@@ -22,26 +22,26 @@ class UiCommand {
 };
 SIZE_ASSERT(UiCommand, 0x14);
 
-// One handler of the table D_80127974.
+// One handler of the table gUiCommandHandlers.
 struct UiCommand_Handler {
     /* 0x0 */ s32 key;
     /* 0x4 */ void (*handler)(s32 arg);
 };
 SIZE_ASSERT(UiCommand_Handler, 0x8);
 
-// ui_commands's 0x8D8-byte object every game state makes (constructor func_800D991C, its one
+// ui_commands's 0x8D8-byte object every game state makes (its one
 // instance gUiCommandRegistry): the UI's named commands (up to 0x70), each run by name and kind.
 class UiCommandRegistry {
   public:
     /* 0x000 */ u8 count;
-    /* 0x004 */ UiCommand entries[UNK_800D991C_ENTRIES];
-    /* 0x8C4 */ u8 unk8C4;
+    /* 0x004 */ UiCommand entries[UI_COMMAND_MAX];
+    /* 0x8C4 */ u8 commandCount;
     /* 0x8C5 */ u8 pad8C5[0x8D8 - 0x8C5];
 
     s32 run(const char* name, s32 kind, s32 arg);
     UiCommand* find(const char* name, s32 kind);
     u8 nextSlot();
-    void clearFlag();
+    void clearCommandCount();
     void resetIdleTimer();
     ~UiCommandRegistry();
     UiCommandRegistry();

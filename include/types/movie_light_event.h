@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "types/movie_event.h"
-#include "types/unk_801476D4.h"
+#include "types/directional_light.h"
 
 class GolFileParser;
 
@@ -11,7 +11,7 @@ class GolFileParser;
 // movie's lights; it can flicker, on for `onTime` and off for `offTime` milliseconds.
 class MovieLightEvent : public MovieEvent {
   public:
-    /* 0x20 */ Unk_801476D4 light;
+    /* 0x20 */ DirectionalLight light;
     /* 0x30 */ u32 onTime;
     /* 0x34 */ u32 offTime;
     /* 0x38 */ u32 countdown;

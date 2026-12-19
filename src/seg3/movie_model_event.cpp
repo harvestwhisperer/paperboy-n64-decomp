@@ -273,9 +273,9 @@ void MovieModelEvent::begin(Movie* movie, MovieListener* listener) {
             MovieModelEvent_Track* t = tracks;
             MovieModelEvent_Track* end = &tracks[trackCount];
             for (; t < end; t++) {
-                GolModelBase* m = model->overrideAnim[t->slot];
+                GolModelBase* m = model->overrideModels[t->slot];
                 if (m == NULL) {
-                    m = model->anim[t->slot];
+                    m = model->models[t->slot];
                 }
                 t->track->start(&m->materialTable, t->material, 1);
             }

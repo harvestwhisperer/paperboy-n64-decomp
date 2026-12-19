@@ -50,7 +50,7 @@ struct GolDirEntry {
 class GolFileSource {
   public:
     /* 0x00 */ GolStream* io;
-    /* 0x04 */ s32 unk4;
+    /* 0x04 */ s32 fileOpen;
     /* 0x08 */ GolDirEntry root;
     /* 0x2C */ GolDirEntry::FileEntry* curFile;
     /* 0x30 */ // vtable

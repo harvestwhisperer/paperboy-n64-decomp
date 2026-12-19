@@ -21,7 +21,7 @@ no | decreaseSpeed__12CameraDriver | 800D0698 | 0x2C | - | - | camera_input:1 | 
 no | increaseSpeed__12CameraDriver | 800D06C4 | 0x108 | - | - | camera_input:1 | - | - | 1 | - | - | -
 no | resetSteering__12CameraDriver | 800D07CC | 0x74 | - | reset__12CameraDriver | camera_rig:1 | - | - | 2 | - | - | -
 ro-no ro:order da:- | setCamera__12CameraDriverP13GolCameraBase | 800D0840 | 0x8 | - | - | tbl:_vt.12CameraDriver tbl:_vt.10FreeCamera | - | - | 0 | - | - | -
-no | release__12CameraDriver | 800D0848 | 0x1C | - | - | tbl:_vt.12CameraDriver tbl:_vt.11ChaseCamera tbl:_vt.10FreeCamera | - | scripted_object | 0 | - | - | 11: ui_element billboard_object tu_C2E50 pulsing_object tu_CA5E0 tu_CA700
+no | release__12CameraDriver | 800D0848 | 0x1C | - | - | tbl:_vt.12CameraDriver tbl:_vt.11ChaseCamera tbl:_vt.10FreeCamera | - | scripted_object | 0 | - | - | 11: ui_element billboard_object tu_C2E50 pulsing_object house_object bright_object
 no | setTurnInput__12CameraDriverlffl | 800D0864 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
 no | updateCamera__12CameraDriverll | 800D086C | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
 no | reset__12CameraDriver | 800D0874 | 0xAC | - | - | tbl:_vt.12CameraDriver tbl:_vt.11ChaseCamera tbl:_vt.10FreeCamera | resetSteering__12CameraDriver | scripted_object | 1 | -; shared 1 | - | -
@@ -48,12 +48,12 @@ ro-no ro:shared _vt.12CameraDriver da:- | strafePlusOff__12CameraDriver | 800D0A
 no | strafePlus__12CameraDriver | 800D0AE8 | 0x8 | - | - | tbl:_vt.12CameraDriver | - | - | 0 | - | - | -
 ro-no ro:align da:- | func_800D0AF0 | 800D0AF0 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | func_800D0AF8 | 800D0AF8 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0B00 | 800D0B00 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D0B08 | 800D0B08 | 0x10 | - | - | - | - | - | 1 | - | - | -
-no | func_800D0B18 | 800D0B18 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0B20 | 800D0B20 | 0x10 | - | - | - | - | - | 1 | - | - | -
-open+ ro:ok da:- | func_800D0B30 | 800D0B30 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800D0B38 | 800D0B38 | 0x10 | - | - | - | - | - | 1 | - | - | -
-no | func_800D0B48 | 800D0B48 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:align da:- | func_800D0B50 | 800D0B50 | 0x10 | - | - | - | - | - | 1 | - | - | -
+ro-no ro:align da:- | pitchPlusOff__12CameraDriver | 800D0B00 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | pitchPlus__12CameraDriver | 800D0B08 | 0x10 | - | - | - | - | - | 1 | - | - | -
+no | pitchMinusOff__12CameraDriver | 800D0B18 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:align da:- | pitchMinus__12CameraDriver | 800D0B20 | 0x10 | - | - | - | - | - | 1 | - | - | -
+open+ ro:ok da:- | yawMinusOff__12CameraDriver | 800D0B30 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | yawMinus__12CameraDriver | 800D0B38 | 0x10 | - | - | - | - | - | 1 | - | - | -
+no | yawPlusOff__12CameraDriver | 800D0B48 | 0x8 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:align da:- | yawPlus__12CameraDriver | 800D0B50 | 0x10 | - | - | - | - | - | 1 | - | - | -
 open ro:- da:- | getCamera__12CameraDriver | 800D0B60 | 0xC | - | - | - | - | - | 0 | - | - | 2: n64_render_context collide_object

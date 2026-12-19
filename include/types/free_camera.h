@@ -4,9 +4,9 @@
 #include "common.h"
 #include "types/camera_driver.h"
 
-// free_camera's CameraDriver (one instance gFreeCamera, constructor __10FreeCamera): a free-flying
+// free_camera's CameraDriver (one instance gFreeCamera): a free-flying
 // camera driver: slot 60 integrates the steering values (0x19C..0x1BC) into the camera's
-// position and orientation, slots 63..78 set the four rates to 0 or ±unk1BC.
+// position and orientation, slots 63..78 set the four rates to 0 or ±moveSpeed.
 class FreeCamera : public CameraDriver {
   public:
     FreeCamera();

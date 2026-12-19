@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "types/object_record.h"
+#include "types/vector.h"
 
 class GameObjectManager;
 class ObjectDescDb;
@@ -11,22 +12,16 @@ class ObjectDescDb;
 // (Ldb_Read fills its strings): a word, six heap strings, and two pure virtuals.
 class LevelDb {
   public:
-    /* 0x00 */ ObjectDescDb* unk0; // the object database (gObjectDescDb)
+    /* 0x00 */ ObjectDescDb* objectDescs; // the object database (gObjectDescDb)
     /* 0x04 */ char* sourceFile;
     /* 0x08 */ char* levelName;
     /* 0x0C */ char* description;
     /* 0x10 */ char* date;
     /* 0x14 */ char* textureFile;
     /* 0x18 */ char* unk18;
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ s32 unk28;
-    /* 0x2C */ s32 unk2C;
-    /* 0x30 */ s32 unk30;
-    /* 0x34 */ s32 unk34;
-    /* 0x38 */ s32 unk38;
-    /* 0x3C */ s32 unk3C;
+    /* 0x1C */ Vec3f cameraPos; // where the free camera starts (Ldb_ReadPlacement)
+    /* 0x28 */ Vec3f cameraUp;
+    /* 0x34 */ Vec3f cameraDir;
     /* 0x40 */ s32 unk40;
     /* 0x44 */ // vtable
 

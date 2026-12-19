@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rename class/struct fields, using a compiler to find every access.
+"""Rename class/struct members, using a compiler to find every access.
 
     tools/field_rename.py MAP.tsv [--dry-run] [-j N]
 
@@ -15,8 +15,14 @@ tokens it reports (column-exact, also in headers and macro bodies):
     class 'X' does not have any field named 'old'   constructor initialiser lists
     'old' is not a member of 'X'                 X::old
 
-Renames whose names overlap (a chain a->b, b->c, or two classes' `old` in one round) go in
-separate rounds, in map order. Comments are not updated. Prints what it could not fix; exit
+Each error is resolved to the class that declares the name: the class it reports, or for an implicit
+`this` the class of the enclosing function, then its bases. So one round renames every class's `old`;
+only chains (a->b, b->c) go in separate rounds, in map order.
+
+A row may also name a method: its declarations, definitions and calls are renamed the same way (for
+a virtual one give a row per class that declares it). Then compile, and give the atlas rows the new
+mangled names: `tools/atlas/sync_mangled.py "why" --map MAP.tsv --apply`. Placeholder `func_` methods
+go through `tools/atlas/method_rename.py` instead. Comments are not updated. Prints what it could not fix; exit
 status 1 if anything is left. Then build: `make all-versions` (field names never change code).
 """
 from __future__ import annotations
@@ -79,10 +85,19 @@ def sources():
     return out
 
 
-def rename_decl(cls, old, new, dry):
+def class_files():
+    """class -> the files that define it."""
+    out = {}
+    for p in sources():
+        for m in re.finditer(r"\b(?:class|struct|union)\s+(\w+)\b[^;{()]*\{", mask_comments(p.read_text(encoding="latin1"))):
+            out.setdefault(m[1], []).append(p)
+    return out
+
+
+def rename_decl(cls, old, new, dry, files):
     """Rename the member declaration of cls.old (depth-1 tokens of the body); the header path."""
     hits = []
-    for p in sources():
+    for p in dict.fromkeys(files.get(cls, [])):
         text = p.read_text(encoding="latin1")
         body = find_body(text, cls)
         if not body:
@@ -113,42 +128,79 @@ def rename_decl(cls, old, new, dry):
     return p, None
 
 
-def check(path):
-    """Errors of one file over every version and NON_MATCHING setting."""
-    out = set()
-    for v in VERSIONS:
-        for nm in ([], ["-DNON_MATCHING"]):
-            r = subprocess.run(CHECK + CPPFLAGS + [f"-D{v}"] + nm + [str(path)], cwd=ROOT,
-                               capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
-            for m in ERR.finditer(r.stderr):
-                i = next(i for i in range(len(ERRS)) if m.group(f"old{i}"))
-                out.add((m.group("file"), int(m.group("line")), int(m.group("col")), m.group(f"old{i}"), i == 1))
+def class_bases():
+    """class -> its direct bases, over every header and source."""
+    out = {}
+    for p in sources():
+        for m in re.finditer(r"\b(?:class|struct)\s+(\w+)\s*(?::\s*([^{;()]*))?\{", mask_comments(p.read_text(encoding="latin1"))):
+            out.setdefault(m[1], []).extend(re.findall(r"\w+(?=\s*(?:,|$))", (m[2] or "").strip()))
     return out
 
 
-def fix(errors, renames, shadowed):
+def resolve(cls, old, renames, bases):
+    """The new name of `old` seen from class `cls`: its own rename, else the nearest base's."""
+    todo, seen = [cls], set()
+    while todo:
+        c = todo.pop(0)
+        if c in seen:
+            continue
+        seen.add(c)
+        if (c, old) in renames:
+            return renames[c, old]
+        todo += bases.get(c, [])
+    return None
+
+
+CONTEXT = re.compile(r"^[^\n]*?: (?:In [^\n]*'([^'\n]*)'|At global scope)[^\n]*$", re.M)
+
+
+def check(path):
+    """Errors of one file over every version (and NON_MATCHING setting, while any file has one)."""
+    out = set()
+    for v in VERSIONS:
+        for nm in ([], ["-DNON_MATCHING"]) if "NON_MATCHING" in path.read_text(encoding="latin1") else ([],):
+            r = subprocess.run(CHECK + CPPFLAGS + [f"-D{v}"] + nm + [str(path)], cwd=ROOT,
+                               capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
+            contexts = [(m.start(), m[1] or "") for m in CONTEXT.finditer(r.stderr)]
+            for m in ERR.finditer(r.stderr):
+                i = next(i for i in range(len(ERRS)) if m.group(f"old{i}"))
+                if i == 1:
+                    fn = next((c for pos, c in reversed(contexts) if pos < m.start()), "")
+                    q = re.search(r"(\w+)::~?\w+(?:<[^>]*>)?\(", fn)
+                    cls = q[1] if q else ""
+                else:
+                    cls = m.group(f"cls{i}").split("::")[-1]
+                out.add((m.group("file"), int(m.group("line")), int(m.group("col")), m.group(f"old{i}"), i == 1, cls))
+    return out
+
+
+def fix(errors, renames, shadowed, bases):
     """Rewrite the reported tokens; returns the errors it could not fix. An implicit member
     access (no `->`/`.`) becomes `this->new` in a file that already used `new` as a name before
     the rename (a parameter or local of that name would otherwise capture it)."""
     left = []
     by_file = {}
-    for f, line, col, old, implicit in errors:
-        by_file.setdefault(f, []).append((line, col, old, implicit))
+    for f, line, col, old, implicit, cls in errors:
+        by_file.setdefault(f, []).append((line, col, old, implicit, cls))
     for f, items in by_file.items():
         p = ROOT / f if not Path(f).is_absolute() else Path(f)
         lines = p.read_text(encoding="latin1").split("\n")
         key = str((ROOT / f).resolve())
-        for line, col, old, implicit in sorted(set(items), key=lambda t: (t[0], -t[1])):
-            if old not in renames:
-                left.append(f"{f}:{line}:{col}: {old}")
+        done = set()
+        for line, col, old, implicit, cls in sorted(set(items), key=lambda t: (t[0], -t[1])):
+            if (line, col) in done:
+                continue
+            new = resolve(cls, old, renames, bases)
+            if not new:
+                left.append(f"{f}:{line}:{col}: {cls}::{old}")
                 continue
             ln = lines[line - 1]
             c = col - 1
             if ln[c:c + len(old)] == old and not re.match(r"\w", ln[c + len(old):c + len(old) + 1] or " "):
-                new = renames[old]
                 if implicit and new in shadowed.get(key, ()):
                     new = "this->" + new
                 lines[line - 1] = ln[:c] + new + ln[c + len(old):]
+                done.add((line, col))
             else:
                 left.append(f"{f}:{line}:{col}: {old} (token not at the column)")
         p.write_text("\n".join(lines), encoding="latin1")
@@ -175,17 +227,14 @@ def affected(renames):
 
 
 def rounds(rows):
-    """Split the map into rounds with no shared names; a row goes after every round that shares
-    one of its names (chains keep map order)."""
-    out = []
+    """Split the map where a row's new name is an old one (or the reverse) of the round so far."""
+    out = [[]]
     for cls, old, new in rows:
-        last = -1
-        for i, r in enumerate(out):
-            if {old, new} & {n for _, o, nw in r for n in (o, nw)}:
-                last = i
-        if last + 1 == len(out):
+        olds = {o for _, o, _ in out[-1]}
+        news = {n for _, _, n in out[-1]}
+        if new in olds or old in news:
             out.append([])
-        out[last + 1].append((cls, old, new))
+        out[-1].append((cls, old, new))
     return out
 
 
@@ -202,6 +251,8 @@ def main():
         f = line.split("\t")
         rows.append((f[0], f[1], f[2]))
     problems = []
+    bases = class_bases()
+    files = class_files()
     for rnd in rounds(rows):
         # names already in use per file, before this round's declarations change
         news = {new for _, _, new in rnd}
@@ -211,27 +262,35 @@ def main():
             shadowed[str(p.resolve())] = news & words
         renames = {}
         for cls, old, new in rnd:
-            p, err = rename_decl(cls, old, new, a.dry_run)
+            p, err = rename_decl(cls, old, new, a.dry_run, files)
             if err:
                 problems.append(err)
                 continue
-            renames[old] = new
+            renames[cls, old] = new
             print(f"{cls}::{old} -> {new} ({p.relative_to(ROOT)})")
         if a.dry_run or not renames:
             continue
-        cpps = affected(renames)
-        for _ in range(4):
+        olds = {o for _, o in renames}
+        # definitions and qualified names
+        qual = re.compile(r"\b(\w+)::(" + "|".join(map(re.escape, olds)) + r")\b")
+        for p in sources():
+            text = p.read_text(encoding="latin1")
+            masked = mask_comments(text)
+            for m in reversed([m for m in qual.finditer(masked) if (m[1], m[2]) in renames]):
+                text = text[:m.start(2)] + renames[m[1], m[2]] + text[m.end(2):]
+            if len(text) != len(masked) or text != p.read_text(encoding="latin1"):
+                p.write_text(text, encoding="latin1")
+        cpps = affected(olds)
+        # GCC reports an undeclared name once per function, so a file may need many passes: only the
+        # files that still had errors are checked again
+        while cpps:
             with ThreadPoolExecutor(a.jobs) as ex:
-                errs = set().union(*ex.map(check, cpps)) if cpps else set()
-            errs = {e for e in errs if e[3] in renames}
-            if not errs:
-                break
-            left = fix(errs, renames, shadowed)
+                found = {p: {e for e in r if e[3] in olds} for p, r in zip(cpps, ex.map(check, cpps))}
+            cpps = [p for p in cpps if found[p]]
+            left = fix(set().union(*found.values()), renames, shadowed, bases) if cpps else []
             if left:
                 problems += left
                 break
-        else:
-            problems.append(f"round {list(renames)}: errors remain after 4 passes")
     for p in problems:
         print("problem:", p)
     return 1 if problems else 0

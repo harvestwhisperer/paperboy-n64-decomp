@@ -64,7 +64,7 @@ no | getAlphaOverride__15GolRenderDevice | 80026978 | 0xC | - | - | - | - | - | 
 no | getAlphaOverrideMode__15GolRenderDevice | 80026984 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | hasAlphaOverride__15GolRenderDevice | 80026990 | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component
 no | getCameraPosition__15GolRenderDevicePf | 8002699C | 0x34 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | getCameraNearFrustum__15GolRenderDeviceP15FrustumNearData | 800269D0 | 0x54 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | getCameraFarFrustum__15GolRenderDeviceP14FrustumFarData | 800269D0 | 0x54 | - | - | - | - | - | 0 | - | - | -
 no | getFrustum__15GolRenderDevice | 80026A24 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getLight__15GolRenderDevicel | 80026A2C | 0x14 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getLightCount__15GolRenderDevice | 80026A40 | 0xC | - | - | - | - | - | 0 | - | - | 1: cinema_scene
@@ -74,9 +74,9 @@ no | getCameraFrustum__15GolRenderDeviceP11FrustumData | 80026A64 | 0x54 | - | -
 no | func_80026AB8 | 80026AB8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80026AC4 | 80026AC4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | usesAlphaColorKey__15GolRenderDevice | 80026AD0 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80026ADC | 80026ADC | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component
-no | func_80026AE8 | 80026AE8 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_80026AF4 | 80026AF4 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | alphaTestsColorKey__15GolRenderDevice | 80026ADC | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component
+no | blendsColorKey__15GolRenderDevice | 80026AE8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | drawsColorKey__15GolRenderDevice | 80026AF4 | 0xC | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | isAntiAliased__15GolRenderDevice | 80026B00 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isZBufferEnabled__15GolRenderDevice | 80026B0C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | hasZBuffer__15GolRenderDevice | 80026B18 | 0xC | - | - | - | - | - | 0 | - | - | 3: sound_system_base gol_stream game_component

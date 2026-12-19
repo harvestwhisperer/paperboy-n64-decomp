@@ -17,7 +17,7 @@ class StrictPathMotion : public MotionState {
     /* 0x10 */ f32 speed;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 forward;
-    /* 0x1C */ s32 unk1C; // key 0x3C (0 or not), else obj->unk70->unk8C
+    /* 0x1C */ s32 facePath; // key 0x3C (0 or not), else obj->desc->facePath
     /* 0x20 */ f32 dist;
     /* 0x24 */ Vec3f lastPos;
     /* 0x30 */ u32 lastSeg;

@@ -5,7 +5,7 @@ LevelInfo	unk2C	houseCount	UDB HouseCount (LevelSign::drawCounts)
 LevelInfo	unk58	untimed	UDB Untimed (GameSession::create)
 Trail	unk12C	curveLift	EDB Curve (Trail::addCurve)
 Trail	unk130	curveBulge	EDB Curve (Trail::addCurve)
-RouteMap	unk30	playerMarkX	SCB PlayerMark (drawPlayerIcon)
+RouteMap	unk30	playerMarkX	SCB PlayerMark (drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera)
 RouteMap	unk34	playerMarkY	SCB PlayerMark
 RouteMap	unk38	playerMarkZ	SCB PlayerMark
 OdbRecord	unk8	value	ODB Value

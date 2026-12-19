@@ -53,8 +53,8 @@ s32 D_801272B0 = 0;
 s32 D_801272B4 = 0;
 s32 D_801272B8 = 0;
 s32 D_801272BC = 0;
-s32 D_801272C0 = 1;
-s32 D_801272C4 = 1;
+s32 gDrawObjects = 1;
+s32 gDrawCollisionWorld = 1;
 s32 D_801272C8 = 0;
 s32 D_801272CC = 0;
 TrackObjManager* gTrackObjManager = NULL;
@@ -95,9 +95,9 @@ void TrackObjManager::loadHouseSets() {
     ColorRGBA color;
     u32 i;
 
-    binary = gGameContextPtr->unk10;
-    factory = gGameContextPtr->unk48->unk6C;
-    device = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+    binary = gGameContextPtr->binaryFiles;
+    factory = gGameContextPtr->app->platform;
+    device = gGameContextPtr->app->renderDevice;
     color.r = 0x38;
     color.g = 0x48;
     color.b = 0x72;
@@ -321,7 +321,7 @@ void TrackObjManager::releaseMaterials(const char* name, N64MaterialSet* materia
 }
 
 // The skeleton `name`.SDB (.SDF); with `bbb`, also the data of `name`.BBB (.BBF).
-GolSkeletonBase* TrackObjManager::acquireSkeleton(const char* name, void** bbb) {
+GolSkeletonBase* TrackObjManager::acquireSkeleton(const char* name, BbbRecord** bbb) {
     char path[16];
     s32 i;
 
@@ -336,7 +336,7 @@ GolSkeletonBase* TrackObjManager::acquireSkeleton(const char* name, void** bbb) 
             items[i] = Bbb_Read(name);
         }
         refs[i]++;
-        *bbb = items[i];
+        *bbb = (BbbRecord*)items[i];
     }
     if (binary) {
         Name8_MakeFileName(path, name, "SDB");
@@ -353,7 +353,7 @@ GolSkeletonBase* TrackObjManager::acquireSkeleton(const char* name, void** bbb) 
     return (GolSkeletonBase*)items[i];
 }
 
-void TrackObjManager::releaseSkeleton(const char* name, GolSkeletonBase* skeleton, void** bbb) {
+void TrackObjManager::releaseSkeleton(const char* name, GolSkeletonBase* skeleton, BbbRecord** bbb) {
     char path[16];
     s32 i;
 
@@ -377,7 +377,7 @@ void TrackObjManager::releaseSkeleton(const char* name, GolSkeletonBase* skeleto
         i = findResource(path);
         refs[i]--;
         if (refs[i] == 0) {
-            delete[] (u8*)*bbb;
+            delete[] *bbb;
             *bbb = NULL;
         }
     }
@@ -440,7 +440,7 @@ void TrackObjManager::releaseAnims(const char* name, GolAnimationTable* anims) {
 }
 
 // The BDB (.BDF) file `name`.
-BspTree* TrackObjManager::acquireBdb(const char* name) {
+BspTree* TrackObjManager::acquireBspTree(const char* name) {
     char path[16];
     s32 i;
 
@@ -459,7 +459,7 @@ BspTree* TrackObjManager::acquireBdb(const char* name) {
     return (BspTree*)items[i];
 }
 
-void TrackObjManager::releaseBdb(const char* name, BspTree* obj) {
+void TrackObjManager::releaseBspTree(const char* name, BspTree* obj) {
     char path[16];
     s32 i;
 
@@ -499,13 +499,13 @@ void TrackObjManager::deleteAnimEntity(GolAnimatedEntity* e) {
 }
 
 // An entity of the current object's model with its BSP tree (BDB).
-GolBspModelEntity* TrackObjManager::makeCulledEntity() {
+GolBspModelEntity* TrackObjManager::makeBspEntity() {
     GolBspModelEntity* e = new GolBspModelEntity;
-    e->setModelTree(cur->model, cur->unk30, 1e37f);
+    e->setModelTree(cur->model, cur->bspTree, 1e37f);
     return e;
 }
 
-void TrackObjManager::deleteCulledEntity(GolBspModelEntity* e) {
+void TrackObjManager::deleteBspEntity(GolBspModelEntity* e) {
     e->reset();
     delete e;
 }
@@ -581,7 +581,7 @@ void TrackObjManager::releaseModel(const char* name, s32 own, N64Model* model) {
     }
 }
 
-void TrackObjManager::func_800CA40C() {
+void TrackObjManager::beginScene() {
     switch (gGameSubContext->getState()) {
         case 1:
             device->beginScene(1);
@@ -592,7 +592,7 @@ void TrackObjManager::func_800CA40C() {
     }
 }
 
-void TrackObjManager::func_800CA3E0() {
+void TrackObjManager::endScene() {
     device->endScene();
 }
 
@@ -602,21 +602,21 @@ void TrackObjManager::func_800CA3E0() {
 void TrackObjManager::drawWorld() {
     D_801272B0 = 0;
     D_801272B4 = 0;
-    func_800CA40C();
+    beginScene();
     s32 inWorld = FALSE;
     GameState* state = gSessionRunner->child;
     GameObjectManager* objects = gGameObjectManager;
     if (state->loadsLevelData()) {
-        inWorld = gUiManager->unkB4 == 0;
+        inWorld = gUiManager->paused == 0;
     }
     if (inWorld) {
-        GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+        GolRenderDevice* dev = gGameContextPtr->app->renderDevice;
         CameraRig* rig = gCameraRig;
 
         gUiManager->saveCamera();
         if (!gGameObjectManager->drawBackdrop()) {
-            N64Camera* view = rig->unk8;
-            dev->setCamera(rig->unkC);
+            N64Camera* view = rig->gameCamera;
+            dev->setCamera(rig->uiCamera);
             dev->applyCamera();
             GameObject* bg = gObjectNameTable->find("BG");
             bg->appear();
@@ -627,15 +627,15 @@ void TrackObjManager::drawWorld() {
             dev->setCamera(view);
             dev->applyCamera();
         }
-        CollideObject* world = gCollisionManager->unk0.world;
+        CollideObject* world = gCollisionManager->ground.world;
         if (gCheatCodes->unk23C != 0) {
             dev->vfunc50();
         }
-        if (D_801272C4 != 0) {
+        if (gDrawCollisionWorld != 0) {
             world->render();
         }
         world->disappear();
-        if (D_801272C0 != 0) {
+        if (gDrawObjects != 0) {
             device->vfunc53();
             objects->draw();
         }
@@ -646,10 +646,10 @@ void TrackObjManager::drawWorld() {
     }
     gUiManager->draw();
     device->endScene();
-    gGameContextPtr->unk48->swapBuffers();
+    gGameContextPtr->app->swapBuffers();
 }
 
-void TrackObjManager::func_800CA3D8(s32 dt) {
+void TrackObjManager::update(s32 dt) {
 }
 
 // The bounding volume `name`.BVB (.BVF).
@@ -706,13 +706,13 @@ static inline void setBillboardImage(GolBillboard* b, GolMaterial* material, f32
 
 GolBillboard* TrackObjManager::makeBillboard(const char* name) {
     GolBillboard* b = new GolBillboard;
-    Unk_800CA08C* rec = (Unk_800CA08C*)gEffectDatabase->findByName(name);
+    EffectType1Record* rec = (EffectType1Record*)gEffectDatabase->findByName(name);
 
-    rec->unk4 = 1;
+    rec->used = 1;
     if (rec != NULL) {
         f32 width = rec->width;
         f32 height = rec->height;
-        EffectRecordVec3 v = rec->unk38;
+        Vec3f v = rec->offset;
         setBillboardImage(b, cur->materials->getMaterial(0), width, height);
     } else {
         GolMaterial* material = cur->materials->getMaterial(0);
@@ -730,8 +730,8 @@ ParticleSystem* TrackObjManager::makeParticles() {
     return new ParticleSystem;
 }
 
-void TrackObjManager::deleteParticles(void* p) {
-    delete (ParticleSystem*)cur->unk3C;
+void TrackObjManager::deleteParticles(ParticleSystem* p) {
+    delete cur->particles;
 }
 
 Trail* TrackObjManager::makeTrail() {
@@ -739,6 +739,6 @@ Trail* TrackObjManager::makeTrail() {
 }
 
 // Deletes the current object's trail (the argument is not used).
-void TrackObjManager::deleteTrail(void* p) {
-    delete (Trail*)cur->unk3C;
+void TrackObjManager::deleteTrail(Trail* p) {
+    delete cur->trail;
 }

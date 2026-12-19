@@ -167,7 +167,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `if (d < end) { s = src; do ... }` form adds an instruction (`blitRaw__10GolSurfacellPUclP7GolRect`).
 - `x > 0x40 ? 0x40 : x` inverts the branch; an if/else matches (`GolFileSource::readLine`).
 - `archive[i].io` on a 0x34-byte struct hoists the `lui`; the ROM's late global load comes from
-  `*(T**)((u32)(i * sizeof(GolFileSource)) + (u32)gGolStreamArchives)` (`RomFile_GetRomAddress`, `selectDriver`).
+  `*(T**)((u32)(i * sizeof(GolFileSource)) + (u32)gGolStreamArchives)` (`getRomAddress__7RomFile`, `selectDriver`).
 - A local `union { s32; f32; }` is the same code as `*(f32*)&s32var`.
 - Leaving a `do`/`while` with `goto` past the code after it lays blocks out differently from
   `break` (`strncpy`, `strncat`).
@@ -228,7 +228,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A one-slot loop (`i < N_ANIM_SLOTS`, 1) compiles to `beq i, $zero` back with a `u32`
   counter and `blez` with `s32` (`clearPosedFrames__17GolAnimatedEntity`).
 - A `switch` on masked bits inside a loop is a binary decision tree on the middle case with
-  every case constant hoisted into a register (`computeMaxDlSize__8N64ModelP17N64Model_NodeList`, `computeDlSize__8N64ModellUl`).
+  every case constant hoisted into a register (`computeMaxDlSize__8N64ModelP7BspTree`, `computeDlSize__8N64ModellUl`).
 - Junk after a vtable can read as one more `{0, function}` entry (`0, func_8000C6A0` after
   `TiledSurface`'s, `0, restoreColors__14GolWorldEntity` after `N64TiledSurfaceSet`'s, `open__9GolStreamPCcll` after
   `N64Material`'s): count slots from a subclass's vtable or from pal, where the junk differs.
@@ -339,7 +339,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `a[i++] = v;` reuses the loaded index for the increment; `a[i] = v; i++;` reloads it
   (`refillJitter__11TrailEffect`).
 - A loop walking an array with a pointer the ROM keeps (`a0`, `a1 = a0 + 16`) is written with
-  that pointer (`entry++` beside `i++`, in the ROM's increment order) (`removeHandle__18EffectResourceListP12Unk_800CAA20`).
+  that pointer (`entry++` beside `i++`, in the ROM's increment order) (`removeHandle__18EffectResourceListP8TrackObj`).
 - A loop whose body calls an inline helper (even a cast-only accessor) stays unrotated: write
   the cast in place where the ROM's loop is rotated (`findByName__14EffectDatabasePCc`).
 - `delete` of an object whose class has a destructor calls `_._<class>` with 3; until the
@@ -537,7 +537,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A `u8` field read into a `u8` local is masked again (`andi 0xFF`) before compares; a `u32`
   local is not (`pressAccelerate__6Player`).
 - A call result the ROM compares without masking (`lbu` in the callee) has an `s32` return
-  type, not `u8` (`getAt__9TokenListl` from `isOnRamp__6Player`).
+  type, not `u8` (`getAt__9TokenListl` from `isInTurbo__6Player`).
 - The vtable of a class whose methods are all overrides is emitted with the first virtual
   *declared* in the class: when that one is parked (`INCLUDE_ASM`), declare a compiled virtual
   first (`PlayerInput::vfunc5`, player_input).
@@ -553,7 +553,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `(flags >> 16) & 1` on a `u32` field gives `lhu; andi 1`, `(flags >> 7) & 1` gives `lbu 3;
   srl 7` (game_object's in-class accessors).
 - An in-class accessor `if (a) return x; return 0;` lays out differently out of line and inlined;
-  `s32 r; if (a) r = x; else r = 0; return r;` matched both (`canPlaySounds__10GameObject`).
+  `s32 r; if (a) r = x; else r = 0; return r;` matched both (`isRunning__10GameObject`).
 - Locals declared in a loop body keep it top-tested even when only assigned there: declaring
   `r`, `g`, `b` before the loop gave the ROM's rotated loop (`setBrightness__10GameObjectl`).
 - A body-local result (`s32 differs = cmp(...); if (differs == 0) return p;`) keeps a list
@@ -578,7 +578,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   local at that point in the source; reading it later where it is used gives a late load
   (`update__10RoundClockUl`: `GameSubContext* sub = gGameSubContext;` before the `shown` ladder).
 - A method one caller calls with an extra argument it ignores (the ROM sets `$a1` there and not
-  at another call): declare both forms with the same asm label (`RoundClock::func_800CF644`).
+  at another call): declare both forms with the same asm label (`RoundClock::startEnding__10RoundClock`).
 - `switch` range tests come out `slti` on an `s32` and `sltiu` on a `u32` operand: the ROM's
   `sltiu` needs `switch ((u32)field)` (`isGoalMet__10LevelTable`).
 - `if (i == 0) { if (x != 0) return 1; } return 0;` gives the ROM's `bnel` with the 0 in the delay
@@ -621,7 +621,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   built object once `make` has run); defining them `inline` out of class in the TU, before their
   first user, also works (`InputRouter_Port`, `input_router`).
 - A clamp the ROM writes as `lwc1 v; lwc1 max; c.lt.s max, v` is `if (v > max)`; `if (max < v)`
-  loads `max` first (`updateSlope__11ChaseCamera`, `updateCamera__10FreeCamerall`).
+  loads `max` first (`updateSideOffset__11ChaseCamera`, `updateCamera__10FreeCamerall`).
 - A switch's case bodies are laid out in source order: the ROM order of the bodies gives the
   case order, with `case -1: break;` when the jump table starts one below the first case
   (`menu_input`, `camera_input`, `processEvents__11InputRouter`).
@@ -630,7 +630,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`CollisionManager`, collision_manager).
 - `.set alias, undefined_symbol` (a compiler name for another TU's asm function, e.g.
   `_._14ScriptedObject = _._14ScriptedObject`) resolves inside the one object only and is not exported:
-  repeat it in every TU that needs it (tu_D01A0 .. collide_object).
+  repeat it in every TU that needs it (vehicle_object .. collide_object).
 - A message object built in a named local and passed by value to a global's method loads the
   global after the argument copy only when it is read through a `static inline` getter
   (`dispatcher()->send__17MessageDispatcherG15DispatchMessagel(msg, 1)`, `advance__11Collectablel`). An out-parameter scalar declared in
@@ -638,7 +638,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Zeroing a float vector one statement per component gives `sw $zero`; the chained
   `a.x = a.y = a.z = 0.0f` goes through `mtc1` (`advance__11Collectablel`).
 - A test of bit 16 of a `u32` flag word compiled as `lhu 0x94; andi 1` is `(flags >> 16) & 1`
-  (the accessor `func_800FA9E0__10GameObject`); no `u16` view is needed (`begin__16StationaryMotion`).
+  (the accessor `isPaper__10GameObject`); no `u16` view is needed (`begin__16StationaryMotion`).
 - A ROM vtable placed before the literals of the functions after it: either those functions are
   an out-of-class `inline` tail emitted by `#pragma implementation` in reverse order (rising_motion,
   rotating_motion, chase_motion; a subclass constructor defined after the base's inline one inlines it), or,
@@ -798,7 +798,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `t->a[0] = t->a[1] = 0.0f` stores `a[1]` first through an FPR (`mtc1 $zero`); the separate
   stores give `sw $zero` (`startJump__12TrickCounter`'s out-of-line copy).
 - `half = strlen(s) >> 1` converted to float goes through a double (unsigned); the ROM's
-  `srl; cvt.s.w` is `(s32)(strlen(s) >> 1)` (`emitText__14ParticleEffectPCcl`).
+  `srl; cvt.s.w` is `(s32)(strlen(s) >> 1)` (`emitText__14ParticleEffectPCcP10GameObject`).
 - The low byte of a `u16` table entry (`lbu 1(addr)`) is `(u8)table[i]`; reading it through a
   `u8*` folds the 1 into the table's address (`draw__11TrailEffect`).
 - A product the ROM loads first (`e->scale * anim->unk40` before `speed * 30.0f`) is a local
@@ -905,7 +905,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   is in an inlined helper taking the address; written in place it is kept in a saved register
   (`trackName`, `enterTrackDir__15TrackObjManager`; the game states' `vfunc3` above is the same shape).
 - A pointer in `$v1` and its vtable in `$v0` at a virtual call after a call whose result seems unused: the call is in both
-  arms of a test of that result and was merged (`func_800CA40C`).
+  arms of a test of that result and was merged (`beginScene__15TrackObjManager`).
 - `lw $s4` for `this` and the next saved register for a global read later, swapped: the function's first lines were an
   inlined method (`drawWorld__15TrackObjManager`).
 - `const char* name = obj->name; if (name[0] != 0) { char path[N]; f(path, name, ...); }` sets the name argument before the
@@ -943,18 +943,18 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   parsed. A vector several functions copy from one label needs no shared variable (`route_map`).
 - A variable's loop depth weighs its references in the allocator (`cc1pln64 -dl -dg`: "used N times across M insns", priority
   `floor(log2 N) * N / M`). When the ROM keeps a value used twice in a register and spills one used more, compute the
-  references it needs: each extra one per use is one more loop around the uses, a macro's `do { } while (0)` (`drawMarkers`, two).
+  references it needs: each extra one per use is one more loop around the uses, a macro's `do { } while (0)` (`drawMarkers__8RouteMapl`, two).
 - A flag that is always 0, tested through `$t3` loaded just before (`addu $t3, $zero, $zero; beqz $t3`): one variable set once outside the
-  loop, spilled and replaced by its constant (`drawMarkers`, `debug`).
+  loop, spilled and replaced by its constant (`drawMarkers__8RouteMapl`, `debug`).
 - A variable first set to a constant and later reused for a call's result is allocated after the block's temporaries, so it
   takes `$v1` (`s32 r = -1; nearest = r; ... r = getVar(); if ((s8)r != 0)`, `findNearestShown__8RouteMapP5Vec3f`).
 - An element's address the ROM puts in a register before reading its three floats (`addu $v0, $s2, $s3; addiu $v0, 0x160; lwc1 0($v0)`)
-  comes from an inline helper taking the address (`vec3_distSq(pos, &houses[i])`, `updateNearest`, `checkNearHouse`); written in
+  comes from an inline helper taking the address (`vec3_distSq(pos, &houses[i])`, `updateNearest__8RouteMapP5Vec3f`, `checkNearHouse__8RouteMapl`); written in
   place the floats are read off the base (`lwc1 0x160($s0)`).
 - A struct's float member stored through a cast to `f32*` invalidates every loaded global for cse; through a cast to a struct
   (`((Vec2f*)&p->field)->x`) it does not (`applyLevelPlacement__8RouteMap`: one load of the global for three stores).
 - `if (a) f(x, "A"); else f(x, "B");` with `x` read through an inline getter into a local loads it once into `$v1` and copies it in the branch's delay
-  slot (`drawPlayerIcon`).
+  slot (`drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera`).
 - `n64_render_context` was built `-O3` without a static pair. The signs: a vtable ahead of a later function's literal, with the
   literals of the large functions before it, then a tail of small functions; the same few instructions in several
   functions (a ring allocator, a matrix setter) that also exist as a method of their own.
@@ -1047,14 +1047,14 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A value rebuilt from memory at each use in a register nothing else needs (`lui $a3; addiu $a3; lbu $a2,
   0($a3)`), and block copies that start at `$a3` instead of `$t0`: a variable initialised from a constant that
   got no register, reloaded from its constant in `.rodata` (`char suffix[1] = { 'A' };` as the first local,
-  `TextRenderer_Init`). A 1-byte constant between string literals is such an initialiser.
+  `init__12TextRendererll`). A 1-byte constant between string literals is such an initialiser.
 - A statement before the declarations (`text->factory = g;` then `const char* names[64] = { ... };`) runs
-  before the tables are copied; locals keep their place in the frame (`TextRenderer_Init`).
+  before the tables are copied; locals keep their place in the frame (`init__12TextRendererll`).
 - A load whose value nothing uses is `s32 c = o->x; o->x = c;`: cse drops the store, the load stays
   (`drawFormatted__12TextRendererPCcPvfffl`).
 - An element address computed again after a call that stands in one arm of an `if` (`andi; sll; addu`
   repeated): the arms are an `if`/`else` (or two `return`s of an inline helper); `x = NULL; if (a) x = f();`
-  lets cse carry the address over the skipped block (`findFontMaterial` in `TextRenderer_Init`).
+  lets cse carry the address over the skipped block (`findFontMaterial` in `init__12TextRendererll`).
 - `if (a) { long } else { short }` in a loop puts the short arm after the long one with no label before the
   long one, so reload keeps a spilled value in its register into it; `if (!a) { short; continue; }` reloads it.
 - `line[n] = ' '; line[n + 1] = '\0'; n++;` is `addiu $v0, $s2, 1; addu $s2, $v0`; `line[n++] = ' ';
@@ -1069,7 +1069,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `u32 pages = 123;` after a call in the source moves past the call's argument setup but still before the call
   (`hasRoomForSave__11PakSaveMenuP13PakFileSystem`, `isPakFull__11PakSaveMenu`).
 - A local object's destructor call repeated with `addu $a0, $s1` in some arms and `addiu $a0, $sp, N` in others: those
-  arms `return` (`askDeleteSave__11PakSaveMenu`).
+  arms `return` (`overwriteSave__11PakSaveMenu`).
 - `memcpy(&local, bytes, sizeof(local))` from a byte array tests the alignment at run time and has both copy loops;
   a struct assignment through a cast has one (`readSave__11PakSaveMenuPl`).
 - An array element's address built as `(index + frame) + offset`, sharing the frame's base register with another local,
@@ -1115,10 +1115,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   pointer as locals before `gSPVertex(gfx++, ...)` (`buildDisplayList__8N64Model...`).
 - `andi $v0; addu $t2, $v0` for a value that is used and then counted up: a second variable (`n = slot;`) for the loop.
 - A `-O3` size limit on the uid (3 * 8 * (8 + arguments)) is reached with few instructions to spare: `for (u32 i = 0; ...)` creates one
-  insn less than `u32 i; ... for (i = 0; ...)` and moved `computeMaxDlSize__8N64ModelP17N64Model_NodeList` (240) to the tail.
+  insn less than `u32 i; ... for (i = 0; ...)` and moved `computeMaxDlSize__8N64ModelP7BspTree` (240) to the tail.
 - A single pointer local set from a `static inline` getter of a global explains two registers for it (`lw $a1; ...; addu
   $s3, $a0`): cse uses the getter's result in the first block and the local after it. Writing two locals gives the same
-  code, the getter also its RTL size (`beginRoundSummary__10LevelTable`, `isScoredLevel__10LevelTable`,
+  code, the getter also its RTL size (`beginRoundSummary__10LevelTable`, `showsTargetArrow__10LevelTable`,
   `load__10LevelTablePCc`).
 - `-O3` TU boundaries without a pad: large functions standing after a tail's end (a constructor) start a new object; a
   small function called with `jal` by functions written after it is in another object; objects start on 16
@@ -1215,9 +1215,9 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `lw $v0, head; beqz $v0; addu $v1, $v0`: the getter is called twice (`if (getFree() != NULL) { p = getFree(); ...`)
   (`takeParticle__14ParticleSystem`).
 - `while (1) { s32 left = n--; if (left == 0) break; ... }` gives `addu $v0, $s4; beqz $v0; addiu $s4, -1`; `while (n-- != 0)` compares
-  with -1 after the decrement (`emit__14ParticleEffectlP5Vec3fl`).
+  with -1 after the decrement (`emit__14ParticleEffectP10GameObjectP5Vec3fl`).
 - `s32 ch = *str` in a `while (*str != '\0')` loop keeps the test's `$v0` and copies it (`addu $s0, $v0`); a `char` or `u8` local is the
-  tested register itself (`emitText__14ParticleEffectPCcl`).
+  tested register itself (`emitText__14ParticleEffectPCcP10GameObject`).
 - A constant passed twice (`li $a3, 20; addu $v0, $a3; sw $v0, 0x10($sp)`), set ahead of the loads of the other arguments: object and
   arguments all come from inline getters (`systemOf(handle)->init(platform(), device(), 20, 20)`, `loadParticle__14EffectDatabaseP20ParticleEffectRecord`).
 - `*handle->unk3C = x` through an `s32*` against a struct field (`((Trail*)handle->unk3C)->platform = x`): only past the field store is the
@@ -1508,7 +1508,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`getExtents__8TrackObjP5Vec3f`). Look in the class's header for an inline getter before inventing one.
 - `birthing_insn_p` (first scheduling): an instruction that sets a register with one set and kills none is placed as late as possible. Sets that
   combine removes don't count. To move such an instruction up: a second surviving set, or a loop note (`DEBUG_ASSERT`) that ends the stretch the
-  scheduler sees (`findNearestMarker` in `updateMarkerKeys`: the note stands right before the store).
+  scheduler sees (`findNearestMarker` in `updateMarkerKeys__8RouteMap`: the note stands right before the store).
 - `#pragma interface` that only kept a vtable out can go once the class has its names: 9 of 17 TUs matched whole at once, the other 8 were `-O3`
   files in ROM order (`tools/tu_check.py -O3` gives the ROM's size with the small functions misplaced: the sign).
 - One large function of an `-O3` TU has a place of its own among the tail's functions in the source: a string literal of a tail function before or after its
@@ -1538,4 +1538,4 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   loop level, `do { } while (0)` included; the life of a register with a constant or a parameter's value counts double) and look for a
   nesting that gives the ROM's order. One more level around the loop's body and the same around the block before it fits `showCodes__10CheatCodes`.
 - A constant set before a block copy and stored after the next load: an inline helper takes it as an argument ahead of the pointer
-  (`findNearestMarker(map, -1, &pos)`); as a local of the helper it is set after the pointer (`updateMarkerKeys`).
+  (`findNearestMarker(map, -1, &pos)`); as a local of the helper it is set after the pointer (`updateMarkerKeys__8RouteMap`).

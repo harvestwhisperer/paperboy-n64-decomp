@@ -43,12 +43,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800D0AE8	strafePlus__12CameraDriver	8	0	0	shared _vt.12CameraDriver	-	1	0		no
 800D0AF0	func_800D0AF0	8	1	1	align	-	0	0		ro-no
 800D0AF8	func_800D0AF8	8	0	0	align	-	0	0		no
-800D0B00	func_800D0B00	8	1	1	align	-	0	0		ro-no
-800D0B08	func_800D0B08	16	0	0	align	-	1	0		no
-800D0B18	func_800D0B18	8	0	0	align	-	0	0		no
-800D0B20	func_800D0B20	16	1	1	align	-	1	0		ro-no
-800D0B30	func_800D0B30	8	1	1	ok	-	0	0		open+
-800D0B38	func_800D0B38	16	0	0	ok	-	1	0		no
-800D0B48	func_800D0B48	8	0	0	align	-	0	0		no
-800D0B50	func_800D0B50	16	1	1	align	-	1	0		ro-no
+800D0B00	pitchPlusOff__12CameraDriver	8	1	1	align	-	0	0		ro-no
+800D0B08	pitchPlus__12CameraDriver	16	0	0	align	-	1	0		no
+800D0B18	pitchMinusOff__12CameraDriver	8	0	0	align	-	0	0		no
+800D0B20	pitchMinus__12CameraDriver	16	1	1	align	-	1	0		ro-no
+800D0B30	yawMinusOff__12CameraDriver	8	1	1	ok	-	0	0		open+
+800D0B38	yawMinus__12CameraDriver	16	0	0	ok	-	1	0		no
+800D0B48	yawPlusOff__12CameraDriver	8	0	0	align	-	0	0		no
+800D0B50	yawPlus__12CameraDriver	16	1	1	align	-	1	0		ro-no
 800D0B60	getCamera__12CameraDriver		1	1	-	-	0	0		open

@@ -4,12 +4,12 @@
 #include "common.h"
 
 class Effect;
-struct Unk_800CAA20;
+class TrackObj;
 
 // One slot of a EffectResourceList list: a named resource handle and the effect using it.
 struct EffectResourceList_Entry {
     /* 0x00 */ Effect* effect;
-    /* 0x04 */ Unk_800CAA20* handle;
+    /* 0x04 */ TrackObj* handle;
     /* 0x08 */ char name[8];
 };
 SIZE_ASSERT(EffectResourceList_Entry, 0x10);
@@ -29,12 +29,12 @@ class EffectResourceList {
     ~EffectResourceList();
 
     EffectResourceList_Entry* claimSlot(Effect* effect, u32 index);
-    void removeHandle(Unk_800CAA20* handle);
-    Unk_800CAA20* claimByName(const char* name, Effect* effect);
-    Unk_800CAA20* claimAny(Effect* effect);
+    void removeHandle(TrackObj* handle);
+    TrackObj* claimByName(const char* name, Effect* effect);
+    TrackObj* claimAny(Effect* effect);
     s32 canClaim(s8 priority);
-    void addNamed(const char* name, Unk_800CAA20* handle);
-    void add(Unk_800CAA20* handle);
+    void addNamed(const char* name, TrackObj* handle);
+    void add(TrackObj* handle);
     void update(void* arg);
     void clear();
     void setKind(s32 kind);

@@ -1,7 +1,7 @@
 # src/seg3/ui_title_screen  us rom 103CB0-1049A8  vram 8013B980-8013C678  26 functions
 # rodata: 47 labels 8012B850-8012BBB0
 # data: 1 labels 80148290-801482A0
-# table _vt.13UiTitleScreen (ui_title_screen, 76 ptrs): _._13UiTitleScreen release__13UiTitleScreen advance__13UiTitleScreenl render__13UiTitleScreen reset__13UiTitleScreen focusIn__13UiTitleScreen focusOut__13UiTitleScreen select__13UiTitleScreen pressRight__13UiTitleScreen releaseRight__13UiTitleScreen pressLeft__13UiTitleScreen releaseLeft__13UiTitleScreen pressUp__13UiTitleScreen releaseUp__13UiTitleScreen pressDown__13UiTitleScreen releaseDown__13UiTitleScreen func_8013C638 func_8013C630 func_8013C628 func_8013C620  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.13UiTitleScreen (ui_title_screen, 76 ptrs): _._13UiTitleScreen release__13UiTitleScreen advance__13UiTitleScreenl render__13UiTitleScreen reset__13UiTitleScreen focusIn__13UiTitleScreen focusOut__13UiTitleScreen select__13UiTitleScreen pressRight__13UiTitleScreen releaseRight__13UiTitleScreen pressLeft__13UiTitleScreen releaseLeft__13UiTitleScreen pressUp__13UiTitleScreen releaseUp__13UiTitleScreen pressDown__13UiTitleScreen releaseDown__13UiTitleScreen pressCLeft__13UiTitleScreen pressCUp__13UiTitleScreen pressCDown__13UiTitleScreen pressCRight__13UiTitleScreen  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | placeCamera__13UiTitleScreen | 8013B980 | 0x1A8 | - | render__13UiTitleScreen | - | - | math | 6 | gTitleSceneAngle; shared 3 | - | -
 no | render__13UiTitleScreen | 8013BB28 | 0x400 | - | - | tbl:_vt.13UiTitleScreen | placeCamera__13UiTitleScreen | ui_manager ui_element object_table game_object text_renderer math | 18: %VABT:GO || If Using a Rumble Pak%Cinsert it now | -; shared 6 | - | -
@@ -18,10 +18,10 @@ no | drawLevelObjects__13UiTitleScreen | 8013C4A4 | 0x80 | - | - | - | - | objec
 no | drawElements__13UiTitleScreen | 8013C524 | 0xA0 | - | - | - | - | ui_manager | 0 | -; shared 3 | - | -
 no | reset__13UiTitleScreen | 8013C5C4 | 0x50 | - | - | tbl:_vt.13UiTitleScreen | - | ui_element | 0 | - | - | -
 no | isDone__13UiTitleScreen | 8013C614 | 0xC | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.13UiTitleScreen da:- | func_8013C620 | 8013C620 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
-no | func_8013C628 | 8013C628 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
-ro-no ro:shared _vt.13UiTitleScreen da:- | func_8013C630 | 8013C630 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
-no | func_8013C638 | 8013C638 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
+ro-no ro:shared _vt.13UiTitleScreen da:- | pressCRight__13UiTitleScreen | 8013C620 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
+no | pressCDown__13UiTitleScreen | 8013C628 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
+ro-no ro:shared _vt.13UiTitleScreen da:- | pressCUp__13UiTitleScreen | 8013C630 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
+no | pressCLeft__13UiTitleScreen | 8013C638 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
 ro-no ro:shared _vt.13UiTitleScreen da:- | releaseUp__13UiTitleScreen | 8013C640 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
 no | pressUp__13UiTitleScreen | 8013C648 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -
 ro-no ro:shared _vt.13UiTitleScreen da:- | releaseDown__13UiTitleScreen | 8013C650 | 0x8 | - | - | tbl:_vt.13UiTitleScreen | - | - | 0 | - | - | -

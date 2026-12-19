@@ -1,7 +1,7 @@
 # src/seg3/ui_level_intro  us rom 103130-103CA8  vram 8013AE00-8013B978  25 functions
 # rodata: 54 labels 8012B1A0-8012B850
 # data: 2 labels 80148210-80148290
-# table _vt.12UiLevelIntro (ui_level_intro, 76 ptrs): _._12UiLevelIntro release__12UiLevelIntro advance__12UiLevelIntrol render__12UiLevelIntro reset__12UiLevelIntro focusIn__12UiLevelIntro focusOut__12UiLevelIntro select__12UiLevelIntro pressRight__12UiLevelIntro releaseRight__12UiLevelIntro pressLeft__12UiLevelIntro releaseLeft__12UiLevelIntro pressUp__12UiLevelIntro releaseUp__12UiLevelIntro pressDown__12UiLevelIntro releaseDown__12UiLevelIntro func_8013B6D4 func_8013B6CC func_8013B6C4 func_8013B6DC  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.12UiLevelIntro (ui_level_intro, 76 ptrs): _._12UiLevelIntro release__12UiLevelIntro advance__12UiLevelIntrol render__12UiLevelIntro reset__12UiLevelIntro focusIn__12UiLevelIntro focusOut__12UiLevelIntro select__12UiLevelIntro pressRight__12UiLevelIntro releaseRight__12UiLevelIntro pressLeft__12UiLevelIntro releaseLeft__12UiLevelIntro pressUp__12UiLevelIntro releaseUp__12UiLevelIntro pressDown__12UiLevelIntro releaseDown__12UiLevelIntro pressCLeft__12UiLevelIntro pressCUp__12UiLevelIntro pressCDown__12UiLevelIntro pressCRight__12UiLevelIntro  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | render__12UiLevelIntro | 8013AE00 | 0x1D0 | - | - | tbl:_vt.12UiLevelIntro | drawHousesToHit__12UiLevelIntroP9LevelInfo drawGoalAndTargets__12UiLevelIntro | object_name_table level_table route_map ui_element text_renderer name_utils | 8: BY || %VABT:GO || NEOV | gLevelIntroStartRequest; shared 6 | - | -
 ro-no ro:shared _vt.12UiLevelIntro da:shared gLevelIntroStartRequest | drawHousesToHit__12UiLevelIntroP9LevelInfo | 8013AFD0 | 0x270 | - | render__12UiLevelIntro | - | - | sprintf object_name_table game_object text_renderer | 21: HIT || MBOX || LEVEL || COMPLETE! || PLAY || FOR HIGH | -; shared 3 | - | -
@@ -10,10 +10,10 @@ no | advance__12UiLevelIntrol | 8013B6A4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro 
 no | func_8013B6AC | 8013B6AC | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | pressLeft__12UiLevelIntro | 8013B6B4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
 no | pressRight__12UiLevelIntro | 8013B6BC | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
-no | func_8013B6C4 | 8013B6C4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
-no | func_8013B6CC | 8013B6CC | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
-no | func_8013B6D4 | 8013B6D4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
-no | func_8013B6DC | 8013B6DC | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
+no | pressCDown__12UiLevelIntro | 8013B6C4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
+no | pressCUp__12UiLevelIntro | 8013B6CC | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
+no | pressCLeft__12UiLevelIntro | 8013B6D4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
+no | pressCRight__12UiLevelIntro | 8013B6DC | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
 no | pressDown__12UiLevelIntro | 8013B6E4 | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
 no | pressUp__12UiLevelIntro | 8013B6EC | 0x8 | - | - | tbl:_vt.12UiLevelIntro | - | - | 0 | - | - | -
 no | select__12UiLevelIntro | 8013B6F4 | 0x5C | - | - | tbl:_vt.12UiLevelIntro | - | ui_commands ui_element | 0 | gLevelIntroStartRequest; shared 2 | - | -

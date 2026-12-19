@@ -118,7 +118,7 @@ void GolFileParser::init() {
     this->structPos = 0;
     memset(this->structDefs, 0, sizeof(this->structDefs));
     memset(this->structLengths, 0, sizeof(this->structLengths));
-    this->driver = NULL;
+    this->stream = NULL;
 }
 
 s32 GolFileParser::close() {
@@ -151,7 +151,7 @@ void GolFileParser::ioError(s32 err) {
 
 void GolFileParser::selectDriver(const char*) {
     u32 offset = this->archiveIndex * sizeof(GolFileSource);
-    this->driver = *(GolStreamBufferView**)(offset + (u32)gGolStreamArchives);
+    this->stream = ((GolFileSource*)(offset + (u32)gGolStreamArchives))->io;
 }
 
 char* GolFileParser::getExtension() {
@@ -219,49 +219,49 @@ f32 GolFileParser::readFloat() {
         return this->floatValue;
     }
     s32 cur1E8 = this->cursor;
-    GolStreamBufferView* driver = this->driver;
+    GolStream* stream = this->stream;
     u32 total = cur1E8 + this->fileOffset;
-    u32 base = driver->dataStart;
+    u32 base = stream->bufferStart;
     s32 raw;
-    if (total >= base && driver->dataEnd >= total + 5) {
+    if (total >= base && stream->bufferEnd >= total + 5) {
         s32 pos = total - base;
         s32 op;
         if (this->repeatCount != 0) {
             op = this->nextRepeatedToken();
         } else {
-            op = this->driver->data[pos];
+            op = this->stream->buffer[pos];
             pos++;
             this->cursor = cur1E8 + 1;
         }
         this->currentType = TOKEN_FLOAT;
         switch (op) {
             case TOKEN_FLOAT: {
-                raw = this->driver->data[pos] + (this->driver->data[pos + 1] << 8) + (this->driver->data[pos + 2] << 16) + (this->driver->data[pos + 3] << 24);
+                raw = this->stream->buffer[pos] + (this->stream->buffer[pos + 1] << 8) + (this->stream->buffer[pos + 2] << 16) + (this->stream->buffer[pos + 3] << 24);
                 f32 fval = *(f32*)&raw;
                 this->cursor += 4;
                 this->floatValue = fval;
                 return fval;
             }
             case TOKEN_FIXED_4096: {
-                f32 fval = (f32)(s16)(this->driver->data[pos] + (this->driver->data[pos + 1] << 8)) * 0.000244140625f;
+                f32 fval = (f32)(s16)(this->stream->buffer[pos] + (this->stream->buffer[pos + 1] << 8)) * 0.000244140625f;
                 this->cursor += 2;
                 this->floatValue = fval;
                 return fval;
             }
             case TOKEN_FIXED_32: {
-                f32 fval = (f32)(s16)(this->driver->data[pos] + (this->driver->data[pos + 1] << 8)) * 0.03125f;
+                f32 fval = (f32)(s16)(this->stream->buffer[pos] + (this->stream->buffer[pos + 1] << 8)) * 0.03125f;
                 this->cursor += 2;
                 this->floatValue = fval;
                 return fval;
             }
             case TOKEN_SHORT_F: {
-                f32 fval = (f32)(s16)(this->driver->data[pos] + (this->driver->data[pos + 1] << 8));
+                f32 fval = (f32)(s16)(this->stream->buffer[pos] + (this->stream->buffer[pos + 1] << 8));
                 this->cursor += 2;
                 this->floatValue = fval;
                 return fval;
             }
             case TOKEN_NORM_BYTE: {
-                raw = this->driver->data[pos];
+                raw = this->stream->buffer[pos];
                 f32 fval = (f32)raw * 0.007874015719f;
                 this->cursor += 1;
                 this->floatValue = fval;
@@ -281,23 +281,23 @@ s32 GolFileParser::readInt() {
     }
     s32 value;
     s32 cur1E8 = this->cursor;
-    GolStreamBufferView* driver = this->driver;
+    GolStream* stream = this->stream;
     u32 total = cur1E8 + this->fileOffset;
-    u32 base = driver->dataStart;
-    if (total >= base && driver->dataEnd >= total + 5) {
+    u32 base = stream->bufferStart;
+    if (total >= base && stream->bufferEnd >= total + 5) {
         s32 pos = total - base;
         s32 op;
         if (this->repeatCount != 0) {
             op = this->nextRepeatedToken();
         } else {
-            op = this->driver->data[pos];
+            op = this->stream->buffer[pos];
             pos++;
             this->cursor = cur1E8 + 1;
         }
         this->currentType = TOKEN_INT;
         switch (op) {
             case TOKEN_INT: {
-                s32 raw = this->driver->data[pos] + (this->driver->data[pos + 1] << 8) + (this->driver->data[pos + 2] << 16) + (this->driver->data[pos + 3] << 24);
+                s32 raw = this->stream->buffer[pos] + (this->stream->buffer[pos + 1] << 8) + (this->stream->buffer[pos + 2] << 16) + (this->stream->buffer[pos + 3] << 24);
                 this->cursor += 4;
                 do { this->intValue = raw; } while (0);
                 value = raw;
@@ -306,17 +306,17 @@ s32 GolFileParser::readInt() {
             case TOKEN_SBYTE:
             case TOKEN_BYTE: {
                 this->cursor++;
-                return this->intValue = this->driver->data[pos];
+                return this->intValue = this->stream->buffer[pos];
             }
             case TOKEN_SHORT: {
-                u8* p = this->driver->data + pos;
+                u8* p = this->stream->buffer + pos;
                 u32 b0 = p[0];
                 u32 b1 = p[1];
                 this->cursor += 2;
                 return this->intValue = (s16)(b0 + (b1 << 8));
             }
             case TOKEN_USHORT: {
-                u8* p = this->driver->data + pos;
+                u8* p = this->stream->buffer + pos;
                 u32 b0 = p[0];
                 u32 b1 = p[1];
                 this->cursor += 2;
@@ -337,9 +337,9 @@ void GolFileParser::expectToken(s32 arg1) {
         return;
     }
     u32 base = this->cursor;
-    GolStreamBufferView* driver = this->driver;
+    GolStream* stream = this->stream;
     u32 total = base + this->fileOffset;
-    if (total < driver->dataStart || driver->dataEnd < total + 1) {
+    if (total < stream->bufferStart || stream->bufferEnd < total + 1) {
         this->nextToken();
         return;
     }
@@ -360,8 +360,8 @@ void GolFileParser::expectToken(s32 arg1) {
         }
         return;
     }
-    GolStreamBufferView* d2 = this->driver;
-    if (d2->data[total - d2->dataStart] == arg1) {
+    GolStream* d2 = this->stream;
+    if (d2->buffer[total - d2->bufferStart] == arg1) {
         this->cursor++;
         return;
     }

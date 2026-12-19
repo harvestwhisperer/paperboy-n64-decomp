@@ -56,12 +56,6 @@ static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->z = a->z - b->z;
 }
 
-static inline void vec3_clear(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
-
 static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
@@ -107,8 +101,8 @@ void FallingMotion::update(s32 dt) {
     vec3_add(&vel, &accel);
     vec3_scaleTo(&step, &vel, t);
     vec3_sum(&next, &pos, &step);
-    vec3_clear(&normal);
-    vec3_clear(&hit);
+    normal.clear();
+    hit.clear();
     if (gWorldCollision->rayCast(&pos, &next, &info, &hit, &normal, 0)) {
         if (normal.z > 0.75f) {
             landed = TRUE;
@@ -125,7 +119,7 @@ void FallingMotion::update(s32 dt) {
     vec3_diff(&step, &next, &pos);
     speed = rate * vec3_length(&step);
     angle = speed * t * 0.5f;
-    if (obj->keepsSoundVolume()) {
+    if (obj->isPlayerObject()) {
         angle *= 0.3f;
     }
     vec3_rotate_axis_angle(&up, &up, &dir, angle);
@@ -136,10 +130,10 @@ void FallingMotion::update(s32 dt) {
     e = effect;
     if (e != -0x7F) {
         if (e >= 0) {
-            ((ParticleEffect*)gPlayer->findScriptEffect(e))->emit((s32)obj, NULL, -1);
+            ((ParticleEffect*)gPlayer->findScriptEffect(e))->emit(obj, NULL, -1);
         } else {
             if (gFallingEffectFrame++ & 1) {
-                ((ParticleEffect*)obj->findScriptEffect(-effect))->emit((s32)obj, NULL, -1);
+                ((ParticleEffect*)obj->findScriptEffect(-effect))->emit(obj, NULL, -1);
             }
         }
     }

@@ -22,10 +22,10 @@ N64Scene::N64Scene() {
     animSets = NULL;
     models = NULL;
     materialTables = NULL;
-    unk104 = NULL;
-    unk108 = NULL;
+    skeletons = NULL;
+    bspTrees = NULL;
     billboards = NULL;
-    unk110 = NULL;
+    mafs = NULL;
     cameras = NULL;
 }
 
@@ -54,11 +54,11 @@ GolModelMaterialTable* N64Scene::getMaterialTable(u32 i) {
 }
 
 N64Skeleton* N64Scene::getSkeleton(u32 i) {
-    return &unk104[i];
+    return &skeletons[i];
 }
 
 BspTree* N64Scene::getBspTree(u32 i) {
-    return &unk108[i];
+    return &bspTrees[i];
 }
 
 N64Billboard* N64Scene::getBillboard(u32 i) {
@@ -66,7 +66,7 @@ N64Billboard* N64Scene::getBillboard(u32 i) {
 }
 
 MaterialAnim* N64Scene::getMaf(u32 i) {
-    return &unk110[i];
+    return &mafs[i];
 }
 
 N64Camera* N64Scene::getCamera(u32 i) {
@@ -74,8 +74,8 @@ N64Camera* N64Scene::getCamera(u32 i) {
 }
 
 void N64Scene::drawBspModels(GolRenderDevice* dev) {
-    for (u32 i = 0; i < unk58; i++) {
-        dev->drawSortedModel(&unkA0[i]);
+    for (u32 i = 0; i < bspModelCount; i++) {
+        dev->drawSortedModel(&bspModels[i]);
     }
 }
 
@@ -130,15 +130,15 @@ void N64Scene::allocResources() {
             __assert("", NULL, 0, NULL);
         }
     }
-    if (unk30 != 0) {
-        unk104 = new N64Skeleton[unk30];
-        if (unk104 == NULL) {
+    if (skeletonCount != 0) {
+        skeletons = new N64Skeleton[skeletonCount];
+        if (skeletons == NULL) {
             __assert("", NULL, 0, NULL);
         }
     }
-    if (unk38 != 0) {
-        unk108 = new BspTree[unk38];
-        if (unk108 == NULL) {
+    if (bspTreeCount != 0) {
+        bspTrees = new BspTree[bspTreeCount];
+        if (bspTrees == NULL) {
             __assert("", NULL, 0, NULL);
         }
     }
@@ -148,9 +148,9 @@ void N64Scene::allocResources() {
             __assert("", NULL, 0, NULL);
         }
     }
-    if (unk70 != 0) {
-        unk110 = new MaterialAnim[unk70];
-        if (unk110 == NULL) {
+    if (mafCount != 0) {
+        mafs = new MaterialAnim[mafCount];
+        if (mafs == NULL) {
             __assert("", NULL, 0, NULL);
         }
     }
@@ -171,8 +171,8 @@ static inline void Billboard_setAnimEntry(N64Billboard* b, GolModelMaterialTable
 
 // Makes a billboard turn about `axis`.
 static inline void Billboard_setAxis(N64Billboard* b, Vec3f* axis) {
-    b->unk54 |= 2;
-    b->unk3C = *axis;
+    b->flags |= 2;
+    b->axis = *axis;
 }
 
 // Loads each resource from its name plus the kind's extension, then sets up the billboards:
@@ -222,28 +222,28 @@ void N64Scene::loadResources() {
             materialTables[i].load(dev, name, useBinaryParser);
         }
     }
-    if (unk30 != 0) {
-        for (i = 0; i < unk30; i++) {
-            *(GolResourceName*)name = unk34[i];
+    if (skeletonCount != 0) {
+        for (i = 0; i < skeletonCount; i++) {
+            *(GolResourceName*)name = skeletonNames[i];
             name[8] = '\0';
             strcat(name, ".sdf");
-            unk104[i].load(name, useBinaryParser);
+            skeletons[i].load(name, useBinaryParser);
         }
     }
-    if (unk38 != 0) {
-        for (i = 0; i < unk38; i++) {
-            *(GolResourceName*)name = unk3C[i];
+    if (bspTreeCount != 0) {
+        for (i = 0; i < bspTreeCount; i++) {
+            *(GolResourceName*)name = bspTreeNames[i];
             name[8] = '\0';
             strcat(name, ".bdf");
-            unk108[i].load(name, useBinaryParser);
+            bspTrees[i].load(name, useBinaryParser);
         }
     }
-    if (unk70 != 0) {
-        for (i = 0; i < unk70; i++) {
-            *(GolResourceName*)name = unk74[i];
+    if (mafCount != 0) {
+        for (i = 0; i < mafCount; i++) {
+            *(GolResourceName*)name = mafNames[i];
             name[8] = '\0';
             strcat(name, ".maf");
-            unk110[i].load(dev, name, useBinaryParser);
+            mafs[i].load(dev, name, useBinaryParser);
         }
     }
     if (billboardCount != 0) {
@@ -288,13 +288,13 @@ void N64Scene::release() {
         delete[] billboards;
         billboards = NULL;
     }
-    if (unk108 != NULL) {
-        delete[] unk108;
-        unk108 = NULL;
+    if (bspTrees != NULL) {
+        delete[] bspTrees;
+        bspTrees = NULL;
     }
-    if (unk104 != NULL) {
-        delete[] unk104;
-        unk104 = NULL;
+    if (skeletons != NULL) {
+        delete[] skeletons;
+        skeletons = NULL;
     }
     if (materialTables != NULL) {
         delete[] materialTables;
@@ -316,8 +316,8 @@ void N64Scene::release() {
         delete[] textures;
         textures = NULL;
     }
-    if (unk110 != NULL) {
-        delete[] unk110;
-        unk110 = NULL;
+    if (mafs != NULL) {
+        delete[] mafs;
+        mafs = NULL;
     }
 }

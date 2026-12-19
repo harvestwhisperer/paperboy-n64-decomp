@@ -2,23 +2,23 @@
 # One value space: an element's link keywords double as the UI command events (UiCommandRegistry::run),
 # and the command keys are gUiCommandHandlers' keys (ui_commands).
 value	name	context	status	evidence
-0x27	SourceFile		tentative	Ldb_Read: LevelDb::func_800CAE0C (unk4); values "game.LDF", "UI.LDF"
-0x28	LevelName		tentative	Ldb_Read: LevelDb::func_800CADC0 (unk8); "Level1", "Menu1"
-0x29	Description		tentative	Ldb_Read: LevelDb::func_800CAD74 (unkC); "Sample LDF File"
-0x2a	Date		tentative	Ldb_Read: LevelDb::func_800CAD28 (unk10); "7/28/98"
-0x2c	TextureFile		tentative	Ldb_Read: LevelDb::func_800CACDC (unk14); "game.TDF"
+0x27	SourceFile		tentative	Ldb_Read: LevelDb::setSourceFile; values "game.LDF", "UI.LDF"
+0x28	LevelName		tentative	Ldb_Read: LevelDb::setLevelName; "Level1", "Menu1"
+0x29	Description		tentative	Ldb_Read: LevelDb::setDescription; "Sample LDF File"
+0x2a	Date		tentative	Ldb_Read: LevelDb::setDate; "7/28/98"
+0x2c	TextureFile		tentative	Ldb_Read: LevelDb::setTextureFile; "game.TDF"
 0x2d	SkippedRecords		tentative	Ldb_Read -> Ldb_SkipRecords (read and dropped; no file has it)
 0x33	Objects		tentative	Ldb_Read -> Ldb_ReadObject: the object list, last in the file
-0x34	Id		tentative	Ldb_ReadObject: a name (skipped) and ObjectRecord::unk9, the number SCB house keys and findObject match
+0x34	Id		tentative	Ldb_ReadObject: a name (skipped) and ObjectRecord::id, the number SCB house keys and findObject match
 0x36	Desc		tentative	Ldb_ReadObject: the ObjectDesc (OCB) of that name, marked used
 0x37	Position		tentative	Ldb_ReadObject: ObjectRecord::setPos
 0x38	UpVector		tentative	Ldb_ReadObject: ObjectRecord::setUp
 0x39	Direction		tentative	Ldb_ReadObject: ObjectRecord::setDir
 0x3a	Placement		tentative	Ldb_ReadObject: setPos, then setOrientation(dir, up): 9 floats
-0x3b	Script		tentative	Ldb_ReadObject: ObjectRecord::unk4E, the OBB name used instead of the description's (makeObject, buildElements)
-0x3d	PoseAnim		tentative	Ldb_ReadObject: unk4C -> ScriptedObject::setPose(anim, seconds) (WorldLevelDb::createObject)
-0x3e	PoseTime		tentative	Ldb_ReadObject: unk4D -> ScriptedObject::setPose's seconds
-0x3f	Scale		tentative	Ldb_ReadObject: ObjectRecord::unk40 (float, default 1.0, never read): name a guess
+0x3b	Script		tentative	Ldb_ReadObject: ObjectRecord::script, the OBB name used instead of the description's (makeObject, buildElements)
+0x3d	PoseAnim		tentative	Ldb_ReadObject: poseAnim -> ScriptedObject::setPose(anim, seconds) (WorldLevelDb::createObject)
+0x3e	PoseTime		tentative	Ldb_ReadObject: poseTime -> ScriptedObject::setPose's seconds
+0x3f	Scale		tentative	Ldb_ReadObject: ObjectRecord::scale (float, default 1.0, never read): name a guess
 0x41	Paths		tentative	Ldb_ReadObject -> Ldb_ReadPaths (Path)
 0x43	Closed		tentative	Ldb_ReadPaths: Path::closed = 1
 0x44	Open		tentative	Ldb_ReadPaths: Path::closed = 0
@@ -29,7 +29,7 @@ value	name	context	status	evidence
 0x4b	Absolute		tentative	Ldb_ReadPaths: setRelative(0); Ldb_ReadSpheres: setAttached(0)
 0x4c	DataBlocks		tentative	Ldb_ReadObject -> Ldb_ReadDataBlocks (GroupDef: a name and bytes)
 0x4d	Values		tentative	Ldb_ReadObject -> Ldb_ReadValues (the object's script values)
-0x4f	UseFlags		tentative	Ldb_ReadObject: unk48 (GameObject::unkCC: day bits 1/2/4, 0x10/0x20, difficulty 0x100/0x200/0x400, subscriber test 0x1000/0x2000 with unk4A)
+0x4f	UseFlags		tentative	Ldb_ReadObject: useFlags (GameObject::useFlags: day bits 1/2/4, 0x10/0x20, difficulty 0x100/0x200/0x400, subscriber test 0x1000/0x2000 with useSubscribers)
 0x50	Variant		tentative	Ldb_ReadObject: ObjectRecord::setVariantOnce
 0x52	Coin		tentative	Ldb_ReadObject: ObjectRecord::setCoin(1)
 0x56	UiName		tentative	Ldb_ReadProps slot 0: names[0], the element's name (gObjectNameTable, UiCommandRegistry::run)
@@ -44,8 +44,8 @@ value	name	context	status	evidence
 0x5f	List		tentative	Ldb_ReadProps slot 8: the list an item belongs to (handleAction: getLink(8)->pressUp)
 0x60	Label		tentative	Ldb_ReadPropsName: ObjectRecord_Props::text
 0x61	Options		tentative	Ldb_ReadProps slot 12: a type-2 block's options (UiOptionItem)
-0x62	RowSpacing		tentative	Ldb_ReadProps slot 13 (skipped keyword): Props3::unk54 (UiScrollList::getRowSpacing)
-0x63	RowsShown		tentative	Ldb_ReadProps slot 13 (skipped keyword): Props3::unk58 (UiScrollList::getRowsShown)
+0x62	RowSpacing		tentative	Ldb_ReadProps slot 13 (skipped keyword): Props3::rowSpacing (UiScrollList::getRowSpacing)
+0x63	RowsShown		tentative	Ldb_ReadProps slot 13 (skipped keyword): Props3::rowsShown (UiScrollList::getRowsShown)
 0x64	ScrollList		tentative	Ldb_ReadProps slot 13: a type-3 block (UiScrollList)
 0x65	LevelSign		tentative	Ldb_ReadProps slot 14: a type-4 block: level code and map camera (level_sign, RouteMap::applyLevelPlacement)
 0x66	Commands		tentative	Ldb_Read -> Ldb_ReadCommand: name, event, command key (UiCommand)
@@ -56,20 +56,22 @@ value	name	context	status	evidence
 0x70	CaptionText		tentative	Ldb_ReadProps (skipped keyword): Props5::caption follows
 0x71	Delay		tentative	Ldb_ReadProps (skipped keyword): Props5::delay follows
 0x72	MapEye		tentative	Ldb_ReadProps (skipped keyword): Props4::setStartPos -> GameSubContext 0x18C, the map camera's eye (applyLevelPlacement)
-0x73	MapAngle		tentative	Ldb_ReadProps (skipped keyword): Props4::unk88.x -> GameSubContext 0x188 (applyLevelPlacement)
-0x74	MapOffset		tentative	Ldb_ReadProps (skipped keyword): Props4::unk88.y/z, the houses' offset (applyLevelPlacement)
+0x73	MapAngle		tentative	Ldb_ReadProps (skipped keyword): Props4::mapAngle.x -> GameSubContext 0x188 (applyLevelPlacement)
+0x74	MapOffset		tentative	Ldb_ReadProps (skipped keyword): Props4::mapAngle.y/z, the houses' offset (applyLevelPlacement)
 0x77	Hidden		tentative	Ldb_ReadPropsHidden: ObjectRecord_Props::setHidden
 0x78	Static		tentative	Ldb_ReadProps: a caption without blink or scroll
 0x7a	Focus		tentative	command event: UiCommandItem::focusIn and others run it
 0x7b	Unfocus		tentative	command event: UiVerticalSlider::focusOut, UiModelItem
 0x82	Link9		tentative	Ldb_ReadProps slot 9 (no reader of the link found)
 0x91	Colors		tentative	Ldb_Read -> Ldb_ReadColors: UiCommandRegistry colour table (no file has it)
+0x90	MiniMapOffset		tentative	Ldb_ReadProps (skipped keyword): Props4::miniMapOffset (applyLevelPlacement)
 0x92	TextLines		tentative	Ldb_ReadProps slot 15: a type-6 block (MenuTextScroller)
 0x93	ClearColor		tentative	Ldb_ReadProps slot 17: a type-7 block, the screen's clear colour (Unk_800B5968::render)
-0x94	LineCount		tentative	Ldb_ReadProps (skipped keyword): Props6::unk54, the line count
+0x94	LineCount		tentative	Ldb_ReadProps (skipped keyword): Props6::lineCount, the line count
 0x95	Camera		tentative	Ldb_Read -> Ldb_ReadPlacement: LevelDb 0x1C, 0x34, 0x28 (position, direction, up): name a guess
 0x98	Tick		tentative	command event: UiCommandItem::advance (with dt)
-0x9a	MapScreenEye		tentative	Ldb_ReadProps (skipped keyword): Props4::unkA4 -> GameSubContext 0x198, the map screen eye (applyLevelPlacement)
+0x99	SkipMovie		tentative	command key: UiCmd_SkipMovie
+0x9a	MapScreenEye		tentative	Ldb_ReadProps (skipped keyword): Props4::mapScreenEye -> GameSubContext::mapScreenEye (applyLevelPlacement)
 0x2b	Unk2B		tentative	Ldb_Read: a string, skipped (no file has it)
 0x2e	Unk2E		tentative	Ldb_SkipRecords: accepted alone (0x2E..0x31), dropped
 0x2f	Unk2F		tentative	Ldb_SkipRecords: accepted alone (0x2E..0x31), dropped
@@ -118,7 +120,9 @@ value	name	context	status	evidence
 0xa0	PakAbortDelete		tentative	command key: UiCmd_PakAbortDelete
 0xa1	PakDelete		tentative	command key: UiCmd_PakDelete
 0xa2	GoNextScreen		tentative	command key: UiCmd_GoNextScreen
+0xa3	ReturnToLevelSelect		tentative	command key: UiCmd_ReturnToLevelSelect
 0xa4	SetThrowAngle		tentative	command key: UiCmd_SetThrowAngle
+0xa5	SetTurnSensitivity		tentative	command key: UiCmd_SetTurnSensitivity
 0xa6	FillAngleSliders		tentative	command key: UiCmd_FillAngleSliders
 0xa7	FillLayoutChoice		tentative	command key: UiCmd_FillLayoutChoice
 0xa8	OpenLevelEntry		tentative	command key: UiCmd_OpenLevelEntry

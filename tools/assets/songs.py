@@ -12,7 +12,7 @@ interpreted as libmus' `player.c`/`player_commands.c` do, _libmus.run), with loo
 markers where every channel loops with one period; programs are GENMIDI sample numbers (bank
 n >> 7, program n & 0x7F), so `GENMIDI.sf2` (every sample of the bank, at its root key) plays
 them. `index.tsv`: per song its number in GAMEMSC.MBK, where the game starts it (literal song
-numbers passed to `MusicPlayer::play` or stored as the current song, `GameSubContext::unkF0`,
+numbers passed to `MusicPlayer::play` or stored as the current song, `GameSubContext::currentSong`,
 in src/; the computed ones are listed in COMPUTED), header facts and what the MIDI leaves out;
 `waves.tsv`: each song's wave table (song wave -> GENMIDI sample).
 Format: research/assets/audio.md.
@@ -43,10 +43,10 @@ COMPUTED = [
 @functools.cache
 def song_callers() -> dict[int, list[str]]:
     """Song number -> `file:function` of every literal song number in src/: `->play(n, loop)` on
-    the music player and `unkF0 = n` (the current song, GameSubContext; not its constructor's 0).
+    the music player and `currentSong = n` (the current song, GameSubContext; not its constructor's 0).
     The level songs come from the level's data (`UiManager::updateIntro`: LevelInfo::pickRandomEntry)."""
     out: dict[int, list[str]] = {}
-    pat = re.compile(r"(?:\b(?:gMusicPlayer|music)->play\(\s*|\bunkF0\s*=\s*)(0x[0-9A-Fa-f]+|\d+)\b")
+    pat = re.compile(r"(?:\b(?:gMusicPlayer|music)->play\(\s*|\bcurrentSong\s*=\s*)(0x[0-9A-Fa-f]+|\d+)\b")
     for path in sorted((jamfs.ROOT / "src").rglob("*.cpp")):
         func = None
         for line in path.read_text(errors="replace").splitlines():

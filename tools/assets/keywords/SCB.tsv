@@ -3,5 +3,5 @@ value	name	context	status	evidence
 0x27	Houses		tentative	Scb_Read: the house list ([n], into gRoute via Route::addHouse)
 0x28	House		tentative	Scb_Read: skipped token starting each house
 0x2b	Keys		tentative	Scb_Read: skipped token before the house's [n] (object name, number) keys (House::addKey)
-0x2e	Position		tentative	Scb_Read: a vector stored in House::unk14; readScb: RouteMap::houses[i], the house's place on the route map
+0x2e	Position		tentative	Scb_Read: a vector stored in House::position; readScb: RouteMap::houses[i], the house's place on the route map
 0x2f	PlayerMark		tentative	Scb_Read: three floats, dropped; readScb/readScbFloats: RouteMap::playerMarkX..Z, where drawPlayerIcon draws the player's face (BFAC/GFAC) on the route map

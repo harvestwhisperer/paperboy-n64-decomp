@@ -44,7 +44,7 @@ ObjectDesc* ObjectDescDb::add() {
     }
     descs[i]->index = i;
     count++;
-    descs[i]->func_800F4AC4();
+    descs[i]->init();
     return descs[i];
 }
 
@@ -189,7 +189,7 @@ GameObject* ObjectDescDb::getObject(const char* name, s32 n) {
     return NULL;
 }
 
-// The object of the description `name` whose unk64 is `key`.
+// The object of the description `name` whose recordId is `key`.
 GameObject* ObjectDescDb::findObject(const char* name, s32 key) {
     for (u32 i = 0; i < capacity; i++) {
         if (descs[i] != NULL && Name8_ICompare(descs[i]->name, name) == 0) {
@@ -198,7 +198,7 @@ GameObject* ObjectDescDb::findObject(const char* name, s32 key) {
                 if (obj == NULL) {
                     break;
                 }
-                if (obj->unk64 == (s8)key) {
+                if (obj->recordId == (s8)key) {
                     return obj;
                 }
                 obj = obj->next;
@@ -209,7 +209,7 @@ GameObject* ObjectDescDb::findObject(const char* name, s32 key) {
 }
 
 void ObjectDescDb::remove(ObjectDesc* desc) {
-    desc->func_800F4A8C();
+    desc->release();
     descs[desc->index] = NULL;
     delete desc;
     count--;

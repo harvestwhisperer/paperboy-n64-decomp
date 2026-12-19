@@ -7,12 +7,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003C8C0	_._11AudioDriver	80	1	1	shared _vt.11AudioDriver	-	1	0		ro-no
 8003C910	__11AudioDriver	48	1	1	shared _vt.11AudioDriver	-	2	0		ro-no
 8003C940	_._4Song	48	1	1	order	-	1	0		ro-no
-8003C970	func_8003C970	12	1	1	-	-	0	0		open
-8003C97C	func_8003C97C	20	0	0	-	-	0	0		no
-8003C990	func_8003C990	16	1	1	-	-	0	0		open
+8003C970	isMono__11AudioDriver	12	1	1	-	-	0	0		open
+8003C97C	setStereo__11AudioDriver	20	0	0	-	-	0	0		no
+8003C990	setMono__11AudioDriver	16	1	1	-	-	0	0		open
 8003C9A0	func_8003C9A0	12	1	1	-	-	0	0		open
 8003C9AC	isInitialized__11AudioDriver	12	0	0	-	-	0	0		no
-8003C9B8	func_8003C9B8	12	0	0	-	-	0	0		no
-8003C9C4	func_8003C9C4	12	0	0	-	-	0	0		no
-8003C9D0	func_8003C9D0	8	1	1	-	-	0	0		open
-8003C9D8	func_8003C9D8		0	0	-	-	0	0		no
+8003C9B8	getMusicVolume__11AudioDriver	12	0	0	-	-	0	0		no
+8003C9C4	getSoundVolume__11AudioDriver	12	0	0	-	-	0	0		no
+8003C9D0	setMusicVolume__11AudioDriverf	8	1	1	-	-	0	0		open
+8003C9D8	setSoundVolume__11AudioDriverf		0	0	-	-	0	0		no

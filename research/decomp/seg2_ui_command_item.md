@@ -20,7 +20,7 @@
 | `render__13UiCommandItem` | draws the caption, colour 5 while it has the focus | matching |
 | `focusIn__13UiCommandItem`, `select`, `pressDown`, `pressUp`, `pressLeft`, `pressRight`, `focusOut` | as above | matching |
 | `_._13UiCommandItem`, `__13UiCommandItem`, `release`, `advance`, `reset` | | matching |
-| `func_800D797C`..`func_800D7994`, `release{Up,Down,Left,Right}` | empty | matching |
+| `pressCRight__13UiCommandItem`..`pressCLeft__13UiCommandItem`, `release{Up,Down,Left,Right}` | empty | matching |
 
 ## Open questions
-- `func_800D797C`..`func_800D7994` are the empty `vfunc74`..`vfunc71` (actions 17..11); no name yet.
+- `pressCRight__13UiCommandItem`..`pressCLeft__13UiCommandItem` are the empty `vfunc74`..`vfunc71` (actions 17..11); no name yet.

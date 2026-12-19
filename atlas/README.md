@@ -37,6 +37,9 @@ tools/atlas/method_rename.py MAP           name C++ methods (`method func_X newN
                                             (`vslot Root::vfuncN newName`): renames the identifier in the
                                             C++ (overrides and call sites too), drops the asm labels, and
                                             gives each row the mangled name the compiler reports (-gstabs+)
+tools/atlas/sync_mangled.py "why" [--map MAP] [--apply]
+                                            after parameter types or method names changed in the C++: gives the rows the
+                                            names in the compiled objects (MAP: what tools/field_rename.py applied)
 tools/atlas/atlas.py absorb BASE SIZE [ELEM ...]  make BASE one object of SIZE bytes: delete the rows of the
                                             labels inside it (same offset in every version); then the C uses its fields
 ```

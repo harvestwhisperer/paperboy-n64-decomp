@@ -39,7 +39,7 @@ void Dmb_Read(const char* name) {
                 poolSize = parser.readInt();
                 break;
             case DMB_LastFrame:
-                table->unk0 = parser.readInt();
+                table->lastFrame = parser.readInt();
                 break;
             case DMB_Frames:
                 parser.expectToken(TOKEN_OPEN_BRACKET);

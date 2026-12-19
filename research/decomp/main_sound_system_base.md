@@ -31,8 +31,8 @@
 | `_._11AudioDriver` | destructor (`vfunc2`) | subclass destructor | matching | |
 | `__11AudioDriver` | constructor | subclass constructor | matching | |
 | `_._4Song` | `Song`'s destructor (empty) | `_._7MusSong` | matching | |
-| `func_8003C970`…`isInitialized__11AudioDriver` | flag accessors: test/clear/set bit 2, test bit 1, test bit 0 | none seen | matching | |
-| `func_8003C9B8`…`func_8003C9D8` | get/set `unk10`, `unkC` | none seen | matching | |
+| `isMono__11AudioDriver`…`isInitialized__11AudioDriver` | flag accessors: test/clear/set bit 2, test bit 1, test bit 0 | none seen | matching | |
+| `getMusicVolume__11AudioDriver`…`setSoundVolume__11AudioDriverf` | get/set `unk10`, `unkC` | none seen | matching | |
 
 ## Open questions
 - What `unkC`/`unk10` scale (both 1.0 at reset: master volumes?), and flag bits 1 and 2.

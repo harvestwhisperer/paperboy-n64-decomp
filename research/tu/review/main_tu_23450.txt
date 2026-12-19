@@ -2,18 +2,18 @@
 # rodata: 12 labels 80001B70-80001D40
 # data: 1 labels 80070B20-80070B30
 # table _vt.18GolModelTextParser (gol_model_base, 21 ptrs): _._18GolModelTextParser  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
-# table _vt.12GolModelBase (gol_model_base, 17 ptrs): readCommands__12GolModelBaseP13GolFileParser readIndices__12GolModelBaseP13GolFileParser readVertices__12GolModelBaseP13GolFileParser readLitVertices__12GolModelBaseP13GolFileParser _._12GolModelBase load__12GolModelBaseP15GolRenderDevicePCcl free__12GolModelBase getVertexArray__12GolModelBasePP14GdbVertexArray markDirtyAndBound__12GolModelBasell getIndexArray__12GolModelBasePP18GdbModelIndexArray markDirty__12GolModelBasel computeBounds__12GolModelBaseP5Vec3fPff func_800237B4 func_80023788  + elsewhere boot:3
-# table _vt.8N64Model (n64_model, 18 ptrs): readCommands__12GolModelBaseP13GolFileParser readIndices__12GolModelBaseP13GolFileParser readVertices__12GolModelBaseP13GolFileParser getVertexArray__12GolModelBasePP14GdbVertexArray markDirtyAndBound__12GolModelBasell getIndexArray__12GolModelBasePP18GdbModelIndexArray markDirty__12GolModelBasel computeBounds__12GolModelBaseP5Vec3fPff func_800237B4 func_80023788 load__12GolModelBaseP15GolRenderDevicePCcl  + elsewhere n64_model:7
+# table _vt.12GolModelBase (gol_model_base, 17 ptrs): readCommands__12GolModelBaseP13GolFileParser readIndices__12GolModelBaseP13GolFileParser readVertices__12GolModelBaseP13GolFileParser readLitVertices__12GolModelBaseP13GolFileParser _._12GolModelBase load__12GolModelBaseP15GolRenderDevicePCcl free__12GolModelBase getVertexArray__12GolModelBasePP14GdbVertexArray markDirtyAndBound__12GolModelBasell getIndexArray__12GolModelBasePP18GdbModelIndexArray markDirty__12GolModelBasel computeBounds__12GolModelBaseP5Vec3fPff adjustColors__12GolModelBaseP17VertexColorAdjust restoreColors__12GolModelBase  + elsewhere boot:3
+# table _vt.8N64Model (n64_model, 18 ptrs): readCommands__12GolModelBaseP13GolFileParser readIndices__12GolModelBaseP13GolFileParser readVertices__12GolModelBaseP13GolFileParser getVertexArray__12GolModelBasePP14GdbVertexArray markDirtyAndBound__12GolModelBasell getIndexArray__12GolModelBasePP18GdbModelIndexArray markDirty__12GolModelBasel computeBounds__12GolModelBaseP5Vec3fPff adjustColors__12GolModelBaseP17VertexColorAdjust restoreColors__12GolModelBase load__12GolModelBaseP15GolRenderDevicePCcl  + elsewhere n64_model:7
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | load__12GolModelBaseP15GolRenderDevicePCcl | 80022850 | 0x2AC | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model n64_model:1 | - | gol_model_material_table gol_bin_parser gol_file_parser heap_pool_global | 4: .gdb ||  | - | - | -
 no | free__12GolModelBase | 80022AFC | 0xE8 | - | _._12GolModelBase | tbl:_vt.12GolModelBase n64_model:1 | - | _op_vdel gol_model_material_table | 0 | - | - | -
 no | readCommands__12GolModelBaseP13GolFileParser | 80022BE4 | 0x41C | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | _op_vnew gol_file_parser heap_pool_global | 2 | -; shared 1 | - | -
-ro-no ro:shared D_80001B70 da:- | GolModelBase_ComputePlanes | 80023000 | 0x2E0 | - | - | - | - | _op_vdel _op_vnew heap_pool_global math | 1 | -; shared 1 | - | -
+ro-no ro:shared D_80001B70 da:- | computePlanes__12GolModelBase | 80023000 | 0x2E0 | - | - | - | - | _op_vdel _op_vnew heap_pool_global math | 1 | -; shared 1 | - | -
 ro-no ro:shared D_80001B70 da:- | computeBounds__12GolModelBaseP5Vec3fPff | 800232E0 | 0x358 | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | sqrtf | 4 | - | - | -
-no | GolModelBase_MirrorY | 80023638 | 0x144 | - | - | world:1 | - | - | 0 | - | - | -
+no | mirrorY__12GolModelBase | 80023638 | 0x144 | - | - | world:1 | - | - | 0 | - | - | -
 no | GolModelBase_SetHeap | 8002377C | 0xC | - | - | pak_note_name:1 | - | - | 0 | -; shared 1 | - | -
-no | func_80023788 | 80023788 | 0x2C | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
-no | func_800237B4 | 800237B4 | 0x30 | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
+no | restoreColors__12GolModelBase | 80023788 | 0x2C | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
+no | adjustColors__12GolModelBaseP17VertexColorAdjust | 800237B4 | 0x30 | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
 no | readVertices__12GolModelBaseP13GolFileParser | 800237E4 | 0xB4 | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | gdb_vertex_array heap_pool_global | 1 | -; shared 1 | - | -
 no | markDirty__12GolModelBasel | 80023898 | 0x10 | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
 no | getIndexArray__12GolModelBasePP18GdbModelIndexArray | 800238A8 | 0xC | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
@@ -21,7 +21,7 @@ no | markDirtyAndBound__12GolModelBasell | 800238B4 | 0x48 | - | - | tbl:_vt.12G
 no | getVertexArray__12GolModelBasePP14GdbVertexArray | 800238FC | 0xC | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | - | 0 | - | - | -
 no | readLitVertices__12GolModelBaseP13GolFileParser | 80023908 | 0x8 | - | - | tbl:_vt.12GolModelBase | - | - | 0 | - | - | -
 ro-no ro:shared D_80001B70 da:- | readIndices__12GolModelBaseP13GolFileParser | 80023910 | 0xB0 | - | - | tbl:_vt.12GolModelBase tbl:_vt.8N64Model | - | gdb_model_index_array heap_pool_global | 1 | -; shared 1 | - | -
-ro-no ro:shared D_80001B70 da:- | GolModelBase_AllocFacesAndCommands | 800239C0 | 0xCC | - | - | n64_model:1 | - | _op_vnew gdb_model_index_array heap_pool_global | 1 | -; shared 1 | - | -
+ro-no ro:shared D_80001B70 da:- | allocFacesAndCommands__12GolModelBaselUl | 800239C0 | 0xCC | - | - | n64_model:1 | - | _op_vnew gdb_model_index_array heap_pool_global | 1 | -; shared 1 | - | -
 no | _._12GolModelBase | 80023A8C | 0x5C | - | - | tbl:_vt.12GolModelBase n64_model:1 | free__12GolModelBase | gol_model_material_table heap_pool_global | 1 | - | - | -
 no | __12GolModelBase | 80023AE8 | 0x80 | - | - | n64_model:1 | - | gol_model_material_table | 3 | - | - | -
 no | _._18GolModelTextParser | 80023B68 | 0x1C | - | - | tbl:_vt.18GolModelTextParser | - | gol_file_parser | 0 | - | - | 19: movie_set world material_anim gol_animation_table gol_font_table cmb_model_part_track_data
@@ -35,9 +35,9 @@ no | getScale__12GolModelBase | 80023BF4 | 0xC | - | - | - | - | - | 0 | - | - |
 open ro:- da:- | isDirty__12GolModelBase | 80023C00 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_img_file gol_render_device input_device
 no | writeEndCmd__12GolModelBasel | 80023C0C | 0x20 | - | - | - | - | - | 0 | - | - | -
 no | writeMaterialCmd__12GolModelBasell | 80023C2C | 0x40 | - | - | - | - | - | 0 | - | - | -
-no | writeTextureCmd__12GolModelBasell | 80023C6C | 0x40 | - | - | - | - | - | 0 | - | - | -
-no | writeStripCmd__12GolModelBaselll | 80023CAC | 0x54 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | writeTriangleCmd__12GolModelBasellll | 80023D00 | 0x74 | - | - | - | - | - | 0 | - | - | -
+no | writeBoneCmd__12GolModelBasell | 80023C6C | 0x40 | - | - | - | - | - | 0 | - | - | -
+no | writeFacesCmd__12GolModelBaselll | 80023CAC | 0x54 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | writeLoadVerticesCmd__12GolModelBasellll | 80023D00 | 0x74 | - | - | - | - | - | 0 | - | - | -
 no | setCommand__12GolModelBaselUl | 80023D74 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | getCommands__12GolModelBase | 80023D88 | 0xC | - | - | - | - | - | 0 | - | - | 6: movie_model_event movie_camera_event world input_device level_table bsp_tree
 no | getCommand__12GolModelBasel | 80023D94 | 0x18 | - | - | - | - | - | 0 | - | - | 1: object_table

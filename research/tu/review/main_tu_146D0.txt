@@ -44,7 +44,7 @@ no | getForward__13GolCameraBasePf | 80015314 | 0x30 | - | - | - | - | - | 0 | -
 no | getBackward__13GolCameraBasePf | 80015344 | 0x5C | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getUp__13GolCameraBasePf | 800153A0 | 0x30 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | getDown__13GolCameraBasePf | 800153D0 | 0x5C | - | - | - | - | - | 0 | - | - | -
-no | getFrustumNear__13GolCameraBaseP15FrustumNearData | 8001542C | 0x50 | - | - | - | - | - | 0 | - | - | -
+no | getFrustumFar__13GolCameraBaseP14FrustumFarData | 8001542C | 0x50 | - | - | - | - | - | 0 | - | - | -
 no | getFrustum__13GolCameraBase | 8001547C | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | copyFrustum__13GolCameraBaseP11FrustumData | 80015484 | 0x50 | - | - | - | - | - | 0 | - | - | -
 no | transformPoint__13GolCameraBasePfT1 | 800154D4 | 0x30 | - | - | - | - | - | 0 | - | - | -

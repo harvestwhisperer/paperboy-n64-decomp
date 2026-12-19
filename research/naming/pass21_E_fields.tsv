@@ -1,0 +1,109 @@
+# Class	old	new	why
+# effects (Master.EDB)
+Effect	unk1C	active	set by activate, cleared by deactivate, returned by isActive
+EffectRecord	unk0	mode	Edb_Read: the keyword after Mode (EDB_Default 0x27, EDB_Grow 0x28); ModelEffect::update switches on it
+EffectRecord	unk4	used	EffectMaster::create and makeBillboard set it; purgeUnused deletes the records where it is 0
+EffectRecord	unk8	handle	loadParticle/loadModel keep the track object made for the record, releaseParticle/releaseModel delete it
+EffectRecord	unkC	materials	loadParticle/loadTrail: acquireMaterials; releaseMaterials
+EffectRecord	unk10	textures	loadParticle/loadTrail: acquireTextures; releaseTextures
+EffectRecord	unk14	name	EffectDatabase::add writes it (Name8_ToBaseName), findByName compares it; make it char name[8] (takes in pad18)
+EffectRecord	unk1C	type	0x10000..0x70000: EffectMaster::create and EffectDatabase::loadUsed switch on it
+EffectType1Record	unk24	width	makeBillboard: GolBillboard::setImage's width
+EffectType1Record	unk28	height	makeBillboard: GolBillboard::setImage's height
+EffectType1Record	unk30	resource	Edb_Read EDB_Resource
+EffectType1Record	unk38	offset	Edb_Read EDB_Offset
+EffectType2Record	unk2C	resource	Edb_Read EDB_Resource
+EffectType2Record	unk38	offset	Edb_Read EDB_Offset
+EffectType4Record	unk20	resource	Edb_Read EDB_Resource
+ModelEffectRecord	unk20	model	Edb_Read EDB_Model; loadModel: gObjectDescDb->find, the object description drawn
+ModelEffectRecord	unk30	offset	Edb_Read EDB_Offset
+PaletteCycleRecord	unk20	first	PaletteCycleEffect::setup: first
+PaletteCycleRecord	unk24	last	PaletteCycleEffect::setup: last
+PaletteCycleRecord	unk28	rate	PaletteCycleEffect::setup: rate
+PaletteCycleRecord	unk2C	texture	PaletteCycleEffect::setup: texture
+ParticleEffectRecord	unk28	width	ParticleEffect::setup -> ParticleSystem::setShapeAndMaterial w
+ParticleEffectRecord	unk2C	widthGrowth	ParticleEffect::setup -> setShapeAndMaterial wGrowth
+ParticleEffectRecord	unk30	height	ParticleEffect::setup -> setShapeAndMaterial h
+ParticleEffectRecord	unk34	heightGrowth	ParticleEffect::setup -> setShapeAndMaterial hGrowth
+ParticleEffectRecord	unk38	radius	ParticleEffect::setup -> setShapeAndMaterial radius
+ParticleEffectRecord	unk40	emitPeriod	ParticleEffect::update: ms between emissions, 0: on demand
+ParticleEffectRecord	unk44	count	ParticleEffect::emit: particles per emission
+ParticleEffectRecord	unk48	accel	ParticleEffect::setup -> setShapeAndMaterial accel
+ParticleEffectRecord	unk54	velocity	ParticleEffect::emit: a particle's velocity in the object's frame
+ParticleEffectRecord	unk60	spread	ParticleEffect::emit: times randomSpread(), added to the velocity
+ParticleEffectRecord	unk6C	resource	Edb_Read EDB_Resource; loadParticle: acquireTextures/acquireMaterials
+ParticleEffectRecord	unk74	offset	ParticleEffect::emit: added to the position in the object's frame
+ParticleEffectRecord	unk80	steer	Edb_Read EDB_Steer sets it; ParticleEffect::update calls steerTowards when set
+ParticleEffectRecord	unk84	steerMaxSpeed	ParticleEffect::update: steerTowards maxSpeed
+ParticleEffectRecord	unk88	steerStrength	ParticleEffect::update: steerTowards strength
+ParticleEffect	unk20	width	setWidth/getWidth. emitText has a local `width = unk20`: write `width = this->width`, or rename the local (else a silent self-assignment)
+ParticleEffect	unk24	widthGrowth	takeResource: setShapeAndMaterial wGrowth
+ParticleEffect	unk28	height	setHeight/getHeight
+ParticleEffect	unk2C	heightGrowth	takeResource: setShapeAndMaterial hGrowth
+ParticleEffect	unk30	radius	takeResource: setShapeAndMaterial radius
+ParticleEffect	unk38	accel	takeResource: setShapeAndMaterial accel
+ParticleEffect	unk60	steer	copy of the record's; update calls steerTowards when set
+ParticleEffect	unk64	steerMaxSpeed	update: steerTowards maxSpeed
+ParticleEffect	unk68	steerStrength	update: steerTowards strength
+ParticleSystem	maxVerts	maxTris	wrong name: init passes it as N64Model::create's faceCount (the vertices are 4x it); buildQuad compares triIndex with it
+ParticleSystem	unk98	maxMaterials	init: N64Model::create's materialCount
+ParticleSystem	unkBC	animKeyCount	ParticleEmitter::start: setShapeAndColors gets mafKeyCount(maf). Stored, never read
+ParticleSystem	unkC0	animKeys	ParticleEmitter::start: setShapeAndColors gets mafKeys(maf). Stored, never read
+ParticleSystem	unkC4	animTrack	ParticleEmitter::start: setShapeAndColors gets the description's MaterialAnimTrack. Stored, never read
+ParticleSystem	unk134	firstVert	draw: where this frame's vertices start (0 or maxVerts * 2, in turn)
+ParticleSystem	unk138	nextFirstVert	draw: where the next frame's start (toggled each draw)
+TrailEffectRecord_Item	unk0	y	Trail::writeRow adds offsets[i][0] to y
+TrailEffectRecord_Item	unk4	z	Trail::writeRow adds offsets[i][1] to z
+TrailEffectRecord	unk20	resource	Edb_Read EDB_Resource; loadTrail: acquireTextures/acquireMaterials
+TrailEffectRecord	unk28	sections	TrailEffect::setup: params.sections
+TrailEffectRecord	unk2C	width	TrailEffect::setup: params.width
+TrailEffectRecord	unk30	steps	TrailEffect::setup: params.steps
+TrailEffectRecord	unk34	scale	TrailEffect::setup: params.scale
+TrailEffectRecord	unk38	offsets	TrailEffect::setup: params.offsets
+TrailEffectRecord	unk68	curveLift	TrailEffect::setup: the pair copied to TrailParams 0x4C/0x50
+TrailEffectRecord	unk6C	curveBulge	same, second float
+TrailEffectRecord	unk70	offset	Edb_Read EDB_Offset; TrailEffect::draw adds it to the owner's position
+TrailParams	unk4C	curveLift	Trail::build: curveLift = it * scale
+TrailParams	unk50	curveBulge	Trail::build: curveBulge = it * scale
+Trail	unk9C	curRow	writeIndices: first vertex (in the batch) of the row just written
+Trail	unkA0	prevRow	writeIndices: first vertex (in the batch) of the row before
+Trail	unkA8	batchLimit	writeRow: closes the batch when curRow + 2 * width passes it (0x20, or curRow once the cache holds a kept row); not "vertices left"
+Trail	unkAC	batchVert	writeBatch: first vertex the open batch loads (ParticleSystem::batchVert is the same)
+Trail	unkB0	batchTri	writeBatch: first triangle of the open batch
+Trail	unkB4	trisWritten	writeIndices: index into indices[] (triangles), += width * 2
+# track objects
+TrackObj	unk24	bspEntity	load: makeCulledEntity; BspWorldObject::draw: drawSortedModel
+TrackObj	unk30	bspTree	setBdb takes the BspTree of the .BDB; makeCulledEntity: setModelTree
+ObjectDesc	unk20	ownModel	TrackObj::load/unload: acquireModel/releaseModel's `own`: a model of its own instead of the shared one
+ObjectDesc	unk70	mass	ScriptedObject::getMass returns it where the script has no VAR_MASS. (Other uses by value: driving_motion 50, Player's house arrows 1..4)
+ObjectDesc	unk74	bumpSpeed	CollisionGrid::handleContact: closing speed from which what hits it gets EV_Bump
+ObjectDesc	unk78	slamSpeed	handleContact: closing speed from which what hits it gets EV_Slam (x 3: EV_Smash; mean of both: EV_Hit)
+ObjectDesc	unk80	movable	makeMotionStates sets GameObject flag 0x40 from it: Collision_PushApart moves only those, handleContact gives the others no share. OCB 0x4D Yes (doors, houses, mail boxes) clears it
+ObjectDesc	unk88	alwaysActive	makeObject sets the same flag (8) from it as from VAR_ALWAYSACTIVE: GameObjectManager advances it while it is asleep too
+ObjectDesc	unk8C	facePath	StrictPathMotion::begin: the default where the script has no VAR_FACEPATH
+ObjectDesc	unk90	isTrack	GameSession::create sets it on the track's description only; CollideObject::release then uses the name "COLLIDE"
+# cinema
+CinemaColorRamp_Arg	unk0	shift	N64VertexArray::adjustColors: colour >> it, + add (r, g, b)
+CinemaColorRamp_Arg	unkC	alphaShift	N64VertexArray::adjustColors: alpha >> it
+CinemaColorRamp_Arg	unk10	add	N64VertexArray::adjustColors: added to the shifted r, g, b, up to 255
+CinemaColorRamp_Arg	unk1C	alphaAdd	N64VertexArray::adjustColors: added to alpha
+CinemaColorRamp	unk18	shift	apply hands it on as the r, g, b shifts (adjustColors)
+CinemaElement	unk4	model	parseModel CEB_AttachModel ("unable to find model"); attachModel
+CinemaScene	unk64	fadePool	readFades makes the ScreenFadePool; the fades' `pool`
+CinemaScreenElement	unk50	stringTable	CinemaText::bindText: index for getStringTable (CEB_StringEntry's first int)
+CinemaText	unk6C	stringIndex	CinemaText::bindText: GolStringTable::copyTo's entry (CEB_StringEntry's second int)
+Movie	unk14	placementCount	readPlacements: count of the MoviePlacementEvent array
+Movie	unk18	placements	the MoviePlacementEvent array
+# world
+World_Object	unk58	yawSpeed	build: setYawSpeed
+World_Object	unk5C	pitchSpeed	build: setPitchSpeed
+World	unk30	skeletonCount	getSkeletonCount
+World	unk34	skeletonNames	readSkeletonNames
+World	unk38	bspTreeCount	getBspTreeCount
+World	unk3C	bspTreeNames	readBspTreeNames
+World	unk58	bspModelCount	getBspModelCount
+World	unk5C	bspModelDescs	readBspModels
+World	unk70	mafCount	getMafCount
+World	unk74	mafNames	readMafNames, getMafName
+World	unkA0	bspModels	getBspModel
+World	unkA0Names	bspModelNames	findBspModel

@@ -6,5 +6,5 @@ START | advance__13PulsingObjectl | 80101F60 | 0x144 | - | - | tbl:_vt.13Pulsing
 no | render__13PulsingObject | 801020A4 | 0xB8 | - | - | tbl:_vt.13PulsingObject | - | game_object | 2 | -; shared 1 | - | -
 no | _._13PulsingObject | 8010215C | 0x24 | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 1 | - | - | -
 ro-no ro:shared _vt.13PulsingObject da:- | __13PulsingObject | 80102180 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
-no | release__13PulsingObject | 801021B4 | 0x1C | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 tu_CA5E0 tu_CA700
+no | release__13PulsingObject | 801021B4 | 0x1C | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 house_object bright_object
 ro-no ro:shared _vt.13PulsingObject da:- | reset__13PulsingObject | 801021D0 | 0x30 | - | - | tbl:_vt.13PulsingObject | - | scripted_object | 1 | - | - | -

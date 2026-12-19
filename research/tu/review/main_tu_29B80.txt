@@ -5,11 +5,11 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile | 80028F80 | 0x1D8 | - | - | tbl:_vt.10GolTexture tbl:_vt.10N64Texture gol_paletted_texture:1 | - | - | 1 | - | - | -
 no | __10GolTexture | 80029158 | 0x3C | - | - | gol_font_base:1 n64_font:1 n64_tiled_surface:1 n64_texture_set:1 | - | gol_surface | 1 | - | - | -
-no | func_80029194 | 80029194 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setParam__10GolTextureUs | 80029194 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getFlags__10GolTexture | 8002919C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | setFlags__10GolTextureUs | 800291A8 | 0x8 | - | - | - | - | - | 0 | - | - | -
-ro-no ro:shared _vt.10GolTexture da:- | func_800291B0 | 800291B0 | 0x28 | - | - | - | - | - | 0 | - | - | -
-no | func_800291D8 | 800291D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
+ro-no ro:shared _vt.10GolTexture da:- | getImageName__10GolTextureP15GolResourceName | 800291B0 | 0x28 | - | - | - | - | - | 0 | - | - | -
+no | setImageName__10GolTextureP15GolResourceName | 800291D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.10GolTexture da:- | getColorKey__10GolTextureP9ColorRGBA | 80029200 | 0x18 | - | - | - | - | - | 0 | - | - | -
 no | setColorKey__10GolTextureP9ColorRGBA | 80029218 | 0x24 | - | - | - | - | - | 0 | - | - | -
 no | func_8002923C | 8002923C | 0xC | - | - | - | - | - | 0 | - | - | -
@@ -20,6 +20,6 @@ no | func_8002926C | 8002926C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_80029278 | 80029278 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | isFlipped__10GolTexture | 80029284 | 0xC | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.10GolTexture da:- | func_80029290 | 80029290 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8002929C | 8002929C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_800292A8 | 800292A8 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | hasParam__10GolTexture | 8002929C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getParam__10GolTexture | 800292A8 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | _._10GolTexture | 800292B4 | 0x1C | - | - | tbl:_vt.10GolTexture | - | gol_surface | 0 | - | - | 1: gol_attached_surface

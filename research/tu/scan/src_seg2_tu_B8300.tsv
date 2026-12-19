@@ -54,6 +54,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800F1AF0	setName__12ObjectRecordPCc	28	1	1	align	-	0	0		ro-no
 800F1B0C	setValue__12ObjectRecordlSc	28	0	0	align	-	0	0		no
 800F1B28	getValue__12ObjectRecordl	24	0	0	align	-	0	0		no
-800F1B40	func_800F1B40	20	1	1	align	-	0	0		ro-no
+800F1B40	isCommandItem__12ObjectRecord	20	1	1	align	-	0	0		ro-no
 800F1B54	_._12ObjectRecord	36	0	0	align	-	0	0		no
 800F1B78	__12ObjectRecord		0	0	align	-	1	0		no

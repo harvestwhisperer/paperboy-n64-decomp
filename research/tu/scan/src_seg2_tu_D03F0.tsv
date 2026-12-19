@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-80108010	_._12Unk_800BAE30	36					1	0		start
-80108034	__12Unk_800BAE30	52	0	0	shared _vt.12Unk_800BAE30	-	1	0		no
-80108068	release__12Unk_800BAE30	28	0	0	shared _vt.12Unk_800BAE30	-	1	0		no
-80108084	advance__12Unk_800BAE30l	28	0	0	shared _vt.12Unk_800BAE30	-	1	0		no
-801080A0	reset__12Unk_800BAE30		1	1	shared _vt.12Unk_800BAE30	-	1	0		ro-no
+80108010	_._15CharacterObject	36					1	0		start
+80108034	__15CharacterObject	52	0	0	shared _vt.15CharacterObject	-	1	0		no
+80108068	release__15CharacterObject	28	0	0	shared _vt.15CharacterObject	-	1	0		no
+80108084	advance__15CharacterObjectl	28	0	0	shared _vt.15CharacterObject	-	1	0		no
+801080A0	reset__15CharacterObject		1	1	shared _vt.15CharacterObject	-	1	0		ro-no

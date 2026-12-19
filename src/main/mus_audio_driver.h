@@ -13,10 +13,6 @@ extern s32 gAudioDriverHeapId;
 
 void MusAudioDriver_ThreadMain(MusAudioDriver*);
 void MusAudioDriver_SetHeapId(s32);
-void MusAudioDriver_Clear(MusAudioDriver*);
-s32 MusAudioDriver_IsPaused(MusAudioDriver*);
-s32 MusAudioDriver_GetChannelCount(MusAudioDriver*);
-void MusAudioDriver_SetScheduler(MusAudioDriver*, void*);
 }
 
 #endif

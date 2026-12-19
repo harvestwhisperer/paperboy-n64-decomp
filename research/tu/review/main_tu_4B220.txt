@@ -1,6 +1,6 @@
 # src/main/level_slot_flags  us rom 4B220-4B2E4  vram 8004A620-8004A6E4  4 functions
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | countFlag30__14LevelSlotFlags | 8004A620 | 0x30 | - | - | level_record:1 level_table:1 level_sign:1 | - | - | 0 | - | - | 1: level_slot_flags
-open ro:- da:- | countFlag31__14LevelSlotFlags | 8004A650 | 0x2C | - | - | level_record:1 | - | - | 0 | - | - | -
-no | countFlag30Copy__14LevelSlotFlags | 8004A67C | 0x30 | - | - | level_record:1 | - | - | 0 | - | - | 1: level_slot_flags
+START | countSubscribed__14LevelSlotFlags | 8004A620 | 0x30 | - | - | level_record:1 level_table:1 level_sign:1 | - | - | 0 | - | - | 1: level_slot_flags
+open ro:- da:- | countUsed__14LevelSlotFlags | 8004A650 | 0x2C | - | - | level_record:1 | - | - | 0 | - | - | -
+no | countSubscribedCopy__14LevelSlotFlags | 8004A67C | 0x30 | - | - | level_record:1 | - | - | 0 | - | - | 1: level_slot_flags
 no | __14LevelSlotFlags | 8004A6AC | 0x38 | - | - | level_record:1 | - | libc | 0 | - | - | -

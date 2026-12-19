@@ -37,12 +37,6 @@ static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->z = a->z - b->z;
 }
 
-static inline void vec3_clear(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
-
 static inline f32 vec3_length(Vec3f* v) {
     return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
@@ -104,7 +98,7 @@ void StrictPathMotion::update(s32 dt) {
             }
         }
     }
-    if (forward || !unk1C) {
+    if (forward || !this->facePath) {
         aheadDist = dist + 5.0f;
         if (path->getLength() < aheadDist) {
             if (path->closed) {
@@ -187,13 +181,13 @@ void StrictPathMotion::begin() {
     if (path != NULL) {
         path->updateLengths();
     }
-    unk1C = 1;
+    this->facePath = 1;
     if (obj->hasVar(OBB_VAR_FACEPATH)) {
         if (obj->getVar(OBB_VAR_FACEPATH) == 0) {
-            unk1C = 0;
+            this->facePath = 0;
         }
     } else {
-        unk1C = obj->desc->unk8C;
+        this->facePath = obj->desc->facePath;
     }
     lastPos = obj->pos;
 }
@@ -215,7 +209,7 @@ StrictPathMotion::StrictPathMotion() {
     dist = 0.0f;
     seg = 0;
     lastSeg = 0;
-    vec3_clear(&lastPos);
+    lastPos.clear();
 }
 
 StrictPathMotion::~StrictPathMotion() {

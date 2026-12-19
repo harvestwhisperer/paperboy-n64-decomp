@@ -1,5 +1,5 @@
-#ifndef UNK_800F7678_H
-#define UNK_800F7678_H
+#ifndef ROUTE_H
+#define ROUTE_H
 
 #include "common.h"
 #include "types/vector.h"
@@ -8,7 +8,7 @@ class GameObject;
 class ScriptedObject;
 class LevelSlotFlags;
 
-// A key of a house (0xC bytes): the name of an object description and the unk64 of the object
+// A key of a house (0xC bytes): the name of an object description and the record id of the object
 // of it that belongs to the house.
 struct HouseKey {
     /* 0x0 */ char name[8];
@@ -24,7 +24,7 @@ struct House {
     /* 0x08 */ s32 bonus;        // the paper went in (house's perfect)
     /* 0x0C */ s32 damaged;
     /* 0x10 */ s32 inUse;
-    /* 0x14 */ Vec3f unk14;
+    /* 0x14 */ Vec3f position;
     /* 0x20 */ u32 objCountA;
     /* 0x24 */ u32 objCapA;      // grows by 20
     /* 0x28 */ ScriptedObject** objsA;
@@ -68,7 +68,7 @@ struct House {
     void removeObject(ScriptedObject* obj);
     void freeLists();
     void joinObjects();
-    void func_800F6974() asm("func_800F6974");
+    void init();
 };
 SIZE_ASSERT(House, 0x54);
 
@@ -120,7 +120,7 @@ struct Route {
 };
 SIZE_ASSERT(Route, 0xB28);
 
-// A set of bytes (route; the `.OBB` holders' unk18, object_table).
+// A set of bytes (route; ObjectBehavior::varIds, object_table).
 struct ByteSet {
     /* 0x0 */ u8 count;
     /* 0x4 */ s8* items;

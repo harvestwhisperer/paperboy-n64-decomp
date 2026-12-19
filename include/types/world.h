@@ -18,7 +18,7 @@ class N64Skeleton;
 class BspTree;
 class MaterialAnim;
 class PackedColor;
-class Unk_801476D4;
+class DirectionalLight;
 class N64Camera;
 struct GolModelMaterialTable;
 struct GolBoundingVolume;
@@ -54,9 +54,9 @@ struct World_Object {
     /* 0x4C */ f32 scale;
     /* 0x50 */ World_Binding* bindings;
     /* 0x54 */ u32 bindingCount;
-    /* 0x58 */ f32 unk58;                        // flags & 8 (GolModelEntity::setYawSpeed)
-    /* 0x5C */ f32 unk5C;                        // flags & 8 (GolModelEntity::setPitchSpeed)
-    /* 0x60 */ u32 flags;                        // 2, 4: copied to the entity's flags; 8: unk58/unk5C given
+    /* 0x58 */ f32 scrollSpeedS;                    // flags & 8 (GolModelEntity::setScrollSpeedS)
+    /* 0x5C */ f32 scrollSpeedT;                      // flags & 8 (GolModelEntity::setScrollSpeedT)
+    /* 0x60 */ u32 flags;                        // 2, 4: copied to the entity's flags; 8: the scroll speeds given
 };
 SIZE_ASSERT(World_Object, 0x64);
 
@@ -64,7 +64,7 @@ SIZE_ASSERT(World_Object, 0x64);
 struct World_Billboard {
     /* 0x00 */ GolResourceName material; // the sprite material's name (when not animated)
     /* 0x08 */ Vec3f pos;
-    /* 0x14 */ Vec3f axis;                // GolBillboard::unk3C, when flags & 2
+    /* 0x14 */ Vec3f axis;                // GolBillboard::axis, when flags & 2
     /* 0x20 */ f32 width;
     /* 0x24 */ f32 height;
     /* 0x28 */ f32 radius;
@@ -107,7 +107,7 @@ SIZE_ASSERT(World_Light, 0x10);
 // seg3 (world): a world read from a .wdb description: per kind of resource a count and a
 // table of names (0x08..0x44, 0x70), the placed objects, billboards, cameras and lights
 // (0x48..0x8C), and the objects built from them (0x94..0xAC), with name tables for lookups.
-// vfunc6 loads the file; a subclass (N64Scene) owns the resources (vfunc3/vfunc4).
+// load loads the file; a subclass (N64Scene) owns the resources (allocResources/loadResources).
 class World {
   public:
     /* 0x00 */ GolRenderDevice* device;
@@ -122,41 +122,41 @@ class World {
     /* 0x24 */ GolResourceName* modelNames;
     /* 0x28 */ u32 materialTableCount;
     /* 0x2C */ GolResourceName* materialTableNames;
-    /* 0x30 */ u32 unk30;                  // .sdf resources
-    /* 0x34 */ GolResourceName* unk34;
-    /* 0x38 */ u32 unk38;                  // .bdf resources
-    /* 0x3C */ GolResourceName* unk3C;
+    /* 0x30 */ u32 skeletonCount;                  // .sdf resources
+    /* 0x34 */ GolResourceName* skeletonNames;
+    /* 0x38 */ u32 bspTreeCount;                  // .bdf resources
+    /* 0x3C */ GolResourceName* bspTreeNames;
     /* 0x40 */ u32 boundsCount;            // bounding volumes (loaded here)
     /* 0x44 */ GolResourceName* boundsNames;
     /* 0x48 */ u32 entityCount;
     /* 0x4C */ World_Object* entityDescs;
     /* 0x50 */ u32 animEntityCount;
     /* 0x54 */ World_Object* animEntityDescs;
-    /* 0x58 */ u32 unk58;
-    /* 0x5C */ World_Object* unk5C;
+    /* 0x58 */ u32 bspModelCount;
+    /* 0x5C */ World_Object* bspModelDescs;
     /* 0x60 */ u32 boundedCount;
     /* 0x64 */ World_Object* boundedDescs;
     /* 0x68 */ u32 billboardCount;
     /* 0x6C */ World_Billboard* billboardDescs;
-    /* 0x70 */ u32 unk70;                  // .maf resources
-    /* 0x74 */ GolResourceName* unk74;
+    /* 0x70 */ u32 mafCount;                  // .maf resources
+    /* 0x74 */ GolResourceName* mafNames;
     /* 0x78 */ u32 cameraCount;
     /* 0x7C */ World_Camera* cameraDescs;
     /* 0x80 */ u32 ambientCount;
     /* 0x84 */ World_Light* ambientDescs;
     /* 0x88 */ u32 lightCount;
     /* 0x8C */ World_Light* lightDescs;
-    /* 0x90 */ f32 unk90;                  // vfunc6's last argument
+    /* 0x90 */ f32 unk90;                  // load's last argument
     /* 0x94 */ GolBoundingVolume* bounds;
     /* 0x98 */ GolModelEntity* entities;
     /* 0x9C */ GolAnimatedEntity* animEntities;
-    /* 0xA0 */ GolBspModelEntity* unkA0;        // unk58 entities
+    /* 0xA0 */ GolBspModelEntity* bspModels;        // bspModelCount entities
     /* 0xA4 */ GolBoundedEntity* boundedEntities;
     /* 0xA8 */ PackedColor* ambients;
-    /* 0xAC */ Unk_801476D4* lights;
+    /* 0xAC */ DirectionalLight* lights;
     /* 0xB0 */ GolNameTable entityNames;
     /* 0xBC */ GolNameTable animEntityNames;
-    /* 0xC8 */ GolNameTable unkA0Names;
+    /* 0xC8 */ GolNameTable bspModelNames;
     /* 0xD4 */ GolNameTable boundedNames;
     /* 0xE0 */ GolNameTable cameraNames;
     /* 0xEC */ // vptr
@@ -215,7 +215,7 @@ class World {
 
     void getEntityDesc(u32 i, World_Object* out);
     void getMafName(u32 i, char* out);
-    Unk_801476D4* getLight(u32 i);
+    DirectionalLight* getLight(u32 i);
     PackedColor* getAmbient(u32 i);
     GolCameraBase* findCamera(const char* name);
     GolBoundedEntity* findBoundedEntity(const char* name);

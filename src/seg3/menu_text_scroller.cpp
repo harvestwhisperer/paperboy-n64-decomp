@@ -22,8 +22,8 @@ s32 MenuTextScroller::render() {
     ObjectRecord_Props6* p = (ObjectRecord_Props6*)props;
     TextRenderer* text = gTextRenderer;
     text->scale = 0.8f;
-    text->unkC = 1;
-    text->unk14 = 1;
+    text->align = 1;
+    text->color = 1;
     u32 i = first;
     f32 y = pos;
     for (; i < count; i++) {
@@ -40,9 +40,9 @@ s32 MenuTextScroller::render() {
             } else if (alpha > 255) {
                 alpha = 255;
             }
-            ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->setAlphaOverride(alpha, 1);
-            text->drawFormatted((char*)&p->entries[i], this, 0.0f, y, 1.0f, 0);
-            ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->clearAlphaOverride();
+            gGameContextPtr->app->renderDevice->setAlphaOverride(alpha, 1);
+            text->drawFormatted(p->lines[i], this, 0.0f, y, 1.0f, 0);
+            gGameContextPtr->app->renderDevice->clearAlphaOverride();
         }
         y -= lineHeight;
     }
@@ -69,16 +69,16 @@ s32 MenuTextScroller::pressUp() {
 void MenuTextScroller::releaseUp() {
 }
 
-void MenuTextScroller::vfunc71() {
+void MenuTextScroller::pressCLeft() {
 }
 
-void MenuTextScroller::vfunc72() {
+void MenuTextScroller::pressCUp() {
 }
 
-void MenuTextScroller::vfunc73() {
+void MenuTextScroller::pressCDown() {
 }
 
-void MenuTextScroller::vfunc74() {
+void MenuTextScroller::pressCRight() {
 }
 
 void MenuTextScroller::reset() {

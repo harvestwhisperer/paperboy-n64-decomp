@@ -7,7 +7,6 @@
 
 struct GolModelEntity;
 
-// Screen rectangle; w/h hold the right/bottom edges (N64Camera subtracts x/y from them).
 // A screen rectangle by its edges (right and bottom exclusive), in pixels.
 struct Viewport {
     s32 left, top, right, bottom;
@@ -21,14 +20,14 @@ struct CameraWindow {
     f32 bottom;
 };
 
-struct FrustumNearData {
-    /* 0x00 */ f32 header[3];
-    /* 0x0C */ f32 nearCorners[4][3];
+struct FrustumFarData {
+    /* 0x00 */ Vec3f eye;
+    /* 0x0C */ f32 farCorners[4][3];
 };
 
 struct FrustumData {
-    /* 0x00 */ FrustumNearData near;
-    /* 0x3C */ f32 farCorners[4][3];
+    /* 0x00 */ FrustumFarData far;
+    /* 0x3C */ f32 nearCorners[4][3];
     /* 0x6C */ f32 planes[6][4];
 };
 
@@ -38,12 +37,12 @@ struct GolCameraBase {
     /* 0x008 */ f32 aspect;
     /* 0x00C */ f32 nearClip;
     /* 0x010 */ f32 farClip;
-    /* 0x014 */ f32 field_14;
-    /* 0x018 */ f32 field_18;
-    /* 0x01C */ f32 field_1C;
-    /* 0x020 */ f32 field_20;
+    /* 0x014 */ f32 nearHalfWidth;
+    /* 0x018 */ f32 nearHalfHeight;
+    /* 0x01C */ f32 farHalfWidth;
+    /* 0x020 */ f32 farHalfHeight;
     /* 0x024 */ GolModelEntity* sceneTarget;  // the entity the camera follows (field_28: its node)
-    /* 0x028 */ s32 field_28;
+    /* 0x028 */ s32 targetNode;
     /* 0x02C */ u32 flags;
     /* 0x030 */ FrustumData frustum;
     /* 0x0FC */ CameraWindow window;  // the explicit near-plane window (flags & CAMERA_WINDOW)
@@ -107,7 +106,7 @@ struct GolCameraBase {
     void getBackward(f32* out);
     void getUp(f32* vec);
     void getDown(f32* out);
-    void getFrustumNear(FrustumNearData* out);
+    void getFrustumFar(FrustumFarData* out);
     FrustumData* getFrustum();
     void copyFrustum(FrustumData* out);
     void transformPoint(f32* src, f32* dst);

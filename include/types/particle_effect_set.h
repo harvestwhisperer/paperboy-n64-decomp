@@ -11,7 +11,7 @@ class MaterialAnim;
 class EmitterDesc;
 class GolRenderDevice;
 
-#define UNK_80129ED0_SLOTS 100
+#define EMITTER_SLOT_COUNT 100
 
 // A particle-effect set loaded from an `.emb` file (particle_effect_set): a GolNameTable of named
 // emitter descriptions (EmitterDesc) and a pool of emitters (ParticleEmitter) that run them;
@@ -21,12 +21,12 @@ class ParticleEffectSet : public GolNameTable {
   public:
     /* 0x00C */ ParticleEmitter* emitters;
     /* 0x010 */ EmitterDesc* descs;
-    /* 0x014 */ EmitterSlot slots[UNK_80129ED0_SLOTS];
+    /* 0x014 */ EmitterSlot slots[EMITTER_SLOT_COUNT];
     /* 0x334 */ u32 descCount;
     /* 0x338 */ u32 emitterCount;
 
     ParticleEffectSet();
-    virtual ~ParticleEffectSet();                         // func_801356B0
+    virtual ~ParticleEffectSet();
     virtual void clear();      // frees the descriptions and emitters
 
     void load(u32 count, N64Platform* platform, GolRenderDevice* dev, MaterialAnim* maf, const char* path,

@@ -14,7 +14,7 @@ struct N64Billboard;
 class MaterialAnim;
 class MaterialAnimTrack;
 class PackedColor;
-class Unk_801476D4;
+class DirectionalLight;
 class MovieCameraEvent;
 class MovieModelEvent;
 class MoviePlacementEvent;
@@ -33,8 +33,8 @@ class Movie {
     /* 0x08 */ MovieCameraEvent* cameras;
     /* 0x0C */ u32 modelCount;
     /* 0x10 */ MovieModelEvent* models;
-    /* 0x14 */ u32 unk14;               // MoviePlacementEvent events
-    /* 0x18 */ MoviePlacementEvent* unk18;
+    /* 0x14 */ u32 placementCount;               // MoviePlacementEvent events
+    /* 0x18 */ MoviePlacementEvent* placements;
     /* 0x1C */ u32 ambientCount;
     /* 0x20 */ MovieAmbientEvent* ambients;
     /* 0x24 */ u32 lightCount;
@@ -55,7 +55,7 @@ class Movie {
     /* 0x60 */ GolCameraBase* cameraStack[8];
     /* 0x80 */ PackedColor* ambient;
     /* 0x84 */ u32 activeLightCount;
-    /* 0x88 */ Unk_801476D4* activeLights[3];
+    /* 0x88 */ DirectionalLight* activeLights[3];
     /* 0x94 */ f32 frames;              // fraction of a frame not yet given to the events
     /* 0x98 */ Viewport viewport;
 
@@ -66,8 +66,8 @@ class Movie {
     void startStopEvents(u32 from, u32 to);
     GolCameraBase* getTopCamera();
     void findModels();
-    void removeLight(Unk_801476D4* light);
-    void addLight(Unk_801476D4* light);
+    void removeLight(DirectionalLight* light);
+    void addLight(DirectionalLight* light);
     void removeAmbient(PackedColor* color);
     void setAmbient(PackedColor* color);
     void removeCamera(GolCameraBase* camera);
@@ -90,7 +90,7 @@ class Movie {
 };
 SIZE_ASSERT(Movie, 0xA8);
 
-// A `.cdb` movie set (movie_set; vtable D_8012CB00): the worlds its movies play in (`.wdb`
+// A `.cdb` movie set (movie_set): the worlds its movies play in (`.wdb`
 // worlds made by the platform) and the movies, by name. The listener hears of every event
 // starting and stopping (the cinema's player, cinema_scene).
 class GolMovieSet : public GolNameTable {

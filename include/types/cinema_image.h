@@ -6,7 +6,7 @@
 
 class TiledSurface;
 
-// The image scene element (cinema_screen_element, vtable D_80129B60, ": Unable to find image"): draws the
+// The image scene element (cinema_screen_element, ": Unable to find image"): draws the
 // device's tiled texture `imageName`.
 class CinemaImage : public CinemaScreenElement {
   public:
@@ -14,7 +14,7 @@ class CinemaImage : public CinemaScreenElement {
     /* 0x5C */ char imageName[8];  // token 0x4D
 
     CinemaImage();
-    ~CinemaImage();  // func_80131E64
+    ~CinemaImage();
     virtual void measure(s32* width, s32* height);
     virtual void drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f32 scaleX, f32 scaleY);
 

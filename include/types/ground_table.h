@@ -8,14 +8,14 @@
 // (collision_world_object).
 struct GroundType {
     /* 0x00 */ s32 id;
-    /* 0x04 */ f32 unk4;
-    /* 0x08 */ f32 unk8;
-    /* 0x0C */ f32 unkC;
+    /* 0x04 */ f32 speedFactor;
+    /* 0x08 */ f32 turnFactor;
+    /* 0x0C */ f32 speedKeep;
     /* 0x10 */ char name[8];
     /* 0x18 */ char effect[8];
-    /* 0x20 */ s32 unk20;
-    /* 0x24 */ f32 unk24;
-    /* 0x28 */ f32 unk28;
+    /* 0x20 */ s32 resetsPlayer;
+    /* 0x24 */ f32 slideThreshold;
+    /* 0x28 */ f32 slideDamping;
 
     GroundType();
 };

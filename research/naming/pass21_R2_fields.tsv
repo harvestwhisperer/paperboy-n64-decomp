@@ -1,0 +1,93 @@
+# Class	old	new	why
+# --- unkNN fields ---
+MusAudioDriver	unk68	musicBanks	list head of createMusicBank, unlinked by destroyMusicBank, walked by pauseAll
+MusAudioDriver	unk6C	soundBanks	list head of createSoundBank/destroySoundBank, updated each frame by update
+MusAudioDriver	unk70	paused	1 in pauseAll, 0 in resumeAll; MusAudioDriver_IsPaused returns it
+SoundListener	unk18	forward	SfxPlayer::updateListener stores getAxes' forward (default 0 0 1 there); CinemaScene::placeListener stores the camera's getForward
+SoundListener	unk24	up	SfxPlayer::updateListener stores getAxes' up; constructor default 0 0 1 with forward 1 0 0
+SoundListener	unk30	left	up x forward (Listener_setAxes); SoundSource::computeForListener pans negative (libmus pan 0 = left) when the source is on its side
+SoundListener	unk44	changed	write-only: set to 1 by the constructor and after every position/axes store (Listener_setPos, Listener_setAxes, CinemaScene::placeListener)
+AudioDriver	unk0	flags	bit 0 isInitialized (MusAudioDriver::init), bit 2 mono (MusSoundVoice::setPan forces pan 0); bit 1 only tested
+AudioDriver	unk4	listeners	addListener/removeListener, linked by SoundListener::next
+AudioDriver	unk8	activeListeners	activateListener/deactivateListener, linked by activeNext; passed to SoundSource::update
+AudioDriver	unkC	soundVolume	scales every effect's volume: MusSoundVoice::start/setVolume, SoundSource::setVolume
+AudioDriver	unk10	musicVolume	scales every song's volume: MusSong::play/resume/setVolume
+GdbModelIndexArray::Indices	unk0	opcode	always 0 in the data; N64Model::buildDisplayList copies two entries as one u64 and ORs G_TRI2 into this byte (nested struct)
+GdbModelIndexArray	unk8	triangles	getTriangles/getTriangle return it
+GdbModelIndexArrayBase	unk0	count	getCount, isLoaded (GdbModelIndexArray::allocate has a parameter `count`; every access there has `this->`)
+VertexColorAdjust	unk0	shiftR	N64VertexArray::adjustColors: r = (saved r >> unk0) + unk10, clamped to 255
+VertexColorAdjust	unk4	shiftG	as shiftR, for g
+VertexColorAdjust	unk8	shiftB	as shiftR, for b
+VertexColorAdjust	unkC	shiftA	as shiftR, for a
+VertexColorAdjust	unk10	addR	added to r after the shift (N64VertexArray::adjustColors)
+VertexColorAdjust	unk14	addG	as addR, for g
+VertexColorAdjust	unk18	addB	as addR, for b
+VertexColorAdjust	unk1C	addA	as addR, for a
+GdbVertexArray	unk0	numVertices	getCount/getNumVertices/hasVertices; not `count`: N64TexVertexArray/N64LitVertexArray::allocate have that parameter and no `this->`
+GdbVertexArray	unk2	type	getType: 1 texture or colour, 2 lit (normals in the vertices), 3 colour + normals, 5 positions only (constructors; N64Model::create's `type`)
+GdbVertexArray	unk4	positions	getPositions; read as x y z floats
+GolAnimatedEntity	unkA8	animAdvances	playAnim a4: while blending, update advances `time` only when set (else playAnim also zeroes animVel)
+GolAnimatedEntity	unkC4	blendAdvances	playAnim a5: while blending, update advances `blendTime` only when set
+GolBmpFile	unk5F0	paletteBuf	readHeader reads the palette into it when it fits; readToSurface borrows it as its row buffer
+GolFileSource	unk4	fileOpen	write-only: 1 when locate finds the file, 0 in close, open and reset
+GolFontBase_Glyph	unk4	strip	packStrips: the strip (glyph surface) the glyph lies in; blitGlyphs/drawGlyphs pass it to getStrip/selectStrip
+GolFontBase_Glyph	unk6	stripX	packStrips: x in the strip; blitGlyphs' destination, drawGlyphs' source rectangle
+GolFontBase_Glyph	unk8	stripY	packStrips: y in the strip
+GolFontBase	unk00	stripCount	N64Font::createStrips allocates that many surfaces; drawGlyphs loops over them
+GolFontBase	unk04	stripWidth	N64Font::createStrips: size of every strip but the last
+GolFontBase	unk08	stripHeight	N64Font::createStrips: size of every strip but the last
+GolFontBase	unk0C	lastStripWidth	N64Font::createStrips: size of the last strip
+GolFontBase	unk10	lastStripHeight	N64Font::createStrips: size of the last strip
+GolFontBase	unk2C	imageName	setImageName; GolFontTable::load stores the FDB image name, createFromTable passes it to build as the file name
+GolImgFile	unk0	headColorCount	colours in use at the start of dstColors; the next free index (findOrAddColor adds there)
+GolImgFile	unk4	tailColorCount	colours in use at the end of dstColors, after the palette's free range (mapPalette, findOrAddColor)
+GolImgFile	unk8	dstColorCount	mapPalette: the destination palette's getCount, the size of dstColors
+GolImgFile	unkC	dstColors	mapPalette: working copy of the destination palette's colours
+GolImgFile	unk6C	byteSteps	setupConversion per source depth (0x80 for 4 bits .. 0xFF for 32): bit i set = the row converters step to the next source byte after byte i of a pixel
+GolImgFile	unk70	opaqueAlpha	setupConversion: the destination's alpha mask; ORed into every pixel that is not the colour key
+GolImgFile	unk74	srcRedShift	setupConversion/convertRow*: (pixel & mask) >> it
+GolImgFile	unk78	srcGreenShift	as srcRedShift
+GolImgFile	unk7C	srcBlueShift	as srcRedShift
+GolImgFile	unk80	srcAlphaShift	as srcRedShift
+GolImgFile	unk84	dstRedShift	setupConversion/convertRow*: component << it in the destination pixel
+GolImgFile	unk88	dstGreenShift	as dstRedShift
+GolImgFile	unk8C	dstBlueShift	as dstRedShift
+GolImgFile	unk90	dstAlphaShift	as dstRedShift
+GolImgFile	unk94	hasColorKey	setupConversion: 1 when a transparent colour was given; the row converters then compare with the key
+GolImgFile	unk98	keyRed	setupConversion: transColor's red at the destination's width, compared by convertRow*
+GolImgFile	unk99	keyGreen	as keyRed
+GolImgFile	unk9A	keyBlue	as keyRed
+GolImgFile	unkA0	keyReplacePixel	setupConversion: keyReplaceColor packed in the destination format; written for a keyed pixel
+GolImgFile	unk4A4	indexMap	mapPalette: source palette index -> destination palette index; remapRowIdx4/8, expandRowIdx4To8
+GolImgFile	unk5A8	remapBlack	enableBlackRemap/disableBlackRemap; mapPalette maps black entries to gImgBlackColor (8 8 8)
+RomFile	unk2C	romAddress	RomFile_GetRomAddress returns it; osPiStartDma's device address is it + fileOffset
+GolString	unk6	start	selectAll/firstLine 0, nextLine: the next line's first character; charAt and size() count from it (`length` is the end index)
+InputDevice	unk44	numButtons	ControllerDevice::init: 0xE, the N64 pad's 14 buttons (getButtonCount returns the code range 0x10); getter func_80041CE8
+InputDevice	unk48	numAxes	ControllerDevice::init: 2, the stick's axes (= its getAxisCount); getter func_80041CDC
+InputManager	unk10	keyboardSuspended	suspendDevices sets it when it disables the keyboard, resumeDevices re-enables it
+InputManager	unk14	mouseSuspended	suspendDevices/resumeDevices, for the mouse
+InputManager	unk28	started	isStarted; N64ControllerSystem::start sets it, shutdown and ControllerSystem_ThreadMain test it
+InputManager	unk38	keyboard	InputRouter::calcAxes takes its axes only from key codes (defaults 0x10000000, the prefix of deviceType 3); never set on N64
+InputManager	unk3C	mouse	InputRouter::calcAxes adds its axis values / 16 (counts of motion), not scaled stick values; never set on N64
+N64ColorNormalVertexArray	unk18	normals	getNormal/setNormal/freeNormals
+N64ControllerSystem	unk84	pad84	no reader or writer: alignment of the OSThread that follows (8 bytes)
+N64VertexArray	unkC	vertices	getVertex; the Vtx array N64Model's display lists load
+N64VertexArray	unk10	colorsAdjusted	1 after adjustColors; restoreColors returns at once when it is 0
+N64VertexArray	unk14	savedColors	adjustColors' copy of the original r g b a, written back by restoreColors
+PakFileSystem	unkC	manager	getManager/hasManager/attach/detach
+PakSaveFile	unk30	fileSystem	the PakFileSystem openPakFile opened it on (that method's parameter is `pakFile`)
+SfxPlayer	unk4	fadeVoices	updateVoices calls SfxVoice::fadeOut on every voice while it is set; nothing sets it
+SoundFrontEnd	unk4	paused	isPaused; pause/resume set it
+StringHashTable	unk14	current	getCurrent/setCurrent/internCurrent
+N64Model_NodeList_Item	unk0	type	the list is a BspTree (N64RenderContext passes one): BspTree_Node::type, 0 = split node, skipped (drop this row if the two types are unified, see the notes)
+# --- fields named already, but wrongly ---
+InputDevice	buttonDevice	buttonNames	setButtonNames; the string table getCodeName reads for button codes
+InputDevice	analogDevice	analogNames	setAnalogNames; the string table getCodeName reads for axis codes
+InputManager	active	suspended	suspendDevices sets entry i when it disables the device, resumeDevices enables those and clears it
+GolModelEntity	yawRate	scrollS	not a rotation: draw passes it to GolRenderDevice::drawModelScrolled, N64Model::buildDisplayListScrolled adds it to every vertex's s (u16, 0x10000 = one texture)
+GolModelEntity	pitchRate	scrollT	as scrollS, for t
+GolModelEntity	yawVel	scrollSpeedS	update: scrollS += dt * it
+GolModelEntity	pitchVel	scrollSpeedT	update: scrollT += dt * it
+GolModelEntity	anim	models	getModel returns it, setModel/addLodModel store the GolModelBase of each detail level
+GolModelEntity	overrideAnim	overrideModels	getOverrideModel/setOverrideModel
+GolModelEntity	animRadius	lodDist2	getLodDistance/setLodDistance; testFrustum compares it with a squared distance (1e37 = unlimited)

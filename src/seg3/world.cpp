@@ -11,7 +11,7 @@
 #include "types/gol_img_file_writer.h"
 #include "types/gol_skeleton_base.h"
 #include "types/material_anim.h"
-#include "types/unk_801476D4.h"
+#include "types/directional_light.h"
 #include "types/material_anim_track.h"
 #include "types/scene/n64_skeleton.h"
 #include "types/scene/n64_billboard.h"
@@ -50,11 +50,11 @@ u32 World::getMaterialTableCount() {
 }
 
 u32 World::getSkeletonCount() {
-    return this->unk30;
+    return this->skeletonCount;
 }
 
 u32 World::getBspTreeCount() {
-    return this->unk38;
+    return this->bspTreeCount;
 }
 
 u32 World::getEntityCount() {
@@ -66,7 +66,7 @@ u32 World::getAnimEntityCount() {
 }
 
 u32 World::getBspModelCount() {
-    return this->unk58;
+    return this->bspModelCount;
 }
 
 u32 World::getBoundedCount() {
@@ -78,7 +78,7 @@ u32 World::getBillboardCount() {
 }
 
 u32 World::getMafCount() {
-    return this->unk70;
+    return this->mafCount;
 }
 
 u32 World::getCameraCount() {
@@ -106,7 +106,7 @@ GolAnimatedEntity* World::getAnimEntity(u32 i) {
 }
 
 GolBspModelEntity* World::getBspModel(u32 i) {
-    return &this->unkA0[i];
+    return &this->bspModels[i];
 }
 
 GolBoundedEntity* World::getBoundedEntity(u32 i) {
@@ -136,7 +136,7 @@ GolAnimatedEntity* World::findAnimEntity(const char* name) {
 }
 
 GolBspModelEntity* World::findBspModel(const char* name) {
-    GolNameTable* names = &this->unkA0Names;
+    GolNameTable* names = &this->bspModelNames;
     GolBspModelEntity* r;
     if (names->entries != NULL) {
         r = (GolBspModelEntity*)names->findByName(name);
@@ -172,12 +172,12 @@ PackedColor* World::getAmbient(u32 i) {
     return &this->ambients[i];
 }
 
-Unk_801476D4* World::getLight(u32 i) {
+DirectionalLight* World::getLight(u32 i) {
     return &this->lights[i];
 }
 
 void World::getMafName(u32 i, char* out) {
-    strncpy(out, (const char*)&this->unk74[i], 8);
+    strncpy(out, (const char*)&this->mafNames[i], 8);
 }
 
 void World::getEntityDesc(u32 i, World_Object* out) {
@@ -205,24 +205,24 @@ void World::clear() {
     this->modelNames = NULL;
     this->materialTableCount = 0;
     this->materialTableNames = NULL;
-    this->unk30 = 0;
-    this->unk34 = NULL;
-    this->unk38 = 0;
-    this->unk3C = NULL;
+    this->skeletonCount = 0;
+    this->skeletonNames = NULL;
+    this->bspTreeCount = 0;
+    this->bspTreeNames = NULL;
     this->boundsCount = 0;
     this->boundsNames = NULL;
     this->entityCount = 0;
     this->entityDescs = NULL;
     this->animEntityCount = 0;
     this->animEntityDescs = NULL;
-    this->unk58 = 0;
-    this->unk5C = NULL;
+    this->bspModelCount = 0;
+    this->bspModelDescs = NULL;
     this->boundedCount = 0;
     this->boundedDescs = NULL;
     this->billboardCount = 0;
     this->billboardDescs = NULL;
-    this->unk70 = 0;
-    this->unk74 = NULL;
+    this->mafCount = 0;
+    this->mafNames = NULL;
     this->cameraCount = 0;
     this->cameraDescs = NULL;
     this->ambientCount = 0;
@@ -233,7 +233,7 @@ void World::clear() {
     this->bounds = NULL;
     this->entities = NULL;
     this->animEntities = NULL;
-    this->unkA0 = NULL;
+    this->bspModels = NULL;
     this->boundedEntities = NULL;
     this->ambients = NULL;
     this->lights = NULL;
@@ -245,7 +245,7 @@ World::~World() {
 }
 
 // Loads the world description `name`.wdb (a binary file, else text): every block, then the
-// resources (vfunc3/vfunc4) and the objects built from the description.
+// resources (allocResources/loadResources) and the objects built from the description.
 void World::load(GolRenderDevice* dev, const char* name, s32 useBinaryParser, f32 arg) {
     if (this->device != NULL) {
         this->release();
@@ -356,12 +356,12 @@ void World::freeDescription() {
         delete[] this->boundedDescs;
         this->boundedDescs = NULL;
     }
-    if (this->unk5C != NULL) {
-        for (u32 i = 0; i < this->unk58; i++) {
-            delete[] this->unk5C[i].bindings;
+    if (this->bspModelDescs != NULL) {
+        for (u32 i = 0; i < this->bspModelCount; i++) {
+            delete[] this->bspModelDescs[i].bindings;
         }
-        delete[] this->unk5C;
-        this->unk5C = NULL;
+        delete[] this->bspModelDescs;
+        this->bspModelDescs = NULL;
     }
     if (this->animEntityDescs != NULL) {
         for (u32 i = 0; i < this->animEntityCount; i++) {
@@ -377,17 +377,17 @@ void World::freeDescription() {
         delete[] this->entityDescs;
         this->entityDescs = NULL;
     }
-    if (this->unk3C != NULL) {
-        delete[] this->unk3C;
-        this->unk3C = NULL;
+    if (this->bspTreeNames != NULL) {
+        delete[] this->bspTreeNames;
+        this->bspTreeNames = NULL;
     }
     if (this->boundsNames != NULL) {
         delete[] this->boundsNames;
         this->boundsNames = NULL;
     }
-    if (this->unk34 != NULL) {
-        delete[] this->unk34;
-        this->unk34 = NULL;
+    if (this->skeletonNames != NULL) {
+        delete[] this->skeletonNames;
+        this->skeletonNames = NULL;
     }
     if (this->materialTableNames != NULL) {
         delete[] this->materialTableNames;
@@ -414,20 +414,20 @@ void World::freeDescription() {
 // Frees everything: the description, the .maf names, the name tables and the objects.
 void World::release() {
     this->freeDescription();
-    if (this->unk74 != NULL) {
-        delete[] this->unk74;
-        this->unk74 = NULL;
+    if (this->mafNames != NULL) {
+        delete[] this->mafNames;
+        this->mafNames = NULL;
     }
     this->cameraNames.clear();
     this->entityNames.clear();
     this->animEntityNames.clear();
-    this->unkA0Names.clear();
+    this->bspModelNames.clear();
     this->boundedNames.clear();
     if (this->boundedEntities != NULL) {
         delete[] this->boundedEntities;
     }
-    if (this->unkA0 != NULL) {
-        delete[] this->unkA0;
+    if (this->bspModels != NULL) {
+        delete[] this->bspModels;
     }
     if (this->animEntities != NULL) {
         delete[] this->animEntities;
@@ -503,22 +503,22 @@ void World::readMaterialTableNames(GolFileParser* file) {
 }
 
 void World::readSkeletonNames(GolFileParser* file) {
-    this->unk30 = file->beginArray();
-    this->unk34 = new GolResourceName[this->unk30];
-    for (u32 i = 0; i < this->unk30; i++) {
+    this->skeletonCount = file->beginArray();
+    this->skeletonNames = new GolResourceName[this->skeletonCount];
+    for (u32 i = 0; i < this->skeletonCount; i++) {
         file->nextToken();
-        char* name = (char*)&this->unk34[i];
+        char* name = (char*)&this->skeletonNames[i];
         strncpy(name, (char*)file->stringValue, 8);
     }
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
 void World::readBspTreeNames(GolFileParser* file) {
-    this->unk38 = file->beginArray();
-    this->unk3C = new GolResourceName[this->unk38];
-    for (u32 i = 0; i < this->unk38; i++) {
+    this->bspTreeCount = file->beginArray();
+    this->bspTreeNames = new GolResourceName[this->bspTreeCount];
+    for (u32 i = 0; i < this->bspTreeCount; i++) {
         file->nextToken();
-        char* name = (char*)&this->unk3C[i];
+        char* name = (char*)&this->bspTreeNames[i];
         strncpy(name, (char*)file->stringValue, 8);
     }
     file->expectToken(TOKEN_CLOSE_BRACE);
@@ -539,11 +539,11 @@ void World::readBoundsNames(GolFileParser* file) {
 // .sdf (Skeleton), material tables (MaterialTable), models (Model), animation sets (AnimSets),
 // material sets (MaterialSets), textures (Textures).
 void World::readMafNames(GolFileParser* file) {
-    this->unk70 = file->beginArray();
-    this->unk74 = new GolResourceName[this->unk70];
-    for (u32 i = 0; i < this->unk70; i++) {
+    this->mafCount = file->beginArray();
+    this->mafNames = new GolResourceName[this->mafCount];
+    for (u32 i = 0; i < this->mafCount; i++) {
         file->nextToken();
-        char* name = (char*)&this->unk74[i];
+        char* name = (char*)&this->mafNames[i];
         strncpy(name, (char*)file->stringValue, 8);
     }
     file->expectToken(TOKEN_CLOSE_BRACE);
@@ -644,15 +644,15 @@ void World::readEntities(GolFileParser* file) {
                 case WDB_Tracks:
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
-                case WDB_Spin:
+                case WDB_ScrollSpeed:
                     desc->flags |= 8;
-                    desc->unk58 = file->readFloat();
-                    desc->unk5C = file->readFloat();
+                    desc->scrollSpeedS = file->readFloat();
+                    desc->scrollSpeedT = file->readFloat();
                     break;
                 case 0x42:
                     desc->flags |= 2;
                     break;
-                case WDB_Rotated:
+                case WDB_EnvMapped:
                     desc->flags |= 4;
                     break;
                 default:
@@ -704,7 +704,7 @@ void World::readAnimEntities(GolFileParser* file) {
                         file->parseError(0xF);
                     }
                     desc->model[lod] = file->intValue;
-                    if ((u32)file->readInt() >= this->unk30 && this->unk30 != 0) {
+                    if ((u32)file->readInt() >= this->skeletonCount && this->skeletonCount != 0) {
                         file->parseError(0xF);
                     }
                     desc->resource[lod] = file->intValue;
@@ -720,7 +720,7 @@ void World::readAnimEntities(GolFileParser* file) {
                     lod++;
                     break;
                 case WDB_Skeleton:
-                    if ((u32)file->readInt() >= this->unk30 && this->unk30 != 0) {
+                    if ((u32)file->readInt() >= this->skeletonCount && this->skeletonCount != 0) {
                         file->parseError(0xF);
                     }
                     desc->resource[lod] = file->intValue;
@@ -780,15 +780,15 @@ void World::readAnimEntities(GolFileParser* file) {
                 case WDB_Tracks:
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
-                case WDB_Spin:
+                case WDB_ScrollSpeed:
                     desc->flags |= 8;
-                    desc->unk58 = file->readFloat();
-                    desc->unk5C = file->readFloat();
+                    desc->scrollSpeedS = file->readFloat();
+                    desc->scrollSpeedT = file->readFloat();
                     break;
                 case 0x42:
                     desc->flags |= 2;
                     break;
-                case WDB_Rotated:
+                case WDB_EnvMapped:
                     desc->flags |= 4;
                     break;
                 default:
@@ -800,14 +800,14 @@ void World::readAnimEntities(GolFileParser* file) {
     file->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-// Reads the placed objects of block BspEntity: the unk58 entities (a model and a .bdf tree).
+// Reads the placed objects of block BspEntity: the bspModelCount entities (a model and a .bdf tree).
 void World::readBspModels(GolFileParser* file) {
-    this->unk58 = file->beginArray();
-    this->unk5C = new World_Object[this->unk58];
-    memset(this->unk5C, 0, this->unk58 * sizeof(World_Object));
+    this->bspModelCount = file->beginArray();
+    this->bspModelDescs = new World_Object[this->bspModelCount];
+    memset(this->bspModelDescs, 0, this->bspModelCount * sizeof(World_Object));
 
-    World_Object* desc = this->unk5C;
-    for (u32 i = 0; i < this->unk58; desc++, i++) {
+    World_Object* desc = this->bspModelDescs;
+    for (u32 i = 0; i < this->bspModelCount; desc++, i++) {
         file->expectToken(WDB_BspEntity);
         if (file->nextToken() != TOKEN_STRING) {
             file->pushedBack = 1;
@@ -837,7 +837,7 @@ void World::readBspModels(GolFileParser* file) {
                         file->parseError(0xF);
                     }
                     desc->model[lod] = file->intValue;
-                    if ((u32)file->readInt() >= this->unk38 && this->unk38 != 0) {
+                    if ((u32)file->readInt() >= this->bspTreeCount && this->bspTreeCount != 0) {
                         file->parseError(0xF);
                     }
                     desc->resource[lod] = file->intValue;
@@ -875,10 +875,10 @@ void World::readBspModels(GolFileParser* file) {
                 case WDB_Tracks:
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
-                case WDB_Spin:
+                case WDB_ScrollSpeed:
                     desc->flags |= 8;
-                    desc->unk58 = file->readFloat();
-                    desc->unk5C = file->readFloat();
+                    desc->scrollSpeedS = file->readFloat();
+                    desc->scrollSpeedT = file->readFloat();
                     break;
                 case 0x42:
                     desc->flags |= 2;
@@ -1224,9 +1224,9 @@ void World::allocObjects() {
             __assert("", NULL, 0, NULL);
         }
     }
-    if (this->unk58 != 0) {
-        this->unkA0 = new GolBspModelEntity[this->unk58];
-        if (this->unkA0 == NULL) {
+    if (this->bspModelCount != 0) {
+        this->bspModels = new GolBspModelEntity[this->bspModelCount];
+        if (this->bspModels == NULL) {
             __assert("", NULL, 0, NULL);
         }
     }
@@ -1243,7 +1243,7 @@ void World::allocObjects() {
         }
     }
     if (this->lightCount != 0) {
-        this->lights = new Unk_801476D4[this->lightCount];
+        this->lights = new DirectionalLight[this->lightCount];
         if (this->lights == NULL) {
             __assert("", NULL, 0, NULL);
         }
@@ -1259,7 +1259,7 @@ static inline MaterialAnimTrack* mafTrack(MaterialAnim* maf, s32 track) {
 // Replaces model slot `slot`'s material table (GolModelEntity::setOverrideModel).
 static inline void setSlotTable(GolModelEntity* entity, GolModelMaterialTable* table, u32 slot) {
     if (slot == 0) {
-        entity->overrideAnim[0] = (GolModelBase*)table;
+        entity->overrideModels[0] = (GolModelBase*)table;
     }
 }
 
@@ -1267,13 +1267,13 @@ static inline void setSlotTable(GolModelEntity* entity, GolModelMaterialTable* t
 void World::bindEntityTracks(GolModelEntity* entity, World_Object* desc) {
     for (u32 i = 0; i < desc->bindingCount; i++) {
         World_Binding* b = &desc->bindings[i];
-        if (b->maf < unk70) {
+        if (b->maf < mafCount) {
             MaterialAnimTrack* track = &getMaf(b->maf)->tracks[b->track];
-            GolModelBase* m = entity->overrideAnim[b->slot];
+            GolModelBase* m = entity->overrideModels[b->slot];
             if (m != NULL) {
                 track->start(&m->materialTable, b->frame, 1);
             } else {
-                track->start(&entity->anim[b->slot]->materialTable, b->frame, 1);
+                track->start(&entity->models[b->slot]->materialTable, b->frame, 1);
             }
         }
     }
@@ -1282,22 +1282,17 @@ void World::bindEntityTracks(GolModelEntity* entity, World_Object* desc) {
 // Binds a billboard's .maf track to its frames.
 void World::bindBillboardTrack(N64Billboard* billboard, World_Billboard* desc) {
     if (desc->hasTrack) {
-        if (!(billboard->unk54 & 4)) {
+        if (!(billboard->flags & 4)) {
             __assert("", NULL, 0, NULL);
         }
-        if (desc->maf < this->unk70) {
+        if (desc->maf < this->mafCount) {
             mafTrack(this->getMaf(desc->maf), desc->track)->start(billboard->GolBillboard::frames, desc->frame, 1);
         }
     }
 }
 
-// The material table a bounded entity draws with (GolBoundedEntity +0x68).
-static inline GolModelMaterialTable*& boundedTable(GolBoundedEntity* entity) {
-    return *(GolModelMaterialTable**)entity->pad68;
-}
-
 // Builds the objects from the description, once the resources are loaded: entities, animated
-// entities, unk58 entities, bounding volumes, bounded entities, cameras and lights; named objects
+// entities, BSP model entities, bounding volumes, bounded entities, cameras and lights; named objects
 // go into the name tables.
 static inline void setScale(GolModelEntity* entity, f32 scale) {
     entity->halfExtent = -1.0f;
@@ -1332,8 +1327,8 @@ void World::build() {
             entity->setOrientation(&desc->dir, &desc->up);
             setScale(entity, desc->scale);
             if (desc->flags & 8) {
-                entity->setYawSpeed(desc->unk58);
-                entity->setPitchSpeed(desc->unk5C);
+                entity->setScrollSpeedS(desc->scrollSpeedS);
+                entity->setScrollSpeedT(desc->scrollSpeedT);
             }
             if (desc->flags & 2) {
                 entity->flags |= 2;
@@ -1359,7 +1354,7 @@ void World::build() {
             if ((u32)desc->model[0] >= this->modelCount && desc->model[0] >= 0) {
                 __assert("", NULL, 0, NULL);
             }
-            if ((u32)desc->resource[0] >= this->unk30) {
+            if ((u32)desc->resource[0] >= this->skeletonCount) {
                 __assert("", NULL, 0, NULL);
             }
             for (u32 lod = 0; lod < N_ANIM_SLOTS && desc->resource[lod] >= 0; lod++) {
@@ -1384,8 +1379,8 @@ void World::build() {
             entity->setOrientation(&desc->dir, &desc->up);
             setScale(entity, desc->scale);
             if (desc->flags & 8) {
-                entity->setYawSpeed(desc->unk58);
-                entity->setPitchSpeed(desc->unk5C);
+                entity->setScrollSpeedS(desc->scrollSpeedS);
+                entity->setScrollSpeedT(desc->scrollSpeedT);
             }
             if (desc->animName[0] != '\0') {
                 desc->anim = animSet->findAnimIndex(desc->animName);
@@ -1413,14 +1408,14 @@ void World::build() {
         }
     }
 
-    if (this->unk58 != 0) {
-        GolBspModelEntity* entity = this->unkA0;
-        desc = this->unk5C;
-        for (i = 0; i < this->unk58; entity++, desc++, i++) {
+    if (this->bspModelCount != 0) {
+        GolBspModelEntity* entity = this->bspModels;
+        desc = this->bspModelDescs;
+        for (i = 0; i < this->bspModelCount; entity++, desc++, i++) {
             if ((u32)desc->model[0] >= this->modelCount) {
                 __assert("", NULL, 0, NULL);
             }
-            if ((u32)desc->resource[0] >= this->unk38) {
+            if ((u32)desc->resource[0] >= this->bspTreeCount) {
                 __assert("", NULL, 0, NULL);
             }
             for (u32 lod = 0; lod < N_ANIM_SLOTS && desc->model[lod] >= 0; lod++) {
@@ -1438,19 +1433,19 @@ void World::build() {
             entity->setPosition(&desc->pos);
             entity->setOrientation(&desc->dir, &desc->up);
             if (desc->flags & 8) {
-                entity->setYawSpeed(desc->unk58);
-                entity->setPitchSpeed(desc->unk5C);
+                entity->setScrollSpeedS(desc->scrollSpeedS);
+                entity->setScrollSpeedT(desc->scrollSpeedT);
             }
             if (desc->flags & 2) {
                 entity->flags |= 2;
             }
             bindEntityTracks(entity, desc);
             if (desc->name[0] != '\0') {
-                GolNameTable* names = &this->unkA0Names;
-                if (this->unkA0Names.entries == NULL) {
-                    names->GolNameTable::init(this->unk58);
+                GolNameTable* names = &this->bspModelNames;
+                if (this->bspModelNames.entries == NULL) {
+                    names->GolNameTable::init(this->bspModelCount);
                 }
-                names->addName(desc->name, &this->unkA0[i]);
+                names->addName(desc->name, &this->bspModels[i]);
             }
         }
     }
@@ -1473,9 +1468,9 @@ void World::build() {
                     __assert("", NULL, 0, NULL);
                 }
                 GolModelMaterialTable* table = this->getMaterialTable(this->boundedDescs[i].materialTable[0]);
-                boundedTable(&this->boundedEntities[i]) = table;
+                this->boundedEntities[i].materialTable = table;
             } else {
-                boundedTable(&this->boundedEntities[i]) = NULL;
+                this->boundedEntities[i].materialTable = NULL;
             }
             this->boundedEntities[i].setVolume(this->getBounds(this->boundedDescs[i].resource[0]));
             this->boundedEntities[i].setPosition(&this->boundedDescs[i].pos);
@@ -1574,7 +1569,7 @@ void World::setUpCamera(u32 i, GolCameraBase* camera) {
 // Advances the animations by `dt`: the .maf tracks, the entities, the animated entities and the
 // cameras.
 void World::update(s32 dt) {
-    for (u32 i = 0; i < this->unk70; i++) {
+    for (u32 i = 0; i < this->mafCount; i++) {
         this->getMaf(i)->update(dt);
     }
     for (u32 i = 0; i < this->entityCount; i++) {
@@ -1600,14 +1595,14 @@ void World::mirrorY() {
     for (i = 0; i < this->animEntityCount; i++) {
         this->animEntities[i].mirrorY();
     }
-    for (i = 0; i < this->unk58; i++) {
-        this->unkA0[i].mirrorWithTrees();
+    for (i = 0; i < this->bspModelCount; i++) {
+        this->bspModels[i].mirrorWithTrees();
     }
     for (i = 0; i < this->boundedCount; i++) {
         this->boundedEntities[i].mirrorY();
     }
     for (i = 0; i < this->modelCount; i++) {
-        GolModelBase_MirrorY(this->getModel(i));
+        this->getModel(i)->mirrorY();
     }
     for (i = 0; i < this->billboardCount; i++) {
         N64Billboard* billboard = this->getBillboard(i);
@@ -1619,14 +1614,14 @@ void World::mirrorY() {
     for (i = 0; i < this->animSetCount; i++) {
         this->getAnimSet(i)->mirrorY();
     }
-    for (i = 0; i < this->unk30; i++) {
+    for (i = 0; i < this->skeletonCount; i++) {
         this->getSkeleton(i)->mirrorY();
     }
 }
 
-// Draws the world: the unk58 entities, the animated entities, the entities and the billboards.
+// Draws the world: the bspModelCount entities, the animated entities, the entities and the billboards.
 void World::draw() {
-    if (this->unk58 != 0) {
+    if (this->bspModelCount != 0) {
         this->drawBspModels(this->device);
     }
     if (this->animEntityCount != 0) {

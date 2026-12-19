@@ -35,21 +35,21 @@ static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
 
 static inline void Listener_setPos(SoundListener* l, Vec3f* pos) {
     l->pos = *pos;
-    l->unk44 = 1;
+    l->changed = 1;
 }
 
 static inline void Listener_setAxes(SoundListener* l, Vec3f* forward, Vec3f* up) {
-    l->unk18 = *forward;
-    l->unk24 = *up;
-    vec3_cross(&l->unk30, &l->unk24, &l->unk18);
-    vec3_normalize(&l->unk30, &l->unk30);
-    l->unk44 = 1;
+    l->forward = *forward;
+    l->up = *up;
+    vec3_cross(&l->left, &l->up, &l->forward);
+    vec3_normalize(&l->left, &l->left);
+    l->changed = 1;
 }
 
 SfxPlayer::SfxPlayer() {
     this->volume = 100;
     this->active = 0;
-    this->unk4 = 0;
+    this->fadeVoices = 0;
     this->sets = NULL;
     this->sounds = NULL;
     this->banks = NULL;
@@ -128,7 +128,7 @@ void SfxPlayer::updateVoices() {
 
     for (i = 0; i < NUM_VOICES; i++) {
         this->voices[i].update();
-        if (this->unk4 != 0) {
+        if (this->fadeVoices != 0) {
             this->voices[i].fadeOut();
         }
     }

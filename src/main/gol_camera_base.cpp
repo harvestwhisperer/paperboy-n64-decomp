@@ -19,46 +19,46 @@ void GolCameraBase::buildFrustum(f32* out) {
 
     f32 farH = tanA * this->farClip;
     f32 farW = this->aspect * farH;
-    this->field_20 = farH;
-    this->field_1C = farW;
+    this->farHalfHeight = farH;
+    this->farHalfWidth = farW;
 
     dir[0] = -farW;
-    dir[1] = -this->field_20;
+    dir[1] = -this->farHalfHeight;
     dir[2] = this->farClip;
     this->node->transformPoint(dir, out + 3);
 
-    dir[1] = this->field_20;
+    dir[1] = this->farHalfHeight;
     f32* c9 = out + 9;
     this->node->transformPoint(dir, c9);
 
-    dir[0] = this->field_1C;
-    dir[1] = -this->field_20;
+    dir[0] = this->farHalfWidth;
+    dir[1] = -this->farHalfHeight;
     this->node->transformPoint(dir, out + 6);
 
-    dir[1] = this->field_20;
+    dir[1] = this->farHalfHeight;
     this->node->transformPoint(dir, out + 12);
 
     f32 nearH = tanA * this->nearClip;
     f32 nearW = this->aspect * nearH;
-    this->field_18 = nearH;
-    this->field_14 = nearW;
+    this->nearHalfHeight = nearH;
+    this->nearHalfWidth = nearW;
 
     dir[0] = -nearW;
-    dir[1] = -this->field_18;
+    dir[1] = -this->nearHalfHeight;
     dir[2] = this->nearClip;
     f32* c15 = out + 15;
     this->node->transformPoint(dir, c15);
 
-    dir[1] = this->field_18;
+    dir[1] = this->nearHalfHeight;
     f32* c21 = out + 21;
     this->node->transformPoint(dir, c21);
 
-    dir[0] = this->field_14;
-    dir[1] = -this->field_18;
+    dir[0] = this->nearHalfWidth;
+    dir[1] = -this->nearHalfHeight;
     f32* c18 = out + 18;
     this->node->transformPoint(dir, c18);
 
-    dir[1] = this->field_18;
+    dir[1] = this->nearHalfHeight;
     this->node->transformPoint(dir, out + 24);
 
     e0[0] = out[3] - out[15];
@@ -161,8 +161,8 @@ void GolCameraBase::buildWindowFrustum(f32* out) {
     farExt[2] = this->window.right * ratio;
     farExt[1] = this->window.top * ratio;
     farExt[3] = this->window.bottom * ratio;
-    this->field_20 = farExt[3] - farExt[1];
-    this->field_1C = farExt[2] - farExt[0];
+    this->farHalfHeight = farExt[3] - farExt[1];
+    this->farHalfWidth = farExt[2] - farExt[0];
 
     dir[0] = farExt[0];
     dir[1] = farExt[1];
@@ -377,7 +377,7 @@ void GolCameraBase::snapToTarget() {
     scene = this->sceneTarget;
     GolSkeletonBase* world = scene->getSkeleton(0);
 
-    GolTransformBase* child = world->getTransform(this->field_28);
+    GolTransformBase* child = world->getTransform(this->targetNode);
 
     Vec3f pos;
     Vec3f newPos;
@@ -434,8 +434,8 @@ FrustumData* GolCameraBase::getFrustum() {
     return &this->frustum;
 }
 
-void GolCameraBase::getFrustumNear(FrustumNearData* out) {
-    *out = this->frustum.near;
+void GolCameraBase::getFrustumFar(FrustumFarData* out) {
+    *out = this->frustum.far;
 }
 
 void GolCameraBase::getDown(f32* out) {
@@ -526,19 +526,19 @@ void GolCameraBase::getPosition(f32* out) {
 }
 
 f32 GolCameraBase::getNearHalfWidth() {
-    return this->field_14;
+    return this->nearHalfWidth;
 }
 
 f32 GolCameraBase::getNearHalfHeight() {
-    return this->field_18;
+    return this->nearHalfHeight;
 }
 
 f32 GolCameraBase::getFarHalfWidth() {
-    return this->field_1C;
+    return this->farHalfWidth;
 }
 
 f32 GolCameraBase::getFarHalfHeight() {
-    return this->field_20;
+    return this->farHalfHeight;
 }
 
 s32 GolCameraBase::isViewValid() {
@@ -566,7 +566,7 @@ GolModelEntity* GolCameraBase::getTarget() {
 }
 
 s32 GolCameraBase::getTargetNode() {
-    return this->field_28;
+    return this->targetNode;
 }
 
 GolCameraBase::GolCameraBase() {
@@ -577,16 +577,16 @@ GolCameraBase::GolCameraBase() {
     viewport.top = 0;
     viewport.bottom = 0;
     sceneTarget = NULL;
-    field_28 = 0;
+    targetNode = 0;
     fov = 40.0f;
     aspect = 1.333333373f;
     nearClip = 2.0f;
     farClip = 200.0f;
     f32 z = 0.0f;
-    field_14 = z;
-    field_18 = z;
-    field_20 = z;
-    field_1C = z;
+    nearHalfWidth = z;
+    nearHalfHeight = z;
+    farHalfHeight = z;
+    farHalfWidth = z;
 }
 
 GolCameraBase::~GolCameraBase() {
@@ -630,10 +630,10 @@ void GolCameraBase::worldToScreen(f32* point, f32* out) {
 
 void GolCameraBase::setTarget(GolModelEntity* a, s32 b) {
     this->sceneTarget = a;
-    this->field_28 = b;
+    this->targetNode = b;
 }
 
 void GolCameraBase::clearTarget() {
     this->sceneTarget = NULL;
-    this->field_28 = 0;
+    this->targetNode = 0;
 }

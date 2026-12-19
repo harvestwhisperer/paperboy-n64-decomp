@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/anim_world_object.h"
 
-// An AnimWorldObject whose vfunc12 answers 1 (player_world_object).
+// An AnimWorldObject whose isPlayer answers 1 (player_world_object).
 class PlayerWorldObject : public AnimWorldObject {
   public:
     PlayerWorldObject();

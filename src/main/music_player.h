@@ -7,9 +7,7 @@ class MusicPlayer;
 
 extern "C" {
 extern MusicPlayer* gMusicPlayer;
-/* MusicPlayer::MusicPlayer_ClearTempoFlag/MusicPlayer_SetTempoFlag, as game_sub_context calls them. */
-void MusicPlayer_ClearTempoFlag(MusicPlayer*, s32);
-void MusicPlayer_SetTempoFlag(MusicPlayer*, s32);
+/* MusicPlayer::MusicPlayer::clearTempoFlag/MusicPlayer::setTempoFlag, as game_sub_context calls them. */
 }
 
 #endif

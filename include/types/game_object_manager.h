@@ -9,21 +9,21 @@ class OdbFile;
 class ObjectRecord;
 class ObjectBehavior;
 
-#define UNK_800B8730_MAX_NAMES 200
+#define OBJECT_RESOURCES_MAX 200
 
-// game_object_manager: the round's object manager (one instance, gGameObjectManager; the game session's unk34).
+// game_object_manager: the round's object manager (one instance, gGameObjectManager; GameSession::objects).
 // It makes the game objects of the track objects (makeObject), keeps them in its list
 // (ObjectTable) and runs them each frame, and shares the `.OBB` holders (ObjectBehavior) and
 // `.ODB` databases (OdbFile) they use by name, counting references.
 class GameObjectManager : public ObjectTable {
   public:
     /* 0x020 */ u32 used; // names in use
-    /* 0x024 */ u16 refs[UNK_800B8730_MAX_NAMES];
-    /* 0x1B4 */ void* shared[UNK_800B8730_MAX_NAMES]; // ObjectBehavior* or OdbFile*
-    /* 0x4D4 */ s32 unk4D4;                           // set by makeObject's third argument
+    /* 0x024 */ u16 refs[OBJECT_RESOURCES_MAX];
+    /* 0x1B4 */ void* shared[OBJECT_RESOURCES_MAX]; // ObjectBehavior* or OdbFile*
+    /* 0x4D4 */ s32 fromTrackObjDir;                           // set by makeObject's third argument
     /* 0x4D8 */ s32 unk4D8;
-    /* 0x4DC */ GameObject* unk4DC;
-    /* 0x4E0 */ GameObject* unk4E0; // the object of the kind-9 track object
+    /* 0x4DC */ GameObject* boss;
+    /* 0x4E0 */ GameObject* backdrop; // the object of the kind-9 track object
 
     GameObjectManager();
     virtual ~GameObjectManager();
@@ -45,12 +45,12 @@ class GameObjectManager : public ObjectTable {
     void makeAllGroups();
     GameObject* makeChaseCamera(ObjectRecord* rec);
     GameObject* makeCameraDriver(ObjectRecord* rec);
-    GameObject* makeClass6Object(ObjectRecord* rec);
+    GameObject* makeHouseObject(ObjectRecord* rec);
     GameObject* makeBrightObject(ObjectRecord* rec);
     GameObject* makeNewspaper(ObjectRecord* rec);
     GameObject* makePulsingObject(ObjectRecord* rec);
-    GameObject* makeClass15Object(ObjectRecord* rec);
-    GameObject* makeClass13Object(ObjectRecord* rec);
+    GameObject* makeCharacterObject(ObjectRecord* rec);
+    GameObject* makeVehicleObject(ObjectRecord* rec);
     GameObject* makeScriptedObject(ObjectRecord* rec);
     GameObject* makeBackdrop(ObjectRecord* rec);
     GameObject* makeCollectable(ObjectRecord* rec);
@@ -71,7 +71,7 @@ class GameObjectManager : public ObjectTable {
     void updateBackdrop(s32 steps);
     void destroyAll();
     void setup();
-    GameObject* func_800F469C() asm("func_800F469C");
+    GameObject* getBoss();
 };
 SIZE_ASSERT(GameObjectManager, 0x4E4);
 

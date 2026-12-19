@@ -47,7 +47,7 @@
 | `getBlendRate__12CameraDriver`..`setSmoothedPos__12CameraDriverP5Vec3f` | get `unk1D8`, set forward, set position | | matching | |
 | `glideMinusOff__12CameraDriver`..`strafePlus__12CameraDriver` | `vfunc78`..`vfunc63`: empty | vtable | matching | |
 | `func_800D0AF0`, `func_800D0AF8` | empty (unreferenced) | | matching | |
-| `func_800D0B00`..`func_800D0B50` | set `unk1B8`/`unk1B0` to 0 / ±0.01 | | matching | |
+| `pitchPlusOff__12CameraDriver`..`yawPlus__12CameraDriver` | set `unk1B8`/`unk1B0` to 0 / ±0.01 | | matching | |
 | `getCamera__12CameraDriver` | get the camera | | matching | |
 
 ## Reported to the coordinator

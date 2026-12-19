@@ -50,48 +50,48 @@ CameraRig::~CameraRig() {
 
 void CameraRig::update(s32 dt) {
     for (s32 i = 0; i < 2; i++) {
-        if (unk10[i] != NULL) {
-            unk10[i]->updateCamera(dt, unk3C == i);
+        if (drivers[i] != NULL) {
+            drivers[i]->updateCamera(dt, selectedDriver == i);
         }
     }
 }
 
 void CameraRig::releaseCameras() {
-    factory->destroyCamera(unk8);
-    factory->destroyCamera(unkC);
-    unk8 = NULL;
-    unkC = NULL;
+    factory->destroyCamera(gameCamera);
+    factory->destroyCamera(uiCamera);
+    gameCamera = NULL;
+    uiCamera = NULL;
     factory = NULL;
 }
 
 void CameraRig::selectDriver(s32 i) {
-    if (unk10[i] != NULL) {
-        unk3C = i;
-        unk10[i]->resetSteering();
+    if (drivers[i] != NULL) {
+        selectedDriver = i;
+        drivers[i]->resetSteering();
     }
 }
 
 void CameraRig::setDriver(s32 i, CameraDriver* obj) {
-    unk10[i] = obj;
-    if (unk10[unk3C] == NULL) {
-        unk3C = i;
+    drivers[i] = obj;
+    if (drivers[selectedDriver] == NULL) {
+        selectedDriver = i;
     }
 }
 
 void CameraRig::getForward(Vec3f* out) {
-    unk10[unk3C]->getForward(out);
+    drivers[selectedDriver]->getForward(out);
 }
 
 void CameraRig::getUp(Vec3f* out) {
-    unk10[unk3C]->getUp(out);
+    drivers[selectedDriver]->getUp(out);
 }
 
 void CameraRig::getOrientation(Mat3f* out) {
-    unk10[unk3C]->getViewMatrix(out);
+    drivers[selectedDriver]->getViewMatrix(out);
 }
 
 void CameraRig::project(Vec3f* point, Vec3f* out) {
-    unk10[unk3C]->project(point, out);
+    drivers[selectedDriver]->project(point, out);
 }
 
 void CameraRig::setup() {
@@ -102,18 +102,18 @@ void CameraRig::setup() {
     CameraWindow w;
     Viewport vp;
 
-    factory = game->unk48->unk6C;
+    factory = game->app->platform;
     device = gTrackObjManager->device;
-    GameSubContext* sub = &game->unk54;
-    unk18.x = unk18.y = unk18.z = 30.0f;
-    unk24.x = 1.0f;
-    unk24.y = 0.0f;
-    unk24.z = 0.0f;
-    unk30.x = 0.0f;
-    unk30.y = 0.0f;
-    unk30.z = -1.0f;
+    GameSubContext* sub = &game->subContext;
+    startPos.x = startPos.y = startPos.z = 30.0f;
+    startDir.x = 1.0f;
+    startDir.y = 0.0f;
+    startDir.z = 0.0f;
+    startUp.x = 0.0f;
+    startUp.y = 0.0f;
+    startUp.z = -1.0f;
 
-    unkC = factory->createCamera();
+    uiCamera = factory->createCamera();
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 32.0f;
@@ -123,43 +123,43 @@ void CameraRig::setup() {
     up.x = 0.0f;
     up.y = -1.0f;
     up.z = 0.0f;
-    Camera_setPos(unkC, (f32*)&pos);
-    Camera_setDir(unkC, (f32*)&dir, (f32*)&up);
-    Camera_setFov(unkC, 60.0f);
-    Camera_setNear(unkC, 5.0f);
-    Camera_setFar(unkC, 900.0f);
+    Camera_setPos(uiCamera, (f32*)&pos);
+    Camera_setDir(uiCamera, (f32*)&dir, (f32*)&up);
+    Camera_setFov(uiCamera, 60.0f);
+    Camera_setNear(uiCamera, 5.0f);
+    Camera_setFar(uiCamera, 900.0f);
 
-    unk8 = factory->createCamera();
-    Camera_setNear(unk8, sub->unkBC);
-    Camera_setFar(unk8, sub->unkC0);
-    Camera_setPos(unk8, (f32*)&unk18);
-    Camera_setDir(unk8, (f32*)&unk24, (f32*)&unk30);
+    gameCamera = factory->createCamera();
+    Camera_setNear(gameCamera, sub->nearClip);
+    Camera_setFar(gameCamera, sub->farClip);
+    Camera_setPos(gameCamera, (f32*)&startPos);
+    Camera_setDir(gameCamera, (f32*)&startDir, (f32*)&startUp);
 
-    f32 h = sub->unkBC * __sinf(sub->unkB8 * 0.008726646f);
+    f32 h = sub->nearClip * __sinf(sub->fov * 0.008726646f);
     f32 hw = h * 4.0f * 0.33333334f;
     w.left = -hw;
     w.top = -h;
     w.right = hw;
     w.bottom = h;
-    unk8->setWindow(&w);
+    gameCamera->setWindow(&w);
 
     w.left = -2.0f;
     w.top = -1.5f;
     w.right = 2.0f;
     w.bottom = 1.5f;
-    Camera_setNear(unkC, sub->unkBC);
-    Camera_setFar(unkC, sub->unkC0);
-    unkC->setWindow(&w);
+    Camera_setNear(uiCamera, sub->nearClip);
+    Camera_setFar(uiCamera, sub->farClip);
+    uiCamera->setWindow(&w);
 
     vp.left = 0;
-    vp.right = device->getSurface()->unk26;
+    vp.right = device->getSurface()->width;
     vp.top = 0;
-    vp.bottom = device->getSurface()->unk28;
-    device->setCamera(unkC);
-    device->setCamera(unk8);
+    vp.bottom = device->getSurface()->height;
+    device->setCamera(uiCamera);
+    device->setCamera(gameCamera);
 
-    unk3C = 0;
+    selectedDriver = 0;
     for (s32 i = 0; i < 2; i++) {
-        unk10[i] = NULL;
+        drivers[i] = NULL;
     }
 }

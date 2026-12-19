@@ -19,15 +19,15 @@ class CinemaState : public GameState {
   public:
     /* 0x010 */ UiManager* ui;
     /* 0x014 */ UiLevelDb* ldb;
-    /* 0x018 */ UiCommandRegistry* unk18;
-    /* 0x01C */ TextRenderer* unk1C;
+    /* 0x018 */ UiCommandRegistry* commands;
+    /* 0x01C */ TextRenderer* text;
     /* 0x020 */ ObjectNameTable* names;
     /* 0x024 */ GolMovieSet* movies;
     /* 0x028 */ CinemaScene* player;
     /* 0x02C */ Movie* movie;  // the one playing (gCinemaMovieIndex is its index)
     /* 0x030 */ u8 pad30[0x230 - 0x30];
-    /* 0x230 */ s32 unk230;
-    /* 0x234 */ s32 unk234;
+    /* 0x230 */ s32 cameraIndex;
+    /* 0x234 */ s32 demoCountdown;
 
     CinemaState();
     virtual ~CinemaState();

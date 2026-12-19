@@ -4,21 +4,21 @@
 TrailEffectRecord::TrailEffectRecord() {
     u32 i;
 
-    unk28 = 3;
-    unk2C = 3;
-    unk30 = 1;
+    sections = 3;
+    width = 3;
+    steps = 1;
     count = 16;
     handles = NULL;
-    unk34 = 1.0f;
+    scale = 1.0f;
     for (i = 0; i < 6; i++) {
-        unk38[i].unk0 = 1.0f;
-        unk38[i].unk4 = 0;
+        offsets[i].y = 1.0f;
+        offsets[i].z = 0;
     }
-    unk1C = 0x70000;
-    unk6C = 0;
-    unk20[0] = '\0';
-    unk68 = 1.0f;
-    unk70.clear();
+    type = 0x70000;
+    curveBulge = 0;
+    resource[0] = '\0';
+    curveLift = 1.0f;
+    offset.clear();
 }
 
 TrailEffectRecord::~TrailEffectRecord() {

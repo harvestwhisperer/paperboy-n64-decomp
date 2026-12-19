@@ -3,37 +3,37 @@
 
 void InputManager::resumeDevices() {
     for (u32 i = 0; i < 4; i++) {
-        if (this->active[i]) {
-            this->active[i] = (this->entries[i]->enable() == 0);
+        if (this->suspended[i]) {
+            this->suspended[i] = (this->entries[i]->enable() == 0);
         }
     }
-    if (this->unk10 && this->unk38) {
-        this->unk10 = (this->unk38->enable() == 0);
+    if (this->keyboardSuspended && this->keyboard) {
+        this->keyboardSuspended = (this->keyboard->enable() == 0);
     }
-    if (this->unk14 && this->unk3C) {
-        this->unk14 = (this->unk3C->enable() == 0);
+    if (this->mouseSuspended && this->mouse) {
+        this->mouseSuspended = (this->mouse->enable() == 0);
     }
 }
 
 void InputManager::suspendDevices() {
     for (u32 i = 0; i < 4; i++) {
         if (this->entries[i] && this->entries[i]->isActive()) {
-            this->active[i] = 1;
+            this->suspended[i] = 1;
             this->entries[i]->disable();
         }
     }
-    if (this->unk38 && this->unk38->isActive()) {
-        this->unk10 = 1;
-        this->unk38->disable();
+    if (this->keyboard && this->keyboard->isActive()) {
+        this->keyboardSuspended = 1;
+        this->keyboard->disable();
     }
-    if (this->unk3C && this->unk3C->isActive()) {
-        this->unk14 = 1;
-        this->unk3C->disable();
+    if (this->mouse && this->mouse->isActive()) {
+        this->mouseSuspended = 1;
+        this->mouse->disable();
     }
 }
 
 s32 InputManager::isStarted() {
-    return this->unk28;
+    return this->started;
 }
 
 s32 InputManager::func_80042174() {
@@ -52,12 +52,12 @@ s32 InputManager::func_80042148(s32 i) {
     return this->unk18[i];
 }
 
-ControllerDevice* InputManager::getExtraDeviceA() {
-    return this->unk38;
+ControllerDevice* InputManager::getKeyboard() {
+    return this->keyboard;
 }
 
-ControllerDevice* InputManager::getExtraDeviceB() {
-    return this->unk3C;
+ControllerDevice* InputManager::getMouse() {
+    return this->mouse;
 }
 
 ControllerDevice* InputManager::getEntry(s32 i) {
@@ -76,17 +76,17 @@ InputManager::~InputManager() {
 }
 
 void InputManager::init() {
-    this->unk28 = 0;
+    this->started = 0;
     this->count = 0;
     this->unk30 = 0;
     this->unk2C = 0;
-    this->unk3C = NULL;
-    this->unk38 = NULL;
+    this->mouse = NULL;
+    this->keyboard = NULL;
     memset(this->entries, 0, sizeof(this->entries));
-    memset(this->active, 0, sizeof(this->active));
+    memset(this->suspended, 0, sizeof(this->suspended));
     memset(this->unk18, 0, sizeof(this->unk18));
-    this->unk14 = 0;
-    this->unk10 = 0;
+    this->mouseSuspended = 0;
+    this->keyboardSuspended = 0;
 }
 
 void InputManager::enableAllAnalogHooks() {
@@ -122,9 +122,9 @@ ControllerDevice* InputManager::findByPort(s32 port) {
 }
 
 ControllerDevice* InputManager::findOrDefault(s32 port) {
-    if (this->unk38 && this->unk38->port == port)
-        return this->unk38;
-    if (this->unk3C && this->unk3C->port == port)
-        return this->unk3C;
+    if (this->keyboard && this->keyboard->port == port)
+        return this->keyboard;
+    if (this->mouse && this->mouse->port == port)
+        return this->mouse;
     return this->findByPort(port);
 }

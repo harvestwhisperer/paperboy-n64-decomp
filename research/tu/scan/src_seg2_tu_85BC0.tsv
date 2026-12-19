@@ -2,7 +2,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800BD7E0	runFrame__11GameSession	1180					4	0		start
 800BDC7C	update__11GameSession	2796	0	0	shared D_800B1708	-	14	1		no
 800BE768	startLevel__11GameSession	368	0	0	-	-	0	0		no
-800BE8D8	func_800BE8D8	20	0	0	-	-	0	0		no
+800BE8D8	Game_EndState	20	0	0	-	-	0	0		no
 800BE8EC	run__11GameSession	40	0	1	-	-	0	0		no
 800BE914	func_800BE914	8	0	0	-	-	0	0		no
 800BE91C	getPauseMenuState__11GameSession	12	0	1	-	-	0	0		no

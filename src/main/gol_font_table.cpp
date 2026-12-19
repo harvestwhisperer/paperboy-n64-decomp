@@ -97,7 +97,7 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
                     break;
             }
         }
-        font->unk2C.raw = fontName;
+        font->imageName.raw = fontName;
         font->flags = flags;
         font->color = color2;
         if (flags & 0x20) {

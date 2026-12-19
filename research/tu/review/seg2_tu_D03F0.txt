@@ -1,9 +1,9 @@
-# src/seg2/tu_D03F0  us rom D03F0-D049C  vram 80108010-801080BC  5 functions
+# src/seg2/character_object  us rom D03F0-D049C  vram 80108010-801080BC  5 functions
 # rodata: 1 labels 800BAE30-800BB010
-# table _vt.12Unk_800BAE30 (tu_D03F0, 59 ptrs): _._12Unk_800BAE30 release__12Unk_800BAE30 advance__12Unk_800BAE30l reset__12Unk_800BAE30  + elsewhere game_object:19 scripted_object:17 gol_world_entity:19
+# table _vt.15CharacterObject (character_object, 59 ptrs): _._15CharacterObject release__15CharacterObject advance__15CharacterObjectl reset__15CharacterObject  + elsewhere game_object:19 scripted_object:17 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_800BAE30 | 80108010 | 0x24 | - | - | tbl:_vt.12Unk_800BAE30 | - | scripted_object | 1 | - | - | -
-no | __12Unk_800BAE30 | 80108034 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
-no | release__12Unk_800BAE30 | 80108068 | 0x1C | - | - | tbl:_vt.12Unk_800BAE30 | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 pulsing_object tu_CA5E0
-no | advance__12Unk_800BAE30l | 80108084 | 0x1C | - | - | tbl:_vt.12Unk_800BAE30 | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0
-ro-no ro:shared _vt.12Unk_800BAE30 da:- | reset__12Unk_800BAE30 | 801080A0 | 0x1C | - | - | tbl:_vt.12Unk_800BAE30 | - | scripted_object | 0 | - | - | 6: billboard_object tu_C2E50 tu_CA700 tu_CA7B0 collectable tu_D01A0
+START | _._15CharacterObject | 80108010 | 0x24 | - | - | tbl:_vt.15CharacterObject | - | scripted_object | 1 | - | - | -
+no | __15CharacterObject | 80108034 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
+no | release__15CharacterObject | 80108068 | 0x1C | - | - | tbl:_vt.15CharacterObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 pulsing_object house_object
+no | advance__15CharacterObjectl | 80108084 | 0x1C | - | - | tbl:_vt.15CharacterObject | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_C2E50 house_object bright_object tu_CA7B0
+ro-no ro:shared _vt.15CharacterObject da:- | reset__15CharacterObject | 801080A0 | 0x1C | - | - | tbl:_vt.15CharacterObject | - | scripted_object | 0 | - | - | 6: billboard_object tu_C2E50 bright_object tu_CA7B0 collectable vehicle_object

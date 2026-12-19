@@ -31,7 +31,7 @@
 | `reset__10MenuSlider` | slot 57: the base's, then clears flag 0x10000 | vtable, derived | matching | |
 | `render__10MenuSlider` | slot 27: draws the caption | vtable, derived | matching | |
 | `getStep__10MenuSlider` | the step | | matching | |
-| `func_801360D0`..`pressRight__10MenuSlider` | slots 74..63: empty or `return 1` | vtable | matching | |
+| `pressCRight__10MenuSlider`..`pressRight__10MenuSlider` | slots 74..63: empty or `return 1` | vtable | matching | |
 | `setStep__10MenuSliderSc` | sets the step | | matching | |
 
 ## Open questions

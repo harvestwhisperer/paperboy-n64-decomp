@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/vector.h"
 
-// token_list: a small byte array (OdbFile::unk8); up to three bytes live in the object
+// token_list: a small byte array (OdbFile::animStates); up to three bytes live in the object
 // itself, more are allocated. The `.ODB` reader sizes and fills it.
 struct TokenList {
     /* 0x0 */ u8 count;

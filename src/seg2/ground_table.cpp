@@ -53,12 +53,12 @@ GroundType* GroundTable::getEntry(u32 index) {
 }
 
 GroundType::GroundType() {
-    unk4 = 0;
-    unk8 = 0;
-    unk20 = 0;
+    speedFactor = 0;
+    turnFactor = 0;
+    resetsPlayer = 0;
     name[0] = '\0';
     effect[0] = '\0';
-    unkC = 1.0f;
-    unk24 = 10.0f;
-    unk28 = 30.0f;
+    speedKeep = 1.0f;
+    slideThreshold = 10.0f;
+    slideDamping = 30.0f;
 }

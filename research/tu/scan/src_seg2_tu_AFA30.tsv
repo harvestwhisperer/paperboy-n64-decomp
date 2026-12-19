@@ -18,7 +18,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E7AE0	render__9UiElement	28	1	1	shared _vt.9UiElement	-	1	0		ro-no
 800E7AFC	playAnim__9UiElementl	136	0	0	shared _vt.9UiElement	-	0	0		no
 800E7B84	playIdleAnim__9UiElement	136	0	0	shared _vt.9UiElement	-	0	0		no
-800E7C0C	func_800E7C0C	136	0	0	shared _vt.9UiElement	-	0	0		no
+800E7C0C	playSelectAnim__9UiElement	136	0	0	shared _vt.9UiElement	-	0	0		no
 800E7C94	release__9UiElement	28	0	0	shared _vt.9UiElement	-	1	0		no
 800E7CB0	advance__9UiElementl	28	1	1	shared _vt.9UiElement	-	1	0		ro-no
 800E7CCC	reset__9UiElement		0	0	shared _vt.9UiElement	-	1	0		no

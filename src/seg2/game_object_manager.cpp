@@ -9,12 +9,12 @@
 #include "types/world_object_factory.h"
 #include "types/chase_camera.h"
 #include "types/camera_input.h"
-#include "types/unk_800B9720.h"
-#include "types/unk_800B9900.h"
+#include "types/house_object.h"
+#include "types/bright_object.h"
 #include "types/newspaper.h"
 #include "types/pulsing_object.h"
-#include "types/unk_800BAE30.h"
-#include "types/unk_800BAA70.h"
+#include "types/character_object.h"
+#include "types/vehicle_object.h"
 #include "types/collectable.h"
 #include "types/collide_object.h"
 #include "types/player.h"
@@ -51,16 +51,10 @@
 #include "src/seg2/chase_camera.h"
 #include "src/seg2/directory_stack.h"
 #include "src/seg2/object_record_list.h"
+#include "ids/objects.h"
 #include "ids/tokens/obb.h"
 
 GameObjectManager* gGameObjectManager = NULL;
-
-// Zeroes a vector.
-static inline void vec3_clear(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
 
 // The squared distance between two points.
 static inline f32 vec3_distSq(Vec3f* a, Vec3f* b) {
@@ -86,9 +80,9 @@ static inline u32 regionCount(ObjectBehavior* obb) {
     return obb->regionCount;
 }
 
-// The render device (the app's unk78).
+// The render device (GolApp::renderDevice).
 static inline GolRenderDevice* renderDevice() {
-    return (GolRenderDevice*)gGameContextPtr->unk48->unk78;
+    return gGameContextPtr->app->renderDevice;
 }
 
 // ScriptedObject::isAwake, inlined.
@@ -104,17 +98,17 @@ GameObjectManager* GameObjectManager_Get() {
     return gGameObjectManager;
 }
 
-GameObject* GameObjectManager::func_800F469C() {
-    return unk4DC;
+GameObject* GameObjectManager::getBoss() {
+    return boss;
 }
 
 GameObjectManager::GameObjectManager() {
     gGameObjectManager = this;
     used = 0;
-    unk4D4 = 0;
+    fromTrackObjDir = 0;
     unk4D8 = 1;
-    unk4DC = NULL;
-    unk4E0 = NULL;
+    boss = NULL;
+    backdrop = NULL;
 }
 
 GameObjectManager::~GameObjectManager() {
@@ -123,7 +117,7 @@ GameObjectManager::~GameObjectManager() {
 
 void GameObjectManager::setup() {
     bindWorld();
-    LongNameTable::init(UNK_800B8730_MAX_NAMES);
+    LongNameTable::init(OBJECT_RESOURCES_MAX);
     used = 0;
 }
 
@@ -140,29 +134,29 @@ void GameObjectManager::destroyAll() {
 }
 
 void GameObjectManager::updateBackdrop(s32 steps) {
-    if (unk4E0 != NULL) {
-        unk4E0->advance(steps);
+    if (backdrop != NULL) {
+        backdrop->advance(steps);
     }
 }
 
 // Draws the kind-9 object (the backdrop) without the z-buffer.
 s32 GameObjectManager::drawBackdrop() {
-    if (unk4E0 != NULL) {
+    if (backdrop != NULL) {
         renderDevice()->disableZBuffer(0);
-        unk4E0->obj->draw();
+        backdrop->obj->draw();
         renderDevice()->enableZBuffer();
         return 1;
     }
     return 0;
 }
 
-// vfunc27 of every object with flags bits 0 and 8.
+// render of every object with flags bits 0 and 8.
 void GameObjectManager::drawFlagged() {
     for (u32 i = 0; i < count; i++) {
         GameObject* obj = items[i];
         s32 on = FALSE;
         if (obj->GameObject_IsActive()) {
-            on = obj->func_800FA9FC();
+            on = obj->isCollideObject();
         }
         if (on) {
             obj->render();
@@ -232,18 +226,18 @@ void GameObjectManager::initPaths(GameObject* obj, u32 mask, ObjectBehavior* obb
     }
 }
 
-// vfunc4: while the round is paused for a cut scene (gRoundClock's unk38) only the player and
-// unk4DC run; while it runs, record-made objects within the chase camera's far distance (on x
+// While the round has ended and its closing sequence runs (RoundClock::ending) only the player and
+// boss run; while it runs, record-made objects within the chase camera's far distance (on x
 // and y) are woken, the others put to sleep, and every object in the world that plays sounds or
 // is frozen advances (by 7/8 of the steps on the easy difficulty).
 void GameObjectManager::update(s32 steps) {
-    if (gRoundClock->unk38 != 0) {
+    if (gRoundClock->ending != 0) {
         gPlayer->advance(steps);
-        if (unk4DC != NULL) {
-            if (!awake(unk4DC)) {
-                ((ScriptedObject*)unk4DC)->wake();
+        if (boss != NULL) {
+            if (!awake(boss)) {
+                ((ScriptedObject*)boss)->wake();
             }
-            unk4DC->advance(steps);
+            boss->advance(steps);
         }
     } else if (gRoundClock->running != 0) {
         Vec3f far;
@@ -272,7 +266,7 @@ void GameObjectManager::update(s32 steps) {
                 }
             }
             s32 run = FALSE;
-            if (o->canPlaySounds()) {
+            if (o->isRunning()) {
                 run = TRUE;
             } else if (o->isFrozen()) {
                 run = TRUE;
@@ -284,7 +278,7 @@ void GameObjectManager::update(s32 steps) {
     }
 }
 
-// vfunc5: draws the objects up to 128 units in front of the chase camera, fading out beyond 124;
+// Draws the objects up to 128 units in front of the chase camera, fading out beyond 124;
 // the player (hidden meanwhile) last.
 void GameObjectManager::draw() {
     Vec3f p;
@@ -358,7 +352,7 @@ void GameObjectManager::func_800F40D4(s32 value) {
 // the description's kind with its world object, its place, and for a record-made (scripted)
 // object its .ODB parts, its .OBB holder ("OBF" directory) and the holder's data blocks, values,
 // paths, motion states and spheres; then the description's parts as children, the extra
-// instances of unk9E (made and removed), and the list entry. `arg` (unk4D4): the track objects'
+// instances of spawnName (made and removed), and the list entry. `arg` (fromTrackObjDir): the track objects'
 // directories are pushed while loading.
 ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
     char dirName[0x18];
@@ -366,13 +360,13 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
     GameObject* obj = NULL;
     ObjectDesc* desc;
 
-    unk4D4 = arg;
+    fromTrackObjDir = arg;
     desc = rec->desc;
     House* house = gRoute->findHouse(desc->name, rec->id);
     if (house != NULL && house->subscriber != 0) {
         rec->setVariantOnce(1);
     }
-    if (unk4D4 != 0) {
+    if (fromTrackObjDir != 0) {
         u8 c = desc->name[0];
         s32 variant = rec->variant;
         ObjectDesc_Names* names = desc->names;
@@ -386,48 +380,48 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
         ds->push(dirName);
     }
     switch (desc->objectClass) {
-        case 9:
+        case OBJCLASS_BACKDROP:
             obj = makeBackdrop(rec);
             break;
-        case 20:
+        case OBJCLASS_COLLIDE:
             obj = makeCollideObject(rec);
             break;
-        case 18:
+        case OBJCLASS_SCRIPTED:
             obj = makeScriptedObject(rec);
             break;
-        case 13:
-            obj = makeClass13Object(rec);
+        case OBJCLASS_VEHICLE:
+            obj = makeVehicleObject(rec);
             break;
-        case 15:
-            obj = makeClass15Object(rec);
+        case OBJCLASS_CHARACTER:
+            obj = makeCharacterObject(rec);
             break;
-        case 4:
+        case OBJCLASS_PULSING:
             obj = makePulsingObject(rec);
             break;
-        case 14:
+        case OBJCLASS_NEWSPAPER:
             obj = makeNewspaper(rec);
             break;
-        case 10:
+        case OBJCLASS_BRIGHT:
             obj = makeBrightObject(rec);
             break;
-        case 6:
-            obj = makeClass6Object(rec);
+        case OBJCLASS_HOUSE:
+            obj = makeHouseObject(rec);
             break;
-        case 12:
+        case OBJCLASS_COLLECTABLE:
             obj = makeCollectable(rec);
             break;
-        case 11:
+        case OBJCLASS_PLAYER:
             obj = makePlayer(rec);
             break;
-        case 23:
+        case OBJCLASS_CAMERA_DRIVER:
             obj = makeCameraDriver(rec);
             break;
-        case 24:
+        case OBJCLASS_CHASE_CAMERA:
             obj = makeChaseCamera(rec);
             break;
     }
-    if (desc->kind == 9) {
-        unk4E0 = obj;
+    if (desc->kind == OBJKIND_SKY) {
+        backdrop = obj;
     }
     if (desc->brightness != 0) {
         obj->setBrightness(desc->brightness);
@@ -445,8 +439,8 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
         obj->turnTo(&dir, &up);
         obj->moveTo(&pos, 0);
     }
-    if (desc->unk88 != 0) {
-        obj->flags |= GAMEOBJ_SOUND_8;
+    if (desc->alwaysActive != 0) {
+        obj->flags |= GAMEOBJ_ALWAYS_ACTIVE;
     }
     if (obj->isInstanced()) {
         ScriptedObject* so = (ScriptedObject*)obj;
@@ -461,7 +455,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
                 rec->desc->parts = odb->records;
             }
         }
-        if (unk4D4 != 0) {
+        if (fromTrackObjDir != 0) {
             DirectoryStack* ds = gDirectoryStack;
             ds->pop();
             ds->pop();
@@ -491,12 +485,12 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
                 so->makeMotionStates(obb->motionStateCount, obb->motionStates);
                 initRegions(obj, rec->masks[1], obb);
                 if (so->hasVar(OBB_VAR_ALWAYSACTIVE)) {
-                    so->flags |= GAMEOBJ_SOUND_8;
+                    so->flags |= GAMEOBJ_ALWAYS_ACTIVE;
                 }
                 if (so->hasVar(OBB_VAR_BONUS)) {
                     s32 bonus = so->getVar(OBB_VAR_BONUS);
                     if (bonus > 0x32) {
-                        unk4DC = so;
+                        boss = so;
                     }
                 }
             }
@@ -504,7 +498,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
         } else {
             so->setupScript();
         }
-    } else if (unk4D4 != 0) {
+    } else if (fromTrackObjDir != 0) {
         DirectoryStack* ds = gDirectoryStack;
         ds->pop();
         ds->pop();
@@ -519,7 +513,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
         ObjectRecord* child = gObjectRecordList->add(gObjectDescDb->find(odb->records[i].name));
         child->setPos(&odb->records[i].pos);
         child->setOrientation(&odb->records[i].forward, &odb->records[i].up);
-        GameObject* c = makeObject(child, unk4D4);
+        GameObject* c = makeObject(child, fromTrackObjDir);
         obj->setChild(i, c);
         c->parent = obj;
     }
@@ -537,7 +531,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
     if (spawnName[0] != '\0') {
         ObjectDesc* extra = gObjectDescDb->find(spawnName);
         for (s32 n = extra->count; n < desc->spawnCount; n++) {
-            ScriptedObject* spare = makeObject(gObjectRecordList->add(extra), unk4D4);
+            ScriptedObject* spare = makeObject(gObjectRecordList->add(extra), fromTrackObjDir);
             spare->remove();
         }
     }
@@ -638,34 +632,34 @@ void GameObjectManager::releaseOdb(OdbFile* odb) {
 // The factories of makeObject, one per description kind: each makes the game object and gives
 // it its world object from the world-object factory.
 // Kind 20: a collision object. Its collision part is the description's first model with the name
-// "COLLIDE" (the name is swapped in while the part loads) when it has a BSP (unk90), else the
+// "COLLIDE" (the name is swapped in while the part loads) when it has a BSP (ObjectDesc::isTrack), else the
 // static model's.
 GameObject* GameObjectManager::makeCollideObject(ObjectRecord* rec) {
     char name[8];
     WorldObject* collider;
     CollideObject* obj = new CollideObject;
 
-    if (recDesc(rec)->unk90 != 0) {
-        obj->GameObject::setWorldObject(unk18->createBsp(recDesc(rec), rec->variant));
+    if (recDesc(rec)->isTrack != 0) {
+        obj->GameObject::setWorldObject(factory->createBsp(recDesc(rec), rec->variant));
         Name8_ToBaseName(name, recDesc(rec)->names[0].name[0]);
         Name8_Copy(recDesc(rec)->names[0].name[0], "COLLIDE");
-        collider = unk18->createCollision(recDesc(rec), rec->variant);
+        collider = factory->createCollision(recDesc(rec), rec->variant);
         Name8_ToBaseName(recDesc(rec)->names[0].name[0], name);
     } else {
-        obj->GameObject::setWorldObject(unk18->createStatic(recDesc(rec), rec->variant));
-        collider = unk18->createCollision(recDesc(rec), rec->variant);
+        obj->GameObject::setWorldObject(factory->createStatic(recDesc(rec), rec->variant));
+        collider = factory->createCollision(recDesc(rec), rec->variant);
     }
     obj->setCollider(collider);
     return obj;
 }
 
-// The player uses variant 1 when the settings ask for it (gGameSettings->unk18).
+// The player uses variant 1 when the settings ask for it (gGameSettings->girl).
 GameObject* GameObjectManager::makePlayer(ObjectRecord* rec) {
     u8 variant = rec->variant;
-    if (gGameSettings->unk18 == 1) {
+    if (gGameSettings->girl == 1) {
         variant = 1;
     }
-    WorldObject* wo = unk18->createPlayer(rec->desc, variant);
+    WorldObject* wo = factory->createPlayer(rec->desc, variant);
     Player* obj = NULL;
 
     if (gSeg3HeapId != 0) {
@@ -681,7 +675,7 @@ GameObject* GameObjectManager::makePlayer(ObjectRecord* rec) {
 }
 
 GameObject* GameObjectManager::makeCollectable(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
     Collectable* obj = new Collectable;
 
     obj->GameObject::setWorldObject(wo);
@@ -689,7 +683,7 @@ GameObject* GameObjectManager::makeCollectable(ObjectRecord* rec) {
 }
 
 GameObject* GameObjectManager::makeBackdrop(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createStatic(rec->desc, rec->variant);
+    WorldObject* wo = factory->createStatic(rec->desc, rec->variant);
     GameObject* obj = new GameObject;
 
     obj->GameObject::setWorldObject(wo);
@@ -698,7 +692,7 @@ GameObject* GameObjectManager::makeBackdrop(ObjectRecord* rec) {
 
 // Made on the seg3 heap when there is one.
 GameObject* GameObjectManager::makeScriptedObject(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
     ScriptedObject* obj = NULL;
 
     if (gSeg3HeapId != 0) {
@@ -713,24 +707,24 @@ GameObject* GameObjectManager::makeScriptedObject(ObjectRecord* rec) {
     return obj;
 }
 
-GameObject* GameObjectManager::makeClass13Object(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
-    Unk_800BAA70* obj = new Unk_800BAA70;
+GameObject* GameObjectManager::makeVehicleObject(ObjectRecord* rec) {
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
+    VehicleObject* obj = new VehicleObject;
 
     obj->GameObject::setWorldObject(wo);
     return obj;
 }
 
-GameObject* GameObjectManager::makeClass15Object(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
-    Unk_800BAE30* obj = new Unk_800BAE30;
+GameObject* GameObjectManager::makeCharacterObject(ObjectRecord* rec) {
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
+    CharacterObject* obj = new CharacterObject;
 
     obj->GameObject::setWorldObject(wo);
     return obj;
 }
 
 GameObject* GameObjectManager::makePulsingObject(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createStatic(rec->desc, rec->variant);
+    WorldObject* wo = factory->createStatic(rec->desc, rec->variant);
     PulsingObject* obj = new PulsingObject;
 
     obj->GameObject::setWorldObject(wo);
@@ -738,7 +732,7 @@ GameObject* GameObjectManager::makePulsingObject(ObjectRecord* rec) {
 }
 
 GameObject* GameObjectManager::makeNewspaper(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
     Newspaper* obj = new Newspaper;
 
     obj->GameObject::setWorldObject(wo);
@@ -746,17 +740,17 @@ GameObject* GameObjectManager::makeNewspaper(ObjectRecord* rec) {
 }
 
 GameObject* GameObjectManager::makeBrightObject(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
-    Unk_800B9900* obj = new Unk_800B9900;
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
+    BrightObject* obj = new BrightObject;
 
     obj->GameObject::setWorldObject(wo);
     obj->setBrightness(0x200);
     return obj;
 }
 
-GameObject* GameObjectManager::makeClass6Object(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createStatic(rec->desc, rec->variant);
-    Unk_800B9720* obj = new Unk_800B9720;
+GameObject* GameObjectManager::makeHouseObject(ObjectRecord* rec) {
+    WorldObject* wo = factory->createStatic(rec->desc, rec->variant);
+    HouseObject* obj = new HouseObject;
 
     obj->GameObject::setWorldObject(wo);
     return obj;
@@ -767,19 +761,19 @@ GameObject* GameObjectManager::makeCameraDriver(ObjectRecord* rec) {
 }
 
 GameObject* GameObjectManager::makeChaseCamera(ObjectRecord* rec) {
-    WorldObject* wo = unk18->createAnim(rec->desc, rec->variant);
+    WorldObject* wo = factory->createAnim(rec->desc, rec->variant);
     ChaseCamera* obj = new ChaseCamera;
 
     obj->GameObject::setWorldObject(wo);
     return obj;
 }
 
-// Runs every object's vfunc28; an object with a holder within 128 units of the player gets
+// Runs every object's startObject; an object with a holder within 128 units of the player gets
 // wake.
 void GameObjectManager::startObjects() {
     GameObject* player = NULL;
     Vec3f playerPos;
-    vec3_clear(&playerPos);
+    playerPos.clear();
     if (gPlayer != NULL) {
         // The player is a game object; game.h does not say so yet.
         player = (GameObject*)gPlayer;
@@ -899,7 +893,7 @@ void GameObjectManager::slamNearby(GameObject* obj) {
     }
 }
 
-// Objects with a holder that isInGameMode rejects: disappear, setPassThrough, vfunc40.
+// Objects with a holder that isInGameMode rejects: disappear, setPassThrough, retire.
 void GameObjectManager::retireOutOfMode() {
     for (u32 i = 0; i < count; i++) {
         GameObject* obj = items[i];

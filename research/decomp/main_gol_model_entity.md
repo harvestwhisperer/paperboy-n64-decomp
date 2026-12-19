@@ -18,8 +18,8 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `isTranslucent__14GolModelEntity` | `vfunc9`: any material with flags 0x1100 (transparent) | vtable | matching | |
-| `setPitchSpeed__14GolModelEntityf`…`getYaw__14GolModelEntity` | set/get yaw and pitch velocity and angle | | matching | |
-| `restoreColors__14GolModelEntity`, `adjustColors__14GolModelEntityPv` | `vfunc11`/`vfunc10`: forward to the model | vtable | matching | |
+| `setScrollSpeedT__14GolModelEntityf`…`getScrollS__14GolModelEntity` | set/get yaw and pitch velocity and angle | | matching | |
+| `restoreColors__14GolModelEntity`, `adjustColors__14GolModelEntityP17VertexColorAdjust` | `vfunc11`/`vfunc10`: forward to the model | vtable | matching | |
 | `draw__14GolModelEntityP15GolRenderDevice` | `vfunc8`: draw through the render device | vtable | matching | |
 | `getLodBounds__14GolModelEntitylP5Vec3fPf` | bounding sphere of model i | | matching | |
 | `update__14GolModelEntityl` | `vfunc4`: move by velocity, spin | vtable | matching | |

@@ -31,4 +31,4 @@ no | getGameApp__11GameContext | 80008158 | 0xC | - | - | - | - | - | 0 | - | - 
 no | isAppOpen__11GameContext | 80008164 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | exists__11GameContext | 80008174 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | instance__11GameContext | 80008184 | 0x10 | - | - | - | - | - | 0 | -; shared 1 | - | -
-no | func_80008194 | 80008194 | 0xC | - | - | - | - | - | 0 | - | - | 17: player movie_event world gol_surface gol_draw_state gol_font_table
+no | usesBinaryFiles__11GameContext | 80008194 | 0xC | - | - | - | - | - | 0 | - | - | 17: player movie_event world gol_surface gol_draw_state gol_font_table

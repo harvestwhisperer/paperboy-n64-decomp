@@ -5,16 +5,16 @@
 
 class InputManager {
   public:
-    /* 0x00 */ s32 active[4];
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ s32 unk14;
+    /* 0x00 */ s32 suspended[4];
+    /* 0x10 */ s32 keyboardSuspended;
+    /* 0x14 */ s32 mouseSuspended;
     /* 0x18 */ s32 unk18[4];
-    /* 0x28 */ s32 unk28;
+    /* 0x28 */ s32 started;
     /* 0x2C */ s32 unk2C;
     /* 0x30 */ s32 unk30;
     /* 0x34 */ s32 count;
-    /* 0x38 */ ControllerDevice* unk38;
-    /* 0x3C */ ControllerDevice* unk3C;
+    /* 0x38 */ ControllerDevice* keyboard;
+    /* 0x3C */ ControllerDevice* mouse;
     /* 0x40 */ ControllerDevice* entries[4];
     /* 0x50 */ /* vptr */
 
@@ -34,8 +34,8 @@ class InputManager {
     void enableAllAnalogHooks();
     void func_8004210C(s32 i, s32 val) asm("func_8004210C");
     ControllerDevice* getEntry(s32 i);
-    ControllerDevice* getExtraDeviceB();
-    ControllerDevice* getExtraDeviceA();
+    ControllerDevice* getMouse();
+    ControllerDevice* getKeyboard();
     s32 func_80042148(s32 i) asm("func_80042148");
     s32 getCount();
     s32 func_80042168() asm("func_80042168");

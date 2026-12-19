@@ -20,7 +20,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8013EBE0	__14UiRoundResults	52	1	1	shared D_8012BD04	shared gResultsStep	1	0		ro-no
 8013EC14	release__14UiRoundResults	28	0	0	shared D_8012BD04	shared gResultsStep	1	0		no
 8013EC30	animateMedal__14UiRoundResultsl	176	1	1	shared D_8012BD04	shared gResultsStep	3	0		ro-no
-8013ECE0	countMissedHouses__14UiRoundResults	100	1	1	shared D_8012BD04	shared gResultsStep	0	0		ro-no
+8013ECE0	countGainedSubscribers__14UiRoundResults	100	1	1	shared D_8012BD04	shared gResultsStep	0	0		ro-no
 8013ED44	countMapHits__14UiRoundResults	168	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
 8013EDEC	startHouseCount__14UiRoundResults	96	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
 8013EE4C	updateHouseCount__14UiRoundResults	88	0	0	shared D_8012BD04	shared gResultsStep	0	0		no
@@ -31,10 +31,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8013F048	updateHitCount__14UiRoundResults	116	0	0	shared _vt.14UiRoundResults	shared gResultsStep	0	0		no
 8013F0BC	updateSubscriberCount__14UiRoundResults	160	0	0	shared _vt.14UiRoundResults	shared gResultsStep	0	0		no
 8013F15C	reset__14UiRoundResults	112	0	0	shared _vt.14UiRoundResults	shared gResultsStep	1	1		no
-8013F1CC	func_8013F1CC	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
-8013F1D4	func_8013F1D4	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
-8013F1DC	func_8013F1DC	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
-8013F1E4	func_8013F1E4	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1CC	pressCRight__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1D4	pressCDown__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1DC	pressCUp__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
+8013F1E4	pressCLeft__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
 8013F1EC	releaseUp__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
 8013F1F4	pressUp__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no
 8013F1FC	releaseDown__14UiRoundResults	8	0	0	shared _vt.14UiRoundResults	-	1	0		no

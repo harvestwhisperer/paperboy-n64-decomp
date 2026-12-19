@@ -18,9 +18,9 @@
 | `create__10N64TextureP15GolRenderDeviceP16GolSurfaceFormatll` | `vfunc14`: allocate w×h at the format's depth | matching |
 | `_._10N64Texture` | destructor | matching |
 | `getHeapId__10N64Texture` | static: get the heap id | matching |
-| `func_8003A518` | stores a u16 at 0x34 (`GolTexture::unk34`) | matching |
+| `setTextureParam__10N64TextureUs` | stores a u16 at 0x34 (`GolTexture::unk34`) | matching |
 | `setTextureFlags__10N64TextureUs` | stores a u16 at 0x36 (`GolTexture::flags`) | matching |
 
 ## Open questions
-- `func_8003A518`/`setTextureFlags__10N64TextureUs` have no callers: ordinary setters of this class (they follow
-  `getHeapId__10N64Texture` in source order), duplicating `GolTexture::func_80029194`/`setFlags__10GolTextureUs`.
+- `setTextureParam__10N64TextureUs`/`setTextureFlags__10N64TextureUs` have no callers: ordinary setters of this class (they follow
+  `getHeapId__10N64Texture` in source order), duplicating `GolTexture::setParam__10GolTextureUs`/`setFlags__10GolTextureUs`.

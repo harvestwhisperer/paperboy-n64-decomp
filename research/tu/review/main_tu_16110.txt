@@ -3,13 +3,13 @@
 START | packColor__16GolSurfaceFormatPCUc | 80015510 | 0x220 | - | - | gol_surface:1 | - | - | 0 | - | - | -
 open ro:- da:- | unpackColor__16GolSurfaceFormatUlPUc | 80015730 | 0x23C | - | - | - | - | - | 0 | - | - | -
 no | ctzPaletteMask__16GolSurfaceFormat | 8001596C | 0x3C | - | - | gol_surface:1 | - | - | 0 | - | - | -
-no | ctzUnk10__16GolSurfaceFormat | 800159A8 | 0x38 | - | - | gol_surface:1 | - | - | 0 | - | - | -
+no | ctzMaskIntensity__16GolSurfaceFormat | 800159A8 | 0x38 | - | - | gol_surface:1 | - | - | 0 | - | - | -
 open ro:- da:- | ctzMaskAlpha__16GolSurfaceFormat | 800159E0 | 0x38 | - | - | gol_surface:1 gol_img_file:1 | - | - | 0 | - | - | -
 no | ctzMaskBlue__16GolSurfaceFormat | 80015A18 | 0x38 | - | - | gol_surface:1 gol_img_file:1 | - | - | 0 | - | - | -
 open ro:- da:- | ctzMaskGreen__16GolSurfaceFormat | 80015A50 | 0x38 | - | - | gol_surface:1 gol_img_file:1 | - | - | 0 | - | - | -
 no | ctzMaskRed__16GolSurfaceFormat | 80015A88 | 0x38 | - | - | gol_surface:1 gol_img_file:1 | - | - | 0 | - | - | -
 open ro:- da:- | bitWidthPaletteMask__16GolSurfaceFormat | 80015AC0 | 0x58 | - | - | gol_surface:1 gol_img_file:1 gol_render_device:1 | - | - | 0 | - | - | -
-no | bitWidthUnk10__16GolSurfaceFormat | 80015B18 | 0x54 | - | - | gol_surface:1 gol_img_file:1 gol_render_device:1 | - | - | 0 | - | - | -
+no | bitWidthMaskIntensity__16GolSurfaceFormat | 80015B18 | 0x54 | - | - | gol_surface:1 gol_img_file:1 gol_render_device:1 | - | - | 0 | - | - | -
 no | bitWidthMaskAlpha__16GolSurfaceFormat | 80015B6C | 0x54 | - | - | gol_surface:1 gol_img_file:2 gol_render_device:1 | - | - | 0 | - | - | -
 open ro:- da:- | bitWidthMaskBlue__16GolSurfaceFormat | 80015BC0 | 0x54 | - | - | gol_surface:1 gol_img_file:2 gol_render_device:1 | - | - | 0 | - | - | -
 no | bitWidthMaskGreen__16GolSurfaceFormat | 80015C14 | 0x54 | - | - | gol_surface:1 gol_img_file:2 gol_render_device:1 | - | - | 0 | - | - | -

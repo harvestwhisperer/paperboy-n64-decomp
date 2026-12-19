@@ -12,6 +12,15 @@ struct Vec3f {
     f32 x;
     f32 y;
     f32 z;
+
+#ifdef _LANGUAGE_C_PLUS_PLUS
+    // Sets it to 0, last component first (the order the ROM stores them in).
+    void clear() {
+        z = 0.0f;
+        y = 0.0f;
+        x = 0.0f;
+    }
+#endif
 };
 
 // A bounding sphere.

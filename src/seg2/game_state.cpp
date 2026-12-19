@@ -27,8 +27,8 @@ void GameState::loadSeg3() {
     memset(addr_80129690, 0, size);
     osInvalDCache(addr_80129690, size);
     osInvalICache(addr_80129690, size);
-    OSMesgQueue* mq = &gGameContextPtr->unk14;
-    osPiStartDma(&gGameContextPtr->unk30, OS_MESG_PRI_NORMAL, OS_READ, (u32)seg3_ROM_START, addr_80129690,
+    OSMesgQueue* mq = &gGameContextPtr->dmaQueue;
+    osPiStartDma(&gGameContextPtr->dmaIoMesg, OS_MESG_PRI_NORMAL, OS_READ, (u32)seg3_ROM_START, addr_80129690,
                  jam_ROM_START - seg3_ROM_START, mq);
     osRecvMesg(mq, NULL, OS_MESG_BLOCK);
     World_SetHeapId(gGameHeap);
@@ -44,7 +44,7 @@ void GameState::loadSeg3() {
 // 0x3000000C.
 s32 GameState_IsStartHeldAtBoot(void) {
     s32 i = 0;
-    N64ControllerSystem* controllers = gGameContextPtr->unk48->getControllerSystem();
+    N64ControllerSystem* controllers = gGameContextPtr->app->getControllerSystem();
     while (i < 3) {
         u32 start = OS_CYCLES_TO_USEC(osGetTime());
         while ((u32)OS_CYCLES_TO_USEC(osGetTime()) - start <= 99999) {
@@ -88,8 +88,8 @@ s32 GameState::isInGame() {
 }
 
 GameState::GameState() {
-    unk0 = 0;
-    unk4 = 0;
+    entered = 0;
+    exited = 0;
     gGameState = this;
 }
 
@@ -98,11 +98,11 @@ GameState::~GameState() {
 }
 
 void GameState::enter() {
-    unk0 = 1;
+    entered = 1;
 }
 
 void GameState::exit() {
-    unk4 = 1;
+    exited = 1;
 }
 
 // Gives seg3's memory to the overlay or to the heap, as the state needs.

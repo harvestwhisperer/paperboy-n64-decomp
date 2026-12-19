@@ -13,7 +13,7 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `mirrorWithTrees__17GolBspModelEntity` | release the nodes, then `mirrorY__17GolOrientedEntity` | seg3 world | matching |  |
-| `draw__17GolBspModelEntityP15GolRenderDevice`, `reset__17GolBspModelEntity`, `setModelTree__17GolBspModelEntityP12GolModelBasePvf` | slots 8, 22, 25 | vtable | matching |  |
-| `setFirstSlot__17GolBspModelEntityP12GolModelBasePvf` | set slot 0 |  | matching (a search loop over `N_ANIM_SLOTS - 1` slots, as `attachSkeleton`) |  |
+| `draw__17GolBspModelEntityP15GolRenderDevice`, `reset__17GolBspModelEntity`, `setModelTree__17GolBspModelEntityP12GolModelBaseP7BspTreef` | slots 8, 22, 25 | vtable | matching |  |
+| `setFirstSlot__17GolBspModelEntityP12GolModelBaseP7BspTreef` | set slot 0 |  | matching (a search loop over `N_ANIM_SLOTS - 1` slots, as `attachSkeleton`) |  |
 | `__17GolBspModelEntity` | constructor | track_obj_manager, seg3 | matching | `__12Unk_800BCB00` |
 | `getTree__17GolBspModelEntityl` | node of a slot |  | matching |  |

@@ -39,7 +39,7 @@ void GotoMotion::update(s32 dt) {
     step.z = away.z * dist;
     vec3_add(&pos, &step);
     probe.pos = pos;
-    gCollisionManager->unk0.followGround(&probe);
+    gCollisionManager->ground.followGround(&probe);
     obj->moveTo(&pos, 1);
 }
 

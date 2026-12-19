@@ -1,5 +1,5 @@
-#ifndef TYPES_UNK_800BCC90_H
-#define TYPES_UNK_800BCC90_H
+#ifndef BSP_TREE_H
+#define BSP_TREE_H
 
 #include "common.h"
 #include "types/vector.h"
@@ -7,15 +7,18 @@
 class GolFileParser;
 struct FrustumData;
 
-// The leaf part of an BspTree node (from its offset 4): what the culling functions link
-// into a front-to-back list (render code reads it as SortedTreeNode, types/render/
-// gol_render_device.h).
+// BspTree_Leaf::links
+#define LEAF_NEXT 0
+#define LEAF_PREV 1
+
+// The leaf part of a BspTree node (from its offset 4): what the culling functions link
+// into a front-to-back list (drawSortedModel
+// walks it either way). `first` and `count` are the leaf's run of the model's command list.
 struct BspTree_Leaf {
     /* 0x00 */ s32 first;
     /* 0x04 */ s32 count;
     /* 0x08 */ s32 unk8;
-    /* 0x0C */ BspTree_Leaf* next;
-    /* 0x10 */ BspTree_Leaf* prev;
+    /* 0x0C */ BspTree_Leaf* links[2]; // LEAF_NEXT, LEAF_PREV
     /* 0x14 */ s16 visStart; // first entry of the leaf's visible-leaf list (BspTree::visList)
     /* 0x16 */ s16 visCount;
     /* 0x18 */ s16 bound;    // index into BspTree::bounds, -1: none
@@ -46,7 +49,7 @@ struct BspTree_Bound {
     /* 0x00 */ f32 v[6];
 };
 
-// A BSP tree of the scene (".bdb", text or binary), read by vfunc2: nodes (token 0x27), leaf
+// A BSP tree of the scene (".bdb", text or binary), read by load: nodes (token 0x27), leaf
 // bounds (0x2A) and visible-leaf lists (0x2B). The culling functions find the leaf a point is
 // in, then walk the tree from it and link the leaves on the wanted side of each plane into a
 // list, front to back (first/last).

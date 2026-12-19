@@ -17,7 +17,7 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `countSubscribers__11LevelRecord` | `slots.unk0 ? slots.func_8004A620() : 0` | game_sub_context | matching | |
-| `getSubscriberCount__11LevelRecord` | same with `countFlag30Copy__14LevelSlotFlags` | game_sub_context | matching | |
-| `countMarked__11LevelRecord` | same with `countFlag31__14LevelSlotFlags` | none in asm | matching | |
+| `getSubscriberCount__11LevelRecord` | same with `countSubscribedCopy__14LevelSlotFlags` | game_sub_context | matching | |
+| `countUsed__11LevelRecord` | same with `countUsed__14LevelSlotFlags` | none in asm | matching | |
 | `_._11LevelRecord` | destructor | `delete[]` in game_sub_context | matching | |
 | `__11LevelRecord` | constructor; the words before `slots` are member initialisers (stored before its constructor) | `new[]` in game_sub_context | matching | |

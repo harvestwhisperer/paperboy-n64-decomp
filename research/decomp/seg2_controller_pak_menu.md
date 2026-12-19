@@ -40,5 +40,5 @@
 | `drawFreePages__17ControllerPakMenuP12TextRenderer` | draws the free pages | none seen (inline copy) | matching | |
 | `reset__17ControllerPakMenu` | slot 57: base's, then "EMPTY" everywhere | vtable | matching | |
 | `setState__17ControllerPakMenul` | sets the state | hub | matching | |
-| `func_800E75C8`..`focusOut__17ControllerPakMenu` | slots 74..61 | vtable | matching | |
+| `pressCRight__17ControllerPakMenu`..`focusOut__17ControllerPakMenu` | slots 74..61 | vtable | matching | |
 | `_._17ControllerPakMenu` | destructor | vtable | matching | `_._17ControllerPakMenu` |

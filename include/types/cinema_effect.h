@@ -28,7 +28,7 @@ struct MovieEvent_Payload {
 
 // An effect of the scene (cinema_scene; arrays of them, chained per name through `next`): a switch
 // on a scene element. Each dispatcher forwards one kind of event to the element while `on` is
-// set, else stops it (vfunc7).
+// set, else stops it (stop).
 class CinemaEffect {
   public:
     /* 0x00 */ s32 on;

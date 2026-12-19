@@ -35,7 +35,7 @@ void GolFontBase::setColorKey(ColorRGBA* arg1) {
 }
 
 void GolFontBase::setImageName(Bytes8* arg1) {
-    this->unk2C.raw = *arg1;
+    this->imageName.raw = *arg1;
 }
 
 s32 GolFontBase::getHeight() {
@@ -68,7 +68,7 @@ void GolFontBase::getColor(ColorRGBA* arg1) {
 
 GolFontBase::GolFontBase() {
     reset();
-    this->unk2C.raw.b[0] = 0;
+    this->imageName.raw.b[0] = 0;
     this->flags = 0;
     this->spacing = 0;
 }
@@ -78,7 +78,7 @@ GolFontBase::~GolFontBase() {
 }
 
 void GolFontBase::reset() {
-    this->unk00 = 0;
+    this->stripCount = 0;
     this->height = 0;
     this->glyphCount = 0;
     this->glyphs = NULL;
@@ -99,7 +99,7 @@ void GolFontBase::createFromTable(GolRenderDevice* a1, GolString* str, s32 count
         this->glyphs[i].charCode = *str->charAt(i - 1);
     }
     GolFontBase_DrawPos pos;
-    pos.xy = this->unk2C.coords;
+    pos.xy = this->imageName.coords;
     pos.flag = 0;
     this->build((const char*)&pos, a1);
 }
@@ -204,7 +204,7 @@ void GolFontBase::free() {
         delete[] this->glyphs;
         this->glyphs = NULL;
     }
-    this->unk00 = 0;
+    this->stripCount = 0;
     this->height = 0;
     this->glyphCount = 0;
     this->glyphs = NULL;
@@ -273,7 +273,7 @@ s32 GolFontBase::countGlyphColumns(s32* ref, u8* addr, s32 pitch, s32 x) {
     u8* p = &addr[off];
 
     while (1) {
-        if (i >= gFontTexturePtr->unk26) {
+        if (i >= gFontTexturePtr->width) {
             break;
         }
         if (isSeparatorColumn(ref, p, pitch, pos & 1)) {
@@ -295,7 +295,7 @@ s32 GolFontBase::countSeparatorColumns(s32* ref, u8* addr, s32 pitch, s32 x) {
     u8* p = &addr[off];
 
     while (1) {
-        if (i >= gFontTexturePtr->unk26) {
+        if (i >= gFontTexturePtr->width) {
             break;
         }
         if (!isSeparatorColumn(ref, p, pitch, pos & 1)) {
@@ -369,91 +369,91 @@ void GolFontBase::packStrips(GolRenderDevice* device, GolSurfaceFormat* format) 
     s32 bits;
     s32 round;
 
-    this->unk08 = device->getMaxTextureHeight(depth);
-    if (this->unk08 > 0x100) {
-        this->unk08 = 0x100;
+    this->stripHeight = device->getMaxTextureHeight(depth);
+    if (this->stripHeight > 0x100) {
+        this->stripHeight = 0x100;
     }
     if (device->needsPow2Textures()) {
-        this->unk04 = device->getMaxTextureWidth(depth);
-        if (this->unk04 > 0x100) {
-            this->unk04 = 0x100;
+        this->stripWidth = device->getMaxTextureWidth(depth);
+        if (this->stripWidth > 0x100) {
+            this->stripWidth = 0x100;
         }
     } else {
-        this->unk04 = this->unk08;
+        this->stripWidth = this->stripHeight;
     }
-    if (this->height > this->unk08) {
+    if (this->height > this->stripHeight) {
         __assert("", NULL, 0, NULL);
     }
 
     y = 0;
     x = 0;
     lastCount = 0;
-    this->unk00 = 0;
+    this->stripCount = 0;
     for (i = 0; i < this->glyphCount; i++) {
-        if (this->unk04 < this->glyphs[i].width) {
+        if (this->stripWidth < this->glyphs[i].width) {
             __assert("", NULL, 0, NULL);
         }
-        if (this->unk04 < x + this->glyphs[i].width) {
+        if (this->stripWidth < x + this->glyphs[i].width) {
             y += this->height;
             x = 0;
-            if (this->unk08 < y + this->height) {
+            if (this->stripHeight < y + this->height) {
                 lastCount = 0;
-                this->unk00++;
+                this->stripCount++;
                 y = 0;
             }
         }
         lastCount++;
-        this->glyphs[i].unk6 = x;
-        this->glyphs[i].unk8 = y;
+        this->glyphs[i].stripX = x;
+        this->glyphs[i].stripY = y;
         x += this->glyphs[i].width;
-        this->glyphs[i].unk4 = this->unk00;
+        this->glyphs[i].strip = this->stripCount;
     }
 
     bits = 0;
     round = 0;
-    this->unk00++;
-    this->unk10 = this->height;
-    while (this->unk10 >= 2) {
+    this->stripCount++;
+    this->lastStripHeight = this->height;
+    while (this->lastStripHeight >= 2) {
         bits++;
-        round |= this->unk10 & 1;
-        this->unk10 >>= 1;
+        round |= this->lastStripHeight & 1;
+        this->lastStripHeight >>= 1;
     }
-    this->unk10 = 1 << (bits + round);
-    if (this->unk10 < device->getMinTextureHeight(depth)) {
-        this->unk10 = device->getMinTextureHeight(depth);
+    this->lastStripHeight = 1 << (bits + round);
+    if (this->lastStripHeight < device->getMinTextureHeight(depth)) {
+        this->lastStripHeight = device->getMinTextureHeight(depth);
     }
-    this->unk0C = this->unk10;
+    this->lastStripWidth = this->lastStripHeight;
 
     placed = 0;
     while (1) {
         y = 0;
         x = 0;
         for (i = this->glyphCount - lastCount; i < this->glyphCount; i++) {
-            if (this->unk0C < this->glyphs[i].width) {
+            if (this->lastStripWidth < this->glyphs[i].width) {
                 break;
             }
-            if (this->unk0C < x + this->glyphs[i].width) {
+            if (this->lastStripWidth < x + this->glyphs[i].width) {
                 y += this->height;
                 x = 0;
-                if (this->unk10 < y + this->height) {
+                if (this->lastStripHeight < y + this->height) {
                     break;
                 }
             }
-            this->glyphs[i].unk6 = x;
-            this->glyphs[i].unk8 = y;
+            this->glyphs[i].stripX = x;
+            this->glyphs[i].stripY = y;
             placed++;
             x += this->glyphs[i].width;
         }
         if (placed >= lastCount) {
             break;
         }
-        this->unk10 *= 2;
-        if (device->getMaxTextureHeight(depth) < this->unk10) {
-            this->unk10 = device->getMaxTextureHeight(depth);
+        this->lastStripHeight *= 2;
+        if (device->getMaxTextureHeight(depth) < this->lastStripHeight) {
+            this->lastStripHeight = device->getMaxTextureHeight(depth);
         }
-        this->unk0C *= 2;
-        if (device->getMaxTextureWidth(depth) < this->unk0C) {
-            this->unk0C = device->getMaxTextureWidth(depth);
+        this->lastStripWidth *= 2;
+        if (device->getMaxTextureWidth(depth) < this->lastStripWidth) {
+            this->lastStripWidth = device->getMaxTextureWidth(depth);
         }
         placed = 0;
     }
@@ -466,21 +466,21 @@ void GolFontBase::blitGlyphs() {
     s32 ch = 0;
 
     GolSurface* src = this->getStrip(ch);
-    rect.unk4 = 0;
-    rect.unkC = this->height;
+    rect.top = 0;
+    rect.bottom = this->height;
     gFontTexturePtr->lock(&addr, &pitch, 1);
     src->lock(&addr, &pitch, 2);
 
     for (u32 i = 0; i < this->glyphCount; i++) {
-        if (this->glyphs[i].unk4 != ch) {
+        if (this->glyphs[i].strip != ch) {
             src->unlock();
-            ch = this->glyphs[i].unk4;
+            ch = this->glyphs[i].strip;
             src = this->getStrip(ch);
             src->lock(&addr, &pitch, 2);
         }
-        rect.unk0 = this->glyphs[i].x;
-        rect.unk8 = rect.unk0 + this->glyphs[i].width;
-        src->blit(this->glyphs[i].unk6, this->glyphs[i].unk8, &sFontTexture, &rect);
+        rect.left = this->glyphs[i].x;
+        rect.right = rect.left + this->glyphs[i].width;
+        src->blit(this->glyphs[i].stripX, this->glyphs[i].stripY, &sFontTexture, &rect);
     }
     src->unlock();
     gFontTexturePtr->unlock();
@@ -787,7 +787,7 @@ void GolFontBase::drawCString(u8* str, GolRenderDevice* device, s32 x, s32 y, f3
 
 void GolFontBase::drawString(GolString* str, GolRenderDevice* device, s32 x, s32 y, f32 sx, f32 sy, GolRect* clip,
                              s32 arg8) {
-    u32 len = (u16)(str->length - str->unk6);
+    u32 len = (u16)(str->length - str->start);
     if (len != 0) {
         u32 start = 0;
         u32 remaining = len;
@@ -839,42 +839,42 @@ void GolFontBase::drawInBox(GolString* str, GolRenderDevice* device, s32 x, s32 
 
 s32 GolFontBase::getClipRect(GolRenderDevice* device, GolRect* clip, GolRect* out) {
     if (clip == NULL) {
-        out->unk0 = 0;
-        out->unk8 = device->getSurface()->unk26;
-        out->unk4 = 0;
-        out->unkC = device->getSurface()->unk28;
+        out->left = 0;
+        out->right = device->getSurface()->width;
+        out->top = 0;
+        out->bottom = device->getSurface()->height;
     } else {
-        if (clip->unk8 <= 0) {
+        if (clip->right <= 0) {
             return 0;
         }
-        if (clip->unk0 >= device->getSurface()->unk26) {
+        if (clip->left >= device->getSurface()->width) {
             return 0;
         }
-        if (clip->unkC <= 0) {
+        if (clip->bottom <= 0) {
             return 0;
         }
-        if (clip->unk4 >= device->getSurface()->unk28) {
+        if (clip->top >= device->getSurface()->height) {
             return 0;
         }
-        if (clip->unk0 < 0) {
-            out->unk0 = 0;
+        if (clip->left < 0) {
+            out->left = 0;
         } else {
-            out->unk0 = clip->unk0;
+            out->left = clip->left;
         }
-        if (clip->unk4 < 0) {
-            out->unk4 = 0;
+        if (clip->top < 0) {
+            out->top = 0;
         } else {
-            out->unk4 = clip->unk4;
+            out->top = clip->top;
         }
-        if (device->getSurface()->unk26 < clip->unk8) {
-            out->unk8 = device->getSurface()->unk26;
+        if (device->getSurface()->width < clip->right) {
+            out->right = device->getSurface()->width;
         } else {
-            out->unk8 = clip->unk8;
+            out->right = clip->right;
         }
-        if (device->getSurface()->unk28 < clip->unkC) {
-            out->unkC = device->getSurface()->unk28;
+        if (device->getSurface()->height < clip->bottom) {
+            out->bottom = device->getSurface()->height;
         } else {
-            out->unkC = clip->unkC;
+            out->bottom = clip->bottom;
         }
     }
     return 1;
@@ -882,25 +882,25 @@ s32 GolFontBase::getClipRect(GolRenderDevice* device, GolRect* clip, GolRect* ou
 
 // Clips the glyph rectangle dst to box, cutting src (scaled by sx, sy) by the same overhang.
 void Font_ClipGlyph(void* arg0, GolRect* box, GolRect* src, GolRect* dst, f32 sx, f32 sy) {
-    if (box->unkC < dst->unkC) {
-        s32 d = dst->unkC - box->unkC;
-        dst->unkC -= d;
-        src->unkC -= (s32)(sy * d);
+    if (box->bottom < dst->bottom) {
+        s32 d = dst->bottom - box->bottom;
+        dst->bottom -= d;
+        src->bottom -= (s32)(sy * d);
     }
-    if (box->unk4 > dst->unk4) {
-        s32 d = box->unk4 - dst->unk4;
-        dst->unk4 += d;
-        src->unk4 += (s32)(sy * d);
+    if (box->top > dst->top) {
+        s32 d = box->top - dst->top;
+        dst->top += d;
+        src->top += (s32)(sy * d);
     }
-    if (box->unk8 < dst->unk8) {
-        s32 d = dst->unk8 - box->unk8;
-        dst->unk8 -= d;
-        src->unk8 -= (s32)(sx * d);
+    if (box->right < dst->right) {
+        s32 d = dst->right - box->right;
+        dst->right -= d;
+        src->right -= (s32)(sx * d);
     }
-    if (box->unk0 > dst->unk0) {
-        s32 d = box->unk0 - dst->unk0;
-        dst->unk0 += d;
-        src->unk0 += (s32)(sx * d);
+    if (box->left > dst->left) {
+        s32 d = box->left - dst->left;
+        dst->left += d;
+        src->left += (s32)(sx * d);
     }
 }
 
@@ -927,40 +927,40 @@ s32 GolFontBase::drawGlyphs(u32 count, GolRenderDevice* device, s32 x, s32 y, f3
     if (!getClipRect(device, clip, &box)) {
         return x;
     }
-    if (box.unk8 < x || box.unkC < y) {
+    if (box.right < x || box.bottom < y) {
         return x;
     }
     bottom = y + (s32)(sy * this->height);
-    if (bottom < box.unk4) {
+    if (bottom < box.top) {
         return x;
     }
     gap = sx * this->spacing;
     invSx = 1.0f / sx;
     invSy = 1.0f / sy;
     this->beginDraw(device, count);
-    for (strip = 0; strip < this->unk00; strip++) {
+    for (strip = 0; strip < this->stripCount; strip++) {
         started = 0;
         cx = x;
         fx = cx;
         for (k = 0; k < count; k++) {
             g = sGlyphIndexBuf[k];
-            dst.unk0 = cx;
-            if (dst.unk0 >= box.unk8) {
+            dst.left = cx;
+            if (dst.left >= box.right) {
                 break;
             }
             w = sx * this->glyphs[g].width;
-            dst.unk8 = cx + (s32)w;
+            dst.right = cx + (s32)w;
             fx += w + gap;
             cx = (s32)fx;
-            if (this->glyphs[g].unk4 != strip || dst.unk8 < box.unk0) {
+            if (this->glyphs[g].strip != strip || dst.right < box.left) {
                 continue;
             }
-            dst.unk4 = y;
-            dst.unkC = bottom;
-            src.unk0 = this->glyphs[g].unk6;
-            src.unk4 = this->glyphs[g].unk8;
-            src.unk8 = src.unk0 + this->glyphs[g].width;
-            src.unkC = src.unk4 + this->height;
+            dst.top = y;
+            dst.bottom = bottom;
+            src.left = this->glyphs[g].stripX;
+            src.top = this->glyphs[g].stripY;
+            src.right = src.left + this->glyphs[g].width;
+            src.bottom = src.top + this->height;
             Font_ClipGlyph(this, &box, &src, &dst, invSx, invSy);
             if (!started) {
                 this->selectStrip(strip);

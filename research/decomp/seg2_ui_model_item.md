@@ -26,4 +26,4 @@
 | `release__11UiModelItem` | slot 24: base's | vtable | matching | |
 | `advance__11UiModelIteml` | slot 26 (dt): the model's vfunc3(dt) | vtable | matching | |
 | `reset__11UiModelItem` | slot 57: base's, then the model's animation 0 (flag 0x10000) and the character animation | vtable | matching | |
-| `func_800E9880`..`pressRight__11UiModelItem` | slots 74..63: empty or `return 1` | vtable | matching | |
+| `pressCRight__11UiModelItem`..`pressRight__11UiModelItem` | slots 74..63: empty or `return 1` | vtable | matching | |

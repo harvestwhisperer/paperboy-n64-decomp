@@ -1,5 +1,5 @@
-#ifndef TYPES_UNK_800BCE78_H
-#define TYPES_UNK_800BCE78_H
+#ifndef GOL_IMAGE_DATABASE_H
+#define GOL_IMAGE_DATABASE_H
 
 #include "common.h"
 #include "types/gol_name_table.h"
@@ -21,7 +21,7 @@ class GolImageDatabase : public GolNameTable {
 
     GolImageDatabase();
     ~GolImageDatabase();
-    void clear() asm("func_8012100C");                     // empties the table, leaves the list
+    void clear();                     // empties the table, leaves the list
     virtual void allocSurfaces() = 0;                           // allocates `count` images
     virtual void release();
     virtual void restore();
@@ -29,7 +29,7 @@ class GolImageDatabase : public GolNameTable {
     virtual void load(GolRenderDevice* dev, const char* path, s32 binary); // reads a file
     virtual TiledSurface* getSurface(u32 index) = 0;          // the image at `index`
 
-    void func_8012110C() asm("func_8012110C");               // loads every image not loaded yet
+    void loadImages();               // loads every image not loaded yet
     s32 hasImages();
     TiledSurface* findImage(const char* name);
     u32 getCount();

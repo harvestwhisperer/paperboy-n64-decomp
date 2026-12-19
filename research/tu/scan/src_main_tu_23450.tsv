@@ -2,12 +2,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80022850	load__12GolModelBaseP15GolRenderDevicePCcl	684					4	0		start
 80022AFC	free__12GolModelBase	232	0	0	shared D_80001B70	-	1	0		no
 80022BE4	readCommands__12GolModelBaseP13GolFileParser	1052	0	0	shared D_80001B70	-	2	0		no
-80023000	GolModelBase_ComputePlanes	736	1	1	shared D_80001B70	-	1	0		ro-no
+80023000	computePlanes__12GolModelBase	736	1	1	shared D_80001B70	-	1	0		ro-no
 800232E0	computeBounds__12GolModelBaseP5Vec3fPff	856	1	1	shared D_80001B70	-	4	0		ro-no
-80023638	GolModelBase_MirrorY	324	0	0	shared D_80001B70	-	0	0		no
+80023638	mirrorY__12GolModelBase	324	0	0	shared D_80001B70	-	0	0		no
 8002377C	GolModelBase_SetHeap	12	0	0	shared D_80001B70	-	0	0		no
-80023788	func_80023788	44	0	0	shared D_80001B70	-	0	0		no
-800237B4	func_800237B4	48	0	0	shared D_80001B70	-	0	0		no
+80023788	restoreColors__12GolModelBase	44	0	0	shared D_80001B70	-	0	0		no
+800237B4	adjustColors__12GolModelBaseP17VertexColorAdjust	48	0	0	shared D_80001B70	-	0	0		no
 800237E4	readVertices__12GolModelBaseP13GolFileParser	180	0	0	shared D_80001B70	-	1	0		no
 80023898	markDirty__12GolModelBasel	16	0	0	shared D_80001B70	-	0	0		no
 800238A8	getIndexArray__12GolModelBasePP18GdbModelIndexArray	12	0	0	shared D_80001B70	-	0	0		no
@@ -15,7 +15,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800238FC	getVertexArray__12GolModelBasePP14GdbVertexArray	12	0	0	shared D_80001B70	-	0	0		no
 80023908	readLitVertices__12GolModelBaseP13GolFileParser	8	0	0	shared D_80001B70	-	1	0		no
 80023910	readIndices__12GolModelBaseP13GolFileParser	176	1	1	shared D_80001B70	-	1	0		ro-no
-800239C0	GolModelBase_AllocFacesAndCommands	204	1	1	shared D_80001B70	-	1	0		ro-no
+800239C0	allocFacesAndCommands__12GolModelBaselUl	204	1	1	shared D_80001B70	-	1	0		ro-no
 80023A8C	_._12GolModelBase	92	0	0	shared _vt.18GolModelTextParser	-	1	0		no
 80023AE8	__12GolModelBase	128	0	0	shared _vt.18GolModelTextParser	-	3	0		no
 80023B68	_._18GolModelTextParser	28	0	0	shared _vt.18GolModelTextParser	-	1	0		no
@@ -29,9 +29,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80023C00	isDirty__12GolModelBase	12	1	1	-	-	0	0		open
 80023C0C	writeEndCmd__12GolModelBasel	32	0	0	-	-	0	0		no
 80023C2C	writeMaterialCmd__12GolModelBasell	64	0	0	-	-	0	0		no
-80023C6C	writeTextureCmd__12GolModelBasell	64	0	0	-	-	0	0		no
-80023CAC	writeStripCmd__12GolModelBaselll	84	0	0	-	-	0	0		no
-80023D00	writeTriangleCmd__12GolModelBasellll	116	1	1	-	-	0	0		open
+80023C6C	writeBoneCmd__12GolModelBasell	64	0	0	-	-	0	0		no
+80023CAC	writeFacesCmd__12GolModelBaselll	84	0	0	-	-	0	0		no
+80023D00	writeLoadVerticesCmd__12GolModelBasellll	116	1	1	-	-	0	0		open
 80023D74	setCommand__12GolModelBaselUl	20	0	0	-	-	0	0		no
 80023D88	getCommands__12GolModelBase	12	0	0	-	-	0	0		no
 80023D94	getCommand__12GolModelBasel	24	0	0	-	-	0	0		no

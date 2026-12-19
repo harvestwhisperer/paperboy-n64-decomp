@@ -9,7 +9,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80044120	writeLine__9GolStreamPvl	364	1	1	shared D_800047F0	shared D_80064360	0	0		ro-no
 8004428C	flush__9GolStream	280	0	0	shared D_800047F0	shared D_80064360	0	0		no
 800443A4	setBuffer__9GolStreamllPUc	180	0	0	shared D_800047F0	shared D_80064360	0	0		no
-80044458	setSectorSize__9GolStreaml	12	0	0	shared D_800047F0	shared D_80064360	0	0		no
+80044458	setHeapId__9GolStreaml	12	0	0	shared D_800047F0	shared D_80064360	0	0		no
 80044464	sync__9GolStream	8	0	0	shared D_800047F0	shared D_80064360	0	0		no
 8004446C	rawWrite__9GolStreamPvl	8	0	0	shared D_800047F0	shared D_80064360	0	0		no
 80044474	resetAllBuffers__9GolStream	52	0	0	shared D_800047F0	shared D_80064360	0	0		no

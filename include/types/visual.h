@@ -14,7 +14,7 @@ class Visual {
 
     Visual();
     virtual void init();
-    virtual void release();         // releases what vfunc6 made
+    virtual void release();         // releases what load made
     virtual s32 update(s32 steps); // advances by `steps` frames
     virtual s32 draw();          // draws
     virtual ~Visual();

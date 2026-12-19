@@ -13,12 +13,12 @@ no | shutdown__11AudioDriver | 8003C8A4 | 0x1C | - | _._11AudioDriver | tbl:_vt.
 ro-no ro:shared _vt.11AudioDriver da:- | _._11AudioDriver | 8003C8C0 | 0x50 | - | - | tbl:_vt.11AudioDriver mus_audio_driver:1 | shutdown__11AudioDriver | heap_pool_global | 1 | - | - | -
 ro-no ro:shared _vt.11AudioDriver da:- | __11AudioDriver | 8003C910 | 0x30 | - | - | mus_audio_driver:1 | - | - | 2 | - | - | -
 ro-no ro:order da:- | _._4Song | 8003C940 | 0x30 | - | - | tbl:_vt.4Song mus_song:1 | - | heap_pool_global | 1 | - | - | -
-open ro:- da:- | func_8003C970 | 8003C970 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
-no | func_8003C97C | 8003C97C | 0x14 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | func_8003C990 | 8003C990 | 0x10 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isMono__11AudioDriver | 8003C970 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_stream
+no | setStereo__11AudioDriver | 8003C97C | 0x14 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | setMono__11AudioDriver | 8003C990 | 0x10 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | func_8003C9A0 | 8003C9A0 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_render_device gol_stream game_component
 no | isInitialized__11AudioDriver | 8003C9AC | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_render_device game_component
-no | func_8003C9B8 | 8003C9B8 | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_camera_base sound_source
-no | func_8003C9C4 | 8003C9C4 | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_camera_base sound_source
-open ro:- da:- | func_8003C9D0 | 8003C9D0 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_8003C9D8 | 8003C9D8 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getMusicVolume__11AudioDriver | 8003C9B8 | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_camera_base sound_source
+no | getSoundVolume__11AudioDriver | 8003C9C4 | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_camera_base sound_source
+open ro:- da:- | setMusicVolume__11AudioDriverf | 8003C9D0 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setSoundVolume__11AudioDriverf | 8003C9D8 | 0x8 | - | - | - | - | - | 0 | - | - | -

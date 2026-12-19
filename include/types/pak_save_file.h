@@ -9,7 +9,7 @@
 
 class PakSaveFile : public SaveGameFile {
   public:
-    /* 0x30 */ PakFileSystem* unk30;
+    /* 0x30 */ PakFileSystem* fileSystem;
     /* 0x34 */ s32 fileNo;
 
     PakSaveFile();

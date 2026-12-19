@@ -24,14 +24,14 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 
 // Reads `<name>.SRB` if it exists: per entry a keyword SRB_S_Hit1 + k, entry k of the bank (the
 // game's sound id S_Hit1 + k), and a sound name, looked up in gSfxRegistry. The entries fill
-// `sounds` from the last index down. The SCREAM and THUNK cheats replace the sounds of entries 0
+// `bank` from the last index down. The SCREAM and THUNK cheats replace the sounds of entries 0
 // and 1 (S_Hit1, S_Hit2) with "SCREAM" or "METALBIG".
-void SfxBank_ReadSrb(const char* name, void* sounds) {
+void SfxBank_ReadSrb(const char* name, SfxBank* bank) {
     char path[16];
     GolBinParser parser;
     char effect[8];
     u16 i;
-    void* table;
+    SfxRegistry* table;
 
     Name8_MakeFileName(path, name, "SRB");
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
@@ -45,7 +45,7 @@ void SfxBank_ReadSrb(const char* name, void* sounds) {
     i = parser.readInt();
     parser.expectToken(TOKEN_CLOSE_BRACKET);
     parser.expectToken(TOKEN_OPEN_BRACE);
-    ((SfxBank*)sounds)->allocate(i);
+    bank->allocate(i);
     table = gSfxRegistry;
     while (--i != 0xFFFF) {
         s32 token = parser.nextToken();
@@ -56,7 +56,7 @@ void SfxBank_ReadSrb(const char* name, void* sounds) {
         if (gCheatCodes->thunk != 0 && (u32)(token - SRB_S_Hit1) < 2) {
             Name8_Copy(effect, "METALBIG");
         }
-        ((SfxBank*)sounds)->setEntry(i, token - SRB_S_Hit1, ((SfxRegistry*)table)->findInSet(name, effect));
+        bank->setEntry(i, token - SRB_S_Hit1, table->findInSet(name, effect));
     }
     expectCloseBrace(&parser);
     parser.close();

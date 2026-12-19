@@ -130,7 +130,7 @@ void GolEntityGroup::getRotation(Mat3f* out) {
     children[0]->getRotation(out);
 }
 
-void GolEntityGroup::adjustColors(void* arg) {
+void GolEntityGroup::adjustColors(VertexColorAdjust* arg) {
     u32 i;
 
     for (i = 0; i < count; i++) {

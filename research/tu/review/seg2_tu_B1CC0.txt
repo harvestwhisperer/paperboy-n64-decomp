@@ -1,6 +1,6 @@
 # src/seg2/ui_caption  us rom B1CC0-B2214  vram 800E98E0-800E9E34  24 functions
 # rodata: 6 labels 800B7DC0-800B8520
-# table _vt.9UiCaption (ui_caption, 76 ptrs): _._9UiCaption release__9UiCaption advance__9UiCaptionl render__9UiCaption reset__9UiCaption focusIn__9UiCaption focusOut__9UiCaption select__9UiCaption pressRight__9UiCaption releaseRight__9UiCaption pressLeft__9UiCaption releaseLeft__9UiCaption pressUp__9UiCaption releaseUp__9UiCaption pressDown__9UiCaption releaseDown__9UiCaption func_800E9DDC func_800E9DD4 func_800E9DCC func_800E9DC4  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.9UiCaption (ui_caption, 76 ptrs): _._9UiCaption release__9UiCaption advance__9UiCaptionl render__9UiCaption reset__9UiCaption focusIn__9UiCaption focusOut__9UiCaption select__9UiCaption pressRight__9UiCaption releaseRight__9UiCaption pressLeft__9UiCaption releaseLeft__9UiCaption pressUp__9UiCaption releaseUp__9UiCaption pressDown__9UiCaption releaseDown__9UiCaption pressCLeft__9UiCaption pressCUp__9UiCaption pressCDown__9UiCaption pressCRight__9UiCaption  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | render__9UiCaption | 800E98E0 | 0x180 | - | - | tbl:_vt.9UiCaption | - | text_renderer | 4 | -; shared 1 | - | -
 ro-no ro:shared _vt.9UiCaption da:- | updateBlink__9UiCaptionlP19ObjectRecord_Props5 | 800E9A60 | 0x114 | - | advance__9UiCaptionl | - | - | ui_element game_object | 0 | - | - | -
@@ -12,10 +12,10 @@ ro-no ro:shared _vt.9UiCaption da:- | updateScroll__9UiCaptionlP19ObjectRecord_P
 ro-no ro:shared _vt.9UiCaption da:- | advance__9UiCaptionl | 800E9D00 | 0x80 | - | - | tbl:_vt.9UiCaption | updateBlink__9UiCaptionlP19ObjectRecord_Props5 updateScroll__9UiCaptionlP19ObjectRecord_Props5 | - | 0 | - | - | -
 ro-no ro:shared _vt.9UiCaption da:- | reset__9UiCaption | 800E9D80 | 0x3C | - | - | tbl:_vt.9UiCaption | - | ui_element | 0 | - | - | -
 no | setElapsed__9UiCaptionl | 800E9DBC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800E9DC4 | 800E9DC4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
-no | func_800E9DCC | 800E9DCC | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
-no | func_800E9DD4 | 800E9DD4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
-no | func_800E9DDC | 800E9DDC | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
+no | pressCRight__9UiCaption | 800E9DC4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
+no | pressCDown__9UiCaption | 800E9DCC | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
+no | pressCUp__9UiCaption | 800E9DD4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
+no | pressCLeft__9UiCaption | 800E9DDC | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
 no | releaseUp__9UiCaption | 800E9DE4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
 no | pressUp__9UiCaption | 800E9DEC | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -
 no | releaseDown__9UiCaption | 800E9DF4 | 0x8 | - | - | tbl:_vt.9UiCaption | - | - | 0 | - | - | -

@@ -92,7 +92,7 @@ void CinemaScene::clearFields() {
     device = NULL;
     sound = NULL;
     movies = NULL;
-    unk64 = NULL;
+    fadePool = NULL;
     embCount = 0;
     embs = NULL;
     mafs = NULL;
@@ -333,7 +333,7 @@ void CinemaScene::release() {
     delete[] sounds;
     delete[] positionalSounds;
     delete[] particleElems;
-    delete unk64;
+    delete fadePool;
     delete[] fades;
     delete[] texts;
     delete[] imageElems;
@@ -707,15 +707,15 @@ void CinemaScene::readFades(GolFileParser* parser) {
     fadeNames.GolNameTable::init(fadeCount);
     Heap_PushId(gCinemaSceneHeapId);
     fades = new CinemaFade[fadeCount];
-    unk64 = new ScreenFadePool();
+    fadePool = new ScreenFadePool();
     Heap_PopId();
     if (fades == NULL) {
         __assert("", 0, 0, 0);
     }
-    if (unk64 == NULL) {
+    if (fadePool == NULL) {
         __assert("", 0, 0, 0);
     }
-    unk64->init(2);
+    fadePool->init(2);
     for (i = 0; i < fadeCount; i++) {
         char name[8];
 
@@ -723,7 +723,7 @@ void CinemaScene::readFades(GolFileParser* parser) {
         parser->nextToken();
         strncpy(name, (char*)parser->stringValue, 8);
         fadeNames.addName(name, &fades[i]);
-        fades[i].parseFade(parser, this, unk64, device);
+        fades[i].parseFade(parser, this, fadePool, device);
     }
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
@@ -918,8 +918,8 @@ void CinemaScene::update(s32 dt) {
         for (i = 0; i < particlesCount; i++) {
             particleElems[i].update(dt);
         }
-        if (unk64 != NULL) {
-            unk64->update(dt);
+        if (fadePool != NULL) {
+            fadePool->update(dt);
         }
     }
 }
@@ -945,12 +945,12 @@ void CinemaScene::placeListener(GolCameraBase* camera) {
     dir.y = -dir.y;
     dir.z = -dir.z;
     listener.pos = pos;
-    l->unk44 = 1;
-    listener.unk18 = up;
-    listener.unk24 = dir;
-    vec3_cross(&listener.unk24, &listener.unk18, &listener.unk30);
-    vec3_normalize(&listener.unk30, &listener.unk30);
-    l->unk44 = 1;
+    l->changed = 1;
+    listener.forward = up;
+    listener.up = dir;
+    vec3_cross(&listener.up, &listener.forward, &listener.left);
+    vec3_normalize(&listener.left, &listener.left);
+    l->changed = 1;
 }
 
 // Puts every element back in its start state.
@@ -1242,7 +1242,7 @@ void CinemaScene::drawEffectsLate(GolRenderDevice* device) {
     u32 i;
 
     if (platform != NULL) {
-        placeListener(device->unk8);
+        placeListener(device->camera);
         for (i = 0; i < embCount; i++) {
             embs[i].drawLate(device);
         }
@@ -1271,8 +1271,8 @@ void CinemaScene::drawScreen(GolRenderDevice* device) {
         for (i = 0; i < textCount; i++) {
             texts[i].draw(device);
         }
-        if (unk64 != NULL) {
-            unk64->draw(device);
+        if (fadePool != NULL) {
+            fadePool->draw(device);
         }
         device->enableZBuffer();
     }

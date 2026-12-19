@@ -622,7 +622,7 @@ static inline void setType(Path* path, s32 type) {
 }
 
 static inline void markEffectUsed(EffectDatabase* db, const char* name) {
-    db->findByName(name)->unk4 = 1;
+    db->findByName(name)->used = 1;
 }
 
 // The statement form ends the compiler's common-subexpression block after the call: the next

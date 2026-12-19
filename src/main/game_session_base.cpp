@@ -2,7 +2,7 @@
 #include "types/game_session_base.h"
 
 u32 GameSessionBase::isActive() {
-    return unk8;
+    return active;
 }
 
 void GameSessionBase::func_80008294() {
@@ -10,16 +10,16 @@ void GameSessionBase::func_80008294() {
 }
 
 GameSessionBase::GameSessionBase() {
-    unk8 = 0;
+    active = 0;
 }
 
 void GameSessionBase::activate() {
-    unk8 = 1;
+    active = 1;
     unkC = 0;
 }
 
 void GameSessionBase::deactivate() {
-    unk8 = 0;
+    active = 0;
     unkC = 0;
 }
 

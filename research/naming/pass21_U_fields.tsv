@@ -1,0 +1,109 @@
+# Pass 21, worker U: field names. Class = the class whose body declares the field.
+# RouteMap (game.h)
+RouteMap	unk4	levelMap	the "igmap" object, loadLevelMap; drawn by drawMiniMap/drawMapModel
+RouteMap	unk8	neighborhoodMap	the "nhmap" object, loadNeighborhoodMap; drawn by drawMap/drawModel
+RouteMap	unk1C	arrowHalfWidth	drawMiniMap: x of the player's arrow corners, -unk1C/0/+unk1C
+RouteMap	unk20	arrowHalfHeight	drawMiniMap: y of the player's arrow corners, +/-unk20
+RouteMap	unk24	markerWidth	drawMarkers: quad corners at x +/- unk24 * 0.5
+RouteMap	unk28	markerHeight	drawMarkers: quad corners at y +/- unk28 * 0.5
+RouteMap	unk2D	deliveredPct	LevelTable::unload stores Route::subPct (delivered subscribers, percent); never read
+RouteMap	unk3C	hersHouse	the "HVhers3" object (placeHersHouse, findHersHouse)
+RouteMap	unk40	fastBlinkOn	checkNearHouse flips it every 100 ms (sFastBlinkTime); drawMarkers tests it
+RouteMap	unk44	blinkSubscribers	drawHouses: every subscriber's icon blinks; set by UiLevelIntro::focusIn
+RouteMap	unk4C	subscribersBlinkOn	updateBlinks flips it every 500 ms while unk44; drawHouses draws the icon only while set
+RouteMap	unk48	blinkNewSubscribers	drawHouses: the icons without unk70 (the new subscribers) blink; set by UiRoundResults::countMissedHouses
+RouteMap	unk50	newSubscribersBlinkOn	updateBlinks flips it every 500 ms while unk48; drawHouses, drawRating ("+%d")
+RouteMap	unk54	blinkPlayerIcon	updateBlinks flips unk58 while it is set (no caller sets it to 1)
+RouteMap	unk58	playerIconOn	drawPlayerIcon draws "BFAC"/"GFAC" only while set; UiLevelIntro 1, UiRoundResults 0
+RouteMap	unk60	arrowsShown	game_session_frame: option "PAGA" "Arrows: On"/"Arrows: Off" sets 1/0; Player::render's arrows test it
+RouteMap	unk68	lostCount	countLostSubscribers counts here; never read
+RouteMap	unk6C	newCount	countNewSubscribers counts here; never read
+RouteMap	unk70	subscribedBefore	loadHouseStates(1), from loadHouses: the slots' subscriber flag when the round loads
+RouteMap	unkE8	subscribedNow	loadHouseStates(0)/loadSubscriberStates: the same flag after the round (UiRoundResults)
+RouteMap	unk480	deliveries	markDeliveries: 1 perfect, 0 delivered, 2 not delivered; UiRoundResults counts < 2 as hits
+RouteMap	unk4F8	lostHouses	markLostSubscribers: 1 for a damaged subscriber; never read
+RouteMap	unk644	deliveredSubs	loadHouseStates stores Route::deliveredSubs; never read
+# ui_element
+UiElement	unk150	callerName	setCallerName writes it (enterScreen: the screen left); handleAction's back shows that screen
+# ui_command_registry
+UiCommandRegistry	unk8C4	commandCount	Ldb_ReadCommand stores the number of commands it reads; clearFlag zeroes it
+# ui_level_db
+UiLevelDb	unk48	uiManager	load stores gUiManager; createObject calls its buildElements. Type UiManager* (notes)
+UiLevelDb	unk6C	dbName	setName/getName, "MT", "PAPER", "PREGAME"; the states' local `dbName` is only used as an argument beside `ldb->`
+# ui_level_intro: copies made by focusIn (LDB LevelSign keywords MapEye, MapAngle, MapOffset, MapScreenEye)
+UiLevelIntro	unk194	mapEye	focusIn copies GameSubContext::unk18C, the map camera's eye (setMapCamera, LDB MapEye)
+UiLevelIntro	unk1A0	mapAngle	focusIn copies GameSubContext::unk188 (drawMap's rotation, LDB MapAngle)
+UiLevelIntro	unk1A4	mapOffset	focusIn copies RouteMap 0x648 (the houses' offset on the map screen, LDB MapOffset)
+UiLevelIntro	unk1AC	miniMapOffset	focusIn copies GameSubContext::unk1A4, which drawMiniMap/drawMarkers add to the player and the houses
+UiLevelIntro	unk1B8	mapScreenEye	focusIn copies GameSubContext 0x198 (drawHouses' camera eye, LDB MapScreenEye)
+# ui_manager
+UiManager	unk40	inputRouter	setup stores gInputRouter; showScreen/hideScreen call setMode
+UiManager	unk5C	keptFocus	get/setKeptFocus; returnToLevelSelect focuses it, LevelSign::focusIn stores itself
+UiManager	unk70	screenShown	is/setScreenShown; showScreen 1, hideScreen 0
+UiManager	unk74	introRunning	is/setIntroRunning; LevelState::enter 1, updateIntro 0 after "GO"
+UiManager	unk78	introStep	get/setIntroStep; drawCountdown's READY/SET/GO
+UiManager	unk7C	introTime	updateIntro adds dt, the next step after 750 ms; starts at -750
+UiManager	unk80	trickName	get/setTrickName
+UiManager	unk9E	trickPoints	get/setTrickPoints; showAward prints "+points"
+UiManager	unkAA	trickTime	showAward's seconds and OBB ADDTIME's; RoundHud::draw prints "+" and it on "TIME" (the accessors say Score: notes)
+UiManager	unkB4	paused	is/setPaused; game_session_frame sets it with the pause menu "PARG"
+UiManager	unkC4	mapShown	is/setMapShown; RoundHud::drawMapScreen draws the map while set
+UiManager	unkC8	scoreNoteShown	is/setScoreNoteShown; RoundHud::drawScoreNote
+UiManager	unkCC	scoreNoteTitle	get/setScoreNoteTitle
+UiManager	unkD6	scoreNoteText	get/setScoreNoteText
+UiManager	unk12C	insertPakShown	pal: draw prints "INSERT CONTROLLER%CPAK NOW" while set; PakSaveMenu::handleResult sets it without a pak
+# ui_round_results
+UiRoundResults	unk18C	blinkOn	advance flips it every 500 ms; never read
+UiRoundResults	unk190	blinkTimer	advance adds steps up to 500; drawUnlocks: % 500 < 250 picks the colour
+UiRoundResults	unk198	newSubscribers	countMissedHouses counts RouteMap::unkE8 set with unk70 clear; drawRating "+%d" with a mailbox
+UiRoundResults	unk1B0	housesCounted	startHouseCount sets it beside updateHouseCount; never read
+UiRoundResults	unk1B4	hitsCounted	countMapHits sets it beside updateHitCount; never read
+UiRoundResults	unk1C0	subscribersCounted	set by updateSubscriberCount (and by step 4); drawStep waits for it
+# round_hud
+RoundHud	unk0	countFlash	flashHighlight 15, drawBonusIcons counts down; drawScore scales and colours the count on "SUB" by it
+RoundHud	unk4	powerUpTimer	drawPowerUp: 60 at a new power-up, counted down; tested only by the countdown
+RoundHud	unkC	healthPulse	drawPowerUp: scale of "IHLT" when GameSubContext::unkFE (health) changes; pulseIhlt 1.0
+RoundHud	unk10	bossPulse	drawScore: scale of "IBOS" on the boss levels; pulseIbos 1.0
+RoundHud	unk14	lastBossHealth	drawScore, boss levels: last calcRemaining, shown as the "IBOS" bar's percent
+RoundHud	unk18	lastHealth	drawPowerUp: last GameSubContext::unkFE (health: resetHealth, takeDamage)
+RoundHud	unk20	startRemaining	initHouseCount: calcRemaining at the start; drawScore shows it minus the remaining, and as the total
+RoundHud	unk24	timeOffsetX	draw: x offset of the "+seconds" text on "TIME", decays x0.9
+RoundHud	unk28	timeOffsetY	the same, y
+RoundHud	unk2C	pointsOffsetX	draw: x offset of UiManager::unk9E's text (on "SUB" or "SCOR"), decays x0.9
+RoundHud	unk30	pointsOffsetY	the same, y
+RoundHud	unk34	powerUpOffsetX	drawPowerUp: x offset of "PUF" and the icon, decays x0.9
+RoundHud	unk38	powerUpOffsetY	the same, y
+# controller_pak_menu
+ControllerPakMenu	unk398	focused	focusIn 1, focusOut 0, as in the other menu items; never read
+ControllerPakMenu	unk3A4	needsConfirm	deleteNote: set, it asks ("Do you really want to delete it?") and clears it; clear, it deletes
+# headline_db
+HeadlineDb	unk84	queuedEvent	queueSpecial (OBB HEADLINE) sets it; HeadlineList::pick takes the HDB_Event entry with this value
+HeadlineDb	unk88	title	setTitle; UiTitleScreen::render draws it
+HeadlineDb	unkC4	pageName	setPageName; PaperState::enter loads "LEVELS\<it>.LDB"
+HeadlineDb	unk100	pageCount	189; loadPage: page >= unk100 goes on to the general headlines
+# text_renderer
+TextRenderer	unkC	align	drawChar's switch: 0 from x, 1 centred, 2 ending at x
+TextRenderer	unk14	color	drawChar takes objs[unk14]; drawFormatted's %S tags set 0..6 (BLK..PRP)
+# level_sign
+LevelSign	unk18C	modelShown	render draws the model only while set; set at focus or when the turn ends, cleared by reset
+# game_object, dispatch_entity
+GameObject	unk64	recordId	getRecordId; initFromRecord copies ObjectRecord::id
+GameObject	unk65	propsType	initFromRecord copies ObjectRecord::type, the properties block's type; never read
+GameObject	unkD0	retired	isRetired; retire sets it
+DispatchEntity	unk34	dispatchSlot	MessageDispatcher stores the index of its slot, -1 if none
+GameObjectFlags	sound4	awake	ScriptedObject::activate/deactivate (wake/sleep) set and clear 0x4; isAwake reads it
+GameObjectFlags	sound8	alwaysActive	makeObject sets 0x8 for OBB_VAR_ALWAYSACTIVE and the description's unk88; advanced while 0x4 or 0x8
+GameObjectFlags	bit8	collideObject	set only by CollideObject::reset
+GameObjectFlags	bit9	player	set only by Player::reset; collision_grid tests it for the player
+GameObjectFlags	bit10	houseObject	set only by HouseObject::reset
+GameObjectFlags	bit14	variantSet	ObjectRecord::setVariantOnce sets 0x4000 (the record's flags are ORed into the object's)
+GameObjectFlags	bit16	paper	set only by Player::startObject on the "gopapr" objects
+GameObjectFlags	bit17	scored	ScriptedObject::addScore: points once, then 0x20000
+# game_object_manager, object_table, object_record
+GameObjectManager	unk4D4	fromTrackObjDir	makeObject: nonzero pushes "TrackObj" and the name's first letter while it loads
+GameObjectManager	unk4DC	boss	makeObject: the object with OBB_VAR_BONUS over 50; ChaseCamera looks at it on the boss levels 11, 18, 27
+GameObjectManager	unk4E0	backdrop	drawBackdrop/updateBackdrop; description kind 9
+ObjectTable	unk18	factory	bindWorld stores gWorldObjectFactory; the makeX methods call its createX
+ObjectTable	unk1C	cameraRig	bindWorld stores gCameraRig; never read. Type CameraRig* (notes)
+ObjectRecord	unk40	scale	LDB keyword Scale (0x3F; the keyword's name is a guess), 1.0 when built; never read
+ObjectRecord_Props6_Entry	unk0	text	Ldb_ReadProps copies a line here, MenuTextScroller::render draws it. Type char[0x20] (notes)

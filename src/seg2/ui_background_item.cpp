@@ -1,5 +1,5 @@
 #include "common.h"
-#include "types/unk_800B5968.h"
+#include "types/ui_background_item.h"
 #include "types/world_object.h"
 #include "types/track_obj.h"
 #include "types/gol_animated_entity.h"
@@ -11,50 +11,50 @@ static inline const char* nullName() {
     return "NULL";
 }
 
-void Unk_800B5968::select() {
+void UiBackgroundItem::select() {
 }
 
-s32 Unk_800B5968::pressRight() {
+s32 UiBackgroundItem::pressRight() {
     return 1;
 }
 
-s32 Unk_800B5968::pressLeft() {
+s32 UiBackgroundItem::pressLeft() {
     return 1;
 }
 
-void Unk_800B5968::releaseRight() {
+void UiBackgroundItem::releaseRight() {
 }
 
-void Unk_800B5968::releaseLeft() {
+void UiBackgroundItem::releaseLeft() {
 }
 
-s32 Unk_800B5968::pressDown() {
+s32 UiBackgroundItem::pressDown() {
     return 1;
 }
 
-void Unk_800B5968::releaseDown() {
+void UiBackgroundItem::releaseDown() {
 }
 
-s32 Unk_800B5968::pressUp() {
+s32 UiBackgroundItem::pressUp() {
     return 1;
 }
 
-void Unk_800B5968::releaseUp() {
+void UiBackgroundItem::releaseUp() {
 }
 
-void Unk_800B5968::vfunc71() {
+void UiBackgroundItem::pressCLeft() {
 }
 
-void Unk_800B5968::vfunc72() {
+void UiBackgroundItem::pressCUp() {
 }
 
-void Unk_800B5968::vfunc73() {
+void UiBackgroundItem::pressCDown() {
 }
 
-void Unk_800B5968::vfunc74() {
+void UiBackgroundItem::pressCRight() {
 }
 
-void Unk_800B5968::reset() {
+void UiBackgroundItem::reset() {
     UiElement::reset();
     GolAnimatedEntity* e = obj->obj->animEntity;
     e->flags |= 0x10000;
@@ -62,30 +62,30 @@ void Unk_800B5968::reset() {
 }
 
 // Clears the screen to the colour of its properties, then draws.
-s32 Unk_800B5968::render() {
+s32 UiBackgroundItem::render() {
     TrackObjManager* objs = gTrackObjManager;
-    ColorRGBA color = *(ColorRGBA*)((ObjectRecord_Props7*)props)->color2;
+    ColorRGBA color = ((ObjectRecord_Props7*)props)->clearColor;
     objs->setClearColor(color);
     UiElement::render();
     return 0;
 }
 
-void Unk_800B5968::advance(s32 steps) {
+void UiBackgroundItem::advance(s32 steps) {
     obj->update(steps);
 }
 
-void Unk_800B5968::release() {
+void UiBackgroundItem::release() {
     UiElement::release();
 }
 
-Unk_800B5968::Unk_800B5968() {
+UiBackgroundItem::UiBackgroundItem() {
 }
 
-Unk_800B5968::~Unk_800B5968() {
+UiBackgroundItem::~UiBackgroundItem() {
 }
 
-void Unk_800B5968::focusIn() {
+void UiBackgroundItem::focusIn() {
 }
 
-void Unk_800B5968::focusOut() {
+void UiBackgroundItem::focusOut() {
 }

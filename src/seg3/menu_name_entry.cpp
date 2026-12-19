@@ -40,16 +40,16 @@ void MenuNameEntry::releaseDown() {
 void MenuNameEntry::releaseUp() {
 }
 
-void MenuNameEntry::vfunc71() {
+void MenuNameEntry::pressCLeft() {
 }
 
-void MenuNameEntry::vfunc72() {
+void MenuNameEntry::pressCUp() {
 }
 
-void MenuNameEntry::vfunc73() {
+void MenuNameEntry::pressCDown() {
 }
 
-void MenuNameEntry::vfunc74() {
+void MenuNameEntry::pressCRight() {
 }
 
 void MenuNameEntry::incLength() {
@@ -179,9 +179,9 @@ s32 MenuNameEntry::render() {
         y = 6.0f;
     }
     if (focused) {
-        text->unk14 = 5;
+        text->color = 5;
     }
-    text->unk14 = 1;
+    text->color = 1;
     text->scale = 1.0f;
     text->drawShadowed(buf, this, 0.0f, y, 0.5f);
     return 0;
@@ -235,7 +235,7 @@ void MenuNameEntry::setName(const char* text) {
     strcpy(name, text);
 }
 
-void MenuNameEntry::func_80136D84(const char* text) {
+void MenuNameEntry::setName2(const char* text) {
     strcpy(name2, text);
 }
 
@@ -274,7 +274,7 @@ void MenuNameEntry::finishEntry() {
         game->setName(field->name);
         strcpy(props->text, field->name);
         if (strcmp(field->name, "PAPERBOY") == 0) {
-            if (game->unk18 == 1) {
+            if (game->girl == 1) {
                 s32 anim;
                 e = gObjectNameTable->find("BY");
                 e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(0xC0));
@@ -290,7 +290,7 @@ void MenuNameEntry::finishEntry() {
                 ((ObjectRecord_Props2*)props)->nextOption();
             }
         } else if (strcmp(field->name, "PAPERGIRL") == 0) {
-            if (game->unk18 == 0) {
+            if (game->girl == 0) {
                 s32 anim;
                 e = gObjectNameTable->find("BYWV");
                 e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBE));

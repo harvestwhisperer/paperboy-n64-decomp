@@ -56,7 +56,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80026984	getAlphaOverrideMode__15GolRenderDevice	12	0	0	-	-	0	0		no
 80026990	hasAlphaOverride__15GolRenderDevice	12	1	1	-	-	0	0		open
 8002699C	getCameraPosition__15GolRenderDevicePf	52	0	0	-	-	0	0		no
-800269D0	getCameraNearFrustum__15GolRenderDeviceP15FrustumNearData	84	1	1	-	-	0	0		open
+800269D0	getCameraFarFrustum__15GolRenderDeviceP14FrustumFarData	84	1	1	-	-	0	0		open
 80026A24	getFrustum__15GolRenderDevice	8	0	0	-	-	0	0		no
 80026A2C	getLight__15GolRenderDevicel	20	0	0	-	-	0	0		no
 80026A40	getLightCount__15GolRenderDevice	12	1	1	-	-	0	0		open
@@ -66,9 +66,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80026AB8	func_80026AB8	12	0	0	-	-	0	0		no
 80026AC4	func_80026AC4	12	0	0	-	-	0	0		no
 80026AD0	usesAlphaColorKey__15GolRenderDevice	12	1	1	-	-	0	0		open
-80026ADC	func_80026ADC	12	0	0	-	-	0	0		no
-80026AE8	func_80026AE8	12	0	0	-	-	0	0		no
-80026AF4	func_80026AF4	12	0	0	-	-	0	0		no
+80026ADC	alphaTestsColorKey__15GolRenderDevice	12	0	0	-	-	0	0		no
+80026AE8	blendsColorKey__15GolRenderDevice	12	0	0	-	-	0	0		no
+80026AF4	drawsColorKey__15GolRenderDevice	12	0	0	-	-	0	0		no
 80026B00	isAntiAliased__15GolRenderDevice	12	1	1	-	-	0	0		open
 80026B0C	isZBufferEnabled__15GolRenderDevice	12	0	0	-	-	0	0		no
 80026B18	hasZBuffer__15GolRenderDevice	12	0	0	-	-	0	0		no

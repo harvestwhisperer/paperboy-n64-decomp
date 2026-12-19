@@ -4,7 +4,7 @@
 - Purpose: `RomFile` (paperboy-n64's behaviour name): a stream over a ROM range (`unk2C` = ROM
   offset, `fileSize`). Reads invalidate the D-cache and DMA through `osPiStartDma` on the
   queue `gRomFileDmaMQ` (blocking, or async plus `rawReadWait`). `openRom__7RomFilellll` opens a ROM range
-  with a buffer; `RomFile_GetRomAddress` gives the ROM address of a stream (recursing through archive
+  with a buffer; `getRomAddress__7RomFile` gives the ROM address of a stream (recursing through archive
   streams); `RomFile_InitDma` creates the DMA queue.
 - Data owned: `.rodata` `_vt.7RomFile`, junk (`pad/main_80005018`); `.data` `gRomFileHalted`
   (hang-on-read flag), `gRomFileIoMesg` (`OSIoMesg`), `gRomFileDmaMsgBuf`/`gRomFileDmaMQ` (message and
@@ -20,6 +20,6 @@
 | `rawReadWait__7RomFile`, `rawReadAsync__7RomFilePvlPl`, `rawRead__7RomFilePvlPl` | DMA reads | vtable | matching | |
 | `seek__7RomFileUl`, `rawClose__7RomFile`, `rawOpen__7RomFilePCc` | | vtable | matching | |
 | `rawFindFile__7RomFilePc` | static, returns 8 (file lookup unsupported) | `GolStream::findFile` | matching | |
-| `RomFile_GetRomAddress` | ROM address of a stream | | matching (index scaled by hand, as in paperboy-n64) | |
+| `getRomAddress__7RomFile` | ROM address of a stream | | matching (index scaled by hand, as in paperboy-n64) | |
 | `RomFile_InitDma` | creates the DMA message queue | | matching | |
 | `_._7RomFile`, `__7RomFile` | destructor, constructor | | matching | |

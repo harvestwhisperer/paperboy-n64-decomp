@@ -8,7 +8,6 @@
 extern "C" {
 #endif
 extern s32 gBoundingVolumeHeapId;  // heap the volumes allocate from
-void BoundingVolume_MirrorY(GolBoundingVolume* self);
 void BoundingVolume_SetHeapId(s32 heapId);
 #ifdef __cplusplus
 }

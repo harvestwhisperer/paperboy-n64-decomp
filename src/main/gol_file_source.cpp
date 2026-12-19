@@ -26,7 +26,7 @@ GolDirEntry::FileEntry* GolFileSource::getCurFile() {
 
 GolFileSource::GolFileSource() {
     this->io = NULL;
-    this->unk4 = 0;
+    this->fileOpen = 0;
     this->curFile = NULL;
 }
 
@@ -37,7 +37,7 @@ GolFileSource::~GolFileSource() {
 void GolFileSource::open(GolStream* io) {
     s32 bytesRead;
     this->io = io;
-    this->unk4 = 0;
+    this->fileOpen = 0;
     if (io->readAt(0, sJamLineBuffer, 4, &bytesRead) != 0) {
         __assert("", 0, 0, 0);
     }
@@ -49,7 +49,7 @@ void GolFileSource::open(GolStream* io) {
 void GolFileSource::reset() {
     this->root.reset();
     this->io = NULL;
-    this->unk4 = 0;
+    this->fileOpen = 0;
 }
 
 s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
@@ -82,7 +82,7 @@ s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
     }
     *outOffset = res->offset;
     *outSize = res->size;
-    this->unk4 = 1;
+    this->fileOpen = 1;
     return 0;
 }
 
@@ -119,7 +119,7 @@ s32 GolFileSource::findFile(const char* path) {
 }
 
 s32 GolFileSource::close() {
-    this->unk4 = 0;
+    this->fileOpen = 0;
     return 0;
 }
 

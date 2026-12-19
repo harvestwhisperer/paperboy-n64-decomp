@@ -8,6 +8,7 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/objects.h"
 #include "ids/sounds.h"
 
 // An unused "NULL" of a header's inline function.
@@ -35,16 +36,16 @@ void UiCommandItem::releaseDown() {
 void UiCommandItem::releaseUp() {
 }
 
-void UiCommandItem::vfunc71() {
+void UiCommandItem::pressCLeft() {
 }
 
-void UiCommandItem::vfunc72() {
+void UiCommandItem::pressCUp() {
 }
 
-void UiCommandItem::vfunc73() {
+void UiCommandItem::pressCDown() {
 }
 
-void UiCommandItem::vfunc74() {
+void UiCommandItem::pressCRight() {
 }
 
 void UiCommandItem::reset() {
@@ -111,7 +112,7 @@ void UiCommandItem::select() {
         obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xB7));
         u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
         blendTo(obj->obj->animEntity, anim);
-        if (desc->objectClass == 2) {
+        if (desc->objectClass == OBJCLASS_UI_COMMAND) {
             UiCommandRegistry* events = gUiCommandRegistry;
             events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
         }
@@ -151,7 +152,7 @@ static inline void setTextScale(TextRenderer* text, f32 scale) {
 }
 
 static inline void setTextColour(TextRenderer* text, s32 colour) {
-    text->unk14 = colour;
+    text->color = colour;
 }
 
 // Draws the item's caption (after "Name: " for the item "NGN"), in colour 5 while focused.

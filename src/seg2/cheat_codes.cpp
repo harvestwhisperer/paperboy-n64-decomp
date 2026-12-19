@@ -8,7 +8,7 @@
 #include "types/ui_element.h"
 
 // The cheats: the name to enter and the function that turns it on or off.
-CheatCodes_Cheat gCheatTable[UNK_800E84B4_CHEATS] = {
+CheatCodes_Cheat gCheatTable[CHEAT_COUNT] = {
     { "MAXSUBS", CheatCodes::cheatMaxSubs },
     { "NOFPS", CheatCodes::cheatNoFps },
     { "UNTIMED", CheatCodes::cheatUntimed },
@@ -61,12 +61,12 @@ static inline void exclude(CheatCodes* cheats, const char* name, s32* flag, s32 
 
 // GameSubContext's level name (a call: inlined, the copy's source is not a constant).
 static inline void setName(GameSubContext* sub, const char* name) {
-    strcpy(sub->unk110, name);
+    strcpy(sub->levelSignName, name);
 }
 
 // NOFPS.
 void CheatCodes::cheatNoFps(s32 on) {
-    gGameSubContext->unk138 = !on;
+    gGameSubContext->showFps = !on;
 }
 
 // JUMBLE: off SCREAM, THUNK.
@@ -206,12 +206,12 @@ void CheatCodes::cheatInvinc(s32 on) {
     gCheatCodes->invinc = on;
 }
 
-// MAXSUBS: GameSubContext::unk5EC 30, or -1 when off.
+// MAXSUBS: GameSubContext::maxSubs 30, or -1 when off.
 void CheatCodes::cheatMaxSubs(s32 on) {
     if (on) {
-        gGameSubContext->unk5EC = 30;
+        gGameSubContext->maxSubs = 30;
     } else {
-        gGameSubContext->unk5EC = -1;
+        gGameSubContext->maxSubs = -1;
     }
 }
 
@@ -222,11 +222,11 @@ void CheatCodes::cheatNoBundle(s32 on) {
 
 // UNTIMED.
 void CheatCodes::cheatUntimed(s32 on) {
-    gGameSubContext->unkC8 = !on;
+    gGameSubContext->timed = !on;
 }
 
 void CheatCodes::func_800E8A04(s32 on) {
-    gGameSubContext->unk120 = on;
+    gGameSubContext->allLevelsOpen = on;
 }
 
 void CheatCodes::func_800E89F4(s32 value) {
@@ -237,37 +237,37 @@ void CheatCodes::func_800E89E4(s32 value) {
     gGameSubContext->unkD0 = value;
 }
 
-void CheatCodes::func_800E89D4(s32 on) {
-    gCheatCodes->unk22C = on;
+void CheatCodes::setUnlockFirst12(s32 on) {
+    gCheatCodes->unlockFirst12 = on;
 }
 
-void CheatCodes::func_800E89C4(s32 on) {
-    gCheatCodes->unk230 = on;
+void CheatCodes::setUnlockFirst19(s32 on) {
+    gCheatCodes->unlockFirst19 = on;
 }
 
-void CheatCodes::func_800E89B4(s32 on) {
-    gCheatCodes->unk234 = on;
+void CheatCodes::setUnlockAll(s32 on) {
+    gCheatCodes->unlockAll = on;
 }
 
 void CheatCodes::func_800E89A4(s32 value) {
     gGameSubContext->unk160 = value;
 }
 
-// OBVIOUS: GameSubContext::unk120, the level "TT1" and its UI item "LV1".
+// OBVIOUS: GameSubContext::allLevelsOpen, the level "TT1" and its UI item "LV1".
 void CheatCodes::cheatObvious(s32 on) {
     GameSubContext* sub = gGameSubContext;
-    sub->unk120 = on;
+    sub->allLevelsOpen = on;
     sub->resetUnlockedLevels();
     sub->updateUnlockedLevels();
     ::setName(sub, "TT1");
     UiManager* ui = gUiManager;
-    ui->unk5C = (UiElement*)gObjectNameTable->find("LV1");
+    ui->keptFocus = (UiElement*)gObjectNameTable->find("LV1");
 }
 
-// HEADLINE: a run of general headlines (GameSubContext::unk18) and the HEADLINE entry's flag.
+// HEADLINE: a run of general headlines (GameSubContext::headlineRun) and the HEADLINE entry's flag.
 void CheatCodes::cheatHeadline(s32 on) {
     CheatEntry* e;
-    gGameSubContext->unk18 = on;
+    gGameSubContext->headlineRun = on;
     e = gCheatCodes->findEntry("HEADLINE");
     if (e != NULL) {
         e->enabled = on;
@@ -276,7 +276,7 @@ void CheatCodes::cheatHeadline(s32 on) {
 
 s32 CheatCodes::isCheatName(const char* name) {
     u32 i;
-    for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
+    for (i = 0; i < CHEAT_COUNT; i++) {
         if (strcmp(gCheatTable[i].name, name) == 0) {
             return TRUE;
         }
@@ -286,7 +286,7 @@ s32 CheatCodes::isCheatName(const char* name) {
 
 s32 CheatCodes::isCheat(const char* name) {
     u32 i;
-    for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
+    for (i = 0; i < CHEAT_COUNT; i++) {
         if (strcmp(gCheatTable[i].name, name) == 0) {
             return TRUE;
         }
@@ -317,7 +317,7 @@ s32 CheatCodes::enterCheat(const char* name, const char* text) {
         return 0;
     }
     u32 n = count;
-    if (n >= UNK_800E84B4_CHEATS) {
+    if (n >= CHEAT_COUNT) {
         return 0;
     }
     (n + entries)->index = findIndex(name);
@@ -433,7 +433,7 @@ CheatCodes_Cheat* CheatCodes::getCheatByName(const char* name) {
 
 CheatCodes_Cheat* CheatCodes::findCheatByName(const char* name) {
     u32 i;
-    for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
+    for (i = 0; i < CHEAT_COUNT; i++) {
         if (strcmp(gCheatTable[i].name, name) == 0) {
             return &gCheatTable[i];
         }
@@ -444,7 +444,7 @@ CheatCodes_Cheat* CheatCodes::findCheatByName(const char* name) {
 // The table's record of the named cheat (NULL: none).
 CheatCodes_Cheat* CheatCodes::findCheat(const char* name) {
     u32 i;
-    for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
+    for (i = 0; i < CHEAT_COUNT; i++) {
         if (strcmp(gCheatTable[i].name, name) == 0) {
             return &gCheatTable[i];
         }
@@ -475,7 +475,7 @@ CheatEntry* CheatCodes::getEntry(s32 index) {
 // The table index of the named cheat (-1: none).
 s32 CheatCodes::findIndex(const char* name) {
     u32 i;
-    for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
+    for (i = 0; i < CHEAT_COUNT; i++) {
         if (strcmp(gCheatTable[i].name, name) == 0) {
             return i;
         }
@@ -485,9 +485,9 @@ s32 CheatCodes::findIndex(const char* name) {
 
 CheatCodes::CheatCodes() : count(0) {
     gCheatCodes = this;
-    unk22C = 0;
-    unk230 = 0;
-    unk234 = 0;
+    unlockFirst12 = 0;
+    unlockFirst19 = 0;
+    unlockAll = 0;
     noBundle = 0;
     unk23C = 0;
     pwrBst = 0;
@@ -539,7 +539,7 @@ s32 CheatCodes::isEntered(const char* name) {
 void CheatCodes::resetCheats() {
     s32 i;
 
-    for (i = 0; i < UNK_800E84B4_CHEATS; i++) {
+    for (i = 0; i < CHEAT_COUNT; i++) {
         if (entries[i].getIndex() != -1) {
             void (*apply)(s32) = gCheatTable[entries[i].getIndex()].apply;
             if (apply != NULL) {

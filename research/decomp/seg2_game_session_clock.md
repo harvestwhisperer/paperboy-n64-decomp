@@ -2,7 +2,7 @@
 
 ## Summary
 - Purpose: `GameSession::stopRoundClock__11GameSession`: when GameSubContext::unkD4 is set and the current
-  level's unk54 too, calls func_800CF644 (round_clock) with the session. Called from player
+  level's unk54 too, calls startEnding__10RoundClock (round_clock) with the session. Called from player
   (`custom__6PlayerUc`) on `gGameSession`.
 
 ## Functions (ROM order)

@@ -39,7 +39,7 @@ class ParticleEmitter {
     void setup(N64Platform* platform, GolRenderDevice* dev);
     void reset();
     void release();
-    ~ParticleEmitter();  // func_80134CAC
+    ~ParticleEmitter();
     ParticleEmitter();
 };
 SIZE_ASSERT(ParticleEmitter, 0x188);
@@ -50,7 +50,7 @@ struct EmitterSlot {
     /* 0x0 */ ParticleEmitter* emitter;
     /* 0x4 */ u8 flags;  // 1: in use
 
-    ~EmitterSlot();  // func_80134D30
+    ~EmitterSlot();
     EmitterSlot();
 };
 SIZE_ASSERT(EmitterSlot, 0x8);

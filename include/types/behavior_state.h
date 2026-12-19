@@ -3,13 +3,13 @@
 
 #include "common.h"
 
-// behavior_state: a 12-byte element of the `.OBB` holders' unk8 array: two words the `.OBB` loader
+// behavior_state: a 12-byte element of an ObjectBehavior's states: two words the `.OBB` loader
 // sets (set), the second 0x27 (none) when built.
 class BehaviorState {
   public:
-    /* 0x0 */ s32 unk0;
+    /* 0x0 */ s32 motionState;
     /* 0x4 */ s32 unk4;
-    /* 0x8 */ s32 unk8;
+    /* 0x8 */ s32 animState;
 
     BehaviorState();
     ~BehaviorState();

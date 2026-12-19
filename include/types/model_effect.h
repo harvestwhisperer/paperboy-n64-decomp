@@ -21,7 +21,7 @@ class ModelEffect : public Effect {
     void disable();
     void activate();
     void deactivate();
-    void takeResource(Unk_800CAA20* handle);
+    void takeResource(TrackObj* handle);
     void releaseResource();
 };
 SIZE_ASSERT(ModelEffect, 0x24);

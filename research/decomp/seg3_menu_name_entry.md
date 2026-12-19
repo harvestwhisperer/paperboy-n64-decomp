@@ -34,7 +34,7 @@
 | `select__13MenuNameEntry` | slot 62: pressed; edits the field | vtable | matching | |
 | `finishEntry__13MenuNameEntry` | ends the entry ("SCEC", "NGN", others) | slot 62 | matching | |
 | `decLength__13MenuNameEntry` | one letter less | `deleteLetter__13MenuNameEntry` | matching | |
-| `func_80136D84` | sets `name2` | | matching | |
+| `setName2__13MenuNameEntryPCc` | sets `name2` | | matching | |
 | `setName__13MenuNameEntryPCc` | sets `name` | ui_manager `enterScreen__9UiManagerP9UiElement` | matching | |
 | `deleteLetter__13MenuNameEntry` | deletes the last letter | slot 62 | matching | |
 | `appendText__13MenuNameEntryPCc` | appends text (fewer than 10 letters) | slot 62 | matching | |
@@ -46,4 +46,4 @@
 | `pressDown__13MenuNameEntry` | slot 69: sets `unk19C` when the hub's `getChild__9UiManagerP9UiElement` finds a link | vtable | matching | |
 | `release__13MenuNameEntry`, `advance__13MenuNameEntryl`, `reset__13MenuNameEntry` | slots 24, 26, 57 | vtable | matching | |
 | `func_80137080`..`incLength__13MenuNameEntry` | `unk19C` 0/1, `len`, `name`, `len++` | (none) | matching | |
-| `func_801370B8`..`releaseRight__13MenuNameEntry` | slots 74..64: empty | vtable | matching | |
+| `pressCRight__13MenuNameEntry`..`releaseRight__13MenuNameEntry` | slots 74..64: empty | vtable | matching | |

@@ -3,8 +3,8 @@
 # table _vt.11ObjectTable (object_table, 6 ptrs): _._11ObjectTable draw__11ObjectTable startObjects__11ObjectTable  + elsewhere boot:1 long_name_table:2
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | growItems__11ObjectTable | 800EB4E0 | 0x9C | - | - | ui_manager:1 game_object_manager:1 | - | _op_vdel _op_vnew | 0 | - | - | -
-no | func_800EB57C | 800EB57C | 0x74 | - | - | player:1 | - | - | 0 | - | - | -
-open ro:- da:- | func_800EB5F0 | 800EB5F0 | 0x74 | - | - | player:1 | - | - | 0 | - | - | -
+no | prevAnimAll__11ObjectTable | 800EB57C | 0x74 | - | - | player:1 | - | - | 0 | - | - | -
+open ro:- da:- | nextAnimAll__11ObjectTable | 800EB5F0 | 0x74 | - | - | player:1 | - | - | 0 | - | - | -
 no | _._11ObjectTable | 800EB664 | 0x24 | - | - | tbl:_vt.11ObjectTable ui_manager:1 game_object_manager:1 | - | long_name_table | 1 | - | - | -
 no | __11ObjectTable | 800EB688 | 0x44 | - | - | ui_manager:1 game_object_manager:1 | - | long_name_table | 1 | - | - | -
 no | getItem__11ObjectTableUl | 800EB6CC | 0x18 | - | - | ui_title_screen:2 route_map:1 | - | - | 0 | - | - | -

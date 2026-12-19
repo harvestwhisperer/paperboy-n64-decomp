@@ -97,7 +97,7 @@ Built `-O3` (pass 14): all 92 match.
   the animation steps, `bounce`, then `findScriptEffect` to `setVarAt`.
 - `nextAnim`, `prevAnim`, `applyHouseMaterials` and `farthestPathPoint` are in place because they read fields through inline getters
   (the world object, the entity's flags and table, the house's flags): written directly they count too few instructions.
-- GameObject's header accessors (`isRemoved__10GameObject`, `isFrozen__10GameObject`, `isInstanced__10GameObject`, `canPlaySounds__10GameObject`, `copyPosition__10GameObjectP5Vec3f`, `getPaths__10GameObject`..) and the
+- GameObject's header accessors (`isRemoved__10GameObject`, `isFrozen__10GameObject`, `isInstanced__10GameObject`, `isRunning__10GameObject`, `copyPosition__10GameObjectP5Vec3f`, `getPaths__10GameObject`..) and the
   vector helpers (`vec3_distSq`, `vec3_scale`..) were inlined everywhere here.
 - `interpret`: `x` and `v` are shared by the comparing and arithmetic commands, every other command has its own block of
   variables; `nextByte`/`readByte` read the code through its address.

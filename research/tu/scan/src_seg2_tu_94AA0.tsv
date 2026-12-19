@@ -11,12 +11,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CD278	endRoundSummary__10LevelTable	288	0	0	align	align	0	0		no
 800CD398	LevelTable_InitFarClips	140	0	0	align	align	1	1		no
 800CD424	isTargetReached__10LevelTableUc	136	0	0	ok	shared gLevelFarClip	0	0		no
-800CD4AC	isScoredLevel__10LevelTable	192	0	0	ok	shared gLevelFarClip	0	0		no
+800CD4AC	showsTargetArrow__10LevelTable	192	0	0	ok	shared gLevelFarClip	0	0		no
 800CD56C	getHudType__10LevelTableUc	32	0	0	ok	shared gLevelFarClip	0	1		no
 800CD58C	storeGoalMet__10LevelTable	76	0	0	ok	shared gLevelFarClip	0	0		no
-800CD5D8	countAcceptedIds__10LevelTable	128	0	0	ok	shared gLevelFarClip	0	0		no
-800CD658	findId__10LevelTablel	56	0	0	ok	shared gLevelFarClip	0	0		no
-800CD690	addId__10LevelTablel	32	1	1	ok	shared gLevelFarClip	0	0		ro-no
+800CD5D8	countFoundCoins__10LevelTable	128	0	0	ok	shared gLevelFarClip	0	0		no
+800CD658	findCoinObject__10LevelTableP10GameObject	56	0	0	ok	shared gLevelFarClip	0	0		no
+800CD690	addCoinObject__10LevelTableP10GameObject	32	1	1	ok	shared gLevelFarClip	0	0		ro-no
 800CD6B0	sumBestScores__10LevelTable	56	1	1	ok	shared gLevelFarClip	0	0		ro-no
 800CD6E8	getTotalBestScore__10LevelTable	56	0	0	ok	shared gLevelFarClip	0	0		no
 800CD720	LevelTable_CompareScores	44	1	1	ok	shared gLevelFarClip	0	0		ro-no
@@ -34,26 +34,26 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CDB20	_._10LevelTable	44	1	1	shared _vt.10LevelTable	-	1	0		ro-no
 800CDB4C	__10LevelTable	124	0	0	shared _vt.10LevelTable	-	1	0		no
 800CDBC8	getCount__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDBD4	func_800CDBD4	28	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDBF0	func_800CDBF0	28	1	1	shared _vt.10LevelTable	-	0	0		ro-no
-800CDC0C	func_800CDC0C	28	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDC28	func_800CDC28	28	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDBD4	addDeliveryScore__10LevelTablel	28	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDBF0	addStuntScore__10LevelTablel	28	1	1	shared _vt.10LevelTable	-	0	0		ro-no
+800CDC0C	addBossScore__10LevelTablel	28	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDC28	addObstacleScore__10LevelTablel	28	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDC44	func_800CDC44	28	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDC60	func_800CDC60	28	1	1	shared _vt.10LevelTable	-	0	0		ro-no
-800CDC7C	func_800CDC7C	28	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDC98	func_800CDC98	28	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDC7C	addHuntScore__10LevelTablel	28	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDC98	addObjectScore__10LevelTablel	28	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDCB4	getTotalScore__10LevelTable	44	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDCE0	func_800CDCE0	12	1	1	shared _vt.10LevelTable	-	0	0		ro-no
-800CDCEC	func_800CDCEC	12	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDCF8	func_800CDCF8	12	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDD04	func_800CDD04	12	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDCE0	getDeliveryScore__10LevelTable	12	1	1	shared _vt.10LevelTable	-	0	0		ro-no
+800CDCEC	getStuntScore__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDCF8	getBossScore__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDD04	getObstacleScore__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDD10	func_800CDD10	12	1	1	shared _vt.10LevelTable	-	0	0		ro-no
 800CDD1C	func_800CDD1C	12	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDD28	func_800CDD28	12	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDD34	func_800CDD34	12	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDD28	getHuntScore__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDD34	getObjectScore__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDD40	getScore__10LevelTable	12	1	1	shared _vt.10LevelTable	-	0	0		ro-no
 800CDD4C	getGrade__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
-800CDD58	func_800CDD58	12	0	0	shared _vt.10LevelTable	-	0	0		no
+800CDD58	getBonusTotal__10LevelTable	12	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDD64	getLevel__10LevelTablel	24	0	0	shared _vt.10LevelTable	-	0	0		no
 800CDD7C	getWorld__10LevelTable	12	0	0	shared _vt.10LevelTable	-	1	0		no
 800CDD88	getObjectManager__10LevelTable	12	0	0	-	-	0	0		no
@@ -64,6 +64,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CDE10	setStartSubscribers__9LevelInfol	8	1	1	-	-	0	0		open
 800CDE18	getStartSubscribers__9LevelInfo	12	0	0	-	-	0	0		no
 800CDE24	getUnlockScore__9LevelInfo	12	0	0	-	-	0	0		no
-800CDE30	func_800CDE30	92	1	1	-	-	0	0		open
+800CDE30	setTitle__9LevelInfoPCc	92	1	1	-	-	0	0		open
 800CDE8C	_._9LevelInfo	100	0	0	-	-	0	0		no
 800CDEF0	__9LevelInfo		1	1	-	-	0	0		open

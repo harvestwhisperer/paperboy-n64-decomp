@@ -17,7 +17,7 @@ static inline const char* readString(GolFileParser* file) {
 }
 
 // Reads a counted block of (id, name, name) triples (Headlines) and gives gHeadlineDb's table
-// the two names of the entry whose id is gGameSubContext->unk158.
+// the two names of the entry whose id is gGameSubContext->headlinePage.
 void Headline_LoadPage(const char* path) {
     GolBinParser file;
     char second[0x100];
@@ -38,7 +38,7 @@ void Headline_LoadPage(const char* path) {
                 u8 id = file.readInt();
                 strcpy(first, readString(&file));
                 strcpy(second, readString(&file));
-                if (id == gGameSubContext->unk158) {
+                if (id == gGameSubContext->headlinePage) {
                     headlineDb()->setTitle(first);
                     headlineDb()->setPageName(second);
                 }

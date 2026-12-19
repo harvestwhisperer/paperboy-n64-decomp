@@ -12,8 +12,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 801417CC	Movie_SetHeapId	12	0	0	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	1		no
 801417D8	getTopCamera__5Movie	40	0	0	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		no
 80141800	findModels__5Movie	96	1	1	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		ro-no
-80141860	removeLight__5MovieP12Unk_801476D4	140	1	1	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		ro-no
-801418EC	addLight__5MovieP12Unk_801476D4	132	0	0	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		no
+80141860	removeLight__5MovieP16DirectionalLight	140	1	1	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		ro-no
+801418EC	addLight__5MovieP16DirectionalLight	132	0	0	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		no
 80141970	removeAmbient__5MovieP11PackedColor	20	1	1	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		ro-no
 80141984	setAmbient__5MovieP11PackedColor	8	0	0	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		no
 8014198C	removeCamera__5MovieP13GolCameraBase	140	0	0	shared _vt.17MovieAmbientEvent	shared gMovieHeapId	0	0		no

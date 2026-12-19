@@ -3,10 +3,12 @@
 
 #include "common.h"
 
+class SfxBank;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-void SfxBank_ReadSrb(const char* name, void* sounds);
+void SfxBank_ReadSrb(const char* name, SfxBank* bank);
 #ifdef __cplusplus
 }
 #endif

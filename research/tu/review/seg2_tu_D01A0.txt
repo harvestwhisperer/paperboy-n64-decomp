@@ -1,9 +1,9 @@
-# src/seg2/tu_D01A0  us rom D01A0-D024C  vram 80107DC0-80107E6C  5 functions
+# src/seg2/vehicle_object  us rom D01A0-D024C  vram 80107DC0-80107E6C  5 functions
 # rodata: 1 labels 800BAA70-800BAC50
-# table _vt.12Unk_800BAA70 (tu_D01A0, 59 ptrs): _._12Unk_800BAA70 release__12Unk_800BAA70 advance__12Unk_800BAA70l reset__12Unk_800BAA70  + elsewhere game_object:19 scripted_object:17 gol_world_entity:19
+# table _vt.13VehicleObject (vehicle_object, 59 ptrs): _._13VehicleObject release__13VehicleObject advance__13VehicleObjectl reset__13VehicleObject  + elsewhere game_object:19 scripted_object:17 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | _._12Unk_800BAA70 | 80107DC0 | 0x24 | - | - | tbl:_vt.12Unk_800BAA70 | - | scripted_object | 1 | - | - | -
-no | __12Unk_800BAA70 | 80107DE4 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
-no | release__12Unk_800BAA70 | 80107E18 | 0x1C | - | - | tbl:_vt.12Unk_800BAA70 | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 pulsing_object tu_CA5E0
-no | advance__12Unk_800BAA70l | 80107E34 | 0x1C | - | - | tbl:_vt.12Unk_800BAA70 | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_C2E50 tu_CA5E0 tu_CA700 tu_CA7B0
-ro-no ro:shared _vt.12Unk_800BAA70 da:- | reset__12Unk_800BAA70 | 80107E50 | 0x1C | - | - | tbl:_vt.12Unk_800BAA70 | - | scripted_object | 0 | - | - | 6: billboard_object tu_C2E50 tu_CA700 tu_CA7B0 collectable tu_D03F0
+START | _._13VehicleObject | 80107DC0 | 0x24 | - | - | tbl:_vt.13VehicleObject | - | scripted_object | 1 | - | - | -
+no | __13VehicleObject | 80107DE4 | 0x34 | - | - | game_object_manager:1 | - | scripted_object | 1 | - | - | -
+no | release__13VehicleObject | 80107E18 | 0x1C | - | - | tbl:_vt.13VehicleObject | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object tu_C2E50 pulsing_object house_object
+no | advance__13VehicleObjectl | 80107E34 | 0x1C | - | - | tbl:_vt.13VehicleObject | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_C2E50 house_object bright_object tu_CA7B0
+ro-no ro:shared _vt.13VehicleObject da:- | reset__13VehicleObject | 80107E50 | 0x1C | - | - | tbl:_vt.13VehicleObject | - | scripted_object | 0 | - | - | 6: billboard_object tu_C2E50 bright_object tu_CA7B0 collectable character_object

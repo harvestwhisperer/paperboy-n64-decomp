@@ -47,7 +47,7 @@ void ParticleEmitter::reset() {
 }
 
 void ParticleEmitter::setup(N64Platform* platform, GolRenderDevice* dev) {
-    particles.init((Unk_80123340*)platform, (s32)dev, 12, 16);
+    particles.init(platform, dev, 12, 16);
 }
 
 void ParticleEmitter::getBasis(Mat3f* out) {
@@ -141,8 +141,8 @@ void ParticleEmitter::orient(Vec3f* forward, Vec3f* up) {
     basis.m[2][2] = u.z;
 }
 
-static inline s32 mafKeys(MaterialAnim* maf) {
-    return (s32)maf->keys;
+static inline MaterialKey* mafKeys(MaterialAnim* maf) {
+    return maf->keys;
 }
 
 static inline s32 mafKeyCount(MaterialAnim* maf) {
@@ -157,7 +157,7 @@ void ParticleEmitter::start(EmitterDesc* desc) {
     desc->getAccel(&accel);
     EmitterDesc* d = this->desc;
     if (d->getFrame() != NULL) {
-        particles.setShapeAndColors((s32)d->getFrame(), mafKeys(d->getMaf()), mafKeyCount(d->getMaf()), d->getWidth(),
+        particles.setShapeAndColors(d->getFrame(), mafKeys(d->getMaf()), mafKeyCount(d->getMaf()), d->getWidth(),
                                 d->getHeight(), d->getWidthGrowth(), d->getHeightGrowth(), d->getRadius(),
                                 &accel);
     } else {

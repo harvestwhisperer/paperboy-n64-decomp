@@ -1,4 +1,5 @@
 #include "common.h"
+#include "types/bbb_record.h"
 #include "types/world_object.h"
 #include "types/track_obj.h"
 #include "types/gol_model_entity.h"
@@ -71,7 +72,7 @@ static inline s32 vec3_isZero(Vec3f* v) {
 }
 
 // Whether this object meets `other`: their bounding spheres, then their boxes (an object
-// without extents always meets), then vfunc9 of whichever has a BBB file. `normal` points
+// without extents always meets), then collideParts of whichever has a BBB file. `normal` points
 // from this object to the other.
 s32 WorldObject::collide(WorldObject* other, f32* depth, Vec3f* normal, Vec3f* point, s32 useZ) {
     OrientedBox box;
@@ -117,7 +118,7 @@ s32 WorldObject::collide(WorldObject* other, f32* depth, Vec3f* normal, Vec3f* p
 }
 
 static inline f32 modelScale(GolModelEntity* e) {
-    return e->anim[0]->scale;
+    return e->models[0]->scale;
 }
 
 // The entity's placement as an affine matrix, the axes times `scale`.
@@ -186,7 +187,7 @@ s32 WorldObject::collideParts(WorldObject* other, f32* depth, Vec3f* normal, Vec
     GolModelEntity* entity = obj->entity;
 
     entity->poseSkeleton(0);
-    getAffine(entity, root, entity->scale * entity->anim[0]->scale);
+    getAffine(entity, root, entity->scale * entity->models[0]->scale);
     GolSkeletonBase* skeleton = obj->skeleton;
     skeleton->poseAffine(&root[0][0]);
     f32 scale = entity->scale * modelScale(entity);
@@ -201,13 +202,13 @@ s32 WorldObject::collideParts(WorldObject* other, f32* depth, Vec3f* normal, Vec
         Vec3f pos;
 
         skeleton->getNodeMatrix(i, &part[0][0]);
-        Vec3f* bounds = (Vec3f*)((u8*)obj->bbb + i * 0x18); // min, max
-        extent.x = (bounds[1].x - bounds[0].x) * 0.5f;
-        extent.y = (bounds[1].y - bounds[0].y) * 0.5f;
-        extent.z = (bounds[1].z - bounds[0].z) * 0.5f;
-        center.x = (bounds[1].x + bounds[0].x) * 0.5f;
-        center.y = (bounds[1].y + bounds[0].y) * 0.5f;
-        center.z = (bounds[1].z + bounds[0].z) * 0.5f;
+        BbbRecord* bounds = &obj->bbb[i];
+        extent.x = (bounds->max.x - bounds->min.x) * 0.5f;
+        extent.y = (bounds->max.y - bounds->min.y) * 0.5f;
+        extent.z = (bounds->max.z - bounds->min.z) * 0.5f;
+        center.x = (bounds->max.x + bounds->min.x) * 0.5f;
+        center.y = (bounds->max.y + bounds->min.y) * 0.5f;
+        center.z = (bounds->max.z + bounds->min.z) * 0.5f;
         f32 s = obj->entity->scale * modelScale(obj->entity);
         extent.x *= s;
         extent.y *= s;
@@ -456,12 +457,12 @@ void WorldObject::setMaterialTable(void* materials) {
     s32 i;
 
     if (shown != NULL) {
-        shown->overrideAnim[0] = (GolModelBase*)materials;
+        shown->overrideModels[0] = (GolModelBase*)materials;
     }
     for (i = 0; i < 2; i++) {
         TrackObj* o = objs[i];
         if (o != NULL && o->entity != NULL && o->entity != shown) {
-            o->entity->overrideAnim[0] = (GolModelBase*)materials;
+            o->entity->overrideModels[0] = (GolModelBase*)materials;
         }
     }
 }

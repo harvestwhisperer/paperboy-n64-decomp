@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: an `MotionState` (kind 0x3A) made for the player (`gPlayer`): it keeps
   pointers to six of the player's ground probes (player + 0x260 + 0x6C * i), a timer (0x294
-  frames, restarted by `respawn__13DrivingMotion` unless the player is busy, `isFast__6Player`), start and
+  frames, restarted by `respawn__13DrivingMotion` unless the player is busy, `isMonster__6Player`), start and
   two more positions. Its update (`update__13DrivingMotionl`, 0x3270 bytes) does the driving. `Driving_SnapToGround` puts a point on the ground within 10
   units (the effect system's ray, `rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1`); `Driving_PickGround` probes two grounds (the
   player's alternative ground `0x234`) and picks one; collision_grid calls `Driving_SnapToGround`.

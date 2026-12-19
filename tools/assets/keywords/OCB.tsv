@@ -1,5 +1,5 @@
 # OCB keywords (object descriptions): Ocb_Read (src/seg2/ocb_reader.cpp). Class values: the
-# factories of GameObjectManager::makeObject and UiManager::buildElements (ObjectDesc::unk64).
+# factories of GameObjectManager::makeObject and UiManager::buildElements (ObjectDesc::objectClass).
 value	name	context	status	evidence
 0x35	Descriptions		tentative	Ocb_Read: the list, [n] descriptions into gObjectDescDb
 0x4b	Name		tentative	Ocb_Read: ObjectDesc::setName (unset model names take it)
@@ -9,14 +9,14 @@ value	name	context	status	evidence
 0x69	Model1b		tentative	Ocb_Read: names[1][1]
 0x63	Model2		tentative	Ocb_Read: names[2][0], variant 2
 0x64	Model2b		tentative	Ocb_Read: names[2][1]
-0x3e	Kind		tentative	Ocb_Read: ObjectDesc::kind from the keyword that follows (kind 9: GameObjectManager::unk4E0, pulsing_object)
-0x6c	Spawn		tentative	Ocb_Read: setSpawnName (unk9E): makeObject pre-makes objects of this description
-0x6b	SpawnCount		tentative	Ocb_Read: unk94, how many of Spawn makeObject keeps made
-0x5b	Script		tentative	Ocb_Read: unk8, the OBB script name (makeObject, buildElements)
-0x5c	SoundBank		tentative	Ocb_Read: setSoundBank (unk10), opened by GameObject::openSounds
-0x2b	Class		tentative	Ocb_Read: ObjectDesc::unk64 from the keyword that follows (the object or UI element class)
+0x3e	Kind		tentative	Ocb_Read: ObjectDesc::kind from the keyword that follows (kind 9: GameObjectManager::backdrop, pulsing_object)
+0x6c	Spawn		tentative	Ocb_Read: setSpawnName (spawnName): makeObject pre-makes objects of this description
+0x6b	SpawnCount		tentative	Ocb_Read: spawnCount, how many of Spawn makeObject keeps made
+0x5b	Script		tentative	Ocb_Read: script, the OBB script name (makeObject, buildElements)
+0x5c	SoundBank		tentative	Ocb_Read: setSoundBank (soundBank), opened by GameObject::openSounds
+0x2b	Class		tentative	Ocb_Read: ObjectDesc::objectClass from the keyword that follows (the object or UI element class)
 0x7b	AllResources		tentative	Ocb_Read: clears flags 0x4000 (StaticWorldObject::load then asks for parts 0xF, not 9): name a guess
-0x5f	PassThrough		tentative	Ocb_Read: Yes -> unk84 (makeObject: 0 -> clearPassThrough)
+0x5f	PassThrough		tentative	Ocb_Read: Yes -> passThrough (makeObject: 0 -> clearPassThrough)
 0x50	FullSize		tentative	Ocb_Read: No clears flags 0x8000, else sets it (track_obj: full size, no 0.8 scale)
 0x5a	Upright		tentative	Ocb_Read: No sets flags 2 (GameObject::staysUpright false)
 0x37	FollowsGround		tentative	Ocb_Read: Yes sets flags 1 (GameObject::followsGround)
@@ -25,7 +25,7 @@ value	name	context	status	evidence
 0x3b	House		tentative	Ocb_Read: Yes sets flags 0x1000 (ScriptedObject::applyHouseMaterials)
 0x3c	NoGroundTilt		tentative	Ocb_Read: Yes sets flags 0x2000 (forward_motion skips the ground-normal tilt)
 0x44	Comment		tentative	Ocb_Read: a string the reader skips; the files' are descriptions ("Trailer Trash Girl")
-0x45	Brightness		tentative	Ocb_Read: unk9A -> GameObject::setBrightness (makeObject)
+0x45	Brightness		tentative	Ocb_Read: brightness -> GameObject::setBrightness (makeObject)
 0x76	Yes		tentative	Ocb_Read: the true value of the yes/no fields
 0x43	No		tentative	Ocb_Read: the false value (0x50, 0x5A, 0x61)
 0x2d	Class1	class	tentative	Ocb_Read: class 1 (no factory case)
@@ -53,18 +53,18 @@ value	name	context	status	evidence
 0x57	TitleFlight		tentative	class 29: UiManager::makeTitleFlight
 0x3f	ScrollLines		tentative	class 30: UiManager::makeScrollLines
 0x56	PakMenu		tentative	class 32: UiManager::makePakMenu
-0x29	Kind1		tentative	Ocb_Read: Kind value, ObjectDesc::kind 1
-0x36	Kind2		tentative	Ocb_Read: Kind value, ObjectDesc::kind 2
-0x4c	Kind3		tentative	Ocb_Read: Kind value, ObjectDesc::kind 3
-0x5d	Kind4		tentative	Ocb_Read: Kind value, ObjectDesc::kind 4
-0x73	Kind5		tentative	Ocb_Read: Kind value, ObjectDesc::kind 5
-0x7d	Kind8		tentative	Ocb_Read: Kind value, ObjectDesc::kind 8 (kind 9 is 0x42 Pulsing)
-0x4a	Class6		tentative	class 6: GameObjectManager::makeClass6Object
-0x65	Class13		tentative	class 13: GameObjectManager::makeClass13Object
-0x6e	Class15		tentative	class 15: GameObjectManager::makeClass15Object
+0x29	Animal		tentative	Ocb_Read: kind 1: the A names (SAdog, WAbear)
+0x36	Person		tentative	Ocb_Read: kind 2: the C names (SCmom, HCzmbi)
+0x4c	UiKind		tentative	Ocb_Read: kind 3: UI elements, icons, pickups (E*, I*, GI*)
+0x5d	Prop		tentative	Ocb_Read: kind 4: the O names (GOmail, TOtire)
+0x73	Structure		tentative	Ocb_Read: kind 5: the S names (SShous, HStomb)
+0x7d	Vehicle		tentative	Ocb_Read: kind 8: the V names (SVcar, AVufo)
+0x4a	HouseObject		tentative	class 6: GameObjectManager::makeHouseObject; the files' houses
+0x65	VehicleObject		tentative	class 13: GameObjectManager::makeVehicleObject; the files' vehicles and rolling movers
+0x6e	CharacterObject		tentative	class 15: GameObjectManager::makeCharacterObject; the files' people and animals
 0x70	Class16		tentative	class 16 (no factory case)
 0x83	Class26		tentative	class 26 (no factory case)
-0x2a	Class31		tentative	class 31: UiManager::buildElements -> func_800DF504
+0x2a	BackgroundItem		tentative	class 31: UiManager::makeBackgroundItem
 0x78	Unk78		tentative	Ocb_Read: ObjectDesc::unk60 from the keyword that follows (0x27..0x80 -> 1..10; else a parse error)
 0x27	Unk78_1		tentative	Ocb_Read: 0x78 value, unk60 1
 0x31	Unk78_2		tentative	Ocb_Read: 0x78 value, unk60 2
@@ -78,14 +78,14 @@ value	name	context	status	evidence
 0x80	Unk78_10		tentative	Ocb_Read: 0x78 value, unk60 10
 0x52	Unk52		tentative	Ocb_Read: ObjectDesc::unk7C (int, stored as a byte)
 0x53	Unk53		tentative	Ocb_Read: ObjectDesc::unk7D (int, stored as a byte)
-0x55	Unk55		tentative	Ocb_Read: ObjectDesc::unk70 (int; driving_motion tests a rail's for 0x32)
-0x6d	Unk6D		tentative	Ocb_Read: ObjectDesc::unk78 (int)
-0x2f	Unk2F		tentative	Ocb_Read: ObjectDesc::unk74 (int)
-0x28	Unk28		tentative	Ocb_Read: Yes sets unk88 (makeObject then sets GAMEOBJ_SOUND_8 on the object)
-0x4d	Unk4D		tentative	Ocb_Read: Yes clears unk80 (ScriptedObject: script variables from unk80 when set)
-0x61	Unk61		tentative	Ocb_Read: Yes/No -> unk8C (strict_path_motion copies it)
-0x7a	Unk7A		tentative	Ocb_Read: sets unk20 = 1, no operand (TrackObj passes it to acquireModel/releaseModel)
-0x3a	Unk3A		tentative	Ocb_Read: Yes sets flags 0x800 (TrackObj tests it)
+0x55	Mass		tentative	Ocb_Read: ObjectDesc::mass (GameObject::getMass)
+0x6d	SlamSpeed		tentative	Ocb_Read: ObjectDesc::slamSpeed (handleContact: a hit faster than this slams)
+0x2f	BumpSpeed		tentative	Ocb_Read: ObjectDesc::bumpSpeed (handleContact: a hit slower than this is ignored)
+0x28	AlwaysActive		tentative	Ocb_Read: Yes sets ObjectDesc::alwaysActive (makeObject: GAMEOBJ_ALWAYS_ACTIVE)
+0x4d	Fixed		tentative	Ocb_Read: Yes clears ObjectDesc::movable (the object is never pushed)
+0x61	FacePath		tentative	Ocb_Read: Yes/No -> ObjectDesc::facePath (strict_path_motion)
+0x7a	OwnModel		tentative	Ocb_Read: sets ObjectDesc::ownModel, no operand (acquireModel: not from the cache)
+0x3a	Unk3A		tentative	Ocb_Read: Yes sets flags 0x800 (nothing tests it)
 0x38	Unk38		tentative	Ocb_Read: one token follows, skipped
 0x4e	Unk4E		tentative	Ocb_Read: one token follows, skipped
 0x3d	Unk3D		tentative	Ocb_Read: a string follows, skipped

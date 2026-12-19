@@ -36,8 +36,8 @@ static inline TrackObjManager* trackObjs() {
 MemCardState::MemCardState() {
     ui = NULL;
     ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
+    commands = NULL;
+    text = NULL;
     names = NULL;
     prepareSeg3();
 }
@@ -58,23 +58,23 @@ void MemCardState::enter() {
     ui->setup();
     getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
-    unk18 = new UiCommandRegistry;
-    unk18->clearFlag();
+    commands = new UiCommandRegistry;
+    commands->clearCommandCount();
     ldb = new UiLevelDb;
-    if (gGameContextPtr->unk10) {
+    if (gGameContextPtr->binaryFiles) {
         ldb->load("UI", "MEMCARD.LDB");
     } else {
         ldb->load("UI", "MEMCARD.LDF");
     }
     char dbName[8];
     Name8_Copy(dbName, "MEMCARD");
-    Name8_ToBaseName(ldb->unk6C, dbName);
+    Name8_ToBaseName(ldb->dbName, dbName);
     ui->usePakCheckActions();
     ui->startObjects();
-    unk1C = new TextRenderer;
-    TextRenderer_Init(unk1C, 1, 1);
+    text = new TextRenderer;
+    text->init(1, 1);
     gRoundClock->setPaused(1);
-    N64ControllerSystem* controllers = gGameContextPtr->unk48->getControllerSystem();
+    N64ControllerSystem* controllers = gGameContextPtr->app->getControllerSystem();
 #if defined(VERSION_PAL)
     if (!gPakSaveMenu->isPal()) {
 #else
@@ -85,14 +85,14 @@ void MemCardState::enter() {
         gUiManager->showScreen("NC00");
     } else {
         PakSaveMenu* menu = gPakSaveMenu;
-        if (menu->wasPakSwapped()) {
+        if (menu->isPakDamaged()) {
             GameSubContext* s = gGameSubContext;
             s->setNextState(1);
-            s->unk100 = 1;
+            s->stateDone = 1;
         } else if (!menu->isPakReady()) {
             GameSubContext* s = gGameSubContext;
             s->setNextState(6);
-            s->unk100 = 1;
+            s->stateDone = 1;
         } else {
             gUiManager->showScreen("MCB0");
         }
@@ -107,11 +107,11 @@ void MemCardState::enter() {
 void MemCardState::exit() {
     ldb->clear();
     delete ldb;
-    delete unk18;
+    delete commands;
     ui->destroyElements();
     delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
+    text->release();
+    delete text;
     delete names;
     GameState::exit();
 }
@@ -119,19 +119,19 @@ void MemCardState::exit() {
 void MemCardState::draw() {
 }
 
-// Leaves for the front end (state 1), or state 6 / 5 when GameSubContext::unk5B4 / unk11C are
+// Leaves for the front end (state 1), or state 6 / 5 when GameSubContext::skipCinemas / useFrontEnd are
 // clear.
 void MemCardState_Leave(MemCardState*) {
     GameSubContext* sub = gGameSubContext;
     GameSubContext* s = sub;
     sub->setNextState(1);
-    if (sub->unk5B4 == 0) {
+    if (sub->skipCinemas == 0) {
         sub->setNextState(6);
     }
-    if (sub->unk11C == 0) {
+    if (sub->useFrontEnd == 0) {
         sub->setNextState(5);
     }
-    s->unk100 = 1;
+    s->stateDone = 1;
 }
 
 void MemCardState::update(s32 dt) {

@@ -6,7 +6,7 @@
 START | runFrame__11GameSession | 800BD7E0 | 0x49C | - | - | tbl:_vt.11GameSession pak_note_name:2 | - | sound_front_end music_player game_session game_sub_context track_obj_manager object_name_table round_clock camera_rig input_router ui_manager game_object_manager player | 4: TUDY | -; shared 11 | - | -
 no | update__11GameSession | 800BDC7C | 0xAEC | - | - | tbl:_vt.11GameSession | startLevel__11GameSession | libc ui_title_screen ui_round_results sound_front_end music_player game_session game_sub_context track_obj_manager demo_recording object_name_table level_table game_settings round_clock camera_rig input_router ui_manager pak_save_menu cheat_codes game_object_manager player collision_manager name_utils effect_master | 14: TOP || NMC0 || NMD0 || Map: Off || Map: On || Arrows: Off | gSelectedLevel; shared 16 | - | -
 no | startLevel__11GameSession | 800BE768 | 0x170 | - | update__11GameSession | - | - | libc music_player game_sub_context round_clock route_map name_utils | 0 | -; shared 7 | - | -
-no | func_800BE8D8 | 800BE8D8 | 0x14 | - | - | - | - | - | 0 | -; shared 1 | - | -
+no | Game_EndState | 800BE8D8 | 0x14 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | run__11GameSession | 800BE8EC | 0x28 | - | - | tbl:_vt.11GameSession | - | - | 0 | - | - | -
 no | func_800BE914 | 800BE914 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getPauseMenuState__11GameSession | 800BE91C | 0xC | - | - | - | - | - | 0 | - | - | 1: game_component

@@ -63,10 +63,10 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
         }
     }
     if (parts & 0x40) {
-        setBdb(mgr->acquireBdb(name));
+        setBspTree(mgr->acquireBspTree(name));
     }
     if (parts & 1) {
-        setModel(mgr->acquireModel(name, desc->unk20));
+        setModel(mgr->acquireModel(name, desc->ownModel));
     }
     if ((parts & 0x80) && model != NULL) {
         setMaterialTable(mgr->makeMaterialTable());
@@ -99,9 +99,9 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
         if (skeleton != NULL && anims != NULL) {
             setAnimEntity(mgr->makeAnimEntity());
             entity = (GolModelEntity*)animEntity;
-        } else if (unk30 != NULL) {
-            setCulledEntity(mgr->makeCulledEntity());
-            entity = unk24;
+        } else if (bspTree != NULL) {
+            setBspEntity(mgr->makeBspEntity());
+            entity = bspEntity;
         } else {
             setEntity(mgr->makeEntity(desc->flags & 0x8000));
         }
@@ -115,7 +115,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
             vec3_set(&up2, 0.0f, 0.0f, 1.0f);
             entity->setPosition(&pos);
             entity->setOrientation(&dir, &up2);
-            entity->overrideAnim[0] = (GolModelBase*)materialTable;
+            entity->overrideModels[0] = (GolModelBase*)materialTable;
         }
     }
     flags |= TRACKOBJ_RADIUS_STALE;
@@ -147,19 +147,19 @@ void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
         }
     }
     if (flags & 0x40) {
-        mgr->releaseBdb(name, unk30);
+        mgr->releaseBspTree(name, bspTree);
     }
     if (flags & 1) {
-        mgr->releaseModel(name, desc->unk20, model);
+        mgr->releaseModel(name, desc->ownModel, model);
     }
     if (flags & 0x100) {
         mgr->deleteBillboard(billboard);
     }
     if (flags & 0x800) {
-        mgr->deleteParticles(unk3C);
+        mgr->deleteParticles(particles);
     }
     if (flags & 0x1000) {
-        mgr->deleteTrail(unk3C);
+        mgr->deleteTrail(trail);
     }
     if ((flags & 0x80) && model != NULL) {
         mgr->deleteMaterialTable(materialTable);
@@ -173,8 +173,8 @@ void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
     if ((flags & 8) && model != NULL) {
         if (skeleton != NULL && anims != NULL) {
             mgr->deleteAnimEntity(animEntity);
-        } else if (unk30 != NULL) {
-            mgr->deleteCulledEntity(unk24);
+        } else if (bspTree != NULL) {
+            mgr->deleteBspEntity(bspEntity);
         } else {
             mgr->deleteEntity(entity);
         }
@@ -222,7 +222,7 @@ f32 TrackObj::getRadius() {
                 case TRACKOBJ_ANIMATED:
                     radius = entity->getRadius();
                     break;
-                case TRACKOBJ_UNK24: {
+                case TRACKOBJ_BSP: {
                     Vec3f center;
                     model->getBounds(&center, &radius);
                 }
@@ -252,15 +252,15 @@ TrackObj::TrackObj() {
     animEntity = NULL;
     skeleton = NULL;
     anims = NULL;
-    unk24 = NULL;
+    bspEntity = NULL;
     boundingVolume = NULL;
     bounded = NULL;
-    unk30 = NULL;
+    bspTree = NULL;
     billboard = NULL;
     world = NULL;
     bbb = NULL;
     radius = 0;
-    unk3C = NULL;
+    particles = NULL;
 }
 
 TrackObj::~TrackObj() {
@@ -308,29 +308,29 @@ void TrackObj::setAnims(GolAnimationTable* a) {
     anims = a;
 }
 
-void TrackObj::setCulledEntity(GolBspModelEntity* e) {
-    unk24 = e;
+void TrackObj::setBspEntity(GolBspModelEntity* e) {
+    bspEntity = e;
     world = e;
-    flags |= TRACKOBJ_UNK24;
+    flags |= TRACKOBJ_BSP;
 }
 
-void TrackObj::setBdb(BspTree* p) {
-    unk30 = p;
+void TrackObj::setBspTree(BspTree* p) {
+    bspTree = p;
 }
 
 void TrackObj::setBillboard(GolBillboard* b) {
     billboard = b;
-    flags |= 0x80000;
+    flags |= TRACKOBJ_BILLBOARD;
 }
 
-void TrackObj::setParticles(void* p) {
-    unk3C = p;
-    flags |= 0x800000;
+void TrackObj::setParticles(ParticleSystem* p) {
+    particles = p;
+    flags |= TRACKOBJ_PARTICLES;
 }
 
-void TrackObj::setTrail(void* p) {
-    unk3C = p;
-    flags |= 0x1000000;
+void TrackObj::setTrail(Trail* t) {
+    trail = t;
+    flags |= TRACKOBJ_TRAIL;
 }
 
 void TrackObj::setBoundingVolume(GolBoundingVolume* v) {
@@ -411,7 +411,7 @@ void TrackObj::getPos(Vec3f* out) {
         case TRACKOBJ_MODEL:
             entity->getCenter(out);
             break;
-        case TRACKOBJ_UNK24:
+        case TRACKOBJ_BSP:
         case 0x200000:
         case TRACKOBJ_BOUNDED:
             world->getCenter(out);
@@ -424,11 +424,11 @@ void TrackObj::getExtents(Vec3f* out) {
     switch (getKind()) {
         case TRACKOBJ_ANIMATED: {
             anims->parts[animEntity->animIndex].getPos((f32*)out);
-            vec3_scale(out, animEntity->scale * animEntity->anim[0]->getScale());
+            vec3_scale(out, animEntity->scale * animEntity->models[0]->getScale());
             break;
         }
         case TRACKOBJ_MODEL:
-        case TRACKOBJ_UNK24: {
+        case TRACKOBJ_BSP: {
             entity->getTarget(out);
             vec3_scale(out, model->getScale());
             break;

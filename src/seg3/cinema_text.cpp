@@ -22,8 +22,8 @@ void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRender
     while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
             case CEB_StringEntry:
-                unk50 = parser->readInt();
-                unk6C = parser->readInt();
+                stringTable = parser->readInt();
+                stringIndex = parser->readInt();
                 break;
             case CEB_String: {
                 char* str;
@@ -69,8 +69,8 @@ void CinemaText::initText() {
     text = NULL;
     font = NULL;
     name[0] = '\0';
-    unk50 = 0;
-    unk6C = 0;
+    stringTable = 0;
+    stringIndex = 0;
     initScreen();
 }
 
@@ -79,10 +79,10 @@ void CinemaText::bindText(CinemaScene* player, GolRenderDevice* dev) {
     char msg[0x40];
 
     if (text == NULL) {
-        if (player->stringTableCount <= (u32)unk50) {
+        if (player->stringTableCount <= (u32)stringTable) {
             __assert("", 0, 0, 0);
         }
-        player->getStringTable((u16)unk50)->copyTo(&string, unk6C);
+        player->getStringTable((u16)stringTable)->copyTo(&string, stringIndex);
     }
     font = dev->findFont(name);
     if (font == NULL) {
@@ -96,7 +96,7 @@ void CinemaText::bindText(CinemaScene* player, GolRenderDevice* dev) {
 static inline void clearString(GolString* s) {
     s->data = NULL;
     s->length = 0;
-    s->unk6 = 0;
+    s->start = 0;
     s->capacity = 0;
 }
 
@@ -108,8 +108,8 @@ void CinemaText::resetText() {
     text = NULL;
     font = NULL;
     name[0] = '\0';
-    unk50 = 0;
-    unk6C = 0;
+    stringTable = 0;
+    stringIndex = 0;
     initScreen();
     reset();
 }

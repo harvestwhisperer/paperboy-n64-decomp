@@ -23,10 +23,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8013ACF8	getItemCount__12UiScrollList	108	0	0	shared _vt.12UiScrollList	-	0	0		no
 8013AD64	reset__12UiScrollList	72	0	0	shared _vt.12UiScrollList	-	1	0		no
 8013ADAC	getSelected__12UiScrollList	12	0	0	shared _vt.12UiScrollList	-	0	0		no
-8013ADB8	func_8013ADB8	8	0	0	shared _vt.12UiScrollList	-	1	0		no
-8013ADC0	func_8013ADC0	8	1	1	shared _vt.12UiScrollList	-	1	0		ro-no
-8013ADC8	func_8013ADC8	8	0	0	shared _vt.12UiScrollList	-	1	0		no
-8013ADD0	func_8013ADD0	8	1	1	shared _vt.12UiScrollList	-	1	0		ro-no
+8013ADB8	pressCRight__12UiScrollList	8	0	0	shared _vt.12UiScrollList	-	1	0		no
+8013ADC0	pressCDown__12UiScrollList	8	1	1	shared _vt.12UiScrollList	-	1	0		ro-no
+8013ADC8	pressCUp__12UiScrollList	8	0	0	shared _vt.12UiScrollList	-	1	0		no
+8013ADD0	pressCLeft__12UiScrollList	8	1	1	shared _vt.12UiScrollList	-	1	0		ro-no
 8013ADD8	releaseUp__12UiScrollList	8	0	0	shared _vt.12UiScrollList	-	1	0		no
 8013ADE0	releaseDown__12UiScrollList	8	1	1	shared _vt.12UiScrollList	-	1	0		ro-no
 8013ADE8	releaseLeft__12UiScrollList	8	0	0	shared _vt.12UiScrollList	-	1	0		no

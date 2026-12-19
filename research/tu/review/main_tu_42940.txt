@@ -13,8 +13,8 @@ no | _._12InputManager | 800420A8 | 0x30 | - | - | tbl:_vt.12InputManager n64_co
 no | __12InputManager | 800420D8 | 0x34 | - | - | n64_controller_system:1 | init__12InputManager | - | 1 | - | - | -
 no | func_8004210C | 8004210C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | getEntry__12InputManagerl | 8004211C | 0x14 | - | - | - | - | - | 0 | - | - | -
-open ro:- da:- | getExtraDeviceB__12InputManager | 80042130 | 0xC | - | - | - | - | - | 0 | - | - | 3: mus_sound_source input_device gol_entity_group
-no | getExtraDeviceA__12InputManager | 8004213C | 0xC | - | - | - | - | - | 0 | - | - | 5: world tiled_surface mus_sound_source gol_file_parser gol_billboard
+open ro:- da:- | getMouse__12InputManager | 80042130 | 0xC | - | - | - | - | - | 0 | - | - | 3: mus_sound_source input_device gol_entity_group
+no | getKeyboard__12InputManager | 8004213C | 0xC | - | - | - | - | - | 0 | - | - | 5: world tiled_surface mus_sound_source gol_file_parser gol_billboard
 no | func_80042148 | 80042148 | 0x14 | - | - | - | - | - | 0 | - | - | -
 no | getCount__12InputManager | 8004215C | 0xC | - | - | - | - | - | 0 | - | - | 4: tiled_surface input_device gol_file_parser gol_entity_group
 no | func_80042168 | 80042168 | 0xC | - | - | - | - | - | 0 | - | - | 3: world gol_display_surface tiled_surface

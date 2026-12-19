@@ -7,8 +7,8 @@
 // A pair of button codes (InputDevice::getButtonState masks) of the tables at 0x34 and 0x44,
 // set from .data arrays by the game state that builds the handler (game_session).
 struct AxisButtonPair {
-    /* 0x0 */ s32 unk0;
-    /* 0x4 */ s32 unk4;
+    /* 0x0 */ s32 plus;
+    /* 0x4 */ s32 minus;
 };
 SIZE_ASSERT(AxisButtonPair, 0x8);
 
@@ -21,7 +21,7 @@ struct InputHandler_Maps {
 SIZE_ASSERT(InputHandler_Maps, 0x8);
 
 // An input handler: a queue of input events (InputEventQueue; a bound InputDevice pushes into it:
-// the device's `handler` is this queue) that a subclass drains in vfunc3, mapping each event's
+// the device's `handler` is this queue) that a subclass drains in processEvents, mapping each event's
 // button through the device's button map. input_router's InputRouter binds devices to handlers and
 // computes their analog values (`axes`).
 // Abstract; game_session builds the subclasses CameraInput (camera_input, the rider), MenuInput
@@ -31,10 +31,10 @@ class InputHandler {
     /* 0x00 */ InputEventQueue queue;
     /* 0x1C */ union {
         InputHandler_Maps maps[3];
-        u16* mapList[6]; // the same pointers, as the subclasses' vfunc1 clears them
+        u16* mapList[6]; // the same pointers, as the subclasses' reset clears them
     };
-    /* 0x34 */ AxisButtonPair unk34[2];
-    /* 0x44 */ AxisButtonPair unk44[2];
+    /* 0x34 */ AxisButtonPair auxAxes[2];
+    /* 0x44 */ AxisButtonPair padAxes[2];
     /* 0x54 */ f32 axes[2]; // the two analog values input_router computes each frame
     /* 0x5C */ s32 unk5C;
     /* 0x60 */ s32 unk60;
@@ -44,7 +44,7 @@ class InputHandler {
     virtual void clearState() = 0;
     virtual s32 processEvents() = 0;
     virtual void updateAnalog(s32 a) = 0;
-    virtual void vfunc5() = 0;
+    virtual void release() = 0;
 
     InputHandler();
     ~InputHandler();

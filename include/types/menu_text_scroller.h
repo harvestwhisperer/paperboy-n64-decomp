@@ -4,8 +4,7 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// menu_text_scroller's menu item (vtable D_8012A208, constructor func_801363FC, destructor func_801363D8;
-// 0x198 bytes, made by the UI hub's makeScrollLines): text that scrolls up. Its properties block
+// menu_text_scroller's menu item (0x198 bytes, made by the UI hub's makeScrollLines): text that scrolls up. Its properties block
 // (type 6) holds the lines (ObjectRecord_Props6::entries, 0x20 bytes each) and their count; the
 // lines fade out at the top and bottom of the window and the hub is told (handleAction) when
 // the last one has gone.
@@ -34,10 +33,10 @@ class MenuTextScroller : public UiElement {
     void releaseDown();
     s32 pressUp();
     void releaseUp();
-    void vfunc71() asm("func_80136510");
-    void vfunc72() asm("func_80136508");
-    void vfunc73() asm("func_80136500");
-    void vfunc74() asm("func_801364F8");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 };
 SIZE_ASSERT(MenuTextScroller, 0x198);
 

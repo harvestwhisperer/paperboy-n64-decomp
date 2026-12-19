@@ -5,7 +5,7 @@
   a dead zone, normalised to [-1, 1] over 75 units), reports button and stick changes to the
   callback, and forwards Rumble Pak / Controller Pak requests to its `N64ControllerSystem`
   (`pakCheck`, `pakInit`, `motorStop__16ControllerDevice`, `motorStart__16ControllerDevice`, which map the libultra result to
-  0-3 through `mapPakResult__16ControllerDevicel`).
+  0-3 through `mapMotorResult__16ControllerDevicel`).
 - Strings: none.
 - Built `-O3`: `sendStickChanges` and `update` in place, everything else is the tail in reverse source order (the getters
   first, `vfunc26` last). `scaleStick` is inlined into both, `sendButtonChanges` into `update`. Whole.
@@ -15,7 +15,7 @@
 - Types: `ControllerDevice` (`include/types/input/controller_device.h`, apart from `input_device.h`, whose `#pragma
   interface` would keep the vtable from being emitted): the previous pad state at 0x9C is one `OSContPad prev`: `update`
   copies it as a 6-byte struct (`lwl/lwr` + `lh`).
-- Versions: pal has 0x10 more junk bytes after the text (copies of `mapPakResult__16ControllerDevicel`'s
+- Versions: pal has 0x10 more junk bytes after the text (copies of `mapMotorResult__16ControllerDevicel`'s
   tail and of a `lui`): `pad/main_80048A24` starts 0x10 earlier in pal.
 - Source: paperboy-n64 `src/48AD0.cpp`.
 
@@ -26,16 +26,16 @@
 | `update__16ControllerDevicel` (`vfunc6`) | per-frame update: buttons, sticks, then `InputDevice` update | matching |
 | `func_80048250` .. `func_80048298` | empty / zero virtuals | matching |
 | `getAxisRaw`, `pakCheck` | | matching |
-| `mapPakResult__16ControllerDevicel` | libultra Pak result → 0 ok / 1 none / 3 / 2 | matching |
+| `mapMotorResult__16ControllerDevicel` | libultra Pak result → 0 ok / 1 none / 3 / 2 | matching |
 | `motorStop__16ControllerDevice`, `motorStart__16ControllerDevice`, `pakInit` | motor stop / start / init through the system | matching |
 | `onRepeat__16ControllerDevicelf` | sets a stick value | matching |
 | `onInput__16ControllerDevicelll` | updates the button state and calls the callback | matching (the index is the parameter itself: `code &= 0xFFFF`) |
 | `getAxisValue`, `getButtonState`, `sendButtonChanges__16ControllerDevice`, `scaleStick__16ControllerDeviceSc` | | matching |
 | `disconnect`, `bind__16ControllerDeviceP12InputManagerl`, `init`, `_._16ControllerDevice`, `__16ControllerDevice` | lifecycle, bind to a port | matching |
-| `isPakPresent__16ControllerDevice` .. `func_80048A00`, `setDeadzone`, `getAxisCount`, `getButtonCount` | accessors | matching |
+| `hasRumblePak__16ControllerDevice` .. `func_80048A00`, `setDeadzone`, `getAxisCount`, `getButtonCount` | accessors | matching |
 
 ## Atlas
-- Deleted `func_800483BC` and `func_80048694`: `j` targets inside `mapPakResult__16ControllerDevicel` (its
+- Deleted `func_800483BC` and `func_80048694`: `j` targets inside `mapMotorResult__16ControllerDevicel` (its
   `return 2`) and `getButtonState` (its `return 0`), not functions; the C emits them as part of
   those functions.
 

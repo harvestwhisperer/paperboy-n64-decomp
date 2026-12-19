@@ -55,8 +55,8 @@ src/seg2/player_input func_800D6150 split review
 src/seg2/world_collision func_800EF510 split pad
 src/seg2/object_record func_800EFF20 split review
 src/seg2/pulsing_object func_80101F60 split pad
-src/seg2/tu_CA5E0 func_80102200 split junk
-src/seg2/tu_CA700 func_80102320 split review
+src/seg2/house_object func_80102200 split junk
+src/seg2/bright_object func_80102320 split review
 src/seg2/forward_motion func_8010D990 split pad
 src/seg2/goto_motion func_8010DF50 split junk
 src/seg2/rotating_motion func_8010E3D0 split pad

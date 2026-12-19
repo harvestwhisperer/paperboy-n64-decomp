@@ -29,7 +29,7 @@ SIZE_ASSERT(GroundProbe, 0x6C);
 
 // world_collision: ground and ray queries against the collision geometry of the world object set by
 // setWorld (an CollideObject whose carried object's track object is the geometry); the base of CollisionManager (collision_manager), whose one
-// instance is also D_801286B0.
+// instance is also gWorldCollision.
 class WorldCollision {
   public:
     /* 0x0 */ CollideObject* world;
@@ -43,8 +43,8 @@ class WorldCollision {
     s32 rayCast(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit, Vec3f* normal, s32* index);
     s32 rayCastLocal(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit);
     void setWorld(CollideObject* world);
-    void onFrame();
-    void onReset();
+    void shutdown();
+    void init();
     s32 liftToGround(Vec3f* pos);
 };
 SIZE_ASSERT(WorldCollision, 0x4);

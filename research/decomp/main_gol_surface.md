@@ -23,7 +23,7 @@
 | `blit__10GolSurfacellP10GolSurfaceP7GolRect` | `vfunc10`: copy from another surface (palette too) | vtable | matching | |
 | `copyFrontToBack__10GolSurfacePvssl`…`lock__10GolSurfacePPUcPll` | `vfunc13`…`vfunc2`: stubs, palette getter, lock/unlock | vtable | matching | |
 | `_._10GolSurface`, `__10GolSurface` | destructor, constructor | | matching | |
-| `GolSurface_PackColor`…`GolSurface_GetNumColumns` | format/flag/size accessors | | matching | |
+| `packColor__10GolSurfacePCUc`…`getNumColumns__10GolSurface` | format/flag/size accessors | | matching | |
 
 ## Open questions
 - The free functions take the surface as their first argument; they are probably non-virtual

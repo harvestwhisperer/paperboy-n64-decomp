@@ -1,7 +1,7 @@
 # src/seg3/ui_round_results  us rom 1049B0-107564  vram 8013C680-8013F234  45 functions
 # rodata: 192 labels 8012BBB0-8012C530
 # data: 2 labels 801482A0-80148320
-# table _vt.14UiRoundResults (ui_round_results, 76 ptrs): _._14UiRoundResults release__14UiRoundResults advance__14UiRoundResultsl render__14UiRoundResults reset__14UiRoundResults focusIn__14UiRoundResults focusOut__14UiRoundResults select__14UiRoundResults pressRight__14UiRoundResults releaseRight__14UiRoundResults pressLeft__14UiRoundResults releaseLeft__14UiRoundResults pressUp__14UiRoundResults releaseUp__14UiRoundResults pressDown__14UiRoundResults releaseDown__14UiRoundResults func_8013F1E4 func_8013F1DC func_8013F1D4 func_8013F1CC  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
+# table _vt.14UiRoundResults (ui_round_results, 76 ptrs): _._14UiRoundResults release__14UiRoundResults advance__14UiRoundResultsl render__14UiRoundResults reset__14UiRoundResults focusIn__14UiRoundResults focusOut__14UiRoundResults select__14UiRoundResults pressRight__14UiRoundResults releaseRight__14UiRoundResults pressLeft__14UiRoundResults releaseLeft__14UiRoundResults pressUp__14UiRoundResults releaseUp__14UiRoundResults pressDown__14UiRoundResults releaseDown__14UiRoundResults pressCLeft__14UiRoundResults pressCUp__14UiRoundResults pressCDown__14UiRoundResults pressCRight__14UiRoundResults  + elsewhere ui_element:2 game_object:19 scripted_object:16 gol_world_entity:19
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | drawSubscriberHits__14UiRoundResultsl | 8013C680 | 0x1FC | - | render__14UiRoundResults drawStep__14UiRoundResults | - | - | object_name_table route_map game_object math | 3: PAPR | -; shared 3 | - | -
 no | drawRating__14UiRoundResults | 8013C87C | 0x24C | - | render__14UiRoundResults drawStep__14UiRoundResults | - | drawSecretCode__14UiRoundResults | sprintf object_name_table game_object text_renderer | 12: YOU GOT %d OF %d | -; shared 2 | - | -
@@ -15,7 +15,7 @@ no | drawMedalResult__14UiRoundResults | 8013DB3C | 0x4B0 | - | drawLevelResults
 no | drawLevelResults__14UiRoundResultsl | 8013DFEC | 0x2AC | - | render__14UiRoundResults | - | drawTimeRemaining__14UiRoundResults drawCollected__14UiRoundResults drawHitTally__14UiRoundResults drawBossOutcome__14UiRoundResults drawMedalResult__14UiRoundResults | sprintf object_name_table game_object text_renderer | 14: BONUS || FINAL ||  | -; shared 2 | - | -
 no | render__14UiRoundResults | 8013E298 | 0x1E0 | - | - | tbl:_vt.14UiRoundResults | drawSubscriberHits__14UiRoundResultsl drawRating__14UiRoundResults drawSecretCode__14UiRoundResults drawUnlocks__14UiRoundResults drawLevelResults__14UiRoundResultsl drawMap__14UiRoundResults | libc object_name_table text_renderer | 5: A:GO | gResultsStep; shared 5 | - | -
 no | tickStepTimer__14UiRoundResultsl | 8013E478 | 0x138 | - | runStep__14UiRoundResultsl | - | - | game_sub_context | 0 | gResultsStep; shared 2 | - | -
-ro-no ro:shared D_8012BD04 da:shared gResultsStep | runStep__14UiRoundResultsl | 8013E5B0 | 0x22C | - | advance__14UiRoundResultsl | - | tickStepTimer__14UiRoundResultsl countMissedHouses__14UiRoundResults | ui_manager route_map | 0 | gResultsStep; shared 2 | - | -
+ro-no ro:shared D_8012BD04 da:shared gResultsStep | runStep__14UiRoundResultsl | 8013E5B0 | 0x22C | - | advance__14UiRoundResultsl | - | tickStepTimer__14UiRoundResultsl countGainedSubscribers__14UiRoundResults | ui_manager route_map | 0 | gResultsStep; shared 2 | - | -
 no | advance__14UiRoundResultsl | 8013E7DC | 0x17C | - | - | tbl:_vt.14UiRoundResults | runStep__14UiRoundResultsl | object_name_table ui_manager route_map | 3 | gResultsStep; shared 4 | - | -
 no | focusIn__14UiRoundResults | 8013E958 | 0x130 | - | - | tbl:_vt.14UiRoundResults | - | ui_commands route_map ui_element | 0 | gResultsStep; shared 4 | - | -
 no | advanceStep__14UiRoundResults | 8013EA88 | 0x12C | - | - | game_session_frame:1 | - | game_sub_context | 0 | gResultsStep; shared 2 | - | -
@@ -24,8 +24,8 @@ no | _._14UiRoundResults | 8013EBBC | 0x24 | - | - | tbl:_vt.14UiRoundResults | 
 ro-no ro:shared D_8012BD04 da:shared gResultsStep | __14UiRoundResults | 8013EBE0 | 0x34 | - | - | ui_manager:1 | - | ui_element | 1 | - | - | -
 no | release__14UiRoundResults | 8013EC14 | 0x1C | - | - | tbl:_vt.14UiRoundResults | - | ui_element | 0 | - | - | 12: ui_scroll_list ui_level_intro ui_title_screen ui_background_item ui_command_item controller_pak_menu
 ro-no ro:shared D_8012BD04 da:shared gResultsStep | animateMedal__14UiRoundResultsl | 8013EC30 | 0xB0 | - | - | - | - | object_name_table | 3 | - | - | -
-ro-no ro:shared D_8012BD04 da:shared gResultsStep | countMissedHouses__14UiRoundResults | 8013ECE0 | 0x64 | - | runStep__14UiRoundResultsl countMapHits__14UiRoundResults | - | - | - | 0 | - | - | -
-no | countMapHits__14UiRoundResults | 8013ED44 | 0xA8 | - | - | - | countMissedHouses__14UiRoundResults | route_map | 0 | -; shared 1 | - | -
+ro-no ro:shared D_8012BD04 da:shared gResultsStep | countGainedSubscribers__14UiRoundResults | 8013ECE0 | 0x64 | - | runStep__14UiRoundResultsl countMapHits__14UiRoundResults | - | - | - | 0 | - | - | -
+no | countMapHits__14UiRoundResults | 8013ED44 | 0xA8 | - | - | - | countGainedSubscribers__14UiRoundResults | route_map | 0 | -; shared 1 | - | -
 no | startHouseCount__14UiRoundResults | 8013EDEC | 0x60 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | updateHouseCount__14UiRoundResults | 8013EE4C | 0x58 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | drawMap__14UiRoundResults | 8013EEA4 | 0x70 | - | render__14UiRoundResults drawStep__14UiRoundResults | - | - | route_map | 0 | -; shared 1 | - | -
@@ -35,10 +35,10 @@ no | drawStep__14UiRoundResults | 8013EFBC | 0x8C | - | - | - | drawSubscriberHi
 no | updateHitCount__14UiRoundResults | 8013F048 | 0x74 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | updateSubscriberCount__14UiRoundResults | 8013F0BC | 0xA0 | - | - | - | - | - | 0 | -; shared 1 | - | -
 no | reset__14UiRoundResults | 8013F15C | 0x70 | - | - | tbl:_vt.14UiRoundResults | - | ui_element | 0 | gResultsStep | - | -
-no | func_8013F1CC | 8013F1CC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
-no | func_8013F1D4 | 8013F1D4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
-no | func_8013F1DC | 8013F1DC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
-no | func_8013F1E4 | 8013F1E4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressCRight__14UiRoundResults | 8013F1CC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressCDown__14UiRoundResults | 8013F1D4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressCUp__14UiRoundResults | 8013F1DC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
+no | pressCLeft__14UiRoundResults | 8013F1E4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
 no | releaseUp__14UiRoundResults | 8013F1EC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
 no | pressUp__14UiRoundResults | 8013F1F4 | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -
 no | releaseDown__14UiRoundResults | 8013F1FC | 0x8 | - | - | tbl:_vt.14UiRoundResults | - | - | 0 | - | - | -

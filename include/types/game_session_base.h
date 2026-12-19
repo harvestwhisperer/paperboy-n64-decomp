@@ -1,5 +1,5 @@
-#ifndef TYPES_UNK_80000680_H
-#define TYPES_UNK_80000680_H
+#ifndef GAME_SESSION_BASE_H
+#define GAME_SESSION_BASE_H
 
 #include "common.h"
 
@@ -55,8 +55,8 @@ class GameSessionBase : public GameComponent {
     void func_80008294() asm("func_80008294");
     u32 isActive();
 
-    /* 0x4 */ u8 pad4[4];
-    /* 0x8 */ u32 unk8;
+    /* 0x4 */ s32 running;
+    /* 0x8 */ u32 active;
     /* 0xC */ u8 unkC;
 };
 

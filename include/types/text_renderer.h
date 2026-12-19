@@ -27,12 +27,12 @@ struct TextRenderer_Glyph {
 // object the text belongs to (`dev`, a GameObject).
 class TextRenderer {
   public:
-    /* 0x000 */ WorldObject** objs;          // one per colour (unk14), gTextColorNames
+    /* 0x000 */ WorldObject** objs;          // one per colour (color), gTextColorNames
     /* 0x004 */ WorldObjectFactory* factory; // gWorldObjectFactory
     /* 0x008 */ f32 scale;
-    /* 0x00C */ s32 unkC;  // alignment: 0 from x, 1 centred (when wider than 1), 2 ending at x
+    /* 0x00C */ s32 align;  // alignment: 0 from x, 1 centred (when wider than 1), 2 ending at x
     /* 0x010 */ s32 font;
-    /* 0x014 */ s32 unk14; // colour of the next text
+    /* 0x014 */ s32 color; // colour of the next text
     /* 0x018 */ s32 fonts; // the fonts loaded: 1 main, 2 title, 4 paper
     /* 0x01C */ N64MaterialSet* mainMaterials;  // "mfonts.mdf"
     /* 0x020 */ N64TextureSet* mainTextures;
@@ -52,7 +52,7 @@ class TextRenderer {
     s32 countLines(const char* str);          // number of lines
     s32 getFont();
     f32 getWidth(const char* str);          // the width of a string
-    void* getGlyphImage(char ch);                   // the glyph's image
+    GolModelMaterialTable* getGlyphImage(char ch);  // the glyph's image
     void drawClipped(const char* str, void* dev, f32 x, f32 y, f32 lo, f32 hi);
     f32 getGlyphBearing(s8 ch);
     f32 getAdvance(char ch);                     // the advance of a glyph
@@ -60,6 +60,9 @@ class TextRenderer {
     void drawAtObject(const char* str, GameObject* owner, Mat3f* rot);
     ~TextRenderer();
     TextRenderer();
+
+    void init(s32 unused, s32 fonts);
+    void release();
 };
 SIZE_ASSERT(TextRenderer, 0x334);
 

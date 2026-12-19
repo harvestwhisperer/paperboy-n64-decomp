@@ -188,10 +188,10 @@ void BspTree::readBounds(GolFileParser* file) {
 }
 
 // Links the leaves the frustum can see into a list, front to back from the eye: down to the eye's leaf, then back up, into the
-// other side of each split that a corner of the near plane reaches, and only leaves whose box the frustum touches. With
+// other side of each split that a corner of the far plane reaches, and only leaves whose box the frustum touches. With
 // visible-leaf lists, cullFrustumVis takes over from the eye's leaf.
 void BspTree::cullFrustum(FrustumData* frustum, BspTree_Leaf** firstOut, BspTree_Leaf** lastOut) {
-    Vec3f* eye = (Vec3f*)frustum->near.header;
+    Vec3f* eye = &frustum->far.eye;
     BspTree_Node* n;
     BspTree_Node* head;
     BspTree_Node* tail;
@@ -213,8 +213,8 @@ void BspTree::cullFrustum(FrustumData* frustum, BspTree_Leaf** firstOut, BspTree
         }
     }
     n->leaf.clip = 1;
-    n->leaf.prev = NULL;
-    n->leaf.next = NULL;
+    n->leaf.links[LEAF_PREV] = NULL;
+    n->leaf.links[LEAF_NEXT] = NULL;
     if (n->parent == NONE) {
         *firstOut = *lastOut = first = last = &n->leaf;
         return;
@@ -304,9 +304,9 @@ void BspTree::cullFrustum(FrustumData* frustum, BspTree_Leaf** firstOut, BspTree
                     leaf->clip = 0;
                 }
             }
-            tail->leaf.next = leaf;
-            leaf->prev = &tail->leaf;
-            leaf->next = NULL;
+            tail->leaf.links[LEAF_NEXT] = leaf;
+            leaf->links[LEAF_PREV] = &tail->leaf;
+            leaf->links[LEAF_NEXT] = NULL;
             tail = n;
             n = &nodes[tail->parent];
         }
@@ -337,8 +337,8 @@ void BspTree::cullToPoint(Vec3f* eye, Vec3f* point, BspTree_Leaf** firstOut, Bsp
             n = &nodes[n->split.front];
         }
     }
-    n->leaf.prev = NULL;
-    n->leaf.next = NULL;
+    n->leaf.links[LEAF_PREV] = NULL;
+    n->leaf.links[LEAF_NEXT] = NULL;
     if (n->parent == NONE) {
         *firstOut = *lastOut = &n->leaf;
         return;
@@ -392,9 +392,9 @@ void BspTree::cullToPoint(Vec3f* eye, Vec3f* point, BspTree_Leaf** firstOut, Bsp
             continue;
         }
         if (n->type != 0) {
-            tail->leaf.next = &n->leaf;
-            n->leaf.prev = &tail->leaf;
-            n->leaf.next = NULL;
+            tail->leaf.links[LEAF_NEXT] = &n->leaf;
+            n->leaf.links[LEAF_PREV] = &tail->leaf;
+            n->leaf.links[LEAF_NEXT] = NULL;
             tail = n;
             n = &nodes[tail->parent];
         }
@@ -431,8 +431,8 @@ void BspTree::cullSphere(Vec3f* eye, f32 radius, BspTree_Leaf** firstOut, BspTre
             n = &nodes[n->split.front];
         }
     }
-    n->leaf.prev = NULL;
-    n->leaf.next = NULL;
+    n->leaf.links[LEAF_PREV] = NULL;
+    n->leaf.links[LEAF_NEXT] = NULL;
     if (n->parent == NONE) {
         *firstOut = *lastOut = first = last = &n->leaf;
         return;
@@ -492,9 +492,9 @@ void BspTree::cullSphere(Vec3f* eye, f32 radius, BspTree_Leaf** firstOut, BspTre
             continue;
         }
         if (n->type != 0) {
-            tail->leaf.next = &n->leaf;
-            n->leaf.prev = &tail->leaf;
-            n->leaf.next = NULL;
+            tail->leaf.links[LEAF_NEXT] = &n->leaf;
+            n->leaf.links[LEAF_PREV] = &tail->leaf;
+            n->leaf.links[LEAF_NEXT] = NULL;
             tail = n;
             n = &nodes[tail->parent];
         }
@@ -526,8 +526,8 @@ void BspTree::cullPoints(Vec3f* points, u32 count) {
             n = &nodes[n->split.front];
         }
     }
-    n->leaf.prev = NULL;
-    n->leaf.next = NULL;
+    n->leaf.links[LEAF_PREV] = NULL;
+    n->leaf.links[LEAF_NEXT] = NULL;
     if (n->parent == NONE) {
         first = last = &n->leaf;
         return;
@@ -589,9 +589,9 @@ void BspTree::cullPoints(Vec3f* points, u32 count) {
             continue;
         }
         if (n->type != 0) {
-            tail->leaf.next = &n->leaf;
-            n->leaf.prev = &tail->leaf;
-            n->leaf.next = NULL;
+            tail->leaf.links[LEAF_NEXT] = &n->leaf;
+            n->leaf.links[LEAF_PREV] = &tail->leaf;
+            n->leaf.links[LEAF_NEXT] = NULL;
             tail = n;
             n = &nodes[tail->parent];
         }
@@ -623,8 +623,8 @@ void BspTree::cullPointsTo(Vec3f* points, u32 count, BspTree_Leaf** firstOut, Bs
             n = &nodes[n->split.front];
         }
     }
-    n->leaf.prev = NULL;
-    n->leaf.next = NULL;
+    n->leaf.links[LEAF_PREV] = NULL;
+    n->leaf.links[LEAF_NEXT] = NULL;
     if (n->parent == NONE) {
         *firstOut = *lastOut = &n->leaf;
         return;
@@ -686,9 +686,9 @@ void BspTree::cullPointsTo(Vec3f* points, u32 count, BspTree_Leaf** firstOut, Bs
             continue;
         }
         if (n->type != 0) {
-            tail->leaf.next = &n->leaf;
-            n->leaf.prev = &tail->leaf;
-            n->leaf.next = NULL;
+            tail->leaf.links[LEAF_NEXT] = &n->leaf;
+            n->leaf.links[LEAF_PREV] = &tail->leaf;
+            n->leaf.links[LEAF_NEXT] = NULL;
             tail = n;
             n = &nodes[tail->parent];
         }
@@ -744,8 +744,8 @@ void BspTree::cullFrustumVis(FrustumData* frustum, BspTree_Node* node, BspTree_L
     u16* vis;
     s32 i;
 
-    eye->next = NULL;
-    eye->prev = NULL;
+    eye->links[LEAF_NEXT] = NULL;
+    eye->links[LEAF_PREV] = NULL;
     if (eye->visStart < 0 || eye->visCount == 0) {
         *firstOut = *lastOut = eye;
         return;
@@ -765,9 +765,9 @@ void BspTree::cullFrustumVis(FrustumData* frustum, BspTree_Node* node, BspTree_L
                 leaf->clip = 0;
             }
         }
-        tail->leaf.next = leaf;
-        leaf->prev = &tail->leaf;
-        leaf->next = NULL;
+        tail->leaf.links[LEAF_NEXT] = leaf;
+        leaf->links[LEAF_PREV] = &tail->leaf;
+        leaf->links[LEAF_NEXT] = NULL;
         tail = n;
     }
     *firstOut = eye;

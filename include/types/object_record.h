@@ -28,7 +28,7 @@ class ObjectRecord {
     /* 0x1C */ Vec3f pos;
     /* 0x28 */ Vec3f dir;
     /* 0x34 */ Vec3f up;
-    /* 0x40 */ f32 unk40;
+    /* 0x40 */ f32 scale;
     /* 0x44 */ s32 unk44;
     /* 0x48 */ u16 useFlags;
     /* 0x4A */ u8 useSubscribers;
@@ -82,7 +82,7 @@ class ObjectRecord {
     void setName(const char* s);
     void setValue(s32 i, s8 v);
     s32 getValue(s32 i);
-    s32 func_800F1B40() asm("func_800F1B40");
+    s32 isCommandItem();
     void freeArrays();
     void makeProps(s32 type);
     ~ObjectRecord();

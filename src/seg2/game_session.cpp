@@ -61,14 +61,14 @@ static inline const char* nullName() {
 }
 
 GameSession::GameSession() {
-    unk50 = NULL;
-    unk54 = NULL;
-    unk58 = NULL;
-    unk5C = NULL;
-    unk60 = NULL;
-    unk64 = NULL;
-    unk68 = NULL;
-    unk6C = NULL;
+    playerInput = NULL;
+    freeCameraInput = NULL;
+    chaseCameraInput = NULL;
+    menuInput = NULL;
+    cameraRig = NULL;
+    freeCamera = NULL;
+    chaseCamera = NULL;
+    demoRecording = NULL;
     gGameSession = this;
 }
 
@@ -101,7 +101,7 @@ static inline u8 holdsAOrStart(ControllerDevice* pad) {
 
 // Whether controller 0 holds button 0x3000000F or 0x3000000C.
 s32 GameSession_IsAOrStartHeld(void) {
-    ControllerDevice* pad = gGameContextPtr->unk48->getControllerSystem()->entries[0];
+    ControllerDevice* pad = gGameContextPtr->app->getControllerSystem()->entries[0];
     if (pad == NULL) {
         return 0;
     }
@@ -118,7 +118,7 @@ static inline void getTrackName(LevelInfo* level, char* out) {
     Name8_ToBaseName(out, level->track);
 }
 
-// vfunc16: creates the session's subsystems: the directory stack ("GAMEDATA"), sound, track
+// Creates the session's subsystems: the directory stack ("GAMEDATA"), sound, track
 // objects, debug text, cameras, factories, the object definitions (`<level>.OCB` or
 // "CHARDEFS.OCB", and the UI's by state), the ground table, collision, scripts, the round clock,
 // the level table of the difficulty, a demo (`demos\<name>`), the level's track object, the free
@@ -127,37 +127,37 @@ void GameSession::create(const char* name, s32 arg) {
     char ocbName[0x20];
     char uiName[0x20];
     GameContext* game = gGameContextPtr;
-    s32 device = game->unk48->unk78;
+    GolRenderDevice* device = game->app->renderDevice;
     this->game = game;
-    app = game->unk48;
+    app = game->app;
     GameState* state = gGameState;
-    GameSubContext* sub = &game->unk54;
+    GameSubContext* sub = &game->subContext;
     this->sub = sub;
-    unk7C = device;
+    this->renderDevice = device;
 
-    unk10 = new DirectoryStack;
-    unk10->set("GAMEDATA");
-    unk14 = new SoundFrontEnd;
-    unk14->start();
-    unk18 = new TrackObjManager;
-    unk18->loadHouseSets();
-    unk1C = new DebugText;
-    unk1C->loadFont();
-    sub->unkC0 = 1023.0f;
-    unk60 = new CameraRig;
-    unk60->setup();
-    unk38 = new WorldObjectFactory;
-    unk38->attachDevice();
-    unk44 = new MotionStateFactory;
-    unk44->init();
-    unk70 = new EffectMaster;
-    unk70->init();
+    directories = new DirectoryStack;
+    directories->set("GAMEDATA");
+    sound = new SoundFrontEnd;
+    sound->start();
+    trackObjs = new TrackObjManager;
+    trackObjs->loadHouseSets();
+    debugText = new DebugText;
+    debugText->loadFont();
+    sub->farClip = 1023.0f;
+    cameraRig = new CameraRig;
+    cameraRig->setup();
+    objectFactory = new WorldObjectFactory;
+    objectFactory->attachDevice();
+    motionFactory = new MotionStateFactory;
+    motionFactory->init();
+    effectMaster = new EffectMaster;
+    effectMaster->init();
 
     if (gGameSubContext->getState() == 3) {
         strcpy(ocbName, "LEVELS\\");
-        strcat(ocbName, gHeadlineDb->unkC4);
+        strcat(ocbName, gHeadlineDb->pageName);
     } else {
-        char* level = sub->unk17C;
+        char* level = sub->levelName;
         if (strlen(level) != 0) {
             strcpy(ocbName, "LEVELS\\");
             strcat(ocbName, level);
@@ -187,57 +187,57 @@ void GameSession::create(const char* name, s32 arg) {
     }
     strcat(ocbName, ".OCB");
     strcat(uiName, ".OCB");
-    unk3C = new ObjectDescDb;
-    if (gGameSubContext->unk124 != 0) {
-        unk3C->load("CHARDEFS.OCB", 0x4100);
+    objectDescs = new ObjectDescDb;
+    if (gGameSubContext->useCharDefs != 0) {
+        objectDescs->load("CHARDEFS.OCB", 0x4100);
     } else {
-        unk3C->load(ocbName, 0x4100);
+        objectDescs->load(ocbName, 0x4100);
     }
-    unk3C->loadFromDir("UI", uiName, 0x200);
-    unk40 = new ObjectRecordList;
-    unk40->func_800F1F4C();
-    unk34 = new GameObjectManager;
-    unk34->setup();
-    unk30 = new GroundTable;
-    unk30->load("LEVELS\\GROUND.PGB");
-    unk2C = new CollisionManager;
-    unk2C->init();
-    unk24 = new ScriptCache;
-    unk24->init();
-    unk28 = new RoundClock;
-    if (sub->unk11C != 0 && sub->unk108 != 0) {
+    objectDescs->loadFromDir("UI", uiName, 0x200);
+    records = new ObjectRecordList;
+    records->func_800F1F4C();
+    objects = new GameObjectManager;
+    objects->setup();
+    ground = new GroundTable;
+    ground->load("LEVELS\\GROUND.PGB");
+    collision = new CollisionManager;
+    collision->init();
+    scripts = new ScriptCache;
+    scripts->init();
+    roundClock = new RoundClock;
+    if (sub->useFrontEnd != 0 && sub->noLevelPicked != 0) {
         sub->levelIndex = 0;
     }
-    unk48 = new LevelTable;
+    this->levels = new LevelTable;
     switch (difficultyOf(gGameSettings)) {
         case 0:
-            unk48->load("LEVELS\\EASY.UDB");
+            this->levels->load("LEVELS\\EASY.UDB");
             break;
         case 1:
-            unk48->load("LEVELS\\MEDIUM.UDB");
+            this->levels->load("LEVELS\\MEDIUM.UDB");
             break;
         case 2:
-            unk48->load("LEVELS\\HARD.UDB");
+            this->levels->load("LEVELS\\HARD.UDB");
             break;
     }
-    unk14->attachListener();
+    sound->attachListener();
     gSfxPlayer->setVolume(gGameSettings->sfxVolume);
     if (state->loadsLevelData()) {
-        unk18->enterTrackDir();
+        trackObjs->enterTrackDir();
     }
-    if (sub->unk168 != 0) {
-        unk6C = new DemoRecording;
-        unk6C->clearFinished();
+    if (sub->playingDemo != 0) {
+        demoRecording = new DemoRecording;
+        demoRecording->clearFinished();
         char demo[0x20] = "demos\\";
-        strcat(demo, sub->unk16C);
+        strcat(demo, sub->demoName);
         Dmb_Read(demo);
-        sub->levelIndex = unk6C->level;
-        srand(unk6C->seed);
+        sub->levelIndex = demoRecording->level;
+        srand(demoRecording->seed);
     }
-    LevelInfo* info = unk48->levels[sub->levelIndex];
-    unk28->reset();
-    unk28->unk30 = info->untimed == 0;
-    ObjectDesc* desc = unk3C->add();
+    LevelInfo* info = this->levels->levels[sub->levelIndex];
+    roundClock->reset();
+    roundClock->timed = info->untimed == 0;
+    ObjectDesc* desc = objectDescs->add();
     char base[8];
     if (state->loadsLevelData()) {
         char trackDir[0x50];
@@ -246,107 +246,107 @@ void GameSession::create(const char* name, s32 arg) {
         Name8_Copy(desc->name, base);
         Name8_Copy(desc->script, "TRACK");
         Name8_ToBaseName(desc->names[0].name[0], desc);
-        ObjectRecord* rec = unk40->add(desc);
+        ObjectRecord* rec = records->add(desc);
         desc->objectClass = 0x14;
         desc->passThrough = 1;
-        desc->unk90 = 1;
-        desc->unk88 = 1;
+        desc->isTrack = 1;
+        desc->alwaysActive = 1;
         strcpy(trackDir, "GAMEDATA\\TRACKS\\");
         Name8_ToString(dir, base);
-        unk10->push("TRACKS");
-        unk10->push(dir);
-        ScriptedObject* track = unk34->makeObject(rec, 0);
-        unk10->pop();
-        unk10->pop();
-        unk2C->unk0.setWorld((CollideObject*)track);
+        directories->push("TRACKS");
+        directories->push(dir);
+        ScriptedObject* track = objects->makeObject(rec, 0);
+        directories->pop();
+        directories->pop();
+        collision->ground.setWorld((CollideObject*)track);
     }
     GolStream::setCurrentDir("GAMEDATA");
     if (gGameSubContext->getState() != 3) {
-        unk70->loadResources();
+        effectMaster->loadResources();
     }
-    unk64 = new FreeCamera;
-    unk64->reset();
-    unk60->setDriver(1, unk64);
-    Vec3f pos = *(Vec3f*)&unk48->unk1C;
-    Vec3f dir = *(Vec3f*)&unk48->unk34;
-    unk64->setGoalPos(&pos);
-    unk64->setGoalDir(&dir);
-    unk64->unk150 = pos;
-    unk64->unk15C = dir;
+    freeCamera = new FreeCamera;
+    freeCamera->reset();
+    cameraRig->setDriver(1, freeCamera);
+    Vec3f pos = this->levels->cameraPos;
+    Vec3f dir = this->levels->cameraDir;
+    freeCamera->setGoalPos(&pos);
+    freeCamera->setGoalDir(&dir);
+    freeCamera->smoothedPos = pos;
+    freeCamera->viewForward = dir;
     if (gPlayer != NULL) {
-        unk68 = unk34->makeObject(unk40->add(unk3C->findByClass(0x18)), 1);
-        ((GameObject*)unk68)->setPassThrough();
-        ((ChaseCamera*)unk68)->follow((ScriptedObject*)gPlayer);
-        f32 farClip = unk48->getFarClip((u8)sub->levelIndex);
-        sub->unkC0 = farClip;
-        GolCameraBase* camera = ((ChaseCamera*)unk68)->camera;
+        chaseCamera = (ChaseCamera*)objects->makeObject(records->add(objectDescs->findByClass(0x18)), 1);
+        chaseCamera->setPassThrough();
+        chaseCamera->follow((ScriptedObject*)gPlayer);
+        f32 farClip = this->levels->getFarClip((u8)sub->levelIndex);
+        sub->farClip = farClip;
+        GolCameraBase* camera = chaseCamera->camera;
         camera->farClip = farClip;
         camera->flags |= 2;
-        unk60->setDriver(0, (CameraDriver*)unk68);
-        unk60->selectDriver(0);
+        cameraRig->setDriver(0, chaseCamera);
+        cameraRig->selectDriver(0);
     }
-    unk20 = new MessageDispatcher;
-    unk20->allocate(1, 1);
-    unk4C = new InputRouter;
-    unk4C->init();
-    unk34->makeAllGroups();
+    dispatcher = new MessageDispatcher;
+    dispatcher->allocate(1, 1);
+    inputRouter = new InputRouter;
+    inputRouter->init();
+    objects->makeAllGroups();
 
     PlayerInput* player = new PlayerInput;
-    unk50 = player;
+    playerInput = player;
     player->reset();
-    ((PlayerInput*)unk50)->selectLayout();
-    unk50->setMaps((InputHandler_Maps*)&gButtonLayout);
+    ((PlayerInput*)playerInput)->selectLayout();
+    playerInput->setMaps((InputHandler_Maps*)&gButtonLayout);
     if (gPlayer != NULL) {
-        ((PlayerInput*)unk50)->player = gPlayer;
+        ((PlayerInput*)playerInput)->player = gPlayer;
     }
-    unk4C->setHandler(1, unk50);
-    unk50->setAuxAxisButtons(gPlayerInputAuxAxes);
-    unk50->setPadAxisButtons(gPlayerInputPadAxes);
-    if (unk68 != NULL) {
+    inputRouter->setHandler(1, playerInput);
+    playerInput->setAuxAxisButtons(gPlayerInputAuxAxes);
+    playerInput->setPadAxisButtons(gPlayerInputPadAxes);
+    if (chaseCamera != NULL) {
         CameraInput* chase = new CameraInput;
-        unk58 = chase;
+        chaseCameraInput = chase;
         chase->reset();
-        unk58->setMaps(gCameraInputMaps);
-        ((CameraInput*)unk58)->unk68 = (CameraDriver*)unk68;
-        unk4C->setHandler(2, unk58);
-        unk58->setAuxAxisButtons(gCameraInputAuxAxes);
-        unk58->setPadAxisButtons(gCameraInputPadAxes);
+        chaseCameraInput->setMaps(gCameraInputMaps);
+        ((CameraInput*)chaseCameraInput)->driver = chaseCamera;
+        inputRouter->setHandler(2, chaseCameraInput);
+        chaseCameraInput->setAuxAxisButtons(gCameraInputAuxAxes);
+        chaseCameraInput->setPadAxisButtons(gCameraInputPadAxes);
     }
     CameraInput* free = new CameraInput;
-    unk54 = free;
+    freeCameraInput = free;
     free->reset();
-    unk54->setMaps(gCameraInputMaps);
-    ((CameraInput*)unk54)->unk68 = unk64;
-    unk54->setAuxAxisButtons(gCameraInputAuxAxes);
-    unk54->setPadAxisButtons(gCameraInputPadAxes);
-    unk4C->setHandler(3, unk54);
+    freeCameraInput->setMaps(gCameraInputMaps);
+    ((CameraInput*)freeCameraInput)->driver = freeCamera;
+    freeCameraInput->setAuxAxisButtons(gCameraInputAuxAxes);
+    freeCameraInput->setPadAxisButtons(gCameraInputPadAxes);
+    inputRouter->setHandler(3, freeCameraInput);
     MenuInput* menu = new MenuInput;
-    unk5C = menu;
+    menuInput = menu;
     menu->reset();
-    unk5C->setMaps(gMenuInputMaps);
-    unk4C->setHandler(0, unk5C);
-    unk5C->setAuxAxisButtons(gMenuInputAuxAxes);
-    unk5C->setPadAxisButtons(gMenuInputPadAxes);
+    menuInput->setMaps(gMenuInputMaps);
+    inputRouter->setHandler(0, menuInput);
+    menuInput->setAuxAxisButtons(gMenuInputAuxAxes);
+    menuInput->setPadAxisButtons(gMenuInputPadAxes);
     if (gPlayer != NULL) {
-        unk4C->setMode(1);
+        inputRouter->setMode(1);
     }
-    unk28->addSubscriberTime();
-    unk34->startObjects();
-    unk2C->table.unk0 = 1;
-    sub->unkEC = sub->levelIndex;
-    unk90 = 0;
-    unk8C = 0;
+    roundClock->addSubscriberTime();
+    objects->startObjects();
+    collision->table.enabled = 1;
+    sub->nextLevelIndex = sub->levelIndex;
+    pauseMenuState = 0;
+    waitTime = 0;
 }
 
-// vfunc17: destroys what create made. Leaving the in-game menu (state 5) with `unk10` set flips the
+// Destroys what create made. Leaving a level (state 5) in the auto run (GameSubContext::autoRun) flips the
 // character and steps the difficulty (0 -> 1 -> 2 -> 0); after a demo the progress is reset; after
-// the paper (state 3) with `unk18` set the next headline page is loaded.
+// the paper (state 3) in the headline run (headlineRun) the next headline page is loaded.
 void GameSession::destroy() {
-    GameSubContext* sub = &gGameContextPtr->unk54;
+    GameSubContext* sub = &gGameContextPtr->subContext;
     if (sub->getState() == 5) {
         GameSettings* settings = gGameSettings;
-        if (sub->unk10 != 0) {
-            if (settings->unk18 == 1) {
+        if (sub->autoRun != 0) {
+            if (settings->girl == 1) {
                 settings->setGirl(0);
             } else {
                 settings->setGirl(1);
@@ -364,19 +364,19 @@ void GameSession::destroy() {
             }
         }
     }
-    unk2C->table.unk0 = 0;
+    collision->table.enabled = 0;
     s32 demo = FALSE;
-    unk10->apply();
-    if (unk6C != NULL) {
+    directories->apply();
+    if (demoRecording != NULL) {
         sub->resetProgress();
         demo = TRUE;
-        unk6C->release();
-        delete unk6C;
-        unk6C = NULL;
+        demoRecording->release();
+        delete demoRecording;
+        demoRecording = NULL;
     }
     s32 newPage = FALSE;
     if (sub->getState() == 3) {
-        newPage = gGameSubContext->unk18 != 0;
+        newPage = gGameSubContext->headlineRun != 0;
     }
     if (newPage) {
         if (!gGeneralHeadlinesOnly) {
@@ -386,64 +386,64 @@ void GameSession::destroy() {
             CheatCodes::cheatHeadline(0);
         }
     }
-    unk28->release();
-    delete unk28;
-    unk24->freeAll();
-    delete unk24;
-    unk4C->unbindAll();
-    delete unk4C;
-    if (unk5C != NULL) {
-        unk5C->vfunc5();
-        delete unk5C;
+    roundClock->release();
+    delete roundClock;
+    scripts->freeAll();
+    delete scripts;
+    inputRouter->unbindAll();
+    delete inputRouter;
+    if (menuInput != NULL) {
+        menuInput->release();
+        delete menuInput;
     }
-    if (unk54 != NULL) {
-        unk54->vfunc5();
-        delete unk54;
+    if (freeCameraInput != NULL) {
+        freeCameraInput->release();
+        delete freeCameraInput;
     }
-    if (unk58 != NULL) {
-        unk58->vfunc5();
-        delete unk58;
+    if (chaseCameraInput != NULL) {
+        chaseCameraInput->release();
+        delete chaseCameraInput;
     }
-    if (unk50 != NULL) {
-        unk50->vfunc5();
-        delete unk50;
+    if (playerInput != NULL) {
+        playerInput->release();
+        delete playerInput;
     }
-    unk20->release();
-    delete unk20;
-    unk64->release();
-    delete unk64;
-    unk48->unload();
-    delete unk48;
-    sub->levelIndex = sub->unkEC;
-    unk2C->shutdown();
-    delete unk2C;
-    unk30->freeEntries();
-    delete unk30;
-    unk34->destroyAll();
-    delete unk34;
-    unk40->removeAll();
-    delete unk40;
-    unk70->shutdown();
-    delete unk70;
-    unk70 = NULL;
-    unk3C->removeAll();
-    delete unk3C;
-    unk44->shutdown();
-    delete unk44;
-    unk38->detachDevice();
-    delete unk38;
-    unk60->releaseCameras();
-    delete unk60;
-    unk1C->unloadFont();
-    delete unk1C;
-    unk18->releaseHouseSets();
-    delete unk18;
-    unk14->shutdown();
-    delete unk14;
-    unk10->clear();
-    delete unk10;
+    dispatcher->release();
+    delete dispatcher;
+    freeCamera->release();
+    delete freeCamera;
+    this->levels->unload();
+    delete this->levels;
+    sub->levelIndex = sub->nextLevelIndex;
+    collision->shutdown();
+    delete collision;
+    ground->freeEntries();
+    delete ground;
+    objects->destroyAll();
+    delete objects;
+    records->removeAll();
+    delete records;
+    effectMaster->shutdown();
+    delete effectMaster;
+    effectMaster = NULL;
+    objectDescs->removeAll();
+    delete objectDescs;
+    motionFactory->shutdown();
+    delete motionFactory;
+    objectFactory->detachDevice();
+    delete objectFactory;
+    cameraRig->releaseCameras();
+    delete cameraRig;
+    debugText->unloadFont();
+    delete debugText;
+    trackObjs->releaseHouseSets();
+    delete trackObjs;
+    sound->shutdown();
+    delete sound;
+    directories->clear();
+    delete directories;
     if (demo) {
-        sub->unk168 = 0;
-        sub->unk164 = 0;
+        sub->playingDemo = 0;
+        sub->recordingDemo = 0;
     }
 }

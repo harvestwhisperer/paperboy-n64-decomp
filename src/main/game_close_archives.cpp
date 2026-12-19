@@ -7,7 +7,7 @@
 
 // GolApp::closeArchives, inlined here.
 static inline void closeArchives(GolApp* app) {
-    for (u32 i = 0; i < app->unk68; i++) {
+    for (u32 i = 0; i < app->archiveCount; i++) {
         GolFileSource* a = &app->archives[i];
         a->resetRoot();
     }
@@ -15,7 +15,7 @@ static inline void closeArchives(GolApp* app) {
 
 // Closes the app's archives and returns to the GAMEDATA directory (the argument is unused).
 void Game_CloseArchives(s32) {
-    ::closeArchives(gGameContextPtr->unk48);
+    ::closeArchives(gGameContextPtr->app);
     GolStream::setCurrentDir("GAMEDATA");
 }
 

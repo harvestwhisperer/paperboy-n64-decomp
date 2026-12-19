@@ -1,5 +1,5 @@
-#ifndef UTIL_UNK_80004668_H
-#define UTIL_UNK_80004668_H
+#ifndef STRING_HASH_TABLE_H
+#define STRING_HASH_TABLE_H
 
 #include "common.h"
 
@@ -18,7 +18,7 @@ struct StringHashTable_Stats {
 };
 
 // A string intern table: an ELF-hash table of `bucketCount` chains whose strings are copied
-// into one pool of `poolSize` bytes, allocated by vfunc3 from the heap D_80076380.
+// into one pool of `poolSize` bytes, allocated from the heap gStringHashTableHeapId.
 class StringHashTable {
   public:
     /* 0x00 */ StringHashTable_Entry** buckets;
@@ -26,7 +26,7 @@ class StringHashTable {
     /* 0x08 */ char* poolEnd;
     /* 0x0C */ s32 bucketCount;
     /* 0x10 */ u32 poolSize;
-    /* 0x14 */ StringHashTable_Entry* unk14;
+    /* 0x14 */ StringHashTable_Entry* current;
     /* 0x18 */ u8 allocated;
     /* 0x1C */ // vtable
 

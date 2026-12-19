@@ -25,7 +25,7 @@ value	name	context	status	evidence
 0x3c	Radius		tentative	World::readBillboards: radius
 0x3d	Mafs		tentative	World::readMafNames: names (+ .maf, MaterialAnim)
 0x3e	Tracks		tentative	World::readBindings: [n] maf, track, frame, slot (World_Binding); readBillboards: maf, track
-0x3f	Spin		tentative	World::read*: flags 8, unk58/unk5C (GolModelEntity yaw and pitch speeds)
+0x3f	ScrollSpeed		tentative	World::read*: flags 8, scrollSpeedS/scrollSpeedT (GolModelEntity::setScrollSpeedS/T, texture scroll)
 0x40	BoundingVolume		tentative	World::readBoundsNames: names (bounding volumes); readBoundedEntities: the volume index
 0x41	BoundedEntity		tentative	World::load: readBoundedEntities
 0x43	Camera		tentative	World::load: readCameras (World_Camera)
@@ -37,4 +37,4 @@ value	name	context	status	evidence
 0x49	DirectionalLight		tentative	World::load: readDirectionalLights
 0x4a	Color		tentative	World::readAmbientLights/readDirectionalLights: r g b
 0x4b	Direction		tentative	World::readDirectionalLights: dir
-0x4c	Rotated		tentative	World::readEntities/readAnimEntities: flags 4 (GolModelEntity::isRotated)
+0x4c	EnvMapped		tentative	World::readEntities/readAnimEntities: flags 4 (GolModelEntity::isEnvMapped)

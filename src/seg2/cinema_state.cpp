@@ -60,11 +60,11 @@ s32 CinemaState_GetMovieIndex(void) {
 CinemaState::CinemaState() {
     ui = NULL;
     ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
+    commands = NULL;
+    text = NULL;
     names = NULL;
     prepareSeg3();
-    unk230 = 0;
+    cameraIndex = 0;
     movies = new GolMovieSet;
     player = new CinemaScene;
 }
@@ -89,14 +89,14 @@ void CinemaState::enter() {
     GameState::enter();
     getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
-    strcpy(gGameSubContext->unk17C, name);
-    N64App* app = gGameContextPtr->unk48;
-    N64Platform* platform = app->unk6C;
-    GolRenderDevice* dev = (GolRenderDevice*)app->unk78;
+    strcpy(gGameSubContext->levelName, name);
+    N64App* app = gGameContextPtr->app;
+    N64Platform* platform = app->platform;
+    GolRenderDevice* dev = app->renderDevice;
     gDirectoryStack->push("MOVIES");
-    char* cinema = sub->unk1B0;
+    char* cinema = sub->cinemaName;
     gDirectoryStack->push(cinema);
-    if (settings->unk18 == 0) {
+    if (settings->girl == 0) {
         strcpy(setName, "PBOY.CDB");
         strcpy(sceneName, "PBOY");
     } else {
@@ -124,31 +124,31 @@ void CinemaState::enter() {
     names = new ObjectNameTable;
     ui = new UiManager;
     ui->setup();
-    unk18 = new UiCommandRegistry;
-    unk18->clearFlag();
+    commands = new UiCommandRegistry;
+    commands->clearCommandCount();
     ldb = new UiLevelDb;
-    if (gGameContextPtr->unk10) {
+    if (gGameContextPtr->binaryFiles) {
         ldb->load("UI", "CINEMA.LDB");
     } else {
         ldb->load("UI", "CINEMA.LDF");
     }
     Name8_Copy(dbName, "CINEMA");
-    Name8_ToBaseName(ldb->unk6C, dbName);
+    Name8_ToBaseName(ldb->dbName, dbName);
     ui->useCinemaActions();
     ui->startObjects();
-    unk1C = new TextRenderer;
-    TextRenderer_Init(unk1C, 1, 1);
+    text = new TextRenderer;
+    text->init(1, 1);
     gRoundClock->setPaused(1);
     gUiManager->showScreen("ECIN");
     ColorRGBA black;
     memset(&black, 0, 4);
     black.a = 0xFF;
     trackObjs()->setClearColor(black);
-    sub->unk5C8 = 0;
+    sub->skipMovie = 0;
     gMusicPlayer->stop();
     playEndingMusic();
     UiCmd_ResetAttract(0);
-    unk234 = 0;
+    demoCountdown = 0;
 }
 
 // Plays the movies one after another (skipping is allowed past the first two of "TITLES";
@@ -161,20 +161,20 @@ void CinemaState::update(s32 dt) {
     movie->advance(dt);
     player->update(dt);
     GameSubContext* sub = gGameSubContext;
-    if (sub->unk5C8 != 0) {
-        if (gCinemaMovieIndex == 0 && strcmp(sub->unk1B0, "TITLES") == 0) {
-            sub->unk5C8 = 0;
+    if (sub->skipMovie != 0) {
+        if (gCinemaMovieIndex == 0 && strcmp(sub->cinemaName, "TITLES") == 0) {
+            sub->skipMovie = 0;
             return;
         }
-        if (gCinemaMovieIndex == 1 && strcmp(sub->unk1B0, "TITLES") == 0) {
-            sub->unk5C8 = 0;
+        if (gCinemaMovieIndex == 1 && strcmp(sub->cinemaName, "TITLES") == 0) {
+            sub->skipMovie = 0;
             return;
         }
     }
-    if (unk234 != 0) {
+    if (demoCountdown != 0) {
         UiCmd_CountdownToDemo(dt);
     }
-    if (!(movie->flags & 4) && sub->unk5C8 == 0) {
+    if (!(movie->flags & 4) && sub->skipMovie == 0) {
         return;
     }
     if ((u32)gCinemaMovieIndex < movies->movieCount - 1) {
@@ -183,15 +183,15 @@ void CinemaState::update(s32 dt) {
         gCinemaMovieIndex++;
         movie = &movies->movies[gCinemaMovieIndex];
         movie->play();
-        if (strcmp(sub->unk1B0, "TITLES") == 0 && gCinemaMovieIndex == 3) {
+        if (strcmp(sub->cinemaName, "TITLES") == 0 && gCinemaMovieIndex == 3) {
             sub->currentSong = 0x1F;
             gMusicPlayer->play(SONG_APBTHEME, 1);
         }
-        if (strcmp(sub->unk1B0, "TITLES") == 0 && gCinemaMovieIndex == 2) {
+        if (strcmp(sub->cinemaName, "TITLES") == 0 && gCinemaMovieIndex == 2) {
             sub->currentSong = 0x35;
             gMusicPlayer->play(SONG_HVSINTRO, 1);
         }
-        sub->unk5C8 = 0;
+        sub->skipMovie = 0;
         return;
     }
     const char* cinemas[9] = {
@@ -199,19 +199,19 @@ void CinemaState::update(s32 dt) {
     };
     GameSettings* settings = gGameSettings;
     GameSettings* s = settings;
-    if (sub->unk1C != 0) {
-        u32 next = sub->unk5E0;
+    if (sub->cinemaRun != 0) {
+        u32 next = sub->cinemaRunIndex;
 
         next++;
         if (next >= 9) {
             next = 0;
-            sub->unk100 = 1;
-            sub->setNextState(sub->unk5B0);
-            sub->unk1C = 0;
+            sub->stateDone = 1;
+            sub->setNextState(sub->stateAfterCinema);
+            sub->cinemaRun = 0;
             settings->setGirl(next);
         } else {
-            sub->unk100 = 1;
-            strcpy(sub->unk1B0, cinemas[next]);
+            sub->stateDone = 1;
+            strcpy(sub->cinemaName, cinemas[next]);
             sub->setNextState(6);
             if (next == 2 || next == 4 || next == 6 || next == 8) {
                 s->setGirl(1);
@@ -219,11 +219,11 @@ void CinemaState::update(s32 dt) {
                 s->setGirl(0);
             }
         }
-        sub->unk5E0 = next;
-    } else if (sub->unk5E0 == 0 && gCinemaMovieIndex == 4 && sub->unk5C8 == 0) {
+        sub->cinemaRunIndex = next;
+    } else if (sub->cinemaRunIndex == 0 && gCinemaMovieIndex == 4 && sub->skipMovie == 0) {
         u8 i;
 
-        unk234 = 1;
+        demoCountdown = 1;
         movie->stop();
         movie->rewind();
         movie->play();
@@ -231,9 +231,9 @@ void CinemaState::update(s32 dt) {
             movie->advance(200);
         }
     } else {
-        sub->unk100 = 1;
-        sub->setNextState(sub->unk5B0);
-        sub->unk5B0 = 0;
+        sub->stateDone = 1;
+        sub->setNextState(sub->stateAfterCinema);
+        sub->stateAfterCinema = 0;
     }
 }
 
@@ -241,7 +241,7 @@ void CinemaState::update(s32 dt) {
 void CinemaState::playEndingMusic() {
     GameSubContext* sub = gGameSubContext;
     s32 found = FALSE;
-    char* name = strupr(sub->unk1B0);
+    char* name = strupr(sub->cinemaName);
 
     if (strcmp(name, "FTONE") == 0) {
         sub->currentSong = 0x20;
@@ -264,20 +264,20 @@ void CinemaState::playEndingMusic() {
 void CinemaState::exit() {
     ldb->clear();
     delete ldb;
-    delete unk18;
+    delete commands;
     ui->destroyElements();
     delete ui;
-    TextRenderer_Release(unk1C);
-    delete unk1C;
+    text->release();
+    delete text;
     delete names;
     GameState::exit();
 }
 
 // Draws a frame of the movie.
 void CinemaState::draw() {
-    s32 ctx = gGameContextPtr->unk48->unk78;
-    movie->draw((GolRenderDevice*)ctx, unk230);
-    player->drawEffectsLate((GolRenderDevice*)ctx);
-    player->drawEffects((GolRenderDevice*)ctx);
-    player->drawScreen((GolRenderDevice*)ctx);
+    GolRenderDevice* dev = gGameContextPtr->app->renderDevice;
+    movie->draw(dev, cameraIndex);
+    player->drawEffectsLate(dev);
+    player->drawEffects(dev);
+    player->drawScreen(dev);
 }

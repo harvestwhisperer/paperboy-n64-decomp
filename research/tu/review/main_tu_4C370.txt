@@ -3,8 +3,8 @@
 # data: 1 labels 80076D20-80076D30
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | applyTempo__11MusicPlayer | 8004B770 | 0xD8 | - | - | sound_front_end:1 | - | - | 0 | - | - | -
-no | MusicPlayer_ClearTempoFlag | 8004B848 | 0x30 | - | - | game_sub_context:1 ui_manager:1 player:1 | - | - | 0 | - | - | -
-no | MusicPlayer_SetTempoFlag | 8004B878 | 0x20 | - | - | game_sub_context:1 ui_manager:2 player:2 | - | - | 0 | - | - | -
+no | clearTempoFlag__11MusicPlayerl | 8004B848 | 0x30 | - | - | game_sub_context:1 ui_manager:1 player:1 | - | - | 0 | - | - | -
+no | setTempoFlag__11MusicPlayerl | 8004B878 | 0x20 | - | - | game_sub_context:1 ui_manager:2 player:2 | - | - | 0 | - | - | -
 no | setVolume__11MusicPlayerUc | 8004B898 | 0x4C | - | play__11MusicPlayerll | game_session_frame:2 game_settings:1 ui_commands:1 | - | - | 1 | - | - | -
 no | stop__11MusicPlayer | 8004B8E4 | 0x44 | - | - | ui_title_screen:1 cinema_state:1 memcard_state:1 | - | - | 0 | - | - | -
 no | play__11MusicPlayerll | 8004B928 | 0xA4 | - | - | ui_title_screen:1 game_session_frame:2 cinema_state:2 ui_commands:3 ui_manager:1 player:1 level_sign:1 | setVolume__11MusicPlayerUc | libc game_music | 1: GAMEDATA | -; shared 3 | - | -

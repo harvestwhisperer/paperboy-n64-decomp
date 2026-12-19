@@ -16,8 +16,8 @@ no | startStopEvents__5MovieUlUl | 80141634 | 0x198 | - | advance__5Moviel | - |
 no | Movie_SetHeapId | 801417CC | 0xC | - | - | game_state:1 | - | - | 0 | gMovieHeapId | - | -
 no | getTopCamera__5Movie | 801417D8 | 0x28 | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | findModels__5Movie | 80141800 | 0x60 | - | - | movie_set:1 | - | movie_model_event | 0 | - | - | -
-ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | removeLight__5MovieP12Unk_801476D4 | 80141860 | 0x8C | - | addLight__5MovieP12Unk_801476D4 | movie_light_event:2 | - | - | 0 | - | - | -
-no | addLight__5MovieP12Unk_801476D4 | 801418EC | 0x84 | - | - | movie_light_event:2 | removeLight__5MovieP12Unk_801476D4 | - | 0 | - | - | -
+ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | removeLight__5MovieP16DirectionalLight | 80141860 | 0x8C | - | addLight__5MovieP16DirectionalLight | movie_light_event:2 | - | - | 0 | - | - | -
+no | addLight__5MovieP16DirectionalLight | 801418EC | 0x84 | - | - | movie_light_event:2 | removeLight__5MovieP16DirectionalLight | - | 0 | - | - | -
 ro-no ro:shared _vt.17MovieAmbientEvent da:shared gMovieHeapId | removeAmbient__5MovieP11PackedColor | 80141970 | 0x14 | - | update__17MovieAmbientEventl stop__17MovieAmbientEventP5MovieP13MovieListener | - | - | - | 0 | - | - | -
 no | setAmbient__5MovieP11PackedColor | 80141984 | 0x8 | - | update__17MovieAmbientEventl begin__17MovieAmbientEventP5MovieP13MovieListener | - | - | - | 0 | - | - | -
 no | removeCamera__5MovieP13GolCameraBase | 8014198C | 0x8C | - | - | movie_camera_event:1 | - | - | 0 | - | - | -

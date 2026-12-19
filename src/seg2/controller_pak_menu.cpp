@@ -32,7 +32,7 @@ ControllerPakMenu::~ControllerPakMenu() {
 }
 
 void ControllerPakMenu::focusOut() {
-    unk398 = 0;
+    focused = 0;
 }
 
 s32 ControllerPakMenu::pressRight() {
@@ -55,16 +55,16 @@ void ControllerPakMenu::releaseDown() {
 void ControllerPakMenu::releaseUp() {
 }
 
-void ControllerPakMenu::vfunc71() {
+void ControllerPakMenu::pressCLeft() {
 }
 
-void ControllerPakMenu::vfunc72() {
+void ControllerPakMenu::pressCUp() {
 }
 
-void ControllerPakMenu::vfunc73() {
+void ControllerPakMenu::pressCDown() {
 }
 
-void ControllerPakMenu::vfunc74() {
+void ControllerPakMenu::pressCRight() {
 }
 
 void ControllerPakMenu::setState(s32 state) {
@@ -84,27 +84,27 @@ s32 ControllerPakMenu::render() {
     s32 cursorColour = 5;
     TextRenderer* text = gTextRenderer;
     text->scale = 0.8f;
-    text->unk14 = 1;
+    text->color = 1;
     while (i < 16) {
         char buf[0x200];
         sprintf(buf, "%d.", i + 1);
-        text->unkC = 0;
+        text->align = 0;
         if (i == cursor) {
-            text->unk14 = cursorColour;
+            text->color = cursorColour;
         } else {
-            text->unk14 = 1;
+            text->color = 1;
         }
         text->draw(buf, this, -5.0f, y, 1.5f);
         text->draw(entries[i].name, this, -3.5f, y, 1.5f);
         sprintf(buf, "%d", entries[i].pages);
-        text->unkC = 1;
+        text->align = 1;
         text->draw(buf, this, 15.0f, y, 1.5f);
         i++;
         y -= 0.8f;
     }
     drawDialogue();
-    text->unk14 = 3;
-    text->unkC = 1;
+    text->color = 3;
+    text->align = 1;
     text->scale = 1.2f;
     text->draw("CONTROLLER PAK MENU", this, 5.0f, 9.0f, 1.5f);
     text->scale = 1.0f;
@@ -115,8 +115,8 @@ void ControllerPakMenu::drawFreePages(TextRenderer* text) {
     char buf[0x20];
     text->scale = 0.8f;
     sprintf(buf, "Free Pages %d", freePages);
-    text->unkC = 1;
-    text->unk14 = 1;
+    text->align = 1;
+    text->color = 1;
     text->draw(buf, this, 5.0f, -6.0f, 1.5f);
 }
 
@@ -124,8 +124,8 @@ void ControllerPakMenu::drawFreePages(TextRenderer* text) {
 void ControllerPakMenu::drawDialogue() {
     char buf[0x68];
     TextRenderer* text = gTextRenderer;
-    text->unkC = 1;
-    text->unk14 = 3;
+    text->align = 1;
+    text->color = 3;
     text->scale = 0.8f;
     switch (state) {
         case 0:
@@ -148,13 +148,13 @@ void ControllerPakMenu::drawDialogue() {
             break;
         default:
             drawFreePages(text);
-            text->unk14 = 1;
+            text->color = 1;
             sprintf(buf, "Paperboy save uses 1 note, 12 pages");
             text->draw(buf, this, 5.0f, -7.0f, 1.5f);
-            text->unk14 = 3;
+            text->color = 3;
             text->scale = 1.2f;
             text->draw("\x02:exit", this, 13.5f, -8.0f, 1.5f);
-            text->unk14 = 2;
+            text->color = 2;
             text->draw("\x01:delete note", this, 0.0f, -8.0f, 1.5f);
             break;
     }
@@ -222,10 +222,10 @@ void ControllerPakMenu::release() {
 ControllerPakMenu::ControllerPakMenu() {
     cursor = 0;
     freePages = 0;
-    unk398 = 0;
+    focused = 0;
     refresh = 1;
     state = -1;
-    unk3A4 = 1;
+    needsConfirm = 1;
 }
 
 void ControllerPakMenu::select() {
@@ -260,7 +260,7 @@ void ControllerPakMenu::abortDelete() {
     names->find("MCB6")->disappear();
     UiManager* hub = gUiManager;
     hub->moveFocus((UiElement*)names->find("MCB0"));
-    unk3A4 = 1;
+    needsConfirm = 1;
 }
 
 // Shows the delete buttons when the note under the cursor exists.
@@ -278,7 +278,7 @@ void ControllerPakMenu::showDeleteButtons() {
 }
 
 void ControllerPakMenu::focusIn() {
-    unk398 = 1;
+    focused = 1;
     gPakSaveMenu->ackPakChange();
 }
 
@@ -295,9 +295,9 @@ static inline ObjectNameTable* objectNames() {
 void ControllerPakMenu::deleteNote() {
     ObjectNameTable* names = objectNames();
     UiManager* hub = uiManager();
-    if (unk3A4) {
+    if (needsConfirm) {
         state = 1;
-        unk3A4 = 0;
+        needsConfirm = 0;
         hub->moveFocus((UiElement*)names->find("MCB6"));
         return;
     }
@@ -306,7 +306,7 @@ void ControllerPakMenu::deleteNote() {
     sprintf(name, entries[cursor].name);
     PakFileSystem* pak = paks->getPak();
     pak->deleteFile(name);
-    unk3A4 = 1;
+    needsConfirm = 1;
     state = 3;
     hideDeleteButtons();
     hub->moveFocus((UiElement*)names->find("MCB0"));

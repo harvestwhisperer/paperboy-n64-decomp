@@ -168,12 +168,12 @@ void GolAnimatedEntity::setupWithModel(GolModelBase* model, N64Skeleton* skel, G
 }
 
 void GolAnimatedEntity::setup(N64Skeleton* skel, GolAnimationTable* set, f32 radius) {
-    animRadius[0] = radius;
+    lodDist2[0] = radius;
     halfExtent = 0.0f;
-    yawRate = 0;
-    pitchRate = 0;
-    yawVel = 0;
-    pitchVel = 0;
+    scrollS = 0;
+    scrollT = 0;
+    scrollSpeedS = 0;
+    scrollSpeedT = 0;
     skeleton[0] = skel;
     animSet[0] = set;
     scale = 1.0f;
@@ -215,11 +215,11 @@ void GolAnimatedEntity::attachModelSkeleton(GolModelBase* model, N64Skeleton* sk
             break;
         }
     }
-    anim[i] = model;
+    models[i] = model;
     skeleton[i] = skel;
     posedFrame[i] = -1;
     animSet[i] = set;
-    animRadius[i] = radius;
+    lodDist2[i] = radius;
 }
 
 void GolAnimatedEntity::attachSkeleton(N64Skeleton* skel, GolAnimationTable* set, f32 radius) {
@@ -232,7 +232,7 @@ void GolAnimatedEntity::attachSkeleton(N64Skeleton* skel, GolAnimationTable* set
     skeleton[i] = skel;
     posedFrame[i] = -1;
     animSet[i] = set;
-    animRadius[i] = radius;
+    lodDist2[i] = radius;
 }
 
 void GolAnimatedEntity::setAnim(s32 anim) {
@@ -256,18 +256,18 @@ void GolAnimatedEntity::setAnimAt(s32 anim, s32 startFrame) {
 }
 
 void GolAnimatedEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* result) {
-    Vec3f* point = (Vec3f*)frustum->near.header;
+    Vec3f* point = &frustum->far.eye;
     Vec3f pos;
 
     getCenter(&pos);
     u32 i = 0;
-    if (animRadius[0] != 1e37f) {
+    if (lodDist2[0] != 1e37f) {
         Vec3f* p = &pos;
         f32 dx = point->x - p->x;
         f32 dy = point->y - p->y;
         f32 dz = point->z - p->z;
         f32 distSq = dx * dx + dy * dy + dz * dz;
-        while (animRadius[0] < distSq) {
+        while (lodDist2[0] < distSq) {
             i++;
             if (i >= N_ANIM_SLOTS) {
                 result->result = 0;
@@ -275,8 +275,8 @@ void GolAnimatedEntity::testFrustum(FrustumData* frustum, GolWorldEntity_Frustum
             }
         }
     }
-    result->pad = i;
-    if (anim[i] == NULL) {
+    result->lod = i;
+    if (models[i] == NULL) {
         result->result = 0;
         return;
     }
@@ -470,9 +470,9 @@ void GolAnimatedEntity::playAnim(s32 anim, s32 blendFrames, f32 startTime, s32 a
             blendTime = startTime;
             blend = 0.0f;
             blendRate = 1.0f / (f32)blendFrames;
-            unkA8 = a4;
-            unkC4 = a5;
-            if (unkA8 == 0) {
+            animAdvances = a4;
+            blendAdvances = a5;
+            if (animAdvances == 0) {
                 animVel.x = 0.0f;
                 animVel.y = 0.0f;
                 animVel.z = 0.0f;
@@ -504,7 +504,7 @@ void GolAnimatedEntity::update(s32 dt) {
                     flags |= 0x40000;
                 }
             } else {
-                if (unkA8 != 0) {
+                if (animAdvances != 0) {
                     f32 t = time + fdt * speed;
                     time = t;
                     f32 end = (f32)(animSet[0]->parts[animIndex].frames - 1);
@@ -515,7 +515,7 @@ void GolAnimatedEntity::update(s32 dt) {
                         time = end;
                     }
                 }
-                if (unkC4 != 0) {
+                if (blendAdvances != 0) {
                     f32 t = blendTime + (f32)dt * blendSpeed;
                     blendTime = t;
                     f32 end = (f32)(animSet[0]->parts[blendAnim].frames - 1);
@@ -570,7 +570,7 @@ void GolAnimatedEntity::update(s32 dt) {
 // Bounding sphere of slot `index`: the animation's (both animations' when blending) or the
 // model's, scaled.
 void GolAnimatedEntity::updateBounds(s32 index) {
-    GolModelBase* m = anim[index];
+    GolModelBase* m = models[index];
     if (m == NULL) {
         setHalfExtent(0.0f);
         return;
@@ -595,7 +595,7 @@ void GolAnimatedEntity::updateBounds(s32 index) {
             f32 dz = c.z - c2.z;
             radius += sqrtf(dx * dx + dy * dy + dz * dz);
         }
-        s = scale * anim[index]->getScale();
+        s = scale * models[index]->getScale();
     } else {
         c = m->boundCenter;
         s = scale;

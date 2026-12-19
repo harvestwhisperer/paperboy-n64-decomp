@@ -26,78 +26,78 @@ s32 CameraInput::processEvents() {
             case -1:
                 break;
             case 10:
-                unk68->unk1B0 = 0.01f;
+                driver->yawGoal = 0.01f;
                 break;
             case 12:
-                unk68->unk1B0 = -0.01f;
+                driver->yawGoal = -0.01f;
                 break;
             case 11:
             case 13:
-                unk68->unk1B0 = 0.0f;
+                driver->yawGoal = 0.0f;
                 break;
             case 14:
-                unk68->unk1B8 = -0.01f;
+                driver->pitchGoal = -0.01f;
                 break;
             case 16:
-                unk68->unk1B8 = 0.01f;
+                driver->pitchGoal = 0.01f;
                 break;
             case 15:
             case 17:
-                unk68->unk1B8 = 0.0f;
+                driver->pitchGoal = 0.0f;
                 break;
             case 18:
-                unk68->increaseSpeed();
+                driver->increaseSpeed();
                 break;
             case 20:
-                unk68->decreaseSpeed();
+                driver->decreaseSpeed();
                 break;
             case 22:
-                unk68->strafePlus();
+                driver->strafePlus();
                 break;
             case 23:
-                unk68->strafePlusOff();
+                driver->strafePlusOff();
                 break;
             case 24:
-                unk68->strafeMinus();
+                driver->strafeMinus();
                 break;
             case 25:
-                unk68->strafeMinusOff();
+                driver->strafeMinusOff();
                 break;
             case 26:
-                unk68->liftPlus();
+                driver->liftPlus();
                 break;
             case 27:
-                unk68->liftPlusOff();
+                driver->liftPlusOff();
                 break;
             case 28:
-                unk68->liftMinus();
+                driver->liftMinus();
                 break;
             case 29:
-                unk68->liftMinusOff();
+                driver->liftMinusOff();
                 break;
             case 30:
-                unk68->advancePlus();
+                driver->advancePlus();
                 break;
             case 31:
-                unk68->advancePlusOff();
+                driver->advancePlusOff();
                 break;
             case 32:
-                unk68->advanceMinus();
+                driver->advanceMinus();
                 break;
             case 33:
-                unk68->advanceMinusOff();
+                driver->advanceMinusOff();
                 break;
             case 34:
-                unk68->glidePlus();
+                driver->glidePlus();
                 break;
             case 35:
-                unk68->glidePlusOff();
+                driver->glidePlusOff();
                 break;
             case 36:
-                unk68->glideMinus();
+                driver->glideMinus();
                 break;
             case 37:
-                unk68->glideMinusOff();
+                driver->glideMinusOff();
                 break;
             case 38:
                 gChaseCamera->cycleZoom();
@@ -127,12 +127,12 @@ void CameraInput::reset() {
     clearState();
 }
 
-void CameraInput::vfunc5() {
+void CameraInput::release() {
 }
 
 void CameraInput::clearState() {
 }
 
 void CameraInput::updateAnalog(s32 a) {
-    unk68->setTurnInput(a, axes[0], axes[1], 0);
+    driver->setTurnInput(a, axes[0], axes[1], 0);
 }

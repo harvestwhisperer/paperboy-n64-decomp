@@ -1,12 +1,12 @@
 #include "common.h"
-#include "types/n64_material_set.h"
+#include "types/n64_material.h"
 
-void N64Material::func_8002EB08() {
+void N64Material::load() {
     if (flags & 1) {
-        func_8002EB00();
+        unload();
     }
     flags |= 1;
 }
 
-void N64Material::func_8002EB00() {
+void N64Material::unload() {
 }

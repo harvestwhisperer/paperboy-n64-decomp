@@ -1,11 +1,11 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80028F80	loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile	472					1	0		start
 80029158	__10GolTexture	60	0	0	align	-	1	0		no
-80029194	func_80029194	8	0	0	shared _vt.10GolTexture	-	0	0		no
+80029194	setParam__10GolTextureUs	8	0	0	shared _vt.10GolTexture	-	0	0		no
 8002919C	getFlags__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no
 800291A8	setFlags__10GolTextureUs	8	0	0	shared _vt.10GolTexture	-	0	0		no
-800291B0	func_800291B0	40	1	1	shared _vt.10GolTexture	-	0	0		ro-no
-800291D8	func_800291D8	40	0	0	shared _vt.10GolTexture	-	0	0		no
+800291B0	getImageName__10GolTextureP15GolResourceName	40	1	1	shared _vt.10GolTexture	-	0	0		ro-no
+800291D8	setImageName__10GolTextureP15GolResourceName	40	0	0	shared _vt.10GolTexture	-	0	0		no
 80029200	getColorKey__10GolTextureP9ColorRGBA	24	1	1	shared _vt.10GolTexture	-	0	0		ro-no
 80029218	setColorKey__10GolTextureP9ColorRGBA	36	0	0	shared _vt.10GolTexture	-	0	0		no
 8002923C	func_8002923C	12	0	0	shared _vt.10GolTexture	-	0	0		no
@@ -16,6 +16,6 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80029278	func_80029278	12	0	0	shared _vt.10GolTexture	-	0	0		no
 80029284	isFlipped__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no
 80029290	func_80029290	12	1	1	shared _vt.10GolTexture	-	0	0		ro-no
-8002929C	func_8002929C	12	0	0	shared _vt.10GolTexture	-	0	0		no
-800292A8	func_800292A8	12	0	0	shared _vt.10GolTexture	-	0	0		no
+8002929C	hasParam__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no
+800292A8	getParam__10GolTexture	12	0	0	shared _vt.10GolTexture	-	0	0		no
 800292B4	_._10GolTexture		0	0	shared _vt.10GolTexture	-	1	0		no

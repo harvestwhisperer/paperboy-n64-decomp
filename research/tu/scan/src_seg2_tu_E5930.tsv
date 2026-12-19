@@ -1,8 +1,8 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011D550	mirrorWithTrees__17GolBspModelEntity	92					0	0		start
 8011D5AC	draw__17GolBspModelEntityP15GolRenderDevice	48	0	0	-	-	1	0		no
-8011D5DC	setFirstSlot__17GolBspModelEntityP12GolModelBasePvf	32	0	0	shared _vt.17GolBspModelEntity	-	0	0		no
+8011D5DC	setFirstSlot__17GolBspModelEntityP12GolModelBaseP7BspTreef	32	0	0	shared _vt.17GolBspModelEntity	-	0	0		no
 8011D5FC	reset__17GolBspModelEntity	52	0	0	shared _vt.17GolBspModelEntity	-	1	0		no
-8011D630	setModelTree__17GolBspModelEntityP12GolModelBasePvf	56	1	1	shared _vt.17GolBspModelEntity	-	1	0		ro-no
+8011D630	setModelTree__17GolBspModelEntityP12GolModelBaseP7BspTreef	56	1	1	shared _vt.17GolBspModelEntity	-	1	0		ro-no
 8011D668	__17GolBspModelEntity	76	0	0	shared _vt.17GolBspModelEntity	-	1	0		no
 8011D6B4	getTree__17GolBspModelEntityl		0	0	-	-	0	0		no

@@ -1,5 +1,5 @@
 # src/seg3/directional_light  us rom 10F9E0-10FA40  vram 801476B0-80147710  2 functions
 # rodata: 1 labels 8012D000-8012D010
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | setDirection__12Unk_801476D4P5Vec3f | 801476B0 | 0x24 | - | - | movie_light_event:1 world:1 | - | math | 0 | - | - | -
-no | __12Unk_801476D4 | 801476D4 | 0x3C | - | - | movie:1 world:1 | - | gol_img_file_writer | 1 | - | - | -
+START | setDirection__16DirectionalLightP5Vec3f | 801476B0 | 0x24 | - | - | movie_light_event:1 world:1 | - | math | 0 | - | - | -
+no | __16DirectionalLight | 801476D4 | 0x3C | - | - | movie:1 world:1 | - | gol_img_file_writer | 1 | - | - | -

@@ -4,8 +4,7 @@
 #include "common.h"
 #include "types/menu_slider.h"
 
-// ui_vertical_slider's slider (vtable D_8012C538, constructor func_8013F3F4, destructor func_8013F3D0;
-// 0x190 bytes, made by the UI hub's makeSlider): action 5 moves the value up and action 7
+// ui_vertical_slider's slider (0x190 bytes, made by the UI hub's makeSlider): action 5 moves the value up and action 7
 // down (`step` +1/-1); actions 6 and 8 stop it and report the value (events 0x5B/0x5C).
 class UiVerticalSlider : public MenuSlider {
   public:

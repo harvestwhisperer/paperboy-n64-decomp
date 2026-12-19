@@ -2,22 +2,22 @@
 #include "types/level_db.h"
 
 LevelDb::LevelDb() {
-    unk0 = 0;
+    objectDescs = 0;
     sourceFile = NULL;
     levelName = NULL;
     description = NULL;
     date = NULL;
     textureFile = NULL;
     unk18 = NULL;
-    unk1C = 0;
-    unk20 = 0;
-    unk24 = 0;
-    unk34 = 0;
-    unk38 = 0;
-    unk3C = 0;
-    unk28 = 0;
-    unk2C = 0;
-    unk30 = 0;
+    cameraPos.x = 0;
+    cameraPos.y = 0;
+    cameraPos.z = 0;
+    cameraDir.x = 0;
+    cameraDir.y = 0;
+    cameraDir.z = 0;
+    cameraUp.x = 0;
+    cameraUp.y = 0;
+    cameraUp.z = 0;
 }
 
 LevelDb::~LevelDb() {
@@ -59,7 +59,7 @@ void LevelDb::clearStrings() {
     delete[] description;
     delete[] date;
     delete[] textureFile;
-    unk0 = 0;
+    objectDescs = 0;
     sourceFile = NULL;
     levelName = NULL;
     description = NULL;

@@ -1,10 +1,10 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-800E4060	askDeleteSave__11PakSaveMenu	292					2	0		start
+800E4060	overwriteSave__11PakSaveMenu	292					2	0		start
 800E4184	handleResult__11PakSaveMenul	1068	0	0	shared D_800B6F58	-	4	0		no
-800E45B0	isPakUnreadable__11PakSaveMenu	288	1	0	shared D_800B6F58	-	1	0		no
+800E45B0	isSaveMissing__11PakSaveMenu	288	1	0	shared D_800B6F58	-	1	0		no
 800E46D0	isPakFull__11PakSaveMenu	220	1	0	shared D_800B6F58	-	1	0		no
-800E47AC	wasPakSwapped__11PakSaveMenu	236	0	1	shared D_800B6F58	-	0	0		no
-800E4898	startMode__11PakSaveMenu	412	0	0	shared D_800B6F58	-	0	0		no
+800E47AC	isPakDamaged__11PakSaveMenu	236	0	1	shared D_800B6F58	-	0	0		no
+800E4898	repairPak__11PakSaveMenu	412	0	0	shared D_800B6F58	-	0	0		no
 800E4A34	loadGame__11PakSaveMenu	416	0	0	shared D_800B6F58	-	4	0		no
 800E4BD4	saveGame__11PakSaveMenu	548	0	0	shared D_800B6F58	-	2	0		no
 800E4DF8	startSave__11PakSaveMenu	588	0	0	shared D_800B6F58	-	2	0		no

@@ -2,18 +2,10 @@
 #define N64_MATERIAL_SET_H
 
 #include "common.h"
-#include "types/gol_material.h"
+#include "types/n64_material.h"
 #include "types/gol_name_table.h"
 
 class GolRenderDevice;
-
-// A material of a material set: GolMaterial with a loaded flag (flags bit 0). Known only from
-// the local vtable copy D_80002C28 (n64_material_set); its methods are in n64_material.
-struct N64Material : GolMaterial {
-    void func_8002EB00() asm("func_8002EB00"); // unloads (empty)
-    void func_8002EB08() asm("func_8002EB08"); // loads: unloads first if loaded
-};
-SIZE_ASSERT(N64Material, 0x24);
 
 // What a material set copies its materials' settings from (GolMaterialDatabase::createFromSource): known only
 // through that pointer; slot 1 fills in material `index`'s settings.
@@ -23,8 +15,8 @@ class MaterialSource {
 };
 
 // seg2 (gol_material_database): the base of a material set, a resource on the render device's list 0
-// (device at 0xC, next at 0x10). vfunc8 reads a material database
-// (".mdb", text or binary), vfunc9 copies the settings from a source, vfunc10 makes `count`
+// (device at 0xC, next at 0x10). load reads a material database
+// (".mdb", text or binary), createFromSource copies the settings from a source, createDefault makes `count`
 // default materials; loadMaterials loads every material not loaded yet.
 struct GolMaterialDatabase : GolNameTable {
     /* 0x0C */ GolRenderDevice* device;

@@ -11,10 +11,10 @@ class GolPaletteBase;
 struct TiledSurface;
 
 struct GolImgFile {
-    /* 0x000 */ u32 unk0;
-    /* 0x004 */ u32 unk4;
-    /* 0x008 */ u32 unk8;
-    /* 0x00C */ ColorRGBA* unkC;
+    /* 0x000 */ u32 headColorCount;
+    /* 0x004 */ u32 tailColorCount;
+    /* 0x008 */ u32 dstColorCount;
+    /* 0x00C */ ColorRGBA* dstColors;
     /* 0x010 */ GolFile file;
     /* 0x040 */ u32 width;
     /* 0x044 */ u32 height;
@@ -22,27 +22,24 @@ struct GolImgFile {
     /* 0x04C */ GolSurfaceFormat pixelFormat;
     /* 0x064 */ s32 unk64;
     /* 0x068 */ u32 paletteCount;
-    /* 0x06C */ u32 unk6C;
-    /* 0x070 */ s32 unk70;
-    /* 0x074 */ s32 unk74;
-    /* 0x078 */ s32 unk78;
-    /* 0x07C */ s32 unk7C;
-    /* 0x080 */ s32 unk80;
-    /* 0x084 */ s32 unk84;
-    /* 0x088 */ s32 unk88;
-    /* 0x08C */ s32 unk8C;
-    /* 0x090 */ s32 unk90;
-    /* 0x094 */ s32 unk94;
-    /* 0x098 */ u8 unk98;
-    /* 0x099 */ u8 unk99;
-    /* 0x09A */ u8 unk9A;
-    /* 0x09B */ u8 unk9B;
+    /* 0x06C */ u32 byteSteps;
+    /* 0x070 */ s32 opaqueAlpha;
+    /* 0x074 */ s32 srcRedShift;
+    /* 0x078 */ s32 srcGreenShift;
+    /* 0x07C */ s32 srcBlueShift;
+    /* 0x080 */ s32 srcAlphaShift;
+    /* 0x084 */ s32 dstRedShift;
+    /* 0x088 */ s32 dstGreenShift;
+    /* 0x08C */ s32 dstBlueShift;
+    /* 0x090 */ s32 dstAlphaShift;
+    /* 0x094 */ s32 hasColorKey;
+    /* 0x098 */ ColorRGBA keyColor; // the transparent colour, at the source's depth
     /* 0x09C */ ColorRGBA keyReplaceColor;
-    /* 0x0A0 */ u32 unkA0;
+    /* 0x0A0 */ u32 keyReplacePixel;
     /* 0x0A4 */ ColorRGBA palette[256];
-    /* 0x4A4 */ u8 unk4A4[0x100];
+    /* 0x4A4 */ u8 indexMap[0x100];
     /* 0x5A4 */ s32 unk5A4;
-    /* 0x5A8 */ s32 unk5A8;
+    /* 0x5A8 */ s32 remapBlack;
     /* 0x5AC */ // vtable
 
     GolImgFile();

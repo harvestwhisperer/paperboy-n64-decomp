@@ -4,7 +4,7 @@
 - Purpose: `ParticleSystem`, a particle system without a vtable: a pool of `Particle`s
   (`particle`; `new Particle[count]` from the heap `gParticleSystemHeapId` selects), kept on a free list
   and an active list linked through `Particle::unk40`, with age/lifetime in `unk34`/`unk38` and a
-  material in `unk3C`. `init__14ParticleSystemP12Unk_80123340llUl` sets it up with a model from a factory object
+  material in `unk3C`. `init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl` sets it up with a model from a factory object
   (`Unk_80123340`, slot 6 makes it, slot 19 releases it) and sizes the model
   (`GolModelBase::vfunc9(device, 1, verts, faces, commands, materials)`); `update__14ParticleSysteml` ages
   and moves the particles under `accel` (expired ones go back to the free list; with flag 0x10
@@ -25,13 +25,13 @@
   `gParticleSystemHeapId` (`-1`), then junk (`pad/seg2_801295D4`).
 - Types: `ParticleSystem` and the factory interface `Unk_80123340` in
   `include/types/particle_system.h`. Uses `GolModelBase`'s inline command-list writers
-  (`writeTriangleCmd__12GolModelBasellll`, `writeStripCmd__12GolModelBaselll`, `writeMaterialCmd__12GolModelBasell`, `writeEndCmd__12GolModelBasel`).
+  (`writeLoadVerticesCmd__12GolModelBasellll`, `writeFacesCmd__12GolModelBaselll`, `writeMaterialCmd__12GolModelBasell`, `writeEndCmd__12GolModelBasel`).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `init__14ParticleSystemP12Unk_80123340llUl` | set up: model from the factory, particle array | `effect_database`, seg3 | matching | |
+| `init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl` | set up: model from the factory, particle array | `effect_database`, seg3 | matching | |
 | `update__14ParticleSysteml` | age and move the particles | `particle_effect`, seg3, `draw__14ParticleSystemP15GolRenderDevice` | matching | |
 | `steerTowards__14ParticleSystemlffP5Vec3f` | steer the particles towards a point | `particle_effect` | matching | |
 | `takeParticle__14ParticleSystem` | take a free particle (or the oldest active one) | `spawn__14ParticleSystemP5Vec3fT1Ul` | matching | |
@@ -43,7 +43,7 @@
 | `freeAll__14ParticleSystem` | all particles to the free list | | matching | |
 | `reset__14ParticleSystem`, `stop__14ParticleSystem` | reset when running / stop (reset now or when empty) | seg3 | matching | |
 | `spawn__14ParticleSystemP5Vec3fT1Ul` | spawn a particle | `particle_effect`, seg3 | matching | |
-| `setShape__14ParticleSystemfffffP5Vec3f`, `setShapeAndMaterial__14ParticleSystemP11GolMaterialfffffP5Vec3f`, `setShapeAndColors__14ParticleSystemlllfffffP5Vec3f` | size, growth, radius, acceleration (and material / three words) | seg3, `particle_effect` | matching | |
+| `setShape__14ParticleSystemfffffP5Vec3f`, `setShapeAndMaterial__14ParticleSystemP11GolMaterialfffffP5Vec3f`, `setShapeAndColors__14ParticleSystemP17MaterialAnimTrackP11MaterialKeylfffffP5Vec3f` | size, growth, radius, acceleration (and material / three words) | seg3, `particle_effect` | matching | |
 | `release__14ParticleSystem`, `clearFields__14ParticleSystem` | release everything / clear the fields | destructor / constructor | matching | |
 | `_._14ParticleSystem`, `__14ParticleSystem` | destructor, constructor | `track_obj_manager`, seg3 | matching | |
 

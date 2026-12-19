@@ -30,9 +30,9 @@ s32 UiOptionItem::render() {
     if (desc != NULL) {
         char* option = desc->options[desc->index];
         if (this == gUiManager->focus) {
-            text->unk14 = 5;
+            text->color = 5;
         } else {
-            text->unk14 = 1;
+            text->color = 1;
         }
         text->drawShadowed(option, this, 0.0f, 0.0f, 0.5f);
     }

@@ -29,7 +29,7 @@ void AttachedMotion::update(s32 dt) {
 }
 
 void AttachedMotion::setParam(MotionState_Arg arg) {
-    unkC = arg.p;
+    target = (ScriptedObject*)arg.p;
 }
 
 // Stops the object where it faces.

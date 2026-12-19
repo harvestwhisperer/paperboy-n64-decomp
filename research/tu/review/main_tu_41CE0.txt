@@ -1,7 +1,7 @@
 # src/main/input_device  us rom 41CE0-42940  vram 800410E0-80041D40  54 functions
 # rodata: 6 labels 80004490-800045E0
 # data: 1 labels 80076180-80076380
-# table _vt.11InputDevice (input_device, 38 ptrs): init__11InputDevice onInput__11InputDevicelll _._11InputDevice disconnect__11InputDevice update__11InputDevicel isActive__11InputDevice getButtonCount__11InputDevice getAxisCount__11InputDevice getCodeName__11InputDevicel func_800414CC poll__11InputDevice enable__11InputDevice disable__11InputDevice pakCheck__11InputDevice  + elsewhere boot:24
+# table _vt.11InputDevice (input_device, 38 ptrs): init__11InputDevice onInput__11InputDevicelll _._11InputDevice disconnect__11InputDevice update__11InputDevicel isActive__11InputDevice getButtonCount__11InputDevice getAxisCount__11InputDevice getCodeName__11InputDevicel func_800414CC poll__11InputDevice enable__11InputDevice disable__11InputDevice motorReset__11InputDevice  + elsewhere boot:24
 # table _vt.16ControllerDevice (controller_device, 38 ptrs): isActive__11InputDevice getCodeName__11InputDevicel func_800414CC poll__11InputDevice enable__11InputDevice disable__11InputDevice  + elsewhere controller_device:32
 # table D_800054B8 (sfx_set, 2 ptrs): disconnect__11InputDevice update__11InputDevicel
 # table D_800054DC (sfx_player, 1 ptrs): getCodeName__11InputDevicel
@@ -9,7 +9,7 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | sendAxisChange__11InputDeviceffUl | 800410E0 | 0x190 | - | - | controller_device:1 | - | - | 0 | - | - | -
 open ro:- da:- | updateRepeat__11InputDevicel | 80041270 | 0x208 | - | update__11InputDevicel | - | - | direction_pad | 0 | - | - | -
-no | pakCheck__11InputDevice | 80041478 | 0x28 | - | - | tbl:_vt.11InputDevice | - | - | 0 | - | - | -
+no | motorReset__11InputDevice | 80041478 | 0x28 | - | - | tbl:_vt.11InputDevice | - | - | 0 | - | - | -
 ro-no ro:shared _vt.11InputDevice da:- | disable__11InputDevice | 800414A0 | 0xC | - | - | tbl:_vt.11InputDevice tbl:_vt.16ControllerDevice | - | - | 0 | - | - | -
 no | enable__11InputDevice | 800414AC | 0xC | - | - | tbl:_vt.11InputDevice tbl:_vt.16ControllerDevice | - | - | 0 | - | - | 1: demo_recording
 no | isActive__11InputDevice | 800414B8 | 0xC | - | - | tbl:_vt.11InputDevice tbl:_vt.16ControllerDevice | - | - | 0 | - | - | 11: movie_event movie_set world gol_font_base gol_texture_set n64_skeleton
@@ -17,8 +17,8 @@ no | poll__11InputDevice | 800414C4 | 0x8 | - | - | tbl:_vt.11InputDevice tbl:_v
 no | func_800414CC | 800414CC | 0x8 | - | - | tbl:_vt.11InputDevice tbl:_vt.16ControllerDevice tbl:D_80005520 | - | - | 0 | - | - | -
 no | getAxisCount__11InputDevice | 800414D4 | 0x8 | - | - | tbl:_vt.11InputDevice | - | - | 0 | - | - | -
 no | getButtonCount__11InputDevice | 800414DC | 0x8 | - | - | tbl:_vt.11InputDevice | - | - | 0 | - | - | -
-no | removeListener__11InputDevicePv | 800414E4 | 0x80 | - | - | - | - | - | 0 | - | - | -
-no | addListener__11InputDevicePv | 80041564 | 0x1C | - | - | - | - | - | 0 | - | - | -
+no | removeListener__11InputDeviceP12DirectionPad | 800414E4 | 0x80 | - | - | - | - | - | 0 | - | - | -
+no | addListener__11InputDeviceP12DirectionPad | 80041564 | 0x1C | - | - | - | - | - | 0 | - | - | -
 ro-no ro:shared _vt.11InputDevice da:- | getDirection__11InputDevicell | 80041580 | 0x15C | - | - | - | - | math | 4 | - | - | -
 no | onInput__11InputDevicelll | 800416DC | 0x1C | - | - | tbl:_vt.11InputDevice controller_device:1 | - | - | 0 | - | - | -
 no | resetRepeatAxes__11InputDevice | 800416F8 | 0x78 | - | - | - | - | - | 0 | - | - | -
@@ -53,11 +53,11 @@ open ro:- da:- | func_80041CB0 | 80041CB0 | 0xC | - | - | - | - | - | 0 | - | - 
 no | getDeviceType__11InputDevice | 80041CBC | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_img_file n64_model ui_manager
 no | getRepeatMask__11InputDevice | 80041CC8 | 0xC | - | - | - | - | - | 0 | - | - | 4: tiled_surface input_manager gol_file_parser gol_entity_group
 no | getName__11InputDevice | 80041CD4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_80041CDC | 80041CDC | 0xC | - | - | - | - | - | 0 | - | - | 9: world gol_img_file pak_note_name level_table world_level_db ui_level_db
-no | func_80041CE8 | 80041CE8 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_img_file gol_model_base gol_render_device
+no | getNumAxes__11InputDevice | 80041CDC | 0xC | - | - | - | - | - | 0 | - | - | 9: world gol_img_file pak_note_name level_table world_level_db ui_level_db
+no | getNumButtons__11InputDevice | 80041CE8 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_img_file gol_model_base gol_render_device
 no | getRepeatRate__11InputDevice | 80041CF4 | 0xC | - | - | - | - | - | 0 | - | - | 3: mus_sound_source input_manager gol_entity_group
 open ro:- da:- | getHandler__11InputDevice | 80041D00 | 0xC | - | - | - | - | - | 0 | - | - | 2: game_object game_component
-no | func_80041D0C | 80041D0C | 0x10 | - | - | - | - | - | 0 | - | - | -
+no | getCodeType__10InputEvent | 80041D0C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | Input_GetCodeType | 80041D1C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getAnalogHooks__11InputDevice | 80041D28 | 0xC | - | - | - | - | - | 0 | - | - | 6: movie_model_event movie_camera_event world gol_model_base level_table bsp_tree
 no | isEnabled__11InputDevice | 80041D34 | 0xC | - | - | - | - | - | 0 | - | - | 9: movie_event gol_font_table gol_model_base string_hash_table track_obj_manager object_table

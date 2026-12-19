@@ -4,6 +4,6 @@
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | _._12Unk_800B8DA0 | 800FAA70 | 0x24 | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 1 | - | - | -
 no | __12Unk_800B8DA0 | 800FAA94 | 0x34 | - | - | - | - | scripted_object | 1 | - | - | -
-no | release__12Unk_800B8DA0 | 800FAAC8 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object pulsing_object tu_CA5E0 tu_CA700
-no | advance__12Unk_800B8DA0l | 800FAAE4 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 8: ui_element billboard_object tu_CA5E0 tu_CA700 tu_CA7B0 tu_D01A0
-ro-no ro:shared _vt.12Unk_800B8DA0 da:- | reset__12Unk_800B8DA0 | 800FAB00 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 6: billboard_object tu_CA700 tu_CA7B0 collectable tu_D01A0 tu_D03F0
+no | release__12Unk_800B8DA0 | 800FAAC8 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 11: camera_driver ui_element billboard_object pulsing_object house_object bright_object
+no | advance__12Unk_800B8DA0l | 800FAAE4 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 8: ui_element billboard_object house_object bright_object tu_CA7B0 vehicle_object
+ro-no ro:shared _vt.12Unk_800B8DA0 da:- | reset__12Unk_800B8DA0 | 800FAB00 | 0x1C | - | - | tbl:_vt.12Unk_800B8DA0 | - | scripted_object | 0 | - | - | 6: billboard_object bright_object tu_CA7B0 collectable vehicle_object character_object

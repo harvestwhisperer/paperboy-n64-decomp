@@ -8,7 +8,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DB87C	drawPowerUp__8RoundHudP15ObjectNameTable	1104	0	0	shared D_800B61AC	ok	16	0		no
 800DBCCC	drawBonusIcons__8RoundHudP15ObjectNameTableP9UiManager	336	0	0	shared D_800B61AC	ok	10	0		no
 800DBE1C	setBar__8RoundHudUlUlPCc	436	0	0	shared D_800B61AC	ok	0	0		no
-800DBFD0	flashHighlight__8RoundHud	12	1	1	shared D_800B61AC	ok	0	0		ro-no
+800DBFD0	flashCount__8RoundHud	12	1	1	shared D_800B61AC	ok	0	0		ro-no
 800DBFDC	resetBar__8RoundHudPCc	72	0	0	shared D_800B61AC	ok	0	0		no
 800DC024	drawCountdown__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	316	0	0	shared D_800B61AC	ok	11	0		no
 800DC160	func_800DC160	8	1	1	shared D_800B61A4	ok	0	0		ro-no
@@ -19,8 +19,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DC22C	drawMapScreen__8RoundHud	52	0	0	shared D_800B61A4	ok	0	0		no
 800DC260	drawScoreNote__8RoundHudP12TextRendererP15ObjectNameTableP9UiManager	196	1	1	shared D_800B61A4	ok	5	0		ro-no
 800DC324	offsetPowerUpIcon__8RoundHud	28	0	0	shared D_800B61A4	ok	2	0		no
-800DC340	offsetSubText__8RoundHud	96	1	1	shared D_800B61A4	ok	3	0		ro-no
-800DC3A0	offsetScoreText__8RoundHud	28	1	1	shared D_800B61A4	ok	2	0		ro-no
+800DC340	offsetPointsText__8RoundHud	96	1	1	shared D_800B61A4	ok	3	0		ro-no
+800DC3A0	offsetTimeText__8RoundHud	28	1	1	shared D_800B61A4	ok	2	0		ro-no
 800DC3BC	drawCameraMode__8RoundHud	92	0	0	shared D_800B61A4	ok	2	0		no
 800DC418	findElements__8RoundHud	188	0	0	shared D_800B61A4	ok	7	0		no
 800DC4D4	initHouseCount__8RoundHud	52	0	0	align	ok	0	0		no
@@ -40,7 +40,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DDCA4	enterScreen__9UiManagerP9UiElement	356	0	1	shared D_800B68D0	shared gFrontEndActions	1	0		no
 800DDE08	placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f	392	0	0	shared D_800B68D0	shared gFrontEndActions	1	0		no
 800DDF90	showLevelSelect__9UiManager	1132	1	0	shared D_800B68D0	shared gFrontEndActions	1	0		no
-800DE3FC	setTrickScore__9UiManagerPCc	156	0	0	shared D_800B6590	shared gFrontEndActions	0	0		no
+800DE3FC	setTrickTime__9UiManagerPCc	156	0	0	shared D_800B6590	shared gFrontEndActions	0	0		no
 800DE498	setTrickPoints__9UiManagerPCc	92	0	0	shared D_800B6590	shared gFrontEndActions	0	0		no
 800DE4F4	setTrickName__9UiManagerPCc	60	0	1	shared D_800B6590	shared gFrontEndActions	0	0		no
 800DE530	isLevelPlayable__9UiManagerUc	124	1	0	shared D_800B6590	shared gFrontEndActions	0	0		no
@@ -78,7 +78,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DF36C	makeSoundSlider__9UiManagerP12ObjectRecord	136	0	0	shared _vt.9UiManager	-	0	0		no
 800DF3F4	makeOptionItem__9UiManagerP12ObjectRecord	136	0	1	shared _vt.9UiManager	-	0	0		no
 800DF47C	makeLevelSign__9UiManagerP12ObjectRecord	136	0	0	shared _vt.9UiManager	-	0	0		no
-800DF504	func_800DF504	136	0	1	shared _vt.9UiManager	-	0	0		no
+800DF504	makeBackgroundItem__9UiManagerP12ObjectRecord	136	0	1	shared _vt.9UiManager	-	0	0		no
 800DF58C	makeScrollLines__9UiManagerP12ObjectRecord	136	0	0	shared _vt.9UiManager	-	0	0		no
 800DF614	makeTitleFlight__9UiManagerP12ObjectRecord	136	0	1	shared _vt.9UiManager	-	0	0		no
 800DF69C	makePakMenu__9UiManagerP12ObjectRecord	136	0	0	shared _vt.9UiManager	-	0	0		no
@@ -97,7 +97,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800DFB00	isScoreNoteShown__9UiManager	12	1	0	-	-	0	0		no
 800DFB0C	isMapShown__9UiManager	12	0	1	-	-	0	0		no
 800DFB18	getIntroStep__9UiManager	12	0	0	-	-	0	0		no
-800DFB24	getTrickScore__9UiManager	8	0	0	-	-	0	0		no
+800DFB24	getTrickTime__9UiManager	8	0	0	-	-	0	0		no
 800DFB2C	getTrickPoints__9UiManager	8	0	1	-	-	0	0		no
 800DFB34	getTrickName__9UiManager	8	0	0	-	-	0	0		no
 800DFB3C	isIntroRunning__9UiManager	12	0	1	-	-	0	0		no

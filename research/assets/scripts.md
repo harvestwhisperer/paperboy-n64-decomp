@@ -13,8 +13,8 @@ Code (src/include/atlas; not made):
   `effectCount`/`effectNames`.
 - `CompiledScript` (include/types/compiled_script.h): `unk0` → `event`, `unk4` → `group`,
   `unk5` → `region`.
-- `Path::unk10` → `global` (Global = 1, Local = 0); `GroupDef::unk10` → `index` (the group's `G`).
-- `ScriptedObject::unk10C` → `variantRegion`, `unk10D` → `pathIndex` (set by the `R`/`P` opcodes).
+- `Path::global` → `global` (Global = 1, Local = 0); `GroupDef::index` → `index` (the group's `G`).
+- `ScriptedObject::variantRegion` → `variantRegion`, `unk10D` → `pathIndex` (set by the `R`/`P` opcodes).
 - `OdbFile` (odb_reader): section 0x2C's table (`unk8`) holds `AS_*` tokens per animation
   (`ACBOSS.ODB`: AS_IDLE, AS_SHOOT, ... match its OBB's states); `enterBehavior` looks the
   state's token up in it. Worker G's ODB.tsv can take the names from OBB.tsv's `AS` context.

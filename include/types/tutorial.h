@@ -17,7 +17,7 @@ class Tutorial {
     /* 0x08 */ Player* player;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ s32 timer;   // ms
-    /* 0x14 */ s32 hidden;  // tested by the level table (level_table) on level 0
+    /* 0x14 */ s32 exitReached;  // tested by the level table (level_table) on level 0
 
     Tutorial();
     ~Tutorial();
@@ -30,13 +30,13 @@ class Tutorial {
     void testBackFlip(s32 dt);
     void testSpin(s32 dt);
     void testRampJump(s32 dt);
-    void func_800EA514(s32 dt) asm("func_800EA514");
-    void func_800EA570(s32 dt) asm("func_800EA570");
-    void func_800EA5CC(s32 dt) asm("func_800EA5CC");
-    void func_800EA628(s32 dt) asm("func_800EA628");
+    void testUsePowerup(s32 dt);
+    void testTurbo(s32 dt);
+    void testTrashCan(s32 dt);
+    void testWindow(s32 dt);
     void testPorchDelivery(s32 dt);
     void testMailboxDelivery(s32 dt);
-    void func_800EA73C(s32 dt) asm("func_800EA73C");
+    void testBundle(s32 dt);
     void nextStep();                 // next step
     void addTime(s32 dt);           // advances the timer
     void runTimedStep(s32 dt, s32 duration);

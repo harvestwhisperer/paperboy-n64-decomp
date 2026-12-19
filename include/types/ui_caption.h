@@ -4,7 +4,7 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// ui_caption's menu item (vtable _vt.9UiCaption, constructor __9UiCaption, destructor _._9UiCaption):
+// ui_caption's menu item:
 // a caption that blinks (on/off times) or scrolls between two heights, for a time, after a
 // delay. Its properties block is type 5 (ObjectRecord_Props5).
 class UiCaption : public UiElement {
@@ -32,10 +32,10 @@ class UiCaption : public UiElement {
     void releaseDown();
     s32 pressUp();
     void releaseUp();
-    void vfunc71() asm("func_800E9DDC");
-    void vfunc72() asm("func_800E9DD4");
-    void vfunc73() asm("func_800E9DCC");
-    void vfunc74() asm("func_800E9DC4");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void updateBlink(s32 dt, ObjectRecord_Props5* desc); // blinks
     void updateScroll(s32 dt, ObjectRecord_Props5* desc); // scrolls

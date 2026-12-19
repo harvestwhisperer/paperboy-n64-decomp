@@ -36,11 +36,11 @@ void Game_RunState(GameSubContext* self) {
 
     sSessionRunner = new SessionRunner;
     if (self->getNextState() == 7) {
-        app = gGameContextPtr->unk48;
+        app = gGameContextPtr->app;
         controllers = app->getControllerSystem();
-        if (self->unkC == 0) {
+        if (self->bootRepairTried == 0) {
             var_s0 = 0;
-            if (GameState_IsStartHeldAtBoot() == 0 && self->unk10 == 0) {
+            if (GameState_IsStartHeldAtBoot() == 0 && self->autoRun == 0) {
                 var_s0 = (u32)controllers->count > 0U;
             }
             if (var_s0 != 0) {
@@ -50,17 +50,17 @@ void Game_RunState(GameSubContext* self) {
                 if (osTvType != 0) {
 #endif
                     self->setNextState(1);
-                    if (self->unk5B4 == 0) {
+                    if (self->skipCinemas == 0) {
                         self->setNextState(6);
                     }
-                    if (self->unk11C == 0) {
+                    if (self->useFrontEnd == 0) {
                         self->setNextState(5);
                     }
                 } else {
-                    self->unk8 = 1;
+                    self->pakMenuAtBoot = 1;
                 }
             } else {
-                self->unk8 = 1;
+                self->pakMenuAtBoot = 1;
             }
         }
     }

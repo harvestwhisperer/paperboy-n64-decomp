@@ -9,22 +9,22 @@ class GolRenderDevice;
 class N64Camera;
 class CameraDriver;
 
-// camera_rig's camera rig (constructor __9CameraRig, 0x40 bytes, one instance gCameraRig, built
+// camera_rig's camera rig (0x40 bytes, one instance gCameraRig, built
 // by game_session): two cameras made by the platform's factory and registered with the render
-// device (unk8 the game view, set up from the game's view angle and clip distances; unkC a
-// fixed one), the start position and orientation of unk8, and the round objects
-// (CameraDriver) that drive them, one of them selected (unk3C).
+// device (gameCamera the game view, set up from the game's view angle and clip distances; uiCamera a
+// fixed one), the start position and orientation of gameCamera, and the round objects
+// (CameraDriver) that drive them, one of them selected (selectedDriver).
 class CameraRig {
   public:
     /* 0x00 */ N64Platform* factory;
     /* 0x04 */ GolRenderDevice* device;
-    /* 0x08 */ N64Camera* unk8;
-    /* 0x0C */ N64Camera* unkC;
-    /* 0x10 */ CameraDriver* unk10[2];
-    /* 0x18 */ Vec3f unk18;
-    /* 0x24 */ Vec3f unk24;
-    /* 0x30 */ Vec3f unk30;
-    /* 0x3C */ s32 unk3C;
+    /* 0x08 */ N64Camera* gameCamera;
+    /* 0x0C */ N64Camera* uiCamera;
+    /* 0x10 */ CameraDriver* drivers[2];
+    /* 0x18 */ Vec3f startPos;
+    /* 0x24 */ Vec3f startDir;
+    /* 0x30 */ Vec3f startUp;
+    /* 0x3C */ s32 selectedDriver;
 
     CameraRig();
     ~CameraRig();

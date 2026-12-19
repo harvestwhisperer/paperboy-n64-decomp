@@ -22,7 +22,7 @@ class MusSoundBank;
 
 class GameObject; // the game object a sound belongs to (seg2)
 
-// One of the player's eight voices (sfx_voice, constructor __8SfxVoice): a positioned sound of a
+// One of the player's eight voices (sfx_voice): a positioned sound of a
 // loaded bank that follows a position (or the listener), restarts when it loops and fades out
 // while its owner allows it.
 class SfxVoice {
@@ -64,7 +64,7 @@ SIZE_ASSERT(SfxVoice, 0x34);
 class SfxPlayer {
   public:
     /* 0x00 */ s32 active;
-    /* 0x04 */ s32 unk4;
+    /* 0x04 */ s32 fadeVoices;
     /* 0x08 */ SoundListener* listener; // the audio driver's (GameMusic::createListener)
     /* 0x0C */ SfxSetTable* sets;
     /* 0x10 */ SfxRegistry* sounds;

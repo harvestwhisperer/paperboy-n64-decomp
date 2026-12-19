@@ -1,0 +1,8 @@
+# kind	old	new	status	why
+method	func_800CA40C	beginScene	tentative	TrackObjManager: device->beginScene(1); inlined into drawWorld
+method	func_800CA3E0	endScene	tentative	TrackObjManager: device->endScene()
+method	func_800CA3D8	update	tentative	TrackObjManager: empty; the frame calls it with dt right after CollisionManager::update
+method	func_800F4A8C	release	tentative	ObjectDesc: frees the unk18 array; ObjectDescDb::remove calls it before the delete
+method	func_800F4AC4	init	tentative	ObjectDesc: empty; ObjectDescDb::add calls it on each new description
+data	D_801272C0	gDrawObjects	tentative	drawWorld draws the round's objects while it is set (1, never written)
+data	D_801272C4	gDrawCollisionWorld	tentative	drawWorld renders the collision world's object while it is set (1, never written)

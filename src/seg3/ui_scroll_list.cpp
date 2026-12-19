@@ -39,16 +39,16 @@ void UiScrollList::releaseDown() {
 void UiScrollList::releaseUp() {
 }
 
-void UiScrollList::vfunc71() {
+void UiScrollList::pressCLeft() {
 }
 
-void UiScrollList::vfunc72() {
+void UiScrollList::pressCUp() {
 }
 
-void UiScrollList::vfunc73() {
+void UiScrollList::pressCDown() {
 }
 
-void UiScrollList::vfunc74() {
+void UiScrollList::pressCRight() {
 }
 
 u8 UiScrollList::getSelected() {
@@ -83,9 +83,9 @@ void UiScrollList_Relayout(UiElement* e) {
     ((UiScrollList*)e)->scrollItems(0);
 }
 
-// The type-3 properties block's spacing (its unk54 word holds a float here).
+// The type-3 properties block's spacing (`rowSpacing`).
 f32 UiScrollList::getRowSpacing() {
-    return *(f32*)&((ObjectRecord_Props3*)props)->rowSpacing;
+    return ((ObjectRecord_Props3*)props)->rowSpacing;
 }
 
 // The type-3 properties block's rows shown at a time.
@@ -121,7 +121,7 @@ s32 UiScrollList::render() {
         char* caption = props->text;
         if (caption != NULL) {
             text->draw(caption, this, 0.0f, 0.0f, 1.5f);
-            text->unk14 = 1;
+            text->color = 1;
         }
     }
     return 0;

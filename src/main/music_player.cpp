@@ -56,17 +56,17 @@ void MusicPlayer::setVolume(u8 volume) {
 }
 
 // Sets a volume flag, marking the volume to update.
-void MusicPlayer_SetTempoFlag(MusicPlayer* self, s32 flag) {
-    if (!(self->flags & flag)) {
-        self->flags = self->flags | 0x20 | flag;
+void MusicPlayer::setTempoFlag(s32 flag) {
+    if (!(this->flags & flag)) {
+        this->flags = this->flags | 0x20 | flag;
     }
 }
 
 // Clears a volume flag (flag 0x10 never), marking the volume to update. Called as free
 // functions on gMusicPlayer (game_sub_context).
-void MusicPlayer_ClearTempoFlag(MusicPlayer* self, s32 flag) {
-    if (!(flag & 0x10) && (self->flags & flag)) {
-        self->flags = (self->flags | 0x20) & ~flag;
+void MusicPlayer::clearTempoFlag(s32 flag) {
+    if (!(flag & 0x10) && (this->flags & flag)) {
+        this->flags = (this->flags | 0x20) & ~flag;
     }
 }
 

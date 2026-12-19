@@ -134,26 +134,23 @@ s32 DirectionPad::shutdown() {
 }
 
 // Per tick: a changed direction is reported once it has held for 50 time units.
-s32 DirectionPad_Tick(void* listener, s32 timestamp, void* device) {
-    DirectionPad* l = (DirectionPad*)listener;
-    InputDevice* dev = (InputDevice*)device;
-
-    if (l->settleTime != 0) {
-        if ((u32)timestamp >= l->settleTime) {
-            s32 old = l->direction;
-            l->settleTime = 0;
-            l->direction = l->getHeldDirection(dev);
+s32 DirectionPad::tick(s32 timestamp, InputDevice* dev) {
+    if (this->settleTime != 0) {
+        if ((u32)timestamp >= this->settleTime) {
+            s32 old = this->direction;
+            this->settleTime = 0;
+            this->direction = this->getHeldDirection(dev);
             if (dev->handler != NULL) {
                 if (old != 0) {
-                    dev->handler->onReleased((ControllerDevice*)dev, DIRECTION_CODE(l, old), timestamp);
+                    dev->handler->onReleased((ControllerDevice*)dev, DIRECTION_CODE(this, old), timestamp);
                 }
-                if (l->direction != 0) {
-                    dev->handler->onPressed((ControllerDevice*)dev, DIRECTION_CODE(l, l->direction), timestamp);
+                if (this->direction != 0) {
+                    dev->handler->onPressed((ControllerDevice*)dev, DIRECTION_CODE(this, this->direction), timestamp);
                 }
             }
         }
-    } else if (l->direction != l->getHeldDirection(dev)) {
-        l->settleTime = timestamp + 50;
+    } else if (this->direction != this->getHeldDirection(dev)) {
+        this->settleTime = timestamp + 50;
     }
     return 1;
 }
@@ -163,12 +160,9 @@ s32 DirectionPad::wrapIndex(s32 index) {
 }
 
 // Key repeat: re-sends the current direction.
-s32 DirectionPad_OnKeyRepeat(void* listener, s32 timestamp, void* device) {
-    DirectionPad* l = (DirectionPad*)listener;
-    InputDevice* dev = (InputDevice*)device;
-
-    if (l->direction != 0) {
-        dev->handler->onRepeat(dev, DIRECTION_CODE(l, l->direction), timestamp);
+s32 DirectionPad::onKeyRepeat(s32 timestamp, InputDevice* dev) {
+    if (this->direction != 0) {
+        dev->handler->onRepeat(dev, DIRECTION_CODE(this, this->direction), timestamp);
     }
     return 1;
 }

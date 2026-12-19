@@ -49,6 +49,6 @@ shown.
   cinema) replaced the readers' literals; the coordinator named the variable and event ids in
   the motion, object and collision code. Placeholder keyword names (`Unk2B`, `Kind1`, `Class6`)
   mark values a reader handles without a known meaning.
-- Skipped (the code contradicts or does not settle them): `GolFontBase::unk2C` (the header has
-  the pen position there), `Props4::unk88/unkA4` (types do not fit), the handlers of command keys
+- Skipped (the code contradicts or does not settle them): `GolFontBase::imageName` (the header has
+  the pen position there), `Props4::mapAngle/unkA4` (types do not fit), the handlers of command keys
   0x99/0xA3/0xA5, names for sound ids 0xE8..0x106.

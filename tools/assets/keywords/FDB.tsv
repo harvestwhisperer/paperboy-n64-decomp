@@ -1,9 +1,9 @@
-# FDB keywords: GolFontTable::load (src/main/gol_font_table.cpp). Flags are GolFontBase::unk28.
+# FDB keywords: GolFontTable::load (src/main/gol_font_table.cpp). Flags are GolFontBase::flags.
 value	name	context	status	evidence
 0x27	Font		tentative	GolFontTable::load: the list keyword (beginArray) and each entry's, then the name (8 chars, also the image's name)
 0x28	Bmp		tentative	GolFontTable::load flags |= 8 (clears 0x10): GolFontBase::build reads the image with gBmpReader
 0x29	Tga		tentative	GolFontTable::load flags |= 0x10 (clears 8): gTgaReader; in no file
-0x2a	ColorKey		tentative	GolFontTable::load flags |= 0x20, readInt r g b into GolFontBase::unk34 (the image's transparent colour)
+0x2a	ColorKey		tentative	GolFontTable::load flags |= 0x20, readInt r g b into GolFontBase::colorKey (the image's transparent colour)
 0x2b	Chars		tentative	GolFontTable::readCharList: [ one-character strings or ints ], the glyphs after the space, in image order
-0x2c	Spacing		tentative	GolFontTable::load readInt into GolFontBase::unk1C (getSpacing)
-0x2d	Color		tentative	GolFontTable::load readInt r g b into GolFontBase::unk38 (getColor; default white); in no file
+0x2c	Spacing		tentative	GolFontTable::load readInt into GolFontBase::spacing (getSpacing)
+0x2d	Color		tentative	GolFontTable::load readInt r g b into GolFontBase::color (getColor; default white); in no file

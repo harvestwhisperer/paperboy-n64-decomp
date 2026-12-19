@@ -1,6 +1,6 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80119080	releaseResource__6Effect	52					1	0		start
-801190B4	takeResource__6EffectP12Unk_800CAA20	56	0	0	shared _vt.6Effect	-	1	0		no
+801190B4	takeResource__6EffectP8TrackObj	56	0	0	shared _vt.6Effect	-	1	0		no
 801190EC	deactivate__6Effect	8	0	0	shared _vt.6Effect	-	1	0		no
 801190F4	activate__6Effect	12	0	0	shared _vt.6Effect	-	1	0		no
 80119100	draw__6Effect	56	1	1	shared _vt.6Effect	-	1	0		ro-no

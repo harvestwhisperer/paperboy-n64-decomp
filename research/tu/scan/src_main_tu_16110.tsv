@@ -2,13 +2,13 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80015510	packColor__16GolSurfaceFormatPCUc	544					0	0		start
 80015730	unpackColor__16GolSurfaceFormatUlPUc	572	1	1	-	-	0	0		open
 8001596C	ctzPaletteMask__16GolSurfaceFormat	60	0	0	-	-	0	0		no
-800159A8	ctzUnk10__16GolSurfaceFormat	56	0	0	-	-	0	0		no
+800159A8	ctzMaskIntensity__16GolSurfaceFormat	56	0	0	-	-	0	0		no
 800159E0	ctzMaskAlpha__16GolSurfaceFormat	56	1	1	-	-	0	0		open
 80015A18	ctzMaskBlue__16GolSurfaceFormat	56	0	0	-	-	0	0		no
 80015A50	ctzMaskGreen__16GolSurfaceFormat	56	1	1	-	-	0	0		open
 80015A88	ctzMaskRed__16GolSurfaceFormat	56	0	0	-	-	0	0		no
 80015AC0	bitWidthPaletteMask__16GolSurfaceFormat	88	1	1	-	-	0	0		open
-80015B18	bitWidthUnk10__16GolSurfaceFormat	84	0	0	-	-	0	0		no
+80015B18	bitWidthMaskIntensity__16GolSurfaceFormat	84	0	0	-	-	0	0		no
 80015B6C	bitWidthMaskAlpha__16GolSurfaceFormat	84	0	0	-	-	0	0		no
 80015BC0	bitWidthMaskBlue__16GolSurfaceFormat	84	1	1	-	-	0	0		open
 80015C14	bitWidthMaskGreen__16GolSurfaceFormat	84	0	0	-	-	0	0		no

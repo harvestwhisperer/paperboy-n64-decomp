@@ -25,7 +25,7 @@ class TimedEvent {
 };
 SIZE_ASSERT(TimedEvent, 0x1C);
 
-// round_clock: the round's clock (one instance, gRoundClock; the game session's unk28): the time
+// round_clock: the round's clock (one instance, gRoundClock; GameSession::roundClock): the time
 // limit and what is left of it in seconds, the elapsed time in ms (slowed to a sixth while
 // `slow` lasts), the frame rate, and a queue of timed events (`events`, kept sorted by time in
 // `active`, the unused ones in `free`).
@@ -33,19 +33,19 @@ class RoundClock {
   public:
     /* 0x0000 */ s32 unk0;
     /* 0x0004 */ s32 unk4;       // 0x96 when built
-    /* 0x0008 */ s32 unk8;
+    /* 0x0008 */ s32 held;
     /* 0x000C */ s32 slow;       // set: time runs at a sixth for `slowLeft` ms
     /* 0x0010 */ u32 slowLeft;
     /* 0x0014 */ s32 limit;      // seconds
-    /* 0x0018 */ s32 unk18;      // 4, or 9 on a kind-7 level
+    /* 0x0018 */ s32 endDelay;      // 4, or 9 on a kind-7 level
     /* 0x001C */ s32 left;       // seconds: limit - elapsed / 1000
     /* 0x0020 */ s32 elapsed;    // ms
     /* 0x0024 */ u32 dt;         // ms of the last frame
     /* 0x0028 */ f32 dtSeconds;
     /* 0x002C */ s32 shown;      // `left` while positive
-    /* 0x0030 */ s32 unk30;
+    /* 0x0030 */ s32 timed;
     /* 0x0034 */ s32 running;
-    /* 0x0038 */ s32 unk38;
+    /* 0x0038 */ s32 ending;
     /* 0x003C */ u32 clock;      // ms, not slowed
     /* 0x0040 */ s32 unk40;
     /* 0x0044 */ s32 frames;
@@ -70,9 +70,9 @@ class RoundClock {
     void func_800CF5FC() asm("func_800CF5FC");
     void warnThirtySeconds();
     void stop();
-    void func_800CF644() asm("func_800CF644");
+    void startEnding(); // the round has ended: stops the clock and starts the closing camera moves
     // The same function as game_session_clock calls it, with an argument it ignores.
-    void func_800CF644(GameSession* unused) asm("func_800CF644");
+    void startEnding(GameSession* unused) asm("startEnding__10RoundClock");
     void release();
     void unqueue(TimedEvent* event);
     void fireDueEvents(u32 dt);

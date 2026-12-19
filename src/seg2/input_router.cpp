@@ -43,18 +43,18 @@ void InputRouter::clearQueues() {
 }
 
 s32 InputRouter::hasRumblePak() {
-    input = gGameContextPtr->unk48->getControllerSystem();
+    input = gGameContextPtr->app->getControllerSystem();
     for (u8 i = 0; i < 1; i++) {
         ControllerDevice* dev = Input_getEntry(input, 0);
         if (dev != NULL) {
-            return dev->pakInit() == 0;
+            return dev->motorInit() == 0;
         }
     }
     return 0;
 }
 
 void InputRouter::startRumble(s32 port, s32 time, f32 strength) {
-    if (port < 1 && gGameSubContext->unk168 == 0 && ports[port].hasPak()) {
+    if (port < 1 && gGameSubContext->playingDemo == 0 && ports[port].hasPak()) {
         ControllerDevice* dev = Input_getEntry(input, port);
         if (dev != NULL && dev->motorStart() == 0) {
             if (ports[port].timer < time) {
@@ -103,7 +103,7 @@ void InputRouter::checkRumblePaks() {
     for (s32 port = 0; port < 1; port++) {
         ControllerDevice* dev = Input_getEntry(input, port);
         if (dev != NULL) {
-            dev->pakCheck();
+            dev->motorReset();
         }
     }
 }
@@ -132,21 +132,21 @@ void InputRouter::setHandler(s32 i, InputHandler* handler) {
 void InputRouter::init() {
     s32 i;
 
-    input = gGameContextPtr->unk48->getControllerSystem();
+    input = gGameContextPtr->app->getControllerSystem();
     mode = 0;
     for (i = 0; i < 4; i++) {
         handlers[i] = NULL;
     }
     for (i = 0; i < 1; i++) {
         ControllerDevice* dev = Input_getEntry(input, i);
-        if (dev != NULL && dev->pakInit() == 0) {
+        if (dev != NULL && dev->motorInit() == 0) {
             ports[i].setHasPak(TRUE);
         }
     }
 }
 
 void InputRouter::stopRumble(s32 port) {
-    if (port < 1 && gGameSubContext->unk168 == 0) {
+    if (port < 1 && gGameSubContext->playingDemo == 0) {
         if (ports[port].hasPak()) {
             if (ports[port].isRumbling()) {
                 ControllerDevice* dev = Input_getEntry(input, port);
@@ -227,7 +227,7 @@ void InputRouter::stickToEvents(InputHandler* handler, ControllerDevice* dev) {
 }
 
 s32 InputRouter::processEvents() {
-    ControllerDevice* dev = input->unk3C;
+    ControllerDevice* dev = input->mouse;
     InputHandler* bound = NULL;
     if (dev != NULL) {
         bound = (InputHandler*)dev->handler;
@@ -273,27 +273,27 @@ void InputRouter::calcAxes(s32 i) {
         }
         for (s32 a = 0; a < 2; a++) {
             axes[a] += dev->getAxisValue(1 << a);
-            if ((h->unk44[a].unk0 & 0x30000000) && dev->getButtonState(h->unk44[a].unk0)) {
+            if ((h->padAxes[a].plus & 0x30000000) && dev->getButtonState(h->padAxes[a].plus)) {
                 axes[a] += 1.0f;
             }
-            if ((h->unk44[a].unk4 & 0x30000000) && dev->getButtonState(h->unk44[a].unk4)) {
+            if ((h->padAxes[a].minus & 0x30000000) && dev->getButtonState(h->padAxes[a].minus)) {
                 axes[a] += -1.0f;
             }
         }
     }
-    dev = input->unk3C;
+    dev = input->mouse;
     if (dev != NULL && dev->handler == q) {
         for (s32 a = 0; a < 2; a++) {
             axes[a] += dev->getAxisValue(1 << a) * 0.0625f;
         }
     }
-    dev = input->unk38;
+    dev = input->keyboard;
     if (dev != NULL && dev->handler == q) {
         for (s32 a = 0; a < 2; a++) {
-            if (dev->getButtonState(h->unk34[a].unk0)) {
+            if (dev->getButtonState(h->auxAxes[a].plus)) {
                 axes[a] += 1.0f;
             }
-            if (dev->getButtonState(h->unk34[a].unk4)) {
+            if (dev->getButtonState(h->auxAxes[a].minus)) {
                 axes[a] += -1.0f;
             }
         }
@@ -335,10 +335,10 @@ void InputRouter::bind(s32 handler, s32 device) {
         case -1:
             break;
         case 2:
-            dev = input->unk38;
+            dev = input->keyboard;
             break;
         case 1:
-            dev = input->unk3C;
+            dev = input->mouse;
             break;
         default:
             dev = Input_getEntry(input, device);

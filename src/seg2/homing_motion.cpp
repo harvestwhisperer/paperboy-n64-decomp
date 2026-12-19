@@ -93,7 +93,7 @@ void HomingMotion::update(s32 dt) {
     vec3_cross(&side, &dir, &up);
     vec3_normalize(&side, &side);
     probe.pos = pos;
-    gCollisionManager->unk0.followGround(&probe);
+    gCollisionManager->ground.followGround(&probe);
     if (probe.ground.z > pos.z) {
         pos = probe.ground;
         up = probe.normal;
@@ -108,7 +108,7 @@ void HomingMotion::update(s32 dt) {
     obj->turnTo(&dir, &up);
     obj->moveTo(&pos, 1);
     Name8_Copy(name, "FXturbo");
-    ((ParticleEffect*)gPlayer->findEffect(name))->emit((s32)obj, NULL, -1);
+    ((ParticleEffect*)gPlayer->findEffect(name))->emit(obj, NULL, -1);
 }
 
 void HomingMotion::setSpeed(f32 speed) {
@@ -116,7 +116,7 @@ void HomingMotion::setSpeed(f32 speed) {
 }
 
 void HomingMotion::setParam(MotionState_Arg arg) {
-    unkC = arg.p;
+    this->target = (ScriptedObject*)arg.p;
 }
 
 // Sets off along the object's direction at the speed of key 0x32; clears the probe.

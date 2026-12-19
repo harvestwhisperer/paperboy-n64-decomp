@@ -1,0 +1,24 @@
+# Pass 21, worker G: functions and methods (tools/atlas/method_rename.py; `func` rows: atlas.py rename).
+# Already-named methods whose name is wrong are in pass21_G_notes.md ("Wrong names").
+kind	old	new	status	why
+method	func_80008C88	setShowAllObjects	tentative	GameSubContext: sets unk20 (showAllObjects), which House::hideNotToday and checkCoin test
+method	func_80008C94	endAutoRunPass	tentative	GameSubContext: updateResult calls it after the last level sign: autoRun = autoRunLoop
+method	func_80008CA0	startAutoRunLoop	tentative	GameSubContext: sets autoRunLoop and autoRun, then setShowAllObjects; no caller
+method	func_80008CC4	startAutoRun	tentative	GameSubContext: sets autoRun, then setShowAllObjects; no caller
+method	func_80008194	usesBinaryFiles	tentative	GameContext: returns unk10 (binaryFiles), .LDB instead of .LDF
+func	func_800BE8D8	Game_EndState	tentative	sets GameSubContext::stateDone, which ends GameSession::runFrame's loop (pair of Game_RunState)
+method	func_800CDC98	addObjectScore	tentative	LevelTable: score and unk6C (objectScore) += n
+method	func_800CDC7C	addHuntScore	tentative	LevelTable: score and unk70 += n; addKindBonus kind 2 (Hunt)
+method	func_800CDC28	addObstacleScore	tentative	LevelTable: score and unk7C += n; addKindBonus kind 3 (Obstacle)
+method	func_800CDC0C	addBossScore	tentative	LevelTable: score and unk80 += n; addKindBonus kind 7 (Boss)
+method	func_800CDBF0	addStuntScore	tentative	LevelTable: score and unk84 += n; tricks and poses
+method	func_800CDBD4	addDeliveryScore	tentative	LevelTable: score and unk88 += n; House::deliver and perfect
+method	func_800CDD34	getObjectScore	tentative	LevelTable: returns unk6C
+method	func_800CDD28	getHuntScore	tentative	LevelTable: returns unk70
+method	func_800CDD04	getObstacleScore	tentative	LevelTable: returns unk7C
+method	func_800CDCF8	getBossScore	tentative	LevelTable: returns unk80
+method	func_800CDCEC	getStuntScore	tentative	LevelTable: returns unk84
+method	func_800CDCE0	getDeliveryScore	tentative	LevelTable: returns unk88
+method	func_800CDD58	getBonusTotal	tentative	LevelTable: returns unk5C, the bonuses of the level's objects at the start
+method	func_800CDE30	setTitle	tentative	LevelInfo: title = a copy of s (Udb_Read, keyword Title)
+method	func_800CF644	startEnding	tentative	RoundClock: stops the clock, sets unk38 (ending), zoom preset 6; declared twice under this label, see the notes

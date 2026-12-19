@@ -23,14 +23,14 @@ one TU therefore mean two objects. This explains the extra cuts in EAD50, FD0A0,
 Purpose: the root base class of the game-object/UI hierarchy. Its vtable `_vt.14GolWorldEntity` (19 slots)
 is the prefix of about 40 derived vtables in main, seg2 and seg3 (all the 76-slot UI-screen vtables
 included). It also holds non-virtual base methods called from many TUs.
-Rejected: `adjustColors__14GolWorldEntityPv` and `getRotation__14GolWorldEntityP5Mat3f` (`open`) are both slots of `_vt.14GolWorldEntity`. One object.
+Rejected: `adjustColors__14GolWorldEntityP17VertexColorAdjust` and `getRotation__14GolWorldEntityP5Mat3f` (`open`) are both slots of `_vt.14GolWorldEntity`. One object.
 
 ### src/seg2/gol_entity_group — 3 objects
-- **Cut `init__14ParticleSystemP12Unk_80123340llUl` (proven).** `open+`, `.rodata`/`.data` ok. Left: the class with vtable
+- **Cut `init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl` (proven).** `open+`, `.rodata`/`.data` ok. Left: the class with vtable
   `_vt.14GolEntityGroup`. All 16 of its slots in this TU lie left (80122970..801230D8, 80123264), plus its
   helper/new/delete trio 8012318C/801231D0/80123264 and its heap id `gEntityGroupHeapId` (setter
   `EntityGroup_SetHeapId`). Right: a module with its own heap id `gParticleSystemHeapId` (setter `ParticleSystem_SetHeapId`,
-  called from pak_note_name). Its main function `init__14ParticleSystemP12Unk_80123340llUl` sets up an array of 0x44-byte elements
+  called from pak_note_name). Its main function `init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl` sets up an array of 0x44-byte elements
   (`__8Particle` constructs each one). The two heap ids sit in separate 0x10 slots (d). No calls
   cross the cut (b). The left part ends in tiny inline-looking copies 80123304..80123334 (f, weak:
   3-instruction bodies).
@@ -40,14 +40,14 @@ Rejected: `adjustColors__14GolWorldEntityPv` and `getRotation__14GolWorldEntityP
   (called from F5430) and the object's own tail copies (`_._12Unk_800BD370` = per-object copy behind
   `_vt.12Unk_800BD370`, 80125104..80125170). Left: the element-array module, called from FCA00, E27E0, E3450
   and 90C10 (e). No calls cross the cut (b).
-- Rejected: `release__14ParticleSystem` (`open+`) is called only by `init__14ParticleSystemP12Unk_80123340llUl` and `_._14ParticleSystem`, both
+- Rejected: `release__14ParticleSystem` (`open+`) is called only by `init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl` and `_._14ParticleSystem`, both
   left. `getNodeMatrix__15GolSkeletonBaselPf`, `poseAffine__15GolSkeletonBasePf`, `directionToRoot__15GolSkeletonBaselP5Vec3fT2` and `_._15GolSkeletonBase` lie inside the
   `_vt.15GolSkeletonBase` span. `isLoaded__15GolSkeletonBase` and `getFrame__15GolSkeletonBase` are tail inline copies.
 
 ### src/seg2/gol_billboard
 Purpose: one class derived from the EA5D0 base. Its vtable is `_vt.12GolBillboard`; `_vt.12N64Billboard` in
 n64_platform is a derived class in main.
-Rejected: `setViewDistance__12GolBillboardf` and `setPosition__12GolBillboardP5Vec3f`. `setPosition__12GolBillboardP5Vec3f` is a slot of `_vt.12GolBillboard`, so the
+Rejected: `setMaxDistSq__12GolBillboardf` and `setPosition__12GolBillboardP5Vec3f`. `setPosition__12GolBillboardP5Vec3f` is a slot of `_vt.12GolBillboard`, so the
 class would straddle the cut. `setMaterial__12GolBillboardP11GolMaterial` and `hasImage__12GolBillboard` are tail inline copies. One object.
 
 ### src/seg2/gol_surface_device
@@ -157,7 +157,7 @@ Rejected: `setNextLevelName__9LevelSignPCc` lies inside the `_vt.9LevelSign` spa
   used only by the right; the left has no `.data` (d). The same inline virtual is emitted on each
   side, `release__12UiScrollList` ≡ `release__12UiLevelIntro` (the 12-TU copy; f). The strings change from "UI Static" /
   "UI BUTTON" to "LEVEL", "COMPLETE!", "FIREFLIES", "POINTS", "BRAINS", "FROGS", "ALIENS", "GOLD:" (e).
-- Rejected: `release__12UiScrollList` and `func_8013ADC0`..`releaseRight__12UiScrollList` (`open+`) lie inside the
+- Rejected: `release__12UiScrollList` and `pressCDown__12UiScrollList`..`releaseRight__12UiScrollList` (`open+`) lie inside the
   `_vt.12UiScrollList` span. `releaseDown__12UiLevelIntro` and `releaseRight__12UiLevelIntro` lie inside the `_vt.12UiLevelIntro` span.
 
 ### src/seg3/ui_title_screen
@@ -206,7 +206,7 @@ Rejected: `stop__15MovieLightEventP5MovieP13MovieListener` is a slot of `_vt.15M
   `_vt.5World`, slots 801431F0..801471F0; `_vt.8N64Scene` in n64_scene derives from it). No calls cross
   the cut (b). Each side's `.rodata` is in order (left 8012CB30..8012CB70, right from `D_8012CB70`).
 - **Cut `load__12MaterialAnimP15GolRenderDevicePCcl` (proven).** `open+`. The `.rodata` piece is the decisive evidence.
-  `D_8012D000` is a 4-byte -1.0f used by `__12Unk_801476D4`; it is followed by `0, 0, 0x8012249C` (a
+  `D_8012D000` is a 4-byte -1.0f used by `__16DirectionalLight`; it is followed by `0, 0, 0x8012249C` (a
   stale vtable slot, i.e. pad junk). Only then does `D_8012D010`/".mab" (used by 80147710..) begin. So
   an object ends between them. Further evidence: the two heap ids `gWorldHeapId` (setter 801468DC) and
   `gMaterialAnimHeapId` (setter 80147C64) (d), and two copies of the same inline-vtable function,
@@ -215,13 +215,13 @@ Rejected: `stop__15MovieLightEventP5MovieP13MovieListener` is a slot of `_vt.15M
   build 110160 keyframe tracks, and `update__12MaterialAniml` (update all tracks).
   **Against (b):** `update__12MaterialAniml` (right) is called only by `update__5Worldl` (left, itself
   unreferenced). It operates on the right-hand class's track set, so it must be a non-static method.
-- **Weak alternative: an extra cut at `setDirection__12Unk_801476D4P5Vec3f` (`open+`).** 801476B0 and 801476D4 are global
+- **Weak alternative: an extra cut at `setDirection__16DirectionalLightP5Vec3f` (`open+`).** 801476B0 and 801476D4 are global
   (called from 108580/108960) and come after the left object's inline-copy tail (80147398..801476A4).
   They would form a 2-function object whose `.rodata` is `D_8012D000` alone. 108960 shows that inline
   copies are not always last in an object, so I do not propose it.
 - Rejected: `getPosition__19MoviePlacementEventP5Vec3f` (getter of the left class). `readMafNames__5WorldP13GolFileParser`..`_._5World` (`open+`)
   are inside the `_vt.5World` span and called by `load__5WorldP15GolRenderDevicePCclf`. `findBspModel__5WorldPCc`..`getAnimSetCount__5World`
-  (`open+`) would put `setDirection__12Unk_801476D4P5Vec3f`/`__12Unk_801476D4`, which `build__5World`/`allocObjects__5World` call, on
+  (`open+`) would put `setDirection__16DirectionalLightP5Vec3f`/`__16DirectionalLight`, which `build__5World`/`allocObjects__5World` call, on
   the far side of an empty-sectioned boundary. `update__12MaterialAniml` and `_._12MaterialAnim` split
   `_vt.12MaterialAnim`. `getKeyCount__12MaterialAnim` and `getTrackCount__12MaterialAnim` are tail inline copies.
 
@@ -234,7 +234,7 @@ record type throughout. `copyTiming__17MaterialAnimTrackP17MaterialAnimTrack` ca
 
 ## cuts
 ```
-src/seg2/gol_entity_group	init__14ParticleSystemP12Unk_80123340llUl	proven	open+; class _vt.14GolEntityGroup entirely left; separate heap ids gEntityGroupHeapId|gParticleSystemHeapId in own .data slots; no cross calls
+src/seg2/gol_entity_group	init__14ParticleSystemP11N64PlatformP15GolRenderDevicelUl	proven	open+; class _vt.14GolEntityGroup entirely left; separate heap ids gEntityGroupHeapId|gParticleSystemHeapId in own .data slots; no cross calls
 src/seg2/gol_entity_group	load__15GolSkeletonBasePCcl	proven	open+; .sdb class (vtable _vt.15GolSkeletonBase) entirely right with its own tail copies; no cross calls with left element-array module
 src/seg3/particle_effect_set	parse__11EmitterDescP12MaterialAnimP15GolRenderDeviceP13GolFileParserP12GolNameTable	proven	open+; junk pad in .data after heap id gParticleEffectSetHeapId; right has own heap id gEmitterDescHeapId; left ends with per-object inline copies
 src/seg3/ui_scroll_list	render__12UiLevelIntro	proven	open+; two disjoint 76-slot screen vtables _vt.12UiScrollList|_vt.12UiLevelIntro; right-only .data; same inline virtual emitted on both sides

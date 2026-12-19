@@ -17,7 +17,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800CF5FC	func_800CF5FC	8	0	0	align	-	0	0		no
 800CF604	warnThirtySeconds__10RoundClock	52	0	0	align	-	0	0		no
 800CF638	stop__10RoundClock	12	0	0	align	-	0	0		no
-800CF644	func_800CF644	196	0	0	align	-	0	0		no
+800CF644	startEnding__10RoundClock	196	0	0	align	-	0	0		no
 800CF708	release__10RoundClock	8	0	0	align	-	0	0		no
 800CF710	unqueue__10RoundClockP10TimedEvent	104	1	1	align	-	0	0		ro-no
 800CF778	fireDueEvents__10RoundClockUl	216	0	0	align	-	0	0		no

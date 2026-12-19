@@ -50,7 +50,7 @@ static OSScClient sPreNmiScClient;
 
 // The model an entity draws in place of part `part`'s own.
 static inline GolModelBase* ModelEntity_override(GolModelEntity* entity, s32 part) {
-    return entity->overrideAnim[part];
+    return entity->overrideModels[part];
 }
 
 // guMtxF2L with the column loop unrolled: float matrix to the RSP's fixed-point Mtx.
@@ -95,16 +95,16 @@ static inline f32 Model_scale(GolModelBase* model) {
 
 // An entity's scale times that of the model it draws for part `part`.
 static inline f32 ModelEntity_scale(GolModelEntity* entity, s32 part) {
-    return entity->scale * Model_scale(entity->anim[part]);
+    return entity->scale * Model_scale(entity->models[part]);
 }
 
 // The type of a model's vertex array.
 static inline u32 Model_vertexType(GolModelBase* model) {
-    return model->positions->unk2;
+    return model->positions->type;
 }
 
-// Whether a model's vertex array is camera-facing (types 2 and 3).
-static inline s32 N64RenderContext_isBillboard(GolModelBase* model) {
+// Whether a model's vertex array is lit (types 2 and 3: the arrays with normals).
+static inline s32 N64RenderContext_isLit(GolModelBase* model) {
     return Model_vertexType(model) == 2 || Model_vertexType(model) == 3;
 }
 
@@ -130,11 +130,11 @@ static inline void N64RenderContext_guMtxF2L(N64Camera* camera, Mtx* m) {
 
 // The surface's size as unsigned words.
 static inline u32 Surface_width(GolSurface* s) {
-    return s->unk26;
+    return s->width;
 }
 
 static inline u32 Surface_height(GolSurface* s) {
-    return s->unk28;
+    return s->height;
 }
 
 // The render modes emitMaterial picks from by index (othermode L words).
@@ -155,44 +155,44 @@ static inline u32 Surface_depth(GolSurface* s) {
 }
 
 void N64RenderContext::reset() {
-    this->unk150 = 0;
-    this->unk130 = 0;
-    this->unk14C = 0;
-    this->unk134 = -1;
-    this->unk138 = -1;
-    this->unk13C = 0;
-    this->unk140 = 0;
-    this->unk144 = 0;
-    this->unk148 = 0;
-    this->unk154 = 0;
+    this->alphaOverrideOn = 0;
+    this->stateFlags = 0;
+    this->currentTexture = 0;
+    this->fogAlpha = -1;
+    this->fogAlphaOverride = -1;
+    this->alphaFunc = 0;
+    this->alphaRef = 0;
+    this->srcBlend = 0;
+    this->dstBlend = 0;
+    this->frameFlags = 0;
     this->drawState = NULL;
     this->surface = NULL;
-    memset(&this->unkCAC, 0, sizeof(DrawCallback_Batch));
-    memset(&this->unkCC8, 0, sizeof(DrawCallback_Batch));
-    this->unkCAC.ctx = this;
-    this->unkCAC.verts = this->unkCE4;
-    this->unkCC8.ctx = this;
-    this->unkCC8.verts = this->unkCE4;
-    this->unkCA8 = NULL;
-    this->unk10E4 = NULL;
-    this->unk10E8 = NULL;
-    this->unk10EC = NULL;
-    this->unk10F0 = 0;
+    memset(&this->vertexBatch, 0, sizeof(DrawCallback_Batch));
+    memset(&this->drawBatch, 0, sizeof(DrawCallback_Batch));
+    this->vertexBatch.ctx = this;
+    this->vertexBatch.verts = this->callbackVerts;
+    this->drawBatch.ctx = this;
+    this->drawBatch.verts = this->callbackVerts;
+    this->callback = NULL;
+    this->skeleton = NULL;
+    this->callbackVertexArray = NULL;
+    this->callbackMtx = NULL;
+    this->callbackOn = 0;
     this->flags = 0;
     this->tasksPending = 0;
     this->cmdQueue = NULL;
     this->frame = 0;
-    this->unk10F4 = 1.0f;
+    this->modelScale = 1.0f;
     memset(this->mtx, 0, sizeof(this->mtx));
-    memset(this->unk348, 0, sizeof(this->unk348));
+    memset(this->triangleVerts, 0, sizeof(this->triangleVerts));
     this->mtxCount = 0;
-    this->unkCA0 = 0;
-    this->unkCA4 = 0;
-    this->unk10F8 = 0;
-    this->unk10FC = 0;
-    this->unk1138 = 0;
-    memset(this->unk1140, 0, sizeof(this->unk1140));
-    memset(&this->unk1100, 0, sizeof(this->unk1100));
+    this->projMtxIndex = 0;
+    this->viewportIndex = 0;
+    this->lightingOn = 0;
+    this->numLightsSent = 0;
+    this->lightsIndex = 0;
+    memset(this->lightsPool, 0, sizeof(this->lightsPool));
+    memset(&this->lightDirs, 0, sizeof(this->lightDirs));
     this->mtxF.m[0][0] = 1.0f;
     this->mtxF.m[0][1] = 0.0f;
     this->mtxF.m[0][2] = 0.0f;
@@ -214,21 +214,21 @@ void N64RenderContext::reset() {
 }
 
 Vp* N64RenderContext::allocViewport() {
-    if (++this->unkCA4 >= 16) {
-        this->unkCA4 = 0;
+    if (++this->viewportIndex >= 16) {
+        this->viewportIndex = 0;
     }
-    return &this->unkBA0[this->unkCA4];
+    return &this->viewports[this->viewportIndex];
 }
 
 Mtx* N64RenderContext::allocProjMtx() {
-    if (++this->unkCA0 >= 32) {
-        this->unkCA0 = 0;
+    if (++this->projMtxIndex >= 32) {
+        this->projMtxIndex = 0;
     }
-    return &this->unk3A0[this->unkCA0];
+    return &this->projMtxs[this->projMtxIndex];
 }
 
 void N64RenderContext::setFrustum(FrustumData* frustum) {
-    this->unk48 = *frustum;
+    this->frustum = *frustum;
 }
 
 s32 N64RenderContext::getFrame() {
@@ -240,55 +240,55 @@ N64DisplayList* N64RenderContext::getDisplayList() {
 }
 
 void N64RenderContext::setCallbackVertexBase(s32 v) {
-    this->unkCC8.unk10 = v;
+    this->drawBatch.firstVert = v;
 }
 
 GolSurface* N64RenderContext::getCurrentTexture() {
-    return this->unk14C;
+    return this->currentTexture;
 }
 
 void N64RenderContext::setCurrentTexture(GolSurface* v) {
-    this->unk14C = v;
+    this->currentTexture = v;
 }
 
 u32 N64RenderContext::getStateFlags() {
-    return this->unk130;
+    return this->stateFlags;
 }
 
 void N64RenderContext::setStateFlags(u32 v) {
-    this->unk130 = v;
+    this->stateFlags = v;
 }
 
-s32 N64RenderContext::getBlendMode() {
-    return this->unk144;
+s32 N64RenderContext::getSrcBlend() {
+    return this->srcBlend;
 }
 
-s32 N64RenderContext::getBlendParam() {
-    return this->unk148;
+s32 N64RenderContext::getDstBlend() {
+    return this->dstBlend;
 }
 
 s32 N64RenderContext::getAlphaRef() {
-    return this->unk140;
+    return this->alphaRef;
 }
 
-s32 N64RenderContext::func_800376F4() {
-    return this->unk13C;
+s32 N64RenderContext::getAlphaFunc() {
+    return this->alphaFunc;
 }
 
-void N64RenderContext::setBlendMode(s32 v) {
-    this->unk144 = v;
+void N64RenderContext::setSrcBlend(s32 v) {
+    this->srcBlend = v;
 }
 
-void N64RenderContext::setBlendParam(s32 v) {
-    this->unk148 = v;
+void N64RenderContext::setDstBlend(s32 v) {
+    this->dstBlend = v;
 }
 
 void N64RenderContext::setAlphaRef(s32 v) {
-    this->unk140 = v;
+    this->alphaRef = v;
 }
 
-void N64RenderContext::func_800376D4(s32 v) {
-    this->unk13C = v;
+void N64RenderContext::setAlphaFunc(s32 v) {
+    this->alphaFunc = v;
 }
 
 N64RenderContext::N64RenderContext() {
@@ -308,23 +308,23 @@ GolCommonDrawState* N64RenderContext::getDrawState() {
 }
 
 void N64RenderContext::setCamera(GolCameraBase* camera) {
-    if (this->unk8 != NULL) {
-        ((N64Camera*)this->unk8)->bindDevice(NULL);
+    if (this->camera != NULL) {
+        ((N64Camera*)this->camera)->bindDevice(NULL);
     }
-    this->unk8 = camera;
+    this->camera = camera;
     ((N64Camera*)camera)->bindDevice(this);
 }
 
 void N64RenderContext::drawModel(GolModelEntity* entity) {
     GolWorldEntity_FrustumResult result;
-    entity->testFrustum(&this->unk48, &result);
+    entity->testFrustum(&this->frustum, &result);
     if (result.result != 0) {
         if (result.result == 2) {
             this->dl[this->frame].disableClipping();
         } else {
             this->dl[this->frame].enableClipping();
         }
-        this->emitModel(entity, &this->dl[this->frame], result.pad);
+        this->emitModel(entity, &this->dl[this->frame], result.lod);
     }
 }
 
@@ -335,13 +335,13 @@ void N64RenderContext::drawModelCulled(GolModelEntity* entity, GolWorldEntity_Fr
         } else {
             this->dl[this->frame].enableClipping();
         }
-        this->emitModel(entity, &this->dl[this->frame], result->pad);
+        this->emitModel(entity, &this->dl[this->frame], result->lod);
     }
 }
 
 void N64RenderContext::drawModelScrolled(GolModelEntity* entity, f32 f1, f32 f2) {
     GolWorldEntity_FrustumResult result;
-    entity->testFrustum(&this->unk48, &result);
+    entity->testFrustum(&this->frustum, &result);
     if (result.result == 0) {
         return;
     }
@@ -354,22 +354,22 @@ void N64RenderContext::drawModelScrolled(GolModelEntity* entity, f32 f1, f32 f2)
         this->mtxCount = 0;
     }
     Mtx* m = &this->mtx[this->mtxCount++];
-    this->computeModelMatrix(entity, result.pad);
+    this->computeModelMatrix(entity, result.lod);
     N64RenderContext_mtxF2L(this, m);
-    N64Model* model = (N64Model*)entity->anim[result.pad];
-    GolModelBase* override = ModelEntity_override(entity, result.pad);
-    N64Skeleton* skeleton = (N64Skeleton*)entity->getSkeleton(result.pad);
-    this->unk10E4 = skeleton;
+    N64Model* model = (N64Model*)entity->models[result.lod];
+    GolModelBase* override = ModelEntity_override(entity, result.lod);
+    N64Skeleton* skeleton = (N64Skeleton*)entity->getSkeleton(result.lod);
+    this->skeleton = skeleton;
     if (skeleton != NULL) {
         if (this->mtxCount + Skeleton_count(skeleton) > 640) {
             this->mtxCount = 0;
         }
         u32 first = this->mtxCount;
-        this->mtxCount = first + Skeleton_count(this->unk10E4);
-        entity->poseSkeleton(result.pad);
+        this->mtxCount = first + Skeleton_count(this->skeleton);
+        entity->poseSkeleton(result.lod);
         Mtx* bones = &this->mtx[first];
-        ((N64Skeleton*)this->unk10E4)->buildBoneMatrices(&this->mtxF, bones);
-        model->buildSkinnedDisplayListScrolled(this, &this->dl[this->frame], m, bones, Skeleton_count(this->unk10E4), override, f1, f2);
+        ((N64Skeleton*)this->skeleton)->buildBoneMatrices(&this->mtxF, bones);
+        model->buildSkinnedDisplayListScrolled(this, &this->dl[this->frame], m, bones, Skeleton_count(this->skeleton), override, f1, f2);
         return;
     }
     model->buildDisplayListScrolled(this, &this->dl[this->frame], m, override, f1, f2);
@@ -385,7 +385,7 @@ void N64RenderContext::computeModelMatrix(GolModelEntity* entity, s32 idx) {
 
 void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32 idx) {
     GolCameraBase* camera = NULL;
-    s32 billboard;
+    s32 lit;
     Mtx* proj;
     Vec3f pos;
     N64Model* model;
@@ -395,16 +395,16 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
     if (this->mtxCount >= 640) {
         this->mtxCount = 0;
     }
-    billboard = FALSE;
+    lit = FALSE;
     m = &this->mtx[this->mtxCount++];
-    model = (N64Model*)entity->anim[idx];
-    if (N64RenderContext_isBillboard(model) && (this->flags & 0x8000)) {
-        billboard = TRUE;
+    model = (N64Model*)entity->models[idx];
+    if (N64RenderContext_isLit(model) && (this->flags & 0x8000)) {
+        lit = TRUE;
     }
-    if (billboard) {
+    if (lit) {
         entity->getMatrix4(&this->mtxF);
         entity->getPosition(&pos);
-        camera = this->unk8;
+        camera = this->camera;
         this->mtxF.m[3][0] = pos.x;
         this->mtxF.m[3][1] = pos.y;
         this->mtxF.m[3][2] = pos.z;
@@ -415,12 +415,12 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
         this->computeModelMatrix(entity, idx);
     }
     N64RenderContext_mtxF2L(this, m);
-    if (this->unk10F8 != billboard) {
-        if (billboard) {
+    if (this->lightingOn != lit) {
+        if (lit) {
             this->enableLighting();
         } else {
             this->disableLighting();
-            camera = this->unk8;
+            camera = this->camera;
             proj = this->allocProjMtx();
             N64RenderContext_guMtxF2L((N64Camera*)camera, proj);
             this->emitProjection(proj);
@@ -436,7 +436,7 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
         u32 first = this->mtxCount;
         Mtx* bones = &this->mtx[first];
         this->mtxCount = first + Skeleton_count(skeleton);
-        if (billboard) {
+        if (lit) {
             f32 scale = ModelEntity_scale(entity, idx);
             skeleton->buildScaledBoneMatrices(&this->mtxF, bones, scale);
             if (this->mtxCount + Skeleton_count(skeleton) > 640) {
@@ -466,34 +466,34 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
 
 void N64RenderContext::drawSortedModel(GolBspModelEntity* entity) {
     GolWorldEntity_FrustumResult result;
-    SortedTreeNode* lists[2];
-    entity->testFrustum(&this->unk48, &result);
+    BspTree_Leaf* lists[2];
+    entity->testFrustum(&this->frustum, &result);
     if (result.result == 0) {
         return;
     }
-    void* tree = entity->unk84[result.pad];
-    ((BspTree*)tree)->cullFrustum(&this->unk48, (BspTree_Leaf**)&lists[0], (BspTree_Leaf**)&lists[1]);
+    BspTree* tree = entity->trees[result.lod];
+    tree->cullFrustum(&this->frustum, &lists[0], &lists[1]);
     if (this->mtxCount >= 640) {
         this->mtxCount = 0;
     }
     Mtx* m = &this->mtx[this->mtxCount++];
-    this->computeModelMatrix(entity, result.pad);
+    this->computeModelMatrix(entity, result.lod);
     N64RenderContext_mtxF2L(this, m);
-    N64Model* model = (N64Model*)entity->anim[result.pad];
-    if (this->unk10F8 != N64RenderContext_isBillboard(model)) {
-        if (N64RenderContext_isBillboard(model)) {
+    N64Model* model = (N64Model*)entity->models[result.lod];
+    if (this->lightingOn != N64RenderContext_isLit(model)) {
+        if (N64RenderContext_isLit(model)) {
             this->enableLighting();
         } else {
             this->disableLighting();
         }
     }
     if (model->maxDlSize == 0) {
-        model->computeMaxDlSize((N64Model_NodeList*)tree);
+        model->computeMaxDlSize(tree);
     }
-    GolModelBase* override = ModelEntity_override(entity, result.pad);
+    GolModelBase* override = ModelEntity_override(entity, result.lod);
     s32 back;
-    SortedTreeNode* head;
-    SortedTreeNode* node;
+    BspTree_Leaf* head;
+    BspTree_Leaf* node;
     s32 front = FALSE;
     if (this->flags & 0x20) {
         u32 hidden = this->flags & 0x80;
@@ -501,20 +501,20 @@ void N64RenderContext::drawSortedModel(GolBspModelEntity* entity) {
     }
     if (front) {
         head = lists[0];
-        back = 0;
+        back = LEAF_NEXT;
     } else {
         head = lists[1];
-        back = 1;
+        back = LEAF_PREV;
     }
     node = head;
     while (node != NULL) {
-        if (node->unk1A == 0) {
+        if (node->clip == 0) {
             this->dl[this->frame].disableClipping();
         } else {
             this->dl[this->frame].enableClipping();
         }
         model->buildNodeDisplayList(this, &this->dl[this->frame], m, override, node);
-        node = node->next[back];
+        node = node->links[back];
     }
 }
 
@@ -522,7 +522,7 @@ void N64RenderContext::drawBillboard(GolBillboard* billboard) {
     GolWorldEntity_FrustumResult result;
     Vec3f pos;
     Vec3f dir;
-    billboard->testFrustum(&this->unk48, &result);
+    billboard->testFrustum(&this->frustum, &result);
     if (result.result == 0) {
         return;
     }
@@ -530,7 +530,7 @@ void N64RenderContext::drawBillboard(GolBillboard* billboard) {
         this->mtxCount = 0;
     }
     Mtx* m = &this->mtx[this->mtxCount++];
-    this->unk8->node->getForwardUp(&pos.x, &dir.x);
+    this->camera->node->getForwardUp(&pos.x, &dir.x);
     dir.x = -dir.x;
     dir.y = -dir.y;
     dir.z = -dir.z;
@@ -543,12 +543,12 @@ void N64RenderContext::drawBillboard(GolBillboard* billboard) {
 }
 
 void N64RenderContext::close() {
-    if (this->unk8 != NULL) {
-        ((N64Camera*)this->unk8)->bindDevice(NULL);
-        this->unk8 = NULL;
+    if (this->camera != NULL) {
+        ((N64Camera*)this->camera)->bindDevice(NULL);
+        this->camera = NULL;
     }
     this->freeDisplayLists();
-    this->material.func_8002EB00();
+    this->material.unload();
     this->destroyResources();
     this->reset();
 }
@@ -559,7 +559,7 @@ void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s3
     }
     this->drawState = drawState;
     this->surface = surface;
-    this->unk8 = NULL;
+    this->camera = NULL;
     this->tasksPending = 0;
     this->frame = 0;
     this->doneMsg.type = OS_SC_DONE_MSG;
@@ -573,11 +573,11 @@ void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s3
     }
     s32 flags = this->flags;
     this->flags = flags | 0x101;
-    if (this->drawState->unkC & 8) {
+    if (this->drawState->flags & 8) {
         this->flags = flags | 0x141;
     }
     this->initFormats();
-    this->material.func_8002EB08();
+    this->material.load();
     if (gPreNmiThreadStarted == 0) {
         osCreateMesgQueue(&sPreNmiMsgQueue, sPreNmiMsgBuf, ARRAY_COUNT(sPreNmiMsgBuf));
         memset(&sPreNmiScClient, 0, sizeof(sPreNmiScClient));
@@ -612,7 +612,7 @@ void N64RenderContext::emitProjection(Mtx* m) {
 void N64RenderContext::emitCamera(Gfx** pgfx, N64Camera* camera) {
     Gfx* gfx = *pgfx;
     camera->update();
-    this->unk48 = camera->frustum;
+    this->frustum = camera->frustum;
 
     Vp* vp = this->allocViewport();
     *vp = camera->vp;
@@ -629,11 +629,11 @@ void N64RenderContext::emitCamera(Gfx** pgfx, N64Camera* camera) {
 }
 
 void N64RenderContext::applyCamera() {
-    GolCameraBase* camera = this->unk8;
+    GolCameraBase* camera = this->camera;
     Gfx* gfx;
     if (!this->dl[this->frame].reserve(&gfx, 10)) {
         camera->update();
-        this->unk48 = camera->frustum;
+        this->frustum = camera->frustum;
     } else {
         Gfx* start = gfx;
         this->emitCamera(&gfx, (N64Camera*)camera);
@@ -645,7 +645,7 @@ void N64RenderContext::applyCameraFor(GolCameraBase* camera) {
     Gfx* gfx;
     if (!this->dl[this->frame].reserve(&gfx, 10)) {
         camera->update();
-        this->unk48 = camera->frustum;
+        this->frustum = camera->frustum;
     } else {
         Gfx* start = gfx;
         this->emitCamera(&gfx, (N64Camera*)camera);
@@ -672,11 +672,11 @@ void N64RenderContext::disableDither() {
 }
 
 void N64RenderContext::vfunc54() {
-    this->unk154 &= ~4;
+    this->frameFlags &= ~4;
 }
 
 void N64RenderContext::vfunc53() {
-    this->unk154 |= 4;
+    this->frameFlags |= 4;
 }
 
 void N64RenderContext::waitForFreeTask() {
@@ -700,7 +700,7 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     N64ZBuffer* zbuffer = &this->zbuffer;
 
     // Point the depth image at the z-buffer and clear it.
-    if (zbuffer->unk22 & 1) {
+    if (zbuffer->surfaceFlags & 1) {
         zbuffer->GolSurface::lock(&addr, &pitch, 3);
         gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, Surface_width(zbuffer), Surface_height(zbuffer));
         gDPSetDepthImage(gfx++, OS_K0_TO_PHYSICAL(addr));
@@ -708,9 +708,9 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
         if (flags & 5) {
             gDPSetRenderMode(gfx++, G_RM_OPA_SURF, G_RM_NOOP2);
             gDPSetCycleType(gfx++, G_CYC_FILL);
-            gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, zbuffer->unk26, OS_K0_TO_PHYSICAL(addr));
+            gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, zbuffer->width, OS_K0_TO_PHYSICAL(addr));
             gDPSetFillColor(gfx++, GPACK_ZDZ(G_MAXFBZ, 0) << 16 | GPACK_ZDZ(G_MAXFBZ, 0));
-            gDPFillRectangle(gfx++, 0, 0, zbuffer->unk26 - 1, zbuffer->unk28 - 1);
+            gDPFillRectangle(gfx++, 0, 0, zbuffer->width - 1, zbuffer->height - 1);
             gDPPipeSync(gfx++);
         }
         zbuffer->GolSurface::unlock();
@@ -720,9 +720,9 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     target->lock(&addr, &pitch, 3);
     gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, Surface_width(target), Surface_height(target));
     if (target->hdr.bitDepth == 16) {
-        gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, target->unk26, OS_K0_TO_PHYSICAL(addr));
+        gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, target->width, OS_K0_TO_PHYSICAL(addr));
     } else {
-        gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_32b, target->unk26, OS_K0_TO_PHYSICAL(addr));
+        gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_32b, target->width, OS_K0_TO_PHYSICAL(addr));
     }
     gDPPipeSync(gfx++);
     if (flags & 1) {
@@ -730,7 +730,7 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
         gDPSetCycleType(gfx++, G_CYC_FILL);
         gDPSetFillColor(gfx++, GPACK_RGBA5551(clearColor->r, clearColor->g, clearColor->b, clearColor->a) << 16 |
                                    GPACK_RGBA5551(clearColor->r, clearColor->g, clearColor->b, clearColor->a));
-        gDPFillRectangle(gfx++, 0, 0, target->unk26 - 1, target->unk28 - 1);
+        gDPFillRectangle(gfx++, 0, 0, target->width - 1, target->height - 1);
     }
     target->unlock();
 
@@ -738,7 +738,7 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     gSPSegment(gfx++, 0, 0);
     gSPClearGeometryMode(gfx++, G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
                                     G_TEXTURE_GEN_LINEAR | G_LOD);
-    if (this->zbuffer.unk22 & 1) {
+    if (this->zbuffer.surfaceFlags & 1) {
         gSPSetGeometryMode(gfx++, G_ZBUFFER);
     } else {
         gSPClearGeometryMode(gfx++, G_ZBUFFER);
@@ -766,21 +766,21 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     gDPSetDepthSource(gfx++, G_ZS_PIXEL);
     gDPSetColorDither(gfx++, G_CD_BAYER);
     gDPSetAlphaDither(gfx++, G_AD_DISABLE);
-    this->unk130 = 0x50A694;
-    this->unk144 = 0;
-    this->unk148 = 0;
-    this->unk14C = 0;
-    this->unk134 = -1;
-    this->unk150 = 0;
-    this->unk10F8 = 0;
-    this->unk10FC = 0;
-    if (this->drawState->unkC & 8) {
-        if (this->zbuffer.unk22 & 1) {
+    this->stateFlags = 0x50A694;
+    this->srcBlend = 0;
+    this->dstBlend = 0;
+    this->currentTexture = 0;
+    this->fogAlpha = -1;
+    this->alphaOverrideOn = 0;
+    this->lightingOn = 0;
+    this->numLightsSent = 0;
+    if (this->drawState->flags & 8) {
+        if (this->zbuffer.surfaceFlags & 1) {
             gDPSetRenderMode(gfx++, G_RM_AA_ZB_OPA_SURF, G_RM_NOOP2);
         } else {
             gDPSetRenderMode(gfx++, G_RM_AA_OPA_SURF, G_RM_NOOP2);
         }
-    } else if (this->zbuffer.unk22 & 1) {
+    } else if (this->zbuffer.surfaceFlags & 1) {
         gDPSetRenderMode(gfx++, G_RM_ZB_OPA_SURF, G_RM_NOOP2);
     } else {
         gDPSetRenderMode(gfx++, G_RM_OPA_SURF, G_RM_NOOP2);
@@ -794,11 +794,11 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
 // Starts a frame (unless one is open): resets the display list and waits until at most one
 // task is in flight, then sets up the frame (setupFrame).
 void N64RenderContext::beginSceneOnTarget(s32 flags, GolSurface* target, GolCameraBase* camera, ColorRGBA* clearColor) {
-    if (!(this->unk154 & 1)) {
+    if (!(this->frameFlags & 1)) {
         (this->frame + this->dl)->count = 0;
-        this->unk154 = 1;
+        this->frameFlags = 1;
         if (flags & 2) {
-            this->unk154 = 7;
+            this->frameFlags = 7;
         }
         this->waitForFreeTask();
     }
@@ -806,17 +806,17 @@ void N64RenderContext::beginSceneOnTarget(s32 flags, GolSurface* target, GolCame
 }
 
 void N64RenderContext::beginScene(s32 flags) {
-    ((N64Camera*)this->unk8)->prepare(this->frame);
-    this->unk48 = this->unk8->frustum;
-    if (this->unk154 & 1) {
-        this->setupFrame(flags, this->surface, this->unk8, &this->unk200);
+    ((N64Camera*)this->camera)->prepare(this->frame);
+    this->frustum = this->camera->frustum;
+    if (this->frameFlags & 1) {
+        this->setupFrame(flags, this->surface, this->camera, &this->clearColor);
     } else {
-        this->beginSceneOnTarget(flags, this->surface, this->unk8, &this->unk200);
+        this->beginSceneOnTarget(flags, this->surface, this->camera, &this->clearColor);
     }
 }
 
 void N64RenderContext::setClearColor(ColorRGBA* color) {
-    this->unk200 = *color;
+    this->clearColor = *color;
 }
 
 void N64RenderContext_SetHeapId(s32 v) {
@@ -826,7 +826,7 @@ void N64RenderContext_SetHeapId(s32 v) {
 void N64RenderContext::endScene() {
     u8* framebuffer;
     s32 pitch;
-    if (!(this->unk154 & 1)) {
+    if (!(this->frameFlags & 1)) {
         return;
     }
     this->dl[this->frame].close(1);
@@ -859,105 +859,105 @@ void N64RenderContext::endScene() {
         osSendMesg(this->cmdQueue, &this->task[this->frame], OS_MESG_BLOCK);
     } else {
         this->waitIdle();
-        N64FrameBuffer* front = (N64FrameBuffer*)this->drawState->unk10;
+        N64FrameBuffer* front = (N64FrameBuffer*)this->drawState->surface;
         while (TRUE) {
             front->fillBuffers(0);
         }
     }
     this->frame = (this->frame + 1) & 1;
     this->tasksPending++;
-    this->unk154 &= ~7;
-    if (this->unk154 & 8) {
-        this->unk154 &= ~8;
+    this->frameFlags &= ~7;
+    if (this->frameFlags & 8) {
+        this->frameFlags &= ~8;
         this->waitIdle();
     }
 }
 
 void N64RenderContext::initFormats() {
-    this->unk2C = 9;
+    this->formatCount = 9;
     Heap_PushId(gRenderContextHeapId);
-    this->unk30 = new GolSurfaceFormat[this->unk2C];
+    this->formats = new GolSurfaceFormat[this->formatCount];
     Heap_PopId();
-    if (this->unk30 == NULL) {
+    if (this->formats == NULL) {
         __assert("", NULL, 0, NULL);
     }
     // I4
-    this->unk30[0].maskRed = 0;
-    this->unk30[0].maskGreen = 0;
-    this->unk30[0].maskBlue = 0;
-    this->unk30[0].maskAlpha = 0;
-    this->unk30[0].unk10 = 0xF;
-    this->unk30[0].paletteMask = 0;
-    this->unk30[0].bitDepth = 4;
+    this->formats[0].maskRed = 0;
+    this->formats[0].maskGreen = 0;
+    this->formats[0].maskBlue = 0;
+    this->formats[0].maskAlpha = 0;
+    this->formats[0].maskIntensity = 0xF;
+    this->formats[0].paletteMask = 0;
+    this->formats[0].bitDepth = 4;
     // I8
-    this->unk30[1].maskRed = 0;
-    this->unk30[1].maskGreen = 0;
-    this->unk30[1].maskBlue = 0;
-    this->unk30[1].maskAlpha = 0;
-    this->unk30[1].unk10 = 0xFF;
-    this->unk30[1].paletteMask = 0;
-    this->unk30[1].bitDepth = 8;
+    this->formats[1].maskRed = 0;
+    this->formats[1].maskGreen = 0;
+    this->formats[1].maskBlue = 0;
+    this->formats[1].maskAlpha = 0;
+    this->formats[1].maskIntensity = 0xFF;
+    this->formats[1].paletteMask = 0;
+    this->formats[1].bitDepth = 8;
     // IA4
-    this->unk30[2].maskRed = 0;
-    this->unk30[2].maskGreen = 0;
-    this->unk30[2].maskBlue = 0;
-    this->unk30[2].maskAlpha = 1;
-    this->unk30[2].unk10 = 0xE;
-    this->unk30[2].paletteMask = 0;
-    this->unk30[2].bitDepth = 4;
+    this->formats[2].maskRed = 0;
+    this->formats[2].maskGreen = 0;
+    this->formats[2].maskBlue = 0;
+    this->formats[2].maskAlpha = 1;
+    this->formats[2].maskIntensity = 0xE;
+    this->formats[2].paletteMask = 0;
+    this->formats[2].bitDepth = 4;
     // IA8
-    this->unk30[3].maskRed = 0;
-    this->unk30[3].maskGreen = 0;
-    this->unk30[3].maskBlue = 0;
-    this->unk30[3].maskAlpha = 0xF;
-    this->unk30[3].unk10 = 0xF0;
-    this->unk30[3].paletteMask = 0;
-    this->unk30[3].bitDepth = 8;
+    this->formats[3].maskRed = 0;
+    this->formats[3].maskGreen = 0;
+    this->formats[3].maskBlue = 0;
+    this->formats[3].maskAlpha = 0xF;
+    this->formats[3].maskIntensity = 0xF0;
+    this->formats[3].paletteMask = 0;
+    this->formats[3].bitDepth = 8;
     // IA16
-    this->unk30[4].maskRed = 0;
-    this->unk30[4].maskGreen = 0;
-    this->unk30[4].maskBlue = 0;
-    this->unk30[4].maskAlpha = 0xFF;
-    this->unk30[4].unk10 = 0xFF00;
-    this->unk30[4].paletteMask = 0;
-    this->unk30[4].bitDepth = 16;
+    this->formats[4].maskRed = 0;
+    this->formats[4].maskGreen = 0;
+    this->formats[4].maskBlue = 0;
+    this->formats[4].maskAlpha = 0xFF;
+    this->formats[4].maskIntensity = 0xFF00;
+    this->formats[4].paletteMask = 0;
+    this->formats[4].bitDepth = 16;
     // RGBA16 (5551)
-    this->unk30[5].maskRed = 0xF800;
-    this->unk30[5].maskGreen = 0x7C0;
-    this->unk30[5].maskBlue = 0x3E;
-    this->unk30[5].maskAlpha = 1;
-    this->unk30[5].unk10 = 0;
-    this->unk30[5].paletteMask = 0;
-    this->unk30[5].bitDepth = 16;
+    this->formats[5].maskRed = 0xF800;
+    this->formats[5].maskGreen = 0x7C0;
+    this->formats[5].maskBlue = 0x3E;
+    this->formats[5].maskAlpha = 1;
+    this->formats[5].maskIntensity = 0;
+    this->formats[5].paletteMask = 0;
+    this->formats[5].bitDepth = 16;
     // RGBA32
-    this->unk30[6].maskRed = 0xFF000000;
-    this->unk30[6].maskGreen = 0xFF0000;
-    this->unk30[6].maskBlue = 0xFF00;
-    this->unk30[6].maskAlpha = 0xFF;
-    this->unk30[6].unk10 = 0;
-    this->unk30[6].paletteMask = 0;
-    this->unk30[6].bitDepth = 32;
+    this->formats[6].maskRed = 0xFF000000;
+    this->formats[6].maskGreen = 0xFF0000;
+    this->formats[6].maskBlue = 0xFF00;
+    this->formats[6].maskAlpha = 0xFF;
+    this->formats[6].maskIntensity = 0;
+    this->formats[6].paletteMask = 0;
+    this->formats[6].bitDepth = 32;
     // CI4
-    this->unk30[7].maskRed = 0;
-    this->unk30[7].maskGreen = 0;
-    this->unk30[7].maskBlue = 0;
-    this->unk30[7].maskAlpha = 0;
-    this->unk30[7].unk10 = 0;
-    this->unk30[7].paletteMask = 0xF;
-    this->unk30[7].bitDepth = 4;
+    this->formats[7].maskRed = 0;
+    this->formats[7].maskGreen = 0;
+    this->formats[7].maskBlue = 0;
+    this->formats[7].maskAlpha = 0;
+    this->formats[7].maskIntensity = 0;
+    this->formats[7].paletteMask = 0xF;
+    this->formats[7].bitDepth = 4;
     // CI8
-    this->unk30[8].maskRed = 0;
-    this->unk30[8].maskGreen = 0;
-    this->unk30[8].maskBlue = 0;
-    this->unk30[8].maskAlpha = 0;
-    this->unk30[8].unk10 = 0;
-    this->unk30[8].paletteMask = 0xFF;
-    this->unk30[8].bitDepth = 8;
+    this->formats[8].maskRed = 0;
+    this->formats[8].maskGreen = 0;
+    this->formats[8].maskBlue = 0;
+    this->formats[8].maskAlpha = 0;
+    this->formats[8].maskIntensity = 0;
+    this->formats[8].paletteMask = 0xFF;
+    this->formats[8].bitDepth = 8;
 }
 
 void N64RenderContext::setZBufferEnabled(s32 on) {
     Gfx* gfx;
-    if ((this->zbuffer.unk22 & 1) && this->getDisplayList()->reserve(&gfx, 45)) {
+    if ((this->zbuffer.surfaceFlags & 1) && this->getDisplayList()->reserve(&gfx, 45)) {
         Gfx* start = gfx;
         if (on) {
             gSPSetGeometryMode(gfx++, G_ZBUFFER);
@@ -966,7 +966,7 @@ void N64RenderContext::setZBufferEnabled(s32 on) {
             gSPClearGeometryMode(gfx++, G_ZBUFFER);
             this->flags &= ~0x20;
         }
-        this->unk130 |= 0x100;
+        this->stateFlags |= 0x100;
         this->emitMaterial(&this->material, &gfx);
         this->getDisplayList()->commit(gfx - start);
     }
@@ -1065,14 +1065,14 @@ void N64RenderContext::drawImageRegion(void* src, f32 a2, s32 x, s32 y, s32 w, s
     GolRect r1;
     GolRect r2;
     this->setFullScissor();
-    r1.unk0 = x;
-    r1.unk4 = y;
-    r1.unk8 = x + w;
-    r1.unkC = y + h;
-    r2.unk0 = x2;
-    r2.unk4 = y2;
-    r2.unk8 = x2 + w2;
-    r2.unkC = y2 + h2;
+    r1.left = x;
+    r1.top = y;
+    r1.right = x + w;
+    r1.bottom = y + h;
+    r2.left = x2;
+    r2.top = y2;
+    r2.right = x2 + w2;
+    r2.bottom = y2 + h2;
     N64TiledSurface_DrawRegion(src, this, &this->dl[this->frame], a2, &r1, &r2, NULL);
     this->setViewportScissor();
 }
@@ -1080,10 +1080,10 @@ void N64RenderContext::drawImageRegion(void* src, f32 a2, s32 x, s32 y, s32 w, s
 void N64RenderContext::drawImage(void* src, f32 a2, s32 x, s32 y, s32 w, s32 h) {
     GolRect rect;
     this->setFullScissor();
-    rect.unk0 = x;
-    rect.unk4 = y;
-    rect.unk8 = x + w;
-    rect.unkC = y + h;
+    rect.left = x;
+    rect.top = y;
+    rect.right = x + w;
+    rect.bottom = y + h;
     N64TiledSurface_Draw(src, this, &this->dl[this->frame], a2, &rect, NULL);
     this->setViewportScissor();
 }
@@ -1093,8 +1093,8 @@ void N64RenderContext::vfunc33() {
 
 void N64RenderContext::waitIdle() {
     OSMesg msg;
-    if (this->unk154 & 1) {
-        this->unk154 |= 8;
+    if (this->frameFlags & 1) {
+        this->frameFlags |= 8;
         return;
     }
     while (this->tasksPending != 0) {
@@ -1120,7 +1120,7 @@ void N64RenderContext::drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, Sc
     } else {
         gfx = start;
         gSPForceMatrix(gfx++, OS_K0_TO_PHYSICAL(&gOrthoMtx));
-        gSPVertex(gfx++, this->unk348, 3, 0);
+        gSPVertex(gfx++, this->triangleVerts, 3, 0);
         GolMaterial* mat = material;
         if (mat == NULL) {
             mat = &this->material;
@@ -1135,8 +1135,8 @@ void N64RenderContext::drawScreenTriangle(ScreenVertex* v0, ScreenVertex* v1, Sc
         s32 tScale = 0x10000;
         GolSurface* tex = mat->texture;
         if (tex != NULL) {
-            sScale = tex->unk26 << 9;
-            tScale = tex->unk28 << 9;
+            sScale = tex->width << 9;
+            tScale = tex->height << 9;
         }
         xy = (s32)(v0->x * 4.0f);
         lo = (s32)(v0->y * 4.0f);
@@ -1193,7 +1193,7 @@ void N64RenderContext::emitTextureLoad(Gfx** pgfx, GolSurface* tex) {
             gDPLoadTextureBlock(gfx++, addr, G_IM_FMT_CI, G_IM_SIZ_8b, Surface_width(tex), Surface_height(tex), 0, G_TX_CLAMP,
                                 G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
         }
-    } else if (tex->hdr.unk10 != 0) {
+    } else if (tex->hdr.maskIntensity != 0) {
         if (tex->hdr.maskAlpha != 0) {
             switch (Surface_depth(tex)) {
                 case 4:
@@ -1238,146 +1238,146 @@ static inline void ModelEntity_getMatrix(GolModelEntity* entity, Mat4f* m) {
 void N64RenderContext::drawModelTransformed(GolModelEntity* entity, DrawCallback* cb, s32 idx) {
     GolWorldEntity_FrustumResult result;
     if (idx == -1) {
-        entity->testFrustum(&this->unk48, &result);
+        entity->testFrustum(&this->frustum, &result);
         if (result.result == 0) {
             return;
         }
     } else {
-        result.pad = idx;
+        result.lod = idx;
     }
-    if (this->unk10F0 != 0) {
-        cb->begin(this, entity, result.pad);
+    if (this->callbackOn != 0) {
+        cb->begin(this, entity, result.lod);
     }
-    N64Model* model = (N64Model*)entity->anim[result.pad];
-    this->unk10F8 = N64RenderContext_isBillboard(model);
-    if (this->unk10F8) {
+    N64Model* model = (N64Model*)entity->models[result.lod];
+    this->lightingOn = N64RenderContext_isLit(model);
+    if (this->lightingOn) {
         ModelEntity_getMatrix(entity, &this->mtxF);
-        this->unk10F4 = entity->scale * entity->anim[0]->scale;
+        this->modelScale = entity->scale * entity->models[0]->scale;
     } else {
-        this->computeModelMatrix(entity, result.pad);
+        this->computeModelMatrix(entity, result.lod);
     }
     Mat4f* m = &this->mtxF;
-    this->unk10EC = m;
+    this->callbackMtx = m;
     GdbVertexArray* vertices = model->vertices;
-    this->unkCA8 = cb;
-    this->unkCAC.entity = entity;
-    this->unkCC8.entity = entity;
-    this->unk10E8 = vertices;
-    GolModelBase* override = ModelEntity_override(entity, result.pad);
-    this->unk10E4 = (N64Skeleton*)entity->getSkeleton(result.pad);
-    if (this->unk10E4 != NULL) {
-        entity->poseSkeleton(result.pad);
-        this->unk10E4->pose(m);
+    this->callback = cb;
+    this->vertexBatch.entity = entity;
+    this->drawBatch.entity = entity;
+    this->callbackVertexArray = vertices;
+    GolModelBase* override = ModelEntity_override(entity, result.lod);
+    this->skeleton = (N64Skeleton*)entity->getSkeleton(result.lod);
+    if (this->skeleton != NULL) {
+        entity->poseSkeleton(result.lod);
+        this->skeleton->pose(m);
     }
     model->drawTransformed(this, override);
-    if (this->unk10F0 != 0) {
-        cb->end(this, entity, result.pad);
+    if (this->callbackOn != 0) {
+        cb->end(this, entity, result.lod);
     }
-    this->unkCA8 = NULL;
-    this->unk10F0 = 0;
+    this->callback = NULL;
+    this->callbackOn = 0;
 }
 
 void N64RenderContext::drawModelWithCallback(GolModelEntity* entity, DrawCallback* cb, s32 idx) {
-    this->unk10F0 = 1;
+    this->callbackOn = 1;
     this->drawModelTransformed(entity, cb, idx);
 }
 
 void N64RenderContext::transformVertices(s32 first, u32 start, s32 count) {
-    DrawCallback_Vertex* v = &this->unkCE4[first];
+    DrawCallback_Vertex* v = &this->callbackVerts[first];
     u32 i = start;
     u32 end = start + count;
     Vec3f p;
     Vec3f n;
-    if (this->unk10F8 != 0) {
+    if (this->lightingOn != 0) {
         while (i < end) {
-            this->unk10E8->getPosition(i, &p);
-            v->pos.x = p.x * this->unk10EC->m[0][0] * this->unk10F4;
-            v->pos.y = p.x * this->unk10EC->m[0][1] * this->unk10F4;
-            v->pos.z = p.x * this->unk10EC->m[0][2] * this->unk10F4;
-            v->pos.x += p.y * this->unk10EC->m[1][0] * this->unk10F4;
-            v->pos.y += p.y * this->unk10EC->m[1][1] * this->unk10F4;
-            v->pos.z += p.y * this->unk10EC->m[1][2] * this->unk10F4;
-            v->pos.x += p.z * this->unk10EC->m[2][0] * this->unk10F4;
-            v->pos.y += p.z * this->unk10EC->m[2][1] * this->unk10F4;
-            v->pos.z += p.z * this->unk10EC->m[2][2] * this->unk10F4;
-            v->pos.x += this->unk10EC->m[3][0];
-            v->pos.y += this->unk10EC->m[3][1];
-            v->pos.z += this->unk10EC->m[3][2];
-            this->unk10E8->getNormal(i, &n);
-            v->normal.x = n.x * this->unk10EC->m[0][0];
-            v->normal.y = n.x * this->unk10EC->m[0][1];
-            v->normal.z = n.x * this->unk10EC->m[0][2];
-            v->normal.x += n.y * this->unk10EC->m[1][0];
-            v->normal.y += n.y * this->unk10EC->m[1][1];
-            v->normal.z += n.y * this->unk10EC->m[1][2];
-            v->normal.x += n.z * this->unk10EC->m[2][0];
-            v->normal.y += n.z * this->unk10EC->m[2][1];
-            v->normal.z += n.z * this->unk10EC->m[2][2];
-            this->unk10E8->getTexCoord(i, (Vec3f*)v->uv);
+            this->callbackVertexArray->getPosition(i, &p);
+            v->pos.x = p.x * this->callbackMtx->m[0][0] * this->modelScale;
+            v->pos.y = p.x * this->callbackMtx->m[0][1] * this->modelScale;
+            v->pos.z = p.x * this->callbackMtx->m[0][2] * this->modelScale;
+            v->pos.x += p.y * this->callbackMtx->m[1][0] * this->modelScale;
+            v->pos.y += p.y * this->callbackMtx->m[1][1] * this->modelScale;
+            v->pos.z += p.y * this->callbackMtx->m[1][2] * this->modelScale;
+            v->pos.x += p.z * this->callbackMtx->m[2][0] * this->modelScale;
+            v->pos.y += p.z * this->callbackMtx->m[2][1] * this->modelScale;
+            v->pos.z += p.z * this->callbackMtx->m[2][2] * this->modelScale;
+            v->pos.x += this->callbackMtx->m[3][0];
+            v->pos.y += this->callbackMtx->m[3][1];
+            v->pos.z += this->callbackMtx->m[3][2];
+            this->callbackVertexArray->getNormal(i, &n);
+            v->normal.x = n.x * this->callbackMtx->m[0][0];
+            v->normal.y = n.x * this->callbackMtx->m[0][1];
+            v->normal.z = n.x * this->callbackMtx->m[0][2];
+            v->normal.x += n.y * this->callbackMtx->m[1][0];
+            v->normal.y += n.y * this->callbackMtx->m[1][1];
+            v->normal.z += n.y * this->callbackMtx->m[1][2];
+            v->normal.x += n.z * this->callbackMtx->m[2][0];
+            v->normal.y += n.z * this->callbackMtx->m[2][1];
+            v->normal.z += n.z * this->callbackMtx->m[2][2];
+            this->callbackVertexArray->getTexCoord(i, (Vec3f*)v->uv);
             v++;
             i++;
         }
     } else {
         while (i < end) {
-            this->unk10E8->getPosition(i, &p);
-            v->pos.x = p.x * this->unk10EC->m[0][0];
-            v->pos.y = p.x * this->unk10EC->m[0][1];
-            v->pos.z = p.x * this->unk10EC->m[0][2];
-            v->pos.x += p.y * this->unk10EC->m[1][0];
-            v->pos.y += p.y * this->unk10EC->m[1][1];
-            v->pos.z += p.y * this->unk10EC->m[1][2];
-            v->pos.x += p.z * this->unk10EC->m[2][0];
-            v->pos.y += p.z * this->unk10EC->m[2][1];
-            v->pos.z += p.z * this->unk10EC->m[2][2];
-            v->pos.x += this->unk10EC->m[3][0];
-            v->pos.y += this->unk10EC->m[3][1];
-            v->pos.z += this->unk10EC->m[3][2];
-            this->unk10E8->getColor(i, (u8*)&v->normal);
-            this->unk10E8->getTexCoord(i, (Vec3f*)v->uv);
+            this->callbackVertexArray->getPosition(i, &p);
+            v->pos.x = p.x * this->callbackMtx->m[0][0];
+            v->pos.y = p.x * this->callbackMtx->m[0][1];
+            v->pos.z = p.x * this->callbackMtx->m[0][2];
+            v->pos.x += p.y * this->callbackMtx->m[1][0];
+            v->pos.y += p.y * this->callbackMtx->m[1][1];
+            v->pos.z += p.y * this->callbackMtx->m[1][2];
+            v->pos.x += p.z * this->callbackMtx->m[2][0];
+            v->pos.y += p.z * this->callbackMtx->m[2][1];
+            v->pos.z += p.z * this->callbackMtx->m[2][2];
+            v->pos.x += this->callbackMtx->m[3][0];
+            v->pos.y += this->callbackMtx->m[3][1];
+            v->pos.z += this->callbackMtx->m[3][2];
+            this->callbackVertexArray->getColor(i, (u8*)&v->normal);
+            this->callbackVertexArray->getTexCoord(i, (Vec3f*)v->uv);
             v++;
             i++;
         }
     }
-    this->unkCAC.unk10 = first;
-    this->unkCAC.unk14 = start;
-    this->unkCAC.unk18 = count;
-    if (this->unk10F0 != 0) {
-        this->unkCA8->onVertices(&this->unkCAC);
+    this->vertexBatch.firstVert = first;
+    this->vertexBatch.start = start;
+    this->vertexBatch.count = count;
+    if (this->callbackOn != 0) {
+        this->callback->onVertices(&this->vertexBatch);
     }
 }
 
 void N64RenderContext::setCallbackMaterial(GolMaterial* material) {
-    this->unkCAC.material = material;
-    this->unkCC8.material = material;
+    this->vertexBatch.material = material;
+    this->drawBatch.material = material;
 }
 
 void N64RenderContext::setBoneMatrix(s32 bone) {
-    this->unk10EC = &this->unk10E4->getTransform(bone)->world;
+    this->callbackMtx = &this->skeleton->getTransform(bone)->world;
 }
 
 void N64RenderContext::runCallbackDraw(s32 a, s32 b) {
-    this->unkCC8.unk14 = a;
-    this->unkCC8.unk18 = b;
-    if (this->unk10F0 != 0) {
-        this->unkCA8->onDraw(&this->unkCC8);
+    this->drawBatch.start = a;
+    this->drawBatch.count = b;
+    if (this->callbackOn != 0) {
+        this->callback->onDraw(&this->drawBatch);
     }
 }
 
 void N64RenderContext::setAlphaOverride(s32 a, s32 b) {
-    this->unk138 = a;
-    this->unk150 = 1;
+    this->fogAlphaOverride = a;
+    this->alphaOverrideOn = 1;
 }
 
 void N64RenderContext::clearAlphaOverride() {
-    this->unk150 = 0;
+    this->alphaOverrideOn = 0;
 }
 
 void N64RenderContext::setViewportScissor() {
-    Viewport vp = this->unk8->viewport;
+    Viewport vp = this->camera->viewport;
     s32 full = FALSE;
     Gfx* gfx;
-    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->unk26) {
-        full = vp.bottom == this->surface->unk28;
+    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->width) {
+        full = vp.bottom == this->surface->height;
     }
     if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
         Gfx* start = gfx;
@@ -1387,11 +1387,11 @@ void N64RenderContext::setViewportScissor() {
 }
 
 void N64RenderContext::setFullScissor() {
-    Viewport vp = this->unk8->viewport;
+    Viewport vp = this->camera->viewport;
     s32 full = FALSE;
     Gfx* gfx;
-    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->unk26) {
-        full = vp.bottom == this->surface->unk28;
+    if (vp.left == 0 && vp.top == 0 && vp.right == this->surface->width) {
+        full = vp.bottom == this->surface->height;
     }
     if (!full && this->dl[this->frame].reserve(&gfx, 10)) {
         Gfx* start = gfx;
@@ -1402,61 +1402,61 @@ void N64RenderContext::setFullScissor() {
 
 void N64RenderContext::setAmbientLight(ColorRGBA* color) {
     GolRenderDevice::setAmbientLight(color);
-    this->unk2D40 = *color;
+    this->ambientColor = *color;
 }
 
 void N64RenderContext::addLight(DirectionalLight* light) {
-    if (this->unk118 < 3) {
-        *(this->unk118 + this->unk2D44) = light->color;
+    if (this->lightCount < 3) {
+        *(this->lightCount + this->lightColors) = *(ColorRGBA*)&light->color;
         Vec3f dir = light->dir;
         vec3_normalize(&dir, &dir);
         f32 v = dir.x * 128.0f;
-        this->unk1100.l[this->unk118].l.dir[0] = (v < 127.0f) ? -(s32)v : -127;
+        this->lightDirs.l[this->lightCount].l.dir[0] = (v < 127.0f) ? -(s32)v : -127;
         v = dir.y * 128.0f;
-        this->unk1100.l[this->unk118].l.dir[1] = (v < 127.0f) ? -(s32)v : -127;
+        this->lightDirs.l[this->lightCount].l.dir[1] = (v < 127.0f) ? -(s32)v : -127;
         v = dir.z * 128.0f;
-        this->unk1100.l[this->unk118].l.dir[2] = (v < 127.0f) ? -(s32)v : -127;
-        this->unk10FC = 0;
+        this->lightDirs.l[this->lightCount].l.dir[2] = (v < 127.0f) ? -(s32)v : -127;
+        this->numLightsSent = 0;
         this->flags |= 0x8000;
-        this->unk120[this->unk118++] = light;
+        this->lights[this->lightCount++] = light;
     }
 }
 
 void N64RenderContext::emitLights(GolMaterial* material, Gfx** pgfx) {
-    if (this->unk1138 >= 128) {
-        this->unk1138 = 0;
+    if (this->lightsIndex >= 128) {
+        this->lightsIndex = 0;
     }
-    Lights3* lights = &this->unk1140[this->unk1138++];
+    Lights3* lights = &this->lightsPool[this->lightsIndex++];
     Color4 color = material->ambient;
     u8 v;
-    v = (u32)(color.c[0] * this->unk2D40.r) >> 8;
+    v = (u32)(color.c[0] * this->ambientColor.r) >> 8;
     lights->a.l.col[0] = v;
     lights->a.l.colc[0] = v;
-    v = (u32)(color.c[1] * this->unk2D40.g) >> 8;
+    v = (u32)(color.c[1] * this->ambientColor.g) >> 8;
     lights->a.l.col[1] = v;
     lights->a.l.colc[1] = v;
-    v = (u32)(color.c[2] * this->unk2D40.b) >> 8;
+    v = (u32)(color.c[2] * this->ambientColor.b) >> 8;
     lights->a.l.col[2] = v;
     lights->a.l.colc[2] = v;
     color = material->diffuse;
     Light* light = &lights->l[0];
-    for (u32 i = 0; i < this->unk118; i++) {
-        v = (u32)(color.c[0] * this->unk2D44[i].r) >> 8;
+    for (u32 i = 0; i < this->lightCount; i++) {
+        v = (u32)(color.c[0] * this->lightColors[i].r) >> 8;
         light->l.col[0] = v;
         light->l.colc[0] = v;
-        v = (u32)(color.c[1] * this->unk2D44[i].g) >> 8;
+        v = (u32)(color.c[1] * this->lightColors[i].g) >> 8;
         light->l.col[1] = v;
         light->l.colc[1] = v;
-        v = (u32)(color.c[2] * this->unk2D44[i].b) >> 8;
+        v = (u32)(color.c[2] * this->lightColors[i].b) >> 8;
         light->l.col[2] = v;
         light->l.colc[2] = v;
-        light->l.dir[0] = this->unk1100.l[i].l.dir[0];
-        light->l.dir[1] = this->unk1100.l[i].l.dir[1];
-        light->l.dir[2] = this->unk1100.l[i].l.dir[2];
+        light->l.dir[0] = this->lightDirs.l[i].l.dir[0];
+        light->l.dir[1] = this->lightDirs.l[i].l.dir[1];
+        light->l.dir[2] = this->lightDirs.l[i].l.dir[2];
     }
     Gfx* gfx = *pgfx;
-    if (this->unk10FC != 0) {
-        switch (this->unk118) {
+    if (this->numLightsSent != 0) {
+        switch (this->lightCount) {
             case 3:
                 gSPLight(gfx++, &lights->l[0], 1);
                 gSPLight(gfx++, &lights->l[1], 2);
@@ -1477,7 +1477,7 @@ void N64RenderContext::emitLights(GolMaterial* material, Gfx** pgfx) {
                 break;
         }
     } else {
-        switch (this->unk118) {
+        switch (this->lightCount) {
             case 3:
                 gSPNumLights(gfx++, NUMLIGHTS_3);
                 gSPLight(gfx++, &lights->l[0], 1);
@@ -1502,54 +1502,54 @@ void N64RenderContext::emitLights(GolMaterial* material, Gfx** pgfx) {
                 gSPLight(gfx++, &lights->a, 2);
                 break;
         }
-        this->unk10FC = 1;
+        this->numLightsSent = 1;
     }
     *pgfx = gfx;
 }
 
 void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
-    if (this->unk10F8 != 0) {
+    if (this->lightingOn != 0) {
         this->emitLights(material, pgfx);
     }
     Gfx* gfx = *pgfx;
     u32 flags = material->flags;
     s32 synced = FALSE;
-    if (this->unk150 != 0) {
+    if (this->alphaOverrideOn != 0) {
         flags |= 0x1200;
         flags &= ~0x2100;
-        if (this->unk134 != this->unk138) {
+        if (this->fogAlpha != this->fogAlphaOverride) {
             gDPPipeSync(gfx++);
             synced = TRUE;
-            this->unk134 = this->unk138;
-            gDPSetFogColor(gfx++, 0, 0, 0, this->unk134);
+            this->fogAlpha = this->fogAlphaOverride;
+            gDPSetFogColor(gfx++, 0, 0, 0, this->fogAlpha);
         }
     } else if (flags & 0x1000) {
-        if (this->unk134 != material->dstBlend) {
+        if (this->fogAlpha != material->dstBlend) {
             gDPPipeSync(gfx++);
             synced = TRUE;
-            this->unk134 = material->dstBlend;
-            gDPSetFogColor(gfx++, 0, 0, 0, this->unk134);
+            this->fogAlpha = material->dstBlend;
+            gDPSetFogColor(gfx++, 0, 0, 0, this->fogAlpha);
         }
     } else if (flags & 0x100) {
-        s32 changed = this->unk144 != material->srcBlend && this->unk148 != material->dstBlend;
+        s32 changed = this->srcBlend != material->srcBlend && this->dstBlend != material->dstBlend;
         if (changed) {
-            this->unk130 |= 0x200;
+            this->stateFlags |= 0x200;
         }
     }
 
-    if (flags != this->unk130) {
+    if (flags != this->stateFlags) {
         if (!synced) {
             gDPPipeSync(gfx++);
             synced = TRUE;
         }
-        if ((flags & 0xC00) != (this->unk130 & 0xC00)) {
+        if ((flags & 0xC00) != (this->stateFlags & 0xC00)) {
             if (flags & 0x800) {
                 gDPSetTextureFilter(gfx++, G_TF_POINT);
             } else {
                 gDPSetTextureFilter(gfx++, G_TF_BILERP);
             }
         }
-        if ((flags & 6) != (this->unk130 & 6)) {
+        if ((flags & 6) != (this->stateFlags & 6)) {
             if (flags & 4) {
                 gSPSetGeometryMode(gfx++, G_SHADING_SMOOTH);
             } else {
@@ -1557,12 +1557,12 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
             }
         }
         if (!(flags & 8)) {
-            if (this->unk130 & 8) {
+            if (this->stateFlags & 8) {
                 gSPTexture(gfx++, 0, 0, 0, G_TX_RENDERTILE, G_OFF);
-                this->unk14C = 0;
+                this->currentTexture = 0;
                 gDPSetCombineMode(gfx++, G_CC_SHADE, G_CC_SHADE);
             }
-        } else if ((flags & 0x178) != (this->unk130 & 0x178)) {
+        } else if ((flags & 0x178) != (this->stateFlags & 0x178)) {
             if (flags & 0x10) {
                 if (flags & 0x140) {
                     gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
@@ -1575,7 +1575,7 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
                 gDPSetCombineMode(gfx++, G_CC_MODULATERGB, G_CC_MODULATERGB);
             }
         }
-        if ((flags & 0x33C0) != (this->unk130 & 0x33C0)) {
+        if ((flags & 0x33C0) != (this->stateFlags & 0x33C0)) {
             u32 mode = ((u32)this->flags >> 2) & 0x10;
             if (this->flags & 0x20) {
                 mode |= 8;
@@ -1583,7 +1583,7 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
             if (flags & 0x1000) {
                 mode |= 4;
             } else {
-                this->unk134 = -1;
+                this->fogAlpha = -1;
             }
             if (flags & 0x100) {
                 u8 blend = material->srcBlend;
@@ -1594,26 +1594,26 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
                 if (additive) {
                     mode |= 0x20;
                 }
-                this->unk144 = blend;
+                this->srcBlend = blend;
                 mode |= 2;
-                this->unk148 = material->dstBlend;
+                this->dstBlend = material->dstBlend;
             }
             if (flags & 0x40) {
                 gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);
                 mode |= 1;
                 gDPSetBlendColor(gfx++, 0, 0, 0, material->alphaRef);
-                this->unk140 = material->alphaRef;
-            } else if (this->unk130 & 0x40) {
+                this->alphaRef = material->alphaRef;
+            } else if (this->stateFlags & 0x40) {
                 gDPSetAlphaCompare(gfx++, G_AC_NONE);
             }
             gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, G_MDSFT_RENDERMODE, 29, sRenderModeTable[mode]);
         }
-        this->unk130 = flags;
+        this->stateFlags = flags;
     }
 
     s32 newTexture = FALSE;
     if (material->texture != NULL) {
-        newTexture = this->unk14C != material->texture;
+        newTexture = this->currentTexture != material->texture;
     }
     if (newTexture) {
         if (!synced) {
@@ -1628,11 +1628,11 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
         tex->lock(&addr, &pitch, 3);
         u32 masks = 0;
         u32 n;
-        for (n = tex->unk26; !(n & 1); n >>= 1) {
+        for (n = tex->width; !(n & 1); n >>= 1) {
             masks++;
         }
         u32 maskt = 0;
-        for (n = tex->unk28; !(n & 1); n >>= 1) {
+        for (n = tex->height; !(n & 1); n >>= 1) {
             maskt++;
         }
         if (tex->hdr.paletteMask != 0) {
@@ -1649,7 +1649,7 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
                                     G_TX_WRAP | G_TX_NOMIRROR, G_TX_WRAP | G_TX_NOMIRROR, masks, maskt,
                                     G_TX_NOLOD, G_TX_NOLOD);
             }
-        } else if (tex->hdr.unk10 != 0) {
+        } else if (tex->hdr.maskIntensity != 0) {
             gDPSetTextureLUT(gfx++, G_TT_NONE);
             if (tex->hdr.maskAlpha != 0) {
                 switch (Surface_depth(tex)) {
@@ -1691,7 +1691,7 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
             }
         }
         tex->unlock();
-        this->unk14C = tex;
+        this->currentTexture = tex;
     }
     *pgfx = gfx;
 }
@@ -1700,8 +1700,8 @@ void N64RenderContext::enableLighting() {
     Gfx* gfx;
     if (this->dl[this->frame].reserve(&gfx, 20)) {
         Gfx* start = gfx;
-        this->unk10F8 = 1;
-        this->unk10FC = 0;
+        this->lightingOn = 1;
+        this->numLightsSent = 0;
         gSPSetGeometryMode(gfx++, G_LIGHTING);
         this->dl[this->frame].commit(gfx - start);
     }
@@ -1711,8 +1711,8 @@ void N64RenderContext::disableLighting() {
     Gfx* gfx;
     if (this->dl[this->frame].reserve(&gfx, 20)) {
         Gfx* start = gfx;
-        this->unk10F8 = 0;
-        this->unk10FC = 0;
+        this->lightingOn = 0;
+        this->numLightsSent = 0;
         gSPClearGeometryMode(gfx++, G_LIGHTING);
         this->dl[this->frame].commit(gfx - start);
     }

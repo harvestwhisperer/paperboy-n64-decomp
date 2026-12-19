@@ -15,7 +15,7 @@ void PaletteCycleEffect::cycle() {
     GolPaletteBase* palette;
     u32 i;
 
-    if (unk1C == 0 || enabled == 0 || surface == NULL) {
+    if (active == 0 || enabled == 0 || surface == NULL) {
         return;
     }
     palette = surface->getPalette();
@@ -51,10 +51,10 @@ void PaletteCycleEffect::setup(s32 type, GameObject* owner, EffectRecord* record
     PaletteCycleRecord* rec = (PaletteCycleRecord*)record;
     GolMaterial* mat;
 
-    first = rec->unk20;
-    texture = rec->unk2C;
-    last = rec->unk24;
-    rate = rec->unk28;
+    first = rec->first;
+    texture = rec->texture;
+    last = rec->last;
+    rate = rec->rate;
     period = 1000 / rate;
     Effect::setup(type, owner, record);
     mat = owner->obj->obj->materials->getMaterial(texture);
@@ -73,7 +73,7 @@ s32 PaletteCycleEffect::update(s32 dt) {
     if (next != NULL) {
         next->update(dt);
     }
-    if (unk1C != 0 && enabled != 0) {
+    if (active != 0 && enabled != 0) {
         if (period != 0) {
             for (elapsed += dt; period < elapsed; elapsed -= period) {
                 cycle();
@@ -98,7 +98,7 @@ void PaletteCycleEffect::deactivate() {
     Effect::deactivate();
 }
 
-void PaletteCycleEffect::takeResource(Unk_800CAA20* handle) {
+void PaletteCycleEffect::takeResource(TrackObj* handle) {
     Effect::takeResource(handle);
 }
 

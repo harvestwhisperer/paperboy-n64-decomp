@@ -2,59 +2,59 @@
 #include "types/app.h"
 
 s32 GolApp::isOpen() {
-    return this->unk0 & 1;
+    return this->flags & 1;
 }
 
 s32 GolApp::isDisplayOpen() {
-    return this->unk0 & 2;
+    return this->flags & 2;
 }
 
 s32 GolApp::func_8000CAF0() {
-    return this->unk0 & 8;
+    return this->flags & 8;
 }
 
 s32 GolApp::func_8000CAE0() {
-    return this->unk70->unkC & 0x2000;
+    return this->drawState->flags & 0x2000;
 }
 
 N64Platform* GolApp::getPlatform() {
-    return this->unk6C;
+    return this->platform;
 }
 
 N64DrawState* GolApp::getDrawState() {
-    return this->unk70;
+    return this->drawState;
 }
 
-s32 GolApp::getRenderSurface() {
-    return this->unk74;
+GolSurface* GolApp::getRenderSurface() {
+    return this->renderSurface;
 }
 
-s32 GolApp::getRenderDevice() {
-    return this->unk78;
+GolRenderDevice* GolApp::getRenderDevice() {
+    return this->renderDevice;
 }
 
 s32 GolApp::getTimeStamp() {
-    return this->unk8C;
+    return this->timeStamp;
 }
 
 s32 GolApp::getFrameTicks() {
-    return this->unk90;
+    return this->frameTicks;
 }
 
 s32 GolApp::getMaxFrameTicks() {
-    return this->unk94;
+    return this->maxFrameTicks;
 }
 
 void GolApp::setMaxFrameTicks(s32 v) {
-    this->unk94 = v;
+    this->maxFrameTicks = v;
 }
 
 s32 GolApp::func_8000CA78() {
-    return this->unk0 & 0x100;
+    return this->flags & 0x100;
 }
 
-s32 GolApp::func_8000CA6C() {
-    return this->unk0 & 0x10;
+s32 GolApp::usesZBuffer() {
+    return this->flags & 0x10;
 }
 
 s32 GolApp::func_8000CA60() {
@@ -62,19 +62,19 @@ s32 GolApp::func_8000CA60() {
 }
 
 s32 GolApp::getArchiveCount() {
-    return this->unk68;
+    return this->archiveCount;
 }
 
 s32 GolApp::func_8000CA48() {
-    return this->unk0 & 0x4000;
+    return this->flags & 0x4000;
 }
 
 void GolApp::func_8000CA38() {
-    this->unk0 |= 0x4000;
+    this->flags |= 0x4000;
 }
 
 void GolApp::func_8000CA24() {
-    this->unk0 &= ~0x4000;
+    this->flags &= ~0x4000;
 }
 
 GolFileSource* GolApp::getArchive(s32 idx) {
@@ -82,56 +82,56 @@ GolFileSource* GolApp::getArchive(s32 idx) {
 }
 
 s32 GolApp::getFlags() {
-    return this->unk0;
+    return this->flags;
 }
 
 void GolApp::reset() {
-    this->unk6C = 0;
-    this->unk70 = NULL;
-    this->unk74 = 0;
-    this->unk78 = 0;
-    this->unk0 = 0;
-    this->unk7C = 0;
-    this->unk80 = 0;
-    this->unk84 = 0;
-    this->unk8C = 0;
-    this->unk90 = 0;
-    this->unk94 = 0x64;
-    this->unk68 = 0;
+    this->platform = 0;
+    this->drawState = NULL;
+    this->renderSurface = NULL;
+    this->renderDevice = NULL;
+    this->flags = 0;
+    this->displayWidth = 0;
+    this->displayHeight = 0;
+    this->displayDepth = 0;
+    this->timeStamp = 0;
+    this->frameTicks = 0;
+    this->maxFrameTicks = 0x64;
+    this->archiveCount = 0;
     this->unk98 = 0;
     this->unk88 = NULL;
 }
 
 GolApp::GolApp() {
-    this->unk6C = 0;
-    this->unk70 = 0;
-    this->unk74 = 0;
-    this->unk78 = 0;
-    this->unk0 = 0;
-    this->unk7C = 0;
-    this->unk80 = 0;
-    this->unk84 = 0;
-    this->unk8C = 0;
-    this->unk90 = 0;
-    this->unk94 = 0x64;
-    this->unk68 = 0;
+    this->platform = 0;
+    this->drawState = 0;
+    this->renderSurface = NULL;
+    this->renderDevice = NULL;
+    this->flags = 0;
+    this->displayWidth = 0;
+    this->displayHeight = 0;
+    this->displayDepth = 0;
+    this->timeStamp = 0;
+    this->frameTicks = 0;
+    this->maxFrameTicks = 0x64;
+    this->archiveCount = 0;
     this->unk98 = 0;
     this->unk88 = 0;
 }
 
 GolApp::~GolApp() {
-    this->unk6C = 0;
-    this->unk70 = NULL;
-    this->unk74 = 0;
-    this->unk78 = 0;
-    this->unk0 = 0;
-    this->unk7C = 0;
-    this->unk80 = 0;
-    this->unk84 = 0;
-    this->unk8C = 0;
-    this->unk90 = 0;
-    this->unk94 = 0x64;
-    this->unk68 = 0;
+    this->platform = 0;
+    this->drawState = NULL;
+    this->renderSurface = NULL;
+    this->renderDevice = NULL;
+    this->flags = 0;
+    this->displayWidth = 0;
+    this->displayHeight = 0;
+    this->displayDepth = 0;
+    this->timeStamp = 0;
+    this->frameTicks = 0;
+    this->maxFrameTicks = 0x64;
+    this->archiveCount = 0;
     this->unk98 = 0;
     this->unk88 = NULL;
 }
@@ -141,7 +141,7 @@ void GolApp::releaseDisplay() {
 }
 
 void GolApp::swapBuffers() {
-    this->unk70->swapBuffers();
+    this->drawState->swapBuffers();
 }
 
 void GolApp::func_8000C74C() {
@@ -155,7 +155,7 @@ void GolApp::setDisplayMode(s32 a, s32 b, s32 c, s32 d) {
 }
 
 void GolApp::closeArchives() {
-    for (u32 i = 0; i < this->unk68; i++) {
+    for (u32 i = 0; i < this->archiveCount; i++) {
         this->archives[i].resetRoot();
     }
 }

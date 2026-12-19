@@ -40,11 +40,11 @@ SIZE_ASSERT(DemoFrame, 0x18);
 // pool of DemoEvent in the last-constructed instance (gDemoRecording).
 class DemoRecording {
   public:
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ s32 lastFrame;
     /* 0x04 */ s32 count;
     /* 0x08 */ DemoFrame* entries;
     /* 0x0C */ s32 cur;
-    /* 0x10 */ s32 sub;
+    /* 0x10 */ s32 held;
     /* 0x14 */ s32 unk14;
     /* 0x18 */ s32 done;
     /* 0x1C */ s32 poolSize;

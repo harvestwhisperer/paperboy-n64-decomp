@@ -7,6 +7,7 @@
 #include "src/seg2/player.h"
 #include "src/main/name_utils.h"
 #include "src/main/operator_new.h"
+#include "ids/objects.h"
 
 // Unused strings of a header's inline function: object names.
 static inline s32 isKnownName(const char* name) {
@@ -39,8 +40,8 @@ inline s32 ObjectDesc_Names::isEmpty() {
 }
 
 ObjectDesc::ObjectDesc()
-    : unk18(NULL), unk1C(0), unk20(0), unk24(0), marked(0), kind(0), unk60(0), objectClass(0), unk68(0), unk6C(0),
-      unk70(0), unk74(0), unk78(0), unk7C(0), unk7D(0), unk80(1), passThrough(0), unk88(0), unk8C(1), unk90(0),
+    : unk18(NULL), unk1C(0), ownModel(0), unk24(0), marked(0), kind(0), unk60(0), objectClass(0), unk68(0), unk6C(0),
+      mass(0), bumpSpeed(0), slamSpeed(0), unk7C(0), unk7D(0), movable(1), passThrough(0), alwaysActive(0), facePath(1), isTrack(0),
       spawnCount(0), count(0), made(0), partCount(0), flags(0), brightness(0), points(0), head(NULL), tail(NULL),
       cur(NULL), parts(NULL) {
     name[0] = '\0';
@@ -52,10 +53,10 @@ ObjectDesc::ObjectDesc()
 ObjectDesc::~ObjectDesc() {
 }
 
-void ObjectDesc::func_800F4AC4() {
+void ObjectDesc::init() {
 }
 
-void ObjectDesc::func_800F4A8C() {
+void ObjectDesc::release() {
     if (unk18 != NULL) {
         delete[] unk18;
         unk1C = 0;
@@ -108,7 +109,7 @@ void ObjectDesc::addObject(GameObject* obj) {
     if (head == NULL) {
         head = obj;
         tail = obj;
-        if (objectClass == 0xE) {
+        if (objectClass == OBJCLASS_NEWSPAPER) {
             cur = obj;
         }
     } else {

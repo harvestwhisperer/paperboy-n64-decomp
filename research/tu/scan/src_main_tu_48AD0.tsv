@@ -12,12 +12,12 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80048290	func_80048290	8	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 80048298	func_80048298	8	0	0	shared _vt.16ControllerDevice	-	1	0		no
 800482A0	getAxisRaw__16ControllerDevicel	20	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
-800482B4	pakCheck__16ControllerDevice	184	0	0	shared _vt.16ControllerDevice	-	0	0		no
-8004836C	mapPakResult__16ControllerDevicel	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
+800482B4	motorReset__16ControllerDevice	184	0	0	shared _vt.16ControllerDevice	-	0	0		no
+8004836C	mapMotorResult__16ControllerDevicel	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800483BC	func_800483BC	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800483C4	motorStop__16ControllerDevice	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
 80048414	motorStart__16ControllerDevice	80	0	0	shared _vt.16ControllerDevice	-	0	0		no
-80048464	pakInit__16ControllerDevice	68	0	0	shared _vt.16ControllerDevice	-	0	0		no
+80048464	motorInit__16ControllerDevice	68	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800484A8	onRepeat__16ControllerDevicelf	56	0	0	shared _vt.16ControllerDevice	-	1	0		no
 800484E0	onInput__16ControllerDevicelll	304	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
 80048610	getAxisValue__16ControllerDevicel	56	1	1	shared _vt.16ControllerDevice	-	1	0		ro-no
@@ -30,7 +30,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8004886C	init__16ControllerDevice	184	0	0	shared _vt.16ControllerDevice	-	0	0		no
 80048924	_._16ControllerDevice	72	0	0	shared _vt.16ControllerDevice	-	1	0		no
 8004896C	__16ControllerDevice	60	0	0	shared _vt.16ControllerDevice	-	1	0		no
-800489A8	isPakPresent__16ControllerDevice	12	0	0	shared _vt.16ControllerDevice	-	0	0		no
+800489A8	hasRumblePak__16ControllerDevice	12	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800489B4	getPfs__16ControllerDevice	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800489BC	setPad__16ControllerDeviceP9OSContPad	8	0	0	shared _vt.16ControllerDevice	-	0	0		no
 800489C4	func_800489C4	12	0	0	shared _vt.16ControllerDevice	-	0	0		no

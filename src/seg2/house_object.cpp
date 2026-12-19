@@ -1,29 +1,29 @@
 #include "common.h"
-#include "types/unk_800B9720.h"
+#include "types/house_object.h"
 #include "types/world_object.h"
 #include "types/effect.h"
 
-void Unk_800B9720::reset() {
+void HouseObject::reset() {
     flags |= 0x400;
     ScriptedObject::reset();
 }
 
-void Unk_800B9720::advance(s32 steps) {
+void HouseObject::advance(s32 steps) {
     ScriptedObject::advance(steps);
 }
 
-void Unk_800B9720::release() {
+void HouseObject::release() {
     ScriptedObject::release();
 }
 
-Unk_800B9720::Unk_800B9720() {
+HouseObject::HouseObject() {
 }
 
-Unk_800B9720::~Unk_800B9720() {
+HouseObject::~HouseObject() {
 }
 
 // Draws the object and its effects list when it is shown (flag 1).
-s32 Unk_800B9720::render() {
+s32 HouseObject::render() {
     if (!(flags & 1)) {
         return 0;
     }

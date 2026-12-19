@@ -31,11 +31,11 @@ class GameMusic;
 
 class GolDrawState {
   public:
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ GolDisplaySurface* unk10;
+    /* 0x00 */ s32 width;
+    /* 0x04 */ s32 height;
+    /* 0x08 */ s32 depth;
+    /* 0x0C */ s32 flags;
+    /* 0x10 */ GolDisplaySurface* surface;
     /* 0x14 */ // vtable
 
     GolDrawState();
@@ -72,8 +72,8 @@ class GolDrawState {
 
 class GolCommonDrawState : public GolDrawState {
   public:
-    /* 0x18 */ GolRenderDevice* unk18;
-    /* 0x1C */ GolRenderDevice* unk1C;
+    /* 0x18 */ GolRenderDevice* devices;
+    /* 0x1C */ GolRenderDevice* currentDevice;
 
     GolCommonDrawState();
     virtual s32 resetMode(s32, s32, s32, s32);
@@ -110,12 +110,11 @@ class GolCommonDrawState : public GolDrawState {
     GolRenderDevice* getCurrentDevice();
 };
 
-// Double-buffered Surface177B0: owns a back buffer at unk38.
-// Overrides vfunc2 (lock back buf), vfunc6 (swap front/back), vfunc13
-// (memcpy front→back), vfunc14 (allocate + init dims), vfunc15 (free both).
+// The frame buffer: a double-buffered display surface. Its own pixels are the front buffer; lock
+// hands out the back one, swapBuffers exchanges them.
 class N64FrameBuffer : public GolDisplaySurface {
   public:
-    /* 0x38 */ u8* unk38;
+    /* 0x38 */ u8* backBuffer;
     /* 0x3C */ s32 pad3C; // garbage / unused tail
 
     N64FrameBuffer();
@@ -133,10 +132,10 @@ class N64FrameBuffer : public GolDisplaySurface {
 class N64DrawState : public GolCommonDrawState {
   public:
     /* 0x20 */ OSSched scheduler;
-    /* 0x2A8 */ N64FrameBuffer inner1;
-    /* 0x2E8 */ N64RenderContext inner2;
-    /* 0xD038 */ s32 unkD038;
-    /* 0xD03C */ s32 unkD03C;
+    /* 0x2A8 */ N64FrameBuffer frameBuffer;
+    /* 0x2E8 */ N64RenderContext renderContext;
+    /* 0xD038 */ s32 schedulerCreated;
+    /* 0xD03C */ s32 unblankOnSwap;
 
     N64DrawState();
     virtual s32 applyVideoMode();

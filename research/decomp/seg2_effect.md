@@ -20,7 +20,7 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `releaseResource__6Effect` | slot 12: tells the master (`onResourceReleased__12EffectMasterP6Effect`), clears the handle | slot 3/11 | matching |  |
-| `takeResource__6EffectP12Unk_800CAA20` | slot 11: sets the handle; runs slot 12 when off | subclasses | matching |  |
+| `takeResource__6EffectP8TrackObj` | slot 11: sets the handle; runs slot 12 when off | subclasses | matching |  |
 | `deactivate__6Effect`, `activate__6Effect` | slots 10/9: clear/set `unk1C` |  | matching |  |
 | `draw__6Effect` | slot 4: passes on to `next` |  | matching |  |
 | `update__6Effectl` | slot 3 (dt): passes on, then starts/stops against the master |  | matching |  |

@@ -27,13 +27,6 @@ enum ParrotToken {
     TOKEN_STRUCT_BASE = 0x17 // user struct IDs are 0x17..0x26
 };
 
-struct GolStreamBufferView {
-    /* 0x00 */ u8 pad00[0x18];
-    /* 0x18 */ u32 dataStart;
-    /* 0x1C */ u32 dataEnd;
-    /* 0x20 */ u8* data;
-};
-
 struct GolFileParser : public RomFile {
     /* 0x030 */ s32 pushedBack;
     /* 0x034 */ s32 currentType;
@@ -55,7 +48,7 @@ struct GolFileParser : public RomFile {
     /* 0x208 */ u32 structPos;
     /* 0x20C */ u32 structDefs[16][16];
     /* 0x60C */ u32 structLengths[0x10];
-    /* 0x64C */ GolStreamBufferView* driver;
+    /* 0x64C */ GolStream* stream; // the archive's stream the file is read from (selectDriver)
 
     GolFileParser();
     virtual ~GolFileParser();

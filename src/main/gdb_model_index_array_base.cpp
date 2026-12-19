@@ -2,15 +2,15 @@
 #include "types/gdb_model_index_array_base.h"
 
 s32 GdbModelIndexArrayBase::isLoaded() {
-    return this->unk0 != 0;
+    return this->count != 0;
 }
 
 u32 GdbModelIndexArrayBase::getCount() {
-    return this->unk0;
+    return this->count;
 }
 
 GdbModelIndexArrayBase::GdbModelIndexArrayBase() {
-    this->unk0 = 0;
+    this->count = 0;
 }
 
 GdbModelIndexArrayBase::~GdbModelIndexArrayBase() {
@@ -18,5 +18,5 @@ GdbModelIndexArrayBase::~GdbModelIndexArrayBase() {
 }
 
 void GdbModelIndexArrayBase::free() {
-    this->unk0 = 0;
+    this->count = 0;
 }

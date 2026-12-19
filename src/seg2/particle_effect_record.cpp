@@ -2,23 +2,23 @@
 #include "types/particle_effect_record.h"
 
 ParticleEffectRecord::ParticleEffectRecord() {
-    unk40 = 30;
-    unk44 = 1;
-    unk28 = 0;
-    unk2C = 0;
-    unk30 = 0;
-    unk34 = 0;
-    unk38 = 0;
+    emitPeriod = 30;
+    count = 1;
+    width = 0;
+    widthGrowth = 0;
+    height = 0;
+    heightGrowth = 0;
+    radius = 0;
     unk3C = 0;
-    unk80 = 0;
-    unk84 = 0;
-    unk88 = 0;
-    unk48.clear();
-    unk54.clear();
-    unk60.clear();
-    unk74.clear();
-    unk6C[0] = '\0';
-    unk1C = 0x30000;
+    steer = 0;
+    steerMaxSpeed = 0;
+    steerStrength = 0;
+    accel.clear();
+    velocity.clear();
+    spread.clear();
+    offset.clear();
+    resource[0] = '\0';
+    type = 0x30000;
 }
 
 ParticleEffectRecord::~ParticleEffectRecord() {

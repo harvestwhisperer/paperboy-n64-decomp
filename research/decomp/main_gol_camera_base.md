@@ -9,7 +9,7 @@
 - Data owned: `.rodata` `0.008726646f` (π/360, degrees → half-angle radians), the vtable,
   then four literals (`40.0f`, `1.3333334f`, `2.0f`, `200.0f`: the constructor's defaults),
   all `literal`; then junk (`pad/main_80001138`).
-- Types: `GolCameraBase`, `SceneTarget`, `WorldNode`, `Viewport`, `FrustumNearData`,
+- Types: `GolCameraBase`, `SceneTarget`, `WorldNode`, `Viewport`, `FrustumFarData`,
   `FrustumData` in `include/types/gol_camera_base.h`. The header's `extern "C"`
   `Frustum_TestSphere` moved to `src/main/gdb_vertex_array.h` (one signature for its three callers).
 - Uses `__sinf`/`__cosf` (declared in `include/ultra_gu.h`) and `vec3_normalize` (normalize).

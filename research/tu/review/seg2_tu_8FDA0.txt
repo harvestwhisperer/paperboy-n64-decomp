@@ -1,7 +1,7 @@
 # src/seg2/track_obj  us rom 8FDA0-90C08  vram 800C79C0-800C8828  29 functions
 # rodata: 2 labels 800B4610-800B4620
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | load__8TrackObjP10ObjectDesclll | 800C79C0 | 0x410 | - | - | track_obj_manager:1 | setBounded__8TrackObjP16GolBoundedEntity setBoundingVolume__8TrackObjP17GolBoundingVolume setTrail__8TrackObjPv setParticles__8TrackObjPv setBillboard__8TrackObjP12GolBillboard setBdb__8TrackObjP7BspTree setCulledEntity__8TrackObjP17GolBspModelEntity setAnims__8TrackObjP17GolAnimationTable setSkeleton__8TrackObjP15GolSkeletonBase setAnimEntity__8TrackObjP17GolAnimatedEntity setEntity__8TrackObjP14GolModelEntity setMaterialTable__8TrackObjP21GolModelMaterialTable setModel__8TrackObjP8N64Model setMaterials__8TrackObjP14N64MaterialSet setTextures__8TrackObjP13N64TextureSet | track_obj_manager name_utils | 2 | -; shared 1 | - | -
+START | load__8TrackObjP10ObjectDesclll | 800C79C0 | 0x410 | - | - | track_obj_manager:1 | setBounded__8TrackObjP16GolBoundedEntity setBoundingVolume__8TrackObjP17GolBoundingVolume setTrail__8TrackObjP5Trail setParticles__8TrackObjP14ParticleSystem setBillboard__8TrackObjP12GolBillboard setBspTree__8TrackObjP7BspTree setBspEntity__8TrackObjP17GolBspModelEntity setAnims__8TrackObjP17GolAnimationTable setSkeleton__8TrackObjP15GolSkeletonBase setAnimEntity__8TrackObjP17GolAnimatedEntity setEntity__8TrackObjP14GolModelEntity setMaterialTable__8TrackObjP21GolModelMaterialTable setModel__8TrackObjP8N64Model setMaterials__8TrackObjP14N64MaterialSet setTextures__8TrackObjP13N64TextureSet | track_obj_manager name_utils | 2 | -; shared 1 | - | -
 open ro:- da:- | unload__8TrackObjP10ObjectDescll | 800C7DD0 | 0x270 | - | - | track_obj_manager:1 | - | track_obj_manager name_utils | 0 | -; shared 1 | - | -
 open ro:- da:- | update__8TrackObjl | 800C8040 | 0x104 | - | - | ui_manager:1 anim_world_object:1 world_object:1 | - | - | 0 | - | - | -
 no | getRadius__8TrackObj | 800C8144 | 0x12C | - | - | game_object:7 | getExtents__8TrackObjP5Vec3f | sqrtf gol_world_entity | 0 | - | - | -
@@ -15,11 +15,11 @@ no | playAnim__8TrackObjll | 800C85CC | 0xB0 | - | - | scripted_object:1 | - | g
 no | getKind__8TrackObj | 800C867C | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | setBounded__8TrackObjP16GolBoundedEntity | 800C868C | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setBoundingVolume__8TrackObjP17GolBoundingVolume | 800C86A8 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
-open ro:- da:- | setTrail__8TrackObjPv | 800C86B0 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
-no | setParticles__8TrackObjPv | 800C86C8 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+open ro:- da:- | setTrail__8TrackObjP5Trail | 800C86B0 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setParticles__8TrackObjP14ParticleSystem | 800C86C8 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 open ro:- da:- | setBillboard__8TrackObjP12GolBillboard | 800C86E0 | 0x18 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
-no | setBdb__8TrackObjP7BspTree | 800C86F8 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
-open ro:- da:- | setCulledEntity__8TrackObjP17GolBspModelEntity | 800C8700 | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+no | setBspTree__8TrackObjP7BspTree | 800C86F8 | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
+open ro:- da:- | setBspEntity__8TrackObjP17GolBspModelEntity | 800C8700 | 0x1C | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setAnims__8TrackObjP17GolAnimationTable | 800C871C | 0x8 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setSkeleton__8TrackObjP15GolSkeletonBase | 800C8724 | 0x24 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -
 no | setAnimEntity__8TrackObjP17GolAnimatedEntity | 800C8748 | 0x30 | - | load__8TrackObjP10ObjectDesclll | - | - | - | 0 | - | - | -

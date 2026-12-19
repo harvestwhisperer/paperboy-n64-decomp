@@ -15,13 +15,13 @@ no | handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4 | 800ED9B8 | 0xD30
 no | updateObject__13CollisionGridP10GameObjectl | 800EE6E8 | 0x2AC | - | - | game_object:1 scripted_object:3 | collideNeighbors__13CollisionBandP10GameObject resortObject__13CollisionBandP10GameObjectl insertSorted__13CollisionBandP10GameObject unlink__13CollisionBandP10GameObject | game_object collision_grid_link | 1 | - | - | -
 no | findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf | 800EE994 | 0x230 | - | - | player:2 | findNearest__13CollisionBandP10GameObjectPFP10GameObject_lf | sqrtf game_object | 1 | - | - | -
 no | findTouching__13CollisionGridP5Vec3ffP10GameObject | 800EEBC4 | 0x1FC | - | - | chase_motion:1 | findTouching__13CollisionBandP5Vec3ffP10GameObject | game_object | 1 | - | - | -
-ro-no ro:align da:- | getSphere__13CollisionGridP10GameObjectP5Vec3fPf | 800EEDC0 | 0x78 | - | - | scripted_object:1 | - | - | 0 | - | - | -
+ro-no ro:align da:- | getMotion__13CollisionGridP10GameObjectP5Vec3fPf | 800EEDC0 | 0x78 | - | - | scripted_object:1 | - | - | 0 | - | - | -
 no | getOrientation__13CollisionGridP10GameObjectP5Vec3fT2 | 800EEE38 | 0x8C | - | - | scripted_object:1 | - | - | 0 | - | - | -
 no | getPosition__13CollisionGridP10GameObjectP5Vec3f | 800EEEC4 | 0x60 | - | - | scripted_object:1 newspaper:1 | - | - | 0 | - | - | -
 no | findEntry__13CollisionGridP10GameObject | 800EEF24 | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | remove__13CollisionGridP10GameObject | 800EEF4C | 0xD0 | - | - | game_object:1 | unlink__13CollisionBandP10GameObject | collision_grid_link | 0 | - | - | -
 no | insert__13CollisionGridP10GameObject | 800EF01C | 0x118 | - | - | game_object:1 | insertSorted__13CollisionBandP10GameObject | game_object collision_grid_link | 1 | - | - | -
-no | updateBands__13CollisionGrid | 800EF134 | 0x18 | - | - | collision_manager:1 | - | - | 0 | - | - | -
+no | shutdown__13CollisionGrid | 800EF134 | 0x18 | - | - | collision_manager:1 | - | - | 0 | - | - | -
 no | tick__13CollisionGridl | 800EF14C | 0x24 | - | - | collision_manager:1 | - | - | 0 | - | - | -
 ro-no ro:align da:- | reset__13CollisionGrid | 800EF170 | 0x5C | - | - | collision_manager:1 | - | - | 0 | - | - | -
 no | _._13CollisionGrid | 800EF1CC | 0x6C | - | - | collision_manager:1 | - | heap_pool_global | 0 | - | - | -
@@ -31,8 +31,8 @@ no | resort__13CollisionBandP10GameObjectl | 800EF344 | 0x1C | - | - | - | resor
 ro-no ro:align da:- | testContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4 | 800EF360 | 0x60 | - | collideNeighbors__13CollisionBandP10GameObject | - | - | game_object | 0 | - | - | -
 ro-no ro:align da:- | reportContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4 | 800EF3C0 | 0x34 | - | collideNeighbors__13CollisionBandP10GameObject | - | handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4 | - | 0 | -; shared 1 | - | -
 no | testAndSeparate__14WorldCollisionP10GameObjectT1 | 800EF3F4 | 0x9C | - | - | chase_camera:2 | Collision_Separate | game_object | 1 | - | - | -
-open ro:- da:- | func_800EF490__13CollisionBand | 800EF490 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800EF498__13CollisionBand | 800EF498 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | shutdown__13CollisionBand | 800EF490 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | tick__13CollisionBand | 800EF498 | 0x8 | - | - | - | - | - | 0 | - | - | -
 open ro:- da:- | set__13CollisionBandl | 800EF4A0 | 0x28 | - | - | - | - | - | 0 | - | - | -
 no | _._13CollisionBand | 800EF4C8 | 0x24 | - | - | - | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording
 no | __13CollisionBand | 800EF4EC | 0x1C | - | - | - | - | - | 0 | - | - | -

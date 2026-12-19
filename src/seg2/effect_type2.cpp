@@ -32,7 +32,7 @@ void EffectType2::deactivate() {
     Effect::deactivate();
 }
 
-void EffectType2::takeResource(Unk_800CAA20* handle) {
+void EffectType2::takeResource(TrackObj* handle) {
     Effect::takeResource(handle);
 }
 

@@ -49,16 +49,16 @@ void TiledSurface::useTga() {
     texFlags = (texFlags & ~8) | 0x10;
 }
 
-void TiledSurface::func_8001B170() {
+void TiledSurface::setFlipped() {
     texFlags |= 4;
-}
-
-u32 TiledSurface::getRowCount() {
-    return rowCount;
 }
 
 u32 TiledSurface::getColCount() {
     return colCount;
+}
+
+u32 TiledSurface::getRowCount() {
+    return rowCount;
 }
 
 u32 TiledSurface::getTotalWidth() {
@@ -70,12 +70,12 @@ u32 TiledSurface::getTotalHeight() {
 }
 
 u32 TiledSurface::getAvgTileWidth() {
-    u32 n = rowCount;
+    u32 n = colCount;
     return totalWidth / n;
 }
 
 u32 TiledSurface::getAvgTileHeight() {
-    u32 n = colCount;
+    u32 n = rowCount;
     return totalHeight / n;
 }
 
@@ -95,60 +95,60 @@ s32 TiledSurface::isLoaded() {
     return flags & 1;
 }
 
-s32 TiledSurface::func_8001B0A0() {
+s32 TiledSurface::isUnshaded() {
     return (flags & 6) == 0;
 }
 
-s32 TiledSurface::func_8001B094() {
+s32 TiledSurface::isFlatShaded() {
     return flags & 2;
 }
 
-s32 TiledSurface::func_8001B088() {
+s32 TiledSurface::isSmoothShaded() {
     return flags & 4;
 }
 
-s32 TiledSurface::func_8001B07C() {
+s32 TiledSurface::isTextured() {
     return flags & 8;
 }
 
-s32 TiledSurface::func_8001B070() {
+s32 TiledSurface::isDecal() {
     return flags & 0x10;
 }
 
-s32 TiledSurface::func_8001B064() {
+s32 TiledSurface::isModulated() {
     return flags & 0x20;
 }
 
-void TiledSurface::func_8001B04C() {
+void TiledSurface::setFlatShaded() {
     flags = (flags & ~4) | 2;
 }
 
-void TiledSurface::func_8001B034() {
+void TiledSurface::setSmoothShaded() {
     flags = (flags & ~2) | 4;
 }
 
-void TiledSurface::func_8001B020() {
+void TiledSurface::setUnshaded() {
     flags &= ~6;
 }
 
-void TiledSurface::func_8001B008() {
+void TiledSurface::setDecal() {
     flags = (flags & ~0x20) | 0x10;
 }
 
-void TiledSurface::func_8001AFF0() {
+void TiledSurface::setModulated() {
     flags = (flags & ~0x10) | 0x20;
 }
 
-void TiledSurface::func_8001AFC4() {
+void TiledSurface::setTextured() {
     flags = (flags & ~6) | 8;
     if (!(flags & 0x30)) {
         flags |= 0x10;
     }
 }
 
-void TiledSurface::getTileSize(u32 row, u32 col, s32* w, s32* h) {
-    *w = tileWidths[row];
-    *h = tileHeights[col];
+void TiledSurface::getTileSize(u32 col, u32 row, s32* w, s32* h) {
+    *w = tileWidths[col];
+    *h = tileHeights[row];
 }
 
 void TiledSurface::setColor(ColorRGBA* src) {
@@ -174,8 +174,8 @@ void TiledSurface::reset() {
 void TiledSurface::clear() {
     flags = 0x22;
     device = NULL;
-    rowCount = 0;
     colCount = 0;
+    rowCount = 0;
     totalWidth = 0;
     totalHeight = 0;
     texFlags = 0;
@@ -247,15 +247,15 @@ void TiledSurface::computeGrid() {
     u32 size = 0;
     if (!square) {
         if (pow2) {
-            rowCount = (totalWidth - 1) / maxW + 1;
-            colCount = (totalHeight - 1) / maxH + 1;
+            colCount = (totalWidth - 1) / maxW + 1;
+            rowCount = (totalHeight - 1) / maxH + 1;
         } else {
             size = maxW;
             if (maxH < maxW) {
                 size = maxH;
             }
-            rowCount = (totalWidth - 1) / size + 1;
-            colCount = (totalHeight - 1) / size + 1;
+            colCount = (totalWidth - 1) / size + 1;
+            rowCount = (totalHeight - 1) / size + 1;
         }
     } else if (!pow2) {
         if (totalHeight < totalWidth) {
@@ -270,22 +270,22 @@ void TiledSurface::computeGrid() {
         if (maxW < size) {
             size = maxW;
         }
-        rowCount = (totalWidth - 1) / size + 1;
-        colCount = (totalHeight - 1) / size + 1;
+        colCount = (totalWidth - 1) / size + 1;
+        rowCount = (totalHeight - 1) / size + 1;
     }
     u32 x = 0;
     allocTileWidths();
     allocTileHeights();
-    u32 row = 0;
+    u32 col = 0;
     allocTiles();
-    for (; row < rowCount; row++) {
+    for (; col < colCount; col++) {
         u32 w;
         if (square && pow2) {
             w = pickTileSize(minW, maxW, totalWidth - x);
         } else if (!pow2) {
             w = size;
-        } else if (row == rowCount - 1) {
-            w = totalWidth - row * maxW;
+        } else if (col == colCount - 1) {
+            w = totalWidth - col * maxW;
         } else {
             w = maxW;
         }
@@ -293,15 +293,15 @@ void TiledSurface::computeGrid() {
             w = minW;
         }
         u32 y = 0;
-        u32 col;
+        u32 row;
         u32 h;
-        for (col = 0; col < colCount; col++) {
+        for (row = 0; row < rowCount; row++) {
             if (square && pow2) {
                 h = pickTileSize(minW, maxW, totalHeight - y);
             } else if (!pow2) {
                 h = size;
-            } else if (col == colCount - 1) {
-                h = totalHeight - col * maxH;
+            } else if (row == rowCount - 1) {
+                h = totalHeight - row * maxH;
             } else {
                 h = maxH;
             }
@@ -319,12 +319,12 @@ void TiledSurface::computeGrid() {
                     w = h;
                 }
             }
-            if (col == 0) {
-                tileWidths[row] = w;
+            if (row == 0) {
+                tileWidths[col] = w;
             }
             y += h;
-            if (row == 0) {
-                tileHeights[col] = h;
+            if (col == 0) {
+                tileHeights[row] = h;
             }
         }
         x += w;
@@ -353,10 +353,10 @@ void TiledSurface::computeGridPow2() {
     u32 maxH = device->getMaxTextureHeight(pf->bitDepth);
     if (totalWidth < totalHeight) {
         pos = 0;
-        rowCount = 0;
+        colCount = 0;
         while (pos < totalWidth) {
             pos += pickTileSize(minW, maxW, totalWidth - pos);
-            rowCount++;
+            colCount++;
         }
         allocTileWidths();
         i = 0;
@@ -366,7 +366,7 @@ void TiledSurface::computeGridPow2() {
             pos += tileWidths[i];
             i++;
         }
-        for (j = 0; j < rowCount; j++) {
+        for (j = 0; j < colCount; j++) {
             for (n = 0; n < 7; n++) {
                 shared[n] = 0;
             }
@@ -400,7 +400,7 @@ void TiledSurface::computeGridPow2() {
             }
         }
         pos = 0;
-        colCount = 0;
+        rowCount = 0;
         while (pos < totalHeight) {
             size = pickTileSize(minH, maxH, totalHeight - pos);
             j = 7;
@@ -416,7 +416,7 @@ void TiledSurface::computeGridPow2() {
                 }
             }
             pos += sizes[j];
-            colCount++;
+            rowCount++;
         }
         allocTileHeights();
         i = 0;
@@ -441,10 +441,10 @@ void TiledSurface::computeGridPow2() {
         }
     } else {
         pos = 0;
-        colCount = 0;
+        rowCount = 0;
         while (pos < totalHeight) {
             pos += pickTileSize(minH, maxH, totalHeight - pos);
-            colCount++;
+            rowCount++;
         }
         allocTileHeights();
         i = 0;
@@ -454,7 +454,7 @@ void TiledSurface::computeGridPow2() {
             pos += tileHeights[i];
             i++;
         }
-        for (j = 0; j < colCount; j++) {
+        for (j = 0; j < rowCount; j++) {
             for (n = 0; n < 7; n++) {
                 shared[n] = 0;
             }
@@ -488,7 +488,7 @@ void TiledSurface::computeGridPow2() {
             }
         }
         pos = 0;
-        rowCount = 0;
+        colCount = 0;
         while (pos < totalWidth) {
             size = pickTileSize(minW, maxW, totalWidth - pos);
             j = 7;
@@ -504,7 +504,7 @@ void TiledSurface::computeGridPow2() {
                 }
             }
             pos += sizes[j];
-            rowCount++;
+            colCount++;
         }
         allocTileWidths();
         i = 0;
@@ -535,10 +535,10 @@ void TiledSurface::computeGridPow2() {
 
 // Sets up every tile not yet set up, with this surface's format, flags and colour key.
 void TiledSurface::setupTiles() {
-    for (u32 row = 0; row < rowCount; row++) {
-        for (u32 col = 0; col < colCount; col++) {
-            GolTexture* tile = getTile(row, col);
-            if (tile->unk22 & 1) {
+    for (u32 col = 0; col < colCount; col++) {
+        for (u32 row = 0; row < rowCount; row++) {
+            GolTexture* tile = getTile(col, row);
+            if (tile->surfaceFlags & 1) {
                 continue;
             }
             u16 fl = texFlags;
@@ -553,7 +553,7 @@ void TiledSurface::setupTiles() {
             tile->colorKey = colorKey;
             tile->colorKey.a = 0;
             tile->flags |= 0x800;
-            setupTile(row, col, &format);
+            setupTile(col, row, &format);
         }
     }
 }

@@ -5,4 +5,4 @@ value	name	context	status	evidence
 0x29	Bmp		tentative	GolImageDatabase::load texFlags |= 8 (clears 0x10): TiledSurface::load reads with gBmpReader
 0x2a	Tga		tentative	GolImageDatabase::load texFlags |= 0x10 (clears 8): gTgaReader; in no file
 0x2b	ColorKey		tentative	GolImageDatabase::load texFlags |= 0x20, readInt r g b into TiledSurface::colorKey; in no file
-0x2c	Color		tentative	GolImageDatabase::load readInt r g b into TiledSurface::unk46 (default white); in no file
+0x2c	Color		tentative	GolImageDatabase::load readInt r g b into TiledSurface::color (default white); in no file

@@ -16,7 +16,7 @@
 |---|---|---|
 | `loadImage__10GolTextureP15GolRenderDeviceP10GolImgFile` | `vfunc16`: create from an image file | matching |
 | `__10GolTexture` | | matching |
-| `func_80029194`…`func_800292A8` | accessors: `unk34`, flags, `unk38`, the colour key (setting it sets flag 0x800), flag tests | matching |
+| `setParam__10GolTextureUs`…`getParam__10GolTexture` | accessors: `unk34`, flags, `unk38`, the colour key (setting it sets flag 0x800), flag tests | matching |
 | `_._10GolTexture` | implicit destructor, emitted after the vtable | matching |
 
 ## Open questions

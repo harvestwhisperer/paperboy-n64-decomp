@@ -20,10 +20,10 @@ no | destroySoundBank__14MusAudioDriverP12MusSoundBank | 8003D99C | 0x9C | - | -
 no | createSoundBank__14MusAudioDriver | 8003DA38 | 0x80 | - | - | tbl:_vt.9GameMusic tbl:_vt.14MusAudioDriver | - | mus_sound_bank heap_pool_global | 1 | -; shared 1 | - | -
 no | destroyMusicBank__14MusAudioDriverP12MusMusicBank | 8003DAB8 | 0x9C | - | - | tbl:_vt.9GameMusic tbl:_vt.14MusAudioDriver | - | - | 0 | - | - | -
 no | createMusicBank__14MusAudioDriver | 8003DB54 | 0x80 | - | - | tbl:_vt.9GameMusic tbl:_vt.14MusAudioDriver | - | mus_music_bank heap_pool_global | 1 | -; shared 1 | - | -
-no | MusAudioDriver_Clear | 8003DBD4 | 0x4C | - | __14MusAudioDriver | - | - | libc | 0 | - | - | -
+no | clear__14MusAudioDriver | 8003DBD4 | 0x4C | - | __14MusAudioDriver | - | - | libc | 0 | - | - | -
 ro-no ro:shared D_80003DB0 da:- | _._14MusAudioDriver | 8003DC20 | 0x48 | - | - | tbl:_vt.14MusAudioDriver game_music:1 | shutdown__14MusAudioDriver | sound_system_base | 1 | - | - | -
-no | __14MusAudioDriver | 8003DC68 | 0x3C | - | - | game_music:1 | MusAudioDriver_Clear | sound_system_base | 1 | - | - | -
+no | __14MusAudioDriver | 8003DC68 | 0x3C | - | - | game_music:1 | clear__14MusAudioDriver | sound_system_base | 1 | - | - | -
 no | func_8003DCA4 | 8003DCA4 | 0x1C | - | - | tbl:D_80003DB0 | - | rom_file | 0 | - | - | 7: gol_img_file mus_music_bank mus_song mus_sound_bank gol_string_table game_sub_context
-open ro:- da:- | MusAudioDriver_IsPaused | 8003DCC0 | 0xC | - | - | - | - | - | 0 | - | - | 5: world level_table ui_manager game_object game_component
-no | MusAudioDriver_GetChannelCount | 8003DCCC | 0xC | - | - | - | - | - | 0 | - | - | 5: gol_common_draw_state gol_font_base gol_model_base level_table effect
-no | MusAudioDriver_SetScheduler | 8003DCD8 | 0x8 | - | - | - | - | - | 0 | - | - | -
+open ro:- da:- | isPaused__14MusAudioDriver | 8003DCC0 | 0xC | - | - | - | - | - | 0 | - | - | 5: world level_table ui_manager game_object game_component
+no | getChannelCount__14MusAudioDriver | 8003DCCC | 0xC | - | - | - | - | - | 0 | - | - | 5: gol_common_draw_state gol_font_base gol_model_base level_table effect
+no | setScheduler__14MusAudioDriverPv | 8003DCD8 | 0x8 | - | - | - | - | - | 0 | - | - | -

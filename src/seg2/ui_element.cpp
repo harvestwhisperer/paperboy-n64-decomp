@@ -10,6 +10,7 @@
 #include "src/seg2/object_name_table.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/objects.h"
 
 // Unused strings of headers' inline functions.
 static inline const char* nullName() {
@@ -104,7 +105,7 @@ static inline void playAnim(UiElement* e, s32 id) {
     }
 }
 
-void UiElement::vfunc75() {
+void UiElement::playSelectAnim() {
     ::playAnim(this, 0xB8);
 }
 
@@ -125,7 +126,7 @@ UiElement::UiElement() {
     for (i = UI_LINK_COUNT - 1; i >= 0; i--) {
         links[i] = NULL;
     }
-    unk150[0] = '\0';
+    callerName[0] = '\0';
     flags |= 8;
 }
 
@@ -147,7 +148,7 @@ void ObjectRecord_Props2::nextOption() {
 }
 
 s32 UiElement::isList() {
-    return desc->objectClass == 8;
+    return desc->objectClass == OBJCLASS_UI_CAPTION_LIST;
 }
 
 // Whether links[8] is a kind-8 element.
@@ -207,10 +208,10 @@ void UiElement::showAll() {
 void UiElement::setCallerName(const char* name) {
     if (name != NULL) {
         if (strcmp(name, "EB1") != 0) {
-            strcpy(unk150, name);
+            strcpy(callerName, name);
         }
     } else {
-        unk150[0] = '\0';
+        callerName[0] = '\0';
     }
 }
 

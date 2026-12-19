@@ -1,5 +1,5 @@
-#ifndef SCENE_UNK_80003140_H
-#define SCENE_UNK_80003140_H
+#ifndef N64_SKELETON_H
+#define N64_SKELETON_H
 
 #include "common.h"
 #include <PR/mbi.h>

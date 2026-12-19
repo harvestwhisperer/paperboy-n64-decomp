@@ -9,7 +9,7 @@
 // 0x32) and moves it with a ground probe at 0x14 (the update is still asm).
 class HomingMotion : public MotionState {
   public:
-    /* 0x0C */ void* unkC;   // vfunc2's argument
+    /* 0x0C */ ScriptedObject* target;   // setParam's argument
     /* 0x10 */ f32 speed;    // key 0x32, or setSpeed's
     /* 0x14 */ GroundProbe probe;
 

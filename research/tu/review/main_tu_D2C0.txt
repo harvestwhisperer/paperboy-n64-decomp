@@ -19,7 +19,7 @@ no | func_8000CA38 | 8000CA38 | 0x10 | - | - | - | - | - | 0 | - | - | -
 no | func_8000CA48 | 8000CA48 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_render_device
 no | getArchiveCount__6GolApp | 8000CA54 | 0xC | - | - | - | - | - | 0 | - | - | 3: world level_table cinema_scene
 ro-no ro:shared D_80000AE0 da:- | func_8000CA60 | 8000CA60 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | func_8000CA6C | 8000CA6C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | usesZBuffer__6GolApp | 8000CA6C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | func_8000CA78 | 8000CA78 | 0xC | - | - | - | - | - | 0 | - | - | 1: gol_render_device
 no | setMaxFrameTicks__6GolAppl | 8000CA84 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getMaxFrameTicks__6GolApp | 8000CA8C | 0xC | - | - | - | - | - | 0 | - | - | 1: driving_motion

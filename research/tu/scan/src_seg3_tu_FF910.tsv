@@ -30,10 +30,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80139D50	setNextLevelName__9LevelSignPCc	36	1	1	shared _vt.9LevelSign	-	0	0		ro-no
 80139D74	func_80139D74	16	0	0	shared _vt.9LevelSign	-	0	0		no
 80139D84	getNextLevel__9LevelSign	16	0	0	shared _vt.9LevelSign	-	0	0		no
-80139D94	func_80139D94	8	0	0	shared _vt.9LevelSign	-	1	0		no
-80139D9C	func_80139D9C	8	0	0	shared _vt.9LevelSign	-	1	0		no
-80139DA4	func_80139DA4	8	0	0	shared _vt.9LevelSign	-	1	0		no
-80139DAC	func_80139DAC	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139D94	pressCRight__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139D9C	pressCDown__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DA4	pressCUp__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
+80139DAC	pressCLeft__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
 80139DB4	releaseUp__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
 80139DBC	releaseDown__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no
 80139DC4	releaseLeft__9LevelSign	8	0	0	shared _vt.9LevelSign	-	1	0		no

@@ -2,15 +2,15 @@
 # rodata: 5 labels 800BCDA0-800BCED0
 # table _vt.18N64TiledSurfaceSet (n64_tiled_surface_set, 10 ptrs): createEmpty__16GolImageDatabaseP15GolRenderDeviceUl load__16GolImageDatabaseP15GolRenderDevicePCcl  + elsewhere gol_name_table:1 n64_tiled_surface_set:6 gol_world_entity:1
 # table D_800BCDC8 (gol_image_database, 21 ptrs): func_80121214  + elsewhere gol_text_parser:5 gol_stream:8 gol_file_parser:1 rom_file:6
-# table _vt.16GolImageDatabase (gol_image_database, 9 ptrs): _._16GolImageDatabase func_8012100C release__16GolImageDatabase restore__16GolImageDatabase createEmpty__16GolImageDatabaseP15GolRenderDeviceUl load__16GolImageDatabaseP15GolRenderDevicePCcl  + elsewhere boot:2 gol_name_table:1
+# table _vt.16GolImageDatabase (gol_image_database, 9 ptrs): _._16GolImageDatabase clear__16GolImageDatabase release__16GolImageDatabase restore__16GolImageDatabase createEmpty__16GolImageDatabaseP15GolRenderDeviceUl load__16GolImageDatabaseP15GolRenderDevicePCcl  + elsewhere boot:2 gol_name_table:1
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
-START | load__16GolImageDatabaseP15GolRenderDevicePCcl | 80120BF0 | 0x40C | - | - | tbl:_vt.18N64TiledSurfaceSet tbl:_vt.16GolImageDatabase | func_8012110C | libc gol_name_table gol_render_device gol_bin_parser gol_file_parser heap_pool_global | 4: .idb ||  | - | - | -
+START | load__16GolImageDatabaseP15GolRenderDevicePCcl | 80120BF0 | 0x40C | - | - | tbl:_vt.18N64TiledSurfaceSet tbl:_vt.16GolImageDatabase | loadImages__16GolImageDatabase | libc gol_name_table gol_render_device gol_bin_parser gol_file_parser heap_pool_global | 4: .idb ||  | - | - | -
 no | restore__16GolImageDatabase | 80120FFC | 0x8 | - | - | tbl:_vt.16GolImageDatabase | - | - | 0 | - | - | -
 no | release__16GolImageDatabase | 80121004 | 0x8 | - | - | tbl:_vt.16GolImageDatabase | - | - | 0 | - | - | -
-no | func_8012100C | 8012100C | 0x4C | - | _._16GolImageDatabase | tbl:_vt.16GolImageDatabase n64_tiled_surface_set:1 | - | gol_name_table gol_render_device | 0 | - | - | -
+no | clear__16GolImageDatabase | 8012100C | 0x4C | - | _._16GolImageDatabase | tbl:_vt.16GolImageDatabase n64_tiled_surface_set:1 | - | gol_name_table gol_render_device | 0 | - | - | -
 no | createEmpty__16GolImageDatabaseP15GolRenderDeviceUl | 80121058 | 0xB4 | - | - | tbl:_vt.18N64TiledSurfaceSet tbl:_vt.16GolImageDatabase | - | gol_render_device | 0 | - | - | -
-no | func_8012110C | 8012110C | 0x80 | - | load__16GolImageDatabaseP15GolRenderDevicePCcl | n64_tiled_surface_set:1 | - | - | 0 | - | - | -
-no | _._16GolImageDatabase | 8012118C | 0x48 | - | - | tbl:_vt.16GolImageDatabase n64_tiled_surface_set:1 | func_8012100C | gol_name_table | 1 | - | - | -
+no | loadImages__16GolImageDatabase | 8012110C | 0x80 | - | load__16GolImageDatabaseP15GolRenderDevicePCcl | n64_tiled_surface_set:1 | - | - | 0 | - | - | -
+no | _._16GolImageDatabase | 8012118C | 0x48 | - | - | tbl:_vt.16GolImageDatabase n64_tiled_surface_set:1 | clear__16GolImageDatabase | gol_name_table | 1 | - | - | -
 no | __16GolImageDatabase | 801211D4 | 0x40 | - | - | n64_tiled_surface_set:1 | - | gol_name_table | 1 | - | - | -
 no | func_80121214 | 80121214 | 0x1C | - | - | tbl:D_800BCDC8 | - | gol_file_parser | 0 | - | - | 19: movie_set world material_anim gol_animation_table gol_font_table cmb_model_part_track_data
 open ro:- da:- | hasImages__16GolImageDatabase | 80121230 | 0xC | - | - | - | - | - | 0 | - | - | 2: gol_font_table cinema_sound

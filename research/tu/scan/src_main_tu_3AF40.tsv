@@ -5,5 +5,5 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003A398	create__10N64TextureP15GolRenderDeviceP16GolSurfaceFormatll	284	0	0	shared _vt.10N64Texture	shared gN64TextureHeapId	2	1		no
 8003A4B4	_._10N64Texture	84	0	0	shared _vt.10N64Texture	shared gN64TextureHeapId	1	0		no
 8003A508	getHeapId__10N64Texture	16	0	0	-	shared gN64TextureHeapId	0	1		no
-8003A518	func_8003A518	8	0	0	-	-	0	0		no
+8003A518	setTextureParam__10N64TextureUs	8	0	0	-	-	0	0		no
 8003A520	setTextureFlags__10N64TextureUs		1	1	-	-	0	0		open

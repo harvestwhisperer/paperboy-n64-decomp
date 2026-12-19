@@ -14,6 +14,7 @@
 #include "src/seg2/track_obj_manager.h"
 #include "src/seg2/game_object_manager.h"
 #include "src/seg2/player.h"
+#include "ids/objects.h"
 
 // Loads the variant's two parts: an animated track object each (a part named like an earlier
 // one is left out) and, when there is one, the part's object database.
@@ -26,7 +27,7 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
 
     WorldObject::load(desc, variant, binary);
     mgr = gTrackObjManager;
-    parts = (desc->objectClass == 11) << 13;
+    parts = (desc->objectClass == OBJCLASS_PLAYER) << 13;
     this->variant = variant;
     cur = 0;
     odbMgr = gGameObjectManager;
@@ -120,7 +121,7 @@ s32 AnimWorldObject::update(s32 steps) {
 }
 
 s32 AnimWorldObject::draw() {
-    ((GolRenderDevice*)gGameContextPtr->unk48->unk78)->drawModel(obj->animEntity);
+    gGameContextPtr->app->renderDevice->drawModel(obj->animEntity);
     return 0;
 }
 

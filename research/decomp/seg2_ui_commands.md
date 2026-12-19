@@ -54,20 +54,20 @@
 | `UiCmd_LeaveSoundMenu` | stops the slider and the sounds, back to the screen's `unk150` | matching |
 | `UiCmd_SetSfxVolume` | effects volume, sound 0x105 | matching |
 | `UiCmd_CountdownToDemo` | idle countdown; at 0 the attract demo on the second level ("LV1") | matching (pass 13) |
-| `UiCmd_ResetAttract`, `resetIdleTimer__17UiCommandRegistry`, `func_800D966C` | GameSubContext timers/flags | matching |
+| `UiCmd_ResetAttract`, `resetIdleTimer__17UiCommandRegistry`, `UiCmd_SkipMovie` | GameSubContext timers/flags | matching |
 | `UiCmd_PlayCreditsMusic`, `UiCmd_PlayTallyMusic`, `UiCmd_PlayMainUiMusic` | play music track 0x1E/0x1D/0x1C | matching |
 | `UiCmd_ShowPakDelete`, `UiCmd_PakDelete`, `UiCmd_PakAbortDelete` | controller_pak_menu actions on "MCB0" (the TU's first literal, through the inline `pakMenu`) | matching |
-| `func_800D9770` | UI result 0x2F | matching |
+| `UiCmd_ReturnToLevelSelect` | UI result 0x2F | matching |
 | `UiCmd_LeaveFrontEnd` | UI result 0x4E in state 1, else next state 1 (6, 5) | matching (pass 13) |
-| `func_800D9870`, `UiCmd_SetThrowAngle` | `gGameSettings` bytes 0x1E/0x1D | matching |
-| `clearFlag__17UiCommandRegistry` | clears `unk8C4` | matching |
+| `UiCmd_SetTurnSensitivity`, `UiCmd_SetThrowAngle` | `gGameSettings` bytes 0x1E/0x1D | matching |
+| `clearCommandCount__17UiCommandRegistry` | clears `unk8C4` | matching |
 | `_._17UiCommandRegistry` | destructor (clears `gUiCommandRegistry`) | matching (pass 13) |
 | `__17UiCommandRegistry` | constructor (sets `gUiCommandRegistry`) | matching |
 
 ## Reported to the coordinator
 - Renames: `_._9UiCommand -> _._9UiCommand`, `_._17UiCommandRegistry -> _._17UiCommandRegistry`
   (then the game states' `_._17UiCommandRegistry(unk18, 3)` become `delete unk18`).
-- `clearFlag__17UiCommandRegistry` is a method now; the calls in level_state, pregame_state, front_end_state, memcard_state,
+- `clearCommandCount__17UiCommandRegistry` is a method now; the calls in level_state, pregame_state, front_end_state, memcard_state,
   paper_state follow. Added `PakSaveMenu::loadGame__11PakSaveMenu` (game.h) and `setMusicVolume__12GameSettingsUc` (game_settings.h).
 - Pass 8: `GameSubContext::pad16C` typed `char unk16C[12]` (a level name, CountdownToDemo).
 

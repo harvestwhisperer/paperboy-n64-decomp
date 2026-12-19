@@ -280,7 +280,7 @@ inline s32 GolBoundingVolume::resolveHit() {
     hp->z = startp->z + delta.z;
     BspFace* face = &this->faces[this->hitNode->faceStart];
     BspFace* faceEnd = &face[this->hitNode->faceCount];
-    Vec3f* verts = this->mesh->unk4;
+    Vec3f* verts = this->mesh->positions;
     this->hitNode->getNormal(&sHitNormal);
     BspFace* bestFace = NULL;
     this->triData->normal.x = sHitNormal.x;
@@ -342,7 +342,7 @@ s32 GolBoundingVolume::rayTest(Vec3f* start, Vec3f* end, GolTriangle* triData, V
     BspStackEntry* entry = this->stack;
     entry->nodeIndex = entry->visit = 0;
     BspNode* node = this->nodes;
-    Vec3f* vertices = this->mesh->unk4;
+    Vec3f* vertices = this->mesh->positions;
     for (;;) {
         Vec3f offset;
         Vec3f* offsetPtr = &offset;
@@ -412,7 +412,7 @@ s32 GolBoundingVolume::containsPoint(Vec3f* point) {
     u32 child;
     f32 d;
 
-    verts = this->mesh->unk4;
+    verts = this->mesh->positions;
     node = this->nodes;
     for (;;) {
         BspFace* face = &this->faces[node->faceStart];
@@ -498,29 +498,29 @@ s32 GolBoundingVolume::computeDepth() {
     return maxDepth + 1;
 }
 
-void BoundingVolume_MirrorY(GolBoundingVolume* self) {
+void GolBoundingVolume::mirrorY() {
     u32 i;
     Vec3f* verts;
     u16 a;
     u16 b;
 
-    for (i = 0; i < self->numNodes; i++) {
-        self->nodes[i].ny = -self->nodes[i].ny;
+    for (i = 0; i < this->numNodes; i++) {
+        this->nodes[i].ny = -this->nodes[i].ny;
     }
-    verts = self->mesh->unk4;
+    verts = this->mesh->positions;
     i = 0;
     while (1) {
-        if (i >= self->mesh->unk0) {
+        if (i >= this->mesh->numVertices) {
             break;
         }
         verts[i].y = -verts[i].y;
         i++;
     }
-    for (i = 0; i < self->numFaces; i++) {
-        a = self->faces[i].v2;
-        b = self->faces[i].v1;
-        self->faces[i].v1 = a;
-        self->faces[i].v2 = b;
+    for (i = 0; i < this->numFaces; i++) {
+        a = this->faces[i].v2;
+        b = this->faces[i].v1;
+        this->faces[i].v1 = a;
+        this->faces[i].v2 = b;
     }
 }
 

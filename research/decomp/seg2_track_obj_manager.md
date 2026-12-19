@@ -27,15 +27,15 @@
 | `releaseHouseSets__15TrackObjManager` | releases the house sets | matching (pass 13) |
 | `acquireTextures__15TrackObjManagerPCc`/`releaseTextures__15TrackObjManagerPCcP13N64TextureSet` | TDB acquire/release | matching |
 | `acquireMaterials__15TrackObjManagerPCc`/`releaseMaterials__15TrackObjManagerPCcP14N64MaterialSet` | MDB acquire/release | matching |
-| `acquireSkeleton__15TrackObjManagerPCcPPv`/`releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePPv` | SDB (+ BBB data) acquire/release | matching |
+| `acquireSkeleton__15TrackObjManagerPCcPP9BbbRecord`/`releaseSkeleton__15TrackObjManagerPCcP15GolSkeletonBasePP9BbbRecord` | SDB (+ BBB data) acquire/release | matching |
 | `acquireAnims__15TrackObjManagerPCcl`/`releaseAnims__15TrackObjManagerPCcP17GolAnimationTable` | ADB acquire (0.8 scale unless full size)/release | matching |
-| `acquireBdb__15TrackObjManagerPCc`/`releaseBdb__15TrackObjManagerPCcP7BspTree` | BDB acquire/release | matching |
+| `acquireBspTree__15TrackObjManagerPCc`/`releaseBspTree__15TrackObjManagerPCcP7BspTree` | BDB acquire/release | matching |
 | `acquireModel__15TrackObjManagerPCcl`/`releaseModel__15TrackObjManagerPCclP8N64Model` | GDB acquire (shared or own)/release | matching |
-| `drawWorld__15TrackObjManager` | the frame: begin scene, the game state's world when it loads level data and no UI screen covers it (backdrop, else "BG" through the rig's fixed camera without z-buffer; the cheat's `vfunc50` pass; the collision world object if `D_801272C4`; the round's objects if `D_801272C0`), the state's and the UI's drawing, end scene, swap | matching (pass 13) |
+| `drawWorld__15TrackObjManager` | the frame: begin scene, the game state's world when it loads level data and no UI screen covers it (backdrop, else "BG" through the rig's fixed camera without z-buffer; the cheat's `vfunc50` pass; the collision world object if `gDrawCollisionWorld`; the round's objects if `gDrawObjects`), the state's and the UI's drawing, end scene, swap | matching (pass 13) |
 | `acquireBoundingVolume__15TrackObjManagerPCc`/`releaseBoundingVolume__15TrackObjManagerPCcP17GolBoundingVolume` | BVB acquire/release | matching |
 | `makeBillboard__15TrackObjManagerPCc` | makes the billboard (`GolBillboard`) of a Master.EDB record (`Unk_800CA08C`: its size at 0x24/0x28; the record is marked used at 4 before the NULL test, a game bug) | matching (pass 8) |
-| `deleteTrail__15TrackObjManagerPv`..`makeParticles__15TrackObjManager` | delete/make the `unk3C` objects (trail's trail `Trail`, `ParticleSystem`) | matching (pass 4) |
-| `deleteBillboard__15TrackObjManagerP12GolBillboard`..`makeMaterialTable__15TrackObjManager` | delete/make the entities and material tables | matching, `makeCulledEntity__15TrackObjManager` too (pass 4) |
+| `deleteTrail__15TrackObjManagerP5Trail`..`makeParticles__15TrackObjManager` | delete/make the `unk3C` objects (trail's trail `Trail`, `ParticleSystem`) | matching (pass 4) |
+| `deleteBillboard__15TrackObjManagerP12GolBillboard`..`makeMaterialTable__15TrackObjManager` | delete/make the entities and material tables | matching, `makeBspEntity__15TrackObjManager` too (pass 4) |
 | `findResource__15TrackObjManagerPCc` | index of a file name | matching |
 | `deleteTrackObj__15TrackObjManagerP8TrackObjP10ObjectDescUcUc`, `makeTrackObj__15TrackObjManagerP10ObjectDescUcUcll` | delete / make and load a track object | matching |
 | `setClearColor__15TrackObjManagerG9ColorRGBA` | sets the clear colour | matching |
@@ -62,7 +62,7 @@
   is open (edb_reader).
 - `setImage(..., 1e37f)` goes through a `static inline` helper: the ROM has the 1e37 literal once
   per call; the default size is a float local (`lwc1`/`mfc1`, not `lui`).
-- `D_801272B0`..`D_801272C4` (`.data`) declared in `track_obj_manager.h`: debug switches
+- `D_801272B0`..`gDrawCollisionWorld` (`.data`) declared in `track_obj_manager.h`: debug switches
   `drawWorld` reads (`C0`: draw the round's objects, `C4`: draw the collision world object).
 
 ## Pass 13: built `-O3`, all 47 functions match
@@ -73,6 +73,6 @@
 - `refs[i]--; if (refs[i] == 0)`, the early return of `releaseTextures` and `releaseModel`'s two arms are read
   from the order: they push `releaseTextures`, `releaseAnims` and `releaseModel` over the inline limit (88, 88 and 96
   RTL instructions) so that they stay in place, while `releaseMaterials` and `releaseBdb` (87) go to the tail.
-- `func_800CA40C` (begins the scene) is inlined into `drawWorld`; its `switch` on the state has the same call in
+- `beginScene__15TrackObjManager` (begins the scene) is inlined into `drawWorld`; its `switch` on the state has the same call in
   both arms, which only the registers show.
 - `.data` is one object in the C; that its values stand at three 16-aligned addresses could also mean three objects.

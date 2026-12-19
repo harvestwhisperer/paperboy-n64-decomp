@@ -11,15 +11,15 @@ class TextRenderer;
 class ObjectNameTable;
 class Tutorial;
 
-// Game state 5 (level_state): a level ("MT.LDB"); runs without seg3 (vfunc1).
+// Game state 5 (level_state): a level ("MT.LDB"); runs without seg3 (usesSeg3).
 class LevelState : public GameState {
   public:
     /* 0x10 */ UiManager* ui;
     /* 0x14 */ UiLevelDb* ldb;
-    /* 0x18 */ UiCommandRegistry* unk18;
-    /* 0x1C */ TextRenderer* unk1C;
+    /* 0x18 */ UiCommandRegistry* commands;
+    /* 0x1C */ TextRenderer* text;
     /* 0x20 */ ObjectNameTable* names;
-    /* 0x24 */ Tutorial* unk24;  // only on the first level of a game
+    /* 0x24 */ Tutorial* tutorial;  // only on the first level of a game
 
     LevelState();
     virtual s32 usesSeg3();

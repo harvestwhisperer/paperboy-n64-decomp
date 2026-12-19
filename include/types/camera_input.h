@@ -6,18 +6,18 @@
 
 class CameraDriver;
 
-// The rider's input handler (camera_input): vfunc3 drains the input queue into the round object
-// unk68 (an CameraDriver: steering values, its slots 63..78), the bike (gChaseCamera) and the
-// player. Built by game_session (0x6C bytes).
+// The cameras' input handler (camera_input): processEvents drains the input queue into the round object
+// driver (a CameraDriver: steering values, its slots 63..78), the chase camera (gChaseCamera) and
+// the player. Built by game_session (0x6C bytes).
 class CameraInput : public InputHandler {
   public:
-    /* 0x68 */ CameraDriver* unk68;
+    /* 0x68 */ CameraDriver* driver;
 
     void reset();
     void clearState();
     s32 processEvents();
     void updateAnalog(s32 a);
-    void vfunc5() asm("func_800D4C60");
+    void release();
 };
 SIZE_ASSERT(CameraInput, 0x6C);
 

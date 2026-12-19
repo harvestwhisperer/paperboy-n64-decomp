@@ -10,17 +10,17 @@
 
 class GolSkeletonBase;
 
-// A world entity drawn with a model (GolModelBase), with a scale and yaw/pitch spin.
+// A world entity drawn with a model (GolModelBase), with a scale and texture scroll.
 struct GolModelEntity : public GolOrientedEntity {
     /* 0x64 */ f32 scale;
     /* 0x68 */ s32 flags;
-    /* 0x6C */ u16 yawRate;
-    /* 0x6E */ u16 pitchRate;
-    /* 0x70 */ s32 yawVel;
-    /* 0x74 */ s32 pitchVel;
-    /* 0x78 */ GolModelBase* overrideAnim[N_ANIM_SLOTS];
-    /* 0x7C */ GolModelBase* anim[N_ANIM_SLOTS];
-    /* 0x80 */ f32 animRadius[N_ANIM_SLOTS];
+    /* 0x6C */ u16 scrollS;
+    /* 0x6E */ u16 scrollT;
+    /* 0x70 */ s32 scrollSpeedS;
+    /* 0x74 */ s32 scrollSpeedT;
+    /* 0x78 */ GolModelBase* overrideModels[N_ANIM_SLOTS];
+    /* 0x7C */ GolModelBase* models[N_ANIM_SLOTS];
+    /* 0x80 */ f32 lodDist2[N_ANIM_SLOTS];
 
     GolModelEntity();
 
@@ -29,7 +29,7 @@ struct GolModelEntity : public GolOrientedEntity {
     void testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResult* result);
     void draw(GolRenderDevice* dev);
     s32 isTranslucent();
-    void adjustColors(void* arg);
+    void adjustColors(VertexColorAdjust* arg);
     void restoreColors();
 
     virtual void updateBounds(s32 index);
@@ -38,14 +38,14 @@ struct GolModelEntity : public GolOrientedEntity {
     virtual GolSkeletonBase* getSkeleton(s32 idx);  // the hierarchy (skeleton) of model slot idx
     virtual void poseSkeleton(s32 idx);            // poses the hierarchy of slot idx
 
-    void setPitchSpeed(f32 val);
-    void setYawSpeed(f32 val);
-    f32 getPitchSpeed();
-    f32 getYawSpeed();
-    void setPitch(f32 val);
-    void setYaw(f32 val);
-    f32 getPitch();
-    f32 getYaw();
+    void setScrollSpeedT(f32 val);
+    void setScrollSpeedS(f32 val);
+    f32 getScrollSpeedT();
+    f32 getScrollSpeedS();
+    void setScrollT(f32 val);
+    void setScrollS(f32 val);
+    f32 getScrollT();
+    f32 getScrollS();
     void getLodBounds(s32 index, Vec3f* outPos, f32* outRadius);
     void getLodMatrix(Mat4f* out, s32 index);
     void selectLod(Vec3f* point, GolWorldEntity_FrustumResult* result);
@@ -53,14 +53,14 @@ struct GolModelEntity : public GolOrientedEntity {
     void getMatrix34Scaled(f32* out);
     void func_800248BC() asm("func_800248BC");
     s32 func_800248CC() asm("func_800248CC");
-    void clearRotated();
-    void setRotated();
-    s32 isRotated();
+    void clearEnvMapped();
+    void setEnvMapped();
+    s32 isEnvMapped();
     void func_80024908() asm("func_80024908");
     void func_8002491C() asm("func_8002491C");
     s32 func_8002492C() asm("func_8002492C");
-    s32 isSpinning();
-    s32 hasSpin();
+    s32 isScrolling();
+    s32 hasScrollSpeed();
     s32 getLodForDistance(f32 dist);
     void setScale(f32 s);
     f32 getModelScale(s32 index);

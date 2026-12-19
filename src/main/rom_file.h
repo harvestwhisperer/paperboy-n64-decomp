@@ -10,7 +10,6 @@ class RomFile;
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 RomFile_GetRomAddress(RomFile* self);
 extern s32 gRomFileHalted;
 extern OSIoMesg gRomFileIoMesg;
 extern OSMesg gRomFileDmaMsgBuf;

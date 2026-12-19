@@ -4,9 +4,9 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 80042444	onRepeat__12DirectionPadP11InputDevicell	356	0	0	shared _vt.12DirectionPad	-	1	0		no
 800425A8	onReleased__12DirectionPadP11InputDevicell	212	0	0	shared _vt.12DirectionPad	-	1	0		no
 8004267C	getCodeDirection__12DirectionPadP11InputDevicel	272	0	0	shared _vt.12DirectionPad	-	0	0		no
-8004278C	DirectionPad_OnKeyRepeat	88	0	0	shared _vt.12DirectionPad	-	0	0		no
+8004278C	onKeyRepeat__12DirectionPadlP11InputDevice	88	0	0	shared _vt.12DirectionPad	-	0	0		no
 800427E4	wrapIndex__12DirectionPadl	32	0	0	shared _vt.12DirectionPad	-	0	0		no
-80042804	DirectionPad_Tick	268	0	0	shared _vt.12DirectionPad	-	0	0		no
+80042804	tick__12DirectionPadlP11InputDevice	268	0	0	shared _vt.12DirectionPad	-	0	0		no
 80042910	shutdown__12DirectionPad	76	1	1	shared _vt.12DirectionPad	-	0	0		ro-no
 8004295C	bind__12DirectionPadlllll	40	0	0	shared _vt.12DirectionPad	-	0	0		no
 80042984	init__12DirectionPad	48	0	0	shared _vt.12DirectionPad	-	0	0		no

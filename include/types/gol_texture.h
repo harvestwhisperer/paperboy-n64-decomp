@@ -23,11 +23,11 @@ struct GolTexture : public GolSurface {
     virtual void destroy() = 0;
     virtual void loadImage(GolRenderDevice* ctx, GolImgFile* arg2);
 
-    void func_80029194(u16 val) asm("func_80029194");
+    void setParam(u16 val);
     u16 getFlags();
     void setFlags(u16 val);
-    void func_800291B0(GolResourceName* dst) asm("func_800291B0");
-    void func_800291D8(GolResourceName* src) asm("func_800291D8");
+    void getImageName(GolResourceName* dst);
+    void setImageName(GolResourceName* src);
     void getColorKey(ColorRGBA* dst);
     void setColorKey(ColorRGBA* src);
     u16 func_8002923C() asm("func_8002923C");
@@ -38,8 +38,8 @@ struct GolTexture : public GolSurface {
     u16 func_80029278() asm("func_80029278");
     u16 isFlipped();
     u16 func_80029290() asm("func_80029290");
-    u16 func_8002929C() asm("func_8002929C");
-    u16 func_800292A8() asm("func_800292A8");
+    u16 hasParam();
+    u16 getParam();
 };
 
 #endif

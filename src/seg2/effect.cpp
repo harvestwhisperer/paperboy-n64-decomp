@@ -21,7 +21,7 @@ Effect* Effect::getNext() {
 }
 
 s32 Effect::isActive() {
-    return unk1C;
+    return active;
 }
 
 s32 Effect::hasResource() {
@@ -29,7 +29,7 @@ s32 Effect::hasResource() {
 }
 
 s32 Effect::isRunning() {
-    return unk1C != 0 && obj != 0;
+    return active != 0 && obj != 0;
 }
 
 s8 Effect::getPriority() {
@@ -41,7 +41,7 @@ Effect::Effect() {
     record = NULL;
     type = 0;
     priority = 0;
-    unk1C = 0;
+    active = 0;
 }
 
 Effect::~Effect() {
@@ -62,9 +62,9 @@ s32 Effect::update(s32 dt) {
     if (next != NULL) {
         next->update(dt);
     }
-    if (obj != 0 && unk1C == 0) {
+    if (obj != 0 && active == 0) {
         releaseResource();
-    } else if (unk1C != 0 && obj == 0) {
+    } else if (active != 0 && obj == 0) {
         gEffectMaster->requestResource(this);
     }
     return 0;
@@ -78,16 +78,16 @@ s32 Effect::draw() {
 }
 
 void Effect::activate() {
-    unk1C = 1;
+    active = 1;
 }
 
 void Effect::deactivate() {
-    unk1C = 0;
+    active = 0;
 }
 
-void Effect::takeResource(Unk_800CAA20* handle) {
-    obj = (TrackObj*)handle;
-    if (unk1C == 0) {
+void Effect::takeResource(TrackObj* handle) {
+    obj = handle;
+    if (active == 0) {
         releaseResource();
     }
 }

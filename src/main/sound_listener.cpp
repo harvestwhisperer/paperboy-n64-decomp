@@ -8,16 +8,16 @@ SoundListener::SoundListener() {
     this->vel.x = 0.0f;
     this->vel.y = 0.0f;
     this->vel.z = 0.0f;
-    this->unk18.x = 1.0f;
-    this->unk18.y = 0.0f;
-    this->unk18.z = 0.0f;
-    this->unk24.x = 0.0f;
-    this->unk24.y = 0.0f;
-    this->unk24.z = 1.0f;
-    this->unk30.x = 0.0f;
-    this->unk30.y = 1.0f;
-    this->unk30.z = 0.0f;
+    this->forward.x = 1.0f;
+    this->forward.y = 0.0f;
+    this->forward.z = 0.0f;
+    this->up.x = 0.0f;
+    this->up.y = 0.0f;
+    this->up.z = 1.0f;
+    this->left.x = 0.0f;
+    this->left.y = 1.0f;
+    this->left.z = 0.0f;
     this->speedOfSound = 343.0f;
     this->maxSpeed = 171.5f;
-    this->unk44 = 1;
+    this->changed = 1;
 }

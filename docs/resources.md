@@ -383,7 +383,7 @@ width) and `fonts/GAME.FDB/smallfnt/<code>.png` per glyph (63, black transparent
 
 ### The text drawer's fonts (FONTS/)
 
-`TextRenderer_Init` (`src/seg2/text_renderer.cpp`) loads up to three fonts from
+`init__12TextRendererll` (`src/seg2/text_renderer.cpp`) loads up to three fonts from
 `GAMEDATA\FONTS\<dir>`, each a texture set and a material set of one name, and one
 `GolModelMaterialTable` per glyph image, named in a list in the function:
 
@@ -446,7 +446,7 @@ Common facts (each section below relies on them):
 Read by `GolModelBase::load` (src/main/gol_model_base.cpp) with `N64Model`'s vertex readers
 (src/main/n64_model.cpp, n64_*vertex_array.cpp); `N64Model::load` then computes the bounds and
 the display-list size. Callers: `TrackObjManager::acquireModel` (`<name>.GDB`, shared or own
-copy by `desc->unk20`), `N64Scene::loadResources`; `GolModelMaterialTable::load` reads only the
+copy by `desc->ownModel`), `N64Scene::loadResources`; `GolModelMaterialTable::load` reads only the
 material table of a `.gdb` (`N64Scene`'s material tables).
 
 | Keyword | Name | Layout | Field |
@@ -469,7 +469,7 @@ Commands (`readCommands`, one 32-bit word each, top nibble the opcode):
 | 0x27 | Material | index | 0x4 | `emitMaterial(materialTable[index])` |
 | 0x32 | Bone | index | 0x5 | skinned lists: `gSPMatrix(bones[index])` if index < bone count |
 | 0x2F / 0x30 | PushBone / PopBone | index / - | 0x5 (a 10-deep stack) | unused in the archive |
-| (none) | | | 0x6 | end (`GolModelBase_AllocFacesAndCommands` writes it) |
+| (none) | | | 0x6 | end (`allocFacesAndCommands__12GolModelBaselUl` writes it) |
 
 A bone word is held until the next other command (consecutive ones overwrite). In the archive:
 27,216 words (10,310 loads, 9,522 face runs, 4,107 bones, 3,277 materials); up to 3,860
@@ -682,15 +682,15 @@ game: a token of the wrong type fails the file.
 | File | Loaded by | Path |
 |---|---|---|
 | level list | `GameSession::create` by `gGameSettings->difficulty`; `GameSettings` (re-read, `create` 0) | `LEVELS\EASY.UDB`, `MEDIUM.UDB`, `HARD.UDB` |
-| level database | `LevelTable::load` (`Ldb_Read(path, this, 0, 1)`) | `levels\<name>.LDB` (`.LDF` when `GameContext::unk10` is 0: the text build); `<name>` is the UDB's 0x29, "Empty" without level data |
+| level database | `LevelTable::load` (`Ldb_Read(path, this, 0, 1)`) | `levels\<name>.LDB` (`.LDF` when `GameContext::binaryFiles` is 0: the text build); `<name>` is the UDB's 0x29, "Empty" without level data |
 | level route | `Route::load` (`Scb_Read`) | `levels\<name>.scb` |
-| object descriptions | `GameSession::create` → `ObjectDescDb::load(name, 0x4100)` | `LEVELS\<level>.OCB` (`GameSubContext::unk17C`), `LEVELS\<page>.OCB` in state 3 (`gHeadlineDb->unkC4`), `EMPTY.OCB` without a level, `CHARDEFS.OCB` when `unk124` (not in the archive) |
+| object descriptions | `GameSession::create` → `ObjectDescDb::load(name, 0x4100)` | `LEVELS\<level>.OCB` (`GameSubContext::levelName`), `LEVELS\<page>.OCB` in state 3 (`gHeadlineDb->pageName`), `EMPTY.OCB` without a level, `CHARDEFS.OCB` when `useCharDefs` (not in the archive) |
 | UI descriptions | `GameSession::create` → `loadFromDir("UI", ..., 0x200)` | `UI\IGUIDEFS.OCB` (state 5), `LEVELMAP` (4), `PAPER` (3), `CINEMA` (6), `MEMCARD` (7), else `UIDEFS` |
 | UI databases | `UiLevelDb::load("UI", file)` from the state's `enter` | `UI.LDB` (FrontEndState), `MT.LDB` (LevelState), `PREGAME.LDB` (PregameState), `PAPER.LDB` (PaperState), `CINEMA.LDB` (CinemaState), `MEMCARD.LDB` (MemcardState); in game also `UiLevelDb::loadHudDb` |
 | HUD database | `UiLevelDb::loadHudDb` by `gLevelHudTypes[level]` | `UI\ALIEN BRAIN DYNAMITE FLAG FIRE ZOMBIE FROG MBOX ANIMAL .LDB` (types 1..7, 9, 10) |
-| headline scene | `PaperState::enter` (`WorldLevelDb::load`) | `LEVELS\<page>.LDB` (`gHeadlineDb->unkC4`, the HLB's scene name) |
+| headline scene | `PaperState::enter` (`WorldLevelDb::load`) | `LEVELS\<page>.LDB` (`gHeadlineDb->pageName`, the HLB's scene name) |
 | ground types | `GameSession::create` → `GroundTable::load` | `LEVELS\GROUND.PGB` |
-| demo | `GameSession::create` when `GameSubContext::unk168` | `demos\<unk16C>.DMB` (`Dmb_Read` adds `.DMB`, returns quietly when missing) |
+| demo | `GameSession::create` when `GameSubContext::playingDemo` | `demos\<demoName>.DMB` (`Dmb_Read` adds `.DMB`, returns quietly when missing) |
 | effects | `EffectMaster::init` (directory `OBF`) | `Master.EDB`; resources from `FX\` (`loadResources`) |
 | headline lists | `HeadlineDb::load` → `Headline_LoadLists` | `UI\headline.hdb` |
 | headline texts | `HeadlineDb::loadPage` → `Headline_LoadPage` | `UI\HEADLINE.HLB`, `UI\GENERAL.HLB` |
@@ -729,7 +729,7 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 
 | Keyword | Name | Operands | Into |
 |---|---|---|---|
-| 0x34 | Id | string, int | the string is skipped; the int is `ObjectRecord::id` → `GameObject::unk64`, the number SCB house keys and `ObjectDescDb::findObject` match |
+| 0x34 | Id | string, int | the string is skipped; the int is `ObjectRecord::id` → `GameObject::recordId`, the number SCB house keys and `ObjectDescDb::findObject` match |
 | 0x35 | (none) | one token | skipped; no file |
 | 0x36 | Desc | string | `desc`: the OCB description of that name, marked used |
 | 0x37 / 0x38 / 0x39 | Position / UpVector / Direction | 3 floats | `setPos`, `setUp`, `setDir`; no file (0x3A is used) |
@@ -782,7 +782,7 @@ on select), 0x5A Child (3), 0x5B Up (4), 0x5C Down (5), 0x5E Left (6), 0x5D Righ
 | 4 | 0x65 LevelSign | `{` level code, 0x72 MapEye 3f, 0x73 MapAngle f, 0x74 MapOffset 2f, 0x90 3f, 0x9A MapScreenEye 3f `}` | level signs; `RouteMap::applyLevelPlacement` |
 | 5 | 0x6D Caption | `{` 0x6E Blink: 4 ints / 0x6F Scroll: int f int f f f / 0x78 Static; 0x70 CaptionText string; (blink, scroll) 0x71 Delay float `}` | `UiCaption` |
 | 6 | 0x92 TextLines | `{` 0x94 LineCount n, n strings `}` | `MenuTextScroller` (the credits, 128 lines) |
-| 7 | 0x93 ClearColor | `{` 4 ints `}` | `Unk_800B5968::render` |
+| 7 | 0x93 ClearColor | `{` 4 ints `}` | `UiBackgroundItem::render` |
 
 The keywords inside the blocks are markers (skipped by `nextToken`). The event keywords of the
 command table reuse the link values: 0x58 Select, 0x59 Back, 0x5B Up / 0x5C Down
@@ -825,18 +825,19 @@ levels, 73 scenes), `UI\` 6, `EMPTY.OCB` and `EMPTY_TS.OCB` in the root (2,378 d
 |---|---|---|---|
 | 0x4B | Name | string | `setName`; unset variant model names take it |
 | 0x58 0x59 / 0x68 0x69 / 0x63 0x64 | Model0, Model0b / Model1, Model1b / Model2, Model2b | string | `names[variant].name[part]`: the model base name (`TRACKOBJ\<first letter>\<name>.*`; variant 1 is a subscriber's house) |
-| 0x3E | Kind | keyword | `kind`: 0x29→1, 0x36→2, 0x4C→3, 0x5D→4, 0x73→5, 0x7D→8, 0x42→9 (9: `GameObjectManager::unk4E0`, `pulsing_object`) |
-| 0x2B | Class | keyword | `objectClass`, the class built (31 values; `makeObject`, `buildElements`; OCB.tsv) |
+| 0x3E | Kind | keyword | `kind` (`OBJKIND_*`): 0x29→1 animal, 0x36→2 person, 0x4C→3 UI, 0x5D→4 prop, 0x73→5 structure, 0x7D→8 vehicle, 0x42→9 sky. In the files the second letter of the name follows it, 285 of the 292 times (`SAdog`, `SCmom`, `GOmail`, `SShous`, `SVcar`) |
+| 0x2B | Class | keyword | `objectClass`, the class built (31 values, `OBJCLASS_*` in `include/ids/objects.h`; `makeObject`, `buildElements`) |
 | 0x78 | (none) | keyword | `unk60`: 0x27→1, 0x31→2, 0x40→3, 0x46→4, 0x48→5, 0x67→6, 0x75→7, 0x79→8, 0x7F→9, 0x80→10; else a parse error |
 | 0x5B | Script | string | `script`: the OBB |
 | 0x5C | SoundBank | string | `soundBank` |
 | 0x6C / 0x6B | Spawn / SpawnCount | string / int | `spawnName` / `spawnCount`: objects of another description made ahead (makeObject) |
 | 0x60 | Points | int | `points` |
 | 0x45 | Brightness | int | `brightness` → `setBrightness` |
-| 0x52, 0x53, 0x55, 0x6D, 0x2F | (none) | int | `unk7C`, `unk7D`, `unk70`, `unk78`, `unk74` |
+| 0x55, 0x2F, 0x6D | Mass, BumpSpeed, SlamSpeed | int | `mass`, `bumpSpeed`, `slamSpeed` (`CollisionGrid::handleContact`) |
+| 0x52, 0x53 | (none) | int | `unk7C`, `unk7D`, never read |
 | 0x37 FollowsGround, 0x5A Upright, 0x50 FullSize, 0x66 HasBbb, 0x3A, 0x3B House, 0x3C NoGroundTilt | | Yes/No | flags 1, 2 (No sets it), 0x8000 (No clears it), 0x400, 0x800, 0x1000, 0x2000 |
-| 0x5F PassThrough, 0x28, 0x4D, 0x61 | | Yes/No | `passThrough`, `unk88` (`GAMEOBJ_SOUND_8`), `unk80 = 0`, `unk8C` |
-| 0x7A | (none) | | `unk20 = 1` |
+| 0x5F PassThrough, 0x28 AlwaysActive, 0x4D Fixed, 0x61 FacePath | | Yes/No | `passThrough`, `alwaysActive` (`GAMEOBJ_ALWAYS_ACTIVE`), `movable = 0`, `facePath` |
+| 0x7A | OwnModel | | `ownModel = 1`: the model is loaded for this description alone |
 | 0x7B | AllResources | | clears flags 0x4000 (`StaticWorldObject::load` asks for parts 0xF, not 9) |
 | 0x38, 0x4E / 0x3D, 0x44 Comment | | token / string | skipped |
 
@@ -846,27 +847,27 @@ times): the reader takes no operand and its loop ignores the Yes. 0x44 holds a f
 `CHARDEFS.OCB` is named by the code but absent.
 
 Keyword table: every value `Ocb_Read` handles has a constant (`include/ids/tokens/ocb.h`); the
-fields stored without a known use and the Kind, Class and 0x78 values without a known meaning
-keep placeholder names (`Unk52`, `Kind1`, `Class6`, `Unk78_1`, ...).
+fields stored without a known use, the classes without a maker (`Class1`, `Class16`, `Class26`) and
+the 0x78 values keep placeholder names (`Unk52`, `Unk78_1`, ...).
 
 Converter: `levels/GAMEDATA/<path>.OCB.json`, a description per entry with the resolved model
 names, class (number and name), flags (with the loader's 0x4100/0x200) and the raw fields. The
-Yes/No fields keep the value as written (`"upright": "No"`, `"unk80": "Yes"`: unk80 becomes 0),
+Yes/No fields keep the value as written (`"upright": "No"`, `"fixed": "Yes"`: `movable` becomes 0),
 and `order` lists the description's keywords in file order (108 different orders), the Yes the
 reader skips after 0x7B included. `write_ocb` builds the file from `order` and the fields: a
 model slot is written only where a Model keyword is in `order` (the rest are filled from the
-name); `className`, `flags` and `unk20` are derived.
+name); `className`, `flags` and `ownModel` are derived.
 
 ### SCB: routes (29 files)
 
 `Scb_Read` (`src/seg2/pgb_scb_reader.cpp`) fills `gRoute`'s houses:
-`[0x2F PlayerMark x y z]` (dropped here; `RouteMap::readScb` keeps it in `playerMarkX..Z`, where
-`drawPlayerIcon` draws the player's face; all but `EMPTY.SCB`), `0x27 [n] {` n × (`0x28 0x2B [m]` name `{`
+`[0x2F PlayerMark x y z]` (dropped here; `RouteMap::readScb__8RouteMap` keeps it in `playerMarkX..Z`, where
+`drawPlayerIcon__8RouteMapP10LevelTableP9N64Camera` draws the player's face; all but `EMPTY.SCB`), `0x27 [n] {` n × (`0x28 0x2B [m]` name `{`
 m × (object name, number) `[0x2E x y z }]`) `}`. 0x28 House and 0x2B Keys are skipped markers;
 the keys are `House::addKey(name, number)`: `House::joinObjects` attaches the object of that
 description and Id number (`ObjectDescDb::findObject`). The house's first key is its mailbox
-(`GOmail`), then the house model (`SShous`), then props. 0x2E Position's vector goes to `House::unk14`
-and `RouteMap::readScb` reads it into the map's houses. A house without 0x2E ends with its `}` directly (the reader's test of the token).
+(`GOmail`), then the house model (`SShous`), then props. 0x2E Position's vector goes to `House::position`
+and `RouteMap::readScb__8RouteMap` reads it into the map's houses. A house without 0x2E ends with its `}` directly (the reader's test of the token).
 256 houses in 13 files (the town levels and the tutorial); the other levels have none.
 
 Converter: `levels/GAMEDATA/LEVELS/<name>.SCB.json` (`unk2F` the player mark; houses with name,
@@ -888,41 +889,41 @@ Route settings (`gRoute`): 0x48 Mode1 / 0x49 Mode0 (`Route::mode`), 0x4A..0x4E T
 | 0x29 | Level | `name`: `LEVELS\<name>.LDB/.OCB/.SCB` |
 | 0x2A | Track | `track`: the `TRACKS\<track>\` directory and the track's description |
 | 0x2B | Number | `number` (= the index) |
-| 0x2C | UnlockScore | `unlockScore` (`isLevelOpen`), 0 when `GameSubContext::unk10` |
-| 0x31 | TimeLimit | `timeLimit` (`getTimeLimit`; the round's limit in `RoundClock::reset`: 600 Training, 60 AlphaVille; 1 when `unk10`) |
+| 0x2C | UnlockScore | `unlockScore` (`isLevelOpen`), 0 when `GameSubContext::autoRun` |
+| 0x31 | TimeLimit | `timeLimit` (`getTimeLimit`; the round's limit in `RoundClock::reset`: 600 Training, 60 AlphaVille; 1 when `autoRun`) |
 | 0x2D | HouseCount | `houseCount`: the "of <n>" total `LevelSign::drawCounts` shows |
 | 0x32 | StartSubscribers | `startSubscribers` |
 | 0x33 | Kind | `kind` from 0x39 Town→0, 0x3A Stunt→1, 0x3C Hunt→2, 0x3B Obstacle→3, 0x3D Chase→4, 0x3E→5, 0x40→6, 0x3F Boss→7 (names from the levels' titles) |
 | 0x34 | (none) | `unk28` (default 100) |
 | 0x35..0x38 | BgColor1..4 | `bgColor1..4`, the four vertex colours of "BG" (`LevelState::enter`) |
 | 0x41..0x43 | Grade1..3 | `grade1..3` (`calcGrade`) |
-| 0x44 / 0x45 | Untimed / (none) | `untimed = 1` (the round clock neither warns nor ends) / `unk54 = 1`; no file |
+| 0x44 / 0x45 | Untimed / (none) | `untimed = 1` (the round clock neither warns nor ends) / `allowsClockStop = 1`; no file |
 | 0x46 | Picks | `[n] {` bytes `}` → `picks`, one picked at random (`pickRandomEntry`) |
 
 The three files list the same 29 levels in the same order (Training, AlphaVille, ...,
 Invading Neptune, Empty) with different numbers.
 
 Converter: `levels/GAMEDATA/LEVELS/<file>.UDB.json`, and the level index. The fields keep the
-reader's names (`unk1C` time limit, `unk2C` house count, `unk58` untimed); the route and each
+reader's names; the route and each
 level keep their keyword order as `order`. `write_udb` builds the file from them: the route's
-mode keyword follows `mode`; `index`, `kindName`, `unk54` and `unk58` are derived.
+mode keyword follows `mode`; `index`, `kindName`, `allowsClockStop` and `untimed` are derived.
 
 ### PGB: ground types (1 file, `LEVELS\GROUND.PGB`)
 
 `Pgb_Read`: `0x27 [n] {` n × `{` fields `}` `}` into `gGroundTable` (`GroundType`): 0x28 Name
 string then a keyword kept as the id (`id`), 0x29 Effect (`effect`: a MASTER.EDB particle, e.g.
-FXGRASS), 0x2B/0x2A/0x2C floats (`unk4`, `unk8`, `unkC`), 0x2D Reset (`unk20 = 1`; on RESET and
-LAVA), 0x2E/0x2F floats (`unk24`, `unk28`). 13 grounds; their ids are the keywords 0x27..0x33 in
+FXGRASS), 0x2B SpeedFactor, 0x2A TurnFactor, 0x2C SpeedKeep (floats, `DrivingMotion::update`), 0x2D Reset (`resetsPlayer = 1`; on RESET and
+LAVA), 0x2E SlideThreshold, 0x2F SlideDamping (floats). 13 grounds; their ids are the keywords 0x27..0x33 in
 an order of their own (GRASS 0x27 ... EDGE 0x2E, SIDEWALK 0x2F, WOOD 0x30, OIL 0x31, RAMP 0x32,
 LAVA 0x33): the `ground` context of PGB.tsv names them.
 
 Converter: `levels/GAMEDATA/LEVELS/GROUND.PGB.json`, a ground per entry with its keyword `order`;
-`write_pgb` builds the file back (`unk20` and `ignored` derived from `order`).
+`write_pgb` builds the file back (`resetsPlayer` and `ignored` derived from `order`).
 
 ### DMB: the demo (1 file, `DEMOS\STBASIC.DMB`)
 
 `Dmb_Read`: `0x27 0x28 level 0x29 seed` (`DemoRecording::setHeader`: the level index and the
-`srand` seed), `0x2A` event pool size, `0x2B` LastFrame (`unk0`; 1045 in the file, which runs 1,046 frames; no reader found), `0x2C [n] {` n × `{` entry `}` `}`.
+`srand` seed), `0x2A` event pool size, `0x2B` LastFrame (`lastFrame`; 1045 in the file, which runs 1,046 frames; no reader found), `0x2C [n] {` n × `{` entry `}` `}`.
 An entry: 0x2D Hold (frames it lasts after its first; `DemoRecording::advance`), 0x2E Stick
 float (twice: the axes, `PlayerInput::updateAnalog`), 0x2F Events `[m] {` m × (`0x30` code
 keyword `0x31` time) `}`. The code keyword minus 0x33 is the `PlayerInput::handleEvent` event
@@ -943,7 +944,7 @@ The JSON builds the file back (`_formats.write_dmb`): fields in the JSON's order
 `ParticleSystem::setShape` (Width, Height, their Growth, Radius, Acceleration), `ParticleEffect::
 emit` (Velocity, Spread, Count, Offset) and `update` (EmitPeriod, Steer); 0x35 Resource names the
 texture set (`FX\<name>.TDB`), 0x43 Model a description, 0x3D Mode the keyword kept in
-`EffectRecord::unk0` (0x27 by default; 0x28 makes a model effect grow, `ModelEffect`). Spread is
+`EffectRecord::mode` (0x27 by default; 0x28 makes a model effect grow, `ModelEffect`). Spread is
 read × 1/256 and multiplied by -256..255, so the file's value is the amplitude.
 
 Odd cases: the Particles, PaletteCycles and Trails sections have no `expectToken({)` after `]`:
@@ -960,12 +961,12 @@ names, `{"str": s}` for strings, numbers).
 ### HDB: headline lists (1 file, `UI\HEADLINE.HDB`)
 
 `Headline_LoadLists` (`src/main/headline_lists.cpp`): `0x27 [n] {` n × `{ 0x28 name 0x29 m`
-entries `}` `}`; the name is the level code (`GameSubContext::unk17C`, from the level sign).
+entries `}` `}`; the name is the level code (`GameSubContext::levelName`, from the level sign).
 An entry is a kind keyword (extended, 0x101..0x107) and its operands: 0x101 Intro, 0x102 Event,
 0x104 Ordered, 0x105 Random, 0x106 Random2: headline int and a condition keyword; 0x103
 Conditional: condition keyword, headline int, operand int; 0x107 General: nothing. Conditions
 (`HeadlineList::testCondition`): 0x3C Always (0), 0x31 Perfect, 0x32 Medal (operand: the level),
-0x33 Medium, 0x34 Hard, 0x35 Boy, 0x36 Girl, 0x37/0x38 (RoundSummary `unk8`/`unkC`), 0x39
+0x33 Medium, 0x34 Hard, 0x35 Boy, 0x36 Girl, 0x37/0x38 (the level's first/second coin found in the round), 0x39
 FewSubscribers, 0x3A NotEasy, 0x3B LevelFlag (0x103 only). Picking (`HeadlineDb::pickNext`): from
 the list's current kind onwards, the first unused entry whose condition holds; Event entries only
 when a script queued their number (`queueSpecial`); Random ones one time in four; General a
@@ -974,7 +975,7 @@ random GENERAL.HLB 0..80. 28 lists (the levels but Empty), 297 entries.
 ### HLB: headline texts (2 files, `UI\HEADLINE.HLB` 200, `UI\GENERAL.HLB` 88)
 
 `Headline_LoadPage`: `0x27 [n] {` n × (number int, title string, scene string) `}`; the entry
-whose number is `GameSubContext::unk158` gives the title (`HeadlineDb::setTitle`, drawn by
+whose number is `GameSubContext::headlinePage` gives the title (`HeadlineDb::setTitle`, drawn by
 `UiTitleScreen::render`) and the scene (`setPageName`: `LEVELS\<scene>.LDB/.OCB`, 73 scenes). The
 title's codes are `TextRenderer::drawFormatted`'s: `%C` new line, `%P` "Paperboy"/"Papergirl",
 `%N`, `%L`, `%S<colour>`, `%V<action>`. Strings are Windows-1252 (one 0x92 quote).
@@ -1176,7 +1177,7 @@ entries, a `Repeat` without its block, a `Repeat` count outside 1..255.
 
 **Loaded by** `GolMovieSet::load` (src/seg3/movie_set.cpp) from `CinemaState::enter`
 (src/seg2/cinema_state.cpp): directory `MOVIES\<cinema>`, `PBOY.CDB` or `PGRL.CDB` by the
-player's sex (`GameSettings::unk18`), binary parser, extension `.cdb`. Files: 9 (`TITLES` has no
+player's sex (`GameSettings::girl`), binary parser, extension `.cdb`. Files: 9 (`TITLES` has no
 `PGRL.CDB`; attract mode plays TITLES as the boy).
 
 | Token | Body | Reader |
@@ -1230,7 +1231,7 @@ Object fields: `Model i dist` (Entity: model, LOD distance, < 0 unlimited), `Ani
 skeleton animset dist`, `Skeleton skeleton animset dist` (AnimEntity without a model: camera
 dummies), `BspModel model tree dist`, `BoundingVolume i`, `Position x y z`, `Orientation
 dir up`, `MaterialTable table slot`, `Anim "name"|i`, `Scale f`, `Tracks [n] {maf track frame
-slot}`, `Spin yaw pitch`, `Rotated` (flags 4), 0x42 (flags 2, unnamed: no reader of the flag
+slot}`, `ScrollSpeed s t` (texture scroll), `EnvMapped` (flags 4), 0x42 (flags 2, unnamed: no reader of the flag
 found). Camera fields: `AnimEntity target node` (the anim entity it follows), `Anim`,
 `Position`, `LookAt x y z`, `Orientation` (up negated), `Near` (1), `Far` (100), `Fov` (65).
 Billboard: `MaterialTable frameTable frame`, `Position`, `Axis`, `Material "s"`, `Width`,
@@ -1302,7 +1303,7 @@ interpreter, MIDI, SoundFont, the name lists). Keyword tables: `keywords/SMB.tsv
 
 | Layer | Code (src/main unless noted) | Files |
 |---|---|---|
-| libmus driver | `MusAudioDriver::init`: `genmidi.ptr` into RAM, `genmidi.wbk` left in ROM (`RomFile_GetRomAddress`), `MusInitialize` (output 0x7080 = 28800 Hz, up to 20 channels) | `AUDIO/GENMIDI.PTR/.WBK` |
+| libmus driver | `MusAudioDriver::init`: `genmidi.ptr` into RAM, `genmidi.wbk` left in ROM (`getRomAddress__7RomFile`), `MusInitialize` (output 0x7080 = 28800 Hz, up to 20 channels) | `AUDIO/GENMIDI.PTR/.WBK` |
 | music | `GameMusic::open` loads the list `GAMEMSC` (`MusMusicBank::load`, `readSongNames`); `GameMusic::playSong(n)` -> `MusMusicBank::createSong(n)` -> `MusSong::load("<name n>.bin")`, `MusStartSong`; `MusicPlayer::play(n, loop)` is the game's entry | `AUDIO/AUDION64/GAMEMSC.MBK`, `*.BIN` |
 | effect banks | `MusSoundBank::load(name)`: `<name>.ptr` (RAM), `<name>.bfx` (RAM; `MusFxBankInitialize`, `MusFxBankSetPtrBank`), `<name>.wbk` (ROM) | `AUDIO/AUDION64/<set>.*`, `MOVIES/<m>/<bank>.*` |
 | sound sets | `SfxSet::load(name, slot)`: the bank from `GAMEDATA\AUDIO\AUDION64`, the effect names from `GAMEDATA\AUDIO\<name>.SMB` (`SfxSet_ReadSmb`); `SfxSetTable` holds three; `SoundFrontEnd::start` loads "General", then `gLevelSoundSetsA/B[level]` or "ui" | `AUDIO/*.SMB` |

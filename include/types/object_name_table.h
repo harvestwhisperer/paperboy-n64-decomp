@@ -14,7 +14,7 @@ SIZE_ASSERT(ObjectNameTable_Pair, 0x8);
 
 // object_name_table: a table of game objects (UI elements among them) by name, kept sorted by the name's hash (the name's bytes, last
 // first, shifted in a byte at a time) and searched by bisection; grows by 20. Built with
-// ("NULL", 0); its instance is D_80127310.
+// ("NULL", 0); its instance is gObjectNameTable.
 class ObjectNameTable {
   public:
     /* 0x0 */ ObjectNameTable_Pair** pairs;

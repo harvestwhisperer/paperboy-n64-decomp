@@ -50,14 +50,14 @@
 | `setTextScale__9LevelSign`..`func_80139C90` | inline tail: text scale 1.3, the arrows' update, "SBHP" placement, the name on "OVMM", empties | none | matching | |
 | `reset__9LevelSign` | slot 57: hidden, everything reset | vtable | matching | |
 | `clearPromptTimers__9LevelSign`..`getNextLevel__9LevelSign` | accessors of ui_commands's `gNextLevelIndex`..`gNextLevelName` | none | matching | |
-| `func_80139D94`..`releaseRight__9LevelSign` | slots 74..64: empty | vtable | matching | |
+| `pressCRight__9LevelSign`..`releaseRight__9LevelSign` | slots 74..64: empty | vtable | matching | |
 
 ## Open questions
 - GameSubContext: byte 0x15C (read as `u8`; the header has `u32 pad15C`), byte 0xE7 (the low
-  byte of `unkE4`: the current level), `countLevelFlags__14GameSubContextUc` returns a signed byte.
+  byte of `unkE4`: the current level), `countCoins__14GameSubContextUc` returns a signed byte.
 - `GameSettings::unk20[]` is indexed by level - 1 for levels 12 and 19.
 
 ## Reported to the coordinator
-- Layout: `GameSubContext` 0x15C `u8`; `countLevelFlags__14GameSubContextUc` returns `s8`.
+- Layout: `GameSubContext` 0x15C `u8`; `countCoins__14GameSubContextUc` returns `s8`.
 - Rename: `drawInfoPanel__9LevelSignP9UiElementl -> drawInfoPanel__9LevelSignP9UiElementl`: the index is an `s32`
   (the caller passes it unextended); the header keeps the atlas name through an asm label until then.

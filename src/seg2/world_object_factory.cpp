@@ -19,11 +19,11 @@ WorldObjectFactory* WorldObjectFactory::getInstance() {
 // Takes the render device and the platform factory from the application, and whether the
 // game reads binary files.
 void WorldObjectFactory::attachDevice() {
-    GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
-    N64Platform* f = gGameContextPtr->unk48->unk6C;
+    GolRenderDevice* dev = gGameContextPtr->app->renderDevice;
+    N64Platform* f = gGameContextPtr->app->platform;
     device = dev;
     factory = f;
-    if (gGameContextPtr->unk10) {
+    if (gGameContextPtr->binaryFiles) {
         binary = TRUE;
     } else {
         binary = FALSE;

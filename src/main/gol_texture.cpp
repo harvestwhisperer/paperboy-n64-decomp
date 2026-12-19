@@ -44,11 +44,11 @@ void GolTexture::loadImage(GolRenderDevice* ctx, GolImgFile* arg2) {
     }
 }
 
-u16 GolTexture::func_800292A8() {
+u16 GolTexture::getParam() {
     return param;
 }
 
-u16 GolTexture::func_8002929C() {
+u16 GolTexture::hasParam() {
     return flags & 0x1;
 }
 
@@ -94,11 +94,11 @@ void GolTexture::getColorKey(ColorRGBA* dst) {
     *dst = colorKey;
 }
 
-void GolTexture::func_800291D8(GolResourceName* src) {
+void GolTexture::setImageName(GolResourceName* src) {
     imageName = *src;
 }
 
-void GolTexture::func_800291B0(GolResourceName* dst) {
+void GolTexture::getImageName(GolResourceName* dst) {
     *dst = imageName;
 }
 
@@ -110,7 +110,7 @@ u16 GolTexture::getFlags() {
     return flags;
 }
 
-void GolTexture::func_80029194(u16 val) {
+void GolTexture::setParam(u16 val) {
     param = val;
 }
 

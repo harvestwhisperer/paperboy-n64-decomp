@@ -34,7 +34,7 @@ DOC = "headlines/*.json, HEADLINE.txt/GENERAL.txt (UTF-8, %-codes explained), li
 
 LEGEND = """\
 # Codes (TextRenderer::drawFormatted): %C new line (shown here as " / "), %P "Paperboy" or
-# "Papergirl" (GameSettings::unk18), %N " " + the player's name, %L " " + the level code,
+# "Papergirl" (GameSettings::girl), %N " " + the player's name, %L " " + the level code,
 # %S<BLK|WHT|BLU|GRN|RED|YEL|PRP> a colour, %V<ACC|BRA|HOP|MAP|PWR|CAM|TRL|TRR|SWI|ABT|BBT>
 # the glyph of the pad button for an action.
 """
@@ -97,7 +97,7 @@ def extract(out: Path) -> Result:
                  "# Random 0x105/0x106 (one time in four), General 0x107 (a random GENERAL.HLB 0..80).",
                  "# Conditions (HeadlineList::testCondition): Always, Perfect (rating 100), Medal (on the",
                  "# operand's level), Medium/Hard/NotEasy (difficulty), Boy/Girl, FewSubscribers (< 50%),",
-                 "# LevelFlag (GameSettings::unk20 of the operand's level), k37/k38 (RoundSummary unk8/unkC).",
+                 "# LevelFlag (GameSettings::goalMet of the operand's level), FirstCoin/SecondCoin (RoundSummary).",
                  ""]
         used = set()
         for lst in hdb["lists"]:

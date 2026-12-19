@@ -12,13 +12,13 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EE6E8	updateObject__13CollisionGridP10GameObjectl	684	0	0	align	-	1	0		no
 800EE994	findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf	560	0	0	ok	-	1	0		no
 800EEBC4	findTouching__13CollisionGridP5Vec3ffP10GameObject	508	0	0	align	-	1	0		no
-800EEDC0	getSphere__13CollisionGridP10GameObjectP5Vec3fPf	120	1	1	align	-	0	0		ro-no
+800EEDC0	getMotion__13CollisionGridP10GameObjectP5Vec3fPf	120	1	1	align	-	0	0		ro-no
 800EEE38	getOrientation__13CollisionGridP10GameObjectP5Vec3fT2	140	0	0	align	-	0	0		no
 800EEEC4	getPosition__13CollisionGridP10GameObjectP5Vec3f	96	0	0	align	-	0	0		no
 800EEF24	findEntry__13CollisionGridP10GameObject	40	0	0	align	-	0	0		no
 800EEF4C	remove__13CollisionGridP10GameObject	208	0	0	align	-	0	0		no
 800EF01C	insert__13CollisionGridP10GameObject	280	0	0	align	-	1	0		no
-800EF134	updateBands__13CollisionGrid	24	0	0	align	-	0	0		no
+800EF134	shutdown__13CollisionGrid	24	0	0	align	-	0	0		no
 800EF14C	tick__13CollisionGridl	36	0	0	align	-	0	0		no
 800EF170	reset__13CollisionGrid	92	1	1	align	-	0	0		ro-no
 800EF1CC	_._13CollisionGrid	108	0	0	align	-	0	0		no
@@ -28,8 +28,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EF360	testContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4	96	1	1	align	-	0	0		ro-no
 800EF3C0	reportContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4	52	1	1	align	-	0	0		ro-no
 800EF3F4	testAndSeparate__14WorldCollisionP10GameObjectT1	156	0	0	align	-	1	0		no
-800EF490	func_800EF490__13CollisionBand	8	1	1	-	-	0	0		open
-800EF498	func_800EF498__13CollisionBand	8	0	0	-	-	0	0		no
+800EF490	shutdown__13CollisionBand	8	1	1	-	-	0	0		open
+800EF498	tick__13CollisionBand	8	0	0	-	-	0	0		no
 800EF4A0	set__13CollisionBandl	40	1	1	-	-	0	0		open
 800EF4C8	_._13CollisionBand	36	0	0	-	-	0	0		no
 800EF4EC	__13CollisionBand		0	0	-	-	0	0		no

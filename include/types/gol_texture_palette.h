@@ -5,11 +5,6 @@
 #include "types/gol_surface_format.h"
 #include "types/gol_surface.h"
 
-struct PossumInfo {
-    u8 pad[0x16];
-    u16 bitDepth;
-};
-
 struct GolTexturePalette : GolPaletteBase {
     /* 0x04 */ ColorRGBA* data;
     /* 0x08 */ u32 count;

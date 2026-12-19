@@ -187,12 +187,6 @@ s32 Script_IsOnSide(Vec3f dir, Vec3f up, Vec3f from, Vec3f to) {
     return r;
 }
 
-static inline void vec3_clear(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
-
 static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->x = a->x + b->x;
     out->y = a->y + b->y;
@@ -477,7 +471,7 @@ void ScriptedObject::makeMotionStates(u32 count, u8* ids) {
         MotionState* a = gMotionStateFactory->create(ids[i], this);
         actions[i] = a;
     }
-    if (desc->unk80 != 0) {
+    if (desc->movable != 0) {
         flags |= 0x40;
     }
     actions[0]->begin();
@@ -498,7 +492,7 @@ void ScriptedObject::findNearGroups() {
     }
 }
 
-// Makes the timers and variables the script asks for (variables from desc->unk80 when set)
+// Makes the timers and variables the script asks for (variables from the object's `values`)
 // and starts the state's animation.
 void ScriptedObject::setupScript() {
     if (script == NULL) {
@@ -596,7 +590,7 @@ void ScriptedObject::advance(s32 frames) {
             }
         }
     }
-    if (!canPlaySounds()) {
+    if (!isRunning()) {
         return;
     }
     if (actions != NULL) {
@@ -1013,8 +1007,8 @@ void ScriptedObject::interpret(u8* code) {
                     if (target != NULL && target->isInstanced()) {
                         DispatchMessage msg(this, target, OBB_EV_Slam);
                         dispatcher()->send(msg, 2);
-                        if (target->keepsSoundVolume()) {
-                            gGameSubContext->takeDamage(((Player*)target)->unk4F0);
+                        if (target->isPlayerObject()) {
+                            gGameSubContext->takeDamage(((Player*)target)->slamDamage);
                         }
                     }
                 }
@@ -1194,7 +1188,7 @@ void ScriptedObject::interpret(u8* code) {
             case OBB_SPITFX: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    ((ParticleEffect*)findEffect(script->effectNames[e]))->emit(0, NULL, -1);
+                    ((ParticleEffect*)findEffect(script->effectNames[e]))->emit(NULL, NULL, -1);
                 }
                 break;
             }
@@ -1215,7 +1209,7 @@ void ScriptedObject::interpret(u8* code) {
             case OBB_SPITFXP: {
                 s8 e = readArg(&code, NULL);
                 if (!tested || cond) {
-                    ((ParticleEffect*)gPlayer->findEffect(gPlayer->script->effectNames[e]))->emit((s32)this, NULL, -1);
+                    ((ParticleEffect*)gPlayer->findEffect(gPlayer->script->effectNames[e]))->emit(this, NULL, -1);
                 }
                 break;
             }
@@ -1369,7 +1363,7 @@ void ScriptedObject::interpret(u8* code) {
                 getOrientation(&dir, &up);
                 vec3_cross(&side, &dir, &up);
                 if (target != NULL) {
-                    gCollisionManager->table.getSphere(target, &d, &radius);
+                    gCollisionManager->table.getMotion(target, &d, &radius);
                 } else {
                     to = targetPos;
                     vec3_diff(&d, &p, &to);
@@ -1439,7 +1433,7 @@ void ScriptedObject::interpret(u8* code) {
                     vec3_cross(&side, &c, &d);
                     vec3_cross(&d, &side, &c);
                     vec3_normalize(&d, &d);
-                    grid->getSphere(target, &vel, &radius);
+                    grid->getMotion(target, &vel, &radius);
                     Script_InterceptDir(b, vel, a, speed, &c);
                     if (c.z > 0.5f) {
                         c.z = 0.5f;
@@ -1510,7 +1504,7 @@ void ScriptedObject::interpret(u8* code) {
                     vec3_cross(&side, &c, &d);
                     vec3_cross(&d, &side, &c);
                     vec3_normalize(&d, &d);
-                    grid->getSphere(target, &c, &radius);
+                    grid->getMotion(target, &c, &radius);
                     if (!vec3_isZero(&c)) {
                         vec3_negate(&c);
                         vec3_normalize(&c, &c);
@@ -1548,7 +1542,7 @@ void ScriptedObject::interpret(u8* code) {
                     vec3_cross(&side, &c, &d);
                     vec3_cross(&d, &side, &c);
                     vec3_normalize(&d, &d);
-                    grid->getSphere(target, &vel, &radius);
+                    grid->getMotion(target, &vel, &radius);
                     if (!vec3_isZero(&vel)) {
                         vec3_normalize(&vel, &c);
                         f32 k = absf(vec3_dot(&c, &d));
@@ -1613,7 +1607,7 @@ void ScriptedObject::interpret(u8* code) {
                 u8 i;
                 readArg(&code, &i);
                 if (!tested || cond) {
-                    vars[i] = gPlayer->canThrow();
+                    vars[i] = gPlayer->isInControl();
                 }
                 break;
             }
@@ -1745,7 +1739,7 @@ void ScriptedObject::interpret(u8* code) {
                 copyPosition(&p);
                 getOrientation(&dir, &up);
                 if (target != NULL) {
-                    gCollisionManager->table.getSphere(target, &d, &radius);
+                    gCollisionManager->table.getMotion(target, &d, &radius);
                 } else {
                     to = targetPos;
                     vec3_diff(&d, &p, &to);
@@ -1821,7 +1815,7 @@ void ScriptedObject::interpret(u8* code) {
 
             case OBB_STOP:  // stop
                 if (!tested || cond) {
-                    vec3_clear(&dir);
+                    dir.clear();
                     speed = 0.0f;
                 }
                 break;
@@ -1866,7 +1860,7 @@ void ScriptedObject::interpret(u8* code) {
                 if ((!tested || cond) && !gLevelTable->isGoalMet() && secs != 0) {
                     sAddTimeText[0] = '\0';
                     sprintf(sAddTimeText, "%d", secs);
-                    gUiManager->setTrickScore(sAddTimeText);
+                    gUiManager->setTrickTime(sAddTimeText);
                     gUiManager->setTrickName(NULL);
                     gUiManager->setTrickPoints(NULL);
                     gRoundClock->addSecondsWhileRunning(secs);
@@ -1927,9 +1921,9 @@ void ScriptedObject::interpret(u8* code) {
                         if (parent != t) {
                             t->freeze(ms, rate);
                         }
-                        if (t->keepsSoundVolume()) {
-                            if (!gPlayer->isFast()) {
-                                gGameSubContext->takeDamage(gPlayer->unk4F0);
+                        if (t->isPlayerObject()) {
+                            if (!gPlayer->isMonster()) {
+                                gGameSubContext->takeDamage(gPlayer->slamDamage);
                             }
                         }
                     }
@@ -1964,8 +1958,8 @@ void ScriptedObject::interpret(u8* code) {
             case S_SKID:  // its sound, unless the player is idle
                 if (!tested || cond) {
                     s32 idle = FALSE;
-                    if (gPlayer->unk1A4 == 0) {
-                        idle = gPlayer->unk1A0 == 0;
+                    if (gPlayer->backGrounded == 0) {
+                        idle = gPlayer->frontGrounded == 0;
                     }
                     if (!idle) {
                         playSound(op);
@@ -2061,7 +2055,7 @@ void ScriptedObject::enterBehavior(s8 state) {
                 Vec3f vel = part->vel;
                 animDist = vec3_length(&vel);
                 GolAnimatedEntity* entity = obj->obj->animEntity;
-                animDist = animDist * (entity->scale * modelScale(entity->anim[0])) * 30.0f;
+                animDist = animDist * (entity->scale * modelScale(entity->models[0])) * 30.0f;
                 animSpeed = part->speed;
             }
         }
@@ -2086,12 +2080,12 @@ void ScriptedObject::setMotion(Vec3f* dir, f32 speed) {
     this->speed = speed;
 }
 
-// VAR_MASS, else the description's unk70.
+// VAR_MASS, else the description's mass.
 s32 ScriptedObject::getMass() {
     if (script != NULL && script->findVariable(OBB_VAR_MASS) != 0) {
         return vars[script->findVariableIndex(OBB_VAR_MASS)];
     }
-    return desc->unk70;
+    return desc->mass;
 }
 
 // Runs a command list.
@@ -2479,7 +2473,7 @@ void ScriptedObject::perform(s32 kind, u8 amount) {
 
 // Launches an object of the description `name` from part `part` of this one's model, at
 // `offset` (along, sideways, up) in this one's frame, with this one's orientation and
-// velocity; it remembers this one as its parent (unk8C) and gets EV_Created.
+// velocity; it remembers this one as its parent and gets EV_Created.
 void ScriptedObject::shoot(Vec3f* offset, Vec3f* part, const char* name) {
     char key[8];
     Vec3f p;
@@ -2533,7 +2527,7 @@ void ScriptedObject::shoot(Vec3f* offset, Vec3f* part, const char* name) {
     o->handleEvent(OBB_EV_Created);
 }
 
-// The next animation of the model (vfunc36) and the previous one (vfunc37).
+// The next animation of the model (nextAnim) and the previous one (prevAnim).
 void ScriptedObject::nextAnim() {
     GolAnimatedEntity* e = animEntity(getWorldObject());
     if (e != NULL && animTable(e, 0) != NULL) {
@@ -2616,7 +2610,7 @@ Effect* ScriptedObject::findScriptEffect(s8 i) {
         if (fx == NULL) {
             break;
         }
-        if (Name8_ICompare(name, (char*)&fx->record->unk14) == 0) {
+        if (Name8_ICompare(name, fx->record->name) == 0) {
             return fx;
         }
         fx = fx->next;
@@ -2660,7 +2654,7 @@ void ScriptedObject::custom(u8 kind) {
     switch (kind) {
         case 9:
             if (gRoundClock->running != 0) {
-                gTutorial->hidden = 1;
+                gTutorial->exitReached = 1;
             }
             break;
         case 10:
@@ -2795,7 +2789,7 @@ ScriptedObject* ScriptedObject::getTargetObject() {
 }
 
 // Hit (once): shows the description's points with FXfont when the object is a child
-// (flag 0x20), half more for kind EV_Slam, and scores them (vfunc55 of the base).
+// (flag 0x20), half more for kind EV_Slam, and scores them (addScore of the base).
 void ScriptedObject::addScore(s32 kind) {
     if ((flags >> 4) & 1) {
         unfreeze();
@@ -2814,7 +2808,7 @@ void ScriptedObject::addScore(s32 kind) {
             if ((flags >> 5) & 1) {
                 ParticleEffect* fx = (ParticleEffect*)gPlayer->findEffect(font);
                 if (fx != NULL) {
-                    fx->emitText(text, (s32)this);
+                    fx->emitText(text, this);
                 }
             }
         }

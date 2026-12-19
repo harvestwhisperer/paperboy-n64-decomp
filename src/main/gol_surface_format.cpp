@@ -76,8 +76,8 @@ s32 GolSurfaceFormat::bitWidthMaskAlpha() {
     return bitWidthOf(this->maskAlpha);
 }
 
-s32 GolSurfaceFormat::bitWidthUnk10() {
-    return bitWidthOf(this->unk10);
+s32 GolSurfaceFormat::bitWidthMaskIntensity() {
+    return bitWidthOf(this->maskIntensity);
 }
 
 s32 GolSurfaceFormat::bitWidthPaletteMask() {
@@ -113,8 +113,8 @@ s32 GolSurfaceFormat::ctzMaskAlpha() {
     return ctzOf(this->maskAlpha);
 }
 
-s32 GolSurfaceFormat::ctzUnk10() {
-    return ctzOf(this->unk10);
+s32 GolSurfaceFormat::ctzMaskIntensity() {
+    return ctzOf(this->maskIntensity);
 }
 
 s32 GolSurfaceFormat::ctzPaletteMask() {

@@ -1,10 +1,15 @@
 # PGB keywords (ground types): Pgb_Read (src/seg2/pgb_scb_reader.cpp). The keyword after a ground's
-# name is stored as its id (GroundType::unk0); the context ground names those ids after GROUND.PGB.
+# name is stored as its id (GroundType::id); the context ground names those ids after GROUND.PGB.
 value	name	context	status	evidence
 0x27	Grounds		tentative	Pgb_Read: the list ([n] GroundType, gGroundTable)
-0x28	Name		tentative	Pgb_Read: GroundType::name (materials link to it), then the id keyword (unk0)
-0x29	Effect		tentative	Pgb_Read: GroundType::name2, a MASTER.EDB effect name (FXGRASS, FXSKID, ...)
-0x2d	Reset		tentative	Pgb_Read: GroundType::unk20 = 1 (set on RESET and LAVA): name a guess
+0x28	Name		tentative	Pgb_Read: GroundType::name (materials link to it), then the id keyword (id)
+0x29	Effect		tentative	Pgb_Read: GroundType::effect, a MASTER.EDB effect name (FXGRASS, FXSKID, ...)
+0x2a	TurnFactor		tentative	Pgb_Read: GroundType::turnFactor (DrivingMotion::update)
+0x2b	SpeedFactor		tentative	Pgb_Read: GroundType::speedFactor (DrivingMotion::update)
+0x2c	SpeedKeep		tentative	Pgb_Read: GroundType::speedKeep, the share of the speed kept above the top speed
+0x2e	SlideThreshold		tentative	Pgb_Read: GroundType::slideThreshold (DrivingMotion::update)
+0x2f	SlideDamping		tentative	Pgb_Read: GroundType::slideDamping (DrivingMotion::update)
+0x2d	Reset		tentative	Pgb_Read: GroundType::resetsPlayer = 1 (set on RESET and LAVA): name a guess
 0x30	Wood		tentative	Pgb_Read: the id after "WOOD"
 0x31	Oil		tentative	Pgb_Read: the id after "OIL"
 0x32	Ramp		tentative	Pgb_Read: the id after "RAMP"

@@ -5,8 +5,9 @@
 #include "types/path.h"
 #include "types/region.h"
 #include "types/track_obj.h"
-#include "types/unk_800F1B78_props.h"
+#include "types/object_record_props.h"
 #include "src/main/name_utils.h"
+#include "ids/objects.h"
 
 s32 gObjectAxisDepth = 0;
 
@@ -48,18 +49,18 @@ inline ObjectRecord_Props4::ObjectRecord_Props4() {
     unkA0 = -1;
     unk64 = 0;
     unk68 = 0;
-    unkA4 = 0;
-    unkA8 = 0;
-    unkAC = 0;
+    mapScreenEye.x = 0;
+    mapScreenEye.y = 0;
+    mapScreenEye.z = 0;
     mapEye.x = 0;
     mapEye.y = 0;
     mapEye.z = 0;
-    unk88.x = 0;
-    unk88.y = 0;
-    unk88.z = 0;
-    unk94.x = 0;
-    unk94.y = 0;
-    unk94.z = 0;
+    mapAngle = 0;
+    mapOffset.x = 0;
+    mapOffset.y = 0;
+    miniMapOffset.x = 0;
+    miniMapOffset.y = 0;
+    miniMapOffset.z = 0;
 }
 
 inline ObjectRecord_Props2::ObjectRecord_Props2() {
@@ -73,15 +74,15 @@ inline ObjectRecord_Props2::ObjectRecord_Props2() {
 inline ObjectRecord_Props6::ObjectRecord_Props6() {
     lineCount = 0;
     for (u32 i = 0; i < 0x8C; i++) {
-        entries[i].unk0 = 0;
+        lines[i][0] = 0;
     }
 }
 
 inline ObjectRecord_Props7::ObjectRecord_Props7() {
-    color2[0] = 0xFF;
-    color2[1] = 0xFF;
-    color2[2] = 0xFF;
-    color2[3] = 0xFF;
+    clearColor.r = 0xFF;
+    clearColor.g = 0xFF;
+    clearColor.b = 0xFF;
+    clearColor.a = 0xFF;
 }
 
 ObjectRecord::ObjectRecord()
@@ -98,7 +99,7 @@ ObjectRecord::ObjectRecord()
     instanced = 0;
     name[0] = '\0';
     script[0] = '\0';
-    unk40 = 1.0f;
+    scale = 1.0f;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
@@ -113,8 +114,8 @@ ObjectRecord::ObjectRecord()
 ObjectRecord::~ObjectRecord() {
 }
 
-s32 ObjectRecord::func_800F1B40() {
-    return desc->objectClass == 2;
+s32 ObjectRecord::isCommandItem() {
+    return desc->objectClass == OBJCLASS_UI_COMMAND;
 }
 
 s32 ObjectRecord::getValue(s32 i) {

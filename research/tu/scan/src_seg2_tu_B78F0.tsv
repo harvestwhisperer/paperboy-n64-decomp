@@ -4,8 +4,8 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800EFAE0	rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl	352	1	1	align	-	1	0		ro-no
 800EFC40	rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1	140	1	1	ok	-	1	0		open+
 800EFCCC	setWorld__14WorldCollisionP13CollideObject	8	0	0	align	-	0	0		no
-800EFCD4	onFrame__14WorldCollision	8	0	0	align	-	0	0		no
-800EFCDC	onReset__14WorldCollision	8	0	0	align	-	0	0		no
+800EFCD4	shutdown__14WorldCollision	8	0	0	align	-	0	0		no
+800EFCDC	init__14WorldCollision	8	0	0	align	-	0	0		no
 800EFCE4	liftToGround__14WorldCollisionP5Vec3f	332	0	0	align	-	2	0		no
 800EFE30	reset__11GroundProbe	140	1	1	align	-	1	0		ro-no
 800EFEBC	__11GroundProbe	40	0	0	-	-	0	0		no

@@ -13,6 +13,8 @@ enum HdbToken {
     HDB_Hard = 0x34,
     HDB_Boy = 0x35,
     HDB_Girl = 0x36,
+    HDB_FirstCoin = 0x37,
+    HDB_SecondCoin = 0x38,
     HDB_FewSubscribers = 0x39,
     HDB_NotEasy = 0x3A,
     HDB_LevelFlag = 0x3B,

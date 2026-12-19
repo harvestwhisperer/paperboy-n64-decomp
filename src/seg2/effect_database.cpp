@@ -16,7 +16,7 @@
 #include "src/seg2/effect_database.h"
 #include "src/seg2/effect_resources.h"
 #include "src/seg2/track_obj_manager.h"
-#include "types/unk_800CAA20.h"
+#include "types/track_obj.h"
 #include "src/seg2/object_desc_db.h"
 #include "types/object_desc_db.h"
 #include "src/seg2/player.h"
@@ -24,16 +24,16 @@
 
 EffectDatabase* gEffectDatabase = NULL;
 
-static inline void setTextures(EffectRecord* rec, s32 v) {
-    rec->unk10 = v;
+static inline void setTextures(EffectRecord* rec, N64TextureSet* v) {
+    rec->textures = v;
 }
 
-static inline void setMaterials(EffectRecord* rec, s32 v) {
-    rec->unkC = v;
+static inline void setMaterials(EffectRecord* rec, N64MaterialSet* v) {
+    rec->materials = v;
 }
 
-static inline void setHandle(EffectRecord* rec, s32 v) {
-    rec->unk8 = v;
+static inline void setHandle(EffectRecord* rec, TrackObj* v) {
+    rec->handle = v;
 }
 
 static inline TrackObjManager* trackObjs() {
@@ -45,28 +45,23 @@ static inline GameContext* context() {
 }
 
 static inline N64Platform* platform() {
-    return context()->unk48->unk6C;
+    return context()->app->platform;
 }
 
-static inline s32 device() {
-    return context()->unk48->unk78;
+static inline GolRenderDevice* device() {
+    return context()->app->renderDevice;
 }
 
 static inline EffectResources* resources() {
     return gEffectResources;
 }
 
-static inline ParticleSystem* systemOf(Unk_800CAA20* handle) {
-    return (ParticleSystem*)handle->unk3C;
+static inline ParticleSystem* systemOf(TrackObj* handle) {
+    return handle->particles;
 }
 
 static inline s32 contextId() {
-    return context()->unk10;
-}
-
-// The record's 8-character name (EffectRecord 0x14).
-static inline char* recordName(EffectRecord* rec) {
-    return (char*)&rec->unk14;
+    return context()->binaryFiles;
 }
 
 EffectDatabase::EffectDatabase() {
@@ -101,7 +96,7 @@ EffectRecord* EffectDatabase::findByName(const char* name) {
     u32 i;
 
     for (i = 0; i < count; i++) {
-        if (Name8_ICompare(name, (char*)&records[i]->unk14) == 0) {
+        if (Name8_ICompare(name, records[i]->name) == 0) {
             return records[i];
         }
     }
@@ -110,7 +105,7 @@ EffectRecord* EffectDatabase::findByName(const char* name) {
 
 // Names a new record and appends it.
 void EffectDatabase::add(EffectRecord* rec, const char* name) {
-    Name8_ToBaseName(recordName(rec), name);
+    Name8_ToBaseName(rec->name, name);
     if (count == capacity) {
         grow();
     }
@@ -160,7 +155,7 @@ EffectType1Record* EffectDatabase::addType1(const char* name) {
     return rec;
 }
 
-// Deletes the records no effect was made from (unk4 clear), filling each gap from the end.
+// Deletes the records no effect was made from (used clear), filling each gap from the end.
 void EffectDatabase::purgeUnused() {
     u32 i = 0;
 
@@ -168,7 +163,7 @@ void EffectDatabase::purgeUnused() {
         if (i >= count) {
             break;
         }
-        if (records[i]->unk4 != 0) {
+        if (records[i]->used != 0) {
             i++;
         } else {
             count--;
@@ -183,7 +178,7 @@ void EffectDatabase::releaseAll() {
 
     for (i = 0; i < count; i++) {
         EffectRecord* rec = records[i];
-        switch (rec->unk1C) {
+        switch (rec->type) {
             case 0x10000:
                 releaseType1((EffectType1Record*)rec);
                 break;
@@ -224,7 +219,7 @@ void EffectDatabase::loadUsed() {
     purgeUnused();
     for (i = 0; i < count; i++) {
         EffectRecord* rec = records[i];
-        switch (rec->unk1C) {
+        switch (rec->type) {
             case 0x10000:
                 loadType1((EffectType1Record*)rec);
                 break;
@@ -270,36 +265,36 @@ void EffectDatabase::releasePaletteCycle(PaletteCycleRecord* rec) {
 
 void EffectDatabase::loadParticle(ParticleEffectRecord* rec) {
     TrackObjManager* res = trackObjs();
-    Unk_800CAA20* handle;
+    TrackObj* handle;
 
-    setTextures(rec, (s32)res->acquireTextures(rec->unk6C));
-    setMaterials(rec, (s32)trackObjs()->acquireMaterials(rec->unk6C));
-    handle = (Unk_800CAA20*)res->makeTrackObj(NULL, 0, 0, 0x800, contextId());
-    systemOf(handle)->init((Unk_80123340*)platform(), device(), 20, 20);
+    setTextures(rec, res->acquireTextures(rec->resource));
+    setMaterials(rec, trackObjs()->acquireMaterials(rec->resource));
+    handle = res->makeTrackObj(NULL, 0, 0, 0x800, contextId());
+    systemOf(handle)->init(platform(), device(), 20, 20);
     resources()->lists[2].add(handle);
-    setHandle(rec, (s32)handle);
+    setHandle(rec, handle);
 }
 
 void EffectDatabase::releaseParticle(ParticleEffectRecord* rec) {
-    Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
+    TrackObj* handle = rec->handle;
     TrackObjManager* res = gTrackObjManager;
 
-    rec->unk8 = 0;
-    res->releaseTextures(rec->unk6C, (N64TextureSet*)rec->unk10);
-    res->releaseMaterials(rec->unk6C, (N64MaterialSet*)rec->unkC);
-    res->deleteTrackObj((TrackObj*)handle, NULL, 0, 0);
+    rec->handle = 0;
+    res->releaseTextures(rec->resource, rec->textures);
+    res->releaseMaterials(rec->resource, rec->materials);
+    res->deleteTrackObj(handle, NULL, 0, 0);
 }
 
 void EffectDatabase::loadTrail(TrailEffectRecord* rec) {
     TrackObjManager* res = trackObjs();
     u32 i;
 
-    setTextures(rec, (s32)res->acquireTextures(rec->unk20));
-    setMaterials(rec, (s32)trackObjs()->acquireMaterials(rec->unk20));
-    rec->handles = new Unk_800CAA20*[rec->count];
+    setTextures(rec, res->acquireTextures(rec->resource));
+    setMaterials(rec, trackObjs()->acquireMaterials(rec->resource));
+    rec->handles = new TrackObj*[rec->count];
     for (i = 0; i < rec->count; i++) {
-        Unk_800CAA20* handle = (Unk_800CAA20*)res->makeTrackObj(NULL, 0, 0, 0x1000, contextId());
-        ((Trail*)handle->unk3C)->platform = platform();
+        TrackObj* handle = res->makeTrackObj(NULL, 0, 0, 0x1000, contextId());
+        handle->trail->platform = platform();
         resources()->lists[5].add(handle);
         rec->handles[i] = handle;
     }
@@ -309,10 +304,10 @@ void EffectDatabase::releaseTrail(TrailEffectRecord* rec) {
     TrackObjManager* res = gTrackObjManager;
     u32 i;
 
-    res->releaseTextures(rec->unk20, (N64TextureSet*)rec->unk10);
-    res->releaseMaterials(rec->unk20, (N64MaterialSet*)rec->unkC);
+    res->releaseTextures(rec->resource, rec->textures);
+    res->releaseMaterials(rec->resource, rec->materials);
     for (i = 0; i < rec->count; i++) {
-        res->deleteTrackObj((TrackObj*)rec->handles[i], NULL, 0, 0);
+        res->deleteTrackObj(rec->handles[i], NULL, 0, 0);
         rec->handles[i] = NULL;
     }
     if (rec->handles != NULL) {
@@ -329,15 +324,15 @@ void EffectDatabase::releaseType4(EffectType4Record* rec) {
 
 void EffectDatabase::loadModel(ModelEffectRecord* rec) {
     TrackObjManager* res = gTrackObjManager;
-    Unk_800CAA20* handle;
+    TrackObj* handle;
 
-    handle = (Unk_800CAA20*)res->makeTrackObj(gObjectDescDb->find(rec->unk20), 0, 0, 15, contextId());
-    resources()->lists[1].addNamed(recordName(rec), handle);
-    rec->unk8 = (s32)handle;
+    handle = res->makeTrackObj(gObjectDescDb->find(rec->model), 0, 0, 15, contextId());
+    resources()->lists[1].addNamed(rec->name, handle);
+    rec->handle = handle;
 }
 
 void EffectDatabase::releaseModel(ModelEffectRecord* rec) {
-    Unk_800CAA20* handle = (Unk_800CAA20*)rec->unk8;
-    rec->unk8 = 0;
-    gTrackObjManager->deleteTrackObj((TrackObj*)handle, gObjectDescDb->find(rec->unk20), 0, 0);
+    TrackObj* handle = rec->handle;
+    rec->handle = 0;
+    gTrackObjManager->deleteTrackObj(handle, gObjectDescDb->find(rec->model), 0, 0);
 }

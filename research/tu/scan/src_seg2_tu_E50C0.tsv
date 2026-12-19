@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011D234	refillJitter__11TrailEffect	164	0	0	shared _vt.11TrailEffect	-	2	0		no
 8011D2D8	nextJitter__11TrailEffect	136	0	0	shared _vt.11TrailEffect	-	2	0		no
 8011D360	releaseResource__11TrailEffect	28	1	1	shared _vt.11TrailEffect	-	1	0		ro-no
-8011D37C	takeResource__11TrailEffectP12Unk_800CAA20	92	0	0	shared _vt.11TrailEffect	-	4	0		no
+8011D37C	takeResource__11TrailEffectP8TrackObj	92	0	0	shared _vt.11TrailEffect	-	4	0		no
 8011D3D8	deactivate__11TrailEffect	28	0	0	shared _vt.11TrailEffect	-	1	0		no
 8011D3F4	activate__11TrailEffect	28	0	0	shared _vt.11TrailEffect	-	1	0		no
 8011D410	func_8011D410	8	1	1	shared _vt.11TrailEffect	-	0	0		ro-no

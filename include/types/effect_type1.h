@@ -16,7 +16,7 @@ class EffectType1 : public Effect {
     void setup(s32 type, GameObject* owner, EffectRecord* record);
     void activate();
     void deactivate();
-    void takeResource(Unk_800CAA20* handle);
+    void takeResource(TrackObj* handle);
     void releaseResource();
 };
 SIZE_ASSERT(EffectType1, 0x20);

@@ -21,6 +21,7 @@
 #include "src/seg2/collision_manager.h"
 #include "src/seg2/collision_grid.h"
 #include "ids/sounds.h"
+#include "ids/objects.h"
 #include "ids/tokens/obb.h"
 
 s32 sSeparateDepth = 0;
@@ -191,7 +192,7 @@ void CollisionBand::reportContact(GameObject* a, GameObject* b, f32* d, Vec3f* n
 }
 
 // Whether a and b touch (collidesWith); while nested, a pair that ignores each other
-// (unk8C both ways) does not.
+// (DispatchEntity::ignored, both ways) does not.
 s32 CollisionBand::testContact(GameObject* a, GameObject* b, f32* d, Vec3f* normal, Vec3f* point) {
     if (depth >= 2) {
         s32 x = 0;
@@ -525,17 +526,17 @@ void Collision_PushApart(GameObject* a, GameObject* b, f32 depth, Vec3f normal, 
     b->copyPosition(&posB);
     do {
     } while (0);
-    if (a->isOnGround()) {
+    if (a->isMovable()) {
         vec3_scaleTo(&delta, &normal, -t);
         vec3_add(&posA, &delta);
         a->moveTo(&posA, 0);
     }
-    if (b->isOnGround()) {
+    if (b->isMovable()) {
         vec3_scaleTo(&delta, &normal, 1.0f - t);
         vec3_add(&posB, &delta);
         b->moveTo(&posB, 1);
     }
-    if (a->isOnGround()) {
+    if (a->isMovable()) {
         if (push.x * normal.x + push.y * normal.y + push.z * normal.z < relativeSpeed(v, &vb, &normal)) {
             a->moveTo(&posA, 1);
         } else {
@@ -566,21 +567,21 @@ void Collision_Separate(GameObject* a, GameObject* b, f32 depth, Vec3f normal, V
     if (sSeparateDepth > 0) {
         return;
     }
-    if (a->isOnGround()) {
+    if (a->isMovable()) {
         a->copyPosition(&pos);
         if (a->followsGround()) {
             Ground_DropPoint(&pos, &triA);
         } else {
-            gCollisionManager->unk0.liftToGround(&pos);
+            gCollisionManager->ground.liftToGround(&pos);
         }
         a->moveTo(&pos, 0);
     }
-    if (b->isOnGround()) {
+    if (b->isMovable()) {
         b->copyPosition(&pos);
         if (b->followsGround()) {
             Ground_DropPoint(&pos, &triB);
         } else {
-            gCollisionManager->unk0.liftToGround(&pos);
+            gCollisionManager->ground.liftToGround(&pos);
         }
         b->moveTo(&pos, 0);
     }
@@ -605,7 +606,7 @@ void Collision_SeparateSpheres(GameObject* a, GameObject* b, f32 t) {
     }
     s32 ka = a->getDesc()->objectClass;
     s32 kb = b->getDesc()->objectClass;
-    if (kb == 0x18) {
+    if (kb == OBJCLASS_CHASE_CAMERA) {
         s32 k = ka;
         ka = kb;
         kb = k;
@@ -613,8 +614,8 @@ void Collision_SeparateSpheres(GameObject* a, GameObject* b, f32 t) {
         a = b;
         b = o;
     }
-    if (ka == 0x18 && (kb == 6 || kb == 0x14)) {
-        Vec3f target = ((ChaseCamera*)a)->unk270;
+    if (ka == OBJCLASS_CHASE_CAMERA && (kb == OBJCLASS_HOUSE || kb == OBJCLASS_COLLIDE)) {
+        Vec3f target = ((ChaseCamera*)a)->trailPoint;
         Vec3f d;
         Vec3f away;
         a->getObjectCenter(&posA);
@@ -628,7 +629,7 @@ void Collision_SeparateSpheres(GameObject* a, GameObject* b, f32 t) {
         vec3_scale(&away, ra + rb + 1.0f);
         vec3_sum(&d, &away, &posB);
         d.z = target.z;
-        ((ChaseCamera*)a)->unk270 = d;
+        ((ChaseCamera*)a)->trailPoint = d;
     } else {
         Vec3f delta;
         GolTriangle tri;
@@ -648,12 +649,12 @@ void Collision_SeparateSpheres(GameObject* a, GameObject* b, f32 t) {
         vec3_add(&posB, &delta);
         Driving_SnapToGround(&posA, &tri);
         Driving_SnapToGround(&posB, &tri);
-        if (a->isOnGround()) {
-            gCollisionManager->unk0.liftToGround(&posA);
+        if (a->isMovable()) {
+            gCollisionManager->ground.liftToGround(&posA);
             a->moveTo(&posA, 0);
         }
-        if (b->isOnGround()) {
-            gCollisionManager->unk0.liftToGround(&posB);
+        if (b->isMovable()) {
+            gCollisionManager->ground.liftToGround(&posB);
             b->moveTo(&posB, 0);
         }
     }
@@ -668,7 +669,7 @@ f32 Collision_DistanceToSphere(Vec3f* pos, GameObject* obj) {
     return d - obj->getBoundRadius();
 }
 
-CollisionGrid::CollisionGrid() : unk0(0), unk4(0) {
+CollisionGrid::CollisionGrid() : enabled(0), clock(0) {
 }
 
 CollisionGrid::~CollisionGrid() {
@@ -676,8 +677,8 @@ CollisionGrid::~CollisionGrid() {
 
 void CollisionGrid::reset() {
     s32 i;
-    unk0 = 0;
-    unk4 = 0;
+    enabled = 0;
+    clock = 0;
     for (i = 0; i < 32; i++) {
         bands[i].set(i);
     }
@@ -685,16 +686,16 @@ void CollisionGrid::reset() {
 
 void CollisionGrid::tick(s32 dt) {
     s32 i;
-    unk4 += dt;
+    clock += dt;
     for (i = 0; i < 32; i++) {
-        bands[i].func_800EF498();
+        bands[i].tick();
     }
 }
 
-void CollisionGrid::updateBands() {
+void CollisionGrid::shutdown() {
     s32 i;
     for (i = 0; i < 32; i++) {
-        bands[i].func_800EF490();
+        bands[i].shutdown();
     }
 }
 
@@ -733,7 +734,7 @@ void CollisionGrid::remove(GameObject* obj) {
 }
 
 // Handles a contact between a and b: records both as the grid's stand-ins, works out the
-// share of the push from their masses (vfunc29) and pushability, lets a bouncing object
+// share of the push from their masses (getMass) and pushability, lets a bouncing object
 // rebound, sends the hit messages (EV_Bump..EV_Smash) through the dispatcher once per pair every
 // 333 ticks, scores a delivery icon ("GIcoin"), and separates them.
 void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3f* normal, Vec3f* point) {
@@ -742,33 +743,33 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
     f32 ma = a->getMass();
     f32 mb = b->getMass();
 
-    if (b->func_800FA9FC()) {
-        if (a->keepsSoundVolume()) {
-            gPlayer->unk234 = (CollideObject*)b;
+    if (b->isCollideObject()) {
+        if (a->isPlayerObject()) {
+            gPlayer->groundObject = (CollideObject*)b;
             return;
         }
     }
-    if (a->func_800FA9FC()) {
-        if (b->keepsSoundVolume()) {
-            gPlayer->unk234 = (CollideObject*)a;
+    if (a->isCollideObject()) {
+        if (b->isPlayerObject()) {
+            gPlayer->groundObject = (CollideObject*)a;
             return;
         }
     }
     entries[0].obj = a;
     a->copyPosition(&entries[0].pos);
-    a->getOrientation(&entries[0].unk10, &entries[0].unk1C);
-    a->getMotion(&entries[0].unk2C, &entries[0].unk28);
+    a->getOrientation(&entries[0].dir, &entries[0].up);
+    a->getMotion(&entries[0].velocity, &entries[0].speed);
     entries[1].obj = b;
     b->copyPosition(&entries[1].pos);
-    b->getOrientation(&entries[1].unk10, &entries[1].unk1C);
-    b->getMotion(&entries[1].unk2C, &entries[1].unk28);
+    b->getOrientation(&entries[1].dir, &entries[1].up);
+    b->getMotion(&entries[1].velocity, &entries[1].speed);
 
     DispatchMessage msg;
     s32 bounced = FALSE;
     f32 share;
-    if (!a->isOnGround() || mb < 1.0f) {
+    if (!a->isMovable() || mb < 1.0f) {
         share = 0.0f;
-    } else if (!b->isOnGround() || ma < 1.0f) {
+    } else if (!b->isMovable() || ma < 1.0f) {
         share = 1.0f;
     } else {
         share = mb / (ma + mb);
@@ -777,22 +778,22 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
     Vec3f vel;
     memset(&vel, 0, sizeof(vel));
     f32 speed = 0.0f;
-    if (a->keepsSoundVolume()) {
+    if (a->isPlayerObject()) {
         a->getMotion(&vel, &speed);
-    } else if (b->keepsSoundVolume()) {
+    } else if (b->isPlayerObject()) {
         b->getMotion(&vel, &speed);
     }
-    if (a->keepsSoundVolume()) {
+    if (a->isPlayerObject()) {
         if (gPlayer->rightIfFlipped() == 0 && vel.z < -10.0f && entries[0].pos.z > point->z) {
             bounced = TRUE;
-            gPlayer->unk1CC = bounced;
+            gPlayer->bounced = bounced;
             vel.z = -(vel.z * 0.8f);
             a->setMotion(&vel, speed);
         }
-    } else if (b->keepsSoundVolume()) {
+    } else if (b->isPlayerObject()) {
         if (gPlayer->rightIfFlipped() == 0 && vel.z < -10.0f && entries[1].pos.z > point->z) {
             bounced = TRUE;
-            gPlayer->unk1CC = bounced;
+            gPlayer->bounced = bounced;
             vel.z = -(vel.z * 0.8f);
             b->setMotion(&vel, speed);
         }
@@ -805,57 +806,57 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
     GameObject* lastB = linkB->last;
     u32 timeB = linkB->lastTime;
     linkA->last = b;
-    linkA->lastTime = unk4;
+    linkA->lastTime = clock;
     linkB->last = a;
-    linkB->lastTime = unk4;
-    if ((lastA != b || (u32)unk4 >= timeA + 333) && (lastB != a || (u32)unk4 >= timeB + 333)) {
+    linkB->lastTime = clock;
+    if ((lastA != b || (u32)clock >= timeA + 333) && (lastB != a || (u32)clock >= timeB + 333)) {
         if (a->hasCoin()) {
-            if (b->func_800FA9E0()) {
+            if (b->isPaper()) {
                 if (!a->isCoinDropped()) {
-                    s8 id = gLevelTable->findId((s32)a);
-                    if (gGameSubContext->testLevelFlag(id) == 0) {
-                        gGameSubContext->setLevelFlag(id);
+                    s8 id = gLevelTable->findCoinObject(a);
+                    if (gGameSubContext->isCoinFound(id) == 0) {
+                        gGameSubContext->setCoinFound(id);
                         a->flags |= GAMEOBJ_COIN_DROPPED;
                         if (a->isInstanced()) {
                             Vec3f v;
                             memset(&v, 0, sizeof(v));
                             Vec3f offset = { 0.0f, 20.0f, 0.0f };
                             a->shoot(&offset, &v, "GIcoin");
-                            ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit((s32)a, NULL, -1);
-                            ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit((s32)a, NULL, -1);
+                            ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit(a, NULL, -1);
+                            ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit(a, NULL, -1);
                             gPlayer->playSound(S_COIN);
                         }
                     }
                 }
             }
         } else if (b->hasCoin()) {
-            if (a->func_800FA9E0()) {
+            if (a->isPaper()) {
                 if (!b->isCoinDropped()) {
-                    s8 id = gLevelTable->findId((s32)b);
-                    if (gGameSubContext->testLevelFlag(id) == 0) {
-                        gGameSubContext->setLevelFlag(id);
+                    s8 id = gLevelTable->findCoinObject(b);
+                    if (gGameSubContext->isCoinFound(id) == 0) {
+                        gGameSubContext->setCoinFound(id);
                         b->flags |= GAMEOBJ_COIN_DROPPED;
                         if (b->isInstanced()) {
                             Vec3f v;
                             memset(&v, 0, sizeof(v));
                             Vec3f offset = { 0.0f, 20.0f, 0.0f };
                             b->shoot(&offset, &v, "GIcoin");
-                            ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit((s32)b, NULL, -1);
-                            ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit((s32)b, NULL, -1);
+                            ((ParticleEffect*)gPlayer->findScriptEffect(0xE))->emit(b, NULL, -1);
+                            ((ParticleEffect*)gPlayer->findScriptEffect(0xD))->emit(b, NULL, -1);
                             gPlayer->playSound(S_COIN);
                         }
                     }
                 }
             }
         }
-        vec3_sub(&diff, &entries[0].unk2C, &entries[1].unk2C);
+        vec3_sub(&diff, &entries[0].velocity, &entries[1].velocity);
         s32 extra = 0; // added to every limit
         f32 dist = vec3_length(&diff);
-        if (*depth != 0.0f && !a->func_800FA9E0() && !b->func_800FA9E0()) {
+        if (*depth != 0.0f && !a->isPaper() && !b->isPaper()) {
             dist = (dist + absf(vec3_dot(&diff, normal))) * 0.5f;
         }
         msg.set(b, a, OBB_EV_None);
-        if (a->keepsSoundVolume() && b->getDesc()->unk78 * 3 + extra <= dist) {
+        if (a->isPlayerObject() && b->getDesc()->slamSpeed * 3 + extra <= dist) {
             if (bounced) {
                 a->bump(b);
                 msg.set(a, b, OBB_EV_Bump);
@@ -864,8 +865,8 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.set(a, b, OBB_EV_Smash);
             }
             dispatcher()->send(msg, 1);
-        } else if (b->getDesc()->unk78 + extra <= dist) {
-            if (a->keepsSoundVolume() && bounced) {
+        } else if (b->getDesc()->slamSpeed + extra <= dist) {
+            if (a->isPlayerObject() && bounced) {
                 a->bump(b);
                 msg.set(a, b, OBB_EV_Bump);
             } else {
@@ -873,15 +874,15 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.set(a, b, OBB_EV_Slam);
             }
             dispatcher()->send(msg, 1);
-            if (b->func_800FA9E0() || bounced) {
+            if (b->isPaper() || bounced) {
                 a->addScore(msg.c);
             }
-        } else if (a->keepsSoundVolume() && (b->getDesc()->unk78 + b->getDesc()->unk74) / 2 + extra <= dist) {
+        } else if (a->isPlayerObject() && (b->getDesc()->slamSpeed + b->getDesc()->bumpSpeed) / 2 + extra <= dist) {
             a->bump(b);
             msg.set(a, b, OBB_EV_Hit);
             dispatcher()->send(msg, 1);
-        } else if (b->getDesc()->unk74 + extra <= dist) {
-            if (a->keepsSoundVolume()) {
+        } else if (b->getDesc()->bumpSpeed + extra <= dist) {
+            if (a->isPlayerObject()) {
                 a->bump(b);
                 msg.set(a, b, OBB_EV_Bump);
                 dispatcher()->send(msg, 1);
@@ -890,11 +891,11 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.set(a, b, OBB_EV_Bump);
                 dispatcher()->send(msg, 1);
             }
-            if (b->func_800FA9E0() || bounced) {
+            if (b->isPaper() || bounced) {
                 a->addScore(msg.c);
             }
         }
-        if (b->keepsSoundVolume() && a->getDesc()->unk78 * 3 + extra <= dist) {
+        if (b->isPlayerObject() && a->getDesc()->slamSpeed * 3 + extra <= dist) {
             if (bounced) {
                 b->bump(a);
                 msg.set(b, a, OBB_EV_Bump);
@@ -903,8 +904,8 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.set(b, a, OBB_EV_Smash);
             }
             dispatcher()->send(msg, 1);
-        } else if (a->getDesc()->unk78 + extra < dist) {
-            if (b->keepsSoundVolume() && bounced) {
+        } else if (a->getDesc()->slamSpeed + extra < dist) {
+            if (b->isPlayerObject() && bounced) {
                 b->bump(a);
                 msg.set(b, a, OBB_EV_Bump);
             } else {
@@ -912,15 +913,15 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.set(b, a, OBB_EV_Slam);
             }
             dispatcher()->send(msg, 1);
-            if (a->func_800FA9E0() || bounced) {
+            if (a->isPaper() || bounced) {
                 b->addScore(msg.c);
             }
-        } else if (b->keepsSoundVolume() && (b->getDesc()->unk78 + b->getDesc()->unk74) / 2 + extra <= dist) {
+        } else if (b->isPlayerObject() && (b->getDesc()->slamSpeed + b->getDesc()->bumpSpeed) / 2 + extra <= dist) {
             b->bump(a);
             msg.set(b, a, OBB_EV_Hit);
             dispatcher()->send(msg, 1);
-        } else if (a->getDesc()->unk74 + extra < dist) {
-            if (b->keepsSoundVolume()) {
+        } else if (a->getDesc()->bumpSpeed + extra < dist) {
+            if (b->isPlayerObject()) {
                 b->bump(a);
                 msg.set(b, a, OBB_EV_Bump);
                 dispatcher()->send(msg, 1);
@@ -929,7 +930,7 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 msg.set(b, a, OBB_EV_Bump);
                 dispatcher()->send(msg, 1);
             }
-            if (a->func_800FA9E0() || bounced) {
+            if (a->isPaper() || bounced) {
                 b->addScore(msg.c);
             }
         }
@@ -946,9 +947,9 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
 }
 
 // Updates obj's place in the grid after it moved (moved: mark it); objects spanning more than
-// two bands leave the grid, objects outside it are removed (vfunc38). Then collides it with
-// its bands if it moved and the grid is live (unk0).
-void CollisionGrid::updateObject(GameObject* obj, s32 moved) {  // differs: band addresses computed as this + (i * 24 + 8) instead of (i * 24 + this) + 8
+// two bands leave the grid, objects outside it are removed (remove). Then collides it with
+// its bands if it moved and the grid is live (enabled).
+void CollisionGrid::updateObject(GameObject* obj, s32 moved) {
     CollisionGridLink* link;
     s32 oldLo;
     s32 oldHi;
@@ -994,7 +995,7 @@ void CollisionGrid::updateObject(GameObject* obj, s32 moved) {  // differs: band
     if (lo != hi) {
         bands[hi].resort(obj, moved);
     }
-    if (moved && unk0) {
+    if (moved && enabled) {
         bands[lo].collideNeighbors(obj);
         if (lo != hi) {
             bands[hi].collideNeighbors(obj);
@@ -1096,23 +1097,23 @@ void CollisionGrid::getPosition(GameObject* obj, Vec3f* out) {
     *out = obj->pos;
 }
 
-// obj's vfunc30 values, or its stand-in's.
+// obj's getOrientation values, or its stand-in's.
 void CollisionGrid::getOrientation(GameObject* obj, Vec3f* a, Vec3f* b) {
     CollisionGrid_Entry* e = findEntry(obj);
     if (e != NULL) {
-        *a = e->unk10;
-        *b = e->unk1C;
+        *a = e->dir;
+        *b = e->up;
         return;
     }
     obj->getOrientation(a, b);
 }
 
-// obj's vfunc33 values, or its stand-in's while it is in a contact.
-void CollisionGrid::getSphere(GameObject* obj, Vec3f* v, f32* f) {
+// obj's getMotion values, or its stand-in's while it is in a contact.
+void CollisionGrid::getMotion(GameObject* obj, Vec3f* v, f32* f) {
     CollisionGrid_Entry* e = findEntry(obj);
     if (e != NULL) {
-        *v = e->unk2C;
-        *f = e->unk28;
+        *v = e->velocity;
+        *f = e->speed;
         return;
     }
     obj->getMotion(v, f);

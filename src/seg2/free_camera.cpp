@@ -22,67 +22,67 @@ FreeCamera* FreeCamera_GetInstance() {
 }
 
 void FreeCamera::strafePlus() {
-    unk1A4 = unk1BC;
+    strafeGoal = moveSpeed;
 }
 
 void FreeCamera::strafePlusOff() {
-    unk1A4 = 0.0f;
+    strafeGoal = 0.0f;
 }
 
 void FreeCamera::strafeMinus() {
-    unk1A4 = -unk1BC;
+    strafeGoal = -moveSpeed;
 }
 
 void FreeCamera::strafeMinusOff() {
-    unk1A4 = 0.0f;
+    strafeGoal = 0.0f;
 }
 
 void FreeCamera::liftPlus() {
-    unk1A0 = unk1BC;
+    liftGoal = moveSpeed;
 }
 
 void FreeCamera::liftPlusOff() {
-    unk1A0 = 0.0f;
+    liftGoal = 0.0f;
 }
 
 void FreeCamera::liftMinus() {
-    unk1A0 = -unk1BC;
+    liftGoal = -moveSpeed;
 }
 
 void FreeCamera::liftMinusOff() {
-    unk1A0 = 0.0f;
+    liftGoal = 0.0f;
 }
 
 void FreeCamera::advancePlus() {
-    unk19C = unk1BC;
+    advanceGoal = moveSpeed;
 }
 
 void FreeCamera::advancePlusOff() {
-    unk19C = 0.0f;
+    advanceGoal = 0.0f;
 }
 
 void FreeCamera::advanceMinus() {
-    unk19C = -unk1BC;
+    advanceGoal = -moveSpeed;
 }
 
 void FreeCamera::advanceMinusOff() {
-    unk19C = 0.0f;
+    advanceGoal = 0.0f;
 }
 
 void FreeCamera::glidePlus() {
-    unk1A8 = unk1BC;
+    glideGoal = moveSpeed;
 }
 
 void FreeCamera::glidePlusOff() {
-    unk1A8 = 0.0f;
+    glideGoal = 0.0f;
 }
 
 void FreeCamera::glideMinus() {
-    unk1A8 = -unk1BC;
+    glideGoal = -moveSpeed;
 }
 
 void FreeCamera::glideMinusOff() {
-    unk1A8 = 0.0f;
+    glideGoal = 0.0f;
 }
 
 FreeCamera::FreeCamera() {
@@ -94,12 +94,12 @@ FreeCamera::~FreeCamera() {
 }
 
 void FreeCamera::setTurnInput(s32 a, f32 b, f32 c, s32 d) {
-    f32 prevB = unk1C4;
-    f32 prevC = unk1C8;
-    unk1C4 = b;
-    unk1C8 = c;
-    unk1CC = prevB;
-    unk1D0 = prevC;
+    f32 prevB = turnX;
+    f32 prevC = turnY;
+    turnX = b;
+    turnY = c;
+    smoothTurnX = prevB;
+    smoothTurnY = prevC;
 }
 
 // Turns the view by the two smoothed inputs, moves the six rates toward their goals and the position by them;
@@ -116,24 +116,24 @@ void FreeCamera::updateCamera(s32 dt, s32 selected) {
     f32 fdt;
     f32 turn;
 
-    turn = unk1CC;
-    turn += unk1C4;
+    turn = smoothTurnX;
+    turn += turnX;
     turn *= 0.5f;
     fdt = dt;
-    unk1CC = turn;
-    vec3_rotate_axis_angle(&unk15C, &fwd, &up, turn * fdt * 0.00390625f * unk1C0);
+    smoothTurnX = turn;
+    vec3_rotate_axis_angle(&viewForward, &fwd, &up, turn * fdt * 0.00390625f * turnScale);
     side.x = fwd.y * up.z - fwd.z * up.y;
     side.y = fwd.z * up.x - fwd.x * up.z;
     side.z = fwd.x * up.y - fwd.y * up.x;
     vec3_normalize(&side, &side);
-    turn = unk1D0;
-    turn += unk1C8;
+    turn = smoothTurnY;
+    turn += turnY;
     turn *= 0.5f;
-    unk1D0 = turn;
-    vec3_rotate_axis_angle(&fwd, &unk15C, &side, turn * fdt * 0.00390625f * 0.25f);
+    smoothTurnY = turn;
+    vec3_rotate_axis_angle(&fwd, &viewForward, &side, turn * fdt * 0.00390625f * 0.25f);
     up.z = -1.0f;
     if (selected) {
-        Camera_setDir(camera, (f32*)&unk15C, (f32*)&up);
+        Camera_setDir(camera, (f32*)&viewForward, (f32*)&up);
         w.top = -1.7f;
         w.left = -2.2f;
         w.right = 2.2f;
@@ -141,126 +141,126 @@ void FreeCamera::updateCamera(s32 dt, s32 selected) {
         camera->setWindow(&w);
     }
 
-    if (unk19C > unk1BC) {
-        unk19C = unk1BC;
-    } else if (unk19C < -unk1BC) {
-        unk19C = -unk1BC;
+    if (advanceGoal > moveSpeed) {
+        advanceGoal = moveSpeed;
+    } else if (advanceGoal < -moveSpeed) {
+        advanceGoal = -moveSpeed;
     }
-    if (unk1A8 > unk1BC) {
-        unk1A8 = unk1BC;
-    } else if (unk1A8 < -unk1BC) {
-        unk1A8 = -unk1BC;
+    if (glideGoal > moveSpeed) {
+        glideGoal = moveSpeed;
+    } else if (glideGoal < -moveSpeed) {
+        glideGoal = -moveSpeed;
     }
-    if (unk1A0 > unk1BC) {
-        unk1A0 = unk1BC;
-    } else if (unk1A0 < -unk1BC) {
-        unk1A0 = -unk1BC;
+    if (liftGoal > moveSpeed) {
+        liftGoal = moveSpeed;
+    } else if (liftGoal < -moveSpeed) {
+        liftGoal = -moveSpeed;
     }
-    if (unk1A4 > unk1BC) {
-        unk1A4 = unk1BC;
-    } else if (unk1A4 < -unk1BC) {
-        unk1A4 = -unk1BC;
+    if (strafeGoal > moveSpeed) {
+        strafeGoal = moveSpeed;
+    } else if (strafeGoal < -moveSpeed) {
+        strafeGoal = -moveSpeed;
     }
 
     f32 cur;
     f32 target;
-    cur = unk18C;
-    target = unk19C;
+    cur = advanceSpeed;
+    target = advanceGoal;
     if (cur < target) {
-        unk18C = cur + unk1BC * 0.0078125f * fdt;
-        if (unk19C < unk18C) {
-            unk18C = unk19C;
+        advanceSpeed = cur + moveSpeed * 0.0078125f * fdt;
+        if (advanceGoal < advanceSpeed) {
+            advanceSpeed = advanceGoal;
         }
     } else if (target < cur) {
-        unk18C = cur - unk1BC * 0.0078125f * fdt;
-        if (unk18C < unk19C) {
-            unk18C = unk19C;
+        advanceSpeed = cur - moveSpeed * 0.0078125f * fdt;
+        if (advanceSpeed < advanceGoal) {
+            advanceSpeed = advanceGoal;
         }
     }
-    cur = unk198;
-    target = unk1A8;
+    cur = glideSpeed;
+    target = glideGoal;
     if (cur < target) {
-        unk198 = cur + unk1BC * 0.0078125f * fdt;
-        if (unk1A8 < unk198) {
-            unk198 = unk1A8;
+        glideSpeed = cur + moveSpeed * 0.0078125f * fdt;
+        if (glideGoal < glideSpeed) {
+            glideSpeed = glideGoal;
         }
     } else if (target < cur) {
-        unk198 = cur - unk1BC * 0.0078125f * fdt;
-        if (unk198 < unk1A8) {
-            unk198 = unk1A8;
+        glideSpeed = cur - moveSpeed * 0.0078125f * fdt;
+        if (glideSpeed < glideGoal) {
+            glideSpeed = glideGoal;
         }
     }
-    cur = unk190;
-    target = unk1A0;
+    cur = liftSpeed;
+    target = liftGoal;
     if (cur < target) {
-        unk190 = cur + unk1BC * 0.0078125f * fdt;
-        if (unk1A0 < unk190) {
-            unk190 = unk1A0;
+        liftSpeed = cur + moveSpeed * 0.0078125f * fdt;
+        if (liftGoal < liftSpeed) {
+            liftSpeed = liftGoal;
         }
     } else if (target < cur) {
-        unk190 = cur - unk1BC * 0.0078125f * fdt;
-        if (unk190 < unk1A0) {
-            unk190 = unk1A0;
+        liftSpeed = cur - moveSpeed * 0.0078125f * fdt;
+        if (liftSpeed < liftGoal) {
+            liftSpeed = liftGoal;
         }
     }
-    cur = unk194;
-    target = unk1A4;
+    cur = strafeSpeed;
+    target = strafeGoal;
     if (cur < target) {
-        unk194 = cur + unk1BC * 0.0078125f * fdt;
-        if (unk1A4 < unk194) {
-            unk194 = unk1A4;
+        strafeSpeed = cur + moveSpeed * 0.0078125f * fdt;
+        if (strafeGoal < strafeSpeed) {
+            strafeSpeed = strafeGoal;
         }
     } else if (target < cur) {
-        unk194 = cur - unk1BC * 0.0078125f * fdt;
-        if (unk194 < unk1A4) {
-            unk194 = unk1A4;
+        strafeSpeed = cur - moveSpeed * 0.0078125f * fdt;
+        if (strafeSpeed < strafeGoal) {
+            strafeSpeed = strafeGoal;
         }
     }
     f32 rate;
     f32 goal;
-    rate = unk1AC;
-    goal = unk1B0;
+    rate = yawRate;
+    goal = yawGoal;
     if (rate < goal) {
-        unk1AC = rate + fdt * 0.00048828125f;
-        if (unk1B0 < unk1AC) {
-            unk1AC = unk1B0;
+        yawRate = rate + fdt * 0.00048828125f;
+        if (yawGoal < yawRate) {
+            yawRate = yawGoal;
         }
     } else if (goal < rate) {
-        unk1AC = rate - fdt * 0.00048828125f;
-        if (unk1AC < unk1B0) {
-            unk1AC = unk1B0;
+        yawRate = rate - fdt * 0.00048828125f;
+        if (yawRate < yawGoal) {
+            yawRate = yawGoal;
         }
     }
-    rate = unk1B4;
-    goal = unk1B8;
+    rate = pitchRate;
+    goal = pitchGoal;
     if (rate < goal) {
-        unk1B4 = rate + fdt * 0.00048828125f;
-        if (unk1B8 < unk1B4) {
-            unk1B4 = unk1B8;
+        pitchRate = rate + fdt * 0.00048828125f;
+        if (pitchGoal < pitchRate) {
+            pitchRate = pitchGoal;
         }
     } else if (goal < rate) {
-        unk1B4 = rate - fdt * 0.00048828125f;
-        if (unk1B4 < unk1B8) {
-            unk1B4 = unk1B8;
+        pitchRate = rate - fdt * 0.00048828125f;
+        if (pitchRate < pitchGoal) {
+            pitchRate = pitchGoal;
         }
     }
 
-    vx = unk15C.x * unk18C;
-    vy = unk15C.y * unk18C;
-    vz = unk15C.z * unk18C;
-    flat = unk15C;
+    vx = viewForward.x * advanceSpeed;
+    vy = viewForward.y * advanceSpeed;
+    vz = viewForward.z * advanceSpeed;
+    flat = viewForward;
     flat.z = 0.0f;
     vec3_normalize(&flat, &flat);
     f32 fx = flat.x;
-    fx *= unk198;
+    fx *= glideSpeed;
     f32 fy = flat.y;
-    fy *= unk198;
+    fy *= glideSpeed;
     f32 sx = side.x;
-    sx *= unk194;
+    sx *= strafeSpeed;
     f32 sy = side.y;
-    sy *= unk194;
+    sy *= strafeSpeed;
     f32 sz = side.z;
-    sz *= unk194;
+    sz *= strafeSpeed;
     vx += fx;
     vx += sx;
     vx *= fdt;
@@ -268,27 +268,27 @@ void FreeCamera::updateCamera(s32 dt, s32 selected) {
     vy += sy;
     vy *= fdt;
     vz += sz;
-    vz -= unk190;
+    vz -= liftSpeed;
     vz *= fdt;
-    unk150.x += vx;
-    unk150.y += vy;
-    unk150.z += vz;
-    if (unk150.x > 1023.0f) {
-        unk150.x = 1023.0f;
-    } else if (unk150.x < -1023.0f) {
-        unk150.x = -1023.0f;
+    smoothedPos.x += vx;
+    smoothedPos.y += vy;
+    smoothedPos.z += vz;
+    if (smoothedPos.x > 1023.0f) {
+        smoothedPos.x = 1023.0f;
+    } else if (smoothedPos.x < -1023.0f) {
+        smoothedPos.x = -1023.0f;
     }
-    if (unk150.y > 1023.0f) {
-        unk150.y = 1023.0f;
-    } else if (unk150.y < -1023.0f) {
-        unk150.y = -1023.0f;
+    if (smoothedPos.y > 1023.0f) {
+        smoothedPos.y = 1023.0f;
+    } else if (smoothedPos.y < -1023.0f) {
+        smoothedPos.y = -1023.0f;
     }
-    if (unk150.z > 1023.0f) {
-        unk150.z = 1023.0f;
-    } else if (unk150.z < -1023.0f) {
-        unk150.z = -1023.0f;
+    if (smoothedPos.z > 1023.0f) {
+        smoothedPos.z = 1023.0f;
+    } else if (smoothedPos.z < -1023.0f) {
+        smoothedPos.z = -1023.0f;
     }
     if (selected) {
-        Camera_setPos(camera, (f32*)&unk150);
+        Camera_setPos(camera, (f32*)&smoothedPos);
     }
 }

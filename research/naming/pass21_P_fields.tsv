@@ -1,0 +1,191 @@
+# Pass 21, worker P: fields. tools/field_rename.py (Class old new why). Offsets in the old names.
+# Player: the held states have one getter each (isXHeld) and the press/release setters named for the EV_ events they send.
+Player	unk14C	leanForwardHeld	pressLeanForward sets it, releaseLeanForward clears it (EV_LeanForward/NoLeanForward)
+Player	unk150	leanBackHeld	pressLeanBack/releaseLeanBack (EV_LeanBackward/NoLeanBackward)
+Player	unk154	accelerateHeld	isAccelerateHeld returns it; pressAccelerate/releaseAccelerate
+Player	unk158	brakeHeld	isBrakeHeld returns it; pressBrake/releaseBrake
+Player	unk15C	turnLeftHeld	isTurnLeftHeld returns it; pressTurnLeft/releaseTurnLeft
+Player	unk160	turnRightHeld	isTurnRightHeld returns it; pressTurnRight/releaseTurnRight
+Player	unk164	skidLeftHeld	isSkidLeftHeld returns it; pressSkidLeft/releaseSkidLeft (EV_SkidTurnLeft)
+Player	unk168	skidRightHeld	isSkidRightHeld returns it; pressSkidRight/releaseSkidRight (EV_SkidTurnRight)
+Player	unk16C	skidForwardHeld	isSkidForwardHeld returns it; pressSkidForward/releaseSkidForward
+Player	unk170	skidBackHeld	isSkidBackHeld returns it; pressSkidBack/releaseSkidBack
+Player	unk174	wheelieHeld	isWheelieHeld returns it, setWheelieHeld sets it; pressWheelie (EV_Wheelie)
+Player	unk178	bunnyHopHeld	isBunnyHopHeld returns it; windUpBunnyHop sets it, the two hops clear it
+Player	unk17C	throwLeftHeld	isThrowLeftHeld returns it; windUpLeft sets it, the left throws clear it
+Player	unk180	throwRightHeld	isThrowRightHeld returns it; windUpRight sets it, the right throws clear it
+Player	unk184	pose1Held	isPose1Held returns it; pressPose1 (EV_Pose1); render shows "SUPERMAN"
+Player	unk188	pose2Held	isPose2Held returns it; pressPose2 (EV_Pose2); render shows "TABLETOP"
+Player	unk18C	pose3Held	isPose3Held returns it; pressPose3 (EV_Pose3); render shows "HANDSTAND"
+Player	unk190	pose4Held	isPose4Held returns it; pressPose4 (EV_Pose4); render shows "TAILWHIP"
+Player	unk194	usedPowerup	activatePowerup: VAR_POWERUP when the power-up is used (EV_ActivatePowerup); nothing reads it
+Player	unk198	frontContact	DrivingMotion::update: 1 while the front wheel touches the ground this step, else 0
+Player	unk19C	backContact	DrivingMotion::update: the same for the back wheel
+Player	unk1A0	frontGrounded	Player::advance: follows frontContact after a frame's delay (debounced)
+Player	unk1A4	backGrounded	Player::advance: follows backContact after a frame's delay (debounced)
+Player	unk1A8	frontChanging	Player::advance: frontContact differed from frontGrounded in the last frame
+Player	unk1AC	backChanging	Player::advance: backContact differed from backGrounded in the last frame
+Player	unk1B4	poseArmed	set by the hop press (PlayerInput::handleEvent 22), cleared when a wheel lands; hop held + a direction poses only while it is set (Controls_modifier)
+Player	unk1B8	shadowVisible	its only reader: render calls placeShadow(unk1B8), which draws the shadow if set; DrivingMotion sets it, crashes clear it
+Player	unk1BC	turbo	CUSTOM 4/5 (Player::custom), which SCPBOY.OBB runs entering/leaving the states AS_TURBO (38) and AS_TRBOPDL (52)
+Player	unk1C0	looking	set while the action named "Look" (gControlActions id 32) is held: PlayerInput events 32/33; ChaseCamera turns the view by the stick meanwhile
+Player	unk1C4	arrowLeft	isArrowLeft returns it; showArrowLeft sets it
+Player	unk1C8	arrowRight	isArrowRight returns it; showArrowRight sets it
+Player	unk1CC	bounced	CollisionGrid::handleContact sets it (its local `bounced`) when the player lands on an object and rebounds; Driving_scores then awards the trick
+Player	unk1D0	stickX	getStickX returns it; setStick's x
+Player	unk1D4	stickY	getStickY returns it; setStick's y
+Player	unk1D8	stunTime	getStunTime returns it; stun(t) sets it, advance counts it down (ms)
+Player	unk1DC	stunBlink	advance flips it every frame while stunned; nothing else reads it
+Player	unk1E0	paperName	startObject: Name8_Copy(unk1E0, "gopapr"), the description of the paper objects; shoot compares with it
+Player	unk22C	lean	DrivingMotion::update: its `lean` (radians), copied each step
+Player	unk230	pitchRate	DrivingMotion::update: the pitch speed in the air (radians per ms), eased toward the stick; 0 on the ground
+Player	unk234	groundObject	the CollideObject the bike can ride on (GAMEOBJ_100 = made by CollideObject's constructor); Driving_PickGround tests its ground beside the world's
+Player	unk238	poseTime	advance: ms spent in the held pose animations (AS_BCKFLP2, TBLTOP2, HNDSTND2, TAILWHP2); scored when they end
+Player	unk258	aimTime	showMarker's ms; shoot aims and render shows "TAR" while > 0 (the homing power-up)
+Player	unk25C	aimTarget	advance: findAimTarget's object while aimTime runs; shoot makes it the paper's target
+Player	unk260	frontObjectProbe	DrivingMotion::update: probes[0], the front wheel's probe on groundObject
+Player	unk2CC	backObjectProbe	DrivingMotion::update: probes[1], the back wheel's probe on groundObject
+Player	unk3A4	frontProbe	DrivingMotion::update: probes[3], the front wheel's probe on the world
+Player	unk410	backProbe	DrivingMotion::update: probes[4], the back wheel's probe on the world; getGroundSound
+Player	unk47C	headProbe	DrivingMotion::update: probes[5], from the rider's head (3 above along the up vector)
+Player	unk4E8	bumpDamage	OBB_VAR_BUMPDAMAGE (startObject); getBumpDamage
+Player	unk4EC	hitDamage	OBB_VAR_HITDAMAGE; getHitDamage
+Player	unk4F0	slamDamage	OBB_VAR_SLAMDAMAGE; getSlamDamage
+Player	unk4F4	smashDamage	OBB_VAR_SMASHDAMAGE; getSmashDamage
+Player	unk500	pathDir	the `dir` result of Path::project on the player's path (the route line of the easy levels)
+Player	unk50C	nearPathPoint	the `point` result of the same Path::project call (`pathPoint` is a method of ScriptedObject)
+Player	unk518	pathNode	the `hint` of the same Path::project call: the nearest node
+Player	unk51C	ridingSound	updateRiding: the ground sound playing (0xA0: none)
+Trick	sfx	seconds	award: addSecondsWhileRunning(gTricks[i].sfx), and the table's comment says seconds; no sound is played from it
+TrickCounter	unk2C	shownSeconds	showAward's third argument: the seconds gained, shown as "%d"
+# CameraDriver
+CameraDriver	unk150	smoothedPos	setSmoothedPos sets it; followTarget blends it toward goalPos
+CameraDriver	unk15C	viewForward	getForward/setForward; getViewMatrix's third row (`dir` is a base member)
+CameraDriver	unk168	viewUp	getUp; getViewMatrix's second row (`up` is a base member)
+CameraDriver	unk174	goalPos	setGoalPos/getGoalPos
+CameraDriver	unk180	goalDir	setGoalDir/getGoalDir
+CameraDriver	unk18C	advanceSpeed	FreeCamera::updateCamera: eases toward advanceGoal, moves along the view direction
+CameraDriver	unk190	liftSpeed	FreeCamera::updateCamera: eases toward liftGoal, subtracted from z
+CameraDriver	unk194	strafeSpeed	FreeCamera::updateCamera: eases toward strafeGoal, moves sideways
+CameraDriver	unk198	glideSpeed	FreeCamera::updateCamera: eases toward glideGoal, moves along the level heading
+CameraDriver	unk19C	advanceGoal	FreeCamera::advancePlus/advanceMinus/..Off set it
+CameraDriver	unk1A0	liftGoal	FreeCamera::liftPlus/liftMinus/..Off set it
+CameraDriver	unk1A4	strafeGoal	FreeCamera::strafePlus/strafeMinus/..Off set it
+CameraDriver	unk1A8	glideGoal	FreeCamera::glidePlus/glideMinus/..Off set it
+CameraDriver	unk1AC	yawRate	FreeCamera::updateCamera: eases toward yawGoal (not applied to the view)
+CameraDriver	unk1B0	yawGoal	CameraInput: +-0.01 while the codes 10/12 (stick x) are held
+CameraDriver	unk1B4	pitchRate	FreeCamera::updateCamera: eases toward pitchGoal (not applied to the view)
+CameraDriver	unk1B8	pitchGoal	CameraInput: -+0.01 while the codes 14/16 (stick y) are held
+CameraDriver	unk1BC	moveSpeed	increaseSpeed/decreaseSpeed step it; FreeCamera's four rates are set to +-it
+CameraDriver	unk1C0	turnScale	FreeCamera::updateCamera: factor of the stick's yaw (0.25)
+CameraDriver	unk1C4	turnX	setTurnInput's b: axes[0] (CameraInput::updateAnalog)
+CameraDriver	unk1C8	turnY	setTurnInput's c: axes[1]
+CameraDriver	unk1CC	smoothTurnX	setTurnInput: the last turnX; FreeCamera::updateCamera: its mean with turnX, which turns the view
+CameraDriver	unk1D0	smoothTurnY	the same for turnY
+CameraDriver	unk1D4	isSelected	ChaseCamera::updateCamera: its `selected` argument (the rig shows this driver); render skips the object then
+CameraDriver	unk1D8	blendRate	setBlendRate/getBlendRate; followTarget: exp(-seconds * rate)
+CameraDriver	unk1DC	viewAngle	setViewAngle's degrees; getFarPoint halves it
+CameraInput	unk68	driver	the CameraDriver it steers (game_session gives it the chase or the free camera)
+CameraRig	unk8	gameCamera	setup: the camera with the game's view angle and clip distances; the drivers move it
+CameraRig	unkC	uiCamera	the fixed camera UiManager, RouteMap and the title screen draw with
+CameraRig	unk10	drivers	setDriver fills it, update runs them
+CameraRig	unk18	startPos	setup: gameCamera's first position
+CameraRig	unk24	startDir	setup: gameCamera's first direction
+CameraRig	unk30	startUp	setup: gameCamera's first up vector
+CameraRig	unk3C	selectedDriver	selectDriver sets it
+# ChaseCamera_Params: applyZoomPreset copies each to the ChaseCamera field of the same name (degrees to radians)
+ChaseCamera_Params	unk0	trailDistMax	applyZoomPreset -> ChaseCamera 0x264
+ChaseCamera_Params	unk4	trailDistMin	applyZoomPreset -> ChaseCamera 0x260
+ChaseCamera_Params	unk8	distance	applyZoomPreset -> ChaseCamera 0x288
+ChaseCamera_Params	unkC	lookAhead	applyZoomPreset -> ChaseCamera 0x28C
+ChaseCamera_Params	unk10	turnRate	applyZoomPreset -> ChaseCamera 0x268
+ChaseCamera_Params	unk18	elevation	applyZoomPreset -> ChaseCamera 0x294 (degrees)
+ChaseCamera_Params	unk1C	lookPitch	applyZoomPreset -> ChaseCamera 0x298 (degrees)
+ChaseCamera_Params	unk20	orbitAngle	applyZoomPreset -> ChaseCamera 0x2A0 (degrees)
+ChaseCamera	gear	zoomPreset	getZoomPreset returns it, applyZoomPreset sets it; "gear" comes from the time the class was taken for the bike
+ChaseCamera	unk1E0	followed	follow(target) sets it; trackTarget reads its position
+ChaseCamera	unk1E4	followPos	trackTarget: the followed object's position, twice its up vector higher
+ChaseCamera	unk1F0	prevFollowPos	trackTarget: the last frame's followPos
+ChaseCamera	unk1FC	followOffset	calcFollowOffset: the camera's position from followPos
+ChaseCamera	unk208	followStep	trackTarget: followPos - prevFollowPos, level
+ChaseCamera	unk214	groundPoint	trackTarget: the ground under the player's head probe, limited to groundRange of followPos
+ChaseCamera	unk220	behindPoint	updateView: 13 units behind followPos, tested against the obstacle's sphere
+ChaseCamera	unk22C	obstacleCenter	updateView: unk458->getObjectCenter
+ChaseCamera	unk238	obstacleRadius	updateView: unk458->getBoundRadius
+ChaseCamera	unk23C	headingPoint	calcHeading: lookAhead along viewDir from followPos
+ChaseCamera	unk248	heading	calcHeading: the unit vector from followPos to headingPoint
+ChaseCamera	unk254	headingSide	calcHeading: heading x up
+ChaseCamera	unk260	trailDistMin	updateView: trailDist when the target comes toward the view
+ChaseCamera	unk264	trailDistMax	updateView: trailDist when it moves straight ahead
+ChaseCamera	unk268	turnRate	updateView: radians per second the view turns toward the target's facing
+ChaseCamera	unk26C	trailDist	updateView: how far trailPoint trails followPos
+ChaseCamera	unk270	trailPoint	updateView: followPos - viewDir * trailDist; the next viewDir points from it (the camera is towed)
+ChaseCamera	unk27C	viewDir	updateView: the level view direction
+ChaseCamera	unk288	distance	updateTargets: the camera's distance from followPos
+ChaseCamera	unk28C	lookAhead	calcHeading: the distance of headingPoint
+ChaseCamera	unk290	sideOffsetMax	updateSlope, updateTargets: the limit of sideOffset (a tenth of distance)
+ChaseCamera	unk294	elevation	updateTargets: the angle the offset rises above the heading
+ChaseCamera	unk298	lookPitch	updateTargets: turns the look direction about the side axis
+ChaseCamera	unk29C	groundRange	trackTarget: groundPoint's height stays within it of followPos's
+ChaseCamera	unk2A0	orbitAngle	updateTargets: turns the offset about the vertical; the intro sets -pi (UiManager::updateIntro), the round's end sweeps it
+ChaseCamera	unk2B0	sideOffset	updateTargets: moves the goal along the right vector; decays by 0.95
+ChaseCamera	unk2B8	zoomStep	setZoomStep/cycleZoom: the 8-step selector, saved by GameSettings::setCameraZoom
+ChaseCamera	unk2C0	endMove	updateCamera: which of the five camera moves the round's end (RoundClock::unk38) plays
+ChaseCamera	unk2D8	autoTurn	updateView: 0 keeps viewDir instead of aiming it from trailPoint; Player::advance clears it while the player is not driving
+ChaseCamera	unk420	strafeInput	strafePlus/strafeMinus/..Off set it; updateCamera adds it to the preset's distance
+ChaseCamera	unk424	liftInput	liftPlus/liftMinus/..Off set it; not read
+ChaseCamera	unk428	advanceInput	advancePlus/advanceMinus/..Off set it; not read
+ChaseCamera	unk42C	glideInput	glidePlus/glideMinus/..Off set it; updateCamera adds it to the preset's view angle
+ChaseCamera	unk430	yaw	updateTargets: the angle used about the vertical (orbitAngle, or sideOffset / 6); the stick adds to it while looking
+ChaseCamera	unk438	lookZoom	updateTargets: distance factor 0.5..1 moved by the stick while looking
+ChaseCamera	unk43C	interestPoint	updateTargets: a point the camera shifts sideways to show while the player is within 50 units; no caller sets it
+ChaseCamera	unk448	pathDir	Player::advance: Player 0x500, the route line's direction; updateView aims the view along it on the easy town levels
+ChaseCamera	unk454	pathValue	Player::advance: the blended node flag of Path::project; updateView turns pathDir by value * 4 - 20 degrees
+ChaseCamera	unk458	obstacle	attachToPlayer: the player's nearest object of group 3 (houses, cabins, trailers in SCPBOY.OBB); updateView swings around it
+ChaseCamera	unk45C	nearVolcano	updateView: levels 19 and 20 (Mt. Kablooie, Volcano Race) while the target is 70..120 units from the origin
+ChaseCamera	unk460	bossLevel	updateView: levels 11, 18 and 27, the three boss levels: the camera turns to the boss once the goal is met
+# driving
+DrivingMotion	unkC	turnRate	begin: VAR_ROTSPEED / 8; update: yaw per second at full stick
+DrivingMotion	unk10	topSpeed	begin: VAR_SPEED; update: the speed it accelerates to
+DrivingMotion	unk14	accelRate	begin: VAR_ACCEL
+DrivingMotion	unk18	brakeRate	begin: VAR_BRAKE (update has a local `brake`)
+DrivingMotion	unk20	fullTurn	begin: VAR_FULLTURN; not read
+DrivingMotion	unk24	halfTurn	begin: VAR_HALFTURN; not read
+DrivingMotion	unk28	groundTurnFactor	update: the back wheel's GroundType 0x8, multiplies the yaw
+DrivingMotion	unk2C	groundSpeedFactor	update: the back wheel's GroundType 0x4, multiplies topSpeed
+DrivingMotion	unk30	groundSpeedKeep	update: GroundType 0xC: the share of the speed kept per step above the ground's top speed (1: all)
+DrivingMotion	unk34	slideThreshold	update: GroundType 0x24: slower sideways speeds do not slide
+DrivingMotion	unk38	slideDamping	update: GroundType 0x28: how fast the slide dies
+DrivingMotion	unk3C	needsReset	update: set by a ground with `reset`, then reset() is called, which clears it
+DrivingMotion	unk44	stickScale	begin: 0.5 + GameSettings::unk1E / 100; update multiplies both stick axes by it
+DrivingMotion	unk6C	noGroundFrames	update: counts the steps the front wheel finds no ground; reset after 91
+DrivingMotion	unk7C	safePos	getSafePos returns it; reset puts the player there
+DrivingMotion	unk88	pendingSafePos	getPendingSafePos returns it; becomes safePos 10 units further on
+DrivingMotion	unk94	safePosPending	hasPendingSafePos returns it
+DrivingMotion	unkA0	timeSinceStand	update: ms since the player left behaviour state 51 (AS_UPHILPED, entered on EV_Stand); nothing reads it
+AttachedMotion	unkC	target	setParam: ScriptedObject::enterBehavior passes its `target`; unused
+ChaseMotion	unkC	target	the same; unused (update has a local `target`, which does not need the field)
+HomingMotion	unkC	target	the same; unused (update has a local `target`, which does not need the field)
+StrictPathMotion	unk1C	facePath	begin: VAR_FACEPATH, else the description's 0x8C: going back it faces the way it moves
+# ground table: readers in DrivingMotion::update; values in GROUND.PGB (see the notes for the PGB keywords)
+GroundType	unk4	speedFactor	DrivingMotion::update: times the top speed (pavement 1, grass 0.7, water 0.4, ramp 3)
+GroundType	unk8	turnFactor	DrivingMotion::update: times the yaw
+GroundType	unkC	speedKeep	DrivingMotion::update: speed kept per step above the ground's top speed (water 0.85, pavement 1)
+GroundType	unk20	resetsPlayer	PGB_Reset; DrivingMotion::update resets the player on it (RESET and LAVA)
+GroundType	unk24	slideThreshold	DrivingMotion::update: the sideways speed below which nothing slides
+GroundType	unk28	slideDamping	DrivingMotion::update: how fast a slide dies
+# input
+AxisButtonPair	unk0	plus	InputRouter::calcAxes: the button that adds 1 to the axis
+AxisButtonPair	unk4	minus	InputRouter::calcAxes: the button that adds -1
+InputHandler	unk34	auxAxes	setAuxAxisButtons fills it; calcAxes reads it for device slot 2
+InputHandler	unk44	padAxes	setPadAxisButtons fills it; calcAxes reads it for the controllers
+MenuInput	unk68	uiManager	processEvents: gUiManager
+# collision
+CollisionGrid	unk0	enabled	game_session sets it once the objects have started and clears it in destroy; updateObject collides only while set
+CollisionGrid	unk4	clock	tick adds dt; the links' lastTime
+CollisionGrid_Entry	unk10	dir	getOrientation's first result
+CollisionGrid_Entry	unk1C	up	getOrientation's second result
+CollisionGrid_Entry	unk28	speed	getMotion's second result
+CollisionGrid_Entry	unk2C	velocity	getMotion's first result
+CollisionManager	unk0	ground	the WorldCollision (ground queries): followGround, liftToGround, setWorld
+House	unk14	position	Scb_Read: the house's Position vector (SCB_Position); no reader found

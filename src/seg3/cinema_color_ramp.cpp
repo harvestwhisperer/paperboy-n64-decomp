@@ -2,6 +2,7 @@
 #include "types/cinema_color_ramp.h"
 #include "types/gol_file_parser.h"
 #include "types/gol_world_entity.h"
+#include "types/gdb_vertex_array.h"
 #include "ids/tokens/ceb.h"
 
 CinemaColorRamp::CinemaColorRamp() {
@@ -9,11 +10,11 @@ CinemaColorRamp::CinemaColorRamp() {
 }
 
 void CinemaColorRamp::initRamp() {
-    unk4 = NULL;
+    model = NULL;
     running = FALSE;
-    unk18[0] = 0;
-    unk18[1] = 0;
-    unk18[2] = 0;
+    shift[0] = 0;
+    shift[1] = 0;
+    shift[2] = 0;
     start[0] = 0;
     start[1] = 0;
     start[2] = 0;
@@ -25,17 +26,17 @@ void CinemaColorRamp::initRamp() {
     rate.z = 0.0f;
 }
 
-// Parses the element's block: Constants, StartValues, Rate and the common tokens.
+// Parses the element's block: Shift, StartValues, Rate and the common tokens.
 void CinemaColorRamp::parseRamp(GolFileParser* parser, CinemaScene* player) {
     u32 token;
 
     parser->expectToken(TOKEN_OPEN_BRACE);
     while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
-            case CEB_Constants:
-                unk18[0] = parser->readInt();
-                unk18[1] = parser->readInt();
-                unk18[2] = parser->readInt();
+            case CEB_Shift:
+                shift[0] = parser->readInt();
+                shift[1] = parser->readInt();
+                shift[2] = parser->readInt();
                 break;
             case CEB_StartValues:
                 start[0] = parser->readInt();
@@ -55,11 +56,11 @@ void CinemaColorRamp::parseRamp(GolFileParser* parser, CinemaScene* player) {
 }
 
 void CinemaColorRamp::resetRamp() {
-    unk4 = NULL;
+    model = NULL;
     running = FALSE;
-    unk18[0] = 0;
-    unk18[1] = 0;
-    unk18[2] = 0;
+    shift[0] = 0;
+    shift[1] = 0;
+    shift[2] = 0;
     start[0] = 0;
     start[1] = 0;
     start[2] = 0;
@@ -73,7 +74,7 @@ void CinemaColorRamp::resetRamp() {
 }
 
 void CinemaColorRamp::begin() {
-    if (!running && unk4 != NULL) {
+    if (!running && model != NULL) {
         running = TRUE;
         value.x = start[0];
         value.y = start[1];
@@ -84,8 +85,8 @@ void CinemaColorRamp::begin() {
 
 void CinemaColorRamp::attachModel(GolWorldEntity* entity) {
     if (!running) {
-        if (unk4 == NULL) {
-            unk4 = entity;
+        if (model == NULL) {
+            model = entity;
         }
         begin();
     }
@@ -94,15 +95,15 @@ void CinemaColorRamp::attachModel(GolWorldEntity* entity) {
 void CinemaColorRamp::stop() {
     if (running) {
         running = FALSE;
-        if (unk4 != NULL) {
-            unk4->restoreColors();
+        if (model != NULL) {
+            model->restoreColors();
         }
     }
 }
 
 // Steps the values by `rate * dt` when that changes them by a whole unit.
 void CinemaColorRamp::update(f32 dt) {
-    if (running && unk4 != NULL) {
+    if (running && model != NULL) {
         f32 dx = dt * rate.x;
         f32 dy = dt * rate.y;
         f32 dz = dt * rate.z;
@@ -121,17 +122,17 @@ void CinemaColorRamp::update(f32 dt) {
 
 // Hands the constants and the current values (as integers) to the object.
 void CinemaColorRamp::apply() {
-    CinemaColorRamp_Arg arg;
+    VertexColorAdjust arg;
 
-    arg.unk0[0] = unk18[0];
-    arg.unk0[1] = unk18[1];
-    arg.unk0[2] = unk18[2];
-    arg.unkC = 0;
-    arg.unk10[0] = value.x;
-    arg.unk10[1] = value.y;
-    arg.unk10[2] = value.z;
-    arg.unk1C = 0;
-    unk4->adjustColors(&arg);
+    arg.shiftR = shift[0];
+    arg.shiftG = shift[1];
+    arg.shiftB = shift[2];
+    arg.shiftA = 0;
+    arg.addR = value.x;
+    arg.addG = value.y;
+    arg.addB = value.z;
+    arg.addA = 0;
+    model->adjustColors(&arg);
 }
 
 // The implicit destructor (_._15CinemaColorRamp) and the vtable are emitted here.

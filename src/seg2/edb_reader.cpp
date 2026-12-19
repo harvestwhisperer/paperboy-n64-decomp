@@ -45,62 +45,62 @@ void Edb_Read(const char* path) {
                                 rec = db->addParticle(name);
                                 break;
                             case EDB_Width:
-                                rec->unk28 = parser.readFloat();
+                                rec->width = parser.readFloat();
                                 break;
                             case EDB_WidthGrowth:
-                                rec->unk2C = parser.readFloat();
+                                rec->widthGrowth = parser.readFloat();
                                 break;
                             case EDB_Height:
-                                rec->unk30 = parser.readFloat();
+                                rec->height = parser.readFloat();
                                 break;
                             case EDB_HeightGrowth:
-                                rec->unk34 = parser.readFloat();
+                                rec->heightGrowth = parser.readFloat();
                                 break;
                             case EDB_Radius:
-                                rec->unk38 = parser.readFloat();
+                                rec->radius = parser.readFloat();
                                 break;
                             case 0x2F:
                                 rec->unk3C = parser.readInt();
                                 break;
                             case EDB_EmitPeriod:
-                                rec->unk40 = parser.readInt();
+                                rec->emitPeriod = parser.readInt();
                                 break;
                             case EDB_Count:
-                                rec->unk44 = parser.readInt();
+                                rec->count = parser.readInt();
                                 break;
                             case EDB_Acceleration:
-                                rec->unk48.x = parser.readFloat();
-                                rec->unk48.y = parser.readFloat();
-                                rec->unk48.z = parser.readFloat();
+                                rec->accel.x = parser.readFloat();
+                                rec->accel.y = parser.readFloat();
+                                rec->accel.z = parser.readFloat();
                                 break;
                             case EDB_Velocity:
-                                rec->unk54.x = parser.readFloat();
-                                rec->unk54.y = parser.readFloat();
-                                rec->unk54.z = parser.readFloat();
+                                rec->velocity.x = parser.readFloat();
+                                rec->velocity.y = parser.readFloat();
+                                rec->velocity.z = parser.readFloat();
                                 break;
                             case EDB_Spread:
-                                rec->unk60.x = parser.readFloat() * 0.00390625f;
-                                rec->unk60.y = parser.readFloat() * 0.00390625f;
-                                rec->unk60.z = parser.readFloat() * 0.00390625f;
+                                rec->spread.x = parser.readFloat() * 0.00390625f;
+                                rec->spread.y = parser.readFloat() * 0.00390625f;
+                                rec->spread.z = parser.readFloat() * 0.00390625f;
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk6C, (char*)nextString(&parser));
+                                Name8_Copy(rec->resource, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                rec->unk74.x = parser.readFloat();
-                                rec->unk74.y = parser.readFloat();
-                                rec->unk74.z = parser.readFloat();
+                                rec->offset.x = parser.readFloat();
+                                rec->offset.y = parser.readFloat();
+                                rec->offset.z = parser.readFloat();
                                 break;
                             case EDB_Mode:
-                                rec->unk0 = parser.nextToken();
+                                rec->mode = parser.nextToken();
                                 break;
                             case 0x3C:
-                                *(s32*)&rec->unk20[4] = parser.nextToken();
+                                rec->unk24 = parser.nextToken();
                                 break;
                             case EDB_Steer:
-                                rec->unk80 = 1;
-                                rec->unk84 = parser.readFloat();
-                                rec->unk88 = parser.readFloat();
+                                rec->steer = 1;
+                                rec->steerMaxSpeed = parser.readFloat();
+                                rec->steerStrength = parser.readFloat();
                                 break;
                         }
                     }
@@ -122,22 +122,22 @@ void Edb_Read(const char* path) {
                                 Name8_Copy(name, (char*)nextString(&parser));
                                 rec = db->addType1(name);
                                 break;
-                            case 0x38:
-                                rec->unk24 = parser.readFloat();
+                            case EDB_BillboardWidth:
+                                rec->width = parser.readFloat();
                                 break;
                             case EDB_Scale:
-                                rec->unk28 = parser.readFloat();
+                                rec->height = parser.readFloat();
                                 break;
                             case 0x2F:
                                 rec->unk2C = parser.readInt();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk30, (char*)nextString(&parser));
+                                Name8_Copy(rec->resource, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                rec->unk38.x = parser.readFloat();
-                                rec->unk38.y = parser.readFloat();
-                                rec->unk38.z = parser.readFloat();
+                                rec->offset.x = parser.readFloat();
+                                rec->offset.y = parser.readFloat();
+                                rec->offset.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -166,18 +166,18 @@ void Edb_Read(const char* path) {
                                 rec->unk24 = parser.nextToken();
                                 break;
                             case EDB_Mode:
-                                rec->unk0 = parser.nextToken();
+                                rec->mode = parser.nextToken();
                                 break;
                             case 0x3E:
                                 rec->unk34 = parser.readFloat();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk2C, (char*)nextString(&parser));
+                                Name8_Copy(rec->resource, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                rec->unk38.x = parser.readFloat();
-                                rec->unk38.y = parser.readFloat();
-                                rec->unk38.z = parser.readFloat();
+                                rec->offset.x = parser.readFloat();
+                                rec->offset.y = parser.readFloat();
+                                rec->offset.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -210,10 +210,10 @@ void Edb_Read(const char* path) {
                                 rec->unk34.z = parser.readFloat();
                                 break;
                             case EDB_Mode:
-                                rec->unk0 = parser.nextToken();
+                                rec->mode = parser.nextToken();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk20, (char*)nextString(&parser));
+                                Name8_Copy(rec->resource, (char*)nextString(&parser));
                                 break;
                         }
                     }
@@ -236,18 +236,18 @@ void Edb_Read(const char* path) {
                                 rec = db->addModel(name);
                                 break;
                             case EDB_Model:
-                                Name8_Copy(rec->unk20, (char*)nextString(&parser));
+                                Name8_Copy(rec->model, (char*)nextString(&parser));
                                 break;
                             case 0x3E:
                                 rec->unk28 = parser.readFloat();
                                 break;
                             case EDB_Mode:
-                                rec->unk0 = parser.nextToken();
+                                rec->mode = parser.nextToken();
                                 break;
                             case EDB_Offset:
-                                rec->unk30.x = parser.readFloat();
-                                rec->unk30.y = parser.readFloat();
-                                rec->unk30.z = parser.readFloat();
+                                rec->offset.x = parser.readFloat();
+                                rec->offset.y = parser.readFloat();
+                                rec->offset.z = parser.readFloat();
                                 break;
                         }
                     }
@@ -269,16 +269,16 @@ void Edb_Read(const char* path) {
                                 rec = db->addPaletteCycle(name);
                                 break;
                             case EDB_First:
-                                rec->unk20 = parser.readInt();
+                                rec->first = parser.readInt();
                                 break;
                             case EDB_Last:
-                                rec->unk24 = parser.readInt();
+                                rec->last = parser.readInt();
                                 break;
                             case EDB_Rate:
-                                rec->unk28 = parser.readInt();
+                                rec->rate = parser.readInt();
                                 break;
                             case EDB_Texture:
-                                rec->unk2C = parser.readInt();
+                                rec->texture = parser.readInt();
                                 break;
                         }
                     }
@@ -300,34 +300,34 @@ void Edb_Read(const char* path) {
                                 rec = db->addTrail(name);
                                 break;
                             case EDB_Sections:
-                                rec->unk28 = parser.readInt();
+                                rec->sections = parser.readInt();
                                 break;
                             case EDB_TrailWidth:
-                                rec->unk2C = parser.readInt();
+                                rec->width = parser.readInt();
                                 break;
                             case EDB_Steps:
-                                rec->unk30 = parser.readInt();
+                                rec->steps = parser.readInt();
                                 break;
                             case EDB_Scale:
-                                rec->unk34 = parser.readFloat();
+                                rec->scale = parser.readFloat();
                                 break;
                             case EDB_Offsets:
-                                for (u32 j = 0; j < (u32)rec->unk2C; j++) {
-                                    rec->unk38[j].unk0 = parser.readFloat();
-                                    rec->unk38[j].unk4 = parser.readFloat();
+                                for (u32 j = 0; j < (u32)rec->width; j++) {
+                                    rec->offsets[j].y = parser.readFloat();
+                                    rec->offsets[j].z = parser.readFloat();
                                 }
                                 break;
                             case EDB_Curve:
-                                rec->unk68 = parser.readFloat();
-                                rec->unk6C = parser.readFloat();
+                                rec->curveLift = parser.readFloat();
+                                rec->curveBulge = parser.readFloat();
                                 break;
                             case EDB_Resource:
-                                Name8_Copy(rec->unk20, (char*)nextString(&parser));
+                                Name8_Copy(rec->resource, (char*)nextString(&parser));
                                 break;
                             case EDB_Offset:
-                                rec->unk70.x = parser.readFloat();
-                                rec->unk70.y = parser.readFloat();
-                                rec->unk70.z = parser.readFloat();
+                                rec->offset.x = parser.readFloat();
+                                rec->offset.y = parser.readFloat();
+                                rec->offset.z = parser.readFloat();
                                 break;
                         }
                     }

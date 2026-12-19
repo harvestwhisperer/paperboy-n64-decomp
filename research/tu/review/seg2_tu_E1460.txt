@@ -1,12 +1,12 @@
 # src/seg2/effect  us rom E1460-E16D0  vram 80119080-801192F0  19 functions
 # rodata: 1 labels 800BC6D0-800BC740
-# table _vt.6Effect (effect, 12 ptrs): release__6Effect update__6Effectl draw__6Effect _._6Effect setup__6EffectlP10GameObjectP12EffectRecord enable__6Effect disable__6Effect activate__6Effect deactivate__6Effect takeResource__6EffectP12Unk_800CAA20 releaseResource__6Effect  + elsewhere visual:1
+# table _vt.6Effect (effect, 12 ptrs): release__6Effect update__6Effectl draw__6Effect _._6Effect setup__6EffectlP10GameObjectP12EffectRecord enable__6Effect disable__6Effect activate__6Effect deactivate__6Effect takeResource__6EffectP8TrackObj releaseResource__6Effect  + elsewhere visual:1
 # table _vt.11EffectType4 (effect_type4, 13 ptrs): enable__6Effect disable__6Effect  + elsewhere visual:1 effect_type4:9 gol_world_entity:1
 # table _vt.11EffectType2 (effect_type2, 12 ptrs): enable__6Effect disable__6Effect  + elsewhere visual:1 effect_type2:9
 # table _vt.11EffectType1 (effect_type1, 12 ptrs): enable__6Effect disable__6Effect  + elsewhere visual:1 effect_type1:9
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | releaseResource__6Effect | 80119080 | 0x34 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | effect_master | 0 | -; shared 1 | - | -
-no | takeResource__6EffectP12Unk_800CAA20 | 801190B4 | 0x38 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
+no | takeResource__6EffectP8TrackObj | 801190B4 | 0x38 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
 no | deactivate__6Effect | 801190EC | 0x8 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
 no | activate__6Effect | 801190F4 | 0xC | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -
 ro-no ro:shared _vt.6Effect da:- | draw__6Effect | 80119100 | 0x38 | - | - | tbl:_vt.6Effect effect_type4:1 model_effect:1 palette_cycle_effect:1 particle_effect:1 effect_type2:1 effect_type1:1 trail_effect:1 | - | - | 0 | - | - | -

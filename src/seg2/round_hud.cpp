@@ -36,7 +36,7 @@
 #include "types/level_sign.h"
 #include "types/ui_model_item.h"
 #include "types/ui_option_item.h"
-#include "types/unk_800B5968.h"
+#include "types/ui_background_item.h"
 #include "types/controller_pak_menu.h"
 #include "types/ui_caption.h"
 #include "types/ui_command_item.h"
@@ -91,21 +91,21 @@ RoundHud* gRoundHud = NULL;
 
 RoundHud::RoundHud() {
     gRoundHud = this;
-    unk0 = 0;
-    unk4 = 0;
+    countFlash = 0;
+    powerUpTimer = 0;
     powerUp = 0;
-    unkC = 0;
-    unk10 = 0;
-    unk14 = 0;
-    unk18 = 0;
+    healthPulse = 0;
+    bossPulse = 0;
+    lastBossHealth = 0;
+    lastHealth = 0;
     medal = 0;
-    unk20 = 0;
-    unk24 = 0;
-    unk28 = 0;
-    unk2C = 0;
-    unk30 = 0;
-    unk34 = 0;
-    unk38 = 0;
+    startRemaining = 0;
+    timeOffsetX = 0;
+    timeOffsetY = 0;
+    pointsOffsetX = 0;
+    pointsOffsetY = 0;
+    powerUpOffsetX = 0;
+    powerUpOffsetY = 0;
     puIcon = NULL;
     puf = NULL;
     ihlt = NULL;
@@ -121,15 +121,15 @@ RoundHud::~RoundHud() {
 }
 
 void RoundHud::pulseIhlt() {
-    unkC = 1.0f;
+    healthPulse = 1.0f;
 }
 
 void RoundHud::pulseIbos() {
-    unk10 = 1.0f;
+    bossPulse = 1.0f;
 }
 
 void RoundHud::initHouseCount() {
-    unk20 = gLevelTable->calcRemaining();
+    startRemaining = gLevelTable->calcRemaining();
 }
 
 void RoundHud::findElements() {
@@ -149,30 +149,30 @@ static inline TextRenderer* textRenderer() {
 
 // While the pause menu is in camera mode: "CAMERA CONTROL MODE" on the score element.
 void RoundHud::drawCameraMode() {
-    if (gGameSession->unk90 == 1) {
+    if (gGameSession->pauseMenuState == 1) {
         textRenderer()->draw("CAMERA CONTROL MODE", scor, 0.0f, 0.0f, 1.5f);
     }
 }
 
-void RoundHud::offsetScoreText() {
-    unk24 = -1.0f;
-    unk28 = -12.0f;
+void RoundHud::offsetTimeText() {
+    timeOffsetX = -1.0f;
+    timeOffsetY = -12.0f;
 }
 
 // Places the "SUB" text by the level's kind.
-void RoundHud::offsetSubText() {
+void RoundHud::offsetPointsText() {
     if (gLevelTable->levels[gGameSubContext->levelIndex]->kind == 1) {
-        unk2C = 12.0f;
-        unk30 = -12.0f;
+        pointsOffsetX = 12.0f;
+        pointsOffsetY = -12.0f;
     } else {
-        unk2C = -1.0f;
-        unk30 = -12.0f;
+        pointsOffsetX = -1.0f;
+        pointsOffsetY = -12.0f;
     }
 }
 
 void RoundHud::offsetPowerUpIcon() {
-    unk34 = -5.0f;
-    unk38 = -8.0f;
+    powerUpOffsetX = -5.0f;
+    powerUpOffsetY = -8.0f;
 }
 
 // Draws the HUD: the trick texts while the trick timer runs, the time, the crash hint, the
@@ -190,35 +190,35 @@ void RoundHud::draw() {
     f32 offset;
     s32 tricks = ui->timer > 0;
     if (tricks == TRUE) {
-        font->unkC = 0;
+        font->align = 0;
         f32 decay = 0.9f;
         font->scale = decay;
-        font->drawFormatted(ui->unk80, scor, 7.0f, 2.5f, 1.1f, 0);
-        char* points = ui->unkAA;
+        font->drawFormatted(ui->trickName, scor, 7.0f, 2.5f, 1.1f, 0);
+        char* points = ui->trickTime;
         if (strlen(points) != 0) {
             text[0] = '+';
             text[1] = '\0';
             strcat(text, points);
-            font->unkC = tricks;
-            font->unk14 = 5;
+            font->align = tricks;
+            font->color = 5;
             font->scale = 1.5f;
-            font->draw(text, time, unk24 + 4.0f, unk28 + -0.5f, 1.5f);
-            unk24 *= decay;
-            unk28 *= decay;
+            font->draw(text, time, timeOffsetX + 4.0f, timeOffsetY + -0.5f, 1.5f);
+            timeOffsetX *= decay;
+            timeOffsetY *= decay;
         }
-        font->unk14 = 2;
-        font->unkC = 0;
+        font->color = 2;
+        font->align = 0;
         font->scale = 1.0f;
         if (gLevelTable->levels[gGameSubContext->levelIndex]->kind == 1) {
-            offset = unk30;
+            offset = pointsOffsetY;
             offset -= 2.0f;
-            font->draw(ui->unk9E, sub, unk2C, offset, 1.5f);
+            font->draw(ui->trickPoints, sub, pointsOffsetX, offset, 1.5f);
         } else {
-            offset = unk2C + 2.0f;
-            font->draw(ui->unk9E, scor, offset, unk30 + 2.0f, 1.5f);
+            offset = pointsOffsetX + 2.0f;
+            font->draw(ui->trickPoints, scor, offset, pointsOffsetY + 2.0f, 1.5f);
         }
-        unk2C *= decay;
-        unk30 *= decay;
+        pointsOffsetX *= decay;
+        pointsOffsetY *= decay;
     }
     font->scale = 1.0f;
     func_800DC160();
@@ -255,8 +255,8 @@ void RoundHud::updateTimeWarning() {
     s32 left = roundClock()->shown;
     if (sLastClockSecond != left) {
         sLastClockSecond = left;
-        if (roundClock()->unk30 != 0 && left < 11) {
-            MusicPlayer_SetTempoFlag(gMusicPlayer, 2);
+        if (roundClock()->timed != 0 && left < 11) {
+            gMusicPlayer->setTempoFlag(2);
             if (left < 5) {
                 if (left != 0) {
                     time->playSound(0xF2);
@@ -268,7 +268,7 @@ void RoundHud::updateTimeWarning() {
             }
             return;
         }
-        MusicPlayer_ClearTempoFlag(gMusicPlayer, 2);
+        gMusicPlayer->clearTempoFlag(2);
     }
 }
 
@@ -288,7 +288,7 @@ void RoundHud::drawTime(TextRenderer* font, RoundClock* clock, ObjectNameTable* 
         }
     }
     font->scale = 2.5f;
-    if (clock->unk30 != 0 && seconds >= 0) {
+    if (clock->timed != 0 && seconds >= 0) {
         s32 minutes = seconds / 60;
         seconds = seconds % 60;
         if (minutes != 0) {
@@ -302,13 +302,13 @@ void RoundHud::drawTime(TextRenderer* font, RoundClock* clock, ObjectNameTable* 
         }
         font->scale = scale;
         if (left < 5) {
-            font->unk14 = 4;
+            font->color = 4;
         } else if (left < 11) {
-            font->unk14 = 4;
+            font->color = 4;
         } else {
-            font->unk14 = 5;
+            font->color = 5;
         }
-        font->unkC = 1;
+        font->align = 1;
         if (fade != 0) {
             font->scale = scale * (fade * (1.0f / 255.0f));
             font->draw(text, time, 0.0f, 1.0f - scale, 1.5f);
@@ -333,19 +333,19 @@ static inline LevelTable* levelTable() {
     return gLevelTable;
 }
 
-// Draws the round's score on "SCOR" and, with no subscriber left and no grade, a hint of two
+// Draws the round's score on "SCOR" and, with no health left and no grade, a hint of two
 // lines from gCrashQuips (changing every two seconds of the clock).
 void RoundHud::drawCrashQuip(TextRenderer* font, ObjectNameTable* names) {
     char text[0x20];
-    s32 score = levelTable()->unk68;
+    s32 score = levelTable()->score;
     font->scale = 1.7f;
-    s32 subscribers = gGameSubContext->unkFE;
-    font->unkC = 1;
+    s32 subscribers = gGameSubContext->health;
+    font->align = 1;
     sprintf(text, "%d", score);
-    font->unk14 = 2;
+    font->color = 2;
     font->draw(text, scor, 0.0f, 2.3f, 1.5f);
     font->scale = 1.5f;
-    font->unk14 = 5;
+    font->color = 5;
     if (subscribers <= 0 && levelTable()->calcGrade() == 0) {
         hintIndex = (roundClock()->shown & 7) * 2;
         font->draw(gCrashQuips[hintIndex], scor, 0.0f, -4.0f, 1.5f);
@@ -359,9 +359,9 @@ char D_80127B1C[12] = "00000001";
 
 static inline void awardPoints(Player* player, s32 points) {
     LevelTable* levels = gLevelTable;
-    levels->unk68 += points;
+    levels->score += points;
     levels->unk74 += points;
-    player->tricks.func_80107500(NULL, points, 0);
+    player->tricks.showAward(NULL, points, 0);
 }
 
 // Draws the score part of the HUD: a medal reached ("BRONZE!" 1000, "SILVER!" 1500, "GOLD!"
@@ -373,9 +373,9 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
     char count[0x20];
     char goal[0x10];
     u32 level = gGameSubContext->levelIndex;
-    font->unkC = 0;
+    font->align = 0;
     font->scale = 1.5f;
-    font->unk14 = 3;
+    font->color = 3;
     u32 grade = gLevelTable->calcGrade();
     LevelInfo* info = gLevelTable->levels[level];
     s32 kind = info->kind;
@@ -398,25 +398,25 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
         }
     }
     if (level == 11 || level == 18 || level == 27) {
-        unk10 *= 0.96f;
+        bossPulse *= 0.96f;
         f32 scale = ihlt->getScale();
-        ibos->setScale(unk10 * scale + scale);
+        ibos->setScale(bossPulse * scale + scale);
         ibos->appear();
         ibos->render();
         ibos->disappear();
         ibos->setScale(scale);
-        s32 last = unk14;
+        s32 last = lastBossHealth;
         s32 remaining = gLevelTable->calcRemaining();
-        unk14 = remaining;
+        lastBossHealth = remaining;
         if (remaining != last) {
-            unk10 = remaining - last;
-            if (unk10 > 10.0f) {
-                unk10 = 10.0f;
+            bossPulse = remaining - last;
+            if (bossPulse > 10.0f) {
+                bossPulse = 10.0f;
             }
-            if (unk10 < -10.0f) {
-                unk10 = -10.0f;
+            if (bossPulse < -10.0f) {
+                bossPulse = -10.0f;
             }
-            unk10 *= 0.05f;
+            bossPulse *= 0.05f;
             setBar(gLevelTable->calcRemaining(), 100, "IBOS");
         }
     } else {
@@ -424,13 +424,13 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
         s32 colour = 3;
         f32 base = 1.6f;
         f32 scale;
-        if (unk0 >= 0) {
-            scale = unk0 * 0.2f + base;
+        if (countFlash >= 0) {
+            scale = countFlash * 0.2f + base;
         } else {
             scale = base;
         }
         font->scale = scale;
-        s32 target = unk20;
+        s32 target = startRemaining;
         switch ((u32)kind) {
         case 1:
         case 2:
@@ -460,8 +460,8 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
             break;
         }
         s32 shown;
-        if (unk20 != 0) {
-            shown = unk20 - gLevelTable->calcRemaining();
+        if (startRemaining != 0) {
+            shown = startRemaining - gLevelTable->calcRemaining();
             sprintf(count, "%d", shown);
             sprintf(goal, "/%d", target);
         } else {
@@ -473,7 +473,7 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
             font->scale = 1.6f;
             font->draw(count, sub, -1.5f, -0.5f, 1.5f);
         } else {
-            font->unk14 = colour;
+            font->color = colour;
             font->scale = base;
             if (goal[0] != '\0') {
                 font->scale = 1.6f;
@@ -484,50 +484,50 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
                 }
             }
             font->scale = scale;
-            if (unk0 >= -14) {
-                font->unk14 = 2;
+            if (countFlash >= -14) {
+                font->color = 2;
             } else {
-                font->unk14 = next;
+                font->color = next;
             }
             font->draw(count, sub, 0.5f, -0.5f, 1.5f);
         }
     }
-    switch (gLevelTable->unk64) {
+    switch (gLevelTable->grade) {
     case 1:
-        font->unkC = 1;
-        font->unk14 = 6;
+        font->align = 1;
+        font->color = 6;
         font->scale = 3.0f;
         font->draw("BRONZE!", time, 1.0f, -13.0f, 1.5f);
         break;
     case 2:
-        font->unk14 = 1;
-        font->unkC = 1;
+        font->color = 1;
+        font->align = 1;
         font->scale = 3.0f;
         font->draw("SILVER!!", time, 1.0f, -13.0f, 1.5f);
         break;
     case 3:
-        font->unkC = 1;
-        font->unk14 = 5;
+        font->align = 1;
+        font->color = 5;
         font->scale = 3.0f;
         font->draw("GOLD!!!", time, 1.0f, -13.0f, 1.5f);
         break;
     case 0:
         break;
     }
-    font->unk14 = 1;
+    font->color = 1;
     goal[0] = 7;
     goal[1] = '\0';
     font->scale = 1.6f;
     GameSubContext* game = gGameSubContext;
     GameSubContext* last = game;
     f32 low = -2.0f;
-    if (game->testLevelFlagAt(0, (s8)game->levelIndex)) {
+    if (game->isCoinFoundAt(0, (s8)game->levelIndex)) {
         font->draw(goal, sub, low, low, 1.5f);
     }
-    if (game->testLevelFlagAt(1, (s8)game->levelIndex)) {
+    if (game->isCoinFoundAt(1, (s8)game->levelIndex)) {
         font->draw(goal, sub, -0.5f, low, 1.5f);
     }
-    if (last->testLevelFlagAt(2, (s8)last->levelIndex)) {
+    if (last->isCoinFoundAt(2, (s8)last->levelIndex)) {
         f32 size = 1.5f;
         font->draw(goal, sub, -1.25f, -3.5f, size);
     }
@@ -542,7 +542,7 @@ void RoundHud::drawPapers(TextRenderer* font, ObjectNameTable* names) {
     if (papers == 0) {
         return;
     }
-    font->unkC = 0;
+    font->align = 0;
     font->scale = 2.0f;
     text[0] = 8;
     text[1] = '\0';
@@ -551,7 +551,7 @@ void RoundHud::drawPapers(TextRenderer* font, ObjectNameTable* names) {
     if (papers >= 6 || (sLowPaperBlink & 8)) {
         font->draw(text, dumy, 11.0f, -8.0f, 1.5f);
     }
-    font->unkC = 0;
+    font->align = 0;
     Vec3f pos = { 9.5f, -8.5f, 0.0f };
     GameObject* icon = names->find("PAPR");
     icon->appear();
@@ -561,28 +561,28 @@ void RoundHud::drawPapers(TextRenderer* font, ObjectNameTable* names) {
         icon->render();
     }
     icon->disappear();
-    font->unkC = 1;
+    font->align = 1;
 }
 
-// The blink of the "IHLT" icon: the fewer subscribers, the faster.
-static inline s32 blinkOn(s32 subscribers) {
+// The blink of the "IHLT" icon: the less health, the faster.
+static inline s32 blinkOn(s32 health) {
     u32 tick = gRoundClock->clock / 15;
-    u32 period = subscribers + 30;
+    u32 period = health + 30;
     return tick % period <= period >> 1;
 }
 
 // Draws the power-up (the player's variable 0x3A: "PU3".."PU9") with its frame "PUF", sliding
-// in when it changes, and the "IHLT" icon, pulsing when the subscriber count changes (blinking
+// in when it changes, and the "IHLT" icon, pulsing when the health changes (blinking
 // faster as it drops).
 void RoundHud::drawPowerUp(ObjectNameTable* names) {
     Vec3f pos;
     u8 kind = gPlayer->getVar(OBB_VAR_POWERUP);
     if (kind != 0) {
         if (kind != powerUp) {
-            unk4 = 60;
+            powerUpTimer = 60;
             powerUp = kind;
-            unk34 = -5.0f;
-            unk38 = -8.0f;
+            powerUpOffsetX = -5.0f;
+            powerUpOffsetY = -8.0f;
             switch (kind) {
             case 3:
                 puIcon = names->find("PU3");
@@ -606,56 +606,56 @@ void RoundHud::drawPowerUp(ObjectNameTable* names) {
                 puIcon = names->find("PU9");
                 break;
             }
-        } else if (unk4 != 0) {
-            unk4--;
+        } else if (powerUpTimer != 0) {
+            powerUpTimer--;
         }
         pos = puf->pos;
-        pos.x += unk34;
-        pos.y += unk38 - 2.0f;
+        pos.x += powerUpOffsetX;
+        pos.y += powerUpOffsetY - 2.0f;
         puf->moveTo(&pos, 1);
         puf->appear();
         puf->render();
         puf->disappear();
-        pos.x -= unk34;
-        pos.y -= unk38 - 2.0f;
+        pos.x -= powerUpOffsetX;
+        pos.y -= powerUpOffsetY - 2.0f;
         puf->moveTo(&pos, 1);
         pos = puIcon->pos;
-        pos.x += unk34;
-        pos.y += unk38 - 2.0f;
+        pos.x += powerUpOffsetX;
+        pos.y += powerUpOffsetY - 2.0f;
         puIcon->moveTo(&pos, 1);
         puIcon->appear();
         puIcon->render();
         puIcon->disappear();
-        pos.x -= unk34;
-        pos.y -= unk38 - 2.0f;
+        pos.x -= powerUpOffsetX;
+        pos.y -= powerUpOffsetY - 2.0f;
         puIcon->moveTo(&pos, 1);
-        unk34 *= 0.9f;
-        unk38 *= 0.9f;
+        powerUpOffsetX *= 0.9f;
+        powerUpOffsetY *= 0.9f;
     } else {
         powerUp = 0;
     }
-    s32 subscribers = gGameSubContext->unkFE;
+    s32 subscribers = gGameSubContext->health;
     s32 shown = TRUE;
     if ((u32)(subscribers - 1) < 24) {
         shown = blinkOn(subscribers);
     }
     if (shown) {
-        s32 last = unk18;
+        s32 last = lastHealth;
         s8 now = subscribers;
-        unk18 = now;
+        lastHealth = now;
         if (now != last) {
-            unkC = now - last;
-            if (unkC > 10.0f) {
-                unkC = 10.0f;
+            healthPulse = now - last;
+            if (healthPulse > 10.0f) {
+                healthPulse = 10.0f;
             }
-            if (unkC < -10.0f) {
-                unkC = -10.0f;
+            if (healthPulse < -10.0f) {
+                healthPulse = -10.0f;
             }
-            unkC *= 0.05f;
+            healthPulse *= 0.05f;
         }
-        unkC *= 0.96f;
+        healthPulse *= 0.96f;
         f32 scale = ihlt->getScale();
-        ihlt->setScale(unkC * scale + scale);
+        ihlt->setScale(healthPulse * scale + scale);
         ihlt->appear();
         ihlt->render();
         ihlt->disappear();
@@ -699,8 +699,8 @@ void RoundHud::drawBonusIcons(ObjectNameTable* names, UiManager* ui) {
     }
     if (icon != NULL) {
         icon->appear();
-        if (unk0 >= -14) {
-            unk0--;
+        if (countFlash >= -14) {
+            countFlash--;
         }
         icon->render();
         icon->disappear();
@@ -746,20 +746,20 @@ void RoundHud::setBar(u32 value, u32 max, const char* name) {
     tex->unlock();
 }
 
-// While the score note shows (UiManager::unkC8): its two lines on "SCOR".
+// While the score note shows (UiManager::scoreNoteShown): its two lines on "SCOR".
 void RoundHud::drawScoreNote(TextRenderer* font, ObjectNameTable* names, UiManager* ui) {
-    if (gUiManager->unkC8 != 0) {
-        font->unkC = 2;
+    if (gUiManager->scoreNoteShown != 0) {
+        font->align = 2;
         font->scale = 0.8f;
-        font->draw(ui->unkCC, scor, 4.0f, 2.5f, 1.5f);
-        font->unkC = 0;
+        font->draw(ui->scoreNoteTitle, scor, 4.0f, 2.5f, 1.5f);
+        font->align = 0;
         font->scale = 1.0f;
-        font->draw(ui->unkD6, scor, 6.0f, 2.0f, 1.5f);
+        font->draw(ui->scoreNoteText, scor, 6.0f, 2.0f, 1.5f);
     }
 }
 
 void RoundHud::drawMapScreen() {
-    if (gUiManager->unkC4 != 0) {
+    if (gUiManager->mapShown != 0) {
         gRouteMap->drawMap();
     }
 }
@@ -767,8 +767,8 @@ void RoundHud::drawMapScreen() {
 // Draws the route map's mini map while it is shown.
 void RoundHud::drawMiniMap() {
     RouteMap* map = gRouteMap;
-    if (*(s32*)map->pad64 != 0) {
-        ::drawMiniMap(map);
+    if (map->miniMapShown != 0) {
+        map->drawMiniMap();
     }
 }
 
@@ -799,25 +799,25 @@ void RoundHud::func_800DC160() {
 
 // During the round's intro: "READY", "SET", "GO" by the intro's step; the "IHLT" bar full.
 void RoundHud::drawCountdown(TextRenderer* font, ObjectNameTable* names, UiManager* ui) {
-    if (ui->unk74 == 0) {
+    if (ui->introRunning == 0) {
         return;
     }
     setBar(100, 100, "IHLT");
-    font->unkC = 1;
+    font->align = 1;
     font->scale = 3.0f;
-    switch (ui->unk78) {
+    switch (ui->introStep) {
     case 1:
         break;
     case 2:
-        font->unk14 = 5;
+        font->color = 5;
         font->draw("READY", scor, 2.0f, -5.0f, 1.5f);
         break;
     case 3:
-        font->unk14 = 5;
+        font->color = 5;
         font->draw("SET", scor, 2.0f, -5.0f, 1.5f);
         break;
     case 4:
-        font->unk14 = 3;
+        font->color = 3;
         font->draw("GO", scor, 2.0f, -5.0f, 1.5f);
         break;
     }
@@ -828,6 +828,6 @@ void RoundHud::resetBar(const char* name) {
     gObjectNameTable->find(name)->obj->obj->materials->getMaterial(0);
 }
 
-void RoundHud::flashHighlight() {
-    unk0 = 15;
+void RoundHud::flashCount() {
+    countFlash = 15;
 }

@@ -10,7 +10,7 @@
 // ground found by its probe, `height` (key 0x28) above it.
 class ChaseMotion : public MotionState {
   public:
-    /* 0x0C */ void* unkC;
+    /* 0x0C */ ScriptedObject* target;
     /* 0x10 */ GroundProbe probe;
     /* 0x7C */ f32 height;
 

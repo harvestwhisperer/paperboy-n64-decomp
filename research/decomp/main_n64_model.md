@@ -15,7 +15,7 @@
   (`buildDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseff`: `gSPModifyVertex` ST per loaded vertex, offset by the scroll scaled 127 x 32
   and shifted to the texture's size), skinned (`buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase`; `buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase` also loads a
   projection matrix per bone), skinned and scrolled (`buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff`), one BSP node's run
-  (`buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode`, `SortedTreeNode::first/count`). `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` runs the command list on
+  (`buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP12BspTree_Leaf`, `SortedTreeNode::first/count`). `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` runs the command list on
   the render context instead (software path: `transformVertices__16N64RenderContextlUll` etc.).
 - Data owned: `.rodata` the asserts' `""`, the literals 127/32 of the two scrolled builders, `_vt.8N64Model` (17 slots;
   the 18th-looking word in us is junk, pal has the same layout: `pad/main_80002CE8`).
@@ -36,9 +36,9 @@
 | `buildSkinnedDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBase` | skinned: bone commands load bone matrices | matching |
 | `buildSkinnedDisplayListProj__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxN23UlP12GolModelBase` | skinned, a second (projection) matrix per bone | matching |
 | `buildSkinnedDisplayListScrolled__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxT3UlP12GolModelBaseff` | skinned and scrolled | matching |
-| `buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP14SortedTreeNode` | one BSP node's run of the command list | matching |
+| `buildNodeDisplayList__8N64ModelP16N64RenderContextP14N64DisplayListP3MtxP12GolModelBaseP12BspTree_Leaf` | one BSP node's run of the command list | matching |
 | `drawTransformed__8N64ModelP16N64RenderContextP12GolModelBase` | runs the command list on the render context | matching |
-| `computeMaxDlSize__8N64ModelP17N64Model_NodeList` | largest display-list size over a set's used entries | matching |
+| `computeMaxDlSize__8N64ModelP7BspTree` | largest display-list size over a set's used entries | matching |
 | `computeDlSize__8N64ModellUl` | display-list size of the command list | matching |
 | `readLitVertices__8N64ModelP13GolFileParser`/`readColorVertices__8N64ModelP13GolFileParser`/`readTexVertices__8N64ModelP13GolFileParser` | slots 6/5/4: read a vertex array | matching |
 | `free__8N64Model` | slot 10: free the vertex array, then the base's | matching |

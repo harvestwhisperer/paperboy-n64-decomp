@@ -9,10 +9,10 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800E9D00	advance__9UiCaptionl	128	1	1	shared _vt.9UiCaption	-	1	0		ro-no
 800E9D80	reset__9UiCaption	60	1	1	shared _vt.9UiCaption	-	1	0		ro-no
 800E9DBC	setElapsed__9UiCaptionl	8	0	0	shared _vt.9UiCaption	-	0	0		no
-800E9DC4	func_800E9DC4	8	0	0	shared _vt.9UiCaption	-	1	0		no
-800E9DCC	func_800E9DCC	8	0	0	shared _vt.9UiCaption	-	1	0		no
-800E9DD4	func_800E9DD4	8	0	0	shared _vt.9UiCaption	-	1	0		no
-800E9DDC	func_800E9DDC	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DC4	pressCRight__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DCC	pressCDown__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DD4	pressCUp__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
+800E9DDC	pressCLeft__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
 800E9DE4	releaseUp__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
 800E9DEC	pressUp__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no
 800E9DF4	releaseDown__9UiCaption	8	0	0	shared _vt.9UiCaption	-	1	0		no

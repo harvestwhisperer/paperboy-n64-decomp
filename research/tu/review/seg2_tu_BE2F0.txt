@@ -23,7 +23,7 @@ no | addKey__5HousePCcl | 800F6698 | 0xE4 | - | - | pgb_scb_reader:1 | - | _op_v
 no | removeObject__5HouseP14ScriptedObject | 800F677C | 0x90 | - | leaveHouse__5RouteP14ScriptedObject attachObject__5RouteP5HouseP14ScriptedObject | - | - | string | 0 | -; shared 1 | - | -
 no | freeLists__5House | 800F680C | 0x8C | - | clear__5Route | - | - | _op_vdel | 0 | - | - | -
 no | joinObjects__5House | 800F6898 | 0xDC | - | joinAll__5Route | - | setSubscriber__5HouseUl setObjectsVar__5HouselSc attachObject__5RouteP5HouseP14ScriptedObject | object_desc_db | 0 | -; shared 2 | - | -
-no | func_800F6974 | 800F6974 | 0x8 | - | load__5RoutePCc | - | - | - | 0 | - | - | -
+no | init__5House | 800F6974 | 0x8 | - | load__5RoutePCc | - | - | - | 0 | - | - | -
 no | _._5House | 800F697C | 0x50 | - | _._5Route | - | - | _op_vdel heap_pool_global | 0 | - | - | -
 no | __5House | 800F69CC | 0x64 | - | __5Route | - | - | - | 0 | - | - | -
 open ro:- da:- | updateStats__5Route | 800F6A30 | 0x170 | - | finish__5Routel subscribeFirst__5RouteUc saveSubscriptions__5RouteP14LevelSlotFlags loadSubscriptions__5RouteP14LevelSlotFlags | level_table:5 round_clock:2 headline_list:1 route_map:1 game_object_manager:2 scripted_object:1 | - | - | 0 | - | - | -
@@ -50,7 +50,7 @@ no | removeHouse__5RouteP5House | 800F7708 | 0x98 | - | - | - | clear__5House | 
 open ro:- da:- | getCount__5Route | 800F77A0 | 0xC | - | - | round_clock:1 ui_manager:1 | - | - | 0 | - | - | 1: gol_string_table
 no | clear__5Route | 800F77AC | 0x54 | - | - | level_table:1 | freeLists__5House | - | 0 | - | - | -
 open ro:- da:- | joinAll__5Route | 800F7800 | 0x5C | - | - | level_table:1 | joinObjects__5House hideNotToday__5Route getHouse__5RouteUc | - | 0 | - | - | -
-no | load__5RoutePCc | 800F785C | 0xC8 | - | - | level_table:1 | func_800F6974 | libc pgb_scb_reader name_utils | 2: levels\\ | - | - | -
+no | load__5RoutePCc | 800F785C | 0xC8 | - | - | level_table:1 | init__5House | libc pgb_scb_reader name_utils | 2: levels\\ | - | - | -
 no | _._5Route | 800F7924 | 0x84 | - | - | level_table:1 | _._5House | heap_pool_global | 0 | -; shared 1 | - | -
 no | __5Route | 800F79A8 | 0x98 | - | - | level_table:1 | __5House | - | 0 | -; shared 1 | - | -
 open ro:- da:- | _._7ByteSet | 800F7A40 | 0x24 | - | - | object_table:1 | - | heap_pool_global | 0 | - | - | 29: sfx_voice sfx_set sfx_handle track_obj level_record demo_recording

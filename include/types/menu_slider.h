@@ -4,8 +4,7 @@
 #include "common.h"
 #include "types/ui_element.h"
 
-// menu_slider's menu item (vtable D_80129F60, constructor func_80135F44, destructor func_80135F20;
-// 0x190 bytes): a slider. `value` (0..100, 50 at first) moves by `step` every update and picks
+// menu_slider's menu item (0x190 bytes): a slider. `value` (0..100, 50 at first) moves by `step` every update and picks
 // the frame of the model's animation 0x4D (value / 100 of its length); the caption is drawn
 // larger while the item has the focus. sound_menu_slider and ui_vertical_slider derive from it.
 class MenuSlider : public UiElement {
@@ -32,10 +31,10 @@ class MenuSlider : public UiElement {
     void releaseDown();
     s32 pressUp();
     void releaseUp();
-    void vfunc71() asm("func_801360E8");
-    void vfunc72() asm("func_801360E0");
-    void vfunc73() asm("func_801360D8");
-    void vfunc74() asm("func_801360D0");
+    void pressCLeft();
+    void pressCUp();
+    void pressCDown();
+    void pressCRight();
 
     void stepAndPose();          // steps the value, poses the model
     u8 getSliderValue();            // the value

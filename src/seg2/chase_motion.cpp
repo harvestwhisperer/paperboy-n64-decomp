@@ -166,7 +166,7 @@ void ChaseMotion::update(s32 dt) {
         vec3_normalize(&side, &side);
     }
     probe.pos = pos;
-    gCollisionManager->unk0.followGround(&probe);
+    gCollisionManager->ground.followGround(&probe);
     if (probe.ground.z > pos.z || obj->followsGround()) {
         f32 targetSpeed;
         f32 rate = 5.0f;
@@ -219,7 +219,7 @@ void ChaseMotion::update(s32 dt) {
 }
 
 void ChaseMotion::setParam(MotionState_Arg arg) {
-    unkC = arg.p;
+    this->target = (ScriptedObject*)arg.p;
 }
 
 // Clears the probe; the height above the ground is key 0x28, if the object has it.

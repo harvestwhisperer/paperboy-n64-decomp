@@ -34,7 +34,7 @@ struct ControllerButton {
 };
 SIZE_ASSERT(ControllerButton, 0x8);
 
-// The player's controls (player_input; vtable _vt.11PlayerInput, built by game_session's func_800BE9EC): turns
+// The player's controls (player_input, built by game_session's GameSession::create): turns
 // the queued controller events into calls on the player (`player`, gPlayer), through the
 // button layout the game context selects (gButtonLayout), or replays a recording (gDemoRecording).
 class PlayerInput : public InputHandler {
@@ -43,8 +43,8 @@ class PlayerInput : public InputHandler {
     /* 0x0FC */ ButtonState prev;
     /* 0x190 */ Player* player;
 
-    // vfunc5 is declared first: the vtable is emitted with it (any compiled virtual would do).
-    virtual void vfunc5() asm("func_800D6F44");
+    // release is declared first: the vtable is emitted with it (any compiled virtual would do).
+    virtual void release();
     s32 handleEvent(s32 event, u32 time);
     virtual s32 processEvents();
     u32 findLayoutSlot(u16 code);

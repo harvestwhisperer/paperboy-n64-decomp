@@ -89,6 +89,8 @@ struct GolBoundingVolume {
     void setMaterials(GolModelMaterialTable* s);
     GolModelMaterialTable* getOwnMaterials();
     GdbVertexArray* getVertices();
+
+    void mirrorY();
 };
 
 inline s32 GolBoundingVolume::isLoaded() {

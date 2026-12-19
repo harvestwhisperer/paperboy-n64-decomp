@@ -5,11 +5,11 @@ Song::~Song() {
 }
 
 AudioDriver::AudioDriver() {
-    this->unk0 = 0;
-    this->unk8 = NULL;
-    this->unk4 = NULL;
-    this->unkC = 1.0f;
-    this->unk10 = 1.0f;
+    this->flags = 0;
+    this->activeListeners = NULL;
+    this->listeners = NULL;
+    this->soundVolume = 1.0f;
+    this->musicVolume = 1.0f;
 }
 
 AudioDriver::~AudioDriver() {
@@ -17,35 +17,35 @@ AudioDriver::~AudioDriver() {
 }
 
 void AudioDriver::shutdown() {
-    this->unk0 = 0;
-    this->unk8 = NULL;
-    this->unkC = 1.0f;
-    this->unk10 = 1.0f;
+    this->flags = 0;
+    this->activeListeners = NULL;
+    this->soundVolume = 1.0f;
+    this->musicVolume = 1.0f;
 }
 
 void AudioDriver::addListener(SoundListener* l) {
     SoundListener* cur;
-    for (cur = this->unk4; cur != NULL; cur = cur->next) {
+    for (cur = this->listeners; cur != NULL; cur = cur->next) {
         if (cur == l) {
             return;
         }
     }
-    l->next = this->unk4;
-    this->unk4 = l;
+    l->next = this->listeners;
+    this->listeners = l;
 }
 
 SoundListener* AudioDriver::removeListener(SoundListener* l) {
     SoundListener* prev;
     SoundListener* cur;
-    if (this->unk4 == NULL) {
+    if (this->listeners == NULL) {
         return NULL;
     }
-    if (this->unk4 == l) {
-        this->unk4 = l->next;
+    if (this->listeners == l) {
+        this->listeners = l->next;
         l->next = NULL;
         return l;
     }
-    prev = this->unk4;
+    prev = this->listeners;
     cur = prev->next;
     while (1) {
         if (cur == NULL) {
@@ -64,27 +64,27 @@ SoundListener* AudioDriver::removeListener(SoundListener* l) {
 
 void AudioDriver::activateListener(SoundListener* l) {
     SoundListener* cur;
-    for (cur = this->unk8; cur != NULL; cur = cur->activeNext) {
+    for (cur = this->activeListeners; cur != NULL; cur = cur->activeNext) {
         if (cur == l) {
             return;
         }
     }
-    l->activeNext = this->unk8;
-    this->unk8 = l;
+    l->activeNext = this->activeListeners;
+    this->activeListeners = l;
 }
 
 void AudioDriver::deactivateListener(SoundListener* l) {
     SoundListener* prev;
     SoundListener* cur;
-    if (this->unk8 == NULL) {
+    if (this->activeListeners == NULL) {
         return;
     }
-    if (this->unk8 == l) {
-        this->unk8 = l->activeNext;
+    if (this->activeListeners == l) {
+        this->activeListeners = l->activeNext;
         l->activeNext = NULL;
         return;
     }
-    prev = this->unk8;
+    prev = this->activeListeners;
     cur = prev->activeNext;
     while (1) {
         if (cur == NULL) {

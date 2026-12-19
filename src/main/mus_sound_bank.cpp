@@ -102,7 +102,7 @@ void MusSoundBank::load(const char* name) {
     if (file.open(path, 2, 0)) {
         __assert("", 0, 0, 0);
     }
-    this->waveBank = (u8*)RomFile_GetRomAddress(&file);
+    this->waveBank = (u8*)file.getRomAddress();
     file.close();
     if (path != NULL) {
         delete[] path;

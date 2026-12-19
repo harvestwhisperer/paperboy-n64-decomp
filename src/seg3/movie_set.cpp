@@ -259,7 +259,7 @@ void* GolMovieSet::findBspModel(const char* name) {
     u32 i;
 
     for (i = 0; i < worldCount; i++) {
-        void* r = findIn(&worlds[i]->unkA0Names, name);
+        void* r = findIn(&worlds[i]->bspModelNames, name);
         if (r != NULL) {
             return r;
         }

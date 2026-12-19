@@ -26,7 +26,7 @@
 | `Movie_SetHeapId` | heap id setter | matching | |
 | `getTopCamera__5Movie` | the top camera | matching | |
 | `findModels__5Movie` | find the model events' models | matching | |
-| `removeLight__5MovieP12Unk_801476D4`, `addLight__5MovieP12Unk_801476D4` | remove / add a light | matching | |
+| `removeLight__5MovieP16DirectionalLight`, `addLight__5MovieP16DirectionalLight` | remove / add a light | matching | |
 | `removeAmbient__5MovieP11PackedColor`, `setAmbient__5MovieP11PackedColor` | clear / set the ambient colour | matching | |
 | `removeCamera__5MovieP13GolCameraBase`, `pushCamera__5MovieP13GolCameraBase` | remove / push a camera | matching | |
 | `unlinkEvent__5MovieP10MovieEvent`, `linkEvent__5MovieP10MovieEvent` | unlink / link a running event | matching | |

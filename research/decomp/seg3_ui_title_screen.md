@@ -40,7 +40,7 @@
 | `drawElements__13UiTitleScreen` | draws the elements with the menu camera (inlined in slot 27) | none | matching | |
 | `reset__13UiTitleScreen` | slot 57: resets the state | vtable | matching | |
 | `isDone__13UiTitleScreen` | `done` | none | matching | |
-| `func_8013C620`..`select__13UiTitleScreen` | slots 74..62: nothing / return 1 | vtable | matching | |
+| `pressCRight__13UiTitleScreen`..`select__13UiTitleScreen` | slots 74..62: nothing / return 1 | vtable | matching | |
 
 ## Open questions
 - The globals gGameContextPtr's render device, gWorldLevelDb and gInputRouter are read through

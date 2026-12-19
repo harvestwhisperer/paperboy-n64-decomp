@@ -79,14 +79,14 @@ no | getDrawState__16N64RenderContext | 8003758C | 0xC | - | - | tbl:_vt.16N64Re
 no | N64RenderContext_SetDisplayListSize | 80037598 | 0xC | - | - | - | - | - | 0 | gDisplayListSize | - | -
 no | _._16N64RenderContext | 800375A4 | 0x9C | - | - | tbl:_vt.16N64RenderContext n64_draw_state:1 | close__16N64RenderContext | gol_material gol_render_device n64_display_list n64_zbuffer | 1 | - | - | -
 no | __16N64RenderContext | 80037640 | 0x94 | - | - | n64_draw_state:1 | reset__16N64RenderContext | gol_material gol_render_device n64_display_list n64_zbuffer | 2 | - | - | -
-no | func_800376D4 | 800376D4 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setAlphaFunc__16N64RenderContextl | 800376D4 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | setAlphaRef__16N64RenderContextl | 800376DC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | setBlendParam__16N64RenderContextl | 800376E4 | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | setBlendMode__16N64RenderContextl | 800376EC | 0x8 | - | - | - | - | - | 0 | - | - | -
-no | func_800376F4 | 800376F4 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | setDstBlend__16N64RenderContextl | 800376E4 | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | setSrcBlend__16N64RenderContextl | 800376EC | 0x8 | - | - | - | - | - | 0 | - | - | -
+no | getAlphaFunc__16N64RenderContext | 800376F4 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | getAlphaRef__16N64RenderContext | 80037700 | 0xC | - | - | - | - | - | 0 | - | - | -
-no | getBlendParam__16N64RenderContext | 8003770C | 0xC | - | - | - | - | - | 0 | - | - | -
-no | getBlendMode__16N64RenderContext | 80037718 | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getDstBlend__16N64RenderContext | 8003770C | 0xC | - | - | - | - | - | 0 | - | - | -
+no | getSrcBlend__16N64RenderContext | 80037718 | 0xC | - | - | - | - | - | 0 | - | - | -
 no | setStateFlags__16N64RenderContextUl | 80037724 | 0x8 | - | - | - | - | - | 0 | - | - | -
 no | getStateFlags__16N64RenderContext | 8003772C | 0xC | - | - | - | - | - | 0 | - | - | -
 no | setCurrentTexture__16N64RenderContextP10GolSurface | 80037738 | 0x8 | - | - | - | - | - | 0 | - | - | -

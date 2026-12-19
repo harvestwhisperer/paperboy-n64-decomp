@@ -49,7 +49,7 @@
 | `setup__17GameObjectManager` | init: factory, 200-name table | game_session | matching | |
 | `_._17GameObjectManager` | destructor | vtable | matching (pass 13) | `_._17GameObjectManager` |
 | `__17GameObjectManager` | constructor | game_session | matching (pass 13) | `__17GameObjectManager` |
-| `func_800F469C` | `unk4DC` | none | matching | |
+| `getBoss__17GameObjectManager` | `unk4DC` | none | matching | |
 | `GameObjectManager_Get` | `gGameObjectManager` | none | matching | |
 
 ## Reported to the coordinator

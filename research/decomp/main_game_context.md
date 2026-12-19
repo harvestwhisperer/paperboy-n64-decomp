@@ -33,7 +33,7 @@
 | `destroyApp__11GameContext` | delete the app | matching |
 | `createApp__11GameContextlPPUc` | create the app | matching |
 | `_._11GameContext`, `__11GameContext` | destructor, constructor | matching |
-| `getSubContext__11GameContext`…`func_80008194` | accessors | matching |
+| `getSubContext__11GameContext`…`usesBinaryFiles__11GameContext` | accessors | matching |
 
 ## Open questions
 - `"game.jam"` was thought unreferenced: `gArchiveName` (`.data`) points to it, and

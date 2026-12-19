@@ -22,7 +22,7 @@ seg2 +0x100 … +0x204 (vram after main's `.bss` moves +0xB0); seg3 +0x210 throu
 | Functions (`us` placeholders) | Change |
 |---|---|
 | `enter__11CinemaState`, `enter__10LevelState`, `enter__12PreGameState`, `enter__13FrontEndState`, `enter__10PaperState` | `operator new(0x130)` → `0x134`: a class grows by 4 bytes |
-| `draw__8RoundHud`, `update__9UiManagerl`, `setTrickScore__9UiManagerPCc`, `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isTrickShown__9UiManager`, `clearTrick__9UiManager`, `custom__6PlayerUc` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `__9UiManager` below) |
+| `draw__8RoundHud`, `update__9UiManagerl`, `setTrickTime__9UiManagerPCc`, `setTrickPoints__9UiManagerPCc`, `setTrickName__9UiManagerPCc`, `isTrickShown__9UiManager`, `clearTrick__9UiManager`, `custom__6PlayerUc` | field 0x12C → 0x130 (the same class: `pal` adds a member at 0x12C, see `__9UiManager` below) |
 | `enter__13FrontEndState` | switch bound `sltiu 7` → `8`: one more case (`case 8`, with the default: `front_end_state`) |
 | `enter__12MemCardState` | `beqz` → `bnez`: `pal` shows the licence screen ("LIC0") when `gPakSaveMenu->isPal__11PakSaveMenu()` is 0, `us` when it is not (`memcard_state`) |
 | `usePaperActions__9UiManager`, `usePreGameActions__9UiManager`, `usePakCheckActions__9UiManager`, `useCinemaActions__9UiManager`, `useLevelActions__9UiManager`, `useFrontEndActions__9UiManager` | constant 110 → 112: the result code that ends the UI's action tables (`UI_ACTIONS_END`, `ui_manager.h`); `pal` has two more codes |
@@ -59,7 +59,7 @@ What they do:
 |---|---|---|---|
 | `pal` | `osViSetYScale` | 17 | libultra (`lib/libultra/src/io/visetyscale`) |
 | `pal` | `osAfterPreNMI` | 7 | libultra (`lib/libultra/src/os/afterprenmi`) |
-| `pal` | `func_pal_800DFCAC`, `func_pal_800DFCB8` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `__9UiManager` zeroes it: its one extra instruction) |
+| `pal` | `isInsertPakShown__9UiManager`, `setInsertPakShown__9UiManagerl` | 3, 2 | getter and setter of the member `pal` adds at 0x12C (the constructor `__9UiManager` zeroes it: its one extra instruction) |
 
 Data labels only in `pal`: ten `.rodata` (floats, `": Duplicate name encountered"`, `"NULL"`,
 `'DUMY'`, ...), three `.data` (`D_pal_8012786C`, `D_pal_80128850`, `D_pal_80128900`). Seven `us`

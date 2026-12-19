@@ -1,5 +1,5 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
-8004A620	countFlag30__14LevelSlotFlags	48					0	0		start
-8004A650	countFlag31__14LevelSlotFlags	44	1	1	-	-	0	0		open
-8004A67C	countFlag30Copy__14LevelSlotFlags	48	0	0	-	-	0	0		no
+8004A620	countSubscribed__14LevelSlotFlags	48					0	0		start
+8004A650	countUsed__14LevelSlotFlags	44	1	1	-	-	0	0		open
+8004A67C	countSubscribedCopy__14LevelSlotFlags	48	0	0	-	-	0	0		no
 8004A6AC	__14LevelSlotFlags		0	0	-	-	0	0		no

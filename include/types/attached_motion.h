@@ -8,7 +8,7 @@
 // orientation, state byte 0xD4, 0x144 and animation speed each update.
 class AttachedMotion : public MotionState {
   public:
-    /* 0xC */ void* unkC; // set by vfunc2, unused here
+    /* 0xC */ ScriptedObject* target; // set by setParam, unused here
 
     virtual void setParam(MotionState_Arg arg);
     virtual void begin();

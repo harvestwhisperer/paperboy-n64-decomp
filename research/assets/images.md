@@ -19,7 +19,7 @@ Code (names from the readers above; the coordinator applies):
 - `GolFontBase`: `unk14` spaceWidth, `unk18` height, `unk1C` spacing, `unk20` glyphCount,
   `unk24` glyphs (`unk0` char, `unk2` x, `unkA` width), `unk28` flags, `unk2C` imageName,
   `unk34` colorKey, `unk38` color.
-- `TiledSurface::unk46` -> `color`. `TextRenderer_Glyph::unk2` is always 0.
+- `TiledSurface::color` -> `color`. `TextRenderer_Glyph::unk2` is always 0.
 - Comments: `GolTextureSet::load`, `GolMaterialDatabase::load`, `GolImageDatabase::load`,
   `GolFontTable::load` could name their keywords after the tables (the keyword enums could be
   `include/ids/` constants).

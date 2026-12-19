@@ -5,7 +5,7 @@
 #include "types/scripted_object.h"
 
 // tu_C2E50: a subclass of scripted_object's game object that adds nothing: its three overrides only
-// call the base's (vfunc24 release, vfunc26 advance, vfunc57).
+// call the base's (release, advance, reset).
 class Unk_800B8DA0 : public ScriptedObject {
   public:
     virtual ~Unk_800B8DA0();

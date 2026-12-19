@@ -12,7 +12,7 @@ Code (atlas renames, all tentative):
   bgColors.
 - `ObjectRecord`: `unk9` id (and `setId__12ObjectRecordl` → `setId`), `unk4E` script (`setScript__12ObjectRecordPCc` →
   `setScript`), `unk4C`/`unk4D` poseAnim/poseTime, `unk48`/`unk4A` useFlags/useSubscribers
-  (`GameObject::unkCC/unkCE` likewise), `unk70[4]` masks of paths/spheres/blocks/values.
+  (`GameObject::useFlags/unkCE` likewise), `unk70[4]` masks of paths/spheres/blocks/values.
 - `ObjectDesc`: `unk8` script, `unk10` soundBank, `unk64` class, `unk9E`/`unk94` spawn name/count,
   `unk9A` brightness, `unk84` passThrough; `setScript__10ObjectDescPCc` → `setScript`.
 - `LevelDb`: `unk4..unk14` sourceFile, levelName, description, date, textureFile (setters
@@ -23,14 +23,14 @@ Code (atlas renames, all tentative):
 - `ObjectRecord_Props3` `unk54`/`unk58` rowSpacing/rowsShown; `Props4` `unk6C` level, `unk7C`
   (setStartPos) mapEye, `unk88` mapAngle + mapOffset, `unkA4` mapScreenEye; `Props6` `unk54`
   lineCount; `Props7` is the clear colour.
-- `GroundType::unk0` id, `name2` effect.
-- `DemoRecording::unk28/unk2C` level/seed, `DemoFrame::unkC` hold, `unk10` stick; `DemoEvent`
+- `GroundType::id` id, `name2` effect.
+- `DemoRecording::level/unk2C` level/seed, `DemoFrame::hold` hold, `unk10` stick; `DemoEvent`
   `unk0/unk4` code/time.
 - `gLevelHudTypes` is the per-level HUD database type (type 9 MBOX on the town levels, 4 FLAG on
   the obstacle courses, 8 on the stunt levels): `gLevelHudTypes`, `getHazard` → `getHudType`.
-- The four unnamed UI command handlers: `UiCmd_LeaveFrontEnd` (leaves the front end), `func_800D9770`
-  (result 0x2F), `func_800D9870` (`GameSettings::unk1E`, beside `UiCmd_SetThrowAngle`),
-  `func_800D966C` (`GameSubContext::unk5C8 = 1`).
+- The four unnamed UI command handlers: `UiCmd_LeaveFrontEnd` (leaves the front end), `UiCmd_ReturnToLevelSelect`
+  (result 0x2F), `UiCmd_SetTurnSensitivity` (`GameSettings::turnSensitivity`, beside `UiCmd_SetThrowAngle`),
+  `UiCmd_SkipMovie` (`GameSubContext::skipMovie = 1`).
 
 Shared files:
 - `tools/assets/files.py` FORMATS: HDB is read by `Headline_LoadLists` and HLB by
@@ -40,6 +40,6 @@ Shared files:
 ## Open questions
 
 - The OCB `Kind` values (1..9) and `0x78` values: used by the track-object code (asm); not named.
-- What reads `House::unk14` (the SCB vector), `LevelDb` 0x1C/0x28/0x34 (the LDB camera), the
+- What reads `House::position` (the SCB vector), `LevelDb` 0x1C/0x28/0x34 (the LDB camera), the
   `GroundType` floats and the UDB's `unk1C`, `unk28`, `unk2C`.
 - Link slot 9 (0x82): which element follows it.

@@ -9,7 +9,7 @@ class GolRenderDevice;
 struct GolFontBase;
 
 // The game session's debug text (debug_text): lines drawn with the first font of "game.fdb", one
-// below the other. Its one instance is D_801258B0.
+// below the other. Its one instance is gDebugText.
 class DebugText {
   public:
     /* 0x00 */ N64Platform* platform;

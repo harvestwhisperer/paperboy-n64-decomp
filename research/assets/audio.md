@@ -10,7 +10,7 @@ Code (src/include/atlas):
   `gObbKeywords` names) and the UI ids 0xE8..0x106, so `playSound(0xDE)` reads
   `playSound(S_THROW)`; and `include/ids/songs.h` with the 57 GAMEMSC numbers (`SONG_MAINUI =
   0x1C`, `SONG_WINBOSS9 = 0x37`, ...), for `MusicPlayer::play`.
-- `GameSubContext::unkF0` -> `currentSong` (song number; `MusicPlayer::play` argument),
+- `GameSubContext::currentSong` -> `currentSong` (song number; `MusicPlayer::play` argument),
   `unkE4` -> `levelIndex` (indexes `gLevelSoundSetsA/B`; the level worker may have a better name).
 - `MusMusicBank`: `unk0` -> `songCount`, `unk10` -> `songNames` (8 chars each), `unk14` -> `songs`.
   `GameMusic`: `unk78` -> `isOpen`, `unk7C` -> `musicBank`, `unk80` -> `song`.

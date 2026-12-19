@@ -1,9 +1,9 @@
 us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8011A400	update__14ParticleEffectl	384					1	0		start
-8011A580	emitText__14ParticleEffectPCcl	480	1	1	shared _vt.14ParticleEffect	-	1	0		ro-no
-8011A760	emit__14ParticleEffectlP5Vec3fl	1144	1	1	shared _vt.14ParticleEffect	-	1	0		ro-no
+8011A580	emitText__14ParticleEffectPCcP10GameObject	480	1	1	shared _vt.14ParticleEffect	-	1	0		ro-no
+8011A760	emit__14ParticleEffectP10GameObjectP5Vec3fl	1144	1	1	shared _vt.14ParticleEffect	-	1	0		ro-no
 8011ABD8	releaseResource__14ParticleEffect	28	0	0	shared _vt.14ParticleEffect	-	1	0		no
-8011ABF4	takeResource__14ParticleEffectP12Unk_800CAA20	136	0	0	shared _vt.14ParticleEffect	-	1	0		no
+8011ABF4	takeResource__14ParticleEffectP8TrackObj	136	0	0	shared _vt.14ParticleEffect	-	1	0		no
 8011AC7C	deactivate__14ParticleEffect	28	0	0	shared _vt.14ParticleEffect	-	1	0		no
 8011AC98	activate__14ParticleEffect	28	0	0	shared _vt.14ParticleEffect	-	1	0		no
 8011ACB4	draw__14ParticleEffect	88	0	0	shared _vt.14ParticleEffect	-	1	0		no
