@@ -107,3 +107,4 @@ Built `-O3` (pass 14): all 92 match.
 - LoopTime and LoopCount drop their first argument and use the second both as the timer's index and as the value.
 - GETLEFT and GETFRONT have no `break` when their condition is false: they run on into TIG and BONUS.
 - ELSEIF after a true branch makes the condition false (it is not an "or").
+- SEND reaches every object of the group, SENDCHILD only this object's children in it (the draft had the two swapped).

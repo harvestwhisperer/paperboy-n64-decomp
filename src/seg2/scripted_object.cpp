@@ -38,7 +38,7 @@
 #include "src/seg2/tutorial.h"
 #include "src/seg2/script_cache.h"
 #include "src/seg2/collision_grid.h"
-#include "src/seg2/object_record.h"
+#include "src/seg2/object_group.h"
 #include "src/seg2/object_record_list.h"
 #include "src/seg2/game_object_manager.h"
 #include "src/seg2/player.h"

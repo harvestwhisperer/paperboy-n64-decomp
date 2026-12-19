@@ -1,5 +1,5 @@
-#ifndef SRC_SEG2_OBJECT_RECORD_H
-#define SRC_SEG2_OBJECT_RECORD_H
+#ifndef SRC_SEG2_OBJECT_GROUP_H
+#define SRC_SEG2_OBJECT_GROUP_H
 
 #include "common.h"
 

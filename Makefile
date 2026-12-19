@@ -80,6 +80,8 @@ O3_SRCS := \
     src/main/tiled_surface.cpp \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
+    src/seg2/object_group.cpp \
+    src/seg2/object_record.cpp \
     src/seg2/route_map.cpp \
     src/seg2/scripted_object.cpp \
     src/seg2/text_renderer.cpp \

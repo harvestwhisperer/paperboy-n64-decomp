@@ -559,7 +559,8 @@ pad/seg2_800EC53C,pad,B491C-B4920,B4B1C-B4B20,split,linker padding: junk bytes
 src/seg2/collision_grid,game,B4920-B78E8,B4B20-B7AE8,split,pad
 pad/seg2_800EF508,pad,B78E8-B78F0,B7AE8-B7AF0,split,linker padding: junk bytes
 src/seg2/world_collision,game,B78F0-B8300,B7AF0-B8500,split,pad
-src/seg2/object_record,game,B8300-BA01C,B8500-BA21C,split,review
+src/seg2/object_group,game,B8300-B90F0,B8500-B92F0,split,cut from object_record: its own -O3 tail
+src/seg2/object_record,game,B90F0-BA01C,B92F0-BA21C,split,review
 pad/seg2_800F1C3C,pad,BA01C-BA020,BA21C-BA220,split,linker padding: junk bytes
 src/seg2/object_record_list,game,BA020-BA37C,BA220-BA57C,split,pad
 pad/seg2_800F1F9C,pad,BA37C-BA380,BA57C-BA580,split,linker padding: junk bytes

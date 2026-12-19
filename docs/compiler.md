@@ -1104,3 +1104,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   OBB_VFACE).
 - Accessors of other classes (`e->animSet[0]`, `house->subscriber`, `e->flags |= ...`) count for the `-O3` limit too: functions the
   ROM has in place that count ten or twenty too few read everything through them (`nextAnim__14ScriptedObject`).
+- A constructor of 45 assignments is over `-O3`'s limit on insns ever created (each statement's line note counts); the same fields as
+  member initialisers are not (`__12ObjectRecord`: 241 against 198, limit 216).
+- A loop test `base + count < index` whose sum the body computes again from memory: another field is stored first (`descIndex++;
+  base += count;`); with `base += count` first cse reuses the sum (`getAt__15ObjectGroupIterUl`).
+- A search loop entered with its first element already fetched, whose fetch at the bottom jumps back to the one before the loop: `x =
+  get(); n = x->n; while (1) { if (n != 0) break; ...; x = get(); n = x->n; }`, and `p = NULL; return r;` at each of the two ends
+  keeps two copies of the store (`next__15ObjectGroupIter`).
+- Two `-O3` tails in one file (large functions again after small ones) are two TUs (`object_group`, `object_record`).
