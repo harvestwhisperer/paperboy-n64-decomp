@@ -1634,7 +1634,8 @@ segments:
       - [0x110664, databin, pad/seg3_80148334]
       - [0x110670, .data, src/seg3/movie_set]
       - [0x110674, databin, pad/seg3_80148344]
-      - [0x110680, data, src/seg3/world]
+      - [0x110680, .data, src/seg3/world]
+      - [0x110684, databin, pad/seg3_80148354]
       - [0x110690, .data, src/seg3/material_anim]
 
   # LJAM file archive ("game.jam")
