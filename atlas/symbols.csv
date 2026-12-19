@@ -8390,9 +8390,10 @@ gWorldCollision,data,,801286B0,801288C0,,src/seg2/world_collision,,tentative,
 gObjectRecordList,data,,801286D0,801288E0,,src/seg2/object_record_list,,tentative,
 gObjectRecordHeap,data,,801286D4,801288E4,,src/seg2/object_record_list,,tentative,
 D_801286D8,data,,801286D8,801288E8,,pad/seg2_801286D8,,auto,linker padding after object_record_list's .data
-gGameObjectManager,data,,801286E0,801288F0,,src/seg2/player,,tentative,
-gObjectDescDb,data,,80128710,80128920,,src/seg2/player,,tentative,
-gRoute,data,,80128720,80128930,,src/seg2/player,,tentative,
+gGameObjectManager,data,,801286E0,801288F0,,src/seg2/game_object_manager,,tentative,
+D_801286E4,data,,801286E4,801288F4,,pad/seg2_801286E4,,auto,linker padding after game_object_manager's .data (0x2C zero bytes)
+gObjectDescDb,data,,80128710,80128920,,src/seg2/object_desc_db,,tentative,
+gRoute,data,,80128720,80128930,,src/seg2/route,,tentative,
 gTricks,data,,80128740,80128950,,src/seg2/player,,tentative,
 gTrickCount,data,,80128FD0,801291E0,,src/seg2/player,,tentative,
 gRidingSoundDelay,data,,80128FD4,801291E4,,src/seg2/player,,tentative,
