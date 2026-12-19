@@ -365,10 +365,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - An `INCLUDE_RODATA` vtable stub after compiled `.rodata` that ends on a 4-byte boundary needs
   an `.align 3` before it (the compiler emits that alignment for a vtable): `front_end_state`,
   `level_table`.
-- Open (seg2 game states' `vfunc3`): whether the address of a local `char[8]` used twice across a
-  call is kept in a saved register or recomputed (`addiu $a0, $sp, 0x20` at each use) varies
-  between TUs with the same source shape; none of block scopes, inline helpers, mid-function
-  declarations or index-first expressions reproduced it.
+- The seg2 game states' `enter`: the address of a local `char[8]` used twice across a call is recomputed when the first use is in an
+  inline helper (see the end).
 - A gbi macro whose arguments are shifted fields (`gSPTexture(gfx++, w << 9, h << 9, ...)`)
   loads the fields in the ROM's order but shifts them in the other only when the shifted values
   are locals first (`u32 tw = Surface_width(tex) << 9; u32 th = ...;`) (`emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx`).
@@ -1323,3 +1321,23 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
 - The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
   struct (`Collision_PushApart`, the two speeds).
+- The `lui` of a global stays in a loop or leaves it by its life (`cc1pln64 -dL`: hoisted when (61 - 3 * already moved) * savings * life reaches the
+  loop's insn count, equal ones added up). `gMusicPlayer->setVolume(g->x)` evaluates the argument between the global's `lui` and `lw` (life 4);
+  through an inline getter (`music()->`) the life is 1 and it stays. A hoisted `lui` that gets no register comes back as `lui $a3` in front of each
+  use: the draft's sign of a missing getter (`runFrame__11GameSession`).
+- `a` read through an inline getter, one copy used by the call right after it and another later (`addiu $a1, $v0, 4; jal; addu $s0, $v0`): the branch behind
+  it is `if (x) { A } else if (a->kind == 7) { B } else { A }` with A written twice (an inline helper), not `if (!x && a->kind == 7) { B } else { A }`: the
+  label of the second form has two uses, so cse does not follow it. A's own registers move with it (`startLevel__11GameSession`).
+- `sub->f = 1; g(); flag = 1;` against `flag = 1; ...; sub->f = 1;`: the first stores a copy of the flag's register (`li $s7, 1; addu $v0, $s7; sw $v0`), the second the
+  register itself (`update__11GameSession`).
+- A `Vec3f` copied twice before its use (`lw`/`sw` to one slot, then from it to the next): passed by value, as the first parameter, through two nested inlined
+  functions (`transformPoint` calls `rotate`). With two words before it the block is 24 bytes and there is one copy, 8 bytes in (`showDebugBoxes__10GameObject`,
+  `collideParts__11WorldObject...`).
+- `Vec3f v = t; f(v, m, &t.x);` gives the copy of a struct argument that `f(t, ...)` does not make (`Obb_Intersect`).
+- A copy kept between two float registers (`mov.s $f0, $f8`) right before a compare: the source is a local of its block, the copy a variable of the whole function
+  that is used again later (`overlap = gap;`). cse keeps the copy only when the destination outlives the block and the source does not
+  (`Obb_Intersect`, its six face tests).
+- `if (a == p) return 0; if (b == q) return 0; if (p == q) return 0;` with `p`, `q` read through getters: the first tests use the getters' results, the last
+  one the variables' copies; with `||` all use the first (`testCollision__10GameObject...`).
+- The state classes' `enter`: the level's name goes through an inline helper (`getLevelName(level, out)`), which closes the open entry on the `char[8]` kept or
+  recomputed (`enter__12PreGameState`, `enter__10PaperState`).

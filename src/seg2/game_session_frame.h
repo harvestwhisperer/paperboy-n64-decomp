@@ -6,7 +6,7 @@
 class GameSession;
 
 extern "C" {
-extern char D_800B1700[];
+extern char D_800B1700[]; // seg2's load address
 #ifndef GAME_SESSION_FRAME_TU
 // The address of GameSession::runFrame (vfunc13): the end of seg2's constructor list.
 void GameSession_RunFrameAddr(void) asm("runFrame__11GameSession");
