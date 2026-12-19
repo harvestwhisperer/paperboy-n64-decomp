@@ -38,7 +38,7 @@
 | `insertSorted__13CollisionBandP10GameObject` | band: insert sorted | `updateObject__13CollisionGridP10GameObjectl`, `insert__13CollisionGridP10GameObject` | matching | |
 | `unlink__13CollisionBandP10GameObject` | band: unlink | `updateObject__13CollisionGridP10GameObjectl`, `remove__13CollisionGridP10GameObject` | matching | |
 | `findNearest__13CollisionBandP10GameObjectPFP10GameObject_lf` | band: nearest object accept() takes within range | `findNearestAround__13CollisionGridP10GameObjectPFP10GameObject_lf` | matching | |
-| `Collision_PushApart` | push two objects apart along a normal | `Collision_Separate` | tier 2 | |
+| `Collision_PushApart` | push two objects apart along a normal | `Collision_Separate` | matching (pass 20) | |
 | `Collision_Separate` | separate after a contact, then ground the pushed objects | `handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4`, `testAndSeparate__14WorldCollisionP10GameObjectT1` | matching | |
 | `Collision_SeparateSpheres` | separate two touching spheres; kinds 6/20 against 24 move a target point | `handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4` | matching | |
 | `handleContact__13CollisionGridP10GameObjectT1PfP5Vec3fT4` | handle a contact (see above) | `reportContact__13CollisionBandP10GameObjectT1PfP5Vec3fT4` | matching | |
@@ -66,20 +66,15 @@
 - `unlink` (35 instructions) is over the limit (96 RTL instructions, limit 80): every access goes through an inline
   `bandNode(this, obj)`. `Collision_Separate` is over it (120) by its accessors.
 
-## `Collision_PushApart` (one difference left)
+## `Collision_PushApart` (matches since pass 20)
 - The original compared something from `va` here, with the same statements in both arms: the arms were merged and the comparison
   deleted with everything that computed it, after register allocation. What it left: `$s2 = &va` (one use besides the first
   `getMotion`), `depth` reloaded into `$f18` (the comparison used `$f14` and `$f16`: some nine float temporaries at once), and an unused
   12-byte local after the two speeds.
-- Confirmed by trial: with `Vec3f* v = &va; a->getMotion(v, ...)` and any comparison of one component of `v` around the two copies or one of the
-  `moveTo` calls (`if (v->z < 0.0f) { X } else { X }`), only the two instructions with `depth`'s register differ. With a larger expression the
-  function matches: `if (push.x * posA.x + push.y * posA.y + push.z * posA.z > (diff.x - va.x) * posA.x + (diff.y - v->y) * posA.y +
-  (diff.z - va.z) * posA.z)` around the last `a->moveTo(&posA, 1)`. That one came out of a random search and means nothing, so it is not
-  in the source: the code cannot tell which comparison it was.
-- Pass 17 tried some 550 plain comparisons (a dot product of `va` with any of the function's vectors against 0, another dot product or a squared
-  length), by component and through `vec3_dot`, around the copies, `b`'s block, `b->moveTo` and the last `a->moveTo`: none matches, the best
-  leaves 8 instructions as now. By component around the last `a->moveTo` they all leave 16: `&va` is kept, but `b` and it swap `$s1`/`$s2`,
-  and `depth` stays in `$f14`.
+- What fits is one sum of three products against another whose factors are differences, around the last `a->moveTo`; around the first one some fit too.
+  Which vectors stand in it does not show: 88 of 880 tried give the ROM's code. The source has the one that reads best, the push along the normal
+  against `relativeSpeed(v, &vb, &normal)`. It has no effect on the game.
+- The left sum is written out (through `vec3_dot` it leaves code behind); the unused local and the empty `do { } while (0)` are needed.
 
 ## Open questions
 - `GameObject::flags` (0x94) is a bitfield: its accessors read `GameObjectFlags` bits. A branch on such an accessor with two equal

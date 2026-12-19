@@ -540,13 +540,14 @@ Open from phase 6:
   - [ ] From pass 16: the notes under "Open" in `pass16.md`
 - [x] Pass 17: the last 42 drafts (4 workers, `research/decomp/pass17.md`): 5,536 / 5,539 matched (99.9%), 3 drafts, 329 of 332 game
   TUs fully matched
-  - [ ] The three drafts left: `Collision_PushApart`, `updateMarkerKeys`, `showCodes` (same behaviour; registers and order differ)
-- [x] Pass 18: the data still from asm (`research/decomp/pass18.md`): every game `.data` piece, vtable and literal comes from the C++ but three
-  literals of `showCodes`' draft; `cinema_image` cut from `cinema_screen_element`
+  - [x] The three drafts left: pass 20
+- [x] Pass 18: the data still from asm (`research/decomp/pass18.md`): every game `.data` piece, vtable and literal comes from the C++ (the last three
+  with `showCodes`, pass 20); `cinema_image` cut from `cinema_screen_element`
   - [x] `-O3` for the rest: 286 of 333 game TUs; 142 matched by reordering their functions alone
   - [x] The 20 TUs that need more than that: pass 19
 - [x] Pass 19: the whole game at `-O3` (`research/decomp/pass19.md`): the 20 files left, `nnsched` and `boot`; four cuts without a pad (`sfx_bank`,
   `frustum`, `object_behavior`, `boot_ctors`), 337 game TUs
+- [x] Pass 20: the last three drafts (`research/decomp/pass20.md`): every game function matches, 337 of 337 game TUs, no drafts
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

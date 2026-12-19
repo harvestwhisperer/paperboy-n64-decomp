@@ -200,7 +200,8 @@ progress:
 # NON_MATCHING drafts: compile every source that has them with -DNON_MATCHING (objects are not
 # linked; the ROM check covers the matching build)
 check-nm:
-	@set -e; l=$$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp'); \
+	@set -e; l=$$(grep -rlE '^#if(def[[:space:]]+|[[:space:]]+defined[[:space:]]*\(?)NON_MATCHING' src lib --include='*.c' --include='*.cpp' || true); \
+	    if [ -z "$$l" ]; then echo "check-nm: no NON_MATCHING drafts"; exit 0; fi; \
 	    $(MAKE) --no-print-directory $$(printf 'nm/%s ' $$l); \
 	    echo "check-nm: $$(echo $$l | wc -w) file(s) with NON_MATCHING drafts compile and assemble ($(VERSION))"
 

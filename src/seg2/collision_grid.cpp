@@ -75,6 +75,11 @@ static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
     out->z = a->z + b->z;
 }
 
+// The speed of a against b along n.
+static inline f32 relativeSpeed(Vec3f* a, Vec3f* b, Vec3f* n) {
+    return (a->x - b->x) * n->x + (a->y - b->y) * n->y + (a->z - b->z) * n->z;
+}
+
 static inline f32 vec3_length(Vec3f* v) {
     return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
 }
@@ -490,8 +495,8 @@ done:
 }
 
 // Pushes a and b apart along normal: a by -t of the push, b by 1 - t, each only if it is
-// pushable (flags 0x40); the push is depth * 1.25 along the normal.
-#ifdef NON_MATCHING
+// pushable (flags 0x40); the push is depth * 1.25 along the normal. The last test has two equal
+// arms, which the compiler merged: the ROM shows that it compared a long sum over va, not which.
 void Collision_PushApart(GameObject* a, GameObject* b, f32 depth, Vec3f normal, Vec3f* point, f32 t, s32 flag) {
     Vec3f posA;
     Vec3f posB;
@@ -506,8 +511,9 @@ void Collision_PushApart(GameObject* a, GameObject* b, f32 depth, Vec3f normal, 
     f32 s;
     Vec3f unused;
     f32 scale = depth * 1.25f;
+    Vec3f* v = &va;
 
-    a->getMotion(&va, &speeds[0]);
+    a->getMotion(v, &speeds[0]);
     b->getMotion(&vb, &speeds[1]);
     vec3_sub(&diff, &va, &vb);
     dist = sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
@@ -530,12 +536,13 @@ void Collision_PushApart(GameObject* a, GameObject* b, f32 depth, Vec3f normal, 
         b->moveTo(&posB, 1);
     }
     if (a->isOnGround()) {
-        a->moveTo(&posA, 1);
+        if (push.x * normal.x + push.y * normal.y + push.z * normal.z < relativeSpeed(v, &vb, &normal)) {
+            a->moveTo(&posA, 1);
+        } else {
+            a->moveTo(&posA, 1);
+        }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/collision_grid", Collision_PushApart);
-#endif
 
 // Separates a and b after a contact (unless one ignores the other or the depth is below
 // 1/16), then, outside nested calls, puts each pushed object back on the ground.

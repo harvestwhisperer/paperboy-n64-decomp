@@ -1318,6 +1318,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - A saved register set and never read again, stack slots nothing uses and a reload register further on than needed: the original had a branch
   whose two arms were equal. The arms are merged after register allocation, and the jump goes with the whole chain that computed its
   condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
+  Not every test goes whole: those with squared lengths or distances left code behind in all trials. A far reload register (`$f18`) counts the
+  float temporaries of the test.
 - The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
   struct (`Collision_PushApart`, the two speeds).
 - `addiu $v0, $sp, N`; `lwc1 4($v0)`, `lwc1 8($v0)` beside values still in registers, for the first of two vectors just computed and summed: a
@@ -1506,14 +1508,14 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`getExtents__8TrackObjP5Vec3f`). Look in the class's header for an inline getter before inventing one.
 - `birthing_insn_p` (first scheduling): an instruction that sets a register with one set and kills none is placed as late as possible. Sets that
   combine removes don't count. To move such an instruction up: a second surviving set, or a loop note (`DEBUG_ASSERT`) that ends the stretch the
-  scheduler sees (`updateMarkerKeys`, open).
+  scheduler sees (`findNearestMarker` in `updateMarkerKeys`: the note stands right before the store).
 - `#pragma interface` that only kept a vtable out can go once the class has its names: 9 of 17 TUs matched whole at once, the other 8 were `-O3`
   files in ROM order (`tools/tu_check.py -O3` gives the ROM's size with the small functions misplaced: the sign).
 - One large function of an `-O3` TU has a place of its own among the tail's functions in the source: a string literal of a tail function before or after its
   strings, a callee it calls (`jal`: defined after it) or inlines (defined before it) decide it (`read__21GolModelMaterialTable...`, 1 place of 10).
 - Two vtables in one `.rodata`, the second class's strings between them at a 16-aligned address: two objects (`cinema_image`).
 - A long run of strings no code refers to is an unused inline function's literals, not padding (padding is under 16 bytes): `object_desc`.
-- The whole game's C++ is `-O3` (pass 19): all 337 files match, three of them with a draft. Nothing in the ROM needs `-O2`; 27 files give the same code at
+- The whole game's C++ is `-O3` (pass 19): all 337 files match. Nothing in the ROM needs `-O2`; 27 files give the same code at
   both. A file that seems to need `-O2` has one of these:
   - helper copies: a `static inline` twin of a method is the method itself, inlined where it is defined first and called where it is defined later
     (`object_name_table`, `cinema_scene`, `nnsched`);
@@ -1532,3 +1534,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `pak->getState() == 0x13 || pak->getState() == 1` gives the two compares and the flag by itself; on the field it took a `changed` local
   (`rereadPakStatus__11PakSaveMenu`).
 - A large function in the middle of the tail is declared `inline` (`resolveHit__17GolBoundingVolume`).
+- Saved registers swapped and nothing else: work out the priorities from `cc1pln64 -dl` (`floor(log2 refs) * refs / life`; a reference counts once per
+  loop level, `do { } while (0)` included; the life of a register with a constant or a parameter's value counts double) and look for a
+  nesting that gives the ROM's order. One more level around the loop's body and the same around the block before it fits `showCodes__10CheatCodes`.
+- A constant set before a block copy and stored after the next load: an inline helper takes it as an argument ahead of the pointer
+  (`findNearestMarker(map, -1, &pos)`); as a local of the helper it is set after the pointer (`updateMarkerKeys`).

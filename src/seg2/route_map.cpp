@@ -765,23 +765,29 @@ void RouteMap::collectMarkers(s32 arg) {
     count = markerCount;
 }
 
-// The shown house nearest `pos`.
-void RouteMap::findNearestShown(Vec3f* pos) {
-    s32 r = -1;
-    nearest = r;
-    if (markerCount != 0) {
+// Sets `nearest` to the marker nearest `pos` whose variable 0x41 is set, `var` (-1) if none.
+static inline void findNearestMarker(RouteMap* map, s32 var, Vec3f* pos) {
+    s32 n = map->markerCount;
+    DEBUG_ASSERT(pos != NULL);
+    map->nearest = var;
+    if (n != 0) {
         f32 best = 1000000.0f;
-        for (s32 i = 0; i < markerCount; i++) {
-            r = markers[i]->getVar(OBB_VAR_BONUS);
-            if ((s8)r != 0) {
-                f32 d = vec3_distSq(pos, &houses[i]);
+        for (s32 i = 0; i < map->markerCount; i++) {
+            var = map->markers[i]->getVar(OBB_VAR_BONUS);
+            if ((s8)var != 0) {
+                f32 d = vec3_distSq(pos, &map->houses[i]);
                 if (d < best) {
                     best = d;
-                    nearest = i;
+                    map->nearest = i;
                 }
             }
         }
     }
+}
+
+// The shown house nearest `pos`.
+void RouteMap::findNearestShown(Vec3f* pos) {
+    findNearestMarker(this, -1, pos);
 }
 
 // The nearest house's position (zero if none) and index.
@@ -1211,18 +1217,14 @@ void findHersHouse(RouteMap* map) {
     }
 }
 
-#ifdef NON_MATCHING
 // Takes the markers' positions and states (variable 0x41), then the nearest shown marker to the
-// player (RouteMap::updateMarkers and findNearestShown, inlined).
-void updateMarkerKeys(RouteMap* map) {  // differs: the -1 of findNearestShown and the marker count load in swapped registers and order
+// player.
+void updateMarkerKeys(RouteMap* map) {
     Vec3f pos;
     map->updateMarkers();
     pos = gPlayer->pos;
-    map->findNearestShown(&pos);
+    findNearestMarker(map, -1, &pos);
 }
-#else
-INCLUDE_ASM("src/seg2/route_map", updateMarkerKeys);
-#endif
 
 // Per frame: in a level (state 5) the markers (kinds 2 and 4), "HVhers3" (level 0x18) or the
 // nearest house (kind 0); in the front end and the level map (states 1, 4) the blinks.

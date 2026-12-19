@@ -1,4 +1,1 @@
 function,tu,tier,differs
-Collision_PushApart,src/seg2/collision_grid,1,a comparison whose two arms were the same left &va in $s2 and depth in $f18; nothing else differs
-updateMarkerKeys,src/seg2/route_map,1,"the -1 of findNearestShown (inlined) is set after the position copy, in v0 not v1"
-showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer swap saved registers (s3/s4)

@@ -76,7 +76,7 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
 - `GameSubContext` 0x188 is a float (an angle for `vec3_rotate_axis_angle`) and 0x18C/0x1A4 hold Vec3f
   positions as this TU reads them; game.h has them as u32 / `GameSubContext_Sub`.
 
-## Pass 13: built `-O3`, 44 of 45 functions match, `.rodata` complete
+## Pass 13: built `-O3`, 44 of 45 functions match (all 45 since pass 20), `.rodata` complete
 - The methods written twice (`placeHersHouse`, `updateMarkers`, `readScbFloats`, `findNearestShown`, `findHersHouse`) are
   the methods themselves, inlined; the constant vectors are local initialisers, which the compiler shares across the TU
   (the eye and target stand after `setMapCamera`'s literal because `aimScreenCamera`, inlined in `setScreenCamera` and
@@ -88,15 +88,9 @@ Free functions take the map (`RouteMap*`); their placeholder-free names are pass
   deeper than the rest (two nested macros): with `cc1pln64 -dl -dg`, the references of the device and the two vertices
   need a weight of 4 to come before `sub`, `onRoute` and `house` in the allocator's order, as in the ROM.
 - `drawArrow` computes the player's heading and drops it.
-- Parked: `updateMarkerKeys` (tier 1, 10 of 99 instructions). The inlined `findNearestShown` sets its -1 in `$v0` after the copy of
-  the player's position; the ROM has it in `$v1`, before the copy. The ROM's order (load of the count, `&pos` into `$s3`, the store of
-  -1 last) is the scheduler's when the pseudo of `&pos` has two sets: an insn that sets a pseudo's only value gets top priority and
-  would stand last (`birthing_insn_p`). `p = &gPlayer->pos; pos = *p; p = &pos;` gives the ROM's order with one register too many
-  (pass 16: 50 wordings; a by-value `Vec3f` gives the order without `$s3`).
-  Pass 17, 120 more: a `DEBUG_ASSERT` at the head of `findNearestShown`, or before its call with `p = &pos` set first, splits the block and leaves
-  3 instructions (the -1 in `$v1` and stored last, as in the ROM, but `&pos` before the copy and the `li` after it); `findNearestShown` still
-  matches with it. Not in the source: the ROM's `li` before the copy and `&pos` after the count's load speak against a note there. Setting the pseudo of `&pos` in the first loop too (the loops written in
-  place) does nothing: combine removes that set before the scheduler counts them. An `if (gPlayer != NULL)` around the copy gives the same 3.
+- `updateMarkerKeys` (pass 20): it and `findNearestShown` share an inline `findNearestMarker(map, var, pos)`. The -1 is its argument ahead of the position, the
+  marker count is read into a local, and a note (`DEBUG_ASSERT`) stands before the store of `nearest`; each of the three is needed. The name and the
+  assertion's condition are guesses.
 - Layout requests: `RouteMap` 0x648 is a `Vec2f` (the houses' offset; `ui_level_intro` reads it too), `pad0` and `pad64` are
   `s32`; `GameSubContext` 0x188 is an `f32`, 0x18C, 0x198 and 0x1A4 are `Vec3f`.
 - The literal rows `D_800B699C`, `D_800B69AC`, `D_800B69B8` should take `D_<vram>` names.

@@ -1020,6 +1020,7 @@ segments:
       - [0x7FA14, rodatabin, pad/seg2_800B7534]
       - [0x7FA20, .rodata, src/seg2/ui_element]
       - [0x7FCC0, .rodata, src/seg2/cheat_codes]
+      - [0x7FD68, rodatabin, pad/seg2_800B7888]
       - [0x7FD70, .rodata, src/seg2/ui_option_item]
       - [0x80000, .rodata, src/seg2/ui_model_item]
       - [0x80298, rodatabin, pad/seg2_800B7DB8]

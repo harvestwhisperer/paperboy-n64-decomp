@@ -1138,3 +1138,4 @@ pad/seg2_801272D4,pad,,,split,linker padding after track_obj_manager's .data
 pad/seg2_80127ABC,pad,,,split,linker padding after ui_commands's .data
 pad/seg3_801481B4,pad,,,split,linker padding after cinema_text's .data
 pad/seg3_80148294,pad,,,split,linker padding after ui_title_screen's .data
+pad/seg2_800B7888,pad,,,split,linker padding after cheat_codes's .rodata

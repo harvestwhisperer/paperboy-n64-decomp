@@ -4731,6 +4731,7 @@ D_800B7870,rodata,,800B7870,800B7970,,src/seg2/cheat_codes,,auto,
 D_800B7878,rodata,,800B7878,800B7978,,src/seg2/cheat_codes,,auto,
 D_800B787C,rodata,,800B787C,800B797C,,src/seg2/cheat_codes,,auto,
 D_800B7880,rodata,,800B7880,800B7980,,src/seg2/cheat_codes,,auto,
+D_800B7888,rodata,,800B7888,800B7988,,pad/seg2_800B7888,,auto,linker padding after cheat_codes's .rodata
 D_800B7890,rodata,,800B7890,800B7990,,src/seg2/ui_option_item,,auto,object start after linker junk (tools/sect_junk.py)
 D_800B7898,rodata,,800B7898,800B7998,,src/seg2/ui_option_item,,auto,
 D_800B78A4,rodata,,800B78A4,800B79A4,,src/seg2/ui_option_item,,auto,
