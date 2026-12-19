@@ -12,8 +12,6 @@ enter__12MemCardState,src/seg2/memcard_state,2,"levelName's address kept in a sa
 GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
-load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in another order (s0-s4 permuted)
-getExtents__8TrackObjP5Vec3f,src/seg2/track_obj,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 Collision_PushApart,src/seg2/collision_grid,1,a comparison whose two arms were the same left &va in $s2 and depth in $f18; nothing else differs
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
 setName__10ObjectDescPCc,src/seg2/object_desc,2,loop rotated and index strength-reduced; the ROM tests at the top

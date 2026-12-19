@@ -1099,3 +1099,4 @@ pad/seg2_80127AC4,pad,,,split,linker padding after headline_db's .data
 pad/seg2_800B5E58,pad,,,split,linker padding after ui_command_item's .rodata
 pad/main_80072BE4,pad,,,split,linker padding after n64_tiled_surface's .data
 pad/seg2_80127664,pad,,,split,linker padding after free_camera's .data
+pad/seg2_800B4618,pad,,,split,linker padding after track_obj's .rodata

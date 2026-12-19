@@ -11,20 +11,19 @@
   loading the house sets, track_obj_manager; the class is what the manager makes).
 - Data owned: `.rodata` two `1.0f` literals of `load` (`D_800B4610`, `D_800B4614`, then junk).
 - Types: `TrackObj`, `ObjectDesc` (`include/types/track_obj.h`).
-- Emission: the setters, constructor and destructor are `inline` in the `.cpp` (between
-  `getRadius` and `getExtents`, so `load` calls them and `getKind__8TrackObj` is inlined into the
-  later functions); `#pragma implementation` emits them at the end in reverse order of
-  definition. They carry mangled names: `.set` aliases give `load`'s asm their atlas names.
+- Emission: built `-O3` (`O3_SRCS`): `load`, `unload`, `update`, `getRadius` in place (the first two call the setters, so they are written before
+  them), the rest in reverse source order: constructor, destructor, setters, `getKind`, then `playAnim` back to `getExtents`. `update` and
+  `getRadius` are over the limit through `TrackObj_is` and `GolModelBase::getBounds` (`update` by two instructions; the wording is not confirmed).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `load__8TrackObjP10ObjectDesclll` | loads the resources and makes the entity | track_obj_manager | NON_MATCHING tier 1 (saved registers permuted) | `load` |
+| `load__8TrackObjP10ObjectDesclll` | loads the resources and makes the entity | track_obj_manager | matching | `load` |
 | `unload__8TrackObjP10ObjectDescll` | releases them | track_obj_manager | matching | `unload` |
 | `update__8TrackObjl` | advances the animated model, keeping place and orientation | world_object, anim_world_object, ui_manager | matching | `update` |
 | `getRadius__8TrackObj` | bounding radius (length of the half extents), cached | game_object | matching | `getRadius` |
-| `getExtents__8TrackObjP5Vec3f` | half extents (animation part or entity, scaled) | world_object, game_object, chase_motion | NON_MATCHING tier 2 (scaling tails cross-jumped) | `getExtents` |
+| `getExtents__8TrackObjP5Vec3f` | half extents (animation part or entity, scaled) | world_object, game_object, chase_motion | matching | `getExtents` |
 | `getPos__8TrackObjP5Vec3f` | world position of the entity | world_object, game_object, text_renderer | matching | `getPos` |
 | `getSkeletonPos__8TrackObjP5Vec3f` | skeleton root position | ui_manager, ui_model_item, text_renderer, seg3 | matching | |
 | `getRotation__8TrackObjP5Mat3f` | rotation (skeleton root or entity) | same | matching | |

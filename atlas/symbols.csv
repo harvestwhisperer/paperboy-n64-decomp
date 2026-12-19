@@ -3939,8 +3939,9 @@ jtbl_800B4530,rodata,,800B4530,800B45F0,,src/seg2/pgb_scb_reader,literal,auto,
 jtbl_800B4550,rodata,,800B4550,800B4610,,src/seg2/udb_reader,,auto,
 jtbl_800B4570,rodata,,800B4570,800B4630,,src/seg2/udb_reader,,auto,
 jtbl_800B45F0,rodata,,800B45F0,800B46B0,,src/seg2/udb_reader,,auto,
-D_800B4610,rodata,,800B4610,800B46D0,,src/seg2/track_obj,,auto,
-D_800B4614,rodata,,800B4614,800B46D4,,src/seg2/track_obj,,auto,
+D_800B4610,rodata,,800B4610,800B46D0,,src/seg2/track_obj,literal,auto,
+D_800B4614,rodata,,800B4614,800B46D4,,src/seg2/track_obj,literal,auto,
+D_800B4618,rodata,,800B4618,800B46D8,,pad/seg2_800B4618,,auto,linker padding after track_obj's .rodata
 D_800B4620,rodata,,800B4620,800B46E0,,src/seg2/track_obj_manager,,auto,object start before the first referenced label
 D_800B4628,rodata,,800B4628,800B46E8,,src/seg2/track_obj_manager,literal,auto,
 D_800B4630,rodata,,800B4630,800B46F0,,src/seg2/track_obj_manager,literal,auto,

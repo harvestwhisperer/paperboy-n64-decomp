@@ -1,5 +1,4 @@
 #include "common.h"
-#pragma implementation "track_obj.h"
 #include "types/gol_bsp_model_entity.h"
 #include "types/track_obj.h"
 #include "types/track_obj_manager.h"
@@ -11,10 +10,23 @@
 #include "src/main/math.h"
 #include "src/seg2/track_obj_manager.h"
 
+static inline s32 descFlag(ObjectDesc* desc, s32 bit) {
+    return desc->flags & bit;
+}
+
+static inline void vec3_set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline s32 isEmptyName(const char* s) {
+    return s[0] == '\0';
+}
+
 // Loads the resources `parts` asks for (bits 0-15, the same bits in flags), named by the
 // description's names[variant][part] (else its own name), and makes the entity.
-#ifdef NON_MATCHING
-s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // differs: saved registers assigned in another order
+s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
     TrackObjManager* mgr = gTrackObjManager;
     char name[8];
     Vec3f pos;
@@ -24,7 +36,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
 
     if (desc != NULL) {
         Name8_ToBaseName(name, desc->names[(u8)variant][(u8)part]);
-        if (name[0] == '\0') {
+        if (isEmptyName(name)) {
             Name8_ToBaseName(name, desc);
         }
     }
@@ -45,7 +57,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
     }
     if (parts & 0x20) {
         if (flags & 0x2000) {
-            setAnims(mgr->acquireAnims(desc->names[0][(u8)part], desc->flags & 0x8000));
+            setAnims(mgr->acquireAnims(desc->names[0][(u8)part], descFlag(desc, 0x8000)));
         } else {
             setAnims(mgr->acquireAnims(name, desc->flags & 0x8000));
         }
@@ -79,9 +91,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
         dir.x = 1.0f;
         dir.y = 0;
         dir.z = 0;
-        up.x = 0;
-        up.y = 0;
-        up.z = 1.0f;
+        vec3_set(&up, 0.0f, 0.0f, 1.0f);
         bounded->setPosition(&pos);
         bounded->setOrientation(&dir, &up);
     }
@@ -102,9 +112,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
             dir.x = 1.0f;
             dir.y = 0;
             dir.z = 0;
-            up2.x = 0;
-            up2.y = 0;
-            up2.z = 1.0f;
+            vec3_set(&up2, 0.0f, 0.0f, 1.0f);
             entity->setPosition(&pos);
             entity->setOrientation(&dir, &up2);
             entity->overrideAnim[0] = (GolModelBase*)materialTable;
@@ -113,12 +121,6 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {  // dif
     flags |= TRACKOBJ_RADIUS_STALE;
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/track_obj", load__8TrackObjP10ObjectDesclll);
-
-INCLUDE_RODATA("src/seg2/track_obj", D_800B4614);
-
-#endif
 
 // Releases what load made.
 void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
@@ -180,6 +182,11 @@ void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
     flags = 0;
 }
 
+// Whether `bits` of the object's flags are set.
+static inline s32 TrackObj_is(TrackObj* obj, s32 bits) {
+    return obj->flags & bits;
+}
+
 // Advances the animated model by `steps` frames, keeping its place and orientation.
 void TrackObj::update(s32 steps) {
     Vec3f pos;
@@ -192,7 +199,7 @@ void TrackObj::update(s32 steps) {
         animEntity->update(steps);
         animEntity->setPosition(&pos);
         animEntity->setOrientation(&dir, &up);
-        if (flags & TRACKOBJ_ANIM_CHANGED) {
+        if (TrackObj_is(this, TRACKOBJ_ANIM_CHANGED)) {
             flags = (flags & ~TRACKOBJ_ANIM_CHANGED) | TRACKOBJ_RADIUS_STALE;
         }
     }
@@ -206,7 +213,7 @@ static inline f32 vec3_length(Vec3f* v) {
 f32 TrackObj::getRadius() {
     Vec3f v;
 
-    if (flags & TRACKOBJ_RADIUS_STALE) {
+    if (TrackObj_is(this, TRACKOBJ_RADIUS_STALE)) {
         getExtents(&v);
         radius = vec3_length(&v);
         if (radius == 0.0f) {
@@ -216,9 +223,8 @@ f32 TrackObj::getRadius() {
                     radius = entity->getRadius();
                     break;
                 case TRACKOBJ_UNK24: {
-                    GolModelBase* m = model;
-                    Vec3f center = m->boundCenter;
-                    radius = m->boundRadius;
+                    Vec3f center;
+                    model->getBounds(&center, &radius);
                 }
                 default:
                     radius = 0.0f;
@@ -236,7 +242,7 @@ static inline void vec3_scale(Vec3f* v, f32 s) {
     v->z *= s;
 }
 
-inline TrackObj::TrackObj() {
+TrackObj::TrackObj() {
     flags = 0;
     textures = NULL;
     materials = NULL;
@@ -257,32 +263,32 @@ inline TrackObj::TrackObj() {
     unk3C = NULL;
 }
 
-inline TrackObj::~TrackObj() {
+TrackObj::~TrackObj() {
 }
 
-inline void TrackObj::setTextures(N64TextureSet* p) {
+void TrackObj::setTextures(N64TextureSet* p) {
     textures = p;
 }
 
-inline void TrackObj::setMaterials(N64MaterialSet* m) {
+void TrackObj::setMaterials(N64MaterialSet* m) {
     materials = m;
 }
 
-inline void TrackObj::setModel(N64Model* m) {
+void TrackObj::setModel(N64Model* m) {
     model = m;
 }
 
-inline void TrackObj::setMaterialTable(GolModelMaterialTable* t) {
+void TrackObj::setMaterialTable(GolModelMaterialTable* t) {
     materialTable = t;
 }
 
-inline void TrackObj::setEntity(GolModelEntity* e) {
+void TrackObj::setEntity(GolModelEntity* e) {
     entity = e;
     world = e;
     flags |= TRACKOBJ_MODEL;
 }
 
-inline void TrackObj::setAnimEntity(GolAnimatedEntity* e) {
+void TrackObj::setAnimEntity(GolAnimatedEntity* e) {
     flags |= TRACKOBJ_ANIMATED;
     if (flags & TRACKOBJ_SKELETON) {
         flags ^= TRACKOBJ_SKELETON;
@@ -291,136 +297,54 @@ inline void TrackObj::setAnimEntity(GolAnimatedEntity* e) {
     world = e;
 }
 
-inline void TrackObj::setSkeleton(GolSkeletonBase* s) {
+void TrackObj::setSkeleton(GolSkeletonBase* s) {
     if (!(flags & TRACKOBJ_ANIMATED)) {
         flags |= TRACKOBJ_SKELETON;
     }
     skeleton = s;
 }
 
-inline void TrackObj::setAnims(GolAnimationTable* a) {
+void TrackObj::setAnims(GolAnimationTable* a) {
     anims = a;
 }
 
-inline void TrackObj::setCulledEntity(GolBspModelEntity* e) {
+void TrackObj::setCulledEntity(GolBspModelEntity* e) {
     unk24 = e;
     world = e;
     flags |= TRACKOBJ_UNK24;
 }
 
-inline void TrackObj::setBdb(BspTree* p) {
+void TrackObj::setBdb(BspTree* p) {
     unk30 = p;
 }
 
-inline void TrackObj::setBillboard(GolBillboard* b) {
+void TrackObj::setBillboard(GolBillboard* b) {
     billboard = b;
     flags |= 0x80000;
 }
 
-inline void TrackObj::setParticles(void* p) {
+void TrackObj::setParticles(void* p) {
     unk3C = p;
     flags |= 0x800000;
 }
 
-inline void TrackObj::setTrail(void* p) {
+void TrackObj::setTrail(void* p) {
     unk3C = p;
     flags |= 0x1000000;
 }
 
-inline void TrackObj::setBoundingVolume(GolBoundingVolume* v) {
+void TrackObj::setBoundingVolume(GolBoundingVolume* v) {
     boundingVolume = v;
 }
 
-inline void TrackObj::setBounded(GolBoundedEntity* e) {
+void TrackObj::setBounded(GolBoundedEntity* e) {
     bounded = e;
     world = e;
     flags |= TRACKOBJ_BOUNDED;
 }
 
-inline s32 TrackObj::getKind() {
+s32 TrackObj::getKind() {
     return flags & TRACKOBJ_KIND;
-}
-
-// The half extents of the box: the animation part's for an animated model, else the entity's, scaled.
-#ifdef NON_MATCHING
-void TrackObj::getExtents(Vec3f* out) {  // differs: the two scaling tails are cross-jumped into one
-    switch (getKind()) {
-        case TRACKOBJ_ANIMATED: {
-            anims->parts[animEntity->animIndex].getPos((f32*)out);
-            vec3_scale(out, animEntity->scale * animEntity->anim[0]->scale);
-            break;
-        }
-        case TRACKOBJ_MODEL:
-        case TRACKOBJ_UNK24: {
-            entity->getTarget(out);
-            f32 s = model->scale;
-            out->x *= s;
-            out->y *= s;
-            out->z *= s;
-            break;
-        }
-        default:
-            out->z = 0.0f;
-            out->y = 0.0f;
-            out->x = 0.0f;
-            break;
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/track_obj", getExtents__8TrackObjP5Vec3f);
-#endif
-
-void TrackObj::getPos(Vec3f* out) {
-    switch (getKind()) {
-        case TRACKOBJ_ANIMATED:
-            animEntity->getCenter(out);
-            break;
-        case TRACKOBJ_MODEL:
-            entity->getCenter(out);
-            break;
-        case TRACKOBJ_UNK24:
-        case 0x200000:
-        case TRACKOBJ_BOUNDED:
-            world->getCenter(out);
-            break;
-    }
-}
-
-void TrackObj::getSkeletonPos(Vec3f* out) {
-    switch (getKind()) {
-        case TRACKOBJ_SKELETON:
-        case TRACKOBJ_ANIMATED:
-            skeleton->getTransform(0)->getPosition((f32*)out);
-            break;
-        case TRACKOBJ_MODEL:
-            out->x = 0;
-            out->y = 0;
-            out->z = 0;
-            break;
-    }
-}
-
-void TrackObj::getRotation(Mat3f* out) {
-    f32 quat[4];
-
-    switch (getKind()) {
-        case TRACKOBJ_SKELETON:
-        case TRACKOBJ_ANIMATED:
-            skeleton->getTransform(0)->getRotation(quat);
-            quat_to_mat3(quat, (f32*)out);
-            break;
-        case TRACKOBJ_MODEL:
-            entity->getRotation(out);
-            break;
-    }
-}
-
-void TrackObj::setAnimFrom(s32 anim, s32 startFrame) {
-    animEntity->setAnimAt(anim, startFrame);
-}
-
-void TrackObj::setAnim(s32 anim) {
-    animEntity->setAnim(anim);
 }
 
 // Plays animation `anim` (blending over 30 frames), or restarts it once it has ended.
@@ -442,3 +366,77 @@ void TrackObj::playAnim(s32 anim, s32 loop) {
     }
 }
 
+void TrackObj::setAnim(s32 anim) {
+    animEntity->setAnim(anim);
+}
+
+void TrackObj::setAnimFrom(s32 anim, s32 startFrame) {
+    animEntity->setAnimAt(anim, startFrame);
+}
+
+void TrackObj::getRotation(Mat3f* out) {
+    f32 quat[4];
+
+    switch (getKind()) {
+        case TRACKOBJ_SKELETON:
+        case TRACKOBJ_ANIMATED:
+            skeleton->getTransform(0)->getRotation(quat);
+            quat_to_mat3(quat, (f32*)out);
+            break;
+        case TRACKOBJ_MODEL:
+            entity->getRotation(out);
+            break;
+    }
+}
+
+void TrackObj::getSkeletonPos(Vec3f* out) {
+    switch (getKind()) {
+        case TRACKOBJ_SKELETON:
+        case TRACKOBJ_ANIMATED:
+            skeleton->getTransform(0)->getPosition((f32*)out);
+            break;
+        case TRACKOBJ_MODEL:
+            out->x = 0;
+            out->y = 0;
+            out->z = 0;
+            break;
+    }
+}
+
+void TrackObj::getPos(Vec3f* out) {
+    switch (getKind()) {
+        case TRACKOBJ_ANIMATED:
+            animEntity->getCenter(out);
+            break;
+        case TRACKOBJ_MODEL:
+            entity->getCenter(out);
+            break;
+        case TRACKOBJ_UNK24:
+        case 0x200000:
+        case TRACKOBJ_BOUNDED:
+            world->getCenter(out);
+            break;
+    }
+}
+
+// The half extents of the box: the animation part's for an animated model, else the entity's, scaled.
+void TrackObj::getExtents(Vec3f* out) {
+    switch (getKind()) {
+        case TRACKOBJ_ANIMATED: {
+            anims->parts[animEntity->animIndex].getPos((f32*)out);
+            vec3_scale(out, animEntity->scale * animEntity->anim[0]->getScale());
+            break;
+        }
+        case TRACKOBJ_MODEL:
+        case TRACKOBJ_UNK24: {
+            entity->getTarget(out);
+            vec3_scale(out, model->getScale());
+            break;
+        }
+        default:
+            out->z = 0.0f;
+            out->y = 0.0f;
+            out->x = 0.0f;
+            break;
+    }
+}

@@ -1433,3 +1433,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`drawQuad__12N64Billboard...`): registers right and two pairs of instructions swapped, move the neighbouring initialisers first.
 - Degrees to radians as a double: the game's constant is `0.017453292519944444` (3.14159265359 / 180), two bits off `0.017453292519943295`
   (`update__11ModelEffectl`); only the `.rodata` shows it.
+- All of a long function's saved registers one off (`this` in `$s1`, not `$s0`): a short-lived address (`&up`, stored to through it and passed on)
+  comes first in the allocator, because an inline helper takes it (`vec3_set(&up, 0.0f, 0.0f, 1.0f)`); the parameter last in priority then takes
+  `$s0` as well (`load__8TrackObjP10ObjectDesclll`).
+- `bnez $v0; addiu $a0, $sp, N` (the fall-through's instruction in the delay slot, not the target's): the test is an inline
+  function (`isEmptyName(name)`), or reads through a pointer local (`load__8TrackObjP10ObjectDesclll`).
+- `model->getScale()` from the class's header against `model->scale`: the same load, other float registers in a `scale * scale` product
+  (`getExtents__8TrackObjP5Vec3f`). Look in the class's header for an inline getter before inventing one.

@@ -1,8 +1,6 @@
 #ifndef TRACK_OBJ_H
 #define TRACK_OBJ_H
 
-// track_obj holds the out-of-line copies of the inline members (#pragma implementation).
-#pragma interface
 
 #include "common.h"
 #include "types/vector.h"

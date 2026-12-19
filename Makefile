@@ -146,6 +146,7 @@ O3_SRCS := \
     src/seg2/slide_motion.cpp \
     src/seg2/strict_path_motion.cpp \
     src/seg2/text_renderer.cpp \
+    src/seg2/track_obj.cpp \
     src/seg2/track_obj_manager.cpp \
     src/seg2/trail.cpp \
     src/seg2/trail_effect.cpp \

@@ -945,6 +945,7 @@ segments:
       - [0x7C9D0, .rodata, src/seg2/pgb_scb_reader]
       - [0x7C9F0, .rodata, src/seg2/udb_reader]
       - [0x7CAB0, .rodata, src/seg2/track_obj]
+      - [0x7CAB8, rodatabin, pad/seg2_800B4618]
       - [0x7CAC0, .rodata, src/seg2/track_obj_manager]
       - [0x7CBA0, .rodata, src/seg2/dispatch_entity]
       - [0x7CC50, .rodata, src/seg2/level_db]
