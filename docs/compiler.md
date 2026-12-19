@@ -917,3 +917,27 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   to `$a1` was the only thing that made global-alloc prefer `$a1`: without it every later value of `size` lands in
   `$v1`. `cc1pln64 -dg` prints each pseudo's `preferences:`; look there when a whole run of instructions has the
   same wrong register (`Game_InitHeaps`).
+- A pointer the ROM keeps in a saved register from its first use, though nothing needs it after the call (`addu $s1, $v0; lw
+  $v0, 0x30($s1)`, then the register reused for the next object), had a loop note in between: an assert macro compiled out
+  to `do { } while (0)` (`DEBUG_ASSERT`, `include/macros.h`) ends the cse block there, and cse no longer replaces the
+  variable by the call's result. At the start of a function it changes the prologue's order instead
+  (`UiCmd_ShowSdlm`, `UiCmd_OpenSoundMenu`, `UiCmd_FillAngleSliders`).
+- `while (a || i >= last) { i++; if (i >= last) i = 0; }` copies its test above the loop; the ROM's single test that branches out of
+  the middle is `while (1) { if (!a && i < last) break; i++; ... }` (`UiCmd_RefreshB`, `UiCmd_NextLevelB`).
+- `i = x + 1` in one step loads `x` into another register; `i = x; i++;` keeps one (`UiCmd_NextLevelB`).
+- Globals the ROM loads in source order before the first call, with one load per register, are locals for each (`names`, `sub`,
+  `table`) rather than one expression (`UiCmd_FillLevelNameB`).
+- Two sums of the same address the ROM computes in both operand orders (`addu $v0, $s5, $v1; lw 0x34($v0)`, then
+  `addu $v0, $v1, $s5; addiu 0x38`): the second is a local pointer to the array member (`char* name = rec->entries[i].name;`)
+  (`UiCmd_FillHighScoresO`).
+- `addu $s5, $fp, $zero` at the top of each turn of a loop (an induction pointer copied): `rec = &records[level]` with `rec` declared
+  at the top of the function; declared in the loop it is the induction pointer (`UiCmd_FillHighScoresO`).
+- A pointer that stays in `$s0` in two loops, though the second never needs it after a call, is one variable declared at the top and
+  set in both (`props`, `UiCmd_FillHighScoresB`).
+- `return` before a loop inlined under `-O3` (`i = 0;` inside the `if`, not before it) gives a `bnel` straight back to the caller's
+  loop; out of line both are the same (`HighScore_AddName`).
+- A `switch` on a local copy of a parameter the function also stores changes which of the two gets `$s0`
+  (`UiCmd_ShowControls`, `s32 mode = layout;`).
+- An index cast in one of two uses (`names[variant]` with an `s32`, then `names[(u8)variant]`) is computed twice until after
+  register allocation: the variable stays in its own register and the second shift becomes a copy (`addu $v0, $v1, $zero`,
+  `makeObject__17GameObjectManagerP12ObjectRecordl`).

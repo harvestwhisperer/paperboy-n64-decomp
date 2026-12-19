@@ -455,7 +455,7 @@ ControllerButton* PlayerInput::getButton(u16 i) {
     return &gControllerButtons[i];
 }
 
-u16 PlayerInput::getButtonCode(s32 i) {
+s32 PlayerInput::getButtonCode(s32 i) {
     return gControllerButtons[i].code;
 }
 
