@@ -9,7 +9,7 @@ no | load__11GolDirEntryP9GolStream | 80044BC8 | 0x4B0 | - | findFile__11GolDirE
 no | findFile__11GolDirEntryPCcP9GolStream | 80045078 | 0x9C | - | findFile__13GolFileSourcePCc locate__13GolFileSourcePCcPUlT2 | - | load__11GolDirEntryP9GolStream | libc | 0 | - | - | -
 no | findFolder__11GolDirEntryPCcP9GolStream | 80045114 | 0x9C | - | findFile__13GolFileSourcePCc locate__13GolFileSourcePCcPUlT2 | - | load__11GolDirEntryP9GolStream | libc | 0 | - | - | -
 ro-no ro:shared D_80004888 da:shared gGolDirEntryHeapId | reset__11GolDirEntry | 800451B0 | 0xA4 | - | resetRoot__13GolFileSource reset__13GolFileSource | - | - | _op_vdel | 0 | - | - | -
-no | init__11GolDirEntry | 80045254 | 0x28 | - | __13GolFileSource | - | - | - | 0 | - | - | -
+no | __11GolDirEntry | 80045254 | 0x28 | - | __13GolFileSource | - | - | - | 0 | - | - | -
 no | GolDirEntry_SetHeapId | 8004527C | 0xC | - | - | pak_note_name:1 | - | - | 0 | gGolDirEntryHeapId | - | -
 no | resetRoot__13GolFileSource | 80045288 | 0x1C | - | - | game_close_archives:1 game_component:1 | reset__11GolDirEntry | - | 0 | - | - | -
 no | read__13GolFileSourcelPvlPl | 800452A4 | 0x34 | - | - | tbl:_vt.13GolFileSource | - | - | 0 | - | - | -
@@ -19,7 +19,7 @@ no | locate__13GolFileSourcePCcPUlT2 | 800453F8 | 0x144 | - | - | tbl:_vt.13GolF
 no | reset__13GolFileSource | 8004553C | 0x30 | - | _._13GolFileSource | - | reset__11GolDirEntry | - | 0 | - | - | -
 no | open__13GolFileSourceP9GolStream | 8004556C | 0xA8 | - | - | n64_app:1 | - | libc | 2: LJAM ||  | gJamLineBuffer | - | -
 no | _._13GolFileSource | 80045614 | 0x50 | - | - | tbl:_vt.13GolFileSource | reset__13GolFileSource | heap_pool_global | 1 | - | - | -
-no | __13GolFileSource | 80045664 | 0x44 | - | - | game_component:1 | init__11GolDirEntry | - | 1 | - | - | -
+no | __13GolFileSource | 80045664 | 0x44 | - | - | game_component:1 | __11GolDirEntry | - | 1 | - | - | -
 no | getCurFile__13GolFileSource | 800456A8 | 0xC | - | - | - | - | - | 0 | - | - | 3: gol_animation_table tiled_surface input_manager
 no | getIO__13GolFileSource | 800456B4 | 0xC | - | - | - | - | - | 0 | - | - | 12: material_anim gol_surface gol_draw_state gdb_model_index_array_base gol_material music_bank
 open ro:- da:- | hasIO__13GolFileSource | 800456C0 | 0xC | - | - | - | - | - | 0 | - | - | 5: world gdb_model_index_array_base gol_name_table long_name_table effect

@@ -72,6 +72,7 @@ O3_SRCS := \
     src/main/game_main.cpp \
     src/main/gol_animated_entity.cpp \
     src/main/gol_file_parser.cpp \
+    src/main/gol_file_source.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
     src/main/input_event_queue.cpp \

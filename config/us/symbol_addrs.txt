@@ -1816,7 +1816,7 @@ load__11GolDirEntryP9GolStream = 0x80044BC8; // type:func
 findFile__11GolDirEntryPCcP9GolStream = 0x80045078; // type:func
 findFolder__11GolDirEntryPCcP9GolStream = 0x80045114; // type:func
 reset__11GolDirEntry = 0x800451B0; // type:func
-init__11GolDirEntry = 0x80045254; // type:func
+__11GolDirEntry = 0x80045254; // type:func
 GolDirEntry_SetHeapId = 0x8004527C; // type:func
 resetRoot__13GolFileSource = 0x80045288; // type:func
 read__13GolFileSourcelPvlPl = 0x800452A4; // type:func
@@ -9158,7 +9158,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (511) ----
+// ---- .data (512) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9312,6 +9312,7 @@ gGolStreamSearchPaths = 0x80076608;
 D_80076618 = 0x80076618;
 gJamReadErrorMessage = 0x80076620;
 gGolDirEntryHeapId = 0x80076624;
+D_80076628 = 0x80076628;
 gGolStringTableHeapId = 0x80076630;
 D_80076634 = 0x80076634;
 gIoErrorFormat = 0x80076640;
@@ -9671,7 +9672,7 @@ gWorldHeapId = 0x80148350;
 D_80148354 = 0x80148354;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (103) ----
+// ---- .bss: static (105) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9701,6 +9702,8 @@ gAudioSyncMQ = 0x800AE1A0;
 gAudioSyncMsgBuf = 0x800AE1B8;
 gAudioThread = 0x800AE1C0;
 gAudioThreadStack = 0x800AE370;
+gJamNameBuffer = 0x800AE770;
+gJamLineBuffer = 0x800AE780;
 sContRequestMQ = 0x800AE7C0;
 sContRequestMsgBuf = 0x800AE7E0;
 sContReplyMQ = 0x800AE820;
@@ -9803,15 +9806,13 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (15) ----
+// ---- .bss: static or common not known yet (13) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gN64Platform = 0x80079460;
 D_800864A8 = 0x800864A8;
 D_8008CA38 = 0x8008CA38;
 D_800AE128 = 0x800AE128;
-gJamNameBuffer = 0x800AE770;
-gJamLineBuffer = 0x800AE780;
 D_800AE888 = 0x800AE888;
 D_800AE8F8 = 0x800AE8F8;
 D_800AE928 = 0x800AE928;

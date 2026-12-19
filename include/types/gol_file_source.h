@@ -40,7 +40,7 @@ struct GolDirEntry {
     /* 0x1C */ u32 folderCount;
     /* 0x20 */ GolDirEntry* folders;
 
-    GolDirEntry* init();
+    GolDirEntry();
     void reset();
     void load(GolStream* io);
     GolDirEntry::FileEntry* findFile(const char* name, GolStream* io);

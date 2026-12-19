@@ -10535,3 +10535,4 @@ date,old,new,reason
 2026-12-19,gContSpareMsgBuf,sContSpareMsgBuf,file-local static of n64_controller_system
 2026-12-19,gContScClient,sContScClient,file-local static of n64_controller_system
 2026-12-19,_._12Unk_800CE8FC,_._12RoundSummary,"empty destructor right before the constructor of RoundSummary; -O3 inlines it, so nothing calls it"
+2026-12-19,init__11GolDirEntry,__11GolDirEntry,"GolDirEntry's constructor: new[] inlines it in load, GolFileSource's constructor calls it"

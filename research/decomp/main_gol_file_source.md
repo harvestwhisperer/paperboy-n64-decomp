@@ -17,8 +17,8 @@
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `readLine__13GolFileSourcelPUcUlUlPUl` | read a line | `GolStream::read` | matching | |
-| `load__11GolDirEntryP9GolStream` | load a directory node | | NON_MATCHING tier 2: `this` in $s2 not $s3, 15 instructions longer | |
-| `findFile__11GolDirEntryPCcP9GolStream`, `findFolder__…`, `reset__11GolDirEntry`, `init__11GolDirEntry` | | | matching | |
+| `load__11GolDirEntryP9GolStream` | load a directory node | | matching | |
+| `findFile__11GolDirEntryPCcP9GolStream`, `findFolder__…`, `reset__11GolDirEntry`, `__11GolDirEntry` | | | matching | |
 | `GolDirEntry_SetHeapId` | set the directory heap id `gGolDirEntryHeapId` | | matching | |
 | `resetRoot__13GolFileSource` | resets the root directory | `GolApp` | matching | |
 | `read__13GolFileSourcelPvlPl` … `open__13GolFileSourceP9GolStream` | | | matching | |
@@ -29,5 +29,6 @@
   this TU from mid-string); its user `gJamReadErrorMessage` is the first label of this TU's `.data`, so
   the string is this TU's first `.rodata` (as in paperboy-n64). Atlas: `D_80004870` and
   `gJamReadErrorMessage` moved here, the object-start row `D_80004880` deleted.
-- While `load` is asm, `.data`/`.bss` stay asm and `D_80004870`/`D_80004888` stay
-  `INCLUDE_RODATA`.
+- Built `-O3`, whole: `readLine` and `load` in place, the rest is the tail in reverse source order. `GolDirEntry` has a
+  constructor (was `init`): `new GolDirEntry[n]` inlines it in `load`, the constructor of `GolFileSource` calls it.
+- `gJamLineBuffer` is 0x40 bytes by its place in `.bss`; the code reads at most 0x14 into it.
