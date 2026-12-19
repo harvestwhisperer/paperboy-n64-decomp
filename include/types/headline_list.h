@@ -16,6 +16,7 @@ class HeadlineEntry {
 
     ~HeadlineEntry();
     HeadlineEntry();
+    void setUsed(s32 on) { used = on; }
 };
 SIZE_ASSERT(HeadlineEntry, 0x14);
 

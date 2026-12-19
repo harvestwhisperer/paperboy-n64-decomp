@@ -1816,7 +1816,7 @@ load__11GolDirEntryP9GolStream = 0x80044BF8; // type:func
 findFile__11GolDirEntryPCcP9GolStream = 0x800450A8; // type:func
 findFolder__11GolDirEntryPCcP9GolStream = 0x80045144; // type:func
 reset__11GolDirEntry = 0x800451E0; // type:func
-init__11GolDirEntry = 0x80045284; // type:func
+__11GolDirEntry = 0x80045284; // type:func
 GolDirEntry_SetHeapId = 0x800452AC; // type:func
 resetRoot__13GolFileSource = 0x800452B8; // type:func
 read__13GolFileSourcelPvlPl = 0x800452D4; // type:func
@@ -5998,7 +5998,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3174) ----
+// ---- .rodata (3175) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -7287,6 +7287,7 @@ D_800B60BC = 0x800B617C;
 jtbl_800B60C0 = 0x800B6180;
 jtbl_800B60E0 = 0x800B61A0;
 jtbl_800B6110 = 0x800B61D0;
+D_800B612C = 0x800B61EC;
 D_800B6130 = 0x800B61F0;
 D_800B6138 = 0x800B61F8;
 D_800B613C = 0x800B61FC;
@@ -9174,7 +9175,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (516) ----
+// ---- .data (518) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9237,6 +9238,7 @@ gBmpReader = 0x8006F6E0;
 gTgaReader = 0x800705B8;
 D_80070AE4 = 0x80070B94;
 gImgBlackColor = 0x80070BA0;
+D_80070AF4 = 0x80070BA4;
 gTrackDataHeap = 0x80070BB0;
 D_80070B04 = 0x80070BB4;
 gMaterialTableHeap = 0x80070BC0;
@@ -9328,6 +9330,7 @@ gGolStreamSearchPaths = 0x800766B8;
 D_80076618 = 0x800766C8;
 gJamReadErrorMessage = 0x800766D0;
 gGolDirEntryHeapId = 0x800766D4;
+D_80076628 = 0x800766D8;
 gGolStringTableHeapId = 0x800766E0;
 D_80076634 = 0x800766E4;
 gIoErrorFormat = 0x800766F0;
@@ -9692,7 +9695,7 @@ gWorldHeapId = 0x80148560;
 D_80148354 = 0x80148564;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (104) ----
+// ---- .bss: static (106) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
 sErrorText = 0x80079410;
@@ -9722,6 +9725,8 @@ gAudioSyncMQ = 0x800AE250;
 gAudioSyncMsgBuf = 0x800AE268;
 gAudioThread = 0x800AE270;
 gAudioThreadStack = 0x800AE420;
+gJamNameBuffer = 0x800AE820;
+gJamLineBuffer = 0x800AE830;
 sContRequestMQ = 0x800AE870;
 sContRequestMsgBuf = 0x800AE890;
 sContReplyMQ = 0x800AE8D0;
@@ -9825,15 +9830,13 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (15) ----
+// ---- .bss: static or common not known yet (13) ----
 D_80078EE4 = 0x80078F94;
 D_80079354 = 0x80079404;
 gN64Platform = 0x80079510;
 D_800864A8 = 0x80086558;
 D_8008CA38 = 0x8008CAE8;
 D_800AE128 = 0x800AE1D8;
-gJamNameBuffer = 0x800AE820;
-gJamLineBuffer = 0x800AE830;
 D_800AE888 = 0x800AE938;
 D_800AE8F8 = 0x800AE9A8;
 D_800AE928 = 0x800AE9D8;

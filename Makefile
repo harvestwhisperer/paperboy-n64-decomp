@@ -72,8 +72,13 @@ O3_SRCS := \
     src/main/game_main.cpp \
     src/main/gol_animated_entity.cpp \
     src/main/gol_file_parser.cpp \
+    src/main/gol_file_source.cpp \
     src/main/gol_font_base.cpp \
+    src/main/gol_img_file.cpp \
+    src/main/gol_model_entity.cpp \
     src/main/gol_name_table.cpp \
+    src/main/gol_surface.cpp \
+    src/main/input_device.cpp \
     src/main/input_event_queue.cpp \
     src/main/mus_audio_driver.cpp \
     src/main/mus_sound_voice.cpp \
@@ -93,6 +98,7 @@ O3_SRCS := \
     src/main/sound_source.cpp \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
+    src/seg2/aiming_motion.cpp \
     src/seg2/animation_motion.cpp \
     src/seg2/attached_motion.cpp \
     src/seg2/bsp_tree.cpp \
@@ -109,6 +115,7 @@ O3_SRCS := \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
     src/seg2/falling_motion.cpp \
+    src/seg2/flee_motion.cpp \
     src/seg2/forward_motion.cpp \
     src/seg2/front_end_state.cpp \
     src/seg2/game_object.cpp \
@@ -117,7 +124,9 @@ O3_SRCS := \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
     src/seg2/gol_bsp_model_entity.cpp \
+    src/seg2/goto_motion.cpp \
     src/seg2/headline_db.cpp \
+    src/seg2/headline_list.cpp \
     src/seg2/homing_motion.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
@@ -127,6 +136,7 @@ O3_SRCS := \
     src/seg2/level_state.cpp \
     src/seg2/level_table.cpp \
     src/seg2/memcard_state.cpp \
+    src/seg2/motion_state.cpp \
     src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
@@ -138,6 +148,8 @@ O3_SRCS := \
     src/seg2/player_input.cpp \
     src/seg2/pregame_state.cpp \
     src/seg2/region.cpp \
+    src/seg2/rising_motion.cpp \
+    src/seg2/rotating_motion.cpp \
     src/seg2/round_clock.cpp \
     src/seg2/round_hud.cpp \
     src/seg2/route.cpp \

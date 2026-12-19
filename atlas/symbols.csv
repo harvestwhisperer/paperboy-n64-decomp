@@ -181,13 +181,13 @@ D_8000157C,rodata,,8000157C,8000157C,,src/main/gol_font_base,literal,auto,
 _vt.11GolFontBase,rodata,,80001580,80001580,,src/main/gol_font_base,,tentative,
 _vt.12TiledSurface,rodata,,800015D0,800015D0,,src/main/tiled_surface,,tentative,
 D_80001618,rodata,,80001618,80001618,,pad/main_80001618,,auto,linker padding after tu_1AA60's .rodata
-D_80001620,rodata,,80001620,80001620,,src/main/gol_img_file,,auto,string: newline File:
-D_80001628,rodata,,80001628,80001628,,src/main/gol_img_file,,auto,
+D_80001620,rodata,,80001620,80001620,,src/main/gol_img_file,literal,auto,string: newline File:
+D_80001628,rodata,,80001628,80001628,,src/main/gol_img_file,literal,auto,
 jtbl_80001630,rodata,,80001630,80001630,,src/main/gol_img_file,,auto,
-D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,,auto,
+D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,literal,auto,
 jtbl_800016B0,rodata,,800016B0,800016B0,,src/main/gol_img_file,,auto,
 _vt.10GolImgFile,rodata,,80001728,80001728,0x50,src/main/gol_img_file,,tentative,
-D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.12Unk_80000AE0 (the compiler emits it in each TU that constructs one)
+D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.7GolFile (the compiler emits it in each TU that constructs one)
 D_80001800,rodata,,80001800,80001800,,src/main/gol_animated_entity,literal,auto,
 D_80001804,rodata,,80001804,80001804,,src/main/gol_animated_entity,literal,auto,
 D_80001808,rodata,,80001808,80001808,,src/main/gol_animated_entity,literal,auto,
@@ -543,9 +543,9 @@ D_80004690,rodata,,80004690,80004690,,src/main/gol_stream,literal,auto,"string "
 D_800047F0,rodata,,800047F0,800047F0,,src/main/gol_stream,literal,auto,"string """""
 D_800047F4,rodata,,800047F4,800047F4,,src/main/gol_stream,literal,auto,"string ""\\"""
 _vt.9GolStream,rodata,,800047F8,800047F8,,src/main/gol_stream,,tentative,
-D_80004870,rodata,,80004870,80004870,,src/main/gol_file_source,,auto,"string ""Error reading JAM file."" (D_80076620 points to it)"
-D_80004888,rodata,,80004888,80004888,,src/main/gol_file_source,,auto,
-D_8000488C,rodata,,8000488C,8000488C,,src/main/gol_file_source,,auto,
+D_80004870,rodata,,80004870,80004870,,src/main/gol_file_source,literal,auto,"string ""Error reading JAM file."" (D_80076620 points to it)"
+D_80004888,rodata,,80004888,80004888,,src/main/gol_file_source,literal,auto,
+D_8000488C,rodata,,8000488C,8000488C,,src/main/gol_file_source,literal,auto,
 _vt.13GolFileSource,rodata,,80004898,80004898,,src/main/gol_file_source,,tentative,
 _vt.14SaveFileSystem,rodata,,800048D0,800048D0,,src/main/save_file_system,,tentative,
 _vt.12SaveGameFile,rodata,,80004920,80004920,,src/main/save_game_file,,tentative,
@@ -1429,7 +1429,7 @@ getHeight__10GolImgFile,func,,8001EBA0,8001EBB0,,src/main/gol_img_file,,tentativ
 getStride__10GolImgFile,func,,8001EBAC,8001EBBC,,src/main/gol_img_file,,tentative,
 getWidth__10GolImgFile,func,,8001EBB8,8001EBC8,,src/main/gol_img_file,,tentative,
 isOpen__10GolImgFile,func,,8001EBC4,8001EBD4,,src/main/gol_img_file,,tentative,
-func_8001EBD0,func,,8001EBD0,8001EBE0,,src/main/gol_img_file,static,auto,local copy of Unk_80000AE0's inline destructor (_._12Unk_80000AE0)
+func_8001EBD0,func,,8001EBD0,8001EBE0,,src/main/gol_img_file,static,auto,local copy of GolFile's implicit destructor (_._7GolFile)
 poseSkeleton__17GolAnimatedEntityl,func,,8001EBF0,8001EC00,,src/main/gol_animated_entity,,tentative,
 playAnim__17GolAnimatedEntityllflll,func,,8001F038,8001F048,,src/main/gol_animated_entity,,tentative,
 update__17GolAnimatedEntityl,func,,8001F3A8,8001F3B8,,src/main/gol_animated_entity,,tentative,
@@ -2646,7 +2646,7 @@ load__11GolDirEntryP9GolStream,func,,80044BC8,80044BF8,,src/main/gol_file_source
 findFile__11GolDirEntryPCcP9GolStream,func,,80045078,800450A8,,src/main/gol_file_source,,tentative,
 findFolder__11GolDirEntryPCcP9GolStream,func,,80045114,80045144,,src/main/gol_file_source,,tentative,
 reset__11GolDirEntry,func,,800451B0,800451E0,,src/main/gol_file_source,,tentative,
-init__11GolDirEntry,func,,80045254,80045284,,src/main/gol_file_source,,tentative,
+__11GolDirEntry,func,,80045254,80045284,,src/main/gol_file_source,,tentative,
 GolDirEntry_SetHeapId,func,,8004527C,800452AC,,src/main/gol_file_source,,tentative,
 resetRoot__13GolFileSource,func,,80045288,800452B8,,src/main/gol_file_source,,tentative,
 read__13GolFileSourcelPvlPl,func,,800452A4,800452D4,,src/main/gol_file_source,,tentative,
@@ -3440,6 +3440,7 @@ gBmpReader,data,,8006F630,8006F6E0,,src/main/tiled_surface,global,tentative,GolB
 gTgaReader,data,,80070508,800705B8,,src/main/tiled_surface,global,tentative,GolTgaFile; constructed by tu_1AA60 static init
 D_80070AE4,data,,80070AE4,80070B94,,pad/main_80070AE4,,auto,linker padding after tiled_surface's .data
 gImgBlackColor,data,,80070AF0,80070BA0,,src/main/gol_img_file,,tentative,
+D_80070AF4,data,,80070AF4,80070BA4,,pad/main_80070AF4,,auto,linker padding after gol_img_file's .data
 gTrackDataHeap,data,,80070B00,80070BB0,,src/main/cmb_model_part_track_data,global,tentative,
 D_80070B04,data,,80070B04,80070BB4,,pad/main_80070B04,,auto,linker padding after tu_21010's .data
 gMaterialTableHeap,data,,80070B10,80070BC0,,src/main/gol_model_material_table,global,tentative,
@@ -3531,6 +3532,7 @@ gGolStreamSearchPaths,data,,80076608,800766B8,,src/main/gol_stream,global,tentat
 D_80076618,data,,80076618,800766C8,,pad/main_80076618,,auto,linker padding after tu_43DD0's .data
 gJamReadErrorMessage,data,,80076620,800766D0,,src/main/gol_file_source,,tentative,pointer to D_80004870
 gGolDirEntryHeapId,data,,80076624,800766D4,,src/main/gol_file_source,,tentative,directory heap id (func_8004527C)
+D_80076628,data,,80076628,800766D8,,pad/main_80076628,,auto,linker padding after gol_file_source's .data
 gGolStringTableHeapId,data,,80076630,800766E0,,src/main/gol_string_table,global,tentative,string table heap id (setHeapId)
 D_80076634,data,,80076634,800766E4,,pad/main_80076634,,auto,linker padding after tu_465A0's .data
 gIoErrorFormat,data,,80076640,800766F0,,src/main/gol_file_parser,,tentative,
@@ -3690,8 +3692,8 @@ gAudioSyncMQ,bss,,800AE1A0,800AE250,,src/main/mus_audio_driver,static,tentative,
 gAudioSyncMsgBuf,bss,,800AE1B8,800AE268,,src/main/mus_audio_driver,static,tentative,
 gAudioThread,bss,,800AE1C0,800AE270,,src/main/mus_audio_driver,static,tentative,
 gAudioThreadStack,bss,,800AE370,800AE420,,src/main/mus_audio_driver,static,tentative,
-gJamNameBuffer,bss,,800AE770,800AE820,,src/main/gol_file_source,,tentative,
-gJamLineBuffer,bss,,800AE780,800AE830,,src/main/gol_file_source,,tentative,
+gJamNameBuffer,bss,,800AE770,800AE820,,src/main/gol_file_source,static,tentative,
+gJamLineBuffer,bss,,800AE780,800AE830,,src/main/gol_file_source,static,tentative,
 sContRequestMQ,bss,,800AE7C0,800AE870,,src/main/n64_controller_system,static,tentative,
 sContRequestMsgBuf,bss,,800AE7E0,800AE890,,src/main/n64_controller_system,static,tentative,
 sContReplyMQ,bss,,800AE820,800AE8D0,,src/main/n64_controller_system,static,tentative,
@@ -4325,6 +4327,7 @@ D_800B60BC,rodata,,800B60BC,800B617C,,pad/seg2_800B60BC,,auto,linker padding aft
 jtbl_800B60C0,rodata,,800B60C0,800B6180,,src/seg2/headline_list,,auto,
 jtbl_800B60E0,rodata,,800B60E0,800B61A0,,src/seg2/headline_list,,auto,
 jtbl_800B6110,rodata,,800B6110,800B61D0,,src/seg2/headline_list,,auto,
+D_800B612C,rodata,,800B612C,800B61EC,,pad/seg2_800B612C,,auto,linker padding after headline_list's .rodata
 D_800B6130,rodata,,800B6130,800B61F0,,src/seg2/headline_db,,auto,object start before the first referenced label
 D_800B6138,rodata,,800B6138,800B61F8,,src/seg2/headline_db,literal,auto,
 D_800B613C,rodata,,800B613C,800B61FC,,src/seg2/headline_db,literal,auto,

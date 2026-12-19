@@ -8,9 +8,6 @@
 extern "C" {
 #endif
 
-extern const char D_80001620[];
-extern const char D_80001628[];
-extern const char D_800016A4[];
 extern ColorRGBA gImgBlackColor;
 
 #ifdef __cplusplus

@@ -7,13 +7,12 @@
   the render device (`vfunc8` picks the plain, rotated or yaw/pitch draw), keeps its bounding
   sphere from the model's, tests it against the camera frustum (`Frustum_TestSphere`). Ported from
   paperboy-n64 `src/gol_model_entity.cpp`.
-- Data owned: `.rodata` `_vt.14GolModelEntity` (still asm: it lies before the literals, and the
-  compiler would emit it after them), then the float literals (scope `literal`).
-- Types: `GolModelEntity` (new, `include/types/gol_model_entity.h`, `#pragma interface` so the
-  compiler leaves the vtable to the asm). paperboy-n64's `AnimData` is `GolModelBase` (same
+- Data owned: `.rodata` `_vt.14GolModelEntity`, then the float literals (scope `literal`).
+- Types: `GolModelEntity` (`include/types/gol_model_entity.h`). paperboy-n64's `AnimData` is `GolModelBase` (same
   fields at 0x04/0x08/0x24/0x30/0x40, vptr at 0x48, slots 16/17) and `AnimEntry` is
   `GolMaterial`; its `SceneRenderer` is `GolRenderDevice` (vptr at 0x12C, slots 35/41/43).
 - Versions: identical.
+- Built `-O3`, whole: every function is in the tail, in reverse source order, so the vtable comes before all the literals.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |

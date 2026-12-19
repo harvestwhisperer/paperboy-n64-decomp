@@ -1883,7 +1883,7 @@ main	80044BC8	load__11GolDirEntryP9GolStream	80044BF8	load__11GolDirEntryP9GolSt
 main	80045078	findFile__11GolDirEntryPCcP9GolStream	800450A8	findFile__11GolDirEntryPCcP9GolStream	same	1.000	39	39	asm/us/nonmatchings/src/main/gol_file_source/findFile__11GolDirEntryPCcP9GolStream.s
 main	80045114	findFolder__11GolDirEntryPCcP9GolStream	80045144	findFolder__11GolDirEntryPCcP9GolStream	same	1.000	39	39	asm/us/nonmatchings/src/main/gol_file_source/findFolder__11GolDirEntryPCcP9GolStream.s
 main	800451B0	reset__11GolDirEntry	800451E0	reset__11GolDirEntry	same	1.000	41	41	asm/us/nonmatchings/src/main/gol_file_source/reset__11GolDirEntry.s
-main	80045254	init__11GolDirEntry	80045284	init__11GolDirEntry	same	1.000	10	10	asm/us/nonmatchings/src/main/gol_file_source/init__11GolDirEntry.s
+main	80045254	__11GolDirEntry	80045284	__11GolDirEntry	same	1.000	10	10	asm/us/nonmatchings/src/main/gol_file_source/init__11GolDirEntry.s
 main	8004527C	GolDirEntry_SetHeapId	800452AC	GolDirEntry_SetHeapId	same	1.000	3	3	asm/us/nonmatchings/src/main/gol_file_source/GolDirEntry_SetHeapId.s
 main	80045288	resetRoot__13GolFileSource	800452B8	resetRoot__13GolFileSource	same	1.000	7	7	asm/us/nonmatchings/src/main/gol_file_source/resetRoot__13GolFileSource.s
 main	800452A4	read__13GolFileSourcelPvlPl	800452D4	read__13GolFileSourcelPvlPl	same	1.000	13	13	asm/us/nonmatchings/src/main/gol_file_source/read__13GolFileSourcelPvlPl.s

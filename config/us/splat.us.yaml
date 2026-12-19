@@ -723,7 +723,8 @@ segments:
       - [0x7022C, databin, pad/main_8006F62C]
       - [0x70230, .data, src/main/tiled_surface]
       - [0x716E4, databin, pad/main_80070AE4]
-      - [0x716F0, data, src/main/gol_img_file]
+      - [0x716F0, .data, src/main/gol_img_file]
+      - [0x716F4, databin, pad/main_80070AF4]
       - [0x71700, .data, src/main/cmb_model_part_track_data]
       - [0x71704, databin, pad/main_80070B04]
       - [0x71710, .data, src/main/gol_model_material_table]
@@ -790,12 +791,13 @@ segments:
       - [0x76D64, databin, pad/main_80076164]
       - [0x76D70, .data, src/main/input_event_queue]
       - [0x76D74, databin, pad/main_80076174]
-      - [0x76D80, data, src/main/input_device]
+      - [0x76D80, .data, src/main/input_device]
       - [0x76F80, .data, src/main/string_hash_table]
       - [0x76F84, databin, pad/main_80076384]
       - [0x76F90, .data, src/main/gol_stream]
       - [0x77218, databin, pad/main_80076618]
-      - [0x77220, data, src/main/gol_file_source]
+      - [0x77220, .data, src/main/gol_file_source]
+      - [0x77228, databin, pad/main_80076628]
       - [0x77230, .data, src/main/gol_string_table]
       - [0x77234, databin, pad/main_80076634]
       - [0x77240, .data, src/main/gol_file_parser]
@@ -871,7 +873,7 @@ segments:
       - { start: 0x79AE0, type: .bss, vram: 0x8008CB10, name: src/main/n64_render_context }
       - { start: 0x79AE0, type: bss, vram: 0x800AE128, name: pad/main_800AE128 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE130, name: src/main/mus_audio_driver }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE770, name: src/main/gol_file_source }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE770, name: src/main/gol_file_source }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE7C0, name: src/main/n64_controller_system }
       - { start: 0x79AE0, type: bss, vram: 0x800AE888, name: pad/main_800AE888 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE890, name: lib/libmus/src/player }
@@ -989,6 +991,7 @@ segments:
       - [0x7E240, .rodata, src/seg2/ui_commands]
       - [0x7E49C, rodatabin, pad/seg2_800B60BC]
       - [0x7E4A0, .rodata, src/seg2/headline_list]
+      - [0x7E50C, rodatabin, pad/seg2_800B612C]
       - [0x7E510, .rodata, src/seg2/headline_db]
       - [0x7E570, .rodata, src/seg2/round_hud]
       - [0x7E910, .rodata, src/seg2/ui_manager]

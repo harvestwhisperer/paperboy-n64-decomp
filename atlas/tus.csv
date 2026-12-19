@@ -1109,3 +1109,6 @@ pad/seg2_801258E8,pad,,,split,linker padding after cinema_state's .data
 pad/seg2_801295F4,pad,,,split,linker padding after ui_manager's .bss
 pad/seg2_801258A4,pad,,,split,linker padding after game_session's .data
 pad/seg2_800B1AD4,pad,,,split,linker padding after game_session's .rodata
+pad/main_80076628,pad,,,split,linker padding after gol_file_source's .data
+pad/main_80070AF4,pad,,,split,linker padding after gol_img_file's .data
+pad/seg2_800B612C,pad,,,split,linker padding after headline_list's .rodata

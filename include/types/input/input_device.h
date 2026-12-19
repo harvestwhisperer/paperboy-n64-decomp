@@ -1,8 +1,6 @@
 #ifndef INPUT_INPUT_DEVICE_H
 #define INPUT_INPUT_DEVICE_H
 
-#pragma interface
-
 #include "common.h"
 
 extern "C" {

@@ -8,12 +8,13 @@
   Input codes carry the device type in the top nibble (0x1/0x2/0x3 buttons, 0x4 analog).
 - Strings: none.
 - Data owned: `sEmptyCodeName` (.rodata: the zeroed `u16[4]` entry returned for an unknown code, a
-  static local of the inline helper `emptyEntry`; scope `static`), `_vt.11InputDevice` (still
-  `INCLUDE_RODATA`: `#pragma interface` keeps the compiler from emitting it), four float
+  static local of the inline helper `emptyEntry`; scope `static`), `_vt.11InputDevice`, four float
   literals `D_800045D0`-`D_800045DC` (pi, 2pi, pi/8, pi/4; scope `literal`), `gIdentityCodeMap`
   (.data: the identity code map the constructor fills).
 - Types: `InputDevice`, `InputDevice::Callback` (`include/types/input/input_device.h`), unchanged.
 - Versions: same code in us and pal.
+- Built `-O3`, whole: `sendAxisChange` and `updateRepeat` in place, the rest in the tail in reverse source order (the vtable
+  comes before the literals of `getDirection`).
 - Source: paperboy-n64 `src/input/input_device.cpp`, unchanged but for this project's names.
 
 ## Functions (ROM order)

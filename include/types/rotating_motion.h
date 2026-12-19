@@ -1,8 +1,6 @@
 #ifndef ROTATING_MOTION_H
 #define ROTATING_MOTION_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/motion_state.h"

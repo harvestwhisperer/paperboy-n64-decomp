@@ -1399,7 +1399,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B4E00	D_800B4E00	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B4E04	D_800B4E04	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B4E08	D_800B4E08	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
-800B4E0C	sChaseCameraUp	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
+800B4E0C	D_800B4E0C	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B4E18	D_800B4E18	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B4E1C	D_800B4E1C	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
 800B4E20	D_800B4E20	rodata	src/seg2/chase_camera	ref	src/seg2/chase_camera
