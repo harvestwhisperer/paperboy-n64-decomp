@@ -87,6 +87,7 @@ O3_SRCS := \
     src/seg2/route_map.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \
+    src/seg2/tutorial.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
     src/seg3/level_sign.cpp \
