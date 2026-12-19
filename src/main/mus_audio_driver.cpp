@@ -2,6 +2,7 @@
 #include "types/audio.h"
 #include "types/gol_stream.h"
 #include "src/main/mus_audio_driver.h"
+#include "src/main/mus_music_bank.h"
 #include "src/main/mus_sound_bank.h"
 #include "src/main/rom_file.h"
 #include "src/main/heap_pool_global.h"

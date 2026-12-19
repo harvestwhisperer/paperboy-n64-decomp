@@ -4,6 +4,8 @@
 #include "common.h"
 
 extern "C" {
+extern s32 gMusicBankHeapId;
+
 void MusMusicBank_SetHeapId(s32);
 }
 

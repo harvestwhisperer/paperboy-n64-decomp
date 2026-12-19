@@ -4,7 +4,6 @@
 #include "common.h"
 #include "types/mus_song.h"
 #include "lib/libmus/src/libmus.h"
-#include "types/gol_stream.h"
 #include "types/audio_driver.h"
 #include "types/sound_source.h"
 #include "types/mus_sound_voice.h"
@@ -14,6 +13,7 @@ class GameComponent;
 class GameSessionBase;
 class GolDirEntry;
 class GolFileSource;
+class RomFile;
 class Unk_8000C74C;
 class GolApp;
 class GolPlatform;

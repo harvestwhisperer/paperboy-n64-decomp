@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (481) ----
+// ---- .data (482) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9275,6 +9275,7 @@ gAudioSyncReplyMsg = 0x800740D4;
 gAudioSyncRequestMsg = 0x800740F4;
 gAudioDriverHeapId = 0x80074114;
 gMusicBankHeapId = 0x80074120;
+D_80074124 = 0x80074124;
 gSongHeapId = 0x80074130;
 D_80074134 = 0x80074134;
 gSoundBankHeapId = 0x80074140;

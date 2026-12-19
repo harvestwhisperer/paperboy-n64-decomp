@@ -3499,7 +3499,8 @@ gAudioThreadStarted,data,,800740D0,80074180,,src/main/mus_audio_driver,,tentativ
 gAudioSyncReplyMsg,data,,800740D4,80074184,,src/main/mus_audio_driver,,tentative,
 gAudioSyncRequestMsg,data,,800740F4,800741A4,,src/main/mus_audio_driver,,tentative,
 gAudioDriverHeapId,data,,80074114,800741C4,,src/main/mus_audio_driver,,tentative,
-gMusicBankHeapId,data,,80074120,800741D0,,src/main/mus_audio_driver,,tentative,
+gMusicBankHeapId,data,,80074120,800741D0,,src/main/mus_music_bank,,tentative,
+D_80074124,data,,80074124,800741D4,,pad/main_80074124,,auto,linker padding after mus_music_bank's .data
 gSongHeapId,data,,80074130,800741E0,,src/main/mus_song,global,tentative,heap id for songs (func_8003E42C sets it)
 D_80074134,data,,80074134,800741E4,,pad/main_80074134,,auto,linker padding after tu_3EE50's .data
 gSoundBankHeapId,data,,80074140,800741F0,,src/main/mus_sound_bank,global,tentative,heap id for sound banks (func_8003F97C sets it)

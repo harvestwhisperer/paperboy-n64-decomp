@@ -1,6 +1,7 @@
 #include "common.h"
-#include "types/audio.h"
+// Ahead of audio.h: the local copy of GolFile's vtable comes after this TU's (reverse order of definition).
 #include "types/gol_stream.h"
+#include "types/audio.h"
 #include "src/main/mus_sound_bank.h"
 #include "src/main/rom_file.h"
 #include "src/main/heap_pool_global.h"

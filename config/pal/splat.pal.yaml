@@ -777,6 +777,8 @@ segments:
       - [0x74D70, .data, src/main/n64_zbuffer]
       - [0x74D74, databin, pad/main_800740C4]
       - [0x74D80, data, src/main/mus_audio_driver]
+      - [0x74DD0, .data, src/main/mus_music_bank]
+      - [0x74DD4, databin, pad/main_80074124]
       - [0x74DE0, .data, src/main/mus_song]
       - [0x74DE4, databin, pad/main_80074134]
       - [0x74DF0, .data, src/main/mus_sound_bank]

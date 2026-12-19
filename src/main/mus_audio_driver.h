@@ -14,7 +14,6 @@ extern s32 gAudioThreadStarted;
 extern OSScMsg gAudioSyncReplyMsg;
 extern OSScMsg gAudioSyncRequestMsg;
 extern s32 gAudioDriverHeapId;
-extern s32 gMusicBankHeapId;
 extern u8 gAudioScClient[];
 extern OSMesgQueue gAudioThreadMQ;
 extern OSMesg gAudioThreadMsgBuf[];
