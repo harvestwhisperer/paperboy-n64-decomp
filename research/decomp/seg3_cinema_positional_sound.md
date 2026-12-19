@@ -6,8 +6,7 @@
   with squared min/max distances, placed at a fixed position (token 0x39), at the attached
   object (0x3A) or at a joint of the attached jointed model (0x3B), and keeps the source's
   position and velocity on it while it plays (`updatePositional__21CinemaPositionalSound`, from the player's update).
-- Strings: none. Data owned: the vtable (compiled, `#pragma implementation`: the two resets
-  and the constructor are an inline tail after it, in reverse order of definition), the
+- Strings: none. Data owned: the vtable (compiled), the
   compiled jump table and the 100.0f/500.0f literals of its two resets; then linker padding
   (`pad/seg3_80129CE8`).
 - Types: `include/types/cinema_positional_sound.h`.
@@ -16,8 +15,8 @@
 `flags`: 1 fixed position, 2 at the object, 4 at joint `joint`, 8 the source has been heard
 playing (the update stops the element once it is not any more).
 
-`startAt__21CinemaPositionalSoundP5Vec3fN21` (vfunc3) has `startSourceAt__21CinemaPositionalSoundP5Vec3f`'s body inlined; the source keeps it once, as a
-`static inline` helper used by both. It sets the volume through `voice` (cinema_sound's field,
+`startAt__21CinemaPositionalSoundP5Vec3fN21` (vfunc3) has `startSourceAt__21CinemaPositionalSoundP5Vec3f`'s body inlined (a call to it, `-O3`); `begin` is
+defined before it and calls it. Both take the source's setters (pitch, position, distances) to stay on their sides of the size limit. It sets the volume through `voice` (cinema_sound's field,
 unused by this class and normally NULL), not through the source: likely a game bug.
 
 ## Functions (ROM order)

@@ -2,7 +2,7 @@
 #include "types/scene/n64_skeleton.h"
 #include "types/gol_model_entity.h"
 #include "types/gol_camera_base.h"
-#include "src/main/gdb_vertex_array.h"
+#include "src/main/frustum.h"
 #include "src/main/math.h"
 #include "ultra_gu.h"
 

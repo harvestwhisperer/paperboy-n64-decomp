@@ -33,48 +33,65 @@ static inline u32 Billboard_frameSize(N64Billboard* b) {
     return b->frameSize;
 }
 
+// The surface's height as an unsigned word.
+static inline u32 Surface_height(GolSurface* s) {
+    return s->unk28;
+}
+
+static inline GolSurface* Material_texture(GolMaterial* m) {
+    return m->texture;
+}
+
+static inline void Billboard_setVerts(N64Billboard* b, Vtx* verts) {
+    b->verts = verts;
+}
+
+static inline void Billboard_setFrameSize(N64Billboard* b, u32 frameSize) {
+    b->frameSize = frameSize;
+}
+
 // Sets the frame layout from the texture's width: frames per row of the strip (1 to 4, the
 // texture is 32, 64, 96, 128, 192 or 256 texels wide) and the vertex table for them.
 void N64Billboard::setImage(GolMaterial* obj, f32 width, f32 height, f32 radius) {
     s32 perRow;
     GolBillboard::setImage(obj, width, height, radius);
-    GolSurface* tex = obj->texture;
+    GolSurface* tex = Material_texture(obj);
     u32 w = Surface_width(tex);
     switch (w) {
         case 0x20:
         case 0x40:
             perRow = 1;
-            this->verts = gBillboardQuads1;
-            this->frameSize = w;
+            Billboard_setVerts(this, gBillboardQuads1);
+            Billboard_setFrameSize(this, w);
             break;
         case 0x60:
             perRow = 3;
-            this->verts = gBillboardQuads3;
-            this->frameSize = 0x20;
+            Billboard_setVerts(this, gBillboardQuads3);
+            Billboard_setFrameSize(this, 0x20);
             break;
         case 0x80:
             perRow = 2;
-            this->verts = gBillboardQuads2;
-            this->frameSize = 0x40;
+            Billboard_setVerts(this, gBillboardQuads2);
+            Billboard_setFrameSize(this, 0x40);
             break;
         case 0xC0:
             perRow = 3;
-            this->verts = gBillboardQuads3;
-            this->frameSize = 0x40;
+            Billboard_setVerts(this, gBillboardQuads3);
+            Billboard_setFrameSize(this, 0x40);
             break;
         case 0x100:
             perRow = 4;
-            this->verts = gBillboardQuads4;
-            this->frameSize = 0x40;
+            Billboard_setVerts(this, gBillboardQuads4);
+            Billboard_setFrameSize(this, 0x40);
             break;
         default:
             __assert("", NULL, 0, NULL);
             break;
     }
-    if (tex->unk28 & 0x1F) {
+    if (Surface_height(tex) & 0x1F) {
         __assert("", NULL, 0, NULL);
     }
-    s32 rows = tex->unk28 >> 5;
+    s32 rows = Surface_height(tex) >> 5;
     this->frameWidth = width / perRow;
     this->frameHeight = height / rows;
     this->frames = rows * perRow;

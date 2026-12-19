@@ -10,11 +10,9 @@
 - Data owned: `.rodata` `D_800B4880` (`""`, the asserts' message; an unused inline function's literal here), `D_800B4884` (literal), the vtable
   `_vt.13LongNameTable` (`_vt.13LongNameTable`, key function `vfunc2`), `sPrimeCapacities` (the primes, a
   static const array after the vtable), then junk (`pad/seg2_800B4908`).
-- Types: `include/types/long_name_table.h` (`#pragma interface`; this TU its implementation): the
-  hash, `hasEntries`, constructor and destructor are inline, emitted after the vtable in
-  reverse order.
-- Probably built `-O3` like `gol_name_table`: with `init`, `clear`, `addName` first in the source and no inline keyword the `.rodata` is the
-  ROM's without a helper, but `addName` counts 89 to 91 RTL instructions (486 wordings tried) and the tail takes at most 88.
+- Types: `include/types/long_name_table.h`.
+- Emission: `-O3`, every function in the tail. `addName` fits (87 instructions, the limit is 88) with a plain `while` loop, the message buffer
+  declared in the block that uses it, and `hash` returning through a local.
 - Versions: identical.
 
 ## Functions (ROM order)

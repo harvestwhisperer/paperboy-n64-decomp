@@ -62,12 +62,12 @@
 | `func_8013F1CC`..`select__14UiRoundResults` | slots 74..62 | matching |
 
 ## Layout
-- Everything after the vtable is the class's inline members, emitted by `#pragma implementation` in
-  reverse order of definition (`select` first in the source, the destructor last). Their literals
+- `-O3`: the functions after `advanceStep` are the tail, in reverse order of definition (`select` first in the source, the
+  destructor and `focusOut` last). Their literals
   stand where they are parsed, which places them: `drawPoints` ("You got %d points") between
   `drawHitTally` and `drawBossOutcome`, `animateMedal` before `drawLevelResults`.
-- `render` inlines `drawStep` but calls `drawMap`, and `countMapHits` calls `countMissedHouses`: an inline
-  member defined after its caller is called.
+- `render` inlines `drawStep` but calls `drawMap`, and `countMapHits` calls `countMissedHouses`: a
+  function defined after its caller is called.
 
 ## Open questions
 - Which header's inline function leaves the "NULL" at the head of `.rodata`.

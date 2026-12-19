@@ -13,10 +13,11 @@
   (`pad/main_800019C4`); `.data` `gTrackDataHeap` (heap id for the arrays, initially -1; defined in
   the C), then padding (`pad/main_80070B04`).
 - Types: `CmbModelPartTrackData`, `CmbModelPartTrack`, `Quat4b`
-  (`include/types/cmb_model_part_track_data.h`, `#pragma interface`; this TU has the
-  `#pragma implementation`, so the inline members are emitted here after the vtable);
+  (`include/types/cmb_model_part_track_data.h`);
   `GolTextParser` (paperboy-n64's OtherBird) and its leaf `GolTrackTextParser`
   (`include/types/gol_text_parser.h`, new).
+- Emission: `-O3`; `load` to `sampleRotation` in place, the rest the tail. `load` asks whether a file is loaded through an inline function: three
+  instructions more, which keep it in place.
 - Versions: identical code; the junk after the `.rodata` differs.
 
 ## Functions (ROM order)
@@ -26,11 +27,11 @@
 | `read__21CmbModelPartTrackDataP13GolFileParser` | parse the `{ OFFSET [..] ROTATION [..] TIME [..] }` blocks | | matching | |
 | `sampleOffset__21CmbModelPartTrackDataP5Vec3fP17CmbModelPartTrackfl` | sample a track's offset at a time | | matching | |
 | `sampleRotation__21CmbModelPartTrackDataPfP17CmbModelPartTrackfl` | sample a track's rotation at a time | | matching | |
-| `getRotation__21CmbModelPartTrackDatalPf` | rotation i as four floats | | matching (inline) | |
-| `setHeap__21CmbModelPartTrackDatal` | static: sets `gTrackDataHeap` | | matching (inline) | |
-| `mirrorY__21CmbModelPartTrackData` | mirror: negates offset y and rotation y, w | | matching (inline) | |
-| `free__21CmbModelPartTrackData` | frees the arrays | | matching (inline) | |
-| `_._21CmbModelPartTrackData`, `__21CmbModelPartTrackData` | destructor, constructor | | matching (inline) | |
+| `getRotation__21CmbModelPartTrackDatalPf` | rotation i as four floats | | matching | |
+| `setHeap__21CmbModelPartTrackDatal` | static: sets `gTrackDataHeap` | | matching | |
+| `mirrorY__21CmbModelPartTrackData` | mirror: negates offset y and rotation y, w | | matching | |
+| `free__21CmbModelPartTrackData` | frees the arrays | | matching | |
+| `_._21CmbModelPartTrackData`, `__21CmbModelPartTrackData` | destructor, constructor | | matching | |
 | `_._18GolTrackTextParser` | local copy of the text parser's implicit destructor | local vtable | matching | |
 
 ## Reported to the coordinator

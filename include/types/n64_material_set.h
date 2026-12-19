@@ -53,6 +53,29 @@ struct GolMaterialDatabase : GolNameTable {
 };
 SIZE_ASSERT(GolMaterialDatabase, 0x1C);
 
+inline void GolMaterialDatabase::setNext(GolMaterialDatabase* n) {
+    next = n;
+}
+
+inline GolMaterialDatabase* GolMaterialDatabase::getNext() {
+    return next;
+}
+
+inline u32 GolMaterialDatabase::getCount() {
+    return count;
+}
+
+inline GolMaterial* GolMaterialDatabase::findMaterial(const char* name) {
+    if (entries == NULL) {
+        return NULL;
+    }
+    return (GolMaterial*)findByName(name);
+}
+
+inline s32 GolMaterialDatabase::hasDevice() {
+    return device != NULL;
+}
+
 // A set of `count` materials.
 struct N64MaterialSet : GolMaterialDatabase {
     /* 0x1C */ N64Material* materials;

@@ -1,9 +1,6 @@
 #ifndef OBJECT_NAME_TABLE_H
 #define OBJECT_NAME_TABLE_H
 
-// The inline members are emitted (global) in object_name_table only.
-#pragma interface
-
 #include "common.h"
 
 class GameObject;

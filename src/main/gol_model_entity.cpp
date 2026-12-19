@@ -2,7 +2,7 @@
 #include "types/gol_model_entity.h"
 #include "types/gol_material.h"
 #include "types/render/gol_render_device.h"
-#include "src/main/gdb_vertex_array.h"
+#include "src/main/frustum.h"
 #include "types/gol_camera_base.h"
 
 // Built -O3 (Makefile O3_SRCS): every function is emitted at the end of the TU in reverse order.

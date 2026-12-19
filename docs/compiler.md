@@ -42,8 +42,8 @@ tools/compare_func.py -t <tc> [--opt="-O2"] [--as asn64|modern] research/compile
 | KMC GCC 2.7.2 `cc1plus` + KMC as | 1 |
 
 2.7.2 leaves the `jr $ra` slot empty and schedules differently. Flags with 2.8.1: `-O2`, `-O3`,
-`-O2 -g` and `-O2 -fno-builtin` all give 8/8, `-O1` 1/8. The build uses `-O2`; `-O3` would only
-differ by inlining (watch for small `static` functions missing from the ROM). `pal`: the same
+`-O2 -g` and `-O2 -fno-builtin` all give 8/8, `-O1` 1/8. Those probes don't
+inline; the emission order tells `-O3` for all the game's C++ (pass 19), which the build uses. `pal`: the same
 probes at their `pal` addresses match (6 directly; `lzss_decompress` and `HeapPool::alloc` differ
 only by splat's boundaries in `pal`, a junk tail word and a split made by a junk `jal`).
 
@@ -809,7 +809,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   order of definition, the static pair (created last, `I` after `D`) first; larger functions
   come out in place. With the source in that order, n64_app and gol_font_base match whole and
   tiled_surface too; game_main's pair and functions match. The tail of small functions after
-  `_GLOBAL_.D` is the same TU's. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and
+  `_GLOBAL_.D` is the same TU's. The Makefile's `O3_SRCS` (every game `.cpp`) is built `-O3` (`check-nm` and
   `compare_func` follow it). A `static` global's pair is named
   after the source file (`_GLOBAL_.I.src_main_n64_app.cpp`), a TU with an earlier public
   definition after that (`_GLOBAL_.I.Game_InitHeaps`); a plain uninitialised global goes to
@@ -1033,9 +1033,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`getLink__9UiElementl`).
 - `-O3` is not ruled out by tiny functions between larger ones: everything from the first of them on may be the
   deferred tail (`controller_pak_menu`: `focusIn` to the destructor, with `select`, `pressUp`, `pressDown` before the
-  constructor). A large function that repeats a small later one (`deleteNote`, `hideDeleteButtons`) inlined it. What does
-  not fit is a small function before a large one that cannot be deferred (`touchPak`, 8 instructions, in
-  pak_save_menu, which matches at `-O2` with the repeated bodies as `static inline` helpers).
+  constructor). A large function that repeats a small later one (`deleteNote`, `hideDeleteButtons`) inlined it. A tiny
+  function before large ones that cannot be deferred was large before its dead code went (`touchPak`, see the end).
 - `x->kind == 8` as `xori; beqz` before a constant result is an inlined `return kind == 8;`
   (`isListItem__9UiElement`); written in place it is `li; beq`.
 - `e->f(); while ((e = e->next()) != NULL) e->f();` merges the two calls and keeps the argument's copy in the
@@ -1514,5 +1513,22 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   strings, a callee it calls (`jal`: defined after it) or inlines (defined before it) decide it (`read__21GolModelMaterialTable...`, 1 place of 10).
 - Two vtables in one `.rodata`, the second class's strings between them at a 16-aligned address: two objects (`cinema_image`).
 - A long run of strings no code refers to is an unused inline function's literals, not padding (padding is under 16 bytes): `object_desc`.
-- The whole game is probably `-O3`: 142 of the last 189 `-O2` TUs match at `-O3` with their functions put as large ones in ROM order, then small ones in reverse ROM order.
-  Open: the 20 that don't (`research/decomp/pass18.md`).
+- The whole game's C++ is `-O3` (pass 19): all 337 files match, three of them with a draft. Nothing in the ROM needs `-O2`; 27 files give the same code at
+  both. A file that seems to need `-O2` has one of these:
+  - helper copies: a `static inline` twin of a method is the method itself, inlined where it is defined first and called where it is defined later
+    (`object_name_table`, `cinema_scene`, `nnsched`);
+  - two objects without a pad between them: at a 16-aligned address, large functions again behind a tail, or calls to a small function that stands
+    earlier in the source (`sfx_bank`, `frustum`, `object_behavior`, `boot_ctors`);
+  - a function a few instructions on the wrong side of the limit (below).
+- The size limit, exactly (`integrate.c`; L = 8 * (8 + parameters), `this` included): in place when the highest uid is over 3 * L, or when it is over L and
+  there are L or more instructions behind the parameters'. 87 of 88 is deferred, 88 is not (`addName__13LongNameTablePCcPv`).
+- What moves the count without moving the code. Up: a getter 1 to 3, a setter about 4 uids and often no instruction, `else` after a `return` 1.
+  Down: `while (c)` against `while (1) { if (!c) break; ...` 3, a block's own variable instead of one at the top 1, a result through a local
+  (`slot = value % n; return slot;`) against `return value % n;` 1, `delete[] p` without `if (p != NULL)` 2 to 6 (it tests by itself).
+- Dead code counts: the size is taken before jump.c. A few instructions in place among large functions, with an unused local on the stack or a
+  literal nobody reads, had an early `return` in front of the old body (`touchPak__11PakSaveMenu`).
+- Accessors at the end of an object that no code calls are the header's inline ones: write the callers with them. `for (n = list; n != NULL; n = n->getNext())`
+  is rotated, the same as a `while` with `n = n->getNext();` last in the body is not (`restore__15GolRenderDevice`).
+- `pak->getState() == 0x13 || pak->getState() == 1` gives the two compares and the flag by itself; on the field it took a `changed` local
+  (`rereadPakStatus__11PakSaveMenu`).
+- A large function in the middle of the tail is declared `inline` (`resolveHit__17GolBoundingVolume`).

@@ -43,15 +43,15 @@ static inline void vec3_add(Vec3f* a, Vec3f* b, Vec3f* out) {
     out->z = a->z + b->z;
 }
 
-inline GolBoundingVolume::GolBoundingVolume() {
+GolBoundingVolume::GolBoundingVolume() {
     reset();
 }
 
-inline GolBoundingVolume::~GolBoundingVolume() {
+GolBoundingVolume::~GolBoundingVolume() {
     release();
 }
 
-inline void GolBoundingVolume::reset() {
+void GolBoundingVolume::reset() {
     this->numNodes = 0;
     this->nodes = NULL;
     this->mesh = NULL;
@@ -124,7 +124,7 @@ void GolBoundingVolume::load(GolRenderDevice* ctx, const char* path, s32 useBina
     delete file;
 }
 
-inline void GolBoundingVolume::release() {
+void GolBoundingVolume::release() {
     if (this->nodes != NULL) {
         GdbVertexArray* m = this->mesh;
         if (m != NULL) {
@@ -145,7 +145,7 @@ inline void GolBoundingVolume::release() {
     }
 }
 
-inline void GolBoundingVolume::readVertices(GolFileParser* file) {
+void GolBoundingVolume::readVertices(GolFileParser* file) {
     if (this->mesh != NULL) {
         file->parseError(0x12);
     }
@@ -159,7 +159,7 @@ inline void GolBoundingVolume::readVertices(GolFileParser* file) {
     m->read(file);
 }
 
-inline void GolBoundingVolume::readFaces(GolFileParser* file) {
+void GolBoundingVolume::readFaces(GolFileParser* file) {
     this->numFaces = file->beginArray();
     Heap_PushId(gBoundingVolumeHeapId);
     this->faces = new BspFace[this->numFaces];
@@ -404,7 +404,7 @@ s32 GolBoundingVolume::rayTest(Vec3f* start, Vec3f* end, GolTriangle* triData, V
     }
 }
 
-inline s32 GolBoundingVolume::containsPoint(Vec3f* point) {
+s32 GolBoundingVolume::containsPoint(Vec3f* point) {
     Vec3f offset;
     BspNode* node;
     Vec3f* verts;
@@ -524,28 +524,28 @@ void BoundingVolume_MirrorY(GolBoundingVolume* self) {
     }
 }
 
-void BoundingVolume_SetHeapId(s32 heapId) {
-    gBoundingVolumeHeapId = heapId;
-}
-
-inline void BspNode::setNormal(Vec3f* in) {
+void BspNode::setNormal(Vec3f* in) {
     this->nx = in->x;
     this->ny = in->y;
     this->nz = in->z;
 }
 
-inline void BspNode::setNormalFromInt(s32 x, s32 y, s32 z) {
+void BspNode::setNormalFromInt(s32 x, s32 y, s32 z) {
     this->nx = (f32)x * (1.0f / (1 << 30));
     this->ny = (f32)y * (1.0f / (1 << 30));
     this->nz = (f32)z * (1.0f / (1 << 30));
 }
 
-inline void BspNode::getNormal(Vec3f* out) {
+void BspNode::getNormal(Vec3f* out) {
     out->x = this->nx;
     out->y = this->ny;
     out->z = this->nz;
 }
 
-inline f32 BspNode::dot(Vec3f* v) {
+f32 BspNode::dot(Vec3f* v) {
     return v->x * this->nx + v->y * this->ny + v->z * this->nz;
+}
+
+void BoundingVolume_SetHeapId(s32 heapId) {
+    gBoundingVolumeHeapId = heapId;
 }

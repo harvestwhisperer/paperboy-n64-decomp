@@ -1,22 +1,6 @@
 #include "common.h"
 #include "types/pak_manager.h"
 
-s32 PakManager::hasSystem() {
-    return this->system != NULL;
-}
-
-N64ControllerSystem* PakManager::getSystem() {
-    return this->system;
-}
-
-u32 PakManager::getCompanyCode() {
-    return this->companyCode;
-}
-
-s32 PakManager::getGameCode() {
-    return this->gameCode;
-}
-
 PakManager::PakManager() {
     this->system = NULL;
     this->plugged = 0;

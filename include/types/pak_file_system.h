@@ -15,8 +15,8 @@ struct PakFileSystem : public SaveFileSystem {
         return this->unkC != NULL;
     }
 
-    char* getPfs() {
-        return (char*)&this->pfs;
+    OSPfs* getPfs() {
+        return &this->pfs;
     }
 
     PakManager* getManager() {

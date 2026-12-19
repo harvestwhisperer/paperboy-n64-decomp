@@ -14,9 +14,8 @@
 - Types: `N64Billboard` (`include/types/scene/n64_billboard.h`): `frameHeight` 0x58, `frameWidth` 0x5C, `verts` 0x60,
   `frameSize` 0x64 (frame width in texels), `frames` 0x66.
 - Versions: identical.
-- Emission: `-O2`, ROM order. Not settled: at `-O3` the code is the same, but `setImage__12N64BillboardP11GolMaterialfff` (102 RTL instructions,
-  limit 104) goes to the tail behind `setAnimEntry`, where the ROM has it first. Getters for the texture and its height bring it to 107, still
-  not over the limit; nothing in the ROM says which wording would.
+- Emission: `-O3`; only `setAnimEntry` is in the tail. `setImage` stays in place by its uid count (320, limit 312), with setters for `verts` and
+  `frameSize` and getters for the texture and its size; other helpers of that size would do as well.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |

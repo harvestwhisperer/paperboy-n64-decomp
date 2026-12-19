@@ -57,50 +57,50 @@ static inline s32 gotAllCoins(UiRoundResults* r) {
            (s8)r->sub->countLevelFlags((u8)r->sub->levelIndex) > r->sub->unk15C;
 }
 
-inline void UiRoundResults::select() {
+void UiRoundResults::select() {
 }
 
-inline s32 UiRoundResults::pressRight() {
+s32 UiRoundResults::pressRight() {
     return 1;
 }
 
-inline s32 UiRoundResults::pressLeft() {
+s32 UiRoundResults::pressLeft() {
     return 1;
 }
 
-inline void UiRoundResults::releaseRight() {
+void UiRoundResults::releaseRight() {
 }
 
-inline void UiRoundResults::releaseLeft() {
+void UiRoundResults::releaseLeft() {
 }
 
-inline s32 UiRoundResults::pressDown() {
+s32 UiRoundResults::pressDown() {
     return 1;
 }
 
-inline void UiRoundResults::releaseDown() {
+void UiRoundResults::releaseDown() {
 }
 
-inline s32 UiRoundResults::pressUp() {
+s32 UiRoundResults::pressUp() {
     return 1;
 }
 
-inline void UiRoundResults::releaseUp() {
+void UiRoundResults::releaseUp() {
 }
 
-inline void UiRoundResults::vfunc71() {
+void UiRoundResults::vfunc71() {
 }
 
-inline void UiRoundResults::vfunc72() {
+void UiRoundResults::vfunc72() {
 }
 
-inline void UiRoundResults::vfunc73() {
+void UiRoundResults::vfunc73() {
 }
 
-inline void UiRoundResults::vfunc74() {
+void UiRoundResults::vfunc74() {
 }
 
-inline void UiRoundResults::reset() {
+void UiRoundResults::reset() {
     UiElement::reset();
     focused = 0;
     gResultsStep = 3;
@@ -121,7 +121,7 @@ inline void UiRoundResults::reset() {
     names = NULL;
 }
 
-inline void UiRoundResults::updateSubscriberCount() {
+void UiRoundResults::updateSubscriberCount() {
     subscribers = 0;
     LevelSlotFlags_Slot* slot = stats->slots.slots;
     for (s32 i = 0; i < gRouteMap->count; i++) {
@@ -138,7 +138,7 @@ inline void UiRoundResults::updateSubscriberCount() {
     }
 }
 
-inline void UiRoundResults::updateHitCount() {
+void UiRoundResults::updateHitCount() {
     hits = 0;
     LevelSlotFlags_Slot* slots = stats->slots.slots;
     for (s32 i = 0; i < gRouteMap->count; i++) {
@@ -149,7 +149,7 @@ inline void UiRoundResults::updateHitCount() {
 }
 
 // Draws the map and the step's results.
-inline void UiRoundResults::drawStep() {
+void UiRoundResults::drawStep() {
     drawMap();
     switch (gResultsStep) {
         case 3:
@@ -168,7 +168,7 @@ inline void UiRoundResults::drawStep() {
     }
 }
 
-inline void UiRoundResults::func_8013EFB4() {
+void UiRoundResults::func_8013EFB4() {
 }
 
 // Draws the "PAPR" marker on each subscriber's house that was hit, projected from the route map
@@ -451,7 +451,7 @@ void UiRoundResults::drawHitTally() {
 }
 
 // "You got %d points".
-inline void UiRoundResults::drawPoints() {
+void UiRoundResults::drawPoints() {
     char text[0x80];
     TextRenderer* tr = gTextRenderer;
     tr->scale = 1.2f;
@@ -464,14 +464,14 @@ inline void UiRoundResults::drawPoints() {
 }
 
 // Draws the route map.
-inline void UiRoundResults::drawMap() {
+void UiRoundResults::drawMap() {
     GolRenderDevice* dev = (GolRenderDevice*)gGameContextPtr->unk48->unk78;
     dev->disableZBuffer(0);
     map->drawScreen();
     dev->enableZBuffer();
 }
 
-inline void UiRoundResults::updateHouseCount() {
+void UiRoundResults::updateHouseCount() {
     houses = 0;
     for (s32 i = 0; i < gRouteMap->count; i++) {
         s32 delivered = map->unk70[i];
@@ -483,12 +483,12 @@ inline void UiRoundResults::updateHouseCount() {
     map->unk48 = 0;
 }
 
-inline void UiRoundResults::startHouseCount() {
+void UiRoundResults::startHouseCount() {
     unk1B0 = 1;
     updateHouseCount();
 }
 
-inline void UiRoundResults::countMapHits() {
+void UiRoundResults::countMapHits() {
     map->loadHouseStates(0);
     unk1B4 = 1;
     updateHitCount();
@@ -496,7 +496,7 @@ inline void UiRoundResults::countMapHits() {
 }
 
 // Counts the houses marked but not delivered to; the map blinks them.
-inline void UiRoundResults::countMissedHouses() {
+void UiRoundResults::countMissedHouses() {
     RouteMap* m = map;
     unk198 = 0;
     u32 n = m->count;
@@ -681,7 +681,7 @@ void UiRoundResults::drawMedalResult() {
 }
 
 // Animates the model of the record's medal ("SBBE", "SBSR", "SBGD").
-inline void UiRoundResults::animateMedal(s32 steps) {
+void UiRoundResults::animateMedal(s32 steps) {
     GameObject* model = NULL;
     switch ((u8)stats->unk0) {
     case 1:
@@ -924,16 +924,16 @@ void UiRoundResults::advanceStep() {
     }
 }
 
-void UiRoundResults::focusOut() {
-    focused = 0;
-}
-
-inline void UiRoundResults::release() {
+void UiRoundResults::release() {
     UiElement::release();
 }
 
-inline UiRoundResults::UiRoundResults() {
+UiRoundResults::UiRoundResults() {
 }
 
-inline UiRoundResults::~UiRoundResults() {
+UiRoundResults::~UiRoundResults() {
+}
+
+void UiRoundResults::focusOut() {
+    focused = 0;
 }

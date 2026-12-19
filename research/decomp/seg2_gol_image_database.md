@@ -18,8 +18,8 @@
 - Types: `GolImageDatabase` in `include/types/gol_image_database.h` (derived from `GolNameTable`, with the
   device, the list link and the count). Base of `N64TiledSurfaceSet`, node of `GolRenderDevice`'s `tiledSets` list.
 - Versions: identical.
-- Emission: the accessors after the constructor are `inline` (deferred after the vtable, defined
-  in reverse ROM order); the compiler's `_._18GolTrackTextParser` comes first among them.
+- Emission: `-O3`; `load` in place, the rest the tail. The accessors after the constructor are inline in the header (the render device
+  inlines `getNext`), in front of the parser's, so the compiler's `_._18GolTrackTextParser` comes first among them.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |

@@ -23,35 +23,23 @@ void N64FontSet::allocArrays() {
     Heap_PopId();
 }
 
-void N64FontSet_SetHeapId(s32 heap) {
-    gFontSetHeapId = heap;
+N64FontSet::N64FontSet() {
+    this->fonts = NULL;
+    this->charSets = NULL;
+    this->chars = NULL;
+    this->numChars = NULL;
 }
 
-GolFontBase* N64FontSet::getFont(s32 idx) {
-    return &this->fonts[idx];
+N64FontSet::~N64FontSet() {
+    this->clear();
 }
 
-void N64FontSet::freeArrays() {
-    if (this->charSets != NULL) {
-        delete[] this->charSets;
-        this->charSets = NULL;
-    }
-    if (this->chars != NULL) {
-        for (u32 i = 0; i < this->count; i++) {
-            if (this->chars[i] != NULL) {
-                delete[] this->chars[i];
-            }
-            this->chars[i] = NULL;
-        }
-        if (this->chars != NULL) {
-            delete[] this->chars;
-        }
-        this->chars = NULL;
-    }
-    if (this->numChars != NULL) {
-        delete[] this->numChars;
-        this->numChars = NULL;
-    }
+void N64FontSet::allocCharSet(s32 idx) {
+    Heap_PushId(gFontSetHeapId);
+    this->chars[idx] = new u16[this->numChars[idx] + 1];
+    Heap_PopId();
+    if (!this->chars[idx])
+        __assert("", NULL, 0, NULL);
 }
 
 void N64FontSet::clear() {
@@ -63,21 +51,29 @@ void N64FontSet::clear() {
     this->GolFontTable::clear();
 }
 
-void N64FontSet::allocCharSet(s32 idx) {
-    Heap_PushId(gFontSetHeapId);
-    this->chars[idx] = new u16[this->numChars[idx] + 1];
-    Heap_PopId();
-    if (!this->chars[idx])
-        __assert("", NULL, 0, NULL);
+void N64FontSet::freeArrays() {
+    if (this->charSets != NULL) {
+        delete[] this->charSets;
+        this->charSets = NULL;
+    }
+    if (this->chars != NULL) {
+        for (u32 i = 0; i < this->count; i++) {
+            delete[] this->chars[i];
+            this->chars[i] = NULL;
+        }
+        delete[] this->chars;
+        this->chars = NULL;
+    }
+    if (this->numChars != NULL) {
+        delete[] this->numChars;
+        this->numChars = NULL;
+    }
 }
 
-N64FontSet::~N64FontSet() {
-    this->clear();
+GolFontBase* N64FontSet::getFont(s32 idx) {
+    return &this->fonts[idx];
 }
 
-N64FontSet::N64FontSet() {
-    this->fonts = NULL;
-    this->charSets = NULL;
-    this->chars = NULL;
-    this->numChars = NULL;
+void N64FontSet_SetHeapId(s32 heap) {
+    gFontSetHeapId = heap;
 }

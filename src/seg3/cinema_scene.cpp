@@ -34,43 +34,43 @@
 #include "ids/tokens/ceb.h"
 
 // Emitted after the text parser's local destructor, in reverse order of definition.
-inline s32 CinemaScene::isLoaded() {
+s32 CinemaScene::isLoaded() {
     return platform != NULL;
 }
 
-inline u32 CinemaScene::getSoundBankCount() {
+u32 CinemaScene::getSoundBankCount() {
     return soundBankCount;
 }
 
-inline MusSoundBank* CinemaScene::getSoundBank(u32 i) {
+MusSoundBank* CinemaScene::getSoundBank(u32 i) {
     return soundBanks[i];
 }
 
-inline u32 CinemaScene::getStringTableCount() {
+u32 CinemaScene::getStringTableCount() {
     return stringTableCount;
 }
 
-inline u32 CinemaScene::getEmbSetCount() {
+u32 CinemaScene::getEmbSetCount() {
     return embCount;
 }
 
-inline ParticleEffectSet* CinemaScene::getEmbSet(u32 i) {
+ParticleEffectSet* CinemaScene::getEmbSet(u32 i) {
     return &embs[i];
 }
 
-inline CinemaText* CinemaScene::findText(const char* name) {
+CinemaText* CinemaScene::findText(const char* name) {
     return (CinemaText*)textNames.findByName(name);
 }
 
-inline GolStringTable* CinemaScene::getStringTable0() {
+GolStringTable* CinemaScene::getStringTable0() {
     return stringTable0;
 }
 
-inline void CinemaScene::setStringTable0(GolStringTable* table) {
+void CinemaScene::setStringTable0(GolStringTable* table) {
     stringTable0 = table;
 }
 
-inline u32 CinemaScene::getTextCount() {
+u32 CinemaScene::getTextCount() {
     return textCount;
 }
 
@@ -150,8 +150,8 @@ void CinemaScene::clearFields() {
     stringTable0 = NULL;
 }
 
-// Whether `name` + `ext` is a file (fileExists).
-static inline s32 fileExists(const char* name, const char* ext) {
+// Whether `name` + `ext` is a file.
+s32 CinemaScene::fileExists(const char* name, const char* ext) {
     char* path = new char[strlen(name) + strlen(ext) + 1];
     s32 err;
 
@@ -177,7 +177,7 @@ void CinemaScene::load(N64Platform* platform, GolRenderDevice* device,
         release();
     }
     if (binary) {
-        if (!::fileExists(name, ".ceb")) {
+        if (!fileExists(name, ".ceb")) {
             return;
         }
         parser = new GolBinParser();
@@ -190,7 +190,7 @@ void CinemaScene::load(N64Platform* platform, GolRenderDevice* device,
         if (parser == NULL) {
             __assert("", 0, 0, 0);
         }
-        if (!::fileExists(name, parser->getExtension())) {
+        if (!fileExists(name, parser->getExtension())) {
             delete parser;
             return;
         }
@@ -974,73 +974,79 @@ void CinemaScene::stopElements() {
     }
 }
 
-void CinemaScene_SetHeapId(s32 heap) {
-    gCinemaSceneHeapId = heap;
-}
-
-// String table `i`; table 0 can be replaced (setStringTable0).
-GolStringTable* CinemaScene::getStringTable(u32 i) {
-    if (i == 0 && stringTable0 != NULL) {
-        return stringTable0;
-    }
-    return &stringTables[i];
-}
-
-void* CinemaScene::findBspModel(const char* name) {
-    return movies->findBspModel(name);
-}
-
-void* CinemaScene::findJointedModel(const char* name) {
-    return movies->findJointedModel(name);
-}
-
-void* CinemaScene::findModel(const char* name) {
-    return movies->findModel(name);
-}
-
-// Draws the image and text elements.
-void CinemaScene::drawScreen(GolRenderDevice* device) {
+// Loads the `.emb` sets and their resources.
+void CinemaScene::loadEmbSets(s32 binary) {
     u32 i;
 
-    if (platform != NULL) {
-        device->disableZBuffer(0);
-        for (i = 0; i < imageElemCount; i++) {
-            imageElems[i].draw(device);
-        }
-        for (i = 0; i < textCount; i++) {
-            texts[i].draw(device);
-        }
-        if (unk64 != NULL) {
-            unk64->draw(device);
-        }
-        device->enableZBuffer();
-    }
-}
-
-void CinemaScene::drawEffects(GolRenderDevice* device) {
-    u32 i;
-
-    if (platform != NULL) {
+    if (embNames != NULL) {
         for (i = 0; i < embCount; i++) {
-            embs[i].draw(device);
+            mafs[i].load(device, embNames[i], binary);
+            embs[i].load(3, platform, device, &mafs[i], embNames[i], binary);
         }
+        delete[] embNames;
+        embNames = NULL;
     }
 }
 
-void CinemaScene::drawEffectsLate(GolRenderDevice* device) {
+// Loads the sound banks.
+void CinemaScene::loadSoundBanks() {
     u32 i;
 
-    if (platform != NULL) {
-        placeListener(device->unk8);
-        for (i = 0; i < embCount; i++) {
-            embs[i].drawLate(device);
+    if (soundBankNames != NULL) {
+        for (i = 0; i < soundBankCount; i++) {
+            soundBanks[i]->load(soundBankNames[i]);
         }
+        delete[] soundBankNames;
+        soundBankNames = NULL;
     }
 }
 
-// The effect slots: run every effect of `name` of one kind.
-void CinemaScene::onLightStop(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
-    GolNameTable* names = &onLightStopNames;
+// Makes and loads the fonts.
+void CinemaScene::loadFonts(s32 binary) {
+    u32 i;
+
+    if (fontNames != NULL) {
+        for (i = 0; i < fontCount; i++) {
+            fonts[i] = platform->createFontSet();
+            fonts[i]->load(device, fontNames[i], binary);
+        }
+        delete[] fontNames;
+        fontNames = NULL;
+    }
+}
+
+// Makes and loads the image sets.
+void CinemaScene::loadImageSets(s32 binary) {
+    u32 i;
+
+    if (imageNames != NULL) {
+        for (i = 0; i < imageCount; i++) {
+            images[i] = platform->createTiledSurfaceSet();
+            images[i]->load(device, imageNames[i], binary);
+        }
+        delete[] imageNames;
+        imageNames = NULL;
+    }
+}
+
+void CinemaScene::bindTexts() {
+    u32 i;
+
+    for (i = 0; i < textCount; i++) {
+        texts[i].bindText(this, device);
+    }
+}
+
+void CinemaScene::bindImages() {
+    u32 i;
+
+    for (i = 0; i < imageElemCount; i++) {
+        imageElems[i].bindImage(device);
+    }
+}
+
+void CinemaScene::onEventStart(Movie* movie, MovieEvent* ev, MovieEvent* self) {
+    GolNameTable* names = &onEventStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1049,151 +1055,7 @@ void CinemaScene::onLightStop(Movie* movie, MovieEvent* ev, MovieLightEvent* sel
             if (e == NULL) {
                 break;
             }
-            e->onLightEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onLightStart(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
-    GolNameTable* names = &onLightStartNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onLightEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onAmbientStop(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
-    GolNameTable* names = &onAmbientStopNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onAmbientEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onAmbientStart(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
-    GolNameTable* names = &onAmbientStartNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onAmbientEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onPlacementStop(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
-    GolNameTable* names = &onPlacementStopNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onPlaceEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onPlacementStart(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
-    GolNameTable* names = &onPlacementStartNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onPlaceEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onModelStop(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
-    GolNameTable* names = &onModelStopNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onModelEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onModelStart(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
-    GolNameTable* names = &onModelStartNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onModelEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onCameraStop(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
-    GolNameTable* names = &onCameraStopNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onCameraEvent(self);
-            e = e->next;
-        }
-    }
-}
-
-void CinemaScene::onCameraStart(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
-    GolNameTable* names = &onCameraStartNames;
-
-    if (names->entries != NULL) {
-        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
-
-        while (1) {
-            if (e == NULL) {
-                break;
-            }
-            e->onCameraEvent(self);
+            e->onEvent();
             e = e->next;
         }
     }
@@ -1215,8 +1077,8 @@ void CinemaScene::onEventStop(Movie* movie, MovieEvent* ev, MovieEvent* self) {
     }
 }
 
-void CinemaScene::onEventStart(Movie* movie, MovieEvent* ev, MovieEvent* self) {
-    GolNameTable* names = &onEventStartNames;
+void CinemaScene::onCameraStart(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
+    GolNameTable* names = &onCameraStartNames;
 
     if (names->entries != NULL) {
         CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
@@ -1225,83 +1087,217 @@ void CinemaScene::onEventStart(Movie* movie, MovieEvent* ev, MovieEvent* self) {
             if (e == NULL) {
                 break;
             }
-            e->onEvent();
+            e->onCameraEvent(self);
             e = e->next;
         }
     }
 }
 
-void CinemaScene::bindImages() {
-    u32 i;
+void CinemaScene::onCameraStop(Movie* movie, MovieEvent* ev, MovieCameraEvent* self) {
+    GolNameTable* names = &onCameraStopNames;
 
-    for (i = 0; i < imageElemCount; i++) {
-        imageElems[i].bindImage(device);
-    }
-}
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
 
-void CinemaScene::bindTexts() {
-    u32 i;
-
-    for (i = 0; i < textCount; i++) {
-        texts[i].bindText(this, device);
-    }
-}
-
-// Makes and loads the image sets.
-void CinemaScene::loadImageSets(s32 binary) {
-    u32 i;
-
-    if (imageNames != NULL) {
-        for (i = 0; i < imageCount; i++) {
-            images[i] = platform->createTiledSurfaceSet();
-            images[i]->load(device, imageNames[i], binary);
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onCameraEvent(self);
+            e = e->next;
         }
-        delete[] imageNames;
-        imageNames = NULL;
     }
 }
 
-// Makes and loads the fonts.
-void CinemaScene::loadFonts(s32 binary) {
-    u32 i;
+void CinemaScene::onModelStart(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
+    GolNameTable* names = &onModelStartNames;
 
-    if (fontNames != NULL) {
-        for (i = 0; i < fontCount; i++) {
-            fonts[i] = platform->createFontSet();
-            fonts[i]->load(device, fontNames[i], binary);
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onModelEvent(self);
+            e = e->next;
         }
-        delete[] fontNames;
-        fontNames = NULL;
     }
 }
 
-// Loads the sound banks.
-void CinemaScene::loadSoundBanks() {
-    u32 i;
+void CinemaScene::onModelStop(Movie* movie, MovieEvent* ev, MovieModelEvent* self) {
+    GolNameTable* names = &onModelStopNames;
 
-    if (soundBankNames != NULL) {
-        for (i = 0; i < soundBankCount; i++) {
-            soundBanks[i]->load(soundBankNames[i]);
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onModelEvent(self);
+            e = e->next;
         }
-        delete[] soundBankNames;
-        soundBankNames = NULL;
     }
 }
 
-// Loads the `.emb` sets and their resources.
-void CinemaScene::loadEmbSets(s32 binary) {
+void CinemaScene::onPlacementStart(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
+    GolNameTable* names = &onPlacementStartNames;
+
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onPlaceEvent(self);
+            e = e->next;
+        }
+    }
+}
+
+void CinemaScene::onPlacementStop(Movie* movie, MovieEvent* ev, MoviePlacementEvent* self) {
+    GolNameTable* names = &onPlacementStopNames;
+
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onPlaceEvent(self);
+            e = e->next;
+        }
+    }
+}
+
+void CinemaScene::onAmbientStart(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
+    GolNameTable* names = &onAmbientStartNames;
+
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onAmbientEvent(self);
+            e = e->next;
+        }
+    }
+}
+
+void CinemaScene::onAmbientStop(Movie* movie, MovieEvent* ev, MovieAmbientEvent* self) {
+    GolNameTable* names = &onAmbientStopNames;
+
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onAmbientEvent(self);
+            e = e->next;
+        }
+    }
+}
+
+void CinemaScene::onLightStart(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
+    GolNameTable* names = &onLightStartNames;
+
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onLightEvent(self);
+            e = e->next;
+        }
+    }
+}
+
+// The effect slots: run every effect of `name` of one kind.
+void CinemaScene::onLightStop(Movie* movie, MovieEvent* ev, MovieLightEvent* self) {
+    GolNameTable* names = &onLightStopNames;
+
+    if (names->entries != NULL) {
+        CinemaEffect* e = (CinemaEffect*)names->findByName(ev->name);
+
+        while (1) {
+            if (e == NULL) {
+                break;
+            }
+            e->onLightEvent(self);
+            e = e->next;
+        }
+    }
+}
+
+void CinemaScene::drawEffectsLate(GolRenderDevice* device) {
     u32 i;
 
-    if (embNames != NULL) {
+    if (platform != NULL) {
+        placeListener(device->unk8);
         for (i = 0; i < embCount; i++) {
-            mafs[i].load(device, embNames[i], binary);
-            embs[i].load(3, platform, device, &mafs[i], embNames[i], binary);
+            embs[i].drawLate(device);
         }
-        delete[] embNames;
-        embNames = NULL;
     }
 }
 
-s32 CinemaScene::fileExists(const char* name, const char* ext) {
-    return ::fileExists(name, ext);
+void CinemaScene::drawEffects(GolRenderDevice* device) {
+    u32 i;
+
+    if (platform != NULL) {
+        for (i = 0; i < embCount; i++) {
+            embs[i].draw(device);
+        }
+    }
+}
+
+// Draws the image and text elements.
+void CinemaScene::drawScreen(GolRenderDevice* device) {
+    u32 i;
+
+    if (platform != NULL) {
+        device->disableZBuffer(0);
+        for (i = 0; i < imageElemCount; i++) {
+            imageElems[i].draw(device);
+        }
+        for (i = 0; i < textCount; i++) {
+            texts[i].draw(device);
+        }
+        if (unk64 != NULL) {
+            unk64->draw(device);
+        }
+        device->enableZBuffer();
+    }
+}
+
+void* CinemaScene::findModel(const char* name) {
+    return movies->findModel(name);
+}
+
+void* CinemaScene::findJointedModel(const char* name) {
+    return movies->findJointedModel(name);
+}
+
+void* CinemaScene::findBspModel(const char* name) {
+    return movies->findBspModel(name);
+}
+
+// String table `i`; table 0 can be replaced (setStringTable0).
+GolStringTable* CinemaScene::getStringTable(u32 i) {
+    if (i == 0 && stringTable0 != NULL) {
+        return stringTable0;
+    }
+    return &stringTables[i];
+}
+
+void CinemaScene_SetHeapId(s32 heap) {
+    gCinemaSceneHeapId = heap;
 }

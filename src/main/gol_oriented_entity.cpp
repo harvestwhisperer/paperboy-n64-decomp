@@ -1,11 +1,11 @@
 #include "common.h"
 #include "types/gol_oriented_entity.h"
 
-inline GolOrientedEntity::GolOrientedEntity() {
+GolOrientedEntity::GolOrientedEntity() {
     resetTransform();
 }
 
-inline void GolOrientedEntity::resetTransform() {
+void GolOrientedEntity::resetTransform() {
     vel.x = 0;
     vel.y = 0;
     vel.z = 0;
@@ -23,6 +23,28 @@ inline void GolOrientedEntity::resetTransform() {
     rotation.m[2][2] = 1.0f;
 }
 
+static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 t, Vec3f* out) {
+    out->x = v->x * t;
+    out->y = v->y * t;
+    out->z = v->z * t;
+}
+
+static inline void vec3_sub(Vec3f* a, Vec3f* b, Vec3f* out) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
 void GolOrientedEntity::setOrientation(Vec3f* dir, Vec3f* up) {
     Vec3f forward;
     Vec3f cross;
@@ -30,20 +52,10 @@ void GolOrientedEntity::setOrientation(Vec3f* dir, Vec3f* up) {
     Vec3f proj;
 
     vec3_normalize(dir, &forward);
-    Vec3f* fwd = &forward;
-
-    f32 dot = up->x * fwd->x + up->y * fwd->y + up->z * fwd->z;
-    proj.x = fwd->x * dot;
-    proj.y = fwd->y * dot;
-    proj.z = fwd->z * dot;
-    side.x = up->x - proj.x;
-    side.y = up->y - proj.y;
-    side.z = up->z - proj.z;
+    vec3_scale(&forward, vec3_dot(up, &forward), &proj);
+    vec3_sub(up, &proj, &side);
     vec3_normalize(&side, &side);
-
-    cross.x = side.y * fwd->z - side.z * fwd->y;
-    cross.y = side.z * fwd->x - side.x * fwd->z;
-    cross.z = side.x * fwd->y - side.y * fwd->x;
+    vec3_cross(&side, &forward, &cross);
 
     rotation.m[0][0] = forward.x;
     rotation.m[0][1] = forward.y;
@@ -63,20 +75,10 @@ void GolOrientedEntity::setOrientationYUp(Vec3f* dir, Vec3f* up) {
     Vec3f proj;
 
     vec3_normalize(dir, &forward);
-    Vec3f* fwd = &forward;
-
-    f32 dot = up->x * fwd->x + up->y * fwd->y + up->z * fwd->z;
-    proj.x = fwd->x * dot;
-    proj.y = fwd->y * dot;
-    proj.z = fwd->z * dot;
-    side.x = up->x - proj.x;
-    side.y = up->y - proj.y;
-    side.z = up->z - proj.z;
+    vec3_scale(&forward, vec3_dot(up, &forward), &proj);
+    vec3_sub(up, &proj, &side);
     vec3_normalize(&side, &side);
-
-    cross.x = fwd->y * side.z - fwd->z * side.y;
-    cross.y = fwd->z * side.x - fwd->x * side.z;
-    cross.z = fwd->x * side.y - fwd->y * side.x;
+    vec3_cross(&forward, &side, &cross);
 
     rotation.m[0][0] = forward.x;
     rotation.m[0][1] = forward.y;
@@ -94,23 +96,12 @@ void GolOrientedEntity::setOrientationFixedUp(Vec3f* dir, Vec3f* up) {
     Vec3f cross;
     Vec3f upNorm;
     Vec3f proj;
-    Vec3f* upPtr = up;
 
     vec3_normalize(dir, &upNorm);
-
-    f32 dot = upNorm.x * upPtr->x + upNorm.y * upPtr->y + upNorm.z * upPtr->z;
-    proj.x = upNorm.x * dot;
-    proj.y = upNorm.y * dot;
-    proj.z = upNorm.z * dot;
-    forward.x = upPtr->x - proj.x;
-    Vec3f* fwd = &forward;
-    fwd->y = upPtr->y - proj.y;
-    fwd->z = upPtr->z - proj.z;
-    vec3_normalize(fwd, fwd);
-
-    cross.x = upNorm.y * fwd->z - upNorm.z * fwd->y;
-    cross.y = upNorm.z * forward.x - upNorm.x * fwd->z;
-    cross.z = upNorm.x * fwd->y - upNorm.y * forward.x;
+    vec3_scale(&upNorm, vec3_dot(&upNorm, up), &proj);
+    vec3_sub(up, &proj, &forward);
+    vec3_normalize(&forward, &forward);
+    vec3_cross(&upNorm, &forward, &cross);
 
     rotation.m[0][0] = forward.x;
     rotation.m[0][1] = forward.y;
@@ -123,7 +114,7 @@ void GolOrientedEntity::setOrientationFixedUp(Vec3f* dir, Vec3f* up) {
     rotation.m[2][2] = upNorm.z;
 }
 
-inline void GolOrientedEntity::getMatrix4(Mat4f* out) {
+void GolOrientedEntity::getMatrix4(Mat4f* out) {
     out->m[0][0] = rotation.m[0][0];
     out->m[0][1] = rotation.m[0][1];
     out->m[0][2] = rotation.m[0][2];
@@ -135,7 +126,7 @@ inline void GolOrientedEntity::getMatrix4(Mat4f* out) {
     out->m[2][2] = rotation.m[2][2];
 }
 
-inline void GolOrientedEntity::getRotation(Mat3f* out) {
+void GolOrientedEntity::getRotation(Mat3f* out) {
     out->m[0][0] = rotation.m[0][0];
     out->m[0][1] = rotation.m[0][1];
     out->m[0][2] = rotation.m[0][2];
@@ -147,7 +138,7 @@ inline void GolOrientedEntity::getRotation(Mat3f* out) {
     out->m[2][2] = rotation.m[2][2];
 }
 
-inline void GolOrientedEntity::setRotation(Mat3f* mat) {
+void GolOrientedEntity::setRotation(Mat3f* mat) {
     rotation.m[0][0] = mat->m[0][0];
     rotation.m[0][1] = mat->m[0][1];
     rotation.m[0][2] = mat->m[0][2];
@@ -159,7 +150,7 @@ inline void GolOrientedEntity::setRotation(Mat3f* mat) {
     rotation.m[2][2] = mat->m[2][2];
 }
 
-inline void GolOrientedEntity::localToWorldDir(Vec3f* in, Vec3f* out) {
+void GolOrientedEntity::localToWorldDir(Vec3f* in, Vec3f* out) {
     out->x = in->x * rotation.m[0][0];
     out->y = in->x * rotation.m[0][1];
     out->z = in->x * rotation.m[0][2];
@@ -171,7 +162,7 @@ inline void GolOrientedEntity::localToWorldDir(Vec3f* in, Vec3f* out) {
     out->z += in->z * rotation.m[2][2];
 }
 
-inline void GolOrientedEntity::worldToLocalDir(Vec3f* in, Vec3f* out) {
+void GolOrientedEntity::worldToLocalDir(Vec3f* in, Vec3f* out) {
     out->x = in->x * rotation.m[0][0];
     out->y = in->x * rotation.m[1][0];
     out->z = in->x * rotation.m[2][0];
@@ -183,7 +174,7 @@ inline void GolOrientedEntity::worldToLocalDir(Vec3f* in, Vec3f* out) {
     out->z += in->z * rotation.m[2][2];
 }
 
-inline void GolOrientedEntity::localToWorld(Vec3f* in, Vec3f* out) {
+void GolOrientedEntity::localToWorld(Vec3f* in, Vec3f* out) {
     out->x = in->x * rotation.m[0][0];
     out->y = in->x * rotation.m[0][1];
     out->z = in->x * rotation.m[0][2];
@@ -213,26 +204,26 @@ void GolOrientedEntity::worldToLocal(Vec3f* in, Vec3f* out) {
     out->z -= rotation.m[2][0] * translation.x + rotation.m[2][1] * translation.y + rotation.m[2][2] * translation.z;
 }
 
-inline void GolOrientedEntity::getPosition(Vec3f* out) {
+void GolOrientedEntity::getPosition(Vec3f* out) {
     out->x = translation.x;
     out->y = translation.y;
     out->z = translation.z;
 }
 
-inline void GolOrientedEntity::setPosition(Vec3f* v) {
+void GolOrientedEntity::setPosition(Vec3f* v) {
     translation.x = v->x;
     translation.y = v->y;
     translation.z = v->z;
     halfExtent = -1.0f;
 }
 
-inline void GolOrientedEntity::setPos(Vec3f* v) {
+void GolOrientedEntity::setPos(Vec3f* v) {
     pos = *v;
     minBound = pos.x - halfExtent;
     maxBound = pos.x + halfExtent;
 }
 
-inline void GolOrientedEntity::setHalfExtent(f32 halfExt) {
+void GolOrientedEntity::setHalfExtent(f32 halfExt) {
     halfExtent = halfExt;
     minBound = pos.x - halfExt;
     maxBound = pos.x + halfExt;
@@ -253,7 +244,7 @@ void GolOrientedEntity::toLocalMatrix(Mat3f* arg1, f32 (*out)[3]) {
     mat3_mul(tmp.m, rotation.m, out);
 }
 
-inline void GolOrientedEntity::getScaledMatrix(Mat4f* out, f32 scale) {
+void GolOrientedEntity::getScaledMatrix(Mat4f* out, f32 scale) {
     out->m[0][0] = rotation.m[0][0] * scale;
     out->m[0][1] = rotation.m[0][1] * scale;
     out->m[0][2] = rotation.m[0][2] * scale;

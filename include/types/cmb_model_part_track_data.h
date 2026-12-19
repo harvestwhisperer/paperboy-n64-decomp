@@ -1,8 +1,6 @@
 #ifndef CMB_MODEL_PART_TRACK_DATA_H
 #define CMB_MODEL_PART_TRACK_DATA_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 

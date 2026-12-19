@@ -19,7 +19,6 @@
 #include "src/seg2/level_table.h"
 #include "src/seg2/player.h"
 #include "types/route.h"
-
 #define SAVE_FILE "PBOY.1"
 #define SAVE_SIZE 0xC00
 
@@ -35,42 +34,57 @@ static inline UiManager* uiManager() {
     return gUiManager;
 }
 
-static inline void setScreen(PakSaveMenu* menu, const char* name) {
-    strcpy(menu->screen, name);
-}
-
-// The first controller port with a controller, or 0.
-static inline u8 firstPort(PakSaveMenu* self) {
-    N64ControllerSystem* sys = self->paks->system;
-    s32 i = 0;
-    do {
-        u8 port = i;
-        if (sys->isJoyport(port)) {
-            return port;
-        }
-        i++;
-    } while ((u8)i < 4);
-    return 0;
-}
-
 // The device on port i.
 static inline ControllerDevice* deviceAt(N64ControllerSystem* sys, s32 i) {
     return sys->entries[i];
 }
 
-// Whether the first controller's pak is present and its file system is usable.
-static inline s32 pakReady(PakSaveMenu* self) {
-    PakFileSystem* pak = self->getPak();
-    N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
-    self->rereadPak();
-    ControllerDevice* dev = deviceAt(sys, 0);
-    if (dev == NULL) {
-        return FALSE;
+PakSaveMenu::PakSaveMenu() {
+    gPakSaveMenu = this;
+}
+
+PakSaveMenu::~PakSaveMenu() {
+    gPakSaveMenu = NULL;
+}
+
+void PakSaveMenu::setReturnScreen(const char* name) {
+    strcpy(screen, name);
+}
+
+void PakSaveMenu::init() {
+    paks = new GamePakManager;
+    screen[0] = '\0';
+#if defined(VERSION_PAL)
+    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595050); // "NYPP"
+#else
+    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595045); // "NYPE"
+#endif
+    unkC0C = 0;
+    mode = 0;
+    lastStatus = 0;
+    busy = 0;
+    unkC1C = 0;
+    unkC20 = 0;
+}
+
+void PakSaveMenu::shutdown() {
+    paks->detachAll();
+    delete paks;
+}
+
+void PakSaveMenu::ackPakChange() {
+    if (unkC1C != 0) {
+        getPak()->clearFlag();
+        unkC1C = 0;
     }
-    if (!dev->pakInit()) {
-        return FALSE;
+}
+
+void PakSaveMenu::notePakChange(s32 a) {
+    if (a != 0 && !gInputRouter->hasRumblePak()) {
+        unkC1C = 1;
+        return;
     }
-    return pak->state == 0;
+    unkC1C = 0;
 }
 
 // Asks to delete the save file (modes 4 and 5) when it is there.
@@ -193,8 +207,8 @@ s32 PakSaveMenu::handleResult(s32 result) {
                 break;
             } else if (mode == 4) {
                 startSave();
-                unkC1C = pak->flag;
-                pak->flag = 0;
+                unkC1C = pak->getFlag();
+                pak->clearFlag();
             } else if (mode == 5) {
                 saveGame();
                 break;
@@ -241,17 +255,17 @@ s32 PakSaveMenu::handleResult(s32 result) {
             askDeleteSave();
             break;
         case 0x36:
-            unkC1C = pak->flag;
-            pak->flag = 0;
+            unkC1C = pak->getFlag();
+            pak->clearFlag();
             mode = 2;
-            setScreen(this, "MCLG");
+            setReturnScreen("MCLG");
             checkPakForLoad();
             break;
         case 0x37:
-            unkC1C = pak->flag;
-            pak->flag = 0;
+            unkC1C = pak->getFlag();
+            pak->clearFlag();
             mode = 3;
-            setScreen(this, "M2LG");
+            setReturnScreen("M2LG");
             checkPakForLoad();
             break;
         case 0x5A:
@@ -307,7 +321,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             ui->showScreenById(0xD);
             break;
         case 0x3C:
-            setScreen(this, "M2LG");
+            setReturnScreen("M2LG");
             ui->hideScreen();
             mode = 4;
             ui->showScreen("SGF0");
@@ -321,10 +335,25 @@ s32 PakSaveMenu::handleResult(s32 result) {
     return 0;
 }
 
+// Whether the first controller's pak is present and its file system is usable.
+s32 PakSaveMenu::isPakReady() {
+    PakFileSystem* pak = getPak();
+    N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
+    rereadPak();
+    ControllerDevice* dev = deviceAt(sys, 0);
+    if (dev == NULL) {
+        return FALSE;
+    }
+    if (!dev->pakInit()) {
+        return FALSE;
+    }
+    return pak->isInactive();
+}
+
 // Whether the pak holds no save file but has files: nonzero when it can't be read.
 s32 PakSaveMenu::isPakUnreadable() {
     s32 files = 0;
-    if (pakReady(this)) {
+    if (isPakReady()) {
         PakFileSystem* pak = getPak();
         s32 err = pak->getFileCounts(&files, NULL);
         if (files == 0) {
@@ -370,32 +399,16 @@ s32 PakSaveMenu::wasPakSwapped() {
     PakFileSystem* pak = getPak();
     u8 port = getPort();
     pak->getFreeBlocks(buf);
-    s32 state = pak->state;
-    s32 status = paks->system->tryInitAccessory(&pak->pfs, port);
-    if (state != 0x13 || unkC20 != 0) {
-        if (unkC20 == 0) {
-            goto check;
-        }
-        if (status == 10) {
-            unkC20 = 1;
-            return 1;
-        }
-        if (status == 1) {
-            goto check;
-        }
+    s32 state = pak->getState();
+    s32 status = paks->getSystem()->tryInitAccessory(pak->getPfs(), port);
+    if ((state == 0x13 && unkC20 == 0) || (unkC20 != 0 && status != 10 && status != 1)) {
+        unkC20 = 0;
+        notePakChange(TRUE);
     }
-    unkC20 = 0;
-    if (!gInputRouter->hasRumblePak()) {
-        unkC1C = 1;
-    } else {
-        unkC1C = 0;
-    }
-check:
     if (status == 10) {
         unkC20 = 1;
         return 1;
-    }
-    if (status != 1) {
+    } else if (status != 1) {
         unkC20 = 0;
     }
     return 0;
@@ -499,7 +512,7 @@ void PakSaveMenu::saveGame() {
     } else if (isPakFull()) {
         ui->hideScreen();
         ui->showScreenById(0x2C);
-    } else if (!pakReady(this)) {
+    } else if (!isPakReady()) {
         busy = 0;
         unkC1C = 0;
         ui->hideScreen();
@@ -541,7 +554,7 @@ void PakSaveMenu::startSave() {
     } else if (isPakFull()) {
         ui->hideScreen();
         ui->showScreenById(0x33);
-    } else if (!pakReady(this)) {
+    } else if (!isPakReady()) {
         busy = 0;
         unkC1C = 0;
         ui->hideScreen();
@@ -587,7 +600,6 @@ void PakSaveMenu::buildSaveImage() {
     s32 n;
 
     strcpy(image.name, "Paperboy");
-    const char* unused = "SGB4"; // nothing reads it
     sub = gGameSubContext;
     strcpy(image.name, settings->name);
     image.musicVolume = settings->musicVolume;
@@ -845,11 +857,25 @@ void PakSaveMenu::applySaveImage() {
     sub->unk130 = image.unkA21;
 }
 
+// Gets the pak and returns. The code behind the return never runs: the ROM keeps only its FileInfo on the stack and the
+// screen name "SGB4"; the rest here is a guess of the right size.
 s32 PakSaveMenu::touchPak() {
     FileInfo info;
-    do {
-        getPak();
-    } while (0);
+    getPak();
+    return 1;
+
+    for (u32 i = 0; i < 16; i++) {
+        if (getPak()->getFileInfo(i, &info) == 0) {
+            if (getPak()->deleteFileInfo(&info) != 0) {
+                gUiManager->hideScreen();
+                gUiManager->showScreen(screen);
+                return 0;
+            }
+        }
+    }
+    busy = 0;
+    gUiManager->hideScreen();
+    gUiManager->showScreen("SGB4");
     return 1;
 }
 
@@ -863,7 +889,7 @@ void PakSaveMenu::checkPakForMenu() {
         ui->showScreenById(1);
     } else if (isPakFull()) {
         ui->showScreenById(4);
-    } else if (pakReady(this)) {
+    } else if (isPakReady()) {
         busy = 0;
         ui->showScreenById(0xB);
     } else {
@@ -884,7 +910,7 @@ void PakSaveMenu::checkPakForLoad() {
         } else if (isPakUnreadable()) {
             ui->hideScreen();
             ui->showScreenById(0x12);
-        } else if (pakReady(this)) {
+        } else if (isPakReady()) {
             ui->hideScreen();
             ui->showScreenById(0x19);
         } else {
@@ -900,7 +926,7 @@ void PakSaveMenu::checkPakForLoad() {
         } else if (isPakUnreadable()) {
             ui->hideScreen();
             ui->showScreenById(0x1C);
-        } else if (pakReady(this)) {
+        } else if (isPakReady()) {
             ui->hideScreen();
             ui->showScreenById(0x23);
         } else {
@@ -924,7 +950,7 @@ void PakSaveMenu::checkPakForSave() {
     } else if (isPakFull()) {
         ui->hideScreen();
         ui->showScreenById(0x2C);
-    } else if (pakReady(this)) {
+    } else if (isPakReady()) {
         ui->hideScreen();
         ui->showScreenById(0x24);
     } else {
@@ -944,20 +970,14 @@ void PakSaveMenu::pollPak(s32 dt) {
     PakFileSystem* pak = getPak();
     if (sPakPollTime > 500) {
         rereadPak();
-        s32 changed = FALSE;
-        if (pak->state == 0x13 || pak->state == 1) {
-            changed = TRUE;
-        }
-        if (changed) {
-            if (pakReady(this) && pak->state == 0) {
-                if (!gInputRouter->hasRumblePak()) {
-                    unkC1C = 1;
-                } else {
-                    unkC1C = 0;
+        if (pak->getState() == 0x13 || pak->getState() == 1) {
+            if (isPakReady()) {
+                if (pak->isInactive()) {
+                    notePakChange(TRUE);
                 }
             }
         }
-        if (pak->state != lastStatus && gGameSubContext->unkC == 0) {
+        if (pak->getState() != lastStatus && gGameSubContext->unkC == 0) {
             rereadPakStatus();
             switch (mode) {
                 case 1:
@@ -982,42 +1002,18 @@ void PakSaveMenu::pollPak(s32 dt) {
     }
 }
 
-// Re-reads the first controller's pak.
-void PakSaveMenu::rereadPak() {
-    u8 port = firstPort(this);
-    PakFileSystem* pak = paks->getPak(firstPort(this));
-    pak->setStateFromPfsError(paks->system->tryInitAccessory(&pak->pfs, port));
-}
-
-// Re-reads the pak and remembers its status.
-void PakSaveMenu::rereadPakStatus() {
-    PakFileSystem* pak = paks->getPak(firstPort(this));
-    rereadPak();
-    s32 changed = FALSE;
-    if (pak->state == 0x13 || pak->state == 1) {
-        changed = TRUE;
+// Reads the save file into `save`; whether it holds a valid save.
+s32 PakSaveMenu::readSave(s32* status) {
+    GameSaveFile file;
+    file.openOnPak(getPak(), SAVE_FILE, 2, 0, SAVE_SIZE);
+    s32 read;
+    *status = file.readAt(0, save, SAVE_SIZE, &read);
+    PakSaveMenu_Save image;
+    memcpy(&image, save, sizeof(image));
+    if (image.magic == 12345) {
+        return 1;
     }
-    if (changed) {
-        if (!gInputRouter->hasRumblePak()) {
-            unkC1C = 1;
-        } else {
-            unkC1C = 0;
-        }
-    }
-    lastStatus = pak->state;
-}
-
-// The first controller's pak file system.
-PakFileSystem* PakSaveMenu::getPak() {
-    return paks->getPak(firstPort(this));
-}
-
-u8 PakSaveMenu::getPort() {
-    return firstPort(this);
-}
-
-s32 PakSaveMenu::isPal() {
-    return osTvType == OS_TV_PAL;
+    return 0;
 }
 
 // Whether `pak` has room for the save file (13 free pages).
@@ -1036,80 +1032,42 @@ s32 PakSaveMenu::hasRoomForSave(PakFileSystem* pak) {
     return !(pages < 13);
 }
 
-// Reads the save file into `save`; whether it holds a valid save.
-s32 PakSaveMenu::readSave(s32* status) {
-    GameSaveFile file;
-    file.openOnPak(getPak(), SAVE_FILE, 2, 0, SAVE_SIZE);
-    s32 read;
-    *status = file.readAt(0, save, SAVE_SIZE, &read);
-    PakSaveMenu_Save image;
-    memcpy(&image, save, sizeof(image));
-    if (image.magic == 12345) {
-        return 1;
-    }
+s32 PakSaveMenu::isPal() {
+    return osTvType == OS_TV_PAL;
+}
+
+// The first controller port with a controller, or 0.
+u8 PakSaveMenu::getPort() {
+    N64ControllerSystem* sys = paks->getSystem();
+    s32 i = 0;
+    do {
+        u8 port = i;
+        if (sys->isJoyport(port)) {
+            return port;
+        }
+        i++;
+    } while ((u8)i < 4);
     return 0;
 }
 
-s32 PakSaveMenu::isPakReady() {
-    PakFileSystem* pak = getPak();
-    N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
+// The first controller's pak file system.
+PakFileSystem* PakSaveMenu::getPak() {
+    return paks->getPak(getPort());
+}
+
+// Re-reads the first controller's pak.
+void PakSaveMenu::rereadPak() {
+    u8 port = getPort();
+    PakFileSystem* pak = paks->getPak(getPort());
+    pak->setStateFromPfsError(paks->getSystem()->tryInitAccessory(pak->getPfs(), port));
+}
+
+// Re-reads the pak and remembers its status.
+void PakSaveMenu::rereadPakStatus() {
+    PakFileSystem* pak = paks->getPak(getPort());
     rereadPak();
-    ControllerDevice* dev = deviceAt(sys, 0);
-    s32 ready;
-    if (dev == NULL) {
-        ready = FALSE;
-    } else if (dev->pakInit()) {
-        ready = pak->state == 0;
-    } else {
-        ready = FALSE;
+    if (pak->getState() == 0x13 || pak->getState() == 1) {
+        notePakChange(TRUE);
     }
-    return ready;
-}
-
-void PakSaveMenu::notePakChange(s32 a) {
-    if (a != 0 && !gInputRouter->hasRumblePak()) {
-        unkC1C = 1;
-        return;
-    }
-    unkC1C = 0;
-}
-
-void PakSaveMenu::ackPakChange() {
-    if (unkC1C != 0) {
-        getPak()->flag = 0;
-        unkC1C = 0;
-    }
-}
-
-void PakSaveMenu::shutdown() {
-    paks->detachAll();
-    delete paks;
-}
-
-void PakSaveMenu::init() {
-    paks = new GamePakManager;
-    screen[0] = '\0';
-#if defined(VERSION_PAL)
-    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595050); // "NYPP"
-#else
-    paks->attach(gGameContextPtr->unk48->getControllerSystem(), 0x3544, 0x4E595045); // "NYPE"
-#endif
-    unkC0C = 0;
-    mode = 0;
-    lastStatus = 0;
-    busy = 0;
-    unkC1C = 0;
-    unkC20 = 0;
-}
-
-void PakSaveMenu::setReturnScreen(const char* name) {
-    strcpy(screen, name);
-}
-
-PakSaveMenu::~PakSaveMenu() {
-    gPakSaveMenu = NULL;
-}
-
-PakSaveMenu::PakSaveMenu() {
-    gPakSaveMenu = this;
+    lastStatus = pak->getState();
 }

@@ -17,7 +17,7 @@
 - Types: `GolSkeletonBase` in `include/types/scene/n64_skeleton.h` (M2's header; the class is
   S1's): `vfunc5(const char*, s32)`, `vfunc6(GolSkeletonBase*)` and the non-virtual methods added.
 - Versions: identical.
-- Emission: the accessors after the constructor are `inline`, defined (reverse ROM order) before
+- Emission: `-O3`; `load` to `mirrorY` in place, the rest the tail. The accessors after the constructor are defined before
   the parser headers are included, so the compiler's `_._18GolTrackTextParser` comes first.
 - Not `GolTiledSurfaceSet`: it has no device or list link (0xC is the counter, 0x10 the count), and
   is not in a render-device list.

@@ -39,7 +39,7 @@ Open from phase 1:
   `maxFreeSize__8HeapPool` (merged into its predecessor); atlas rows added
 
 Open from phase 2:
-- [ ] `-O2` vs `-O3`: look for inlined small static functions
+- [x] `-O2` vs `-O3`: the game is `-O3` (pass 19)
 - [ ] Builtins (`sqrtf`/`fabsf` as calls or inline? 50 `sqrt.s` in game code)
 - [ ] C++: exceptions/RTTI (none seen), vtable/destructor conventions (paperboy-n64's notes)
 - [x] First C++ TU (phase 6): INCLUDE_ASM/INCLUDE_RODATA stubs through `cc1pln64` end to end (all
@@ -544,7 +544,9 @@ Open from phase 6:
 - [x] Pass 18: the data still from asm (`research/decomp/pass18.md`): every game `.data` piece, vtable and literal comes from the C++ but three
   literals of `showCodes`' draft; `cinema_image` cut from `cinema_screen_element`
   - [x] `-O3` for the rest: 286 of 333 game TUs; 142 matched by reordering their functions alone
-  - [ ] The 20 TUs that need more than that (list in `pass18.md`); 25 more give the same code at both flags
+  - [x] The 20 TUs that need more than that: pass 19
+- [x] Pass 19: the whole game at `-O3` (`research/decomp/pass19.md`): the 20 files left, `nnsched` and `boot`; four cuts without a pad (`sfx_bank`,
+  `frustum`, `object_behavior`, `boot_ctors`), 337 game TUs
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in

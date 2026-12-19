@@ -1,45 +1,5 @@
 #include "common.h"
 #include "types/gol_image_database.h"
-#include "types/surface/tiled_surface.h"
-
-inline void GolImageDatabase::setNext(GolImageDatabase* n) {
-    next = n;
-}
-
-inline GolImageDatabase* GolImageDatabase::getNext() {
-    return next;
-}
-
-inline void GolImageDatabase::setImageName(u32 index, GolResourceName* n) {
-    getSurface(index)->name = *n;
-}
-
-inline void GolImageDatabase::setImageFlags(u32 index, u16 texFlags) {
-    getSurface(index)->texFlags = texFlags;
-}
-
-inline void GolImageDatabase::setColorKey(u32 index, ColorRGBA* colorKey) {
-    TiledSurface* image = getSurface(index);
-    image->colorKey = *colorKey;
-    image->texFlags |= 0x800;
-}
-
-inline u32 GolImageDatabase::getCount() {
-    return count;
-}
-
-inline TiledSurface* GolImageDatabase::findImage(const char* name) {
-    if (entries == NULL) {
-        return NULL;
-    }
-    return (TiledSurface*)findByName(name);
-}
-
-inline s32 GolImageDatabase::hasImages() {
-    return count != 0;
-}
-
-#include "types/surface/tiled_surface.h"
 #include "types/render/gol_render_device.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"
@@ -155,20 +115,26 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
     func_8012110C();
 }
 
-void GolImageDatabase::restore() {
-}
+// The atlas row of the destructor is still _._16GolImageDatabase (rename to _._16GolImageDatabase reported),
 
-void GolImageDatabase::release() {
-}
-
-void GolImageDatabase::clear() {
+GolImageDatabase::GolImageDatabase() {
+    device = NULL;
+    next = NULL;
     count = 0;
-    if (device != NULL) {
-        device->removeTiledSet(this);
-        device = NULL;
-    }
-    if (entries != NULL) {
-        GolNameTable::clear();
+}
+
+GolImageDatabase::~GolImageDatabase() {
+    clear();
+}
+
+void GolImageDatabase::func_8012110C() {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        TiledSurface* image = getSurface(i);
+        if (!(image->flags & 1)) {
+            image->load();
+        }
     }
 }
 
@@ -189,25 +155,19 @@ void GolImageDatabase::createEmpty(GolRenderDevice* dev, u32 n) {
     }
 }
 
-void GolImageDatabase::func_8012110C() {
-    u32 i;
-
-    for (i = 0; i < count; i++) {
-        TiledSurface* image = getSurface(i);
-        if (!(image->flags & 1)) {
-            image->load();
-        }
+void GolImageDatabase::clear() {
+    count = 0;
+    if (device != NULL) {
+        device->removeTiledSet(this);
+        device = NULL;
+    }
+    if (entries != NULL) {
+        GolNameTable::clear();
     }
 }
 
-GolImageDatabase::~GolImageDatabase() {
-    clear();
+void GolImageDatabase::release() {
 }
 
-// The atlas row of the destructor is still _._16GolImageDatabase (rename to _._16GolImageDatabase reported),
-
-GolImageDatabase::GolImageDatabase() {
-    device = NULL;
-    next = NULL;
-    count = 0;
+void GolImageDatabase::restore() {
 }

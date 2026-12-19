@@ -34,8 +34,7 @@
 (its thread loops never return).
 
 ## Open questions
-- `nnScWaitTaskReady` has `nnScAddClient`/`nnScRemoveClient` inlined although the SDK defines them
-  later: written as `static inline` copies, as paperboy-n64 did.
+None. Built `-O3` the functions are in the SDK's own order: the four large ones in place, the six small ones the tail.
 
 ## Reported to the coordinator
 - Renames (status `named`: SDK `nnsched.c`, same layout and code): the ten functions above;

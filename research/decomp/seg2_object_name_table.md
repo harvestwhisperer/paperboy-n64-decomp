@@ -11,11 +11,9 @@
 - Data owned: `.rodata` `D_800B47F0` (`"NULL"`, scope `literal`; its word's tail is junk,
   `RODATA_JUNK` per version; then `pad/seg2_800B47F8`); `.data` `gObjectNameTable`, `gObjectNameTableAlt`
   (both the instance; then `pad/seg2_80127318`).
-- Types: `include/types/object_name_table.h` (`#pragma interface`, this TU its implementation): the
-  constructor, destructor, hash (`hash__15ObjectNameTablePCc`) and grow (`grow__15ObjectNameTable`) are inline, inlined
-  where used and emitted at the end in reverse order. `insertSorted__15ObjectNameTablePP20ObjectNameTable_PairP20ObjectNameTable_Pairl` (insert into a sorted
-  array) is emitted in place yet also inlined into the two inserts before it: the TU has its
-  body twice (a static inline helper and the member).
+- Types: `include/types/object_name_table.h`.
+- Emission: `-O3`; `add` in place, the rest the tail. `insertSorted` is inlined into the two inserts, `findPairByHash` into `findPair`; `find` and
+  `findByHash` are defined before it and call it.
 - Versions: only the junk differs.
 
 ## Functions (ROM order)

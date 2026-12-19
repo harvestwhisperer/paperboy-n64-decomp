@@ -2,7 +2,7 @@
 #include "types/gol_animated_entity.h"
 #include "ultra_gu.h"
 #include "src/main/gol_animated_entity.h"
-#include "src/main/gdb_vertex_array.h"
+#include "src/main/frustum.h"
 #include "src/main/math.h"
 
 void GolAnimatedEntity::setTime(f32 t) {

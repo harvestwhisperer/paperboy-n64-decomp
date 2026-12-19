@@ -1,34 +1,34 @@
 #include "common.h"
 #include "types/scene/n64_skeleton.h"
 
-inline s32 GolSkeletonBase::getFrame() {
+s32 GolSkeletonBase::getFrame() {
     return frame;
 }
 
-inline s32 GolSkeletonBase::nextFrame() {
+s32 GolSkeletonBase::nextFrame() {
     if (++frame == -1) {
         frame = 0;
     }
     return frame;
 }
 
-inline s32 GolSkeletonBase::isLoaded() {
+s32 GolSkeletonBase::isLoaded() {
     return count != 0;
 }
 
-inline GolTransform* GolSkeletonBase::findTransform(const char* name) {
+GolTransform* GolSkeletonBase::findTransform(const char* name) {
     return (GolTransform*)findByName(name);
 }
 
-inline s32 GolSkeletonBase::getCount() {
+s32 GolSkeletonBase::getCount() {
     return count;
 }
 
-inline s32 GolSkeletonBase::func_8012510C() {
+s32 GolSkeletonBase::func_8012510C() {
     return unk14;
 }
 
-inline void GolSkeletonBase::func_80125104(s32 v) {
+void GolSkeletonBase::func_80125104(s32 v) {
     unk14 = v;
 }
 
@@ -166,30 +166,29 @@ void GolSkeletonBase::mirrorY() {
     }
 }
 
-void GolSkeletonBase::vfunc12() {
+GolSkeletonBase::GolSkeletonBase() {
+    count = 0;
+    unk14 = 0;
+    frame = 0;
 }
 
-void GolSkeletonBase::getNodeMatrix(s32 index, f32* out) {
+GolSkeletonBase::~GolSkeletonBase() {
+    clear();
 }
 
-void GolSkeletonBase::pose(Mat4f* root) {
-}
-
-void GolSkeletonBase::poseAffine(f32* root) {
-}
-
-s32 GolSkeletonBase::indexOf(GolTransform* node) {
-    return 0;
-}
-
-void GolSkeletonBase::directionToRoot(s32 index, Vec3f* src, Vec3f* out) {
-    GolTransformBase* node;
-
-    *out = *src;
-    for (node = getTransform(index); node != NULL; node = node->parent) {
-        Vec3f v = *out;
-        node->transformVector(&v.x, &out->x);
+void GolSkeletonBase::init(u32 size) {
+    if (count != 0) {
+        clear();
     }
+    count = size;
+    GolNameTable::init(size);
+    allocTransforms();
+}
+
+void GolSkeletonBase::clear() {
+    GolNameTable::clear();
+    count = 0;
+    frame = 0;
 }
 
 void GolSkeletonBase::pointToRoot(s32 index, Vec3f* src, Vec3f* out) {
@@ -202,27 +201,28 @@ void GolSkeletonBase::pointToRoot(s32 index, Vec3f* src, Vec3f* out) {
     }
 }
 
-void GolSkeletonBase::clear() {
-    GolNameTable::clear();
-    count = 0;
-    frame = 0;
-}
+void GolSkeletonBase::directionToRoot(s32 index, Vec3f* src, Vec3f* out) {
+    GolTransformBase* node;
 
-void GolSkeletonBase::init(u32 size) {
-    if (count != 0) {
-        clear();
+    *out = *src;
+    for (node = getTransform(index); node != NULL; node = node->parent) {
+        Vec3f v = *out;
+        node->transformVector(&v.x, &out->x);
     }
-    count = size;
-    GolNameTable::init(size);
-    allocTransforms();
 }
 
-GolSkeletonBase::~GolSkeletonBase() {
-    clear();
+s32 GolSkeletonBase::indexOf(GolTransform* node) {
+    return 0;
 }
 
-GolSkeletonBase::GolSkeletonBase() {
-    count = 0;
-    unk14 = 0;
-    frame = 0;
+void GolSkeletonBase::poseAffine(f32* root) {
+}
+
+void GolSkeletonBase::pose(Mat4f* root) {
+}
+
+void GolSkeletonBase::getNodeMatrix(s32 index, f32* out) {
+}
+
+void GolSkeletonBase::vfunc12() {
 }

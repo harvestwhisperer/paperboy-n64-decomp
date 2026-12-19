@@ -13,6 +13,7 @@
   (asm labels keep the atlas names; same deferred order).
 - Calls the math helpers in `math` (`src/main/math.h`): `vec3_normalize` (normalize),
   `mat3_mul` (3×3 product), `mat3_to_quat`/`quat_to_mat3` (matrix↔quaternion).
+- Emission: `-O3`. The three `setOrientation*` use the vector helpers (dot, scale, sub, cross), which keeps them in place.
 - Versions: identical.
 
 ## Functions (ROM order)

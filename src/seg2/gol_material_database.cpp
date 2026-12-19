@@ -2,29 +2,6 @@
 #include "types/n64_material_set.h"
 #include "types/gol_texture.h"
 
-inline void GolMaterialDatabase::setNext(GolMaterialDatabase* n) {
-    next = n;
-}
-
-inline GolMaterialDatabase* GolMaterialDatabase::getNext() {
-    return next;
-}
-
-inline u32 GolMaterialDatabase::getCount() {
-    return count;
-}
-
-inline GolMaterial* GolMaterialDatabase::findMaterial(const char* name) {
-    if (entries == NULL) {
-        return NULL;
-    }
-    return (GolMaterial*)findByName(name);
-}
-
-inline s32 GolMaterialDatabase::hasDevice() {
-    return device != NULL;
-}
-
 #include "types/render/gol_render_device.h"
 #include "types/gol_bin_parser.h"
 #include "types/gol_file_parser.h"

@@ -39,4 +39,55 @@ struct SaveFileSystem {
     void reset();
 };
 
+inline void SaveFileSystem::reset() {
+    state = 0;
+}
+
+inline s32 SaveFileSystem::setMode12() {
+    state = 0x12;
+    return 0x12;
+}
+
+inline s32 SaveFileSystem::setMode13() {
+    flag = 1;
+    state = 0x13;
+    return 0x13;
+}
+
+inline s32 SaveFileSystem::setMode14() {
+    state = 0x14;
+    return 0x14;
+}
+
+inline s32 SaveFileSystem::setMode19() {
+    state = 0x19;
+    return 0x19;
+}
+
+inline s32 SaveFileSystem::setMode15() {
+    state = 0x15;
+    return 0x15;
+}
+
+inline s32 SaveFileSystem::activate() {
+    state = 1;
+    return 1;
+}
+
+inline s32 SaveFileSystem::isInactive() {
+    return state == 0;
+}
+
+inline s32 SaveFileSystem::getState() {
+    return state;
+}
+
+inline s32 SaveFileSystem::getFlag() {
+    return flag;
+}
+
+inline void SaveFileSystem::clearFlag() {
+    flag = 0;
+}
+
 #endif

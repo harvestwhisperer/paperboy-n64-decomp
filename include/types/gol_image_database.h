@@ -5,9 +5,9 @@
 #include "types/gol_name_table.h"
 #include "types/gol_texture.h"
 #include "types/surface/color.h"
+#include "types/surface/tiled_surface.h"
 
 class GolRenderDevice;
-struct TiledSurface;
 
 // An image database (".idb"): a name table of tiled images, read from a text or binary file
 // (load) and kept in the render device's third resource list (GolRenderDevice::tiledSets,
@@ -40,5 +40,42 @@ class GolImageDatabase : public GolNameTable {
     void setNext(GolImageDatabase* next);
 };
 SIZE_ASSERT(GolImageDatabase, 0x18);
+
+inline void GolImageDatabase::setNext(GolImageDatabase* n) {
+    next = n;
+}
+
+inline GolImageDatabase* GolImageDatabase::getNext() {
+    return next;
+}
+
+inline void GolImageDatabase::setImageName(u32 index, GolResourceName* n) {
+    getSurface(index)->name = *n;
+}
+
+inline void GolImageDatabase::setImageFlags(u32 index, u16 texFlags) {
+    getSurface(index)->texFlags = texFlags;
+}
+
+inline void GolImageDatabase::setColorKey(u32 index, ColorRGBA* colorKey) {
+    TiledSurface* image = getSurface(index);
+    image->colorKey = *colorKey;
+    image->texFlags |= 0x800;
+}
+
+inline u32 GolImageDatabase::getCount() {
+    return count;
+}
+
+inline TiledSurface* GolImageDatabase::findImage(const char* name) {
+    if (entries == NULL) {
+        return NULL;
+    }
+    return (TiledSurface*)findByName(name);
+}
+
+inline s32 GolImageDatabase::hasImages() {
+    return count != 0;
+}
 
 #endif

@@ -3,8 +3,11 @@
 #include "src/main/nnsched.h"
 
 u32 framecont = 0;
+
 u32 nnsc_perf_index = 0;
+
 u32 nnsc_perf_flag = 0;
+
 NNScPerf* nnsc_perf_ptr = NULL;
 u64 nnScStack[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
 u64 nnScAudioStack[NN_SC_STACKSIZE / sizeof(u64)] = { 0 };
@@ -38,6 +41,43 @@ void nnScCreateScheduler(NNSched* sc) {
     osStartThread(&sc->graphicsThread);
 }
 
+OSMesgQueue* nnScGetAudioMQ(NNSched* sc) {
+    return &sc->audioRequestMQ;
+}
+
+OSMesgQueue* nnScGetGfxMQ(NNSched* sc) {
+    return &sc->graphicsRequestMQ;
+}
+
+void nnScAddClient(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
+    OSIntMask mask;
+    mask = osSetIntMask(OS_IM_NONE);
+    c->msgQ = msgQ;
+    c->next = sc->clientList;
+    sc->clientList = c;
+    osSetIntMask(mask);
+}
+
+void nnScRemoveClient(NNSched* sc, NNScClient* c) {
+    NNScClient* client = sc->clientList;
+    NNScClient* prev = NULL;
+    OSIntMask mask;
+    mask = osSetIntMask(OS_IM_NONE);
+    while (client != NULL) {
+        if (client == c) {
+            if (prev) {
+                prev->next = c->next;
+            } else {
+                sc->clientList = c->next;
+            }
+            break;
+        }
+        prev = client;
+        client = client->next;
+    }
+    osSetIntMask(mask);
+}
+
 void nnScEventHandler(NNSched* sc) {
     OSMesg msg = (OSMesg)0;
     while (1) {
@@ -60,6 +100,13 @@ void nnScEventHandler(NNSched* sc) {
                 nnScEventBroadcast(sc, &sc->prenmiMsg);
                 break;
         }
+    }
+}
+
+void nnScEventBroadcast(NNSched* sc, u32* msg) {
+    NNScClient* client;
+    for (client = sc->clientList; client != NULL; client = client->next) {
+        osSendMesg(client->msgQ, (OSMesg)msg, OS_MESG_NOBLOCK);
     }
 }
 
@@ -147,87 +194,13 @@ void nnScExecuteGraphics(NNSched* sc) {
     }
 }
 
-// Copies of nnScAddClient and nnScRemoveClient, inlined into func_8000717C.
-static inline void addClient(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
-    OSIntMask mask;
-    mask = osSetIntMask(OS_IM_NONE);
-    c->msgQ = msgQ;
-    c->next = sc->clientList;
-    sc->clientList = c;
-    osSetIntMask(mask);
-}
-
-static inline void removeClient(NNSched* sc, NNScClient* c) {
-    NNScClient* client = sc->clientList;
-    NNScClient* prev = NULL;
-    OSIntMask mask;
-    mask = osSetIntMask(OS_IM_NONE);
-    while (client != NULL) {
-        if (client == c) {
-            if (prev) {
-                prev->next = c->next;
-            } else {
-                sc->clientList = c->next;
-            }
-            break;
-        }
-        prev = client;
-        client = client->next;
-    }
-    osSetIntMask(mask);
-}
-
 void nnScWaitTaskReady(NNSched* sc, OSScTask* task) {
     OSMesg msg = (OSMesg)0;
     NNScClient client;
     void* fb = task->framebuffer;
     while (osViGetCurrentFramebuffer() == fb || osViGetNextFramebuffer() == fb) {
-        addClient(sc, &client, &sc->waitMQ);
+        nnScAddClient(sc, &client, &sc->waitMQ);
         osRecvMesg(&sc->waitMQ, &msg, OS_MESG_BLOCK);
-        removeClient(sc, &client);
+        nnScRemoveClient(sc, &client);
     }
-}
-
-void nnScEventBroadcast(NNSched* sc, u32* msg) {
-    NNScClient* client;
-    for (client = sc->clientList; client != NULL; client = client->next) {
-        osSendMesg(client->msgQ, (OSMesg)msg, OS_MESG_NOBLOCK);
-    }
-}
-
-void nnScRemoveClient(NNSched* sc, NNScClient* c) {
-    NNScClient* client = sc->clientList;
-    NNScClient* prev = NULL;
-    OSIntMask mask;
-    mask = osSetIntMask(OS_IM_NONE);
-    while (client != NULL) {
-        if (client == c) {
-            if (prev) {
-                prev->next = c->next;
-            } else {
-                sc->clientList = c->next;
-            }
-            break;
-        }
-        prev = client;
-        client = client->next;
-    }
-    osSetIntMask(mask);
-}
-
-void nnScAddClient(NNSched* sc, NNScClient* c, OSMesgQueue* msgQ) {
-    OSIntMask mask;
-    mask = osSetIntMask(OS_IM_NONE);
-    c->msgQ = msgQ;
-    c->next = sc->clientList;
-    sc->clientList = c;
-    osSetIntMask(mask);
-}
-
-OSMesgQueue* nnScGetGfxMQ(NNSched* sc) {
-    return &sc->graphicsRequestMQ;
-}
-
-OSMesgQueue* nnScGetAudioMQ(NNSched* sc) {
-    return &sc->audioRequestMQ;
 }

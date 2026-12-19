@@ -21,7 +21,7 @@
 All 40 match: `findFile`, `open`, `close`, `readAt`, `read` (line), `buildPath`, `writeAt`,
 `writeLine`, `flush`, `setBuffer`, `setSectorSize`, `sync`, `rawWrite`, `resetAllBuffers`,
 `addSearchPath`, `clearSearchPaths`, `isAbsolutePath`, `toUpperCase`, `errorMessage`, then
-the inline bodies emitted after the vtable in reverse order: `locateInArchives`, `reset`,
+the rest of the `-O3` tail (the source has it in the opposite order): `locateInArchives`, `reset`,
 `init`, destructor, constructor, `setCurrentDir` … `resetBufferRange`.
 
 ## Notes

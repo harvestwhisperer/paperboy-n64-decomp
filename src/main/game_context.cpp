@@ -19,7 +19,7 @@
 #include "types/heap.h"
 #include "src/main/game_main.h"
 #include "src/main/game_context.h"
-#include "src/main/boot.h"
+#include "src/main/boot_ctors.h"
 #include "src/main/gol_animation_table.h"
 #include "src/main/gol_font_base.h"
 #include "src/main/gol_model_base.h"
@@ -224,8 +224,6 @@ void Seg2_RunConstructors(void) {
         } while (p < end);
     }
 }
-
-typedef void (*InitFunc)(void);
 
 void Seg2_RunDestructors(void) {
     InitFunc* p = (InitFunc*)GameSession_RunFrameAddr;

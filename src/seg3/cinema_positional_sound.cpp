@@ -55,101 +55,48 @@ static inline void setDistances(SoundSource* source, f32 minDist, f32 maxDist) {
     source->maxDist2 = maxDist * maxDist;
 }
 
+static inline void setPitch(SoundSource* source, f32 pitch) {
+    source->pitch = pitch;
+}
+
+static inline void setPosition(SoundSource* source, Vec3f* pos) {
+    source->pos = *pos;
+}
+
 static inline void setVelocity(SoundSource* source, Vec3f* vel) {
     source->vel.x = vel->x;
     source->vel.y = vel->y;
     source->vel.z = vel->z;
 }
 
-// Starts the sound source at `at` (or at `pos`).
-static inline void startSound(CinemaPositionalSound* e, Vec3f* at) {
-    e->sound = e->bank->createSource(e->effect);
-    e->sound->start(e->loop);
-    e->voice->setVolume(e->volume);
-    e->sound->pitch = e->pitch;
-    setDistances(e->sound, e->minDist, e->maxDist);
-    e->flags &= ~8;
-    if (e->flags & 1) {
-        e->sound->pos = e->pos;
-    } else {
-        e->sound->pos = *at;
-    }
+CinemaPositionalSound::CinemaPositionalSound() {
+    initPositional();
 }
 
-// Place: starts at the event's position unless the element follows an object or `pos`.
-void CinemaPositionalSound::startAt(Vec3f* at, Vec3f* a, Vec3f* b) {
-    if (sound == NULL) {
-        if (entity != NULL || (flags & 1)) {
-            begin();
-        } else {
-            startSound(this, at);
-        }
-    }
+void CinemaPositionalSound::initPositional() {
+    sound = NULL;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    flags = 0;
+    joint = 0;
+    minDist = 100.0f;
+    maxDist = 500.0f;
+    initSound();
+    reset();
 }
 
-// Follows the object or joint while the sound plays; stops when it has finished.
-void CinemaPositionalSound::updatePositional() {
-    Vec3f at;
-    Vec3f vel;
-    GolWorldEntity* src;
-
-    if (sound != NULL) {
-        if (sound->isPlaying() != 0) {
-            flags |= 8;
-        } else if (flags & 8) {
-            stop();
-            return;
-        }
-        if (flags & 4) {
-            getJointPosition(joint, &at);
-            sound->pos = at;
-            src = jointed;
-        } else if (flags & 2) {
-            entity->getPosition(&at);
-            sound->pos = at;
-            src = entity;
-        } else {
-            return;
-        }
-        vel.x = src->vel.x;
-        vel.y = src->vel.y;
-        vel.z = src->vel.z;
-        setVelocity(sound, &vel);
-    }
-}
-
-// Gives the sound source back to the bank.
-void CinemaPositionalSound::stop() {
-    if (sound != NULL) {
-        flags &= ~8;
-        bank->destroySource(sound);
-        sound = NULL;
-    }
-}
-
-void CinemaPositionalSound::attachJointed(GolModelEntity* jointed) {
-    if (sound == NULL) {
-        if (this->jointed == NULL) {
-            this->jointed = jointed;
-            this->entity = jointed;
-        }
-        begin();
-    }
-}
-
-void CinemaPositionalSound::attachEntity(GolWorldEntity* entity) {
-    if (sound == NULL) {
-        if (this->entity == NULL) {
-            this->entity = entity;
-        }
-        begin();
-    }
-}
-
-void CinemaPositionalSound::startSourceAt(Vec3f* at) {
-    if (sound == NULL) {
-        startSound(this, at);
-    }
+void CinemaPositionalSound::resetPositional() {
+    sound = NULL;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    flags = 0;
+    joint = 0;
+    minDist = 100.0f;
+    maxDist = 500.0f;
+    initSound();
+    reset();
 }
 
 // Starts at the joint, at `pos` or at the object (with its velocity).
@@ -185,35 +132,89 @@ void CinemaPositionalSound::begin() {
     }
 }
 
-// The functions below are emitted after the vtable in reverse order of definition, with the
-// implicit destructor (_._21CinemaPositionalSound) last.
-
-inline CinemaPositionalSound::CinemaPositionalSound() {
-    initPositional();
+// Starts the sound source at `at` (or at `pos`).
+void CinemaPositionalSound::startSourceAt(Vec3f* at) {
+    if (sound == NULL) {
+        sound = bank->createSource(effect);
+        sound->start(loop);
+        voice->setVolume(volume);
+        setPitch(sound, pitch);
+        setDistances(sound, minDist, maxDist);
+        flags &= ~8;
+        if (flags & 1) {
+            setPosition(sound, &pos);
+        } else {
+            setPosition(sound, at);
+        }
+    }
 }
 
-inline void CinemaPositionalSound::initPositional() {
-    sound = NULL;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    flags = 0;
-    joint = 0;
-    minDist = 100.0f;
-    maxDist = 500.0f;
-    initSound();
-    reset();
+void CinemaPositionalSound::attachEntity(GolWorldEntity* entity) {
+    if (sound == NULL) {
+        if (this->entity == NULL) {
+            this->entity = entity;
+        }
+        begin();
+    }
 }
 
-inline void CinemaPositionalSound::resetPositional() {
-    sound = NULL;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    flags = 0;
-    joint = 0;
-    minDist = 100.0f;
-    maxDist = 500.0f;
-    initSound();
-    reset();
+void CinemaPositionalSound::attachJointed(GolModelEntity* jointed) {
+    if (sound == NULL) {
+        if (this->jointed == NULL) {
+            this->jointed = jointed;
+            this->entity = jointed;
+        }
+        begin();
+    }
+}
+
+// Gives the sound source back to the bank.
+void CinemaPositionalSound::stop() {
+    if (sound != NULL) {
+        flags &= ~8;
+        bank->destroySource(sound);
+        sound = NULL;
+    }
+}
+
+// Place: starts at the event's position unless the element follows an object or `pos`.
+void CinemaPositionalSound::startAt(Vec3f* at, Vec3f* a, Vec3f* b) {
+    if (sound == NULL) {
+        if (entity != NULL || (flags & 1)) {
+            begin();
+        } else {
+            startSourceAt(at);
+        }
+    }
+}
+
+// Follows the object or joint while the sound plays; stops when it has finished.
+void CinemaPositionalSound::updatePositional() {
+    Vec3f at;
+    Vec3f vel;
+    GolWorldEntity* src;
+
+    if (sound != NULL) {
+        if (sound->isPlaying() != 0) {
+            flags |= 8;
+        } else if (flags & 8) {
+            stop();
+            return;
+        }
+        if (flags & 4) {
+            getJointPosition(joint, &at);
+            sound->pos = at;
+            src = jointed;
+        } else if (flags & 2) {
+            entity->getPosition(&at);
+            sound->pos = at;
+            src = entity;
+        } else {
+            return;
+        }
+        vel.x = src->vel.x;
+        vel.y = src->vel.y;
+        vel.z = src->vel.z;
+        setVelocity(sound, &vel);
+    }
 }

@@ -1,4 +1,4 @@
-# src/main/boot — boot, the idle/main threads and the static constructor lists
+# src/main/boot — boot, the idle and main threads
 
 ## Summary
 - Purpose: the entry point's `boot` (`boot`: `osInitialize`, starts the idle thread
@@ -12,8 +12,8 @@
   `.bss` the argument buffer `sArgBuffer`, `argc` `sArgc`, `argv` `sArgv[32]`, the
   idle thread `sIdleThread` and its stack `sIdleStack` (0x2000), the main thread `sMainThread` and
   its stack `sMainStack` (0x4000), the PI message queue `sPiMesgQueue` and its buffer `sPiMesgBuf`.
-- Uses the linker-built lists `link/main_ctors` (`D_80005F40`) and `link/main_dtors`
-  (`D_80005F90`, ending at `addr_80005FD0`), one 0x10 slot per object.
+- The runners of the static constructor lists behind it are their own TU (`boot_ctors`, pass 19). The source is bottom-up: `mainproc`, `idle`,
+  `boot`, `__pure_virtual` are the `-O3` tail, `Boot_ParseArgs` is in place.
 - Ported from paperboy-n64 `src/109C0.c`; C here is C++ with C linkage (`boot.h`).
 - Versions: identical code.
 
@@ -25,8 +25,6 @@
 | `boot` | boot: `osUnmapTLBAll`, `osInitialize`, starts the idle thread | entry | matching | `boot` (tentative: SDK sample name, paperboy-n64) |
 | `idle` | idle thread: VI/PI managers, starts the main thread, idles | thread | matching | `idle` (tentative: SDK sample) |
 | `mainproc` | main thread: static constructors, heap over RAM after seg3, argv, `main`, static destructors | thread | matching | `mainproc` (tentative: SDK sample) |
-| `Boot_RunDestructors` | runs the static destructors | main thread | matching | |
-| `Boot_RunConstructors` | runs the static constructors | main thread | matching | |
 
 ## Open questions
 - `mainproc` (new row) was folded into `idle` (the idle loop never returns).

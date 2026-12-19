@@ -113,8 +113,8 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 ## Toolchain facts
 
 - Game code: SN "2.8.1 SN32 BUILD 4.0.0010" `cc1pln64` (C++; `cc1n64` for C), `-G0`,
-  `-O3` for the files in the Makefile's `O3_SRCS` (probably the whole game: small functions come last, in
-  reverse source order) and `-O2` for the rest until they are reordered (`docs/compiler.md`), not SN's older 2.7.2 Build 0001. Kits: `tools/setup/setup_sn.sh`
+  `-O3` for all of it (the Makefile's `O3_SRCS`: large functions come out in source order, then the small ones in
+  reverse source order; `docs/compiler.md`), not SN's older 2.7.2 Build 0001. Kits: `tools/setup/setup_sn.sh`
   → `tools/sn/` (gitignored), run under `wibo`.
 - Build: `cpp → cc1pln64/cc1n64 → tools/modern-asn64 → GNU as --no-pad-sections`;
   `INCLUDE_ASM` pulls `asm/<ver>/nonmatchings/<tu>/<func>.s`. Splat's asm goes straight to GNU as.

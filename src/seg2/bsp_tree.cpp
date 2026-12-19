@@ -29,7 +29,7 @@ BspTree_Leaf* BspTree::getLast() {
 #include "types/gol_text_parser.h"
 #include "src/main/heap_pool_global.h"
 #include "src/main/pak_note_name.h"
-#include "src/main/gdb_vertex_array.h"
+#include "src/main/frustum.h"
 #include "src/seg2/bsp_tree.h"
 #include "ids/tokens/bdb.h"
 

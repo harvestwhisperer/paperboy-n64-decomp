@@ -1,6 +1,6 @@
 #include "common.h"
 #include "types/gol_world_entity.h"
-#include "src/main/gdb_vertex_array.h"
+#include "src/main/frustum.h"
 
 void GolWorldEntity::getVelocity(Vec3f* out) {
     out->x = vel.x;

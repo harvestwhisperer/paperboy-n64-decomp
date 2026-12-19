@@ -1,6 +1,5 @@
 #include "common.h"
 #include "types/gol_bin_parser.h"
-#pragma implementation "cmb_model_part_track_data.h"
 #include "types/cmb_model_part_track_data.h"
 #include "types/gol_text_parser.h"
 #include "src/main/cmb_model_part_track_data.h"
@@ -11,8 +10,13 @@
 
 s32 gTrackDataHeap = -1;
 
+// Whether a file is loaded.
+static inline s32 isLoaded(CmbModelPartTrackData* data) {
+    return data->rotations != NULL;
+}
+
 void CmbModelPartTrackData::load(const char* name, s32 useBinaryParser) {
-    if (this->rotations) {
+    if (isLoaded(this)) {
         this->free();
     }
 
@@ -257,7 +261,7 @@ s32 CmbModelPartTrackData::sampleRotation(f32* out, CmbModelPartTrack* track, f3
     return 1;
 }
 
-inline CmbModelPartTrackData::CmbModelPartTrackData() {
+CmbModelPartTrackData::CmbModelPartTrackData() {
     numOffsets = 0;
     offsets = NULL;
     numRotations = 0;
@@ -266,11 +270,11 @@ inline CmbModelPartTrackData::CmbModelPartTrackData() {
     times = NULL;
 }
 
-inline CmbModelPartTrackData::~CmbModelPartTrackData() {
+CmbModelPartTrackData::~CmbModelPartTrackData() {
     this->free();
 }
 
-inline void CmbModelPartTrackData::free() {
+void CmbModelPartTrackData::free() {
     if (this->offsets) {
         delete[] this->offsets;
         this->offsets = NULL;
@@ -288,7 +292,7 @@ inline void CmbModelPartTrackData::free() {
     this->numTimes = 0;
 }
 
-inline void CmbModelPartTrackData::mirrorY() {
+void CmbModelPartTrackData::mirrorY() {
     u32 i;
 
     for (i = 0; i < this->numOffsets; i++) {
@@ -301,11 +305,11 @@ inline void CmbModelPartTrackData::mirrorY() {
     }
 }
 
-inline void CmbModelPartTrackData::setHeap(s32 value) {
+void CmbModelPartTrackData::setHeap(s32 value) {
     gTrackDataHeap = value;
 }
 
-inline void CmbModelPartTrackData::getRotation(s32 index, f32* out) {
+void CmbModelPartTrackData::getRotation(s32 index, f32* out) {
     f32 scale = 1.0f / 127.0f;
     out[0] = this->rotations[index].x * scale;
     out[1] = this->rotations[index].y * scale;

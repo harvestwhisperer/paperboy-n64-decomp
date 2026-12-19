@@ -4,13 +4,13 @@
 - Purpose: `PakSaveMenu` (0xC24 bytes, constructor `__11PakSaveMenu`, one instance
   `gPakSaveMenu`, `GameSubContext::unkA0`): drives the save/load screens. It makes the Controller
   Pak manager (`GamePakManager`, an `PakManager` that adds nothing; company 0x3544, game
-  "NYPE"), finds the first controller port with a controller (inline `firstPort`), checks the
-  pak (`pakReady`: the device's `pakInit`, then the file system's state), and writes or reads
+  "NYPE"), finds the first controller port with a controller (`getPort`), checks the
+  pak (`isPakReady`: the device's `pakInit`, then the file system's state), and writes or reads
   the 0xC00-byte save file "PBOY.1" through a local `GameSaveFile` (an `PakSaveFile` that adds
   nothing). `handleResult__11PakSaveMenul` maps a screen's result code to the next action/screen; the others
   pick the screen that reports what happened (`UiManager::showScreenById__9UiManagerl(n)`).
 - Strings: "NULL" (`D_800B6F50`, a header inline's literal), "PBOY.1", "MCLG", "M2LG", "SGF0",
-  "LV1", "LGF1", "Paperboy"/"SGB4" (`buildSaveImage__11PakSaveMenu`'s save header).
+  "LV1", "LGF1", "Paperboy" (`buildSaveImage__11PakSaveMenu`'s save header), "SGB4" (`touchPak`'s dead code).
 - Data owned: `.rodata` the strings, `jtbl_800B6F78` (`handleResult__11PakSaveMenul`), `jtbl_800B7078`
   (`pollPak__11PakSaveMenul`), the local vtable copies `D_800B7090` (`_vt.12GameSaveFile`) and
   `D_800B7128` (`_vt.14GamePakManager`); `.data` `sPakPollTime` (the poll timer).
@@ -43,7 +43,7 @@
 | `isPal__11PakSaveMenu` | `osTvType == OS_TV_PAL` | matching |
 | `hasRoomForSave__11PakSaveMenuP13PakFileSystem` | room for the save file (13 pages) | matching |
 | `readSave__11PakSaveMenuPl` | read the save file; whether its magic is 12345 | matching |
-| `isPakReady__11PakSaveMenu` | `pakReady` | matching |
+| `isPakReady__11PakSaveMenu` | the pak is there and its file system usable | matching |
 | `notePakChange__11PakSaveMenul`, `ackPakChange__11PakSaveMenu` | unkC1C flag | matching |
 | `shutdown__11PakSaveMenu` | shut down and delete the pak manager | matching |
 | `init__11PakSaveMenu` | make the pak manager, reset the state | matching |
@@ -51,18 +51,21 @@
 | `_._11PakSaveMenu`, `__11PakSaveMenu` | destructor, constructor | matching |
 | `func_800E69BC`, `func_800E69D8` | local copies of `_._12GameSaveFile`, `_._14GamePakManager` | matching |
 
+## Emission
+`-O3`. In place: `askDeleteSave` to `rereadPakStatus`; `getPak` to the constructor are the tail. The calls give the source order: the constructor to
+`notePakChange` first (`handleResult` inlines `setReturnScreen`), then `askDeleteSave`, `handleResult` (it calls `isPakReady`), `isPakReady` (inlined in
+`isPakUnreadable` and the three checks), the other large ones, `readSave` to `getPak` (called by those), `rereadPak` and `rereadPakStatus`.
+
 ## Open questions
-- The whole TU matches at `-O2` ("NULL" through an unused inline function). It was probably built `-O3` like its neighbours:
-  `getPort` to the constructor are in reverse order, and `firstPort`, `pakReady` and `setScreen` repeat later
-  methods. At `-O3` with that order `wasPakSwapped`, `rereadPak` and `touchPak` are deferred too, which the ROM does
-  not do; `touchPak` (8 instructions, an unused `FileInfo`) would need code that compiles to nothing.
+- `touchPak` (`touchPak__11PakSaveMenu`, result 0x3B) is 8 instructions but in place, so it had at least 72 before dead code went: an early `return`
+  with the old body behind it. The ROM keeps of that body the `FileInfo` on the stack and `"SGB4"`, a screen's name no code uses, in
+  `.rodata` where `touchPak`'s literals belong (after `buildSaveImage`'s). What it did is unknown; the source has a guess of the right size.
 - The save image (`PakSaveMenu_Save`, `include/types/game.h`, 0xB0C bytes): name, volumes, zoom,
   difficulty, character, 20 entered cheats, 12 route levels' slot flags (`LevelSlotFlags`' two
   top bits per slot), 18 other levels' three `LevelInfo` bytes, 28 x 5 high scores (score + index
   into ten pooled 14-byte names), the screen name, throw angle, `GameSettings::unk20`,
   `GameSubContext::unk24`, `RoundSummary` field by field, `LevelRecord::unk13C`/`unk140`,
-  `GameSubContext::unk94`, magic. "SGB4" follows "Paperboy" in `.rodata` but no code uses it (an
-  unused local here).
+  `GameSubContext::unk94`, magic. 
 
 ## Reported to the coordinator
 - `LevelSlotFlags_Slot::unkBit31` is probably `s32`: `buildSaveImage` extends it with `sra`. With that change the us

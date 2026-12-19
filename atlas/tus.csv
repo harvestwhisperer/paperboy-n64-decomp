@@ -70,7 +70,8 @@ src/main/name_utils,game,DD50-E2B8,DD60-E2C8,split,review
 pad/main_8000D6B8,pad,E2B8-E2C0,E2C8-E2D0,split,linker padding: junk bytes
 src/main/math,game,E2C0-109BC,E2D0-109CC,split,pad
 pad/main_8000FDBC,pad,109BC-109C0,109CC-109D0,split,linker padding: junk bytes (decode as j in pal)
-src/main/boot,game,109C0-10CB8,109D0-10CC8,split,pad
+src/main/boot,game,109C0-10C00,109D0-10C10,split,pad
+src/main/boot_ctors,game,10C00-10CB8,10C10-10CC8,split,"pad-less cut: mainproc calls both, which -O3 would inline in one object; 16-aligned"
 pad/main_800100B8,pad,10CB8-10CC0,10CC8-10CD0,split,linker padding: junk bytes
 src/main/gol_string,game,10CC0-11564,10CD0-11574,split,pad
 pad/main_80010964,pad,11564-11570,11574-11580,split,linker padding: junk bytes
@@ -126,7 +127,8 @@ src/main/gdb_model_index_array,game,28F80-29290,28F90-292A0,split,junk
 src/main/gol_texture_set,game,29290-29B78,292A0-29B88,split,review
 pad/main_80028F78,pad,29B78-29B80,29B88-29B90,split,linker padding: junk bytes
 src/main/gol_texture,game,29B80-29ED0,29B90-29EE0,split,pad
-src/main/gdb_vertex_array,game,29ED0-2A49C,29EE0-2A4AC,split,review
+src/main/frustum,game,29ED0-2A120,29EE0-2A130,split,review
+src/main/gdb_vertex_array,game,2A120-2A49C,2A130-2A4AC,split,"pad-less cut: read is in place behind Frustum_TestSphere, which is small enough for an -O3 tail; 16-aligned"
 pad/main_8002989C,pad,2A49C-2A4A0,2A4AC-2A4B0,split,linker padding: junk bytes
 src/main/gol_attached_surface,game,2A4A0-2A4F4,2A4B0-2A504,split,pad
 pad/main_800298F4,pad,2A4F4-2A500,2A504-2A510,split,linker padding: junk bytes
@@ -256,7 +258,8 @@ src/main/sfx_set_table,game,4D0D0-4D364,4D110-4D3A4,split,pad
 pad/main_8004C764,pad,4D364-4D370,4D3A4-4D3B0,split,linker padding: junk bytes
 src/main/sfx_player,game,4D370-4DF7C,4D3B0-4DFBC,split,pad
 pad/main_8004D37C,pad,4DF7C-4DF80,4DFBC-4DFC0,split,linker padding: junk bytes
-src/main/sfx_handle,game,4DF80-4E3BC,4DFC0-4E3FC,split,pad
+src/main/sfx_handle,game,4DF80-4E1F0,4DFC0-4E230,split,pad
+src/main/sfx_bank,game,4E1F0-4E3BC,4E230-4E3FC,split,"pad-less cut: SfxHandle calls find, which -O3 would inline in one object; 16-aligned"
 pad/main_8004D7BC,pad,4E3BC-4E3C0,4E3FC-4E400,split,linker padding: junk bytes
 src/main/sfx_bank_list,game,4E3C0-4E764,4E400-4E7A4,split,pad
 pad/main_8004DB64,pad,4E764-4E770,4E7A4-4E7B0,split,linker padding: junk bytes
@@ -555,7 +558,8 @@ src/seg2/script_cache,game,B3320-B3764,B3520-B3964,split,pad
 pad/seg2_800EB384,pad,B3764-B3770,B3964-B3970,split,linker padding: junk bytes
 src/seg2/token_list,game,B3770-B38B8,B3970-B3AB8,split,pad
 pad/seg2_800EB4D8,pad,B38B8-B38C0,B3AB8-B3AC0,split,linker padding: junk bytes
-src/seg2/object_table,game,B38C0-B48C4,B3AC0-B4AC4,split,"pad; possible cut before func_800EB860 (scene data holder after the object-list class); no section evidence, kept whole"
+src/seg2/object_table,game,B38C0-B3C40,B3AC0-B3E40,split,pad
+src/seg2/object_behavior,game,B3C40-B48C4,B3E40-B4AC4,split,pad-less cut: freeAll is in place behind ObjectTable's -O3 tail; 16-aligned
 pad/seg2_800EC4E4,pad,B48C4-B48D0,B4AC4-B4AD0,split,linker padding: junk bytes
 src/seg2/behavior_state,game,B48D0-B491C,B4AD0-B4B1C,split,pad
 pad/seg2_800EC53C,pad,B491C-B4920,B4B1C-B4B20,split,linker padding: junk bytes

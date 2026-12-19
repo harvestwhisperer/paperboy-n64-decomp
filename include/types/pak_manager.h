@@ -42,4 +42,20 @@ class PakManager : public PakManager_Base {
 };
 SIZE_ASSERT(PakManager, 0x204);
 
+inline s32 PakManager::hasSystem() {
+    return this->system != NULL;
+}
+
+inline N64ControllerSystem* PakManager::getSystem() {
+    return this->system;
+}
+
+inline u32 PakManager::getCompanyCode() {
+    return this->companyCode;
+}
+
+inline s32 PakManager::getGameCode() {
+    return this->gameCode;
+}
+
 #endif

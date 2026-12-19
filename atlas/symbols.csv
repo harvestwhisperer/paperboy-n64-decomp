@@ -1021,8 +1021,8 @@ __pure_virtual,func,,8000FE7C,8000FE8C,,src/main/boot,,named,
 boot,func,,8000FE84,8000FE94,,src/main/boot,,tentative,boot function called by entrypoint
 idle,func,,8000FEEC,8000FEFC,,src/main/boot,,tentative,
 mainproc,func,,8000FF88,8000FF98,,src/main/boot,,tentative,"main thread: static constructors, heap, argv, main, static destructors"
-Boot_RunDestructors,func,,80010000,80010010,,src/main/boot,,tentative,
-Boot_RunConstructors,func,,8001005C,8001006C,,src/main/boot,,tentative,
+Boot_RunDestructors,func,,80010000,80010010,,src/main/boot_ctors,,tentative,
+Boot_RunConstructors,func,,8001005C,8001006C,,src/main/boot_ctors,,tentative,
 countLines__9GolString,func,,800100C0,800100D0,,src/main/gol_string,,tentative,
 copyLineToName8__9GolStringPUc,func,,80010118,80010128,,src/main/gol_string,,tentative,
 copyLineToAscii__9GolStringPUc,func,,800101A4,800101B4,,src/main/gol_string,,tentative,
@@ -1832,8 +1832,8 @@ func_80029290,func,,80029290,800292A0,,src/main/gol_texture,,auto,
 func_8002929C,func,,8002929C,800292AC,,src/main/gol_texture,,auto,
 func_800292A8,func,,800292A8,800292B8,,src/main/gol_texture,,auto,
 _._10GolTexture,func,,800292B4,800292C4,,src/main/gol_texture,,tentative,
-Frustum_TestBox,func,,800292D0,800292E0,,src/main/gdb_vertex_array,,tentative,
-Frustum_TestSphere,func,,80029480,80029490,,src/main/gdb_vertex_array,,tentative,
+Frustum_TestBox,func,,800292D0,800292E0,,src/main/frustum,,tentative,
+Frustum_TestSphere,func,,80029480,80029490,,src/main/frustum,,tentative,
 read__14GdbVertexArrayP13GolFileParser,func,,80029520,80029530,,src/main/gdb_vertex_array,,tentative,
 setHeapId__14GdbVertexArrayl,func,,80029654,80029664,,src/main/gdb_vertex_array,,tentative,
 freeNormals__14GdbVertexArray,func,,80029660,80029670,,src/main/gdb_vertex_array,,tentative,
@@ -2973,13 +2973,13 @@ close__9SfxHandle,func,,8004D524,8004D564,,src/main/sfx_handle,,tentative,Unk_80
 open__9SfxHandlePCcP5Vec3f,func,,8004D560,8004D5A0,,src/main/sfx_handle,,tentative,Unk_8004D5DC: open a bank by name
 _._9SfxHandle,func,,8004D5B8,8004D5F8,,src/main/sfx_handle,,tentative,Unk_8004D5DC destructor (rename to _._12Unk_8004D5DC)
 __9SfxHandle,func,,8004D5DC,8004D61C,,src/main/sfx_handle,,tentative,Unk_8004D5DC constructor (label kept)
-setEntry__7SfxBanklUsP8SfxSound,func,,8004D5F0,8004D630,,src/main/sfx_handle,,tentative,Unk_8004D7A0: set sound id and sound
-find__7SfxBankUs,func,,8004D614,8004D654,,src/main/sfx_handle,,tentative,"Unk_8004D7A0: sound for an id (variants in turn, D_80076D60)"
-allocate__7SfxBankl,func,,8004D6B8,8004D6F8,,src/main/sfx_handle,,tentative,Unk_8004D7A0: allocate count ids/sounds
-release__7SfxBank,func,,8004D704,8004D744,,src/main/sfx_handle,,tentative,Unk_8004D7A0: free
-setName__7SfxBankPCc,func,,8004D758,8004D798,,src/main/sfx_handle,,tentative,Unk_8004D7A0: set loaded and name
-_._7SfxBank,func,,8004D77C,8004D7BC,,src/main/sfx_handle,,tentative,Unk_8004D7A0 destructor (rename to _._12Unk_8004D7A0)
-__7SfxBank,func,,8004D7A0,8004D7E0,,src/main/sfx_handle,,tentative,Unk_8004D7A0 (sound bank) constructor (label kept)
+setEntry__7SfxBanklUsP8SfxSound,func,,8004D5F0,8004D630,,src/main/sfx_bank,,tentative,Unk_8004D7A0: set sound id and sound
+find__7SfxBankUs,func,,8004D614,8004D654,,src/main/sfx_bank,,tentative,"Unk_8004D7A0: sound for an id (variants in turn, D_80076D60)"
+allocate__7SfxBankl,func,,8004D6B8,8004D6F8,,src/main/sfx_bank,,tentative,Unk_8004D7A0: allocate count ids/sounds
+release__7SfxBank,func,,8004D704,8004D744,,src/main/sfx_bank,,tentative,Unk_8004D7A0: free
+setName__7SfxBankPCc,func,,8004D758,8004D798,,src/main/sfx_bank,,tentative,Unk_8004D7A0: set loaded and name
+_._7SfxBank,func,,8004D77C,8004D7BC,,src/main/sfx_bank,,tentative,Unk_8004D7A0 destructor (rename to _._12Unk_8004D7A0)
+__7SfxBank,func,,8004D7A0,8004D7E0,,src/main/sfx_bank,,tentative,Unk_8004D7A0 (sound bank) constructor (label kept)
 get__11SfxBankListPCc,func,,8004D7C0,8004D800,,src/main/sfx_bank_list,,tentative,"Unk_8004DB44: bank by name, loading the .SRB if missing"
 load__11SfxBankListPCc,func,,8004D908,8004D948,,src/main/sfx_bank_list,,tentative,Unk_8004DB44: load a bank
 grow__11SfxBankList,func,,8004D9EC,8004DA2C,,src/main/sfx_bank_list,,tentative,Unk_8004DB44: grow the bank array by 20
@@ -3581,7 +3581,7 @@ gSfxSetTable,data,,80076D40,80076DF0,,src/main/sfx_set_table,global,tentative,Un
 D_80076D44,data,,80076D44,80076DF4,,pad/main_80076D44,,auto,linker padding after tu_4D0D0's .data
 gSfxPlayer,data,,80076D50,80076E00,,src/main/sfx_player,global,tentative,Unk_8004D350* the sound player (set by its constructor)
 D_80076D54,data,,80076D54,80076E04,,pad/main_80076D54,,auto,linker padding after sfx_player's .data
-gSfxVariantCounter,data,,80076D60,80076E10,,src/main/sfx_handle,global,tentative,u32 counter picking sound variants
+gSfxVariantCounter,data,,80076D60,80076E10,,src/main/sfx_bank,global,tentative,u32 counter picking sound variants
 D_80076D64,data,,80076D64,80076E14,,pad/main_80076D64,,auto,linker padding after tu_4DF80's .data
 gSfxBankList,data,,80076D70,80076E20,,src/main/sfx_bank_list,global,tentative,Unk_8004DB44* the bank list (set by its constructor)
 D_80076D74,data,,80076D74,80076E24,,pad/main_80076D74,,auto,linker padding after tu_4E3C0's .data
@@ -6831,34 +6831,34 @@ touchesPlayer__11ObjectTableP5Vec3ff,func,,800EB794,800EB994,,src/seg2/object_ta
 func_800EB834,func,,800EB834,800EBA34,,src/seg2/object_table,,auto,
 bindWorld__11ObjectTable,func,,800EB83C,800EBA3C,,src/seg2/object_table,,tentative,
 startObjects__11ObjectTable,func,,800EB858,800EBA58,,src/seg2/object_table,,tentative,
-freeAll__14ObjectBehavior,func,,800EB860,800EBA60,,src/seg2/object_table,,tentative,
-allocRegions__14ObjectBehaviorUl,func,,800EBB70,800EBD70,,src/seg2/object_table,,tentative,
-makeVariableSet__14ObjectBehavior,func,,800EBC78,800EBE78,,src/seg2/object_table,,tentative,
-allocTimers__14ObjectBehaviorUl,func,,800EBCE4,800EBEE4,,src/seg2/object_table,,tentative,
-allocExpressions__14ObjectBehaviorUl,func,,800EBDEC,800EBFEC,,src/seg2/object_table,,tentative,
-allocPaths__14ObjectBehaviorUl,func,,800EBE2C,800EC02C,,src/seg2/object_table,,tentative,
-allocGroups__14ObjectBehaviorUl,func,,800EBF34,800EC134,,src/seg2/object_table,,tentative,
-allocMotionStates__14ObjectBehaviorUl,func,,800EC03C,800EC23C,,src/seg2/object_table,,tentative,
-allocBehaviorStates__14ObjectBehaviorUl,func,,800EC0B0,800EC2B0,,src/seg2/object_table,,tentative,
-allocTriggerScripts__14ObjectBehaviorUl,func,,800EC1B8,800EC3B8,,src/seg2/object_table,,tentative,
-allocVariables__14ObjectBehaviorUl,func,,800EC1F8,800EC3F8,,src/seg2/object_table,,tentative,
-getGroup__14ObjectBehaviorl,func,,800EC2B0,800EC4B0,,src/seg2/object_table,,tentative,
-getVariableKey__14ObjectBehaviorl,func,,800EC2C8,800EC4C8,,src/seg2/object_table,,tentative,
-getVariableValue__14ObjectBehaviorl,func,,800EC2E0,800EC4E0,,src/seg2/object_table,,tentative,
-getRegion__14ObjectBehaviorl,func,,800EC2F8,800EC4F8,,src/seg2/object_table,,tentative,
-getPath__14ObjectBehaviorl,func,,800EC310,800EC510,,src/seg2/object_table,,tentative,
-getBehaviorToken__14ObjectBehaviorl,func,,800EC328,800EC528,,src/seg2/object_table,,tentative,
-findVariable__14ObjectBehaviorl,func,,800EC354,800EC554,,src/seg2/object_table,,tentative,
-findVariableIndex__14ObjectBehaviorl,func,,800EC374,800EC574,,src/seg2/object_table,,tentative,
-getBehaviorId__14ObjectBehaviorl,func,,800EC398,800EC598,,src/seg2/object_table,,tentative,
-getBehaviorState__14ObjectBehaviorl,func,,800EC3B8,800EC5B8,,src/seg2/object_table,,tentative,
-getExpression__14ObjectBehaviorl,func,,800EC3D0,800EC5D0,,src/seg2/object_table,,tentative,
-findTriggerScript__14ObjectBehaviorl,func,,800EC3E0,800EC5E0,,src/seg2/object_table,,tentative,
-_._14ObjectBehavior,func,,800EC41C,800EC61C,,src/seg2/object_table,,tentative,
-__14ObjectBehavior,func,,800EC440,800EC640,,src/seg2/object_table,,tentative,
-getTriggerScript__14ObjectBehaviorl,func,,800EC4A0,800EC6A0,,src/seg2/object_table,,tentative,
-setScripts__14ObjectBehaviorP14CompiledScriptP13BehaviorStateUlUl,func,,800EC4B0,800EC6B0,,src/seg2/object_table,,tentative,
-setName__14ObjectBehaviorPCc,func,,800EC4C8,800EC6C8,,src/seg2/object_table,,tentative,
+freeAll__14ObjectBehavior,func,,800EB860,800EBA60,,src/seg2/object_behavior,,tentative,
+allocRegions__14ObjectBehaviorUl,func,,800EBB70,800EBD70,,src/seg2/object_behavior,,tentative,
+makeVariableSet__14ObjectBehavior,func,,800EBC78,800EBE78,,src/seg2/object_behavior,,tentative,
+allocTimers__14ObjectBehaviorUl,func,,800EBCE4,800EBEE4,,src/seg2/object_behavior,,tentative,
+allocExpressions__14ObjectBehaviorUl,func,,800EBDEC,800EBFEC,,src/seg2/object_behavior,,tentative,
+allocPaths__14ObjectBehaviorUl,func,,800EBE2C,800EC02C,,src/seg2/object_behavior,,tentative,
+allocGroups__14ObjectBehaviorUl,func,,800EBF34,800EC134,,src/seg2/object_behavior,,tentative,
+allocMotionStates__14ObjectBehaviorUl,func,,800EC03C,800EC23C,,src/seg2/object_behavior,,tentative,
+allocBehaviorStates__14ObjectBehaviorUl,func,,800EC0B0,800EC2B0,,src/seg2/object_behavior,,tentative,
+allocTriggerScripts__14ObjectBehaviorUl,func,,800EC1B8,800EC3B8,,src/seg2/object_behavior,,tentative,
+allocVariables__14ObjectBehaviorUl,func,,800EC1F8,800EC3F8,,src/seg2/object_behavior,,tentative,
+getGroup__14ObjectBehaviorl,func,,800EC2B0,800EC4B0,,src/seg2/object_behavior,,tentative,
+getVariableKey__14ObjectBehaviorl,func,,800EC2C8,800EC4C8,,src/seg2/object_behavior,,tentative,
+getVariableValue__14ObjectBehaviorl,func,,800EC2E0,800EC4E0,,src/seg2/object_behavior,,tentative,
+getRegion__14ObjectBehaviorl,func,,800EC2F8,800EC4F8,,src/seg2/object_behavior,,tentative,
+getPath__14ObjectBehaviorl,func,,800EC310,800EC510,,src/seg2/object_behavior,,tentative,
+getBehaviorToken__14ObjectBehaviorl,func,,800EC328,800EC528,,src/seg2/object_behavior,,tentative,
+findVariable__14ObjectBehaviorl,func,,800EC354,800EC554,,src/seg2/object_behavior,,tentative,
+findVariableIndex__14ObjectBehaviorl,func,,800EC374,800EC574,,src/seg2/object_behavior,,tentative,
+getBehaviorId__14ObjectBehaviorl,func,,800EC398,800EC598,,src/seg2/object_behavior,,tentative,
+getBehaviorState__14ObjectBehaviorl,func,,800EC3B8,800EC5B8,,src/seg2/object_behavior,,tentative,
+getExpression__14ObjectBehaviorl,func,,800EC3D0,800EC5D0,,src/seg2/object_behavior,,tentative,
+findTriggerScript__14ObjectBehaviorl,func,,800EC3E0,800EC5E0,,src/seg2/object_behavior,,tentative,
+_._14ObjectBehavior,func,,800EC41C,800EC61C,,src/seg2/object_behavior,,tentative,
+__14ObjectBehavior,func,,800EC440,800EC640,,src/seg2/object_behavior,,tentative,
+getTriggerScript__14ObjectBehaviorl,func,,800EC4A0,800EC6A0,,src/seg2/object_behavior,,tentative,
+setScripts__14ObjectBehaviorP14CompiledScriptP13BehaviorStateUlUl,func,,800EC4B0,800EC6B0,,src/seg2/object_behavior,,tentative,
+setName__14ObjectBehaviorPCc,func,,800EC4C8,800EC6C8,,src/seg2/object_behavior,,tentative,
 _._13BehaviorState,func,,800EC4F0,800EC6F0,,src/seg2/behavior_state,,tentative,
 __13BehaviorState,func,,800EC514,800EC714,,src/seg2/behavior_state,,tentative,
 release__13BehaviorState,func,,800EC528,800EC728,,src/seg2/behavior_state,,tentative,
