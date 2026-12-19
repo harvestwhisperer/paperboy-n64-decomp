@@ -113,7 +113,9 @@ O3_SRCS := \
     src/seg2/route.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
+    src/seg2/bsp_tree.cpp \
     src/seg2/chase_camera.cpp \
+    src/seg2/collision_grid.cpp \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/obb_loader.cpp \
@@ -125,6 +127,7 @@ O3_SRCS := \
     src/seg2/tutorial.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
+    src/seg2/world_collision.cpp \
     src/seg3/level_sign.cpp \
     src/seg3/material_anim.cpp \
     src/seg3/menu_name_entry.cpp \

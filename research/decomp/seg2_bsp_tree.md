@@ -18,7 +18,7 @@
 - Strings: `""` (assert), `".bdb"`.
 - Data owned: `.rodata` `D_800BCBD0` (`""`, a literal), `.bdb`, the compiler's local copy of
   `_vt.18GolTrackTextParser` (`D_800BCBE0`), `_vt.7BspTree` (atlas `_vt.7BspTree`); `.data`
-  `gBspTreeHeapId` (`-1`; `extern` while stubs remain).
+  `gBspTreeHeapId` (`-1`).
 - Types: `BspTree`, `BspTree_Node`, `BspTree_Leaf`, `BspTree_Bound` in
   `include/types/bsp_tree.h`.
 - Versions: identical.
@@ -31,19 +31,31 @@
   whole tail match (accessors defined `inline` before the parser's header is included, in reverse
   order).
 
+## Build flag
+- Built `-O3`: the functions from `BspTree_SetHeapId` on stand in reverse order, the accessors after the compiler's copy of the parser's
+  destructor (they are written before its header is included).
+
+## The traversals
+- One loop, not two: the walk starts with `n = &nodes[tail->parent]` before the loop and again where a leaf is linked. A second loop
+  level changes the weight of the references and with it the float registers of the plane tests.
+- The pass-8 drafts had the logic right (comparisons, loop starts, which side is marked when). `cullSphere` marks both sides of a split the
+  sphere does not cross, so the other side is never visited.
+- `FrustumNearData::header` (`gol_camera_base.h`) is the eye's position: `cullFrustum` tests it and the four corners after it as one
+  `Vec3f` array, in the order 1, 4, 2, 3.
+
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `load__7BspTreePCcl` | `vfunc2`: read from a file | vtable | matching | |
 | `readNodes__7BspTreeP13GolFileParser` | read the nodes | `vfunc2` | matching | |
 | `readBounds__7BspTreeP13GolFileParser` | read the leaf boxes | `vfunc2` | matching | |
-| `cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2` | frustum cull into a leaf list | `n64_render_context` | NON_MATCHING tier 3 (draft) | |
-| `cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3` | cull by a second point | | NON_MATCHING tier 3 | |
-| `cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3` | cull by a sphere | | NON_MATCHING tier 3 | |
-| `cullPoints__7BspTreeP5Vec3fUl`, `cullPointsTo__7BspTreeP5Vec3fUlPP12BspTree_LeafT3` | cull by a point set (into `first`/`last` / out parameters) | | NON_MATCHING tier 3 | |
+| `cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2` | frustum cull into a leaf list | `n64_render_context` | matching | |
+| `cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3` | cull by a second point | | matching | |
+| `cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3` | cull by a sphere | | matching | |
+| `cullPoints__7BspTreeP5Vec3fUl`, `cullPointsTo__7BspTreeP5Vec3fUlPP12BspTree_LeafT3` | cull by a point set (into `first`/`last` / out parameters) | | matching | |
 | `BspTree_SetHeapId` | sets the heap id | `pak_note_name` | matching | |
 | `mirrorY__7BspTree` | mirror in y | `gol_bsp_model_entity` | matching | |
-| `cullFrustumVis__7BspTreeP11FrustumDataP12BspTree_NodePP12BspTree_LeafT3` | frustum cull through the leaf's visible-leaf list | `cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2` | NON_MATCHING tier 1 | |
+| `cullFrustumVis__7BspTreeP11FrustumDataP12BspTree_NodePP12BspTree_LeafT3` | frustum cull through the leaf's visible-leaf list | `cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2` | matching | |
 | `release__7BspTree` | `vfunc3`: free everything | vtable, destructor | matching | |
 | `readVisList__7BspTreeP13GolFileParser` | read the visible-leaf list | `vfunc2` | matching | |
 | `_._7BspTree` | destructor | vtable | matching | `_._7BspTree` |
@@ -52,9 +64,7 @@
 | `getLast__7BspTree`…`isLoaded__7BspTree` | accessors: last, first, node `i`, node count, has nodes (inline) | | matching | |
 
 ## Open questions
-- The traversal drafts follow the asm's control flow but are unverified (tier 3); their side
-  tests (the strictness of the comparisons, which point set index the loops start at) need a
-  closer reading when they are matched.
+- None.
 
 ## Reported to the coordinator
 - TU cut: `bsp_tree` at ROM 0xE7450 (`rayTest__16GolBoundedEntityP5Vec3fT1P11GolTriangleT1Pl`), `GolBoundedEntity`: done in pass 4.

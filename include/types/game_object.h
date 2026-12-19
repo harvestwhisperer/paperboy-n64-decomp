@@ -39,6 +39,31 @@ struct ObjectRecord_Props;
 #define GAMEOBJ_10000 0x10000
 #define GAMEOBJ_20000 0x20000
 
+// GameObject::flags by bit (the accessors read these).
+struct GameObjectFlags {
+    u32 pad18 : 14;
+    u32 bit17 : 1;
+    u32 bit16 : 1;
+    u32 hidden : 1;
+    u32 bit14 : 1;
+    u32 bit13 : 1;
+    u32 coinDropped : 1;
+    u32 coin : 1;
+    u32 bit10 : 1;
+    u32 bit9 : 1;
+    u32 bit8 : 1;
+    u32 passThrough : 1;
+    u32 onGround : 1;
+    u32 instanced : 1;
+    u32 frozen : 1;
+    u32 sound8 : 1;
+    u32 sound4 : 1;
+    u32 removed : 1;
+    u32 active : 1;
+};
+SIZE_ASSERT(GameObjectFlags, 0x4);
+#define GAMEOBJ_BITS(obj) ((GameObjectFlags*)&(obj)->flags)
+
 // game_object: the game object nearly all of seg2 works with (paperboy-n64's game objects): a
 // world entity that shows a world object (`obj`, WorldObject) made from an object
 // description (`desc`), with effects (`effects`), collision spheres, named data blocks and a
@@ -240,23 +265,23 @@ inline WorldObject* GameObject::getWorldObject() {
 }
 
 inline u32 GameObject::isInstanced() {
-    return (flags >> 5) & 1;
+    return GAMEOBJ_BITS(this)->instanced;
 }
 
 inline u32 GameObject::keepsSoundVolume() {
-    return (flags >> 9) & 1;
+    return GAMEOBJ_BITS(this)->bit9;
 }
 
 inline u32 GameObject::func_800FA9FC() {
-    return (flags >> 8) & 1;
+    return GAMEOBJ_BITS(this)->bit8;
 }
 
 inline u32 GameObject::func_800FA9EC() {
-    return (flags >> 10) & 1;
+    return GAMEOBJ_BITS(this)->bit10;
 }
 
 inline u32 GameObject::func_800FA9E0() {
-    return (flags >> 16) & 1;
+    return GAMEOBJ_BITS(this)->bit16;
 }
 
 inline void GameObject::func_800FA9CC() {
@@ -264,7 +289,7 @@ inline void GameObject::func_800FA9CC() {
 }
 
 inline u32 GameObject::func_800FA9BC() {
-    return (flags >> 17) & 1;
+    return GAMEOBJ_BITS(this)->bit17;
 }
 
 inline void GameObject::func_800FA9A8() {
@@ -280,7 +305,7 @@ inline void GameObject::setCoin(s32 on) {
 }
 
 inline u32 GameObject::hasCoin() {
-    return (flags >> 11) & 1;
+    return GAMEOBJ_BITS(this)->coin;
 }
 
 inline void GameObject::setCoinDropped(s32 on) {
@@ -292,7 +317,7 @@ inline void GameObject::setCoinDropped(s32 on) {
 }
 
 inline u32 GameObject::isCoinDropped() {
-    return (flags >> 12) & 1;
+    return GAMEOBJ_BITS(this)->coinDropped;
 }
 
 inline void GameObject::func_800FA910(s32 on) {
@@ -304,7 +329,7 @@ inline void GameObject::func_800FA910(s32 on) {
 }
 
 inline u32 GameObject::func_800FA900() {
-    return (flags >> 13) & 1;
+    return GAMEOBJ_BITS(this)->bit13;
 }
 
 inline Path* GameObject::getPaths() {
@@ -352,7 +377,7 @@ inline void GameObject::prevAnim() {
 }
 
 inline u32 GameObject::isPassThrough() {
-    return (flags >> 7) & 1;
+    return GAMEOBJ_BITS(this)->passThrough;
 }
 
 inline u32 GameObject::GameObject_IsActive() {
@@ -360,11 +385,11 @@ inline u32 GameObject::GameObject_IsActive() {
 }
 
 inline u32 GameObject::isRemoved() {
-    return (flags >> 1) & 1;
+    return GAMEOBJ_BITS(this)->removed;
 }
 
 inline u32 GameObject::isHidden() {
-    return (flags >> 15) & 1;
+    return GAMEOBJ_BITS(this)->hidden;
 }
 
 inline s32 GameObject::isRetired() {
@@ -383,7 +408,7 @@ inline s32 GameObject::canPlaySounds() {
 }
 
 inline u32 GameObject::soundsEnabled() {
-    return (flags >> 3) & 1;
+    return GAMEOBJ_BITS(this)->sound8;
 }
 
 inline void GameObject::enableSounds() {
@@ -395,7 +420,7 @@ inline void GameObject::disableSounds() {
 }
 
 inline u32 GameObject::isFrozen() {
-    return (flags >> 4) & 1;
+    return GAMEOBJ_BITS(this)->frozen;
 }
 
 inline void GameObject::freeze(s32 arg, f32 value) {
@@ -407,7 +432,7 @@ inline void GameObject::unfreeze() {
 }
 
 inline u32 GameObject::isOnGround() {
-    return (flags >> 6) & 1;
+    return GAMEOBJ_BITS(this)->onGround;
 }
 
 inline void GameObject::setOnGround() {

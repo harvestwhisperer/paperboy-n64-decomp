@@ -9162,7 +9162,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (494) ----
+// ---- .data (496) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9579,6 +9579,7 @@ gScriptCache = 0x801288A0;
 D_80128694 = 0x801288A4;
 sSeparateDepth = 0x801288B0;
 gWorldCollision = 0x801288C0;
+D_801286B4 = 0x801288C4;
 gObjectRecordList = 0x801288E0;
 gObjectRecordHeap = 0x801288E4;
 D_801286D8 = 0x801288E8;
@@ -9619,6 +9620,7 @@ D_80129584 = 0x80129794;
 gEffectResources = 0x801297A0;
 D_80129594 = 0x801297A4;
 gBspTreeHeapId = 0x801297B0;
+D_801295A4 = 0x801297B4;
 gBoundingVolumeHeapId = 0x801297C0; // size:0x4
 D_801295B4 = 0x801297C4;
 gEntityGroupHeapId = 0x801297D0;

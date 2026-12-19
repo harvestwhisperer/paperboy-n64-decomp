@@ -8,10 +8,101 @@
 #include "src/main/math.h"
 #include "src/seg2/world_collision.h"
 
+// The instance, while there is one.
+WorldCollision* gWorldCollision = NULL;
+
+// Sets out to (ax, ay, az) through a vector that is cleared first.
+#define SET_VEC3(out, ax, ay, az)     \
+    {                                 \
+        Vec3f v;                      \
+        memset(&v, 0, sizeof(v));     \
+        v.x = ax;                     \
+        v.y = ay;                     \
+        v.z = az;                     \
+        out = v;                      \
+    }
+
+static inline void zero(Vec3f* v) {
+    v->z = 0.0f;
+    v->y = 0.0f;
+    v->x = 0.0f;
+}
+
+WorldCollision::WorldCollision() {
+    gWorldCollision = this;
+}
+
+WorldCollision::~WorldCollision() {
+    gWorldCollision = NULL;
+}
+
+GroundProbe::GroundProbe() {
+    reset();
+}
+
+void GroundProbe::reset() {
+    surface = NULL;
+    zero(&pos);
+    zero(&prev);
+    zero(&ground);
+    normal.x = 0.0f;
+    normal.y = 0.0f;
+    normal.z = 1.0f;
+    zero(&tri.v0);
+    zero(&tri.v1);
+    zero(&tri.v2);
+    tri.normal.x = 0.0f;
+    tri.normal.y = 0.0f;
+    tri.normal.z = 0.0f;
+    tri.d = 0.0f;
+    onGround = 0;
+}
+
+// Lifts pos onto the ground if the ground (searched 4 above to 96 below) is above it.
+s32 WorldCollision::liftToGround(Vec3f* pos) {
+    GolTriangle tri;
+    Vec3f hit;
+    Vec3f local;
+    Vec3f a;
+    SET_VEC3(a, pos->x, pos->y, pos->z + 4.0f);
+    Vec3f b;
+    SET_VEC3(b, pos->x, pos->y, pos->z - 96.0f);
+    GolBoundedEntity* geo = world->carried->obj->bounded;
+    s32 mat;
+
+    if (geo->rayTest(&a, &b, &tri, &hit, &mat)) {
+        geo->localToWorld(&hit, &local);
+        if (local.z > pos->z) {
+            pos->z = hit.z;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void WorldCollision::onReset() {
+}
+
+void WorldCollision::onFrame() {
+}
+
+void WorldCollision::setWorld(CollideObject* w) {
+    world = w;
+}
+
+// Casts a ray from a to b in the geometry's own space.
+s32 WorldCollision::rayCastLocal(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit) {
+    GolBoundedEntity* geo = world->carried->obj->bounded;
+    s32 r = geo->rayTest(a, b, tri, hit, NULL);
+    if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
+        tri->normal.z = 1.0f;
+    }
+    return r;
+}
+
 // Moves p's ground point under its position: on the triangle it stood on if it is still above
 // it, else along a ray from 8 above to 128 below; returns whether it stands on the ground.
-#ifdef NON_MATCHING
-s32 WorldCollision::followGround(GroundProbe* p) {  // differs: saved registers shifted by one, frame 8 bytes larger
+s32 WorldCollision::followGround(GroundProbe* p) {
     Vec3f local;
     Vec3f* pos = &p->pos;
     Vec3f* ground = &p->ground;
@@ -30,8 +121,10 @@ s32 WorldCollision::followGround(GroundProbe* p) {  // differs: saved registers 
             return 1;
         }
     }
-    Vec3f a = ClearedVec3(pos->x, pos->y, pos->z + 8.0f);
-    Vec3f b = ClearedVec3(pos->x, pos->y, pos->z - 128.0f);
+    Vec3f a;
+    SET_VEC3(a, pos->x, pos->y, pos->z + 8.0f);
+    Vec3f b;
+    SET_VEC3(b, pos->x, pos->y, pos->z - 128.0f);
     s32 mat = 0;
     if (geo->rayTest(&a, &b, tri, ground, &mat)) {
         if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
@@ -58,9 +151,6 @@ s32 WorldCollision::followGround(GroundProbe* p) {  // differs: saved registers 
     *prev = *pos;
     return p->onGround;
 }
-#else
-INCLUDE_ASM("src/seg2/world_collision", followGround__14WorldCollisionP11GroundProbe);
-#endif
 
 // Puts out on the ground under pos: on tri if useTri and pos is above it, else along a ray
 // (4 above to 64 below, or 512 both ways if far).
@@ -80,8 +170,10 @@ void WorldCollision::snapToGround(Vec3f* pos, GolTriangle* tri, Vec3f* out, s32 
             return;
         }
     }
-    Vec3f a = ClearedVec3(pos->x, pos->y, pos->z);
-    Vec3f b = ClearedVec3(pos->x, pos->y, pos->z);
+    Vec3f a;
+    SET_VEC3(a, pos->x, pos->y, pos->z);
+    Vec3f b;
+    SET_VEC3(b, pos->x, pos->y, pos->z);
     if (far) {
         a.z += 512.0f;
         b.z -= 512.0f;
@@ -127,88 +219,4 @@ s32 WorldCollision::rayCast(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit, Ve
         return 1;
     }
     return 0;
-}
-
-// Casts a ray from a to b in the geometry's own space.
-#ifdef NON_MATCHING
-s32 WorldCollision::rayCastLocal(Vec3f* a, Vec3f* b, GolTriangle* tri, Vec3f* hit) {  // differs: the copy of tri is scheduled after the call setup
-    s32 r;
-    r = world->carried->obj->bounded->rayTest(a, b, tri, hit, NULL);
-    if (tri->normal.x == 0.0f && tri->normal.y == 0.0f && tri->normal.z == 0.0f) {
-        tri->normal.z = 1.0f;
-    }
-    return r;
-}
-#else
-INCLUDE_ASM("src/seg2/world_collision", rayCastLocal__14WorldCollisionP5Vec3fT1P11GolTriangleT1);
-#endif
-
-void WorldCollision::setWorld(CollideObject* w) {
-    world = w;
-}
-
-void WorldCollision::onFrame() {
-}
-
-void WorldCollision::onReset() {
-}
-
-// Lifts pos onto the ground if the ground (searched 4 above to 96 below) is above it.
-#ifdef NON_MATCHING
-s32 WorldCollision::liftToGround(Vec3f* pos) {  // differs: z + 4 / z - 96 computed before memset
-    GolTriangle tri;
-    Vec3f hit;
-    Vec3f local;
-    Vec3f a = ClearedVec3(pos->x, pos->y, pos->z + 4.0f);
-    Vec3f b = ClearedVec3(pos->x, pos->y, pos->z - 96.0f);
-    GolBoundedEntity* geo = world->carried->obj->bounded;
-    s32 mat;
-
-    if (geo->rayTest(&a, &b, &tri, &hit, &mat)) {
-        geo->localToWorld(&hit, &local);
-        if (pos->z < local.z) {
-            pos->z = hit.z;
-            return 1;
-        }
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM("src/seg2/world_collision", liftToGround__14WorldCollisionP5Vec3f);
-#endif
-
-static inline void zero(Vec3f* v) {
-    v->z = 0.0f;
-    v->y = 0.0f;
-    v->x = 0.0f;
-}
-
-void GroundProbe::reset() {
-    surface = NULL;
-    zero(&pos);
-    zero(&prev);
-    zero(&ground);
-    normal.x = 0.0f;
-    normal.y = 0.0f;
-    normal.z = 1.0f;
-    zero(&tri.v0);
-    zero(&tri.v1);
-    zero(&tri.v2);
-    tri.normal.x = 0.0f;
-    tri.normal.y = 0.0f;
-    tri.normal.z = 0.0f;
-    tri.d = 0.0f;
-    onGround = 0;
-}
-
-GroundProbe::GroundProbe() {
-    reset();
-}
-
-WorldCollision::~WorldCollision() {
-    gWorldCollision = NULL;
-}
-
-WorldCollision::WorldCollision() {
-    gWorldCollision = this;
 }

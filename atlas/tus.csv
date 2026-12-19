@@ -1033,6 +1033,7 @@ pad/seg3_80148314,pad,,,split,linker padding after ui_round_results's .data
 pad/seg3_8012C524,pad,,,split,linker padding after ui_round_results's .rodata
 pad/main_8006F62C,pad,,,split,linker padding after gol_font_base's .data
 pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
+pad/seg2_801286B4,pad,,,split,linker padding after world_collision's .data
 pad/seg2_801286D8,pad,,,split,linker padding after object_record_list's .data
 pad/seg2_801286E4,pad,,,split,linker padding after game_object_manager's .data (0x2C zero bytes)
 pad/seg2_80128724,pad,,,split,linker padding after route's .data
@@ -1078,3 +1079,4 @@ pad/seg2_80127940,pad,,,split,linker padding after player_input's .data (0x10 ze
 pad/seg2_80127B2C,pad,,,split,linker padding after round_hud's .data
 pad/main_80076174,pad,,,split,linker padding after input_event_queue's .data
 pad/seg2_80128694,pad,,,split,linker padding after script_cache's .data
+pad/seg2_801295A4,pad,,,split,linker padding after bsp_tree's .data

@@ -1295,3 +1295,31 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   a pointer stepped in the source comes before it (`PlayerInput_IsHeld`).
 - Data definitions between functions: a pointer array's strings land between the literals of the functions around it, so the place of a
   table among the functions shows in `.rodata` (`gCrashQuips`).
+- A branch on a real bitfield (`return bits->onGround;` in an inline accessor) with two equal arms: after the arms are merged the branch and
+  the `andi` go, the `lw` and the `srl` stay. With `(flags >> 6) & 1` all four go. Equal arms also keep a value alive past the block
+  (`handleContact__13CollisionGrid...`: `GameObject`'s flag accessors).
+- `a || b` before a call with `return` in between flags and labels: `if (a) return; if (b) return;` leaves no label, so the arguments
+  still in `$a0`..`$a2` are not set again for the first call (`Collision_Separate`).
+- Two copies of the same statements at the ends of both arms (`next(prev)->x = obj; ...`), cross-jumped into the second, share the link
+  pointer with their arm; written once after the `if` they build it again (`resortObject__13CollisionBand...`).
+- `lw $v0; j top; addu $s1, $s0` before a top-tested loop's label and again at its bottom: the fetch is written before the loop and as the
+  body's last statement (`n = next(cur); while (1) { if (n == NULL) break; ...; cur = n; n = next(cur); }`, `findTouching__13CollisionBand...`).
+- `(i * 24 + this) + 8` for `&bands[i]` in one call and `this + (i * 24 + 8)` in the next: the first call is an inlined wrapper method
+  (`resort`, `updateObject__13CollisionGrid...`).
+- A parameter pair swapped between two saved registers of a long function by one reference: `do { f(...); } while (0)` around the last call
+  (`handleContact__13CollisionGrid...`).
+- A cleared temporary copied out, its address kept for both `memset` and a later argument in the same slot (`addiu $s0, $sp, N; addu $a0, $s0`),
+  and a sum computed after the `memset`: a block of its own for each vector (`Vec3f a; { Vec3f v; memset(&v, 0, 12); v.x = ...; a = v; } Vec3f b;
+  {...}`), probably a macro. A constructor taking the values computes them before the `memset` (`SET_VEC3` in world_collision; closes
+  the open entry on `liftToGround`, `followGround`).
+- `$f4`/`$f6` swapped between the first two products of a dot product, the sum in a third register: the result is a variable of the whole function
+  (`dist`, also set elsewhere), so the last `add.s` is not tied to the first product; and the loop depth weighs in (`floor(log2 N) * N / M`
+  with N counted once per loop level), so the same code one level deeper takes the other order: an outer loop that only restarts an
+  inner one is a single loop with the restart's statement written twice (`cullToPoint__7BspTree...`, `cullFrustum__7BspTree...`).
+- Two variables with the same priority in the `-dl` dump take registers in the order of their declaration (`cullFrustumVis__7BspTree...`).
+- `if (f(a) < x) { if (f(b) < x) { continue; } }` with inline calls branches; `&&` of them builds a flag (`cullFrustum__7BspTree...`).
+- A saved register set and never read again, stack slots nothing uses and a reload register further on than needed: the original had a branch
+  whose two arms were equal. The arms are merged after register allocation, and the jump goes with the whole chain that computed its
+  condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
+- The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
+  struct (`Collision_PushApart`, the two speeds).
