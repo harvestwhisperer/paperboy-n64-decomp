@@ -1,8 +1,6 @@
 #ifndef PAPER_STATE_H
 #define PAPER_STATE_H
 
-#pragma interface
-
 #include "common.h"
 #include "types/game_state.h"
 

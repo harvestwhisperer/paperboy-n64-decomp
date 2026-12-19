@@ -2,17 +2,17 @@
 
 ## Summary
 - Purpose: "PAPER.LDB", then `LEVELS\<name>.LDB` (the level name in `HeadlineDb::unkC4`)
-  loaded into `Unk_800CEBB4` (world_level_db) with "STBASIC"; screen "SPNP".
+  loaded into `WorldLevelDb` with "STBASIC"; screen "SPNP".
 - Types: `include/types/paper_state.h`.
 
 ## Functions (ROM order)
-| Function | What | Status |
-|---|---|---|
-| `enter__10PaperState` | `vfunc3` | NON_MATCHING tier 2: one more saved register; gTrackObjManager loaded early |
-| `draw__10PaperState`, `update__10PaperStatel` | `vfunc5`, `vfunc6` | matching |
-| `exit__10PaperState` | `vfunc4` | matching |
-| `_._10PaperState`, `__10PaperState` | destructor, constructor | NON_MATCHING tier 1: match, wait for names |
+Built `-O3`, whole. Source order: constructor, destructor, `enter`, then `exit`, `update`, `draw` (the tail, reversed).
+| Function | What |
+|---|---|
+| `enter__10PaperState` | makes the objects, loads the databases and the effects, shows the screen |
+| `draw__10PaperState`, `update__10PaperStatel` | empty; the base's |
+| `exit__10PaperState` | deletes the objects |
+| `_._10PaperState`, `__10PaperState` | destructor, constructor |
 
-## Reported to the coordinator
-- Renames: `_vt.10PaperState -> _vt.10PaperState`, `__10PaperState -> __10PaperState`,
-  `_._10PaperState -> _._10PaperState`.
+`enter`: as in pregame_state (`getLevelName`, the database's name in `UiLevelDb::unk6C`); `gTrackObjManager` is read through
+an inline getter (loaded after the colour's bytes are packed).

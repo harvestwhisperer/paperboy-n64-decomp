@@ -19,7 +19,6 @@ setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entit
 enter__13FrontEndState,src/seg2/front_end_state,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
 enter__10LevelState,src/seg2/level_state,2,"levelName's address not kept in a saved register (the ROM keeps it: one saved register more); strcpy(sub->unk110, \"LV1\") inlined (the ROM calls strcpy)"
 enter__12MemCardState,src/seg2/memcard_state,2,"levelName's address kept in a saved register (one saved register more)"
-enter__10PaperState,src/seg2/paper_state,2,"one more saved register (a stack address kept in a register); gTrackObjManager loaded before the colour's bytes are stored"
 startLevel__11GameSession,src/seg2/game_session_frame,2,"levelName's address kept in a saved register (one more saved register, frame 0xC0)"
 GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)

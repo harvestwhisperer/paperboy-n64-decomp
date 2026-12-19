@@ -106,6 +106,7 @@ O3_SRCS := \
     src/seg2/obb_loader.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
+    src/seg2/paper_state.cpp \
     src/seg2/particle_effect.cpp \
     src/seg2/particle_system.cpp \
     src/seg2/path.cpp \

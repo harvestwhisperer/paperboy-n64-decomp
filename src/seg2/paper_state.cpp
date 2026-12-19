@@ -25,9 +25,30 @@
 #include "src/seg2/text_renderer.h"
 #include "src/seg2/effect_master.h"
 
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+static inline TrackObjManager* trackObjs() {
+    return gTrackObjManager;
+}
+
+PaperState::PaperState() {
+    ui = NULL;
+    ldb = NULL;
+    unk18 = NULL;
+    unk1C = NULL;
+    names = NULL;
+    unk24 = NULL;
+    prepareSeg3();
+}
+
+PaperState::~PaperState() {
+}
+
 // Starts the paper screen: "PAPER.LDB", then the level's `LEVELS\<name>.LDB` ("STBASIC").
-#ifdef NON_MATCHING
-void PaperState::enter() {  // differs: one more saved register (the stack addresses are kept differently); gTrackObjManager loaded early
+void PaperState::enter() {
     char path[0x400];
     char name[16];
     char levelName[8];
@@ -38,12 +59,13 @@ void PaperState::enter() {  // differs: one more saved register (the stack addre
     black.g = 0;
     black.b = 0;
     black.a = 0xFF;
-    gTrackObjManager->setClearColor(black);
+    trackObjs()->setClearColor(black);
     names = new ObjectNameTable;
     ui = new UiManager;
     ui->setup();
     ui->saveCamera();
-    Name8_ToBaseName(levelName, gLevelTable->levels[gGameContextPtr->unk54.levelIndex]->name);
+    GameSubContext* sub = &gGameContextPtr->unk54;
+    getLevelName(gLevelTable->levels[sub->levelIndex], levelName);
     Name8_ToString(name, levelName);
     strcpy(gGameSubContext->unk17C, name);
     unk18 = new UiCommandRegistry;
@@ -52,7 +74,7 @@ void PaperState::enter() {  // differs: one more saved register (the stack addre
     ldb->load("UI", "PAPER.LDB");
     char dbName[8];
     Name8_Copy(dbName, "PAPER");
-    Name8_ToBaseName(ldb->name, dbName);
+    Name8_ToBaseName(ldb->unk6C, dbName);
     ui->usePaperActions();
     ui->startObjects();
     unk1C = new TextRenderer;
@@ -66,20 +88,6 @@ void PaperState::enter() {  // differs: one more saved register (the stack addre
     gRoundClock->setPaused(1);
     gUiManager->showScreen("SPNP");
     ui->saveCamera();
-}
-#else
-INCLUDE_ASM("src/seg2/paper_state", enter__10PaperState);
-INCLUDE_RODATA("src/seg2/paper_state", D_800B1EC8);
-INCLUDE_RODATA("src/seg2/paper_state", D_800B1ED0);
-INCLUDE_RODATA("src/seg2/paper_state", D_800B1ED8);
-INCLUDE_RODATA("src/seg2/paper_state", D_800B1EE0);
-#endif
-
-void PaperState::draw() {
-}
-
-void PaperState::update(s32 dt) {
-    GameState::update(dt);
 }
 
 void PaperState::exit() {
@@ -96,17 +104,9 @@ void PaperState::exit() {
     GameState::exit();
 }
 
-INCLUDE_RODATA("src/seg2/paper_state", _vt.10PaperState);
-
-PaperState::~PaperState() {
+void PaperState::update(s32 dt) {
+    GameState::update(dt);
 }
 
-PaperState::PaperState() {
-    ui = NULL;
-    ldb = NULL;
-    unk18 = NULL;
-    unk1C = NULL;
-    names = NULL;
-    unk24 = NULL;
-    prepareSeg3();
+void PaperState::draw() {
 }
