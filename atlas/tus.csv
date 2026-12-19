@@ -1066,3 +1066,4 @@ pad/seg2_800B5288,pad,,,split,linker padding after chase_camera's .rodata
 pad/seg2_8012900C,pad,,,split,linker padding after player's .data
 pad/seg2_801295D4,pad,,,split,linker padding after particle_system's .data
 pad/seg2_800BC6C8,pad,,,split,linker padding after trail's .rodata
+pad/seg2_80129584,pad,,,split,linker padding after effect_database's .data

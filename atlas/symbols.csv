@@ -8428,6 +8428,7 @@ D_801294E4,data,,801294E4,801296F4,,pad/seg2_801294E4,,auto,0x8C zero bytes afte
 gEffectMaster,data,,80129570,80129780,,src/seg2/effect_master,,tentative,
 D_80129574,data,,80129574,80129784,,pad/seg2_80129574,,auto,linker padding after tu_E1810's .data
 gEffectDatabase,data,,80129580,80129790,,src/seg2/effect_database,global,tentative,Unk_8011C070* the instance (set by its constructor)
+D_80129584,data,,80129584,80129794,,pad/seg2_80129584,,auto,linker padding after effect_database's .data
 gEffectResources,data,,80129590,801297A0,,src/seg2/effect_resources,global,tentative,Unk_8011CB30* the instance (set by its constructor)
 D_80129594,data,,80129594,801297A4,,pad/seg2_80129594,,auto,linker padding after tu_E4DB0's .data
 gBspTreeHeapId,data,,801295A0,801297B0,,src/seg2/bsp_tree,,tentative,heap id for the tree arrays (-1: default)

@@ -36,9 +36,6 @@ Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds th
 updateProjection__9N64Camera,src/main/n64_camera,1,window branch: width term in $f0/$f2 swapped
 popNewest__15InputEventQueue,src/main/input_event_queue,1,tail store and index shift swap at the join after the wrap test
 getStats__15StringHashTableP21StringHashTable_Stats,src/main/string_hash_table,1,n = 0 scheduled after the usedBuckets load (two instructions swap)
-loadParticle__14EffectDatabaseP20ParticleEffectRecord,src/seg2/effect_database,1,gGameContextPtr loads and the two 20s scheduled differently
-loadTrail__14EffectDatabaseP17TrailEffectRecord,src/seg2/effect_database,1,saved-register order; gGameContextPtr loads scheduled differently
-loadModel__14EffectDatabaseP17ModelEffectRecord,src/seg2/effect_database,1,gGameContextPtr->unk10 loaded after the 15
 claimSlot__18EffectResourceListP6EffectUl,src/seg2/effect_resource_list,1,the gEffectMaster load is scheduled before the slot address
 claimAny__18EffectResourceListP6Effect,src/seg2/effect_resource_list,2,the branch: count - 1 sits in the delay slot of a bnez
 setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)

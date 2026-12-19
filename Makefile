@@ -91,6 +91,7 @@ O3_SRCS := \
     src/seg2/particle_system.cpp \
     src/seg2/trail.cpp \
     src/seg2/particle_effect.cpp \
+    src/seg2/effect_database.cpp \
     src/seg2/path.cpp \
     src/seg2/route.cpp \
     src/seg2/object_group.cpp \
