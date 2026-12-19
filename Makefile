@@ -88,6 +88,7 @@ O3_SRCS := \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
     src/seg2/bsp_tree.cpp \
+    src/seg2/attached_motion.cpp \
     src/seg2/byte_set.cpp \
     src/seg2/chase_camera.cpp \
     src/seg2/cheat_codes.cpp \

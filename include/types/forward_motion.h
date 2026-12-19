@@ -13,7 +13,7 @@ class ForwardMotion : public MotionState {
   public:
     /* 0x0C */ GroundProbe probe;
 
-    virtual void begin(); // first: the key function
+    virtual void begin();
     virtual void update(s32 dt);
     ~ForwardMotion();
     ForwardMotion();

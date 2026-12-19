@@ -10,7 +10,7 @@ class AttachedMotion : public MotionState {
   public:
     /* 0xC */ void* unkC; // set by vfunc2, unused here
 
-    virtual void setParam(MotionState_Arg arg); // first: the key function
+    virtual void setParam(MotionState_Arg arg);
     virtual void begin();
     virtual void update(s32 dt);
     ~AttachedMotion();

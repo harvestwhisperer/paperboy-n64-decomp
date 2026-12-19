@@ -18,7 +18,7 @@ class FallingMotion : public MotionState {
     /* 0x78 */ f32 gravity;
     /* 0x7C */ s8 effect; // -0x7F: none
 
-    virtual void begin(); // first: the key function
+    virtual void begin();
     virtual void update(s32 dt);
     ~FallingMotion();
     FallingMotion();

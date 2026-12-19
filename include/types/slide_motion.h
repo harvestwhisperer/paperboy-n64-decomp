@@ -14,7 +14,7 @@ class SlideMotion : public MotionState {
     /* 0x0C */ GroundProbe probe;
     /* 0x78 */ s8 effect;
 
-    virtual void begin(); // first: the key function
+    virtual void begin();
     virtual void update(s32 dt);
     ~SlideMotion();
     SlideMotion();
