@@ -747,7 +747,7 @@ An object is a run of keywords until `}` (`Ldb_ReadObject`):
 | 0x4F | UseFlags | int, then an int when `& 0x7000` | `useFlags`/`useSubscribers` → `GameObject::useFlags/useSubscribers` |
 | 0x50 | Variant | int | `setVariantOnce` |
 | 0x51 | (none) | token, int | dropped |
-| 0x52 | Coin | | `setCoin(1)` (36 objects) |
+| 0x52 | Coin | | `setCoin__10GameObjectl(1)` (36 objects) |
 | 0x56..0x5F, 0x82 | link keywords | string | properties `names[slot]` (below) |
 | 0x60 | Label | string | `ObjectRecord_Props::text` |
 | 0x61, 0x64, 0x65, 0x6D, 0x92, 0x93 | block keywords | block | the properties block of a type (below) |
@@ -766,11 +766,11 @@ no file), closure 0x43 Closed / 0x44 Open, type 0x45 (type 0) / 0x46 Polyline / 
 UseFlags (`GameObject::useFlags`): day bits 0x1/0x2/0x4 at a subscriber's house and 0x10/0x20(/0x40)
 at the others (`House::isShownToday`, `hideNotToday`), difficulties 0x100 easy, 0x200 medium,
 0x400 hard (`matchesDifficulty`), 0x1000 more than / 0x2000 fewer than `useSubscribers` subscribers
-(`matchesSubscriberCount`). The default 0x777 is on 5,931 of 6,470 objects.
+(`matchesSubscriberCount__17GameObjectManagerP10GameObject`). The default 0x777 is on 5,931 of 6,470 objects.
 
 The properties block (`ObjectRecord_Props`, UI elements): the first block keyword decides its type
 (`makeProps`): a link keyword makes type 1, 0x61 type 2, 0x64 type 3, 0x65 type 4, 0x6D type 5,
-0x92 type 6, 0x93 type 7. Link slots (`UiElement::getLink`): 0x56 UiName (slot 0, the element's
+0x92 type 6, 0x93 type 7. Link slots (`UiElement::getLink__10GameObject`): 0x56 UiName (slot 0, the element's
 own name: `gObjectNameTable`, `UiCommandRegistry::run`), 0x57 Next (1), 0x58 Select (2: entered
 on select), 0x5A Child (3), 0x5B Up (4), 0x5C Down (5), 0x5E Left (6), 0x5D Right (7), 0x5F List
 (8), 0x82 Link9 (9, no reader found), 0x59 Back (10). "NULL" is an unset link.

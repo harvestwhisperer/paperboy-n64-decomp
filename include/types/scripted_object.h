@@ -1,9 +1,6 @@
 #ifndef SCRIPTED_OBJECT_H
 #define SCRIPTED_OBJECT_H
 
-// scripted_object holds the vtable (an INCLUDE_RODATA until its atlas name is given).
-#pragma interface
-
 #include "common.h"
 #include "types/vector.h"
 #include "types/game_object.h"
@@ -84,7 +81,7 @@ class ScriptedObject : public GameObject {
     void sendNear();
     void handleEvent(s32 key);
     void interpret(u8* code);
-    void enterBehavior(u8 state);
+    void enterBehavior(s8 state);
     GameObject* nearestInGroupTo(u32 group, Vec3f point);
     GameObject* nearestInGroup(u32 group);
     GameObject* farthestInGroup(u32 group);

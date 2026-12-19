@@ -19,10 +19,10 @@
   0x92 names, 0x93 colour, 0x6D caption timing), caption text (0x60), colour (0x6C), hidden
   (0x77).
 - The lists (paths, spheres, data blocks, values) start with `[n] [mask]`: a set mask bit skips
-  that entry (`LdbMask`, read with `LevelRecord::testFlag`).
+  that entry (`FlagMask::testNext`).
 - Strings: "NULL" (head, a header's inline literal), the keyword names of `.data`'s table
   (`D_800B26A0`, "Variables".."VAR_ALWAYSACTIVE", stub).
-- Types: `LdbMask` (`include/types/ldb_mask.h`); the properties blocks are
+- Types: `FlagMask` (`include/types/flag_mask.h`); the properties blocks are
   `ObjectRecord_Props1..7`.
 - Versions: identical.
 

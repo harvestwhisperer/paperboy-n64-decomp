@@ -9,7 +9,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 800FB67C	sendNear__14ScriptedObject	596	0	0	shared _vt.14ScriptedObject	-	0	0		no
 800FB8D0	handleEvent__14ScriptedObjectl	452	1	1	shared _vt.14ScriptedObject	-	0	0		ro-no
 800FBA94	interpret__14ScriptedObjectPUc	13672	0	0	shared _vt.14ScriptedObject	-	19	0		no
-800FEFFC	enterBehavior__14ScriptedObjectUc	656	0	0	shared D_800B8FA0	-	1	0		no
+800FEFFC	enterBehavior__14ScriptedObjectSc	656	0	0	shared D_800B8FA0	-	1	0		no
 800FF28C	nearestInGroupTo__14ScriptedObjectUlG5Vec3f	424	0	0	shared D_800B8FA0	-	0	0		no
 800FF434	nearestInGroup__14ScriptedObjectUl	416	0	0	shared D_800B8FA0	-	0	0		no
 800FF5D4	farthestInGroup__14ScriptedObjectUl	408	0	0	shared D_800B8FA0	-	0	0		no

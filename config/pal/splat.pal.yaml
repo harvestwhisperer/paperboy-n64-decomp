@@ -1245,7 +1245,8 @@ segments:
       - [0xB4B20, cpp, src/seg2/collision_grid]
       - [0xB7AE8, textbin, pad/seg2_800EF508]
       - [0xB7AF0, cpp, src/seg2/world_collision]
-      - [0xB8500, cpp, src/seg2/object_record]
+      - [0xB8500, cpp, src/seg2/object_group]
+      - [0xB92F0, cpp, src/seg2/object_record]
       - [0xBA21C, textbin, pad/seg2_800F1C3C]
       - [0xBA220, cpp, src/seg2/object_record_list]
       - [0xBA57C, textbin, pad/seg2_800F1F9C]
@@ -1497,7 +1498,8 @@ segments:
       - { start: 0xF1BD0, type: .bss, vram: 0x801297F0, name: src/seg2/game_state_machine }
       - { start: 0xF1BD0, type: bss, vram: 0x801297F4, name: pad/seg2_801295E4 }
       - { start: 0xF1BD0, type: bss, vram: 0x80129800, name: src/seg2/ui_manager }
-      - { start: 0xF1BD0, type: bss, vram: 0x80129810, name: src/seg2/scripted_object }
+      - { start: 0xF1BD0, type: .bss, vram: 0x80129810, name: src/seg2/scripted_object }
+      - { start: 0xF1BD0, type: bss, vram: 0x8012982C, name: pad/seg2_8012961C }
       - { start: 0xF1BD0, type: bss, vram: 0x80129830, name: src/seg2/player }
       - { start: 0xF1BD0, type: .bss, vram: 0x80129860, name: src/seg2/gol_bounding_volume }
 

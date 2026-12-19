@@ -10488,3 +10488,4 @@ date,old,new,reason
 2026-12-19,setFlag__11LevelRecordll,setFlag__8FlagMaskll,"called on ldb_reader's and game_object_manager's flag readers, never on a LevelRecord"
 2026-12-19,testFlag__11LevelRecordl,testFlag__8FlagMaskl,"called on ldb_reader's and game_object_manager's flag readers, never on a LevelRecord"
 2026-12-19,src/seg2/house_events,src/seg2/house,the whole House class
+2026-12-19,enterBehavior__14ScriptedObjectUc,enterBehavior__14ScriptedObjectSc,takes an s8: callers sign-extend it

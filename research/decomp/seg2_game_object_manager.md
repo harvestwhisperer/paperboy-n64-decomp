@@ -41,7 +41,7 @@
 | `indexOf__17GameObjectManagerPCc` | name index | none | matching | |
 | `destroyObject__17GameObjectManagerP10GameObject` | remove and delete one object | `destroyAll__17GameObjectManager` | matching | |
 | `func_800F40D4`, `func_800F40DC` | setter, empty | game_session_frame | matching | |
-| `initPaths__17GameObjectManagerP10GameObjectUlP14ObjectBehavior`, `initValues__17GameObjectManagerP10GameObjectUlP14ObjectBehavior`, `initGroupDefs__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` | per-object holder element setup from a bit word (`GameObjectManager_FlagReader`) | inlined into `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8; bodies twice: methods and the static inline copies `makeObject__17GameObjectManagerP12ObjectRecordl` uses) | `init<X>__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` |
+| `initPaths__17GameObjectManagerP10GameObjectUlP14ObjectBehavior`, `initValues__17GameObjectManagerP10GameObjectUlP14ObjectBehavior`, `initGroupDefs__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` | per-object holder element setup from a bit word (`FlagMask`) | inlined into `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8; bodies twice: methods and the static inline copies `makeObject__17GameObjectManagerP12ObjectRecordl` uses) | `init<X>__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` |
 | `drawFlagged__17GameObjectManager` | vfunc27(flags) of objects with flags 0 and 8 | none | matching | |
 | `drawBackdrop__17GameObjectManager` | draw the kind-9 object without the z-buffer | track_obj_manager | matching (pass 8) | |
 | `updateBackdrop__17GameObjectManagerl` | kind-9 object's vfunc26(steps) | game_session_frame | matching | |
@@ -69,7 +69,7 @@
   mangled names in the table.
 - `matchesDifficulty__17GameObjectManagerP10GameObject` tests the difficulty (`GameSettings::difficulty`), not a game mode;
   `isInGameMode` is "takes part in this round".
-- `GameObjectManager_FlagReader` (`include/types/game_object_manager.h`): the 16-byte reader of a
+- `FlagMask` (`include/types/flag_mask.h`): the 16-byte reader of a
   holder mask; its test is `testFlag__8FlagMaskl` (an asm label on the struct's method):
   LevelRecord begins with the same words (the flag word's address at 4). The real class may be a
   bit-array base of LevelRecord whose method pass 7 named after LevelRecord.
@@ -87,9 +87,9 @@
   methods themselves are inlined under `-O3`, `index()` is `indexOf`. With that `makeObject` fell from 170 differing
   instructions to 11.
 - Five functions stay in place only because they pass the inline limit, which fixes how much their source inlines:
-  `makeCollideObject` (an accessor for the record's description), `startObjects`, `slamNearby` (accessors, a distance
-  helper), `initRegions`, `isInGameMode` (`return 1`/`return 0`). The accessors are a choice that fits the size, not evidence.
-- "ODB" lies before "COLLIDE" in `.rodata`: `getOdb` and `releaseOdb` are defined before `makeCollideObject`.
+  `makeCollideObject__17GameObjectManagerP12ObjectRecord` (an accessor for the record's description), `startObjects`, `slamNearby` (accessors, a distance
+  helper), `initRegions__17GameObjectManagerP10GameObjectUlP14ObjectBehavior`, `isInGameMode` (`return 1`/`return 0`). The accessors are a choice that fits the size, not evidence.
+- "ODB" lies before "COLLIDE" in `.rodata`: `getOdb` and `releaseOdb` are defined before `makeCollideObject__17GameObjectManagerP12ObjectRecord`.
 - `makeObject`: the resource name's test indexes `names` with the `s32` variant, its read with a `(u8)` cast (the ROM
   keeps two shifts of the variant).
 - `DispatchMessage()` and `set` added to `dispatch_message.h`.

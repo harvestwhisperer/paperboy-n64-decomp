@@ -90,7 +90,10 @@ O3_SRCS := \
     src/seg2/level_table.cpp \
     src/seg2/path.cpp \
     src/seg2/route.cpp \
+    src/seg2/object_group.cpp \
+    src/seg2/object_record.cpp \
     src/seg2/route_map.cpp \
+    src/seg2/scripted_object.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \
     src/seg2/tutorial.cpp \

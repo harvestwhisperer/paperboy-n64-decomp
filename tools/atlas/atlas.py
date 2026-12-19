@@ -58,6 +58,8 @@ REWRITE_EXT = {".c", ".cpp", ".h", ".hpp", ".inc", ".md", ".txt", ".s", ".csv", 
 # `.` (`_._4Heap`, `_vt.4Heap`) and `$` besides identifier characters.
 NAME = r"[A-Za-z_.$][A-Za-z0-9_.$]*"
 WORD = r"(?<![A-Za-z0-9_.$]){}(?![A-Za-z0-9_.$])"
+NAME_RUN = re.compile(r"[A-Za-z0-9_.$]+")
+OBJECT_NAME = re.compile(r"(?<![A-Za-z0-9_.$])[A-Za-z0-9_]+(?=\.[A-Za-z_])")
 
 
 def read_csv(path: Path, fields: list[str]) -> list[dict]:
@@ -304,21 +306,22 @@ def linker_only(name: str) -> bool:
 
 
 def word_sub(pairs: dict[str, str]):
-    """One regex for many whole-name replacements (longest first, so a name never matches inside
-    a longer one)."""
+    """Many whole-name replacements: each run of name characters is looked up whole, so a name never
+    matches inside a longer one. TU ids (`src/main/x`), the journal's other names, go first."""
     if not pairs:
         return lambda t: t
-    alt = "|".join(re.escape(k) for k in sorted(pairs, key=len, reverse=True))
-    rx = re.compile(WORD.format(f"(?:{alt})"))
     # a plain name may be followed by a member access (`gHeapPool.bind(`): a dot after it does not
     # make it part of a longer linker name
-    plain = [k for k in pairs if not linker_only(k)]
-    px = re.compile(r"(?<![A-Za-z0-9_.$])(?:" + "|".join(re.escape(k) for k in sorted(plain, key=len, reverse=True))
-                    + r")(?=\.[A-Za-z_])") if plain else None
+    plain = {k: v for k, v in pairs.items() if not linker_only(k)}
+    whole, member = NAME_RUN, OBJECT_NAME
+    tus = "|".join(re.escape(k) for k in sorted(pairs, key=len, reverse=True) if not NAME_RUN.fullmatch(k))
+    if tus:
+        whole = re.compile(WORD.format(f"(?:{tus})") + "|" + NAME_RUN.pattern)
+        member = re.compile(rf"(?<![A-Za-z0-9_.$])(?:{tus})(?=\.[A-Za-z_])|{OBJECT_NAME.pattern}")
 
     def sub(t):
-        t = rx.sub(lambda m: pairs[m.group(0)], t)
-        return px.sub(lambda m: pairs[m.group(0)], t) if px else t
+        t = whole.sub(lambda m: pairs.get(m.group(0), m.group(0)), t)
+        return member.sub(lambda m: plain.get(m.group(0), m.group(0)), t) if plain else t
     return sub
 
 
@@ -517,11 +520,13 @@ def cmd_reconcile() -> int:
     log = read_csv(RENAMES, REN_FIELDS)
     # Follow chains (a->b, b->c) so stale references to any earlier name land on the latest.
     final: dict[str, str] = {}
+    names: dict[str, set[str]] = {}  # latest name -> the earlier names that lead to it
     for r in log:
-        final[r["old"]] = r["new"]
-        for k, v in final.items():
-            if v == r["old"]:
-                final[k] = r["new"]
+        old, new = r["old"], r["new"]
+        names.get(final.get(old), set()).discard(old)
+        moved = names.pop(old, set()) | {old}
+        final.update(dict.fromkeys(moved, new))
+        names.setdefault(new, set()).update(moved)
     # A name given to another symbol later (a -> b, then c -> a) is live again: leave it alone.
     live = {r["name"] for r in read_csv(SYMBOLS, SYM_FIELDS)}
     final = {k: v for k, v in final.items() if k not in live}

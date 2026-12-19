@@ -3818,7 +3818,7 @@ checkRegions__14ScriptedObject = 0x800FB564; // type:func
 sendNear__14ScriptedObject = 0x800FB67C; // type:func
 handleEvent__14ScriptedObjectl = 0x800FB8D0; // type:func
 interpret__14ScriptedObjectPUc = 0x800FBA94; // type:func
-enterBehavior__14ScriptedObjectUc = 0x800FEFFC; // type:func
+enterBehavior__14ScriptedObjectSc = 0x800FEFFC; // type:func
 nearestInGroupTo__14ScriptedObjectUlG5Vec3f = 0x800FF28C; // type:func
 nearestInGroup__14ScriptedObjectUl = 0x800FF434; // type:func
 farthestInGroup__14ScriptedObjectUl = 0x800FF5D4; // type:func
@@ -9627,7 +9627,7 @@ D_80148344 = 0x80148344;
 gWorldHeapId = 0x80148350;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (84) ----
+// ---- .bss: static (86) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9708,6 +9708,8 @@ viRetraceMsg = 0x800B1480; // size:0x18
 viCounterMsg = 0x800B1498; // size:0x18
 __MotorDataBuf = 0x800B14B0; // size:0x100
 sSessionRunner = 0x801295E0;
+sAddTimeText = 0x80129600; // size:0x10
+sScriptPoint = 0x80129610; // size:0xC
 sRayDelta = 0x80129650; // size:0xC
 sEdge0 = 0x80129660; // size:0xC
 sEdge1 = 0x80129670; // size:0xC
@@ -9740,7 +9742,7 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (32) ----
+// ---- .bss: static or common not known yet (31) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gN64Platform = 0x80079460;
@@ -9770,8 +9772,7 @@ D_800AE928 = 0x800AE928;
 D_800AE978 = 0x800AE978;
 D_801295E4 = 0x801295E4;
 gScreenShownTime = 0x801295F0;
-sAddTimeText = 0x80129600;
-sScriptPoint = 0x80129610;
+D_8012961C = 0x8012961C;
 D_80129620 = 0x80129620;
 
 // ---- RSP microcode (textbin labels) (3) ----

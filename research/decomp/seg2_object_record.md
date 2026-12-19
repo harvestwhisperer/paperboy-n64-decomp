@@ -1,4 +1,20 @@
-# src/seg2/object_record — object-list records, object groups, named data blocks
+# src/seg2/object_record — object-list records (and what was cut to object_group)
+
+## Pass 14: two `-O3` TUs, both whole
+- The TU was two: `src/seg2/object_group` (`ObjectGroup_BuildAll`..`__11ObjectGroup`) and `src/seg2/object_record`
+  (`freeArrays__12ObjectRecord`..`__12ObjectRecord`). Each stands in `-O3` order: its large functions first, then its small ones reversed.
+  One TU would have `freeArrays` and `makeProps` before the groups' tail. The cut is at a 16-byte boundary and has no pad.
+- `object_group`'s source order: the group, the iterator's constructor, destructor and `start`, `ObjectGroup_BuildAll` and the group's
+  methods, `getAt`, `nextInWorld`, `next`, then `GroupDef`. It has no `.rodata`.
+- `getAt`: `descIndex++` comes before `base += count` (else the sum of the loop's test is reused); the description's count is read
+  through an inline getter (the function counts two instructions too few otherwise).
+- `ObjectRecord`'s constructor is in the tail because its first fields are member initialisers: as assignments the statements' line
+  notes put it over the limit on insns ever created (241, limit 216).
+- `findObject__12ObjectDescDbPCcl` takes an `s32` (callers pass a word or an `lbu`) and compares its low byte, signed: declared with
+  an asm label until it is renamed `findObject__12ObjectDescDbPCcl`.
+
+The sections below are older; their statuses no longer hold (everything matches).
+
 
 ## Summary
 - Purpose: the data the object list keeps per object and the groups other code walks:

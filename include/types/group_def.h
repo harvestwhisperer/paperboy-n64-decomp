@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// object_record: a named block of bytes, one of the arrays a game object and its record carry
+// object_group: a named block of bytes, one of the arrays a game object and its record carry
 // (GameObject::blobs, ObjectRecord::blobs). copyFrom copies another one.
 class GroupDef {
   public:

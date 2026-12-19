@@ -3,7 +3,7 @@
 ## Summary
 - Purpose: an `MotionState` (kind 0x29) whose object copies its leader (`obj->leader`, 0x8C of
   `GameObject`) each update: position, orientation, state byte 0xD4 (through
-  `enterBehavior__14ScriptedObjectUc` when it changes), 0x144 and its animation speed.
+  `enterBehavior__14ScriptedObjectSc` when it changes), 0x144 and its animation speed.
 - Data owned: `.rodata` `_vt.14AttachedMotion` (vtable, compiled; vfunc2 is declared first so it is the
   key function while vfunc4 is parked).
 - Types: `AttachedMotion` (`include/types/attached_motion.h`).

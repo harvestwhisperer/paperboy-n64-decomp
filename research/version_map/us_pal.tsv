@@ -4267,7 +4267,7 @@ seg2	800FB564	checkRegions__14ScriptedObject	800FB764	checkRegions__14ScriptedOb
 seg2	800FB67C	sendNear__14ScriptedObject	800FB87C	sendNear__14ScriptedObject	same	1.000	149	149	asm/us/nonmatchings/src/seg2/scripted_object/sendNear__12Unk_800B9300.s
 seg2	800FB8D0	handleEvent__14ScriptedObjectl	800FBAD0	handleEvent__14ScriptedObjectl	same	1.000	113	113	asm/us/nonmatchings/src/seg2/scripted_object/handleEvent__12Unk_800B9300l.s
 seg2	800FBA94	interpret__14ScriptedObjectPUc	800FBC94	interpret__14ScriptedObjectPUc	same	1.000	3418	3418	asm/us/nonmatchings/src/seg2/scripted_object/interpret__12Unk_800B9300PUc.s
-seg2	800FEFFC	enterBehavior__14ScriptedObjectUc	800FF1FC	enterBehavior__14ScriptedObjectUc	same	1.000	164	164	asm/us/nonmatchings/src/seg2/scripted_object/enterBehavior__12Unk_800B9300Uc.s
+seg2	800FEFFC	enterBehavior__14ScriptedObjectSc	800FF1FC	enterBehavior__14ScriptedObjectSc	same	1.000	164	164	asm/us/nonmatchings/src/seg2/scripted_object/enterBehavior__12Unk_800B9300Uc.s
 seg2	800FF28C	nearestInGroupTo__14ScriptedObjectUlG5Vec3f	800FF48C	nearestInGroupTo__14ScriptedObjectUlG5Vec3f	same	1.000	106	106	asm/us/nonmatchings/src/seg2/scripted_object/nearestInGroupTo__12Unk_800B9300UlG5Vec3f.s
 seg2	800FF434	nearestInGroup__14ScriptedObjectUl	800FF634	nearestInGroup__14ScriptedObjectUl	same	1.000	104	104	asm/us/nonmatchings/src/seg2/scripted_object/nearestInGroup__12Unk_800B9300Ul.s
 seg2	800FF5D4	farthestInGroup__14ScriptedObjectUl	800FF7D4	farthestInGroup__14ScriptedObjectUl	same	1.000	102	102	asm/us/nonmatchings/src/seg2/scripted_object/farthestInGroup__12Unk_800B9300Ul.s
