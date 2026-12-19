@@ -18,23 +18,25 @@
   resume/pause; `GameSubContext::unk168` turns it off.
 - `Input_FindCode` (free function): index of a code in a 16-entry button map.
 - Strings: none. Data owned: `.rodata` literals (32, ±1, 1/16, 11); `.data` `gInputRouter`,
-  `gLastStickX`, `gLastStickY`, and the handlers' map/code tables (`gCameraInputAxisMap`..`gMenuInputAxisMap`,
-  with `gCameraInputButtonMap` in `camera_rig`'s piece: owner open).
-- Types: `InputRouter`, `InputRouter_Port` (`include/types/input_router.h`, `#pragma
-  interface`; the port's in-class constructor/destructor are emitted at the end of the TU by
-  `#pragma implementation`, as the ROM has them).
+  `gLastStickX`, `gLastStickY`. The handlers' map and button tables around them belong to `camera_input`
+  (0x80127680) and `menu_input` (0x80127710): 16-aligned objects in the order of the code.
+- Types: `InputRouter`, `InputRouter_Port` (`include/types/input_router.h`).
+- Built `-O3`, whole: `init` to `bind` in place, the rest is the reversed tail. The port's flags are read and
+  set through inline methods (`hasPak`, `isRumbling`, ...), the devices through an inline getter
+  (`InputManager::getEntry` in the original, probably); `setHasPak(on)` and the getters' size keep `init` and
+  `stopRumble` in place.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `init__11InputRouter` | init: controller system, handlers, rumble paks | `game_session` | NON_MATCHING tier 2 | |
-| `stopRumble__11InputRouterl` | stop rumble | | NON_MATCHING tier 2 | |
-| `stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice` | stick to press/release events | | NON_MATCHING tier 1 | |
-| `processEvents__11InputRouter` | run the handlers' event processing | | NON_MATCHING tier 1 | |
-| `calcAxes__11InputRouterl` | a handler's analog values | | NON_MATCHING tier 2 | |
-| `update__11InputRouterl` | per-frame update | | NON_MATCHING tier 2 | |
-| `bind__11InputRouterll` | bind a device to a handler | | NON_MATCHING tier 1 | |
+| `init__11InputRouter` | init: controller system, handlers, rumble paks | `game_session` | matching | |
+| `stopRumble__11InputRouterl` | stop rumble | | matching | |
+| `stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice` | stick to press/release events | | matching | |
+| `processEvents__11InputRouter` | run the handlers' event processing | | matching | |
+| `calcAxes__11InputRouterl` | a handler's analog values | | matching | |
+| `update__11InputRouterl` | per-frame update | | matching | |
+| `bind__11InputRouterll` | bind a device to a handler | | matching | |
 | `setDeadZone__11InputRouterf` | set the stick dead zone (x 11) | `level_state`, `front_end_state` | matching | |
 | `Input_FindCode` | find a code in a button map | | matching | |
 | `setMode__11InputRouterl` | set the mode, rebind | | matching | |
@@ -43,19 +45,19 @@
 | `func_800D5A94` | empty | | matching | |
 | `replayPlayerInput__11InputRouter` | `replayChanges__11PlayerInputUl(handlers[1], 1)` (player_input) | | matching | |
 | `checkRumblePaks__11InputRouter` | check the rumble paks | | matching | |
-| `resumeRumble__11InputRouterl`, `pauseRumble__11InputRouterl` | resume / pause rumble | | NON_MATCHING tier 2 | |
-| `startRumble__11InputRouterllf` | start rumble | | NON_MATCHING tier 2 | |
+| `resumeRumble__11InputRouterl`, `pauseRumble__11InputRouterl` | resume / pause rumble | | matching | |
+| `startRumble__11InputRouterllf` | start rumble | | matching | |
 | `hasRumblePak__11InputRouter` | whether port 0 has a rumble pak | | matching | |
 | `clearQueues__11InputRouter` | clear every handler's queue | | matching | |
-| `_._11InputRouter` | destructor | | matching (alias) | `_._11InputRouter` |
+| `_._11InputRouter` | destructor | | matching | `_._11InputRouter` |
 | `__11InputRouter` | constructor (asm label) | `game_session` | matching | `__11InputRouter` |
-| `_._16InputRouter_Port`, `__16InputRouter_Port` | the port's destructor / constructor | | matching (alias) | `_._16InputRouter_Port`, `__16InputRouter_Port` |
+| `_._16InputRouter_Port`, `__16InputRouter_Port` | the port's destructor / constructor | | matching | `_._16InputRouter_Port`, `__16InputRouter_Port` |
 
 ## Open questions
-- The flags reloads with `offset + this` addresses in the port functions suggest an accessor
-  the drafts don't have yet.
 - `InputDevice::handler` (`InputDevice::Callback*`) holds the handler's queue
   (`InputEventQueue`, at offset 0 of `InputHandler`): `Callback` looks like `InputEventQueue_Base`.
+- `processEvents` needs its `stickToEvents` call one loop level deeper (`do { } while (0)`) for the ROM's
+  `s2`/`s3`; what the source had there is not known.
 
 ## Reported to the coordinator
 - Renames: as in the table. `setDeadZone__11InputRouterf` became a method (`level_state`, `front_end_state` call it as

@@ -45,6 +45,7 @@
 #include "src/seg2/player.h"
 #include "src/seg2/player_input.h"
 #include "src/seg2/input_router.h"
+#include "src/seg2/camera_input.h"
 #include "src/seg2/dmb_reader.h"
 #include "src/seg2/game_state.h"
 
@@ -256,19 +257,19 @@ void GameSession::create(const char* name, s32 arg) {  // differs: register allo
         CameraInput* chase = new CameraInput;
         unk58 = chase;
         chase->reset();
-        unk58->setMaps(&gCameraInputMaps);
+        unk58->setMaps(gCameraInputMaps);
         ((CameraInput*)unk58)->unk68 = (CameraDriver*)unk68;
         unk4C->setHandler(2, unk58);
-        unk58->setAuxAxisButtons(&gCameraInputAuxAxes);
-        unk58->setPadAxisButtons(&gCameraInputPadAxes);
+        unk58->setAuxAxisButtons(gCameraInputAuxAxes);
+        unk58->setPadAxisButtons(gCameraInputPadAxes);
     }
     CameraInput* free = new CameraInput;
     unk54 = free;
     free->reset();
-    unk54->setMaps(&gCameraInputMaps);
+    unk54->setMaps(gCameraInputMaps);
     ((CameraInput*)unk54)->unk68 = unk64;
-    unk54->setAuxAxisButtons(&gCameraInputAuxAxes);
-    unk54->setPadAxisButtons(&gCameraInputPadAxes);
+    unk54->setAuxAxisButtons(gCameraInputAuxAxes);
+    unk54->setPadAxisButtons(gCameraInputPadAxes);
     unk4C->setHandler(3, unk54);
     MenuInput* menu = new MenuInput;
     unk5C = menu;

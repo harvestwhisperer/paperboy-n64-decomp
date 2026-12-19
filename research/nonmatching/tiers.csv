@@ -200,23 +200,9 @@ runTimedStep__8Tutorialll,src/seg2/tutorial,1,the ROM copies this to a0 again be
 endPause__8Tutorial,src/seg2/tutorial,1,s0/s1 swapped (the clock and the camera)
 testPowerslide__8Tutorial,src/seg2/tutorial,2,0x10|0x20 folded into one mask test
 testAnySpin__8Tutorial,src/seg2/tutorial,2,4|8 folded into one mask test
-setMaps__12InputHandlerP17InputHandler_Maps,src/seg2/input_handler,2,"one pointer for both fields; ROM keeps two offsets (0x1C+8i, 0x20+8i) added to this"
-setMap__12InputHandlerlPUsT2,src/seg2/input_handler,2,ROM computes i*8+this and copies it to a second register for the second store
-writeButtonMap__12InputHandlerP10InputEventUs,src/seg2/input_handler,1,addu operand order (ROM map + offset)
-readButtonMap__12InputHandlerP10InputEvent,src/seg2/input_handler,1,addu operand order (ROM map + offset)
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 setup__9CameraRig,src/seg2/camera_rig,1,"float registers of the camera window; the viewport top store is scheduled before the first device call"
-init__11InputRouter,src/seg2/input_router,2,port loop counter/offset registers; flags set through a computed address (offset + this)
-stopRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
-stickToEvents__11InputRouterP12InputHandlerP16ControllerDevice,src/seg2/input_router,1,handler and device swap saved registers; float zero register
-processEvents__11InputRouter,src/seg2/input_router,1,this and the bound handler swap saved registers
-calcAxes__11InputRouterl,src/seg2/input_router,2,loop counter and pointer registers differ; six instructions shorter
-update__11InputRouterl,src/seg2/input_router,2,port loop address computation (offset + this; flags reloaded)
-bind__11InputRouterll,src/seg2/input_router,1,the maps element address is copied to a second register (as in setMap__12InputHandlerlPUsT2)
-resumeRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
-pauseRumble__11InputRouterl,src/seg2/input_router,2,the ROM reloads the port's flags for each test (offset + this)
-startRumble__11InputRouterllf,src/seg2/input_router,2,the port's address is offset + this
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
 applyZoomPreset__11ChaseCameral,src/seg2/chase_camera,1,the table row address is computed into $v1 instead of $v0
 __11ChaseCamera,src/seg2/chase_camera,2,register allocation and store order of the zeroed vectors (same length)

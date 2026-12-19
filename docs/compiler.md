@@ -1083,3 +1083,19 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
 - `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
   build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
+- `addu $v0, $s0, $s1; lw 0x14($v0)` computed again for each read of one field of an array element (`offset + this`, the
+  offset kept): the reads are inline methods of the element (`ports[port].hasPak()`, `.isRumbling()`); direct accesses
+  share one `this + offset` (`pauseRumble__11InputRouterl`). An update through such a method is
+  `addiu $v1, 0x14; lw 0($v1); sw 0($v1)`. `a && b` of two of them in one condition with other tests builds a flag;
+  nested `if`s branch (`stopRumble__11InputRouterl`).
+- An inline setter with a constant argument (`setHasPak(TRUE)`: `if (on) flags |= 1; else flags &= ~1;`) costs several
+  RTL instructions in the `-O3` size count and none in the code (`init__11InputRouter`, kept in place by it).
+- Two fields of one array element written through two registers (`addu $v0, $a1, $a0; addu $a1, $v0`), and in a loop two
+  offsets `0x1C + 8i` and `0x20 + 8i` added to `this`: pointers to a flat array's elements, set before the stores
+  (`u16** a = &list[i * 2]; u16** b = &list[i * 2 + 1]; *a = x; *b = y;`), the same source inlined in the loop
+  (`setMap__12InputHandlerlPUsT2`, `setMaps__12InputHandlerP17InputHandler_Maps`, `bind__11InputRouterll`).
+- `map + offset` in `addu` for `getMap()[i]`: the element comes from an inlined method that returns its address
+  (`*getButtonMapSlot(e)`, `readButtonMap__12InputHandlerP10InputEvent`).
+- Two saved registers swapped between a parameter used all over the function and a local of one loop: compare their priorities
+  in the `-dl` dump (`floor(log2 N) * N / M`); a tie goes to the lower pseudo, and one reference a loop level deeper decides it
+  (`processEvents__11InputRouter`).

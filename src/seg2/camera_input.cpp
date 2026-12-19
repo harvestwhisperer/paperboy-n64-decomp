@@ -2,8 +2,22 @@
 #include "types/camera_input.h"
 #include "types/camera_driver.h"
 #include "types/game.h"
+#include "src/seg2/camera_input.h"
 #include "src/seg2/chase_camera.h"
 #include "src/seg2/player.h"
+
+u16 gCameraInputButtonMap[16] = {
+    0x16, 0x18, 0x24, 0x22, 0x12, 0x14, 0xFFFF, 0xFFFF,
+    0xA, 0xC, 0xE, 0x10, 0x2, 0x1E, 0x1C, 0x1A,
+};
+
+u16 gCameraInputAxisMap[4] = { 0xA, 0xC, 0xE, 0x10 };
+
+AxisButtonPair gCameraInputAuxAxes[4] = { { 0x10000000, 0x10000000 }, { 0x10000000, 0x10000000 } };
+
+AxisButtonPair gCameraInputPadAxes[4] = { { 0x30000008, 0x30000009 }, { 0x3000000A, 0x3000000B } };
+
+InputHandler_Maps gCameraInputMaps[3] = { { gCameraInputButtonMap, gCameraInputAxisMap } };
 
 s32 CameraInput::processEvents() {
     while (queue.count != 0) {

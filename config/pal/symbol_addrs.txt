@@ -9158,7 +9158,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (472) ----
+// ---- .data (473) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9494,6 +9494,7 @@ gCameraInputMaps = 0x801278E8;
 gInputRouter = 0x80127900;
 gLastStickX = 0x80127904;
 gLastStickY = 0x80127908;
+D_8012770C = 0x8012790C;
 gMenuInputButtonMap = 0x80127910;
 gMenuInputAxisMap = 0x80127930;
 gMenuInputAuxAxes = 0x80127938;

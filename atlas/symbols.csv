@@ -8313,19 +8313,20 @@ D_80127658,data,,80127658,80127858,,src/seg2/chase_camera,,auto,
 gChaseCamera,data,,8012765C,8012785C,,src/seg2/chase_camera,,tentative,Unk_800B4F90* (the bike)
 gFreeCamera,data,,80127660,80127860,,src/seg2/free_camera,,tentative,Unk_800B5308* (tu_9BBD0's free camera driver)
 gCameraRig,data,,80127670,80127870,,src/seg2/camera_rig,,tentative,Unk_800D4674* (the camera rig)
-gCameraInputButtonMap,data,,80127680,80127880,,,,tentative,
-gCameraInputAxisMap,data,,801276A0,801278A0,,src/seg2/input_router,,tentative,
-gCameraInputAuxAxes,data,,801276A8,801278A8,,src/seg2/input_router,,tentative,
-gCameraInputPadAxes,data,,801276C8,801278C8,,src/seg2/input_router,,tentative,
-gCameraInputMaps,data,,801276E8,801278E8,,src/seg2/input_router,,tentative,
-gInputRouter,data,,80127700,80127900,,src/seg2/input_router,,tentative,Unk_800D5E54* (the input router)
-gLastStickX,data,,80127704,80127904,,src/seg2/input_router,,tentative,f32: the stick x func_800D4E54 saw last
-gLastStickY,data,,80127708,80127908,,src/seg2/input_router,,tentative,f32: the stick y func_800D4E54 saw last
-gMenuInputButtonMap,data,,80127710,80127910,,,,tentative,
-gMenuInputAxisMap,data,,80127730,80127930,,src/seg2/player_input,,tentative,
-gMenuInputAuxAxes,data,,80127738,80127938,,src/seg2/player_input,,tentative,
-gMenuInputPadAxes,data,,80127758,80127958,,src/seg2/player_input,,tentative,
-gMenuInputMaps,data,,80127778,80127978,,src/seg2/player_input,,tentative,
+gCameraInputButtonMap,data,,80127680,80127880,,src/seg2/camera_input,,tentative,
+gCameraInputAxisMap,data,,801276A0,801278A0,,src/seg2/camera_input,,tentative,
+gCameraInputAuxAxes,data,,801276A8,801278A8,,src/seg2/camera_input,,tentative,
+gCameraInputPadAxes,data,,801276C8,801278C8,,src/seg2/camera_input,,tentative,
+gCameraInputMaps,data,,801276E8,801278E8,,src/seg2/camera_input,,tentative,
+gInputRouter,data,,80127700,80127900,,src/seg2/input_router,global,tentative,Unk_800D5E54* (the input router)
+gLastStickX,data,,80127704,80127904,,src/seg2/input_router,global,tentative,f32: the stick x func_800D4E54 saw last
+gLastStickY,data,,80127708,80127908,,src/seg2/input_router,global,tentative,f32: the stick y func_800D4E54 saw last
+D_8012770C,data,,8012770C,8012790C,,pad/seg2_8012770C,,auto,linker padding after input_router's .data
+gMenuInputButtonMap,data,,80127710,80127910,,src/seg2/menu_input,,tentative,
+gMenuInputAxisMap,data,,80127730,80127930,,src/seg2/menu_input,,tentative,
+gMenuInputAuxAxes,data,,80127738,80127938,,src/seg2/menu_input,,tentative,
+gMenuInputPadAxes,data,,80127758,80127958,,src/seg2/menu_input,,tentative,
+gMenuInputMaps,data,,80127778,80127978,,src/seg2/menu_input,,tentative,
 gControlActions,data,,80127790,80127990,,src/seg2/player_input,,tentative,
 gControllerButtons,data,,80127810,80127A10,,src/seg2/player_input,,tentative,
 gLayoutSlotGlyphs,data,,80127860,80127A60,,src/seg2/player_input,,tentative,
