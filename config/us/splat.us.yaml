@@ -1496,7 +1496,8 @@ segments:
       - [0xF1994, databin, pad/seg2_801295B4]
       - [0xF19A0, .data, src/seg2/gol_entity_group]
       - [0xF19A4, databin, pad/seg2_801295C4]
-      - [0xF19B0, data, src/seg2/particle_system]
+      - [0xF19B0, .data, src/seg2/particle_system]
+      - [0xF19B4, databin, pad/seg2_801295D4]
       - { start: 0xF19C0, type: .bss, vram: 0x801295E0, name: src/seg2/game_state_machine }
       - { start: 0xF19C0, type: bss, vram: 0x801295E4, name: pad/seg2_801295E4 }
       - { start: 0xF19C0, type: bss, vram: 0x801295F0, name: src/seg2/ui_manager }

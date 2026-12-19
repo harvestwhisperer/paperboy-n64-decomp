@@ -53,12 +53,6 @@ startLevel__11GameSession,src/seg2/game_session_frame,2,"levelName's address kep
 GameSession_IsAOrStartHeld,src/seg2/game_session,2,"the last button test becomes sltu; the ROM branches with v0 = 1 in the delay slot"
 load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
-init__14ParticleSystemP12Unk_80123340llUl,src/seg2/particle_system,1,register allocation (factory/count swap s0/s1) and scheduling of the vfunc9 arguments
-update__14ParticleSysteml,src/seg2/particle_system,1,register allocation (this s1/s2; the next pointer kept in a0 and s2)
-steerTowards__14ParticleSystemlffP5Vec3f,src/seg2/particle_system,2,register allocation and scheduling in the particle loop
-takeParticle__14ParticleSystem,src/seg2/particle_system,1,register allocation in the free-list branch
-draw__14ParticleSystemP15GolRenderDevice,src/seg2/particle_system,2,register allocation (this s3/s4); the draw-index setup copies the base three times
-buildQuad__14ParticleSystemP8Particle,src/seg2/particle_system,1,scheduling of the triangle-index increments
 cullFrustum__7BspTreeP11FrustumDataPP12BspTree_LeafT2,src/seg2/bsp_tree,3,draft from the control flow; unverified
 cullToPoint__7BspTreeP5Vec3fT1PP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified
 cullSphere__7BspTreeP5Vec3ffPP12BspTree_LeafT3,src/seg2/bsp_tree,3,draft from the control flow; unverified

@@ -5554,15 +5554,15 @@ D_800BD310,rodata,,800BD310,800BD410,0x4,src/seg2/gol_entity_group,literal,auto,
 D_800BD314,rodata,,800BD314,800BD414,0x4,src/seg2/gol_entity_group,literal,auto,1.0f
 D_800BD318,rodata,,800BD318,800BD418,0x4,src/seg2/gol_entity_group,literal,auto,-1.0f
 D_800BD31C,rodata,,800BD31C,800BD41C,0x4,src/seg2/gol_entity_group,literal,auto,-1.0f
-D_800BD320,rodata,,800BD320,800BD420,,src/seg2/particle_system,,auto,
-D_800BD324,rodata,,800BD324,800BD424,,src/seg2/particle_system,,auto,
-D_800BD328,rodata,,800BD328,800BD428,,src/seg2/particle_system,,auto,
-D_800BD32C,rodata,,800BD32C,800BD42C,,src/seg2/particle_system,,auto,
-D_800BD330,rodata,,800BD330,800BD430,,src/seg2/particle_system,,auto,
-D_800BD334,rodata,,800BD334,800BD434,,src/seg2/particle_system,,auto,
-D_800BD338,rodata,,800BD338,800BD438,,src/seg2/particle_system,,auto,
-D_800BD33C,rodata,,800BD33C,800BD43C,,src/seg2/particle_system,,auto,
-D_800BD340,rodata,,800BD340,800BD440,,src/seg2/particle_system,,auto,
+D_800BD320,rodata,,800BD320,800BD420,,src/seg2/particle_system,literal,auto,
+D_800BD324,rodata,,800BD324,800BD424,,src/seg2/particle_system,literal,auto,
+D_800BD328,rodata,,800BD328,800BD428,,src/seg2/particle_system,literal,auto,
+D_800BD32C,rodata,,800BD32C,800BD42C,,src/seg2/particle_system,literal,auto,
+D_800BD330,rodata,,800BD330,800BD430,,src/seg2/particle_system,literal,auto,
+D_800BD334,rodata,,800BD334,800BD434,,src/seg2/particle_system,literal,auto,
+D_800BD338,rodata,,800BD338,800BD438,,src/seg2/particle_system,literal,auto,
+D_800BD33C,rodata,,800BD33C,800BD43C,,src/seg2/particle_system,literal,auto,
+D_800BD340,rodata,,800BD340,800BD440,,src/seg2/particle_system,literal,auto,
 D_800BD344,rodata,,800BD344,800BD444,0x4,src/seg2/particle_system,literal,auto,32.0f
 D_800BD348,rodata,,800BD348,800BD448,0x4,src/seg2/particle_system,literal,auto,32.0f
 D_800BD34C,rodata,,800BD34C,800BD44C,0x4,src/seg2/particle_system,literal,auto,32.0f
@@ -8435,6 +8435,7 @@ D_801295B4,data,,801295B4,801297C4,,pad/seg2_801295B4,,auto,linker padding after
 gEntityGroupHeapId,data,,801295C0,801297D0,,src/seg2/gol_entity_group,global,tentative,heap id for the child arrays (-1: default)
 D_801295C4,data,,801295C4,801297D4,,pad/seg2_801295C4,,auto,linker padding after tu_EAD50's .data
 gParticleSystemHeapId,data,,801295D0,801297E0,,src/seg2/particle_system,global,tentative,heap id for the particle arrays (-1: default)
+D_801295D4,data,,801295D4,801297E4,,pad/seg2_801295D4,,auto,linker padding after particle_system's .data
 sSessionRunner,bss,,801295E0,801297F0,,src/seg2/game_state_machine,static,tentative,the current state's scene object (func_800BFF50)
 D_801295E4,bss,,801295E4,801297F4,,pad/seg2_801295E4,,auto,linker padding after tu_88330's .bss
 gScreenShownTime,bss,,801295F0,80129800,,src/seg2/ui_manager,,tentative,

@@ -185,7 +185,7 @@ void ParticleEffect::emit(s32 arg, Vec3f* pos, s32 ch) {  // differs: the count 
             p = ((ParticleSystem*)((Unk_800CAA20*)obj)->unk3C)->spawn(&at, &vel, 1000);
             if (ch != -1) {
                 // the glyph image's first material
-                p->unk3C = **(s32**)((u8*)gTextRenderer->getGlyphImage(ch) + 8);
+                p->unk3C = **(GolMaterial***)((u8*)gTextRenderer->getGlyphImage(ch) + 8);
             }
         }
     }

@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (481) ----
+// ---- .data (482) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9600,6 +9600,7 @@ D_801295B4 = 0x801295B4;
 gEntityGroupHeapId = 0x801295C0;
 D_801295C4 = 0x801295C4;
 gParticleSystemHeapId = 0x801295D0;
+D_801295D4 = 0x801295D4;
 gCinemaSceneHeapId = 0x801481A0;
 D_801481A4 = 0x801481A4;
 gCinemaTextHeapId = 0x801481B0;

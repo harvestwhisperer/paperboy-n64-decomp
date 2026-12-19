@@ -88,6 +88,7 @@ O3_SRCS := \
     src/seg2/input_router.cpp \
     src/seg2/level_info.cpp \
     src/seg2/level_table.cpp \
+    src/seg2/particle_system.cpp \
     src/seg2/path.cpp \
     src/seg2/route.cpp \
     src/seg2/object_group.cpp \

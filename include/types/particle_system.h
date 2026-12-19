@@ -97,6 +97,13 @@ class ParticleSystem {
     void setShapeAndColors(s32 c4, s32 c0, s32 bc, f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius, Vec3f* accel);
     void release();
     void clearFields();
+
+    s32 isReady() { return flags & 1; }
+    s32 isRunning() { return flags & 2; }
+    s32 isOff() { return !isReady() || !isRunning(); }
+    // nothing to draw
+    s32 isIdle() { return !isReady() || !isRunning() || active == NULL; }
+    Particle* getFree() { return freeList; }
 };
 SIZE_ASSERT(ParticleSystem, 0x13C);
 
