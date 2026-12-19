@@ -1,9 +1,6 @@
 #ifndef ROUND_CLOCK_H
 #define ROUND_CLOCK_H
 
-// The event's inline members are emitted (global) in round_clock.
-#pragma interface
-
 #include "common.h"
 
 class GameSession;
@@ -22,7 +19,6 @@ class TimedEvent {
     /* 0x14 */ TimedEvent* next;
     /* 0x18 */ ScriptedObject* arg; // the object whose script gets `kind`
 
-    // Inline, defined in round_clock.
     TimedEvent();
     ~TimedEvent();
     void copy(TimedEvent* src);

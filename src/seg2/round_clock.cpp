@@ -1,4 +1,3 @@
-#pragma implementation "round_clock.h"
 #include "common.h"
 #include "types/game.h"
 #include "types/level_table.h"
@@ -18,8 +17,16 @@
 #include "src/seg2/player.h"
 #include "ids/sounds.h"
 
-// The event's members, emitted at the end of the TU in reverse order.
-inline TimedEvent::TimedEvent() {
+RoundClock* gRoundClock = NULL;
+s32 D_801274D4 = 15;
+u32 gFrameTimeIndex = 0;
+u32 gLastFrameTime = 0;
+u32 gSpanTimerTotal = 0;
+s32 gSpanTimerCurrent = 0;
+u32 gSpanTimerCount = 0xFFFFFFFF;
+u32 gFrameTimes[15] = { 0 };
+
+TimedEvent::TimedEvent() {
     id = 0;
     time = 0;
     repeat = 0;
@@ -29,10 +36,10 @@ inline TimedEvent::TimedEvent() {
     arg = 0;
 }
 
-inline TimedEvent::~TimedEvent() {
+TimedEvent::~TimedEvent() {
 }
 
-inline void TimedEvent::copy(TimedEvent* src) {
+void TimedEvent::copy(TimedEvent* src) {
     id = src->id;
     time = src->time;
     repeat = src->repeat;
@@ -41,6 +48,19 @@ inline void TimedEvent::copy(TimedEvent* src) {
     arg = src->arg;
 }
 
+RoundClock::RoundClock()
+    : unk4(0x96), slow(0), slowLeft(0), dt(0), dtSeconds(0), clock(0), unk40(0), frames(0), fps(0),
+      rate(1.0f) {
+    gRoundClock = this;
+}
+
+RoundClock::~RoundClock() {
+    gRoundClock = NULL;
+}
+
+static inline s32 levelKind(LevelInfo* level) {
+    return level->kind;
+}
 
 // Fills the clock in for the current level: its time limit, the events all free.
 void RoundClock::reset() {
@@ -56,7 +76,7 @@ void RoundClock::reset() {
     left = t;
     shown = t;
     elapsed = 0;
-    if (level->kind == 7) {
+    if (levelKind(level) == 7) {
         unk18 = 9;
     } else {
         unk18 = 4;
@@ -82,8 +102,7 @@ void RoundClock::reset() {
 }
 
 // Ends the round: keeps the level's best grade, and has the player react to it.
-#ifdef NON_MATCHING
-void RoundClock::endRound()  {  // differs: the subtraction is scheduled before the getThreshold call
+void RoundClock::endRound() {
     GameSubContext* sub = gGameSubContext;
     LevelRecord* entry;
     Player* player;
@@ -110,7 +129,8 @@ void RoundClock::endRound()  {  // differs: the subtraction is scheduled before 
                     total = o->subscribers;
                     if (n != total) {
                         o->updateStats();
-                        if (total - o->delivered <= (u8)o->getThreshold(0)) {
+                        s32 delivered = o->delivered;
+                        if ((u8)o->getThreshold(0) >= total - delivered) {
                             player->func_80105F10(0x64);
                         } else {
                             player->func_80105F10(0);
@@ -140,9 +160,6 @@ void RoundClock::endRound()  {  // differs: the subtraction is scheduled before 
     }
     func_800CF644();
 }
-#else
-INCLUDE_ASM("src/seg2/round_clock", endRound__10RoundClock);
-#endif
 
 // Advances the clock by `ms` (a sixth of it while slowed), counts the time left down (warning
 // sounds at 30 s and the last 6 s), ends the round when the time is up, fires the due events.
@@ -172,7 +189,7 @@ void RoundClock::update(u32 ms) {
     }
     if (sub->unkC8 != 0) {
         s32 r = FALSE;
-        if (((LevelInfo*)gGameSubContext->unk5DC)->kind == 7) {
+        if (levelKind((LevelInfo*)gGameSubContext->unk5DC) == 7) {
             r = gLevelTable->isGoalMet() != 0;
         }
         unk18 = r ? 9 : 4;
@@ -210,8 +227,7 @@ void RoundClock::update(u32 ms) {
 }
 
 // Measures the frame rate over the last 15 frames.
-#ifdef NON_MATCHING
-void RoundClock::updateFrameRate()  {  // differs: the table address is loaded earlier
+void RoundClock::updateFrameRate() {
     u32 now;
     s32 sum;
     u32 i;
@@ -222,8 +238,7 @@ void RoundClock::updateFrameRate()  {  // differs: the table address is loaded e
     gFrameTimes[gFrameTimeIndex % 15] = now - gLastFrameTime;
     gFrameTimeIndex = (gFrameTimeIndex + 1) % 15;
     sum = 0;
-    p = gFrameTimes;
-    for (i = 0; i < 15; i++) {
+    for (i = 0, p = gFrameTimes; i < 15; i++) {
         sum += *p++;
     }
     fps = 15000000.0f / sum;
@@ -235,15 +250,109 @@ void RoundClock::updateFrameRate()  {  // differs: the table address is loaded e
         rate = 1.5f;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/round_clock", updateFrameRate__10RoundClock);
-#endif
+
+s32 RoundClock::isPaused() {
+    return gGameSubContext->unk5CC;
+}
+
+static inline InputRouter* inputRouter() {
+    return gInputRouter;
+}
+
+void RoundClock::setPaused(s32 on) {
+    GameSubContext* sub = gGameSubContext;
+    InputRouter* t = inputRouter();
+    sub->unk5CC = on;
+    if (on) {
+        t->pauseRumble(0);
+        t->checkRumblePaks();
+    } else {
+        t->resumeRumble(0);
+    }
+}
+
+// Unless GameSubContext::unk10 is set, adds gSecondsPerSubscriber seconds per gRoute subscriber.
+void RoundClock::addSubscriberTime() {
+    if (gGameSubContext->unk10 == 0) {
+        Route* o = gRoute;
+        o->updateStats();
+        limit += gSecondsPerSubscriber * o->subscribers;
+    }
+    left = limit;
+    shown = limit;
+}
+
+// Adds `seconds` to the time limit.
+void RoundClock::addSeconds(s32 seconds) {
+    s32 l = left + seconds;
+    limit += seconds;
+    left = l;
+    shown = l;
+}
+
+// Slows the time for `ms` more.
+void RoundClock::startSlowTime(u32 ms) {
+    slow = 1;
+    slowLeft += ms;
+    gGameObjectManager->slowAll(ms);
+}
+
+// Ends the slow time.
+void RoundClock::endSlowTime() {
+    slow = 0;
+    slowLeft = 0;
+    gGameObjectManager->endSlowMotion();
+}
+
+void RoundClock::freeEvent(TimedEvent* e) {
+    if (e != NULL) {
+        e->next = free;
+        free = e;
+    }
+}
+
+// Takes an unused event, or NULL.
+TimedEvent* RoundClock::allocEvent() {
+    TimedEvent* e = free;
+    if (e != NULL) {
+        free = e->next;
+    }
+    return e;
+}
+
+// Queues a copy of `ev` (its time relative to now) under a new id, given back in ev->id.
+void RoundClock::queue(TimedEvent* ev) {
+    TimedEvent* n;
+    TimedEvent* prev;
+    TimedEvent* cur;
+
+    cancel(ev);
+    n = allocEvent();
+    if (n != NULL) {
+        n->id = ev->id = ++lastId;
+        n->time = ev->time + clock;
+        n->repeat = ev->repeat;
+        n->period = ev->period;
+        n->arg = ev->arg;
+        n->kind = ev->kind;
+        prev = NULL;
+        for (cur = active; cur != NULL && cur->time < n->time; cur = cur->next) {
+            prev = cur;
+        }
+        n->next = cur;
+        if (prev != NULL) {
+            prev->next = n;
+        } else {
+            active = n;
+        }
+    }
+}
 
 // The queued event `id`, or NULL.
-static inline TimedEvent* findEvent(RoundClock* clock, s32 id) {
+TimedEvent* RoundClock::findEvent(s32 id) {
     TimedEvent* e;
 
-    for (e = clock->active; e != NULL; e = e->next) {
+    for (e = active; e != NULL; e = e->next) {
         if (e->id == id) {
             return e;
         }
@@ -251,145 +360,58 @@ static inline TimedEvent* findEvent(RoundClock* clock, s32 id) {
     return NULL;
 }
 
-// Takes an unused event, or NULL.
-static inline TimedEvent* allocEvent(RoundClock* clock) {
-    TimedEvent* e = clock->free;
-    if (e != NULL) {
-        clock->free = e->next;
-    }
-    return e;
-}
-
-// Queues a copy of `ev` (its time relative to now) under a new id, given back in ev->id.
-static inline void queueEvent(RoundClock* clock, TimedEvent* ev) {
-    TimedEvent* n;
-    TimedEvent* prev;
-    TimedEvent* cur;
-
-    clock->cancel(ev);
-    n = ::allocEvent(clock);
-    if (n != NULL) {
-        n->id = ev->id = ++clock->lastId;
-        n->time = ev->time + clock->clock;
-        n->repeat = ev->repeat;
-        n->period = ev->period;
-        n->arg = ev->arg;
-        n->kind = ev->kind;
-        prev = NULL;
-        for (cur = clock->active; cur != NULL && cur->time < n->time; cur = cur->next) {
-            prev = cur;
-        }
-        n->next = cur;
-        if (prev != NULL) {
-            prev->next = n;
-        } else {
-            clock->active = n;
-        }
-    }
-}
-
 // Moves the queued event ev->id to ev->time (relative to when it was queued) plus `delay`.
 void RoundClock::reschedule(TimedEvent* ev, s32 delay) {
-    TimedEvent* e = ::findEvent(this, ev->id);
+    TimedEvent* e = findEvent(ev->id);
 
     if (e != NULL) {
         TimedEvent tmp;
         tmp.copy(e);
         tmp.time = ev->time - (clock - tmp.time) + delay;
         unqueue(e);
-        queueEvent(this, &tmp);
+        queue(&tmp);
         ev->id = tmp.id;
     }
 }
 
-u32 SpanTimer_Now(void) {
-    return osGetTime();
-}
+// Cancels the queued event ev->id.
+void RoundClock::cancel(TimedEvent* ev) {
+    TimedEvent* e = findEvent(ev->id);
 
-void SpanTimer_Invalidate(void) {
-    gSpanTimerCount = 0xFFFFFFFF;
-}
-
-// The mean of the timed spans.
-u32 SpanTimer_GetMean(void) {
-    return gSpanTimerTotal / gSpanTimerCount;
-}
-
-// Ends a timed span.
-#ifdef NON_MATCHING
-void SpanTimer_End(void)  {  // differs: two adds in the other order
-    gSpanTimerCurrent += SpanTimer_Now();
-    gSpanTimerCount += 1;
-    gSpanTimerTotal += gSpanTimerCurrent;
-}
-#else
-INCLUDE_ASM("src/seg2/round_clock", SpanTimer_End);
-#endif
-
-// Starts a timed span.
-void SpanTimer_Start(void) {
-    gSpanTimerCurrent = -SpanTimer_Now();
-}
-
-void SpanTimer_Reset(void) {
-    gSpanTimerCount = 0;
-    gSpanTimerTotal = 0;
-    gSpanTimerCurrent = 0;
-}
-
-// Adds `seconds` to the time limit while the round runs.
-void RoundClock::addSecondsWhileRunning(s32 seconds) {
-    s32 ok = FALSE;
-
-    if (left > 0 && gGameSubContext->unk18 == 0) {
-        ok = running != 0;
-    }
-    if (ok) {
-        limit += seconds;
-        left = limit - clock / 1000;
+    if (e != NULL) {
+        unqueue(e);
     }
 }
 
-void RoundClock::onRoundEnd() {
-}
+// Fires the events that are due, requeueing the repeating ones.
+void RoundClock::fireDueEvents(u32 ms) {
 
-void RoundClock::func_800CF5C0() {
-}
 
-void RoundClock::warnLastSeconds() {
-    gPlayer->playSound(S_Hit1);
-}
+    while (active != NULL && active->time <= clock) {
+        TimedEvent* e = active;
+        TimedEvent* prev = NULL;
+        if (e->repeat == 0) {
+            active = e->next;
+            e->next = free;
+            free = e;
+        } else {
+            TimedEvent* cur;
 
-void RoundClock::func_800CF5FC() {
-}
-
-void RoundClock::warnThirtySeconds() {
-    gPlayer->playSound(S_CURSMOVE);
-}
-
-void RoundClock::stop() {
-    running = 0;
-    unk38 = 0;
-}
-
-// Stops the clock: the limit becomes the time taken.
-void RoundClock::func_800CF644(GameSession* unused) {
-    if (running) {
-        running = 0;
-        slow = 0;
-        slowLeft = 0;
-        unk38 = 1;
-        limit = elapsed / 1000;
-        gGameObjectManager->endSlowMotion();
-        gPlayer->unfreeze();
-        gGameObjectManager->broadcast(0x36);
-        gChaseCamera->applyZoomPreset(6);
-        gChaseCamera->setBlendRate(5.0f);
+            e->repeat--;
+            e->time += e->period;
+            active = e->next;
+            for (cur = active; cur != NULL && cur->time < e->time; cur = cur->next) {
+                prev = cur;
+            }
+            e->next = cur;
+            if (prev == NULL) {
+                active = e;
+            } else {
+                prev->next = e;
+            }
+        }
+        e->arg->handleEvent(e->kind);
     }
-    gInputRouter->checkRumblePaks();
-}
-
-void RoundClock::release() {
 }
 
 // Takes `e` off the queue into the unused events.
@@ -415,134 +437,88 @@ void RoundClock::unqueue(TimedEvent* e) {
     }
 }
 
-// Fires the events that are due, requeueing the repeating ones.
-#ifdef NON_MATCHING
-void RoundClock::fireDueEvents(u32 ms)  {  // differs: registers differ in the requeue loop
-    TimedEvent* e;
-    TimedEvent* prev;
-    TimedEvent* cur;
+void RoundClock::release() {
+}
 
-    while (1) {
-        TimedEvent* head = active;
-        if (head == NULL || head->time > clock) {
-            break;
-        }
-        e = head;
-        prev = NULL;
-        if (e->repeat == 0) {
-            active = e->next;
-            e->next = free;
-            free = e;
-        } else {
-            e->repeat--;
-            e->time += e->period;
-            cur = e->next;
-            active = cur;
-            for (; cur != NULL && cur->time < e->time; cur = cur->next) {
-                prev = cur;
-            }
-            e->next = cur;
-            if (prev == NULL) {
-                active = e;
-            } else {
-                prev->next = e;
-            }
-        }
-        e->arg->handleEvent(e->kind);
+// Stops the clock: the limit becomes the time taken.
+void RoundClock::func_800CF644(GameSession* unused) {
+    if (running) {
+        running = 0;
+        slow = 0;
+        slowLeft = 0;
+        unk38 = 1;
+        limit = elapsed / 1000;
+        gGameObjectManager->endSlowMotion();
+        gPlayer->unfreeze();
+        gGameObjectManager->broadcast(0x36);
+        gChaseCamera->applyZoomPreset(6);
+        gChaseCamera->setBlendRate(5.0f);
     }
+    gInputRouter->checkRumblePaks();
 }
-#else
-INCLUDE_ASM("src/seg2/round_clock", fireDueEvents__10RoundClockUl);
-#endif
 
-// Cancels the queued event ev->id.
-void RoundClock::cancel(TimedEvent* ev) {
-    TimedEvent* e = ::findEvent(this, ev->id);
+void RoundClock::stop() {
+    running = 0;
+    unk38 = 0;
+}
 
-    if (e != NULL) {
-        unqueue(e);
+void RoundClock::warnThirtySeconds() {
+    gPlayer->playSound(S_CURSMOVE);
+}
+
+void RoundClock::func_800CF5FC() {
+}
+
+void RoundClock::warnLastSeconds() {
+    gPlayer->playSound(S_Hit1);
+}
+
+void RoundClock::func_800CF5C0() {
+}
+
+void RoundClock::onRoundEnd() {
+}
+
+// Adds `seconds` to the time limit while the round runs.
+void RoundClock::addSecondsWhileRunning(s32 seconds) {
+    s32 ok = FALSE;
+
+    if (left > 0 && gGameSubContext->unk18 == 0) {
+        ok = running != 0;
     }
-}
-
-TimedEvent* RoundClock::findEvent(s32 id) {
-    return ::findEvent(this, id);
-}
-
-void RoundClock::queue(TimedEvent* ev) {
-    queueEvent(this, ev);
-}
-
-TimedEvent* RoundClock::allocEvent() {
-    return ::allocEvent(this);
-}
-
-void RoundClock::freeEvent(TimedEvent* e) {
-    if (e != NULL) {
-        e->next = free;
-        free = e;
+    if (ok) {
+        limit += seconds;
+        left = limit - clock / 1000;
     }
 }
 
-// Ends the slow time.
-void RoundClock::endSlowTime() {
-    slow = 0;
-    slowLeft = 0;
-    gGameObjectManager->endSlowMotion();
+void SpanTimer_Reset(void) {
+    gSpanTimerCount = 0;
+    gSpanTimerTotal = 0;
+    gSpanTimerCurrent = 0;
 }
 
-// Slows the time for `ms` more.
-void RoundClock::startSlowTime(u32 ms) {
-    slow = 1;
-    slowLeft += ms;
-    gGameObjectManager->slowAll(ms);
+// Starts a timed span.
+void SpanTimer_Start(void) {
+    gSpanTimerCurrent = -SpanTimer_Now();
 }
 
-// Adds `seconds` to the time limit.
-void RoundClock::addSeconds(s32 seconds) {
-    s32 l = left + seconds;
-    limit += seconds;
-    left = l;
-    shown = l;
+// Ends a timed span.
+void SpanTimer_End(void) {
+    gSpanTimerCurrent += SpanTimer_Now();
+    gSpanTimerTotal += gSpanTimerCurrent;
+    gSpanTimerCount++;
 }
 
-// Unless GameSubContext::unk10 is set, adds gSecondsPerSubscriber seconds per gRoute subscriber.
-void RoundClock::addSubscriberTime() {
-    if (gGameSubContext->unk10 == 0) {
-        Route* o = gRoute;
-        o->updateStats();
-        limit += gSecondsPerSubscriber * o->subscribers;
-    }
-    left = limit;
-    shown = limit;
+// The mean of the timed spans.
+u32 SpanTimer_GetMean(void) {
+    return gSpanTimerTotal / gSpanTimerCount;
 }
 
-#ifdef NON_MATCHING
-void RoundClock::setPaused(s32 on)  {  // differs: gGameSubContext is loaded before gInputRouter
-    GameSubContext* sub = gGameSubContext;
-    InputRouter* t = gInputRouter;
-
-    sub->unk5CC = on;
-    if (on) {
-        t->pauseRumble(0);
-        t->checkRumblePaks();
-    } else {
-        t->resumeRumble(0);
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/round_clock", setPaused__10RoundClockl);
-#endif
-
-s32 RoundClock::isPaused() {
-    return gGameSubContext->unk5CC;
+void SpanTimer_Invalidate(void) {
+    gSpanTimerCount = 0xFFFFFFFF;
 }
 
-RoundClock::~RoundClock() {
-    gRoundClock = NULL;
-}
-
-RoundClock::RoundClock()
-    : unk4(0x96), slow(0), slowLeft(0), dt(0), dtSeconds(0), clock(0), unk40(0), frames(0), fps(0),
-      rate(1.0f) {
-    gRoundClock = this;
+u32 SpanTimer_Now(void) {
+    return osGetTime();
 }

@@ -8298,12 +8298,14 @@ gLevelZoomOverrides,data,,801274A4,801276A4,,src/seg2/game_settings,,tentative,
 gWorldLevelDb,data,,801274C0,801276C0,0x4,src/seg2/world_level_db,global,tentative,
 D_801274C4,data,,801274C4,801276C4,,pad/seg2_801274C4,,auto,linker padding after tu_96EA0's .data
 gRoundClock,data,,801274D0,801276D0,,src/seg2/round_clock,,tentative,
+D_801274D4,data,,801274D4,801276D4,,src/seg2/round_clock,,auto,15; nothing refers to it
 gFrameTimeIndex,data,,801274D8,801276D8,,src/seg2/round_clock,,tentative,
 gLastFrameTime,data,,801274DC,801276DC,,src/seg2/round_clock,,tentative,
 gSpanTimerTotal,data,,801274E0,801276E0,,src/seg2/round_clock,,tentative,
 gSpanTimerCurrent,data,,801274E4,801276E4,,src/seg2/round_clock,,tentative,
 gSpanTimerCount,data,,801274E8,801276E8,,src/seg2/round_clock,,tentative,
 gFrameTimes,data,,801274EC,801276EC,,src/seg2/round_clock,,tentative,
+D_80127528,data,,80127528,80127728,,pad/seg2_80127528,,auto,linker padding after round_clock's .data
 gUiLevelDb,data,,80127530,80127730,0x4,src/seg2/ui_level_db,global,tentative,
 D_80127534,data,,80127534,80127734,,pad/seg2_80127534,,auto,linker padding after tu_98090's .data
 gChaseCameraZoomPresets,data,,80127540,80127740,,src/seg2/chase_camera,,tentative,Unk_800B4F90_Params[7]: the bike's handling per gear

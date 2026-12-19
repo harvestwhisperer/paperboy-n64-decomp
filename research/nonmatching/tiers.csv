@@ -104,11 +104,6 @@ __10ObjectDesc,src/seg2/object_desc,2,names[] clearing loop shape (member array 
 func_800F4D48,src/seg2/object_desc_db,2,the ROM allocates a 0x18-byte frame
 getObject__12ObjectDescDbPCcl,src/seg2/object_desc_db,2,inner loop rotated; the ROM tests a copy of n at the top
 Str_CopyLower,src/seg2/object_desc_db,2,the ROM turns the tail call into a jump to the top
-endRound__10RoundClock,src/seg2/round_clock,1,the subtraction is scheduled before the getThreshold__5Routel call
-updateFrameRate__10RoundClock,src/seg2/round_clock,1,the table address is loaded earlier
-SpanTimer_End,src/seg2/round_clock,1,two adds in the other order
-fireDueEvents__10RoundClockUl,src/seg2/round_clock,1,registers differ in the requeue loop
-setPaused__10RoundClockl,src/seg2/round_clock,1,gGameSubContext is loaded before gInputRouter
 build__5TrailP11TrailParams,src/seg2/trail,1,the batch size and the counts are in other registers
 start__5TrailP5Vec3fT1,src/seg2/trail,2,the command list's stores are ordered differently
 writeRow__5TrailP5Vec3fP9ColorRGBAUl,src/seg2/trail,2,the row loops differ (jitter read through a temporary)

@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (481) ----
+// ---- .data (483) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9463,12 +9463,14 @@ gLevelZoomOverrides = 0x801274A4;
 gWorldLevelDb = 0x801274C0; // size:0x4
 D_801274C4 = 0x801274C4;
 gRoundClock = 0x801274D0;
+D_801274D4 = 0x801274D4;
 gFrameTimeIndex = 0x801274D8;
 gLastFrameTime = 0x801274DC;
 gSpanTimerTotal = 0x801274E0;
 gSpanTimerCurrent = 0x801274E4;
 gSpanTimerCount = 0x801274E8;
 gFrameTimes = 0x801274EC;
+D_80127528 = 0x80127528;
 gUiLevelDb = 0x80127530; // size:0x4
 D_80127534 = 0x80127534;
 gChaseCameraZoomPresets = 0x80127540;

@@ -68,6 +68,7 @@ CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
+    src/seg2/round_clock.cpp \
     src/main/game_main.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
