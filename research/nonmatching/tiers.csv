@@ -224,11 +224,6 @@ writeBatch__5Trail,src/seg2/trail,2,the ROM reloads each command word between th
 addCurve__5TrailP5Vec3fl,src/seg2/trail,3,draft from the control flow (curve control point; stack layout)
 writeIndices__5Trail,src/seg2/trail,2,the index loop keeps fewer pointers
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
-drawTextLines__9UiElementPCcf,src/seg2/ui_element,1,"matches; its delimiter initialiser comes before the vtable and its floats after it, which an ordinary body cannot place"
-setCallerName__9UiElementPCc,src/seg2/ui_element,1,"matches; its ""EB1"" literal comes before drawTextLines__9UiElementPCcf's initialiser and the vtable"
-showAll__9UiElement,src/seg2/ui_element,1,the first call sets $a0 in its delay slot instead of the loop branch's
-hideAll__9UiElement,src/seg2/ui_element,1,the first call sets $a0 in its delay slot instead of the loop branch's
-isListItem__9UiElement,src/seg2/ui_element,2,kind == 8 is li/beq instead of xori/beqz
 askDeleteSave__11PakSaveMenu,src/seg2/pak_save_menu,2,the save-file object's construction and the branch layout
 handleResult__11PakSaveMenul,src/seg2/pak_save_menu,3,draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
 isPakUnreadable__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches and the result's register

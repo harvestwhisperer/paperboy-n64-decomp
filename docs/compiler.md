@@ -904,3 +904,17 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - Two globals read at the top through `static inline` getters, used in a first arm through the loaded
   registers and afterwards through saved copies (`addu $s4, $a0` / `addu $s5, $s0` around the branch):
   locals set from the getters, in the ROM's load order (`deleteNote__17ControllerPakMenu`).
+- `-O3` again (`ui_element`): the function written first is in place when it is too large to inline. Besides
+  the instruction limit there is one on the number of insns ever created (`cc1pln64 -O3 -dr`, highest uid):
+  3 * 8 * (8 + arguments), 240 for a method with one argument. Accessor inlines raise it without changing the
+  code, so a function the ROM has in place although it is small read its fields through accessors
+  (`getLink__9UiElementl`).
+- A tiny function in place among large ones rules `-O3` out (`pressDown` in controller_pak_menu, `isPal` in
+  pak_save_menu); so does a ROM order that is not "large ones in place, then the small ones in reverse".
+- `x->kind == 8` as `xori; beqz` before a constant result is an inlined `return kind == 8;`
+  (`isListItem__9UiElement`); written in place it is `li; beq`.
+- `e->f(); while ((e = e->next()) != NULL) e->f();` merges the two calls and keeps the argument's copy in the
+  loop branch's delay slot; a `do`/`while` sets it in the call's (`showAll__9UiElement`).
+- `if (a) { if (b()) return f(); } ...`-style checks inlined into several callers: one early return per test
+  (`if (!dev) return FALSE; if (!dev->pakInit()) return FALSE; return x == 0;`) with the tested pointer read
+  through a `static inline` getter gave all of pak_save_menu's callers at once.
