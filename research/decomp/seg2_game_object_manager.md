@@ -12,8 +12,7 @@
 - Strings: `"TrackObj"`, `""`, `"OBB"`/`"OBF"` (holder file extensions), `"ODB"`, `"COLLIDE"`
   (a track object's collision part, `makeCollideObject__17GameObjectManagerP12ObjectRecord`).
 - Data owned: `.rodata` literals, `jtbl_800B86C8` (`makeObject__17GameObjectManagerP12ObjectRecordl`), the vtable `_vt.17GameObjectManager`.
-  `"OBB"` (`D_800B86C0`) and `"ODB"` (`D_800B871C`) stay stubs and are named by the compiled
-  code (the ROM places them where `makeObject__17GameObjectManagerP12ObjectRecordl`'s inline helpers put them).
+  All literals and the vtable are compiled.
 - Types: `include/types/game_object_manager.h` (new); `game_object.h` (stand-in, flags at 0x94,
   `unk70`, four methods); `OdbFile` gained its constructor and two methods (object_desc).
 - Versions: identical.
@@ -24,11 +23,11 @@
 | `update__17GameObjectManagerl` | vfunc4: paused for a cut scene (`gRoundClock` unk38): player and `unk4DC` only; else wake record-made objects within the chase camera's far distance (x/y), sleep the others, advance those that play sounds or are frozen (7/8 of the steps on easy) | vtable | matching (pass 8) | |
 | `draw__17GameObjectManager` | vfunc5: draw objects up to 128 in front of the chase camera, fading from 124 (device `setAlphaOverride`), the player last | vtable | matching (pass 8) | |
 | `initRegions__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` | the object's spheres from its holder (flag-word mask), trigger-script spheres get flag 2 | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8) | `initRegions__17GameObjectManagerP10GameObjectUlP14ObjectBehavior` |
-| `makeObject__17GameObjectManagerP12ObjectRecordl` | make a track object's game object (see the comment in the source) | level_table, world_level_db, 6 more | NON_MATCHING tier 2 (register numbering) | |
+| `makeObject__17GameObjectManagerP12ObjectRecordl` | make a track object's game object (see the comment in the source) | level_table, world_level_db, 6 more | matching (pass 13) | |
 | `makeCollideObject__17GameObjectManagerP12ObjectRecord` | factory for kind 20 (with `"COLLIDE"`) | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8) | `makeCollideObject__17GameObjectManagerP12ObjectRecord` |
 | `startObjects__17GameObjectManager` | vfunc6: objects' vfunc28; holders within 128 of the player: `wake__14ScriptedObject` | vtable | matching | |
 | `isInGameMode__17GameObjectManagerP10GameObject` | the object takes part in this round: subscriber-count and difficulty tests (both inlined) | `retireOutOfMode__17GameObjectManager` | matching (pass 8) | `isInRound` (tentative) |
-| `slamNearby__17GameObjectManagerP10GameObject` | message 0x2E from objects within 50 units | player | NON_MATCHING tier 1 (the message's stack slot; matches with `DispatchMessage()` + an inline setter) | |
+| `slamNearby__17GameObjectManagerP10GameObject` | message 0x2E from objects within 50 units | player | matching (pass 13) | |
 | `setBrightness__17GameObjectManagerl` | `setBrightness__10GameObjectl(flags)` on all objects | level_table | matching | |
 | `sumBonus__17GameObjectManager` | sum of `getVar__14ScriptedObjectl(0x41)` | level_table | matching | |
 | `retireOutOfMode__17GameObjectManager` | retire objects `isInGameMode__17GameObjectManagerP10GameObject` rejects | level_table | matching | |
@@ -37,7 +36,7 @@
 | `makeChaseCamera__17GameObjectManagerP12ObjectRecord`..`makePlayer__17GameObjectManagerP12ObjectRecord` | the twelve factories | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching (pass 8; methods, asm labels) | `<name>__17GameObjectManagerP12ObjectRecord` |
 | `releaseOdb__17GameObjectManagerP7OdbFile` | drop an `.ODB` reference | scripted_object, anim_world_object | matching | |
 | `getOdb__17GameObjectManagerPCc` | get an `.ODB` by name | anim_world_object | matching (pass 8) | |
-| `releaseObb__17GameObjectManagerP14ObjectBehavior` | drop an `.OBB` reference | scripted_object | NON_MATCHING tier 1: path arguments in the other order; needs `_._14ObjectBehavior` | |
+| `releaseObb__17GameObjectManagerP14ObjectBehavior` | drop an `.OBB` reference | scripted_object | matching (pass 13) | |
 | `getObb__17GameObjectManagerPCc` | get an `.OBB` holder by name | `makeObject__17GameObjectManagerP12ObjectRecordl` | matching | |
 | `indexOf__17GameObjectManagerPCc` | name index | none | matching | |
 | `destroyObject__17GameObjectManagerP10GameObject` | remove and delete one object | `destroyAll__17GameObjectManager` | matching | |
@@ -48,8 +47,8 @@
 | `updateBackdrop__17GameObjectManagerl` | kind-9 object's vfunc26(steps) | game_session_frame | matching | |
 | `destroyAll__17GameObjectManager` | free all objects | game_session | matching | |
 | `setup__17GameObjectManager` | init: factory, 200-name table | game_session | matching | |
-| `_._17GameObjectManager` | destructor | vtable | NON_MATCHING tier 1: matches; needs its atlas name | `_._17GameObjectManager` |
-| `__17GameObjectManager` | constructor | game_session | NON_MATCHING tier 1: matches; stores the vtable by its mangled name | `__17GameObjectManager` |
+| `_._17GameObjectManager` | destructor | vtable | matching (pass 13) | `_._17GameObjectManager` |
+| `__17GameObjectManager` | constructor | game_session | matching (pass 13) | `__17GameObjectManager` |
 | `func_800F469C` | `unk4DC` | none | matching | |
 | `GameObjectManager_Get` | `gGameObjectManager` | none | matching | |
 
@@ -82,3 +81,15 @@
 - `slamNearby`: matches with the message declared first (`DispatchMessage msg;` before the loop,
   `msg.set(o, obj, 0x2E)`), which needs `DispatchMessage()` and an inline setter in
   `dispatch_message.h` (not this TU's; reported).
+
+## Pass 13: built `-O3`, the whole TU matches (47 functions, `.rodata`, vtable)
+- The static inline copies (`setupGroupDefs`, `matchesDifficulty`'s and so on) and the inline `index()` are gone: the
+  methods themselves are inlined under `-O3`, `index()` is `indexOf`. With that `makeObject` fell from 170 differing
+  instructions to 11.
+- Five functions stay in place only because they pass the inline limit, which fixes how much their source inlines:
+  `makeCollideObject` (an accessor for the record's description), `startObjects`, `slamNearby` (accessors, a distance
+  helper), `initRegions`, `isInGameMode` (`return 1`/`return 0`). The accessors are a choice that fits the size, not evidence.
+- "ODB" lies before "COLLIDE" in `.rodata`: `getOdb` and `releaseOdb` are defined before `makeCollideObject`.
+- `makeObject`: the resource name's test indexes `names` with the `s32` variant, its read with a `(u8)` cast (the ROM
+  keeps two shifts of the variant).
+- `DispatchMessage()` and `set` added to `dispatch_message.h`.

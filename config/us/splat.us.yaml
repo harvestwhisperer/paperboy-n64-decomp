@@ -981,6 +981,7 @@ segments:
       - [0x80A50, .rodata, src/seg2/object_record]
       - [0x80A78, rodatabin, pad/seg2_800B8698]
       - [0x80A80, .rodata, src/seg2/game_object_manager]
+      - [0x80B48, rodatabin, pad/seg2_800B8768]
       - [0x80B50, .rodata, src/seg2/object_desc]
       - [0x80CB0, .rodata, src/seg2/billboard_object]
       - [0x80E9C, rodatabin, pad/seg2_800B8ABC]

@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3145) ----
+// ---- .rodata (3146) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -7741,6 +7741,7 @@ D_800B8720 = 0x800B8720;
 D_800B8728 = 0x800B8728;
 D_800B872C = 0x800B872C;
 _vt.17GameObjectManager = 0x800B8730;
+D_800B8768 = 0x800B8768;
 D_800B8770 = 0x800B8770;
 _vt.15BillboardObject = 0x800B88D0;
 D_800B8AB8 = 0x800B8AB8;

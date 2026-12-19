@@ -49,8 +49,6 @@ class GameObjectManager : public ObjectTable {
     virtual void draw();
     virtual void startObjects();
 
-    inline s32 index(const char* key);
-
     void initRegions(GameObject* obj, u32 mask, ObjectBehavior* obb);
     ScriptedObject* makeObject(ObjectRecord* rec, s32 arg);
     GameObject* makeCollideObject(ObjectRecord* rec);

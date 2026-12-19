@@ -14,12 +14,19 @@ struct DispatchMessage {
     DispatchEntity* b;
     s32 c;
 
+    DispatchMessage() {
+    }
     // gPlayer's class derives from DispatchEntity (through game_object's class); until
     // Player says so, its pointers convert here.
     DispatchMessage(Player* aa, Player* bb, s32 cc)
         : a((DispatchEntity*)aa), b((DispatchEntity*)bb), c(cc) {
     }
     DispatchMessage(DispatchEntity* aa, DispatchEntity* bb, s32 cc) : a(aa), b(bb), c(cc) {
+    }
+    void set(DispatchEntity* aa, DispatchEntity* bb, s32 cc) {
+        a = aa;
+        b = bb;
+        c = cc;
     }
 };
 
