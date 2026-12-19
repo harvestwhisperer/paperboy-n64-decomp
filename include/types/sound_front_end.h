@@ -66,7 +66,7 @@ class SoundFrontEnd {
     s32 isPaused();
     void resume();
     void pause();
-    void update(s32 arg);
+    void update(s32 dt);
     void shutdown();
     void attachListener();
     ~SoundFrontEnd();

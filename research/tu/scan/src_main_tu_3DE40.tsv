@@ -4,7 +4,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8003D6AC	MusAudioDriver_ThreadMain	192	0	0	shared D_80003D9C	shared gAudioDriverHeapId	0	1		no
 8003D76C	MusAudioDriver_SetHeapId	12	0	0	shared D_80003D9C	shared gAudioDriverHeapId	0	1		no
 8003D778	syncAudioThread__14MusAudioDriver	64	0	0	shared D_80003D9C	order	0	1		no
-8003D7B8	update__14MusAudioDriver	76	0	0	shared D_80003D9C	-	0	0		no
+8003D7B8	update__14MusAudioDriverl	76	0	0	shared D_80003D9C	-	0	0		no
 8003D804	resumeAll__14MusAudioDriver	104	0	0	shared D_80003D9C	-	0	0		no
 8003D86C	pauseAll__14MusAudioDriver	108	0	0	shared D_80003D9C	-	0	0		no
 8003D8D8	destroyListener__14MusAudioDriverP13SoundListener	96	0	0	shared D_80003D9C	-	0	0		no

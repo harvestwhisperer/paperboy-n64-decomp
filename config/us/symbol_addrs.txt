@@ -1516,7 +1516,7 @@ shutdown__14MusAudioDriver = 0x8003D5AC; // type:func
 MusAudioDriver_ThreadMain = 0x8003D6AC; // type:func
 MusAudioDriver_SetHeapId = 0x8003D76C; // type:func
 syncAudioThread__14MusAudioDriver = 0x8003D778; // type:func
-update__14MusAudioDriver = 0x8003D7B8; // type:func
+update__14MusAudioDriverl = 0x8003D7B8; // type:func
 resumeAll__14MusAudioDriver = 0x8003D804; // type:func
 pauseAll__14MusAudioDriver = 0x8003D86C; // type:func
 destroyListener__14MusAudioDriverP13SoundListener = 0x8003D8D8; // type:func
@@ -9153,7 +9153,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (498) ----
+// ---- .data (499) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9339,6 +9339,7 @@ D_80076B44 = 0x80076B44;
 gSoundFrontEnd = 0x80076B50;
 gLevelSoundSetsA = 0x80076B54;
 gLevelSoundSetsB = 0x80076C34;
+D_80076D14 = 0x80076D14;
 gMusicPlayer = 0x80076D20;
 gSfxVoiceSerial = 0x80076D30;
 D_80076D34 = 0x80076D34;

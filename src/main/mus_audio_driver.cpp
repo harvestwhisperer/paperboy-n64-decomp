@@ -286,7 +286,7 @@ void MusAudioDriver::resumeAll() {
     }
 }
 
-void MusAudioDriver::update() {
+void MusAudioDriver::update(s32) {
     MusSoundBank* node = this->unk6C;
     while (node != NULL) {
         node->update(this->unk8);

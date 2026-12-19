@@ -1323,3 +1323,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
 - The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
   struct (`Collision_PushApart`, the two speeds).
+- Two saved registers swapped between `this` and a parameter in a function of plain calls: the parameter goes to one more call, a
+  virtual one whose overrider ignores it. The copy to `$a1` is a no-op after allocation and disappears, its reference counts
+  (`update__13SoundFrontEndl`, `gGameMusic->update(dt)`).

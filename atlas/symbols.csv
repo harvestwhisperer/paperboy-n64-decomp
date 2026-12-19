@@ -2345,7 +2345,7 @@ shutdown__14MusAudioDriver,func,,8003D5AC,8003D5DC,,src/main/mus_audio_driver,,t
 MusAudioDriver_ThreadMain,func,,8003D6AC,8003D6DC,,src/main/mus_audio_driver,,tentative,
 MusAudioDriver_SetHeapId,func,,8003D76C,8003D79C,,src/main/mus_audio_driver,,tentative,
 syncAudioThread__14MusAudioDriver,func,,8003D778,8003D7A8,,src/main/mus_audio_driver,,tentative,
-update__14MusAudioDriver,func,,8003D7B8,8003D7E8,,src/main/mus_audio_driver,,tentative,
+update__14MusAudioDriverl,func,,8003D7B8,8003D7E8,,src/main/mus_audio_driver,,tentative,
 resumeAll__14MusAudioDriver,func,,8003D804,8003D834,,src/main/mus_audio_driver,,tentative,
 pauseAll__14MusAudioDriver,func,,8003D86C,8003D89C,,src/main/mus_audio_driver,,tentative,
 destroyListener__14MusAudioDriverP13SoundListener,func,,8003D8D8,8003D908,,src/main/mus_audio_driver,,tentative,
@@ -3562,6 +3562,7 @@ D_80076B44,data,,80076B44,80076BF4,,pad/main_80076B44,,auto,linker padding after
 gSoundFrontEnd,data,,80076B50,80076C00,,src/main/sound_front_end,,tentative,
 gLevelSoundSetsA,data,,80076B54,80076C04,,src/main/sound_front_end,,tentative,char[28][8] first sound set per level
 gLevelSoundSetsB,data,,80076C34,80076CE4,,src/main/sound_front_end,,tentative,char[28][8] second sound set per level
+D_80076D14,data,,80076D14,80076DC4,,pad/main_80076D14,,auto,linker padding after sound_front_end's .data
 gMusicPlayer,data,,80076D20,80076DD0,,src/main/music_player,,tentative,
 gSfxVoiceSerial,data,,80076D30,80076DE0,,src/main/sfx_voice,,tentative,
 D_80076D34,data,,80076D34,80076DE4,,pad/main_80076D34,,auto,linker padding after tu_4C630's .data

@@ -12,7 +12,8 @@
   (`shutdown__13SoundFrontEnd` deletes both).
 - Strings: "General", "ui", "game" (literals of `start__13SoundFrontEnd`); 3 bytes of linker junk after
   "game" (`RODATA_JUNK`), then 12 (`pad/main_80005434`).
-- Data owned: `.data` `gSoundFrontEnd`, `gLevelSoundSetsA`, `gLevelSoundSetsB` (asm while `update__13SoundFrontEndl` is).
+- Data owned: `.data` `gSoundFrontEnd`, `gLevelSoundSetsA`, `gLevelSoundSetsB`.
+- Built `-O3`: `start` in place, the rest is the tail in reverse source order. Whole.
 - Types: `SoundFrontEnd` (`include/types/sound_front_end.h`), all methods declared;
   `include/types/unk_800b1b40.h` (seg2's state object at `gGameState`, see below).
 - Versions: identical (splat labels "game" differently in pal only).
@@ -24,16 +25,15 @@
 | `stopAllSounds__13SoundFrontEnd` | `sounds->stopAll__9SfxPlayer()` | seg2 | matching | |
 | `isPaused__13SoundFrontEnd` | `unk4` (paused) | seg2 | matching | |
 | `resume__13SoundFrontEnd`, `pause__13SoundFrontEnd` | resume / pause the sound effects | seg2 | matching | |
-| `update__13SoundFrontEndl` | per-frame update | seg2 | NON_MATCHING tier 1 (`this`/`arg` registers swapped) | |
+| `update__13SoundFrontEndl` | per-frame update; the driver's `update` gets the frame time too | seg2 | matching | |
 | `shutdown__13SoundFrontEnd` | teardown (deletes the music player and the sound player) | seg2 | matching | |
 | `attachListener__13SoundFrontEnd` | `sounds->attachListener__9SfxPlayer()` | seg2 | matching | |
 | `_._13SoundFrontEnd` | destructor | | matching | |
 | `__13SoundFrontEnd` | constructor (asm label) | | matching | |
 
 ## Open questions
-- `update__13SoundFrontEndl`'s argument is passed on to `SfxPlayer::update__9SfxPlayerl`, which ignores it.
-- The tables' C is ready (`char gLevelSoundSetsA[28][8] = { "Const", ... }`); it goes in once
-  `update__13SoundFrontEndl` matches and the TU defines its `.data`.
+- `update__13SoundFrontEndl`'s argument is passed on to `AudioDriver::update` and `SfxPlayer::update__9SfxPlayerl`, which
+  ignore it.
 
 ## Reported to the coordinator
 - Renames: `_._13SoundFrontEnd _._13SoundFrontEnd`, `__13SoundFrontEnd __13SoundFrontEnd` (auto).

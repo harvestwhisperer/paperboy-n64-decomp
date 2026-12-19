@@ -194,7 +194,7 @@ class MusAudioDriver : public AudioDriver {
     virtual void destroySoundBank(MusSoundBank*);
     virtual SoundListener* createListener();
     virtual void destroyListener(SoundListener*);
-    virtual void update();
+    virtual void update(s32 dt);
 
     void syncAudioThread();
 };
