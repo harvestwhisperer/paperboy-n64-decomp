@@ -10479,3 +10479,4 @@ date,old,new,reason
 2026-12-19,sMapCameraUp,D_800B699C,compiler literal of route_map
 2026-12-19,sMapCameraEye,D_800B69AC,compiler literal of route_map
 2026-12-19,sMapCameraTarget,D_800B69B8,compiler literal of route_map
+2026-12-19,gPathUp,D_800BBA2C,"a constant initialiser of Path::rotateAbout (a literal), not a variable"
