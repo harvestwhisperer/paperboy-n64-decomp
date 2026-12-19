@@ -12,6 +12,8 @@
   `pad/main_80003798`).
 - Types: `include/types/render/n64_offscreen_device.h` (`GolSurfaceDevice`, `N64OffscreenDevice`, `N64OffscreenDevice_BeginArgs`).
 - Versions: identical.
+- Built `-O3` (pass 15), whole: every function is small enough to be deferred, so the source is the reverse of the ROM
+  (constructor first).
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
@@ -22,12 +24,12 @@
 | `disableZBuffer__18N64OffscreenDevicel`...`drawSortedModel__18N64OffscreenDeviceP17GolBspModelEntity` | `vfunc58`..`vfunc52`, `vfunc45`, `vfunc36`: forward to `ctx` | vtable | matching | |
 | `drawModelCulled__18N64OffscreenDeviceP14GolModelEntityP28GolWorldEntity_FrustumResult`, `drawModel__18N64OffscreenDeviceP14GolModelEntity` | `vfunc44`, `vfunc35`: draw a model unclipped | vtable | matching | |
 | `endScene__18N64OffscreenDevice`, `applyCamera__18N64OffscreenDevice` | `vfunc60` (empty), `vfunc24` (camera) | vtable | matching | |
-| `beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl` | `vfunc70`: begin a frame on its surface | vtable | NON_MATCHING tier 1 | |
+| `beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgsl` | `vfunc70`: begin a frame on its surface | vtable | matching | |
 | `setCamera__18N64OffscreenDeviceP13GolCameraBase`...`attach__18N64OffscreenDeviceP18GolCommonDrawStateP10GolSurface` | `vfunc9` camera, `vfunc8` clear colour, `vfunc7` detach, `vfunc69` attach | vtable | matching | |
-| `_._18N64OffscreenDevice`, `__18N64OffscreenDevice` | destructor, constructor (inline, after the vtable) | | matching | |
+| `_._18N64OffscreenDevice`, `__18N64OffscreenDevice` | destructor, constructor | | matching | |
 
 ## Open questions
-- `vfunc70` takes a 16-byte struct by value and uses only its last word (the frame flags).
+- `beginFrame` takes a 12-byte struct by value that it does not use (a vector?), then the frame flags.
 - `vfunc58` takes an argument (forwarded here; `N64RenderContext::vfunc58` ignores it).
 
 ## Reported to the coordinator

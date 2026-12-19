@@ -75,6 +75,7 @@ O3_SRCS := \
     src/main/mus_audio_driver.cpp \
     src/main/n64_app.cpp \
     src/main/n64_model.cpp \
+    src/main/n64_offscreen_device.cpp \
     src/main/n64_platform.cpp \
     src/main/n64_render_context.cpp \
     src/main/n64_scene.cpp \
