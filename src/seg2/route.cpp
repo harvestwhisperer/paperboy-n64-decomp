@@ -395,6 +395,6 @@ s8 Route::getThreshold(s32 i) {
     return thresholds[i];
 }
 
-void Route::setThreshold(s32 i, s8 value) {
+void Route::setThreshold(s32 i, u8 value) {
     thresholds[i] = value;
 }

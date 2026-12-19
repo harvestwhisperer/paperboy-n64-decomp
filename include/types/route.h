@@ -95,7 +95,7 @@ struct Route {
     void updateStats();
     void restoreSaved(u8 n, LevelSlotFlags* save);
     void finish(s32 unused);
-    void setThreshold(s32 i, s8 value);
+    void setThreshold(s32 i, u8 value) asm("setThreshold__5RoutelSc");
     s8 getThreshold(s32 i);
     u32 indexOf(House* house);
     House* findHouse(const char* name, s32 value);
