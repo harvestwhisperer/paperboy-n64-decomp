@@ -637,7 +637,7 @@ void TrackObjManager::drawWorld() {
     gGameContextPtr->unk48->swapBuffers();
 }
 
-void TrackObjManager::func_800CA3D8() {
+void TrackObjManager::func_800CA3D8(s32 dt) {
 }
 
 // The bounding volume `name`.BVB (.BVF).

@@ -5,7 +5,7 @@
 START | reset__10RoundClock | 800CEC50 | 0x100 | - | - | game_session:1 | freeEvent__10RoundClockP10TimedEvent | level_table | 1 | -; shared 2 | - | -
 ro-no ro:align da:- | endRound__10RoundClock | 800CED50 | 0x1AC | - | update__10RoundClockUl | game_sub_context:1 | onRoundEnd__10RoundClock func_800CF644 | level_table route player | 0 | -; shared 4 | - | -
 no | update__10RoundClockUl | 800CEEFC | 0x294 | - | - | game_session_frame:1 | endRound__10RoundClock warnLastSeconds__10RoundClock warnThirtySeconds__10RoundClock fireDueEvents__10RoundClockUl endSlowTime__10RoundClock | level_table | 2 | -; shared 2 | - | -
-ro-no ro:align da:- | updateFrameRate__10RoundClock | 800CF190 | 0x140 | - | - | game_session_frame:1 | - | _udivdi3 gettime | 4 | gFrameTimeIndex gLastFrameTime gFrameTimes | - | -
+ro-no ro:align da:- | updateFrameRate__10RoundClockl | 800CF190 | 0x140 | - | - | game_session_frame:1 | - | _udivdi3 gettime | 4 | gFrameTimeIndex gLastFrameTime gFrameTimes | - | -
 ro-no ro:align da:order | reschedule__10RoundClockP10TimedEventl | 800CF2D0 | 0x194 | - | - | scripted_object:2 | unqueue__10RoundClockP10TimedEvent cancel__10RoundClockP10TimedEvent | - | 0 | - | - | -
 no | SpanTimer_Now | 800CF464 | 0x20 | - | SpanTimer_End SpanTimer_Start | - | - | gettime | 0 | - | - | -
 no | SpanTimer_Invalidate | 800CF484 | 0x10 | - | - | - | - | - | 0 | gSpanTimerCount | - | -

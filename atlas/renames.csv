@@ -10500,3 +10500,5 @@ date,old,new,reason
 2026-12-19,gTrailColor1,sTrailColor1,file-local static const of trail_effect
 2026-12-19,gTrailColor2,sTrailColor2,file-local static const of trail_effect
 2026-12-19,D_800B85E0,kMaxContactDepth,the deepest nesting of collideNeighbors (5)
+2026-12-19,updateFrame__6N64App,updateFrame__6N64AppPv,"runFrame__11GameSession passes it the session, which it ignores"
+2026-12-19,updateFrameRate__10RoundClock,updateFrameRate__10RoundClockl,"update__11GameSession passes it the elapsed time, which it ignores"

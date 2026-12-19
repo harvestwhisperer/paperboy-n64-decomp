@@ -91,7 +91,7 @@ void GameSession::runFrame() {  // differs: 14 instructions longer: the event te
     unk34->func_800F40D4(0);
     while (sub->unk100 == 0 && *(s32*)pad4 != 0) {
         s32 event = -1;
-        if (!app->updateFrame()) {
+        if (!app->updateFrame(this)) {
             break;
         }
         if (isRunning(sub)) {
@@ -453,7 +453,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
     if (sub->getState() == 1) {
         gPakSaveMenu->pollPak(dt);
     }
-    unk28->updateFrameRate();
+    unk28->updateFrameRate(dt);
     if (!unk28->isPaused()) {
         if (unk28->unk8 == 0) {
             unk28->update(dt);
@@ -493,7 +493,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
         u32 left = dt;
         if (unk28->unk8 == 0) {
             unk2C->update(dt);
-            unk18->func_800CA3D8();
+            unk18->func_800CA3D8(dt);
         }
         while ((s32)left > 0) {
             if (left <= 100) {

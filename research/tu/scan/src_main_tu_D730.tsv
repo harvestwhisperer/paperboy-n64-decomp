@@ -3,7 +3,7 @@ us	name	size	al_us	al_pal	ro	da	n_ro	n_da	junk	verdict
 8000CB60	_GLOBAL_.D.src_main_n64_app.cpp	60	1	1	-	-	1	0		open
 8000CB9C	getVideoFlags__6N64Appl	72	0	0	shared _vt.11GolPlatform	-	1	0		no
 8000CBE4	getControllerSystem__6N64App	12	0	0	shared _vt.6N64App	-	1	0		no
-8000CBF0	updateFrame__6N64App	184	1	1	shared _vt.6N64App	-	1	0		ro-no
+8000CBF0	updateFrame__6N64AppPv	184	1	1	shared _vt.6N64App	-	1	0		ro-no
 8000CCA8	func_8000CCA8	8	0	0	shared _vt.6N64App	-	1	0		no
 8000CCB0	openDisplay__6N64Appllll	296	1	1	shared _vt.6N64App	-	1	0		ro-no
 8000CDD8	openRomArchive__6N64App	160	0	0	shared _vt.6N64App	-	1	0		no

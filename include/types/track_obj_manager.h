@@ -89,7 +89,7 @@ class TrackObjManager : public LongNameTable {
     void deleteBounded(GolBoundedEntity* e);
     GolBoundedEntity* makeBounded();
     void releaseBoundingVolume(const char* name, GolBoundingVolume* v);
-    void func_800CA3D8() asm("func_800CA3D8");
+    void func_800CA3D8(s32 dt) asm("func_800CA3D8");
     void func_800CA3E0() asm("func_800CA3E0");
     void func_800CA40C() asm("func_800CA40C");
     void deleteEntity(GolModelEntity* e);

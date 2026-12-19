@@ -21,7 +21,7 @@
 | `_GLOBAL_.D.src_main_n64_app.cpp` | destroys it (global destructor) | NON_MATCHING tier 1 (order only) |
 | `getVideoFlags__6N64Appl` | `vfunc14`: display flags | matching |
 | `getControllerSystem__6N64App` | `vfunc13`: the controller system | matching |
-| `updateFrame__6N64App` | `vfunc12`: frame timing, controller poll | matching |
+| `updateFrame__6N64AppPv` | `vfunc12`: frame timing, controller poll | matching |
 | `func_8000CCA8` | `vfunc11`: nothing | matching |
 | `openDisplay__6N64Appllll` | `vfunc9`: set the display mode | matching |
 | `openRomArchive__6N64App` | opens the ROM archive | matching |

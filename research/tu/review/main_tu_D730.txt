@@ -3,14 +3,14 @@
 # bss: 1 labels 80079460-800864B0
 # ctor list: _GLOBAL_.I.src_main_n64_app.cpp
 # dtor list: _GLOBAL_.D.src_main_n64_app.cpp
-# table _vt.6N64App (n64_app, 15 ptrs): _._6N64App open__6N64AppPCcl close__6N64App createDrawState__6N64App releaseDrawState__6N64App startControllers__6N64App stopControllers__6N64App openDisplay__6N64Appllll closeDisplay__6N64App func_8000CCA8 updateFrame__6N64App getControllerSystem__6N64App getVideoFlags__6N64Appl  + elsewhere game_component:2
+# table _vt.6N64App (n64_app, 15 ptrs): _._6N64App open__6N64AppPCcl close__6N64App createDrawState__6N64App releaseDrawState__6N64App startControllers__6N64App stopControllers__6N64App openDisplay__6N64Appllll closeDisplay__6N64App func_8000CCA8 updateFrame__6N64AppPv getControllerSystem__6N64App getVideoFlags__6N64Appl  + elsewhere game_component:2
 # table _vt.11GolPlatform (n64_app, 28 ptrs): _._11GolPlatform  + elsewhere boot:27
 # cut | func | us vram | size | absent | callers in TU | callers elsewhere | callees in TU | callees elsewhere | ro: n, strings | data/bss: private; shared n | mark
 START | _GLOBAL_.I.src_main_n64_app.cpp | 8000CB30 | 0x30 | - | - | - | - | n64_draw_state | 1 | gN64Platform | ctor | -
 open ro:- da:- | _GLOBAL_.D.src_main_n64_app.cpp | 8000CB60 | 0x3C | - | - | - | - | n64_draw_state | 1 | gN64Platform | dtor | -
 no | getVideoFlags__6N64Appl | 8000CB9C | 0x48 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
 no | getControllerSystem__6N64App | 8000CBE4 | 0xC | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
-ro-no ro:shared _vt.6N64App da:- | updateFrame__6N64App | 8000CBF0 | 0xB8 | - | - | tbl:_vt.6N64App | - | _udivdi3 gettime n64_controller_system | 0 | - | - | -
+ro-no ro:shared _vt.6N64App da:- | updateFrame__6N64AppPv | 8000CBF0 | 0xB8 | - | - | tbl:_vt.6N64App | - | _udivdi3 gettime n64_controller_system | 0 | - | - | -
 no | func_8000CCA8 | 8000CCA8 | 0x8 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
 ro-no ro:shared _vt.6N64App da:- | openDisplay__6N64Appllll | 8000CCB0 | 0x128 | - | - | tbl:_vt.6N64App | - | - | 0 | - | - | -
 no | openRomArchive__6N64App | 8000CDD8 | 0xA0 | - | open__6N64AppPCcl | - | - | gol_file_source rom_file | 1 | -; shared 2 | - | -
