@@ -181,10 +181,10 @@ D_8000157C,rodata,,8000157C,8000157C,,src/main/gol_font_base,literal,auto,
 _vt.11GolFontBase,rodata,,80001580,80001580,,src/main/gol_font_base,,tentative,
 _vt.12TiledSurface,rodata,,800015D0,800015D0,,src/main/tiled_surface,,tentative,
 D_80001618,rodata,,80001618,80001618,,pad/main_80001618,,auto,linker padding after tu_1AA60's .rodata
-D_80001620,rodata,,80001620,80001620,,src/main/gol_img_file,,auto,string: newline File:
-D_80001628,rodata,,80001628,80001628,,src/main/gol_img_file,,auto,
+D_80001620,rodata,,80001620,80001620,,src/main/gol_img_file,literal,auto,string: newline File:
+D_80001628,rodata,,80001628,80001628,,src/main/gol_img_file,literal,auto,
 jtbl_80001630,rodata,,80001630,80001630,,src/main/gol_img_file,,auto,
-D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,,auto,
+D_800016A4,rodata,,800016A4,800016A4,,src/main/gol_img_file,literal,auto,
 jtbl_800016B0,rodata,,800016B0,800016B0,,src/main/gol_img_file,,auto,
 _vt.10GolImgFile,rodata,,80001728,80001728,0x50,src/main/gol_img_file,,tentative,
 D_80001778,rodata,,80001778,80001778,0x88,src/main/gol_img_file,static,auto,local copy of _vt.7GolFile (the compiler emits it in each TU that constructs one)
@@ -543,9 +543,9 @@ D_80004690,rodata,,80004690,80004690,,src/main/gol_stream,literal,auto,"string "
 D_800047F0,rodata,,800047F0,800047F0,,src/main/gol_stream,literal,auto,"string """""
 D_800047F4,rodata,,800047F4,800047F4,,src/main/gol_stream,literal,auto,"string ""\\"""
 _vt.9GolStream,rodata,,800047F8,800047F8,,src/main/gol_stream,,tentative,
-D_80004870,rodata,,80004870,80004870,,src/main/gol_file_source,,auto,"string ""Error reading JAM file."" (D_80076620 points to it)"
-D_80004888,rodata,,80004888,80004888,,src/main/gol_file_source,,auto,
-D_8000488C,rodata,,8000488C,8000488C,,src/main/gol_file_source,,auto,
+D_80004870,rodata,,80004870,80004870,,src/main/gol_file_source,literal,auto,"string ""Error reading JAM file."" (D_80076620 points to it)"
+D_80004888,rodata,,80004888,80004888,,src/main/gol_file_source,literal,auto,
+D_8000488C,rodata,,8000488C,8000488C,,src/main/gol_file_source,literal,auto,
 _vt.13GolFileSource,rodata,,80004898,80004898,,src/main/gol_file_source,,tentative,
 _vt.14SaveFileSystem,rodata,,800048D0,800048D0,,src/main/save_file_system,,tentative,
 _vt.12SaveGameFile,rodata,,80004920,80004920,,src/main/save_game_file,,tentative,
