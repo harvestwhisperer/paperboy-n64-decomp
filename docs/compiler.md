@@ -1426,3 +1426,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   function. What fitted the registers of `atanf` was one `p` for both series, every other term a local of its block, the sum in steps.
 - `bc1f end; li $v0, 1; j end; li $v0, 0` in one arm against `bc1t`/`bc1fl` in its mirror: the first is `if (!a && !b && !c) return 1; return 0;`,
   the second `if (a || b || c) return 0; return 1;` (`tri_contains_point`).
+- A pointer spilled before a loop, its physical address computed and spilled again in front of it after the loop's hoisted constants (`lw $t7,
+  0x64($sp); lui 0x8000; addu; sw 0x70($sp)`): the conversion stands in the loop (`gSPVertex(gfx++, OS_K0_TO_PHYSICAL(verts), 32, 0); verts += 32;`) and
+  loop.c steps the converted address (`drawQuad__12N64Billboard...`).
+- Two zeros (`v`, `s`) declared after a call's statement and not before it free the order of that call's `this` against the macro before it
+  (`drawQuad__12N64Billboard...`): registers right and two pairs of instructions swapped, move the neighbouring initialisers first.

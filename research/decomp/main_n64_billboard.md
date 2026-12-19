@@ -8,20 +8,22 @@
   `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` (called by `N64RenderContext::vfunc45`) draws every frame as a quad, loading
   each frame's tile into TMEM (CI4/CI8 with a 16/256-colour TLUT, RGBA16/32).
 - Strings: `""` (`D_800031B0`, the `__assert` message), scope `literal`.
-- Data owned: `.rodata` literals 0.5, 1.0 (`D_800031B4`/`B8`, literal), 65536.0 (`D_800031BC`,
-  still in the asm of `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx`). `.data` `gBillboardQuads1`/`gBillboardQuads2`/`gBillboardQuads3`/
+- Data owned: `.rodata` literals 0.5, 1.0 (`D_800031B4`/`B8`, literal), 65536.0 (`D_800031BC`, literal). `.data` `gBillboardQuads1`/`gBillboardQuads2`/`gBillboardQuads3`/
   `gBillboardQuads4`: `Vtx` quad tables for 1/2/3/4 frames per row (32/64/96/128 vertices; unit quads
-  in y/z, texture coordinates per frame), still asm while `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` is a draft.
+  in y/z, texture coordinates per frame), compiled.
 - Types: `N64Billboard` (`include/types/scene/n64_billboard.h`): `frameHeight` 0x58, `frameWidth` 0x5C, `verts` 0x60,
   `frameSize` 0x64 (frame width in texels), `frames` 0x66.
 - Versions: identical.
+- Emission: `-O2`, ROM order. Not settled: at `-O3` the code is the same, but `setImage__12N64BillboardP11GolMaterialfff` (102 RTL instructions,
+  limit 104) goes to the tail behind `setAnimEntry`, where the ROM has it first. Getters for the texture and its height bring it to 107, still
+  not over the limit; nothing in the ROM says which wording would.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
 | `setImage__12N64BillboardP11GolMaterialfff` | `vfunc20`: GolBillboard's, then frames per row (1..4) and vertex table by texture width (32..256), asserts the height is a multiple of 32; frame size and count | vtable `_vt.12N64Billboard` | matching | |
 | `buildMatrix__12N64BillboardP5Vec3fT1P5Mat4f` | the billboard's matrix: normal = -look (made perpendicular to `unk3C` when flag 2), right = axis × normal scaled by the frame width, axis scaled by the frame height, origin at the entity minus half its size; returns 1 | `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` | matching | |
-| `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` | draw: matrix (guMtxF2L), material through `N64RenderContext::emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx`, TLUT, then per frame a texture tile load and two triangles, vertices in batches of 32 | `N64RenderContext::vfunc45` | NON_MATCHING tier 2: `verts` stays in a register where the ROM spills it | |
+| `drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx` | draw: matrix (guMtxF2L), material through `N64RenderContext::emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx`, TLUT, then per frame a texture tile load and two triangles, vertices in batches of 32 | `N64RenderContext::vfunc45` | matching | |
 | `setAnimEntry__12N64BillboardP21GolModelMaterialTablelfff` | forwards to `GolBillboard::setAnimatedImage__12GolBillboardP21GolModelMaterialTablelfff` (set animation entry) | none in the ROM's main segment | matching | |
 
 ## Open questions
