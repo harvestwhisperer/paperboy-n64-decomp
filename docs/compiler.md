@@ -1323,3 +1323,6 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
 - The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
   struct (`Collision_PushApart`, the two speeds).
+- `$f0`/`$f2` swapped between a value used through a whole block and the short-lived loads beside it: their priorities are close, and
+  the order of the statements (both diagonal terms of a matrix first, then the off-diagonal ones) sets the long one's life
+  (`updateProjection__9N64Camera`).

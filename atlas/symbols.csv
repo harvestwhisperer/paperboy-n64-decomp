@@ -291,14 +291,14 @@ D_800025C8,rodata,,800025C8,800025C8,,src/main/n64_draw_state,literal,auto,
 _vt.12N64DrawState,rodata,,800025D0,800025D0,,src/main/n64_draw_state,,tentative,
 sViModeTable,rodata,,800026E0,800026E0,,src/main/n64_draw_state,static,tentative,
 D_800027A0,rodata,,800027A0,800027A0,0x4,src/main/n64_camera,literal,auto,1.0f
-D_800027A4,rodata,,800027A4,800027A4,,src/main/n64_camera,,auto,N64Camera::vfunc2 literals (asm while it is NON_MATCHING)
-D_800027A8,rodata,,800027A8,800027A8,,src/main/n64_camera,,auto,
-D_800027AC,rodata,,800027AC,800027AC,,src/main/n64_camera,,auto,
-D_800027B0,rodata,,800027B0,800027B0,,src/main/n64_camera,,auto,
-D_800027B4,rodata,,800027B4,800027B4,,src/main/n64_camera,,auto,
-D_800027B8,rodata,,800027B8,800027B8,,src/main/n64_camera,,auto,
-D_800027BC,rodata,,800027BC,800027BC,,src/main/n64_camera,,auto,
-D_800027C0,rodata,,800027C0,800027C0,,src/main/n64_camera,,auto,
+D_800027A4,rodata,,800027A4,800027A4,0x4,src/main/n64_camera,literal,auto,1.0f
+D_800027A8,rodata,,800027A8,800027A8,0x4,src/main/n64_camera,literal,auto,0.25f
+D_800027AC,rodata,,800027AC,800027AC,0x4,src/main/n64_camera,literal,auto,pi/360
+D_800027B0,rodata,,800027B0,800027B0,0x4,src/main/n64_camera,literal,auto,0.25f
+D_800027B4,rodata,,800027B4,800027B4,0x4,src/main/n64_camera,literal,auto,2.0f
+D_800027B8,rodata,,800027B8,800027B8,0x4,src/main/n64_camera,literal,auto,1.0f
+D_800027BC,rodata,,800027BC,800027BC,0x4,src/main/n64_camera,literal,auto,65535.0f
+D_800027C0,rodata,,800027C0,800027C0,0x4,src/main/n64_camera,literal,auto,2147483648.0f
 D_800027C4,rodata,,800027C4,800027C4,0x4,src/main/n64_camera,literal,auto,1.0f
 D_800027C8,rodata,,800027C8,800027C8,0x4,src/main/n64_camera,literal,auto,0.25f
 D_800027CC,rodata,,800027CC,800027CC,0x4,src/main/n64_camera,literal,auto,1.0f
@@ -3462,6 +3462,7 @@ D_80070B94,data,,80070B94,80070C44,,pad/main_80070B94,,auto,linker padding after
 gSchedulerStack,data,,80070BA0,80070C50,0x2000,src/main/n64_draw_state,global,tentative,u64[0x400] the scheduler thread stack (tu_2A500 passes its end)
 gCameraMinWindowWidth,data,,80072BA0,80072C50,,src/main/n64_camera,,tentative,f32 0.015625: N64Camera::vfunc5 minimum window width
 gCameraMinWindowHeight,data,,80072BA4,80072C54,,src/main/n64_camera,,tentative,f32 0.02083: N64Camera::vfunc5 minimum window height
+D_80072BA8,data,,80072BA8,80072C58,,pad/main_80072BA8,,auto,linker padding after n64_camera's .data
 gDisplayListHeapId,data,,80072BB0,80072C60,,src/main/n64_display_list,,tentative,
 D_80072BB4,data,,80072BB4,80072C64,,pad/main_80072BB4,,auto,linker padding after tu_2C6A0's .data
 gFrameBufferHeapId,data,,80072BC0,80072C70,,src/main/n64_frame_buffer,,tentative,
