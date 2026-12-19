@@ -499,15 +499,14 @@ void Collision_PushApart(GameObject* a, GameObject* b, f32 depth, Vec3f normal, 
     Vec3f dir;
     Vec3f push;
     Vec3f delta;
-    f32 fa;
-    f32 fb;
+    f32 speeds[2];
     f32 dist;
     f32 s;
     Vec3f unused;
     f32 scale = depth * 1.25f;
 
-    a->getMotion(&va, &fa);
-    b->getMotion(&vb, &fb);
+    a->getMotion(&va, &speeds[0]);
+    b->getMotion(&vb, &speeds[1]);
     vec3_sub(&diff, &va, &vb);
     dist = sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
     vec3_normalize(&diff, &dir);

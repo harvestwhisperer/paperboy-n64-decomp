@@ -66,10 +66,16 @@
 - `unlink` (35 instructions) is over the limit (96 RTL instructions, limit 80): every access goes through an inline
   `bandNode(this, obj)`. `Collision_Separate` is over it (120) by its accessors.
 
-## `Collision_PushApart` (10 of 183)
-- The ROM sets `$s2 = &va` before the first `getMotion` and never reads it again, has 16 bytes of frame above `fa` and `fb`
-  that nothing uses, and reloads `depth` into `$f18` where the draft has `$f14`: code that was deleted after register
-  allocation. About 20 wordings tried (pointer locals, dead and constant conditions, equal arms).
+## `Collision_PushApart` (one difference left)
+- The original compared something from `va` here, with the same statements in both arms: the arms were merged and the comparison
+  deleted with everything that computed it, after register allocation. What it left: `$s2 = &va` (one use besides the first
+  `getMotion`), `depth` reloaded into `$f18` (the comparison used `$f14` and `$f16`: some nine float temporaries at once), and an unused
+  12-byte local after the two speeds.
+- Confirmed by trial: with `Vec3f* v = &va; a->getMotion(v, ...)` and any comparison of one component of `v` around the two copies or one of the
+  `moveTo` calls (`if (v->z < 0.0f) { X } else { X }`), only the two instructions with `depth`'s register differ. With a larger expression the
+  function matches: `if (push.x * posA.x + push.y * posA.y + push.z * posA.z > (diff.x - va.x) * posA.x + (diff.y - v->y) * posA.y +
+  (diff.z - va.z) * posA.z)` around the last `a->moveTo(&posA, 1)`. That one came out of a random search and means nothing, so it is not
+  in the source: the code cannot tell which comparison it was.
 
 ## Open questions
 - `GameObject::flags` (0x94) is a bitfield: its accessors read `GameObjectFlags` bits. A branch on such an accessor with two equal

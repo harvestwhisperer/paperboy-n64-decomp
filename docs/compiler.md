@@ -1233,3 +1233,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   inner one is a single loop with the restart's statement written twice (`cullToPoint__7BspTree...`, `cullFrustum__7BspTree...`).
 - Two variables with the same priority in the `-dl` dump take registers in the order of their declaration (`cullFrustumVis__7BspTree...`).
 - `if (f(a) < x) { if (f(b) < x) { continue; } }` with inline calls branches; `&&` of them builds a flag (`cullFrustum__7BspTree...`).
+- A saved register set and never read again, stack slots nothing uses and a reload register further on than needed: the original had a branch
+  whose two arms were equal. The arms are merged after register allocation, and the jump goes with the whole chain that computed its
+  condition (`Collision_PushApart`: `if (v->z < 0.0f) { X } else { X }` reproduces the saved register).
+- The address-taken scalars get their slots after every aggregate of the function, so an aggregate above them means they are an array or a
+  struct (`Collision_PushApart`, the two speeds).
