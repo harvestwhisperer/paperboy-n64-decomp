@@ -1,3 +1,4 @@
+#pragma implementation "controller_pak_menu.h"
 #include "common.h"
 #include "types/controller_pak_menu.h"
 #include "types/pak_file_system.h"
@@ -10,11 +11,12 @@
 #include "src/seg2/controller_pak_menu.h"
 #include "src/seg2/text_renderer.h"
 
+// How long the delete result stays shown.
+s32 sPakMessageTime = 2000;
+
+// An unused "NULL" of a header's inline function.
 INCLUDE_RODATA("src/seg2/controller_pak_menu", D_800B7150);
 
-INCLUDE_RODATA("src/seg2/controller_pak_menu", D_800B7158);
-
-#ifdef NON_MATCHING
 // Marks every note "EMPTY".
 static inline void clearEntries(ControllerPakMenu* menu) {
     u8 i = 0;
@@ -24,15 +26,61 @@ static inline void clearEntries(ControllerPakMenu* menu) {
         i++;
     } while (i < 16);
 }
-#endif
 
-#ifdef NON_MATCHING
-// differs: the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
+inline ControllerPakMenu::~ControllerPakMenu() {
+}
+
+inline void ControllerPakMenu::focusOut() {
+    unk398 = 0;
+}
+
+inline s32 ControllerPakMenu::pressRight() {
+    return 1;
+}
+
+inline s32 ControllerPakMenu::pressLeft() {
+    return 1;
+}
+
+inline void ControllerPakMenu::releaseRight() {
+}
+
+inline void ControllerPakMenu::releaseLeft() {
+}
+
+inline void ControllerPakMenu::releaseDown() {
+}
+
+inline void ControllerPakMenu::releaseUp() {
+}
+
+inline void ControllerPakMenu::vfunc71() {
+}
+
+inline void ControllerPakMenu::vfunc72() {
+}
+
+inline void ControllerPakMenu::vfunc73() {
+}
+
+inline void ControllerPakMenu::vfunc74() {
+}
+
+inline void ControllerPakMenu::setState(s32 state) {
+    this->state = state;
+}
+
+inline void ControllerPakMenu::reset() {
+    UiElement::reset();
+    clearEntries(this);
+}
+
 // Lists the notes (number, name, pages) with the cursor's in colour 5, then the dialogue and
 // the title.
 s32 ControllerPakMenu::render() {
     f32 y = 7.0f;
     u8 i = 0;
+    s32 cursorColour = 5;
     TextRenderer* text = gTextRenderer;
     text->scale = 0.8f;
     text->unk14 = 1;
@@ -40,10 +88,10 @@ s32 ControllerPakMenu::render() {
         char buf[0x200];
         sprintf(buf, "%d.", i + 1);
         text->unkC = 0;
-        if (i != cursor) {
-            text->unk14 = 1;
+        if (i == cursor) {
+            text->unk14 = cursorColour;
         } else {
-            text->unk14 = 5;
+            text->unk14 = 1;
         }
         text->draw(buf, this, -5.0f, y, 1.5f);
         text->draw(entries[i].name, this, -3.5f, y, 1.5f);
@@ -61,18 +109,14 @@ s32 ControllerPakMenu::render() {
     text->scale = 1.0f;
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", render__17ControllerPakMenu);
-#endif
 
-// Draws the free pages.
-static inline void drawFreePages(ControllerPakMenu* menu, TextRenderer* text) {
+inline void ControllerPakMenu::drawFreePages(TextRenderer* text) {
     char buf[0x20];
     text->scale = 0.8f;
-    sprintf(buf, "Free Pages %d", menu->freePages);
+    sprintf(buf, "Free Pages %d", freePages);
     text->unkC = 1;
     text->unk14 = 1;
-    text->draw(buf, menu, 5.0f, -6.0f, 1.5f);
+    text->draw(buf, this, 5.0f, -6.0f, 1.5f);
 }
 
 // The delete dialogue, or the free pages and the buttons' help.
@@ -102,7 +146,7 @@ void ControllerPakMenu::drawDialogue() {
             text->draw(buf, this, 5.0f, -6.0f, 1.5f);
             break;
         default:
-            ::drawFreePages(this, text);
+            drawFreePages(text);
             text->unk14 = 1;
             sprintf(buf, "Paperboy save uses 1 note, 12 pages");
             text->draw(buf, this, 5.0f, -7.0f, 1.5f);
@@ -115,8 +159,6 @@ void ControllerPakMenu::drawDialogue() {
     }
 }
 
-#ifdef NON_MATCHING
-// differs: one saved register more (s7); the PBOY.1 test builds a flag
 // Reads the pak's notes and free pages; a "PBOY.1" note shows only when it is a good save.
 void ControllerPakMenu::readNotes(PakFileSystem* pak) {
     FileInfo info;
@@ -132,8 +174,12 @@ void ControllerPakMenu::readNotes(PakFileSystem* pak) {
         do {
             err = pak->getFileInfo(i, &info);
             if (err == 0) {
-                if (strcmp(info.name, "PBOY.1") == 0 && paks->readSave(&err) == 0) {
-                } else {
+    if (strcmp(info.name, "PBOY.1") != 0) {
+                    strcpy(entries[i].name, info.name);
+                    u32 pages = (u32)info.fileSize >> 8;
+                    entries[i].pages = pages;
+                    freePages -= pages;
+                } else if (paks->readSave(&err) != 0) {
                     strcpy(entries[i].name, info.name);
                     u32 pages = (u32)info.fileSize >> 8;
                     entries[i].pages = pages;
@@ -145,31 +191,31 @@ void ControllerPakMenu::readNotes(PakFileSystem* pak) {
     }
     pak->setStateFromPfsError(0);
 }
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", readNotes__17ControllerPakMenuP13PakFileSystem);
-#endif
 
-INCLUDE_RODATA("src/seg2/controller_pak_menu", D_800B72A4);
-
-INCLUDE_RODATA("src/seg2/controller_pak_menu", D_800B72AC);
-
-INCLUDE_RODATA("src/seg2/controller_pak_menu", D_800B72B4);
-
-#ifdef NON_MATCHING
-// differs: the ROM keeps gUiManager/gObjectNameTable in two registers each
-// The first time: asks to confirm. The second: deletes the note under the cursor.
-// Asks to confirm the delete: the "MCB6" button gets the focus.
-static inline void askConfirm(ControllerPakMenu* menu, UiManager* hub, ObjectNameTable* names) {
-    menu->state = 1;
-    menu->unk3A4 = 0;
-    hub->moveFocus((UiElement*)names->find("MCB6"));
+static inline UiManager* uiManager() {
+    return gUiManager;
 }
 
-void ControllerPakMenu::deleteNote() {
-    UiManager* hub = gUiManager;
+static inline ObjectNameTable* objectNames() {
+    return gObjectNameTable;
+}
+
+// Hides the delete dialogue's buttons.
+static inline void hideButtons() {
     ObjectNameTable* names = gObjectNameTable;
+    names->find("MCB7")->disappear();
+    names->find("MCB6")->disappear();
+}
+
+// The first time: asks to confirm, with the focus on the "MCB6" button. The second: deletes the
+// note under the cursor.
+void ControllerPakMenu::deleteNote() {
+    ObjectNameTable* names = objectNames();
+    UiManager* hub = uiManager();
     if (unk3A4) {
-        askConfirm(this, hub, names);
+        state = 1;
+        unk3A4 = 0;
+        hub->moveFocus((UiElement*)names->find("MCB6"));
         return;
     }
     PakSaveMenu* paks = gPakSaveMenu;
@@ -177,25 +223,18 @@ void ControllerPakMenu::deleteNote() {
     sprintf(name, entries[cursor].name);
     PakFileSystem* pak = paks->getPak();
     pak->deleteFile(name);
-    ObjectNameTable* names2 = gObjectNameTable;
     unk3A4 = 1;
     state = 3;
-    names2->find("MCB7")->disappear();
-    names2->find("MCB6")->disappear();
+    hideButtons();
     hub->moveFocus((UiElement*)names->find("MCB0"));
     readNotes(pak);
 }
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", deleteNote__17ControllerPakMenu);
-#endif
 
 void ControllerPakMenu::focusIn() {
     unk398 = 1;
     gPakSaveMenu->ackPakChange();
 }
 
-#ifdef NON_MATCHING
-// differs: matches; kept asm: shares MCB7/MCB6 with deleteNote
 // Shows the delete buttons when the note under the cursor exists.
 void ControllerPakMenu::showDeleteButtons() {
     ObjectNameTable* names = gObjectNameTable;
@@ -209,12 +248,7 @@ void ControllerPakMenu::showDeleteButtons() {
         state = 0;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", showDeleteButtons__17ControllerPakMenu);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; kept asm: shares MCB7/MCB6/MCB0 with deleteNote
 void ControllerPakMenu::abortDelete() {
     ObjectNameTable* names = gObjectNameTable;
     state = 2;
@@ -224,20 +258,12 @@ void ControllerPakMenu::abortDelete() {
     hub->moveFocus((UiElement*)names->find("MCB0"));
     unk3A4 = 1;
 }
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", abortDelete__17ControllerPakMenu);
-#endif
 
-#ifdef NON_MATCHING
-// differs: matches; kept asm: shares MCB7/MCB6 with deleteNote
 void ControllerPakMenu::hideDeleteButtons() {
     ObjectNameTable* names = gObjectNameTable;
     names->find("MCB7")->disappear();
     names->find("MCB6")->disappear();
 }
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", hideDeleteButtons__17ControllerPakMenu);
-#endif
 
 s32 ControllerPakMenu::pressDown() {
     if (cursor < 15) {
@@ -258,23 +284,8 @@ void ControllerPakMenu::select() {
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
 }
 
-INCLUDE_RODATA("src/seg2/controller_pak_menu", _vt.17ControllerPakMenu);
-
-ControllerPakMenu::ControllerPakMenu() {
-    cursor = 0;
-    freePages = 0;
-    unk398 = 0;
-    refresh = 1;
-    state = -1;
-    unk3A4 = 1;
-}
-
-void ControllerPakMenu::release() {
-    UiElement::release();
-}
-
 // Re-reads the notes when asked to or when a pak is put in; times the delete result out.
-void ControllerPakMenu::advance(s32 dt) {
+inline void ControllerPakMenu::advance(s32 dt) {
     obj->update(dt);
     PakSaveMenu* paks = gPakSaveMenu;
     PakFileSystem* pak = paks->getPak();
@@ -295,59 +306,15 @@ void ControllerPakMenu::advance(s32 dt) {
     }
 }
 
-void ControllerPakMenu::drawFreePages(TextRenderer* text) {
-    ::drawFreePages(this, text);
+inline void ControllerPakMenu::release() {
+    UiElement::release();
 }
 
-#ifdef NON_MATCHING
-// differs: matches; kept asm: shares EMPTY with readNotes
-void ControllerPakMenu::reset() {
-    UiElement::reset();
-    clearEntries(this);
-}
-#else
-INCLUDE_ASM("src/seg2/controller_pak_menu", reset__17ControllerPakMenu);
-#endif
-
-void ControllerPakMenu::setState(s32 state) {
-    this->state = state;
-}
-
-void ControllerPakMenu::vfunc74() {
-}
-
-void ControllerPakMenu::vfunc73() {
-}
-
-void ControllerPakMenu::vfunc72() {
-}
-
-void ControllerPakMenu::vfunc71() {
-}
-
-void ControllerPakMenu::releaseUp() {
-}
-
-void ControllerPakMenu::releaseDown() {
-}
-
-void ControllerPakMenu::releaseLeft() {
-}
-
-void ControllerPakMenu::releaseRight() {
-}
-
-s32 ControllerPakMenu::pressLeft() {
-    return 1;
-}
-
-s32 ControllerPakMenu::pressRight() {
-    return 1;
-}
-
-void ControllerPakMenu::focusOut() {
+inline ControllerPakMenu::ControllerPakMenu() {
+    cursor = 0;
+    freePages = 0;
     unk398 = 0;
-}
-
-ControllerPakMenu::~ControllerPakMenu() {
+    refresh = 1;
+    state = -1;
+    unk3A4 = 1;
 }

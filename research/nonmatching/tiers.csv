@@ -253,13 +253,6 @@ playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this an
 render__9UiCaption,src/seg2/ui_caption,2,the ROM reads the scale byte twice through two copies of the style pointer
 select__12UiOptionItem,src/seg2/ui_option_item,2,"gGameSettings kept in two registers in the ROM, so the two arms' calls are not cross-jumped"
 render__12UiOptionItem,src/seg2/ui_option_item,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
-render__17ControllerPakMenu,src/seg2/controller_pak_menu,2,the ROM keeps the colour 5 in a register (bnel); frame 8 bytes larger
-readNotes__17ControllerPakMenuP13PakFileSystem,src/seg2/controller_pak_menu,2,one saved register more; the PBOY.1 test builds a flag
-deleteNote__17ControllerPakMenu,src/seg2/controller_pak_menu,2,the ROM keeps gUiManager and gObjectNameTable in two registers each
-showDeleteButtons__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while deleteNote__17ControllerPakMenu (shared MCB literals) is
-abortDelete__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while deleteNote__17ControllerPakMenu (shared MCB literals) is
-hideDeleteButtons__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while deleteNote__17ControllerPakMenu (shared MCB literals) is
-reset__17ControllerPakMenu,src/seg2/controller_pak_menu,1,matches; kept asm while readNotes__17ControllerPakMenuP13PakFileSystem (shared EMPTY literal) is
 update__8Tutoriall,src/seg2/tutorial,2,"the step-6 test folds 0x10|0x20 into one mask; the clock not in a0 for isPaused__10RoundClock"
 addTime__8Tutoriall,src/seg2/tutorial,2,the ROM allocates an empty 16-byte frame
 runTimedStep__8Tutorialll,src/seg2/tutorial,1,the ROM copies this to a0 again before nextStep__8Tutorial

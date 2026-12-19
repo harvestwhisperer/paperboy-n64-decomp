@@ -14,36 +14,32 @@
 - Data owned: `.rodata` above and the vtable `_vt.17ControllerPakMenu` (splat label `D_800B731C` inside it);
   `drawFreePages__17ControllerPakMenuP12TextRenderer`'s floats after the vtable, then linker junk (`pad/seg2_800B7534`, new).
   `.data` `sPakMessageTime` (the timer).
-- Emission: "EMPTY" and "Free Pages %d" come before the functions that use them: two inline
-  helpers (`clearEntries`, `drawFreePages`) defined early; `drawFreePages__17ControllerPakMenuP12TextRenderer` is the out-of-line
-  copy of the second, after the vtable with the class's inline tail (constructor, slots,
-  destructor last). With `#pragma interface` all are ordinary bodies in ROM order.
+- Emission: the functions after the vtable are inline members under `#pragma implementation`, defined
+  in reverse ROM order around the ordinary ones: the destructor..`reset` before `render` ("EMPTY" comes
+  first), `drawFreePages` before `drawDialogue` ("Free Pages %d"), `advance`, `release` and the
+  constructor last. "MCB7"/"MCB6" come from a `static inline` helper before `deleteNote`.
+- Whole TU compiled: code, `.rodata` (one unused "NULL" stays a stub), vtable and `.data`
+  (`pad/seg2_801284A4` after it).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `render__17ControllerPakMenu` | slot 27: the list, the dialogue, the title | vtable | NON_MATCHING tier 2 (the 5 kept in a register; frame 8 bytes larger) | |
+| `render__17ControllerPakMenu` | slot 27: the list, the dialogue, the title | vtable | matching | |
 | `drawDialogue__17ControllerPakMenu` | the dialogue by state, else free pages and help | slot 27 | matching | |
-| `readNotes__17ControllerPakMenuP13PakFileSystem` | reads the notes from the pak | slots 26, delete | NON_MATCHING tier 2 (one saved register more) | |
-| `deleteNote__17ControllerPakMenu` | asks, then deletes | hub (button) | NON_MATCHING tier 2 | |
+| `readNotes__17ControllerPakMenuP13PakFileSystem` | reads the notes from the pak | slots 26, delete | matching | |
+| `deleteNote__17ControllerPakMenu` | asks, then deletes | hub (button) | matching | |
 | `focusIn__17ControllerPakMenu` | slot 60: unk398 = 1, `ackPakChange__11PakSaveMenu` | vtable | matching | |
-| `showDeleteButtons__17ControllerPakMenu` | shows the delete buttons for an existing note | hub | matches, kept asm: shares "MCB*" with `deleteNote__17ControllerPakMenu` | |
-| `abortDelete__17ControllerPakMenu` | aborts the delete | hub | matches, kept asm (same) | |
-| `hideDeleteButtons__17ControllerPakMenu` | hides the buttons | hub | matches, kept asm (same) | |
+| `showDeleteButtons__17ControllerPakMenu` | shows the delete buttons for an existing note | hub | matching | |
+| `abortDelete__17ControllerPakMenu` | aborts the delete | hub | matching | |
+| `hideDeleteButtons__17ControllerPakMenu` | hides the buttons | hub | matching | |
 | `pressDown__17ControllerPakMenu`, `pressUp__17ControllerPakMenu` | slots 69/67: cursor down/up | vtable | matching | |
 | `select__17ControllerPakMenu` | slot 62: event 0x58 | vtable | matching | |
-| `__17ControllerPakMenu` | constructor | hub | NON_MATCHING tier 1: needs atlas name | `__17ControllerPakMenu` |
+| `__17ControllerPakMenu` | constructor | hub | matching | `__17ControllerPakMenu` |
 | `release__17ControllerPakMenu` | slot 24 | vtable | matching | |
 | `advance__17ControllerPakMenul` | slot 26: model, re-read on demand or new pak (state 0x13), message timer | vtable | matching | |
 | `drawFreePages__17ControllerPakMenuP12TextRenderer` | draws the free pages | none seen (inline copy) | matching | |
-| `reset__17ControllerPakMenu` | slot 57: base's, then "EMPTY" everywhere | vtable | matches, kept asm: shares "EMPTY" with `readNotes__17ControllerPakMenuP13PakFileSystem` | |
+| `reset__17ControllerPakMenu` | slot 57: base's, then "EMPTY" everywhere | vtable | matching | |
 | `setState__17ControllerPakMenul` | sets the state | hub | matching | |
 | `func_800E75C8`..`focusOut__17ControllerPakMenu` | slots 74..61 | vtable | matching | |
-| `_._17ControllerPakMenu` | destructor | vtable | NON_MATCHING tier 1: needs atlas name | `_._17ControllerPakMenu` |
-
-## Reported to the coordinator
-- Renames: `__17ControllerPakMenu -> __17ControllerPakMenu`, `_._17ControllerPakMenu -> _._17ControllerPakMenu`,
-  `_vt.17ControllerPakMenu -> _vt.17ControllerPakMenu` (auto; absorb `D_800B731C` into it, 0x268 bytes).
-- `PakSaveMenu` (pak_save_menu) methods declared: `getPak__11PakSaveMenu` (the pak in use),
-  `readSave__11PakSaveMenuPl(s32*)`, `notePakChange__11PakSaveMenul(s32)`, `ackPakChange__11PakSaveMenu()`.
+| `_._17ControllerPakMenu` | destructor | vtable | matching | `_._17ControllerPakMenu` |

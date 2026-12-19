@@ -895,3 +895,12 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - The same register for an index in one loop and an unrelated value in a later one (`$t0`: the outer index, then
   the best slot; `$a3`: the shift, then the best difference) is one variable used for both
   (`computeGridPow2__12TiledSurface`).
+- `if (a && f()) {} else { body }` around calls, or `if (!a || !f()) { body }` inside a loop, builds a flag
+  register; `if (!a) { body } else if (!f()) { body }` with the body written twice is cross-jumped into the
+  ROM's plain branches, and the doubled references also move the body's variables to lower saved registers
+  (`readNotes__17ControllerPakMenuP13PakFileSystem`).
+- A constant stored in one arm of a loop's `if` that the ROM keeps in a saved register (`li $s5, 5` before
+  the loop, frame 8 bytes larger) is a local set before the loop (`render__17ControllerPakMenu`).
+- Two globals read at the top through `static inline` getters, used in a first arm through the loaded
+  registers and afterwards through saved copies (`addu $s4, $a0` / `addu $s5, $s0` around the branch):
+  locals set from the getters, in the ROM's load order (`deleteNote__17ControllerPakMenu`).

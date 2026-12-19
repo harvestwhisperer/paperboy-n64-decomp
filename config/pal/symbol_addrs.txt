@@ -9150,7 +9150,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (460) ----
+// ---- .data (461) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9540,6 +9540,7 @@ gScreenTable = 0x80128690;
 gScreenEntries = 0x80128694;
 sPakPollTime = 0x801286A0;
 sPakMessageTime = 0x801286B0;
+D_801284A4 = 0x801286B4;
 gCheatTable = 0x801286C0;
 gCheatCodes = 0x80128830;
 gTutorial = 0x80128840;
