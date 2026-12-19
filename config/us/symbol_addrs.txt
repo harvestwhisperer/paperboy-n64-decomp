@@ -9154,7 +9154,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (498) ----
+// ---- .data (499) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9595,6 +9595,7 @@ sDrivingClampedLen = 0x80129010;
 gMotionStateFactory = 0x80129020;
 D_80129024 = 0x80129024;
 gFallingEffectFrame = 0x80129030;
+D_80129034 = 0x80129034;
 gCollisionManager = 0x80129040;
 D_80129044 = 0x80129044;
 gGroundTable = 0x80129050;

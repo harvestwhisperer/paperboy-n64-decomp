@@ -98,8 +98,10 @@ O3_SRCS := \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/effect_database.cpp \
     src/seg2/effect_resource_list.cpp \
+    src/seg2/falling_motion.cpp \
     src/seg2/forward_motion.cpp \
     src/seg2/game_object_manager.cpp \
+    src/seg2/homing_motion.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \

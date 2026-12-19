@@ -107,7 +107,7 @@ void SlideMotion::update(s32 dt) {
     if (probe.ground.z > next.z || obj->followsGround()) {
         next.z = probe.ground.z;
         normal = probe.normal;
-        if ((obj->flags >> 9) & 1) {
+        if (obj->keepsSoundVolume()) {
             up = probe.normal;
             vec3_normalize(&up, &n);
             vec3_scaleTo(&along, &n, vec3_dot(&dir, &n));

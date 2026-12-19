@@ -1,6 +1,5 @@
 #include "common.h"
 #include "ultra_gu.h"
-#pragma implementation "falling_motion.h"
 #include "types/falling_motion.h"
 #include "types/scripted_object.h"
 #include "types/particle_effect.h"
@@ -13,11 +12,68 @@
 #include "src/main/math.h"
 #include "ids/tokens/obb.h"
 
-#ifdef NON_MATCHING
+s32 gFallingEffectFrame = 0;
+
+static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+static inline void vec3_add(Vec3f* v, Vec3f* d) {
+    v->x += d->x;
+    v->y += d->y;
+    v->z += d->z;
+}
+
+static inline void vec3_sub(Vec3f* v, Vec3f* d) {
+    v->x -= d->x;
+    v->y -= d->y;
+    v->z -= d->z;
+}
+
+static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void vec3_clear(Vec3f* v) {
+    v->z = 0.0f;
+    v->y = 0.0f;
+    v->x = 0.0f;
+}
+
+static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline f32 vec3_length(Vec3f* v) {
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
 // Flies: gravity, a ray from the old to the new position (a hit puts the object there and
 // reflects the velocity off the surface at a quarter), a turn about its direction by half the
 // distance flown (0.3 of that for flags bit 9), then the effect.
-void FallingMotion::update(s32 dt) {  // differs: unverified draft
+void FallingMotion::update(s32 dt) {
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
@@ -33,7 +89,7 @@ void FallingMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f n;
     f32 speed;
     f32 t;
-    f32 d;
+    f32 rate;
     f32 angle;
     s32 landed = FALSE;
     s32 e;
@@ -42,70 +98,47 @@ void FallingMotion::update(s32 dt) {  // differs: unverified draft
     accel.y = 0.0f;
     accel.z = gravity;
     t = dt * 0.001f;
+    rate = 1.0f / t;
     obj->getOrientation(&dir, &up);
     pos = obj->pos;
     obj->getMotion(&vel, &speed);
-    accel.x *= t;
-    accel.y *= t;
-    accel.z *= t;
-    vel.x += accel.x;
-    vel.y += accel.y;
-    vel.z += accel.z;
-    side.x = dir.y * up.z - dir.z * up.y;
-    side.y = dir.z * up.x - dir.x * up.z;
-    side.z = dir.x * up.y - dir.y * up.x;
-    step.x = vel.x * t;
-    step.y = vel.y * t;
-    step.z = vel.z * t;
-    next.x = pos.x + step.x;
-    next.y = pos.y + step.y;
-    normal.z = 0.0f;
-    normal.y = 0.0f;
-    normal.x = 0.0f;
-    next.z = pos.z + step.z;
-    hit.z = 0.0f;
-    hit.y = 0.0f;
-    hit.x = 0.0f;
+    vec3_cross(&side, &dir, &up);
+    vec3_scale(&accel, t);
+    vec3_add(&vel, &accel);
+    vec3_scaleTo(&step, &vel, t);
+    vec3_sum(&next, &pos, &step);
+    vec3_clear(&normal);
+    vec3_clear(&hit);
     if (gWorldCollision->rayCast(&pos, &next, &info, &hit, &normal, 0)) {
         if (normal.z > 0.75f) {
             landed = TRUE;
         }
-        if (normal.x * vel.x + normal.y * vel.y + normal.z * vel.z < 0.0f) {
+        if (vec3_dot(&normal, &vel) < 0.0f) {
             next = hit;
             vec3_normalize(&normal, &n);
-            d = vel.x * n.x + vel.y * n.y + vel.z * n.z;
-            reflect.x = n.x * d;
-            reflect.y = n.y * d;
-            reflect.z = n.z * d;
-            vel.x = vel.x - reflect.x - reflect.x;
-            vel.y = vel.y - reflect.y - reflect.y;
-            vel.z = vel.z - reflect.z - reflect.z;
-            vel.x *= 0.25f;
-            vel.y *= 0.25f;
-            vel.z *= 0.25f;
+            vec3_scaleTo(&reflect, &n, vec3_dot(&vel, &n));
+            vec3_sub(&vel, &reflect);
+            vec3_sub(&vel, &reflect);
+            vec3_scale(&vel, 0.25f);
         }
     }
-    step.x = next.x - pos.x;
-    step.y = next.y - pos.y;
-    step.z = next.z - pos.z;
-    speed = (1.0f / t) * sqrtf(step.x * step.x + step.y * step.y + step.z * step.z);
+    vec3_diff(&step, &next, &pos);
+    speed = rate * vec3_length(&step);
     angle = speed * t * 0.5f;
-    if ((obj->flags >> 9) & 1) {
+    if (obj->keepsSoundVolume()) {
         angle *= 0.3f;
     }
     vec3_rotate_axis_angle(&up, &up, &dir, angle);
-    speed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+    speed = vec3_length(&vel);
     obj->setMotion(&vel, speed);
     obj->turnTo(&dir, &up);
     obj->moveTo(&next, 1);
     e = effect;
     if (e != -0x7F) {
         if (e >= 0) {
-            // The player as the ScriptedObject it derives from (worker R3's class).
             ((ParticleEffect*)gPlayer->findScriptEffect(e))->emit((s32)obj, NULL, -1);
         } else {
-            gFallingEffectFrame++;
-            if (gFallingEffectFrame & 1) {
+            if (gFallingEffectFrame++ & 1) {
                 ((ParticleEffect*)obj->findScriptEffect(-effect))->emit((s32)obj, NULL, -1);
             }
         }
@@ -114,21 +147,9 @@ void FallingMotion::update(s32 dt) {  // differs: unverified draft
         obj->handleEvent(OBB_EV_LandSoft);
     }
 }
-#else
-INCLUDE_ASM("src/seg2/falling_motion", update__13FallingMotionl);
-#endif
 
-FallingMotion::~FallingMotion() {
-}
-
-FallingMotion::FallingMotion() {
-    kind = 0x39;
-    obj = NULL;
-}
-
-// The inline tail, emitted after the vtable (its literals after it).
 // Reads gravity (key 0x34, else -16; a third of it with the flag) and the effect (key 0x42).
-inline void FallingMotion::begin() {
+void FallingMotion::begin() {
     if (obj->hasVar(OBB_VAR_GRAVITY)) {
         gravity = obj->getVar(OBB_VAR_GRAVITY);
     } else {
@@ -143,4 +164,12 @@ inline void FallingMotion::begin() {
         effect = -0x7F;
     }
     probe.reset();
+}
+
+FallingMotion::FallingMotion() {
+    kind = 0x39;
+    obj = NULL;
+}
+
+FallingMotion::~FallingMotion() {
 }

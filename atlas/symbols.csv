@@ -5122,15 +5122,15 @@ D_800BB4F0,rodata,,800BB4F0,800BB5F0,,src/seg2/driving_motion,,auto,
 D_800BB4F4,rodata,,800BB4F4,800BB5F4,,pad/seg2_800BB4F4,,auto,linker padding after tu_D1840's .rodata
 jtbl_800BB500,rodata,,800BB500,800BB600,,src/seg2/motion_state_factory,,auto,
 D_800BB578,rodata,,800BB578,800BB678,,pad/seg2_800BB578,,auto,linker padding after tu_D5370's .rodata
-D_800BB580,rodata,,800BB580,800BB680,,src/seg2/falling_motion,,auto,
-D_800BB584,rodata,,800BB584,800BB684,,src/seg2/falling_motion,,auto,
-D_800BB588,rodata,,800BB588,800BB688,,src/seg2/falling_motion,,auto,
-D_800BB58C,rodata,,800BB58C,800BB68C,,src/seg2/falling_motion,,auto,
-D_800BB590,rodata,,800BB590,800BB690,,src/seg2/falling_motion,,auto,
-D_800BB594,rodata,,800BB594,800BB694,,src/seg2/falling_motion,,auto,
+D_800BB580,rodata,,800BB580,800BB680,,src/seg2/falling_motion,literal,auto,
+D_800BB584,rodata,,800BB584,800BB684,,src/seg2/falling_motion,literal,auto,
+D_800BB588,rodata,,800BB588,800BB688,,src/seg2/falling_motion,literal,auto,
+D_800BB58C,rodata,,800BB58C,800BB68C,,src/seg2/falling_motion,literal,auto,
+D_800BB590,rodata,,800BB590,800BB690,,src/seg2/falling_motion,literal,auto,
+D_800BB594,rodata,,800BB594,800BB694,,src/seg2/falling_motion,literal,auto,
 _vt.13FallingMotion,rodata,,800BB598,800BB698,,src/seg2/falling_motion,global,named,
-D_800BB5D0,rodata,,800BB5D0,800BB6D0,,src/seg2/falling_motion,,auto,
-D_800BB5D4,rodata,,800BB5D4,800BB6D4,,src/seg2/falling_motion,,auto,
+D_800BB5D0,rodata,,800BB5D0,800BB6D0,,src/seg2/falling_motion,literal,auto,
+D_800BB5D4,rodata,,800BB5D4,800BB6D4,,src/seg2/falling_motion,literal,auto,
 D_800BB5D8,rodata,,800BB5D8,800BB6D8,,pad/seg2_800BB5D8,,auto,linker padding after tu_D5660's .rodata
 _vt.12FlyingMotion,rodata,,800BB5E0,800BB6E0,,src/seg2/flying_motion,global,named,
 D_800BB618,rodata,,800BB618,800BB718,,pad/seg2_800BB618,,auto,linker padding after tu_D5D00's .rodata
@@ -5206,11 +5206,11 @@ D_800BB98C,rodata,,800BB98C,800BBA8C,,src/seg2/animation_motion,literal,auto,
 D_800BB990,rodata,,800BB990,800BBA90,,src/seg2/animation_motion,literal,auto,
 D_800BB994,rodata,,800BB994,800BBA94,,src/seg2/animation_motion,literal,auto,
 _vt.15AnimationMotion,rodata,,800BB998,800BBA98,,src/seg2/animation_motion,,named,
-D_800BB9D0,rodata,,800BB9D0,800BBAD0,,src/seg2/homing_motion,,auto,
-D_800BB9D8,rodata,,800BB9D8,800BBAD8,,src/seg2/homing_motion,,auto,
-D_800BB9DC,rodata,,800BB9DC,800BBADC,,src/seg2/homing_motion,,auto,
-D_800BB9E0,rodata,,800BB9E0,800BBAE0,,src/seg2/homing_motion,,auto,
-D_800BB9E4,rodata,,800BB9E4,800BBAE4,,src/seg2/homing_motion,,auto,
+D_800BB9D0,rodata,,800BB9D0,800BBAD0,,src/seg2/homing_motion,literal,auto,
+D_800BB9D8,rodata,,800BB9D8,800BBAD8,,src/seg2/homing_motion,literal,auto,
+D_800BB9DC,rodata,,800BB9DC,800BBADC,,src/seg2/homing_motion,literal,auto,
+D_800BB9E0,rodata,,800BB9E0,800BBAE0,,src/seg2/homing_motion,literal,auto,
+D_800BB9E4,rodata,,800BB9E4,800BBAE4,,src/seg2/homing_motion,literal,auto,
 _vt.12HomingMotion,rodata,,800BB9E8,800BBAE8,,src/seg2/homing_motion,global,named,
 D_800BBA20,rodata,,800BBA20,800BBB20,,src/seg2/path,,auto,object start before the first referenced label
 D_800BBA2C,rodata,,800BBA2C,800BBB2C,,src/seg2/path,literal,auto,
@@ -8430,6 +8430,7 @@ sDrivingClampedLen,data,,80129010,80129220,,src/seg2/driving_motion,,tentative,
 gMotionStateFactory,data,,80129020,80129230,,src/seg2/motion_state_factory,global,tentative,the behaviour factory (Unk_8010D22C*) while it lives
 D_80129024,data,,80129024,80129234,,pad/seg2_80129024,,auto,linker padding after tu_D5370's .data
 gFallingEffectFrame,data,,80129030,80129240,,src/seg2/falling_motion,,tentative,
+D_80129034,data,,80129034,80129244,,pad/seg2_80129034,,auto,linker padding after falling_motion's .data
 gCollisionManager,data,,80129040,80129250,,src/seg2/collision_manager,global,tentative,the effect system (Unk_80111504*) while it lives
 D_80129044,data,,80129044,80129254,,pad/seg2_80129044,,auto,linker padding after tu_D9810's .data
 gGroundTable,data,,80129050,80129260,,src/seg2/ground_table,global,named,the Unk_801133E8 table

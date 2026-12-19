@@ -1082,3 +1082,4 @@ pad/seg2_80128694,pad,,,split,linker padding after script_cache's .data
 pad/seg2_801295A4,pad,,,split,linker padding after bsp_tree's .data
 pad/seg2_801286C4,pad,,,split,linker padding after object_record's .data
 pad/seg2_800BB968,pad,,,split,linker padding after wander_motion's .rodata
+pad/seg2_80129034,pad,,,split,linker padding after falling_motion's .data
