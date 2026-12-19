@@ -1488,7 +1488,8 @@ segments:
       - { start: 0xF1BD0, type: .bss, vram: 0x801297F0, name: src/seg2/game_state_machine }
       - { start: 0xF1BD0, type: bss, vram: 0x801297F4, name: pad/seg2_801295E4 }
       - { start: 0xF1BD0, type: bss, vram: 0x80129800, name: src/seg2/ui_manager }
-      - { start: 0xF1BD0, type: bss, vram: 0x80129810, name: src/seg2/scripted_object }
+      - { start: 0xF1BD0, type: .bss, vram: 0x80129810, name: src/seg2/scripted_object }
+      - { start: 0xF1BD0, type: bss, vram: 0x8012982C, name: pad/seg2_8012961C }
       - { start: 0xF1BD0, type: bss, vram: 0x80129830, name: src/seg2/player }
       - { start: 0xF1BD0, type: .bss, vram: 0x80129860, name: src/seg2/gol_bounding_volume }
 

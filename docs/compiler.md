@@ -1083,3 +1083,24 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
 - `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
   build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
+- Block variables and the stack: a fresh slot of a 12-byte struct counts 12 bytes, though it takes 16 of the frame; at the end of
+  the block its slots join the free ones, and each request then takes 16 of their sum. So after a block with five
+  `Vec3f`s (60 bytes) the next has room for three (48) and a fourth of exactly 12, and its fifth is new: the ROM's gaps
+  (0x70 unused, then 0x80) need no unused variable. An inline function's own locals count 16 each
+  (`interpret__14ScriptedObjectPUc`: the one `Vec3f` inside `vec3_addScaled` decides where a later case's `Vec2f` goes).
+- A value copied to its saved register right after the call (`addu $s0, $v0; addu $a0, $s3; ...`), not in the next call's delay slot:
+  the variable is set more than once, e.g. declared at the top and shared by several `switch` cases (the scheduler only
+  delays registers set once) (`interpret__14ScriptedObjectPUc`, `x` and `v`).
+- `if (x < 0.0f) return -x; return x;` in an inline `absf` keeps the argument in a register of its own (`mov.s $f20, $f4; c.lt.s $f20`)
+  and leaves a dot product's `mul.s` in the order of its terms; `?:` and `x = -x` change both
+  (`interpret__14ScriptedObjectPUc`, OBB_CENTRALIZE).
+- A byte read through `u8** p = &code; u8 b = *(*p)++;` is masked again where it is used (`andi 0xFF`); the same expression
+  returned by an inline function is not, and `*out = *(*p)++` in one stores the byte and reads it back (`lbu`, `sb`, `sw`,
+  `lbu`) (`interpret__14ScriptedObjectPUc`).
+- `lui $v0; addiu $v0` both before the epilogue's loads: a result variable set in each arm (`point = &sPoint;` twice, then `return
+  point;`); `return &sPoint;` puts the `addiu` after them (`nearestPathPoint__14ScriptedObjectUl`).
+- Vector code after a join that takes the addresses from saved registers is written in place (`vec3_cross(&side, &c, &d);
+  vec3_normalize(&c, &c);`); through an inline helper taking `&c` the addresses are built anew (`interpret__14ScriptedObjectPUc`,
+  OBB_VFACE).
+- Accessors of other classes (`e->animSet[0]`, `house->subscriber`, `e->flags |= ...`) count for the `-O3` limit too: functions the
+  ROM has in place that count ten or twenty too few read everything through them (`nextAnim__14ScriptedObject`).

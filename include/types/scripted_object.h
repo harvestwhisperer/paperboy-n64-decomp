@@ -81,7 +81,7 @@ class ScriptedObject : public GameObject {
     void sendNear();
     void handleEvent(s32 key);
     void interpret(u8* code);
-    void enterBehavior(u8 state);
+    void enterBehavior(s8 state) asm("enterBehavior__14ScriptedObjectUc");
     GameObject* nearestInGroupTo(u32 group, Vec3f point);
     GameObject* nearestInGroup(u32 group);
     GameObject* farthestInGroup(u32 group);

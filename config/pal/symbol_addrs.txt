@@ -9632,7 +9632,7 @@ D_80148344 = 0x80148554;
 gWorldHeapId = 0x80148560;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (84) ----
+// ---- .bss: static (86) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
 sErrorText = 0x80079410;
@@ -9713,6 +9713,8 @@ viRetraceMsg = 0x800B1530; // size:0x18
 viCounterMsg = 0x800B1548; // size:0x18
 __MotorDataBuf = 0x800B1560; // size:0x100
 sSessionRunner = 0x801297F0;
+sAddTimeText = 0x80129810; // size:0x10
+sScriptPoint = 0x80129820; // size:0xC
 sRayDelta = 0x80129860; // size:0xC
 sEdge0 = 0x80129870; // size:0xC
 sEdge1 = 0x80129880; // size:0xC
@@ -9745,7 +9747,7 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (32) ----
+// ---- .bss: static or common not known yet (31) ----
 D_80078EE4 = 0x80078F94;
 D_80079354 = 0x80079404;
 gN64Platform = 0x80079510;
@@ -9775,8 +9777,7 @@ D_800AE928 = 0x800AE9D8;
 D_800AE978 = 0x800AEA28;
 D_801295E4 = 0x801297F4;
 gScreenShownTime = 0x80129800;
-sAddTimeText = 0x80129810;
-sScriptPoint = 0x80129820;
+D_8012961C = 0x8012982C;
 D_80129620 = 0x80129830;
 
 // ---- RSP microcode (textbin labels) (3) ----

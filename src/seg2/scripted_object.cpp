@@ -60,8 +60,14 @@
 #include "ids/sounds.h"
 #include "ids/tokens/obb.h"
 
+static char sAddTimeText[16]; // the seconds ADDTIME added, as text
+static Vec3f sScriptPoint;    // what the point getters return
+
 static inline f32 absf(f32 x) {
-    return x < 0.0f ? -x : x;
+    if (x < 0.0f) {
+        return -x;
+    }
+    return x;
 }
 
 void ScriptedObject::setOdb(OdbFile* odb) {
@@ -221,6 +227,19 @@ static inline void vec3_scale(Vec3f* v, f32 s) {
     v->x *= s;
     v->y *= s;
     v->z *= s;
+}
+
+static inline void vec3_addScaled(Vec3f* v, Vec3f* d, f32 s) {
+    Vec3f t;
+
+    vec3_scaled(&t, d, s);
+    vec3_add(v, &t);
+}
+
+static inline void vec3_negate(Vec3f* v) {
+    v->x = -v->x;
+    v->y = -v->y;
+    v->z = -v->z;
 }
 
 static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
@@ -756,49 +775,55 @@ void ScriptedObject::handleEvent(s32 key) {
     }
 }
 
-// Makes `up` perpendicular to `dir` (in their plane), normalized.
-static inline void keepUp(Vec3f* dir, Vec3f* up) {
-    Vec3f side;
-
-    vec3_cross(&side, dir, up);
-    vec3_cross(up, &side, dir);
-    vec3_normalize(up, up);
+// Gives the horizontal part of `dir` the length `length`, through `v`.
+static inline void levelTo(Vec3f* dir, Vec2f* v, f32 length) {
+    v->x = dir->x;
+    v->y = dir->y;
+    vec2_normalize(&v->x, &v->x);
+    v->x *= length;
+    v->y *= length;
+    dir->x = v->x;
+    dir->y = v->y;
 }
 
-// Makes `dir` perpendicular to `up` (in their plane); both normalized.
-static inline void faceAlong(Vec3f* dir, Vec3f* up) {
-    Vec3f side;
+// Reads a byte of a script.
+static inline u8 nextByte(u8** pc) {
+    return *(*pc)++;
+}
 
-    vec3_cross(&side, dir, up);
-    vec3_cross(dir, up, &side);
-    vec3_normalize(dir, dir);
-    vec3_normalize(up, up);
+static inline void readByte(u8** pc, u8* out) {
+    *out = *(*pc)++;
+}
+
+// StrictPathMotion::setPath, inlined.
+static inline void setPath(StrictPathMotion* motion, Path* path) {
+    motion->path = path;
+}
+
+static inline s32 isHard() {
+    return gGameSettings->difficulty == 2;
 }
 
 // Runs a command list of the script: `code[1]` bytes of commands after a two-byte header, each
 // an opcode and its arguments (readArg: a variable, a constant, a group, a path or a sphere). The
 // tests (IF..ELSE) set `cond`; once a test has run (`tested`), the commands after it run only
-// while `cond` holds, until ENDIF ends the conditional run. Nothing runs while the object is out
-// of the world.
-#ifdef NON_MATCHING
-void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the asm, unverified)
+// while `cond` holds, until ENDIF ends the conditional run (ELSEIF and ELSE are false after a true
+// branch). Nothing runs while the object is out of the world.
+void ScriptedObject::interpret(u8* code) {
     s32 cond = TRUE;
     s32 tested = FALSE;
     u8 index;
-    s32 size;
-    Vec3f a;
-    Vec3f b;
-    Vec3f c;
-    Vec3f d;
-    f32 f;
+    u8 x;
+    u8 v;
 
     if (isRemoved()) {
         return;
     }
-    u8* end = code + 2 + code[1];
-    code += 2;
+    code++;
+    u8 size = *code++;
+    u8* end = code + size;
     while (code < end) {
-        u8 op = *code++;
+        s32 op = *code++;
         switch (op) {
             // Tests.
             case OBB_IF:  // the argument is non-zero
@@ -810,37 +835,37 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 tested = TRUE;
                 break;
             case OBB_IFE: {  // equal
-                u8 x = readArg(&code, NULL);
+                x = readArg(&code, NULL);
                 cond = x == (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
             case OBB_IFNE: {  // not equal
-                u8 x = readArg(&code, NULL);
+                x = readArg(&code, NULL);
                 cond = x != (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
             case OBB_IFL: {  // less
-                u8 x = readArg(&code, NULL);
+                x = readArg(&code, NULL);
                 cond = x < (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
             case OBB_IFLE: {  // less or equal
-                u8 x = readArg(&code, NULL);
-                cond = (u8)readArg(&code, NULL) >= x;
+                x = readArg(&code, NULL);
+                cond = x <= (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
             case OBB_IFG: {  // greater
-                u8 x = readArg(&code, NULL);
-                cond = (u8)readArg(&code, NULL) < x;
+                x = readArg(&code, NULL);
+                cond = x > (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
             }
             case OBB_IFGE: {  // greater or equal
-                u8 x = readArg(&code, NULL);
+                x = readArg(&code, NULL);
                 cond = x >= (u8)readArg(&code, NULL);
                 tested = TRUE;
                 break;
@@ -866,10 +891,11 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case OBB_ENDIF:  // end of the conditional run
                 tested = FALSE;
                 break;
-            case OBB_ELSEIF:  // or
+            case OBB_ELSEIF:  // not run after a true branch
                 if (!cond) {
                     cond = readArg(&code, NULL);
                 } else {
+                    cond = FALSE;
                     readArg(&code, NULL);
                 }
                 tested = TRUE;
@@ -881,7 +907,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
 
             // Variables.
             case OBB_MOV: {  // set
-                u8 x = readArg(&code, NULL);
+                x = readArg(&code, NULL);
                 readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = x;
@@ -889,45 +915,45 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             }
             case OBB_ADD: {  // add
-                u8 x = readArg(&code, NULL);
-                u8 v = readArg(&code, &index);
+                x = readArg(&code, NULL);
+                v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = x + v;
                 }
                 break;
             }
             case OBB_SUB: {  // subtract
-                u8 x = readArg(&code, NULL);
-                u8 v = readArg(&code, &index);
+                x = readArg(&code, NULL);
+                v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v - x;
                 }
                 break;
             }
             case OBB_MUL: {  // multiply
-                u8 x = readArg(&code, NULL);
-                u8 v = readArg(&code, &index);
+                x = readArg(&code, NULL);
+                v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v * x;
                 }
                 break;
             }
             case OBB_NOT: {  // logical not
-                u8 v = readArg(&code, &index);
+                v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v == 0;
                 }
                 break;
             }
             case OBB_INC: {  // increment
-                u8 v = readArg(&code, &index);
+                v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v + 1;
                 }
                 break;
             }
             case OBB_DEC: {  // decrement
-                u8 v = readArg(&code, &index);
+                v = readArg(&code, &index);
                 if (!tested || cond) {
                     vars[index] = v - 1;
                 }
@@ -936,16 +962,19 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
 
             // Flow.
             case OBB_B: {  // enter a state
-                s8 s = *code++;
+                u8** pc = &code;
+                s8 x = *(*pc)++;
                 if (!tested || cond) {
-                    enterBehavior(s);
+                    enterBehavior(x);
                 }
                 break;
             }
             case OBB_E: {  // run an expression of the script
-                s8 e = *code++;
+                s32 size;
+                u8** pc = &code;
+                s8 x = *(*pc)++;
                 if (!tested || cond) {
-                    u8* sub = script->getExpression(e)->getCode(&size);
+                    u8* sub = script->getExpression(x)->getCode(&size);
                     if (size != 0) {
                         interpret(sub);
                     }
@@ -955,9 +984,9 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case OBB_V:  // a variable operand on its own: select it
             case OBB_I:
                 if (op == OBB_I) {
-                    code++;
+                    nextByte(&code);
                 } else {
-                    index = script->findVariableIndex(*code++);
+                    index = script->findVariableIndex(nextByte(&code));
                 }
                 break;
 
@@ -967,40 +996,23 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     perform(OBB_POWERUP, 0);
                 }
                 break;
-            case OBB_JUMP: {
-                u8 x = readArg(&code, NULL);
-                if (!tested || cond) {
-                    perform(OBB_JUMP, x);
-                }
-                break;
-            }
-            case OBB_TURBO: {
-                u8 x = readArg(&code, NULL);
-                if (!tested || cond) {
-                    perform(OBB_TURBO, x);
-                }
-                break;
-            }
             case OBB_CENTRALIZE: {  // sink into the ground by its radius
-                Vec3f up = { 0.0f, 0.0f, 1.0f };
-                d = up;
-                a = pos;
-                getOrientation(&b, &c);
-                f32 k = vec3_dot(&c, &d);
-                if (k < 0.0f) {
-                    k = -k;
-                }
-                vec3_scaled(&d, &d, -(k * getBoundRadius()));
-                vec3_sum(&a, &a, &d);
-                moveTo(&a, 0);
+                Vec3f p;
+                Vec3f dir;
+                Vec3f up;
+                Vec3f down = { 0.0f, 0.0f, 1.0f };
+                copyPosition(&p);
+                getOrientation(&dir, &up);
+                f32 k = absf(vec3_dot(&up, &down));
+                vec3_addScaled(&p, &down, -(k * getBoundRadius()));
+                moveTo(&p, 0);
                 break;
             }
             case OBB_ATTACK:  // hit the target (EV_Slam); a player target takes damage
                 if (!tested || cond) {
-                    ScriptedObject* t = target;
-                    if (t != NULL && t->isInstanced()) {
-                        DispatchMessage msg(this, t, OBB_EV_Slam);
-                        gMessageDispatcher->send(msg, 2);
+                    if (target != NULL && target->isInstanced()) {
+                        DispatchMessage msg(this, target, OBB_EV_Slam);
+                        dispatcher()->send(msg, 2);
                         if (target->keepsSoundVolume()) {
                             gGameSubContext->takeDamage(((Player*)target)->unk4F0);
                         }
@@ -1009,10 +1021,9 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             case OBB_BUMP:  // EV_Bump to the target
                 if (!tested || cond) {
-                    ScriptedObject* t = target;
-                    if (t != NULL && t->isInstanced()) {
-                        DispatchMessage msg(this, t, OBB_EV_Bump);
-                        gMessageDispatcher->send(msg, 2);
+                    if (target != NULL && target->isInstanced()) {
+                        DispatchMessage msg(this, target, OBB_EV_Bump);
+                        dispatcher()->send(msg, 2);
                     }
                 }
                 break;
@@ -1040,8 +1051,8 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             case OBB_TARGETINDEX: {  // a given member/point
                 s8 kind = *code;
-                u8 x = readArg(&code, NULL);
-                u8 y = readArg(&code, NULL);
+                s8 x = readArg(&code, NULL);
+                s8 y = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
                         case OBB_G:
@@ -1059,7 +1070,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
             case OBB_TARGETRANDOM: {  // a random one
                 s8 kind = *code;
-                u8 x = readArg(&code, NULL);
+                s8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
                         case OBB_G:
@@ -1077,7 +1088,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
             case OBB_TARGETNEAREST: {  // the nearest
                 s8 kind = *code;
-                u8 x = readArg(&code, NULL);
+                s8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
                         case OBB_G:
@@ -1095,7 +1106,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
             case OBB_TARGETFARTHEST: {  // the farthest
                 s8 kind = *code;
-                u8 x = readArg(&code, NULL);
+                s8 x = readArg(&code, NULL);
                 if (!tested || cond) {
                     switch (kind) {
                         case OBB_G:
@@ -1113,11 +1124,13 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
             case OBB_SETPATHNODE:  // the strict-path action jumps to the path point nearest the target
                 if ((!tested || cond) && items != NULL) {
+                    Vec3f a;
                     getTargetPos(&a);
                     u8 node = nearestPathPointIndex(pathIndex, &a);
                     u32 i;
                     for (i = 0; i < actionCount; i++) {
-                        if (actions[i]->kind == OBB_MS_StrictPath) {
+                        MotionState* state = actions[i];
+                        if (state->kind == OBB_MS_StrictPath) {
                             break;
                         }
                     }
@@ -1142,14 +1155,14 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             case OBB_STARTTIMER: {
-                s32 t = readArg(&code, NULL);
+                s8 t = readArg(&code, NULL);
                 if (t >= 0 && t < (s32)timerCount && (!tested || cond)) {
                     gRoundClock->queue(&timers[t]);
                 }
                 break;
             }
             case OBB_ENDTIMER: {
-                s32 t = readArg(&code, NULL);
+                s8 t = readArg(&code, NULL);
                 if (t >= 0 && t < (s32)timerCount && (!tested || cond)) {
                     gRoundClock->cancel(&timers[t]);
                 }
@@ -1207,12 +1220,16 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             }
 
-            case OBB_RESET:  // back to the record's place, unless the player is there
+            case OBB_RESET: {  // back to the record's place, unless the player is there
+                Vec3f a;
+                Vec3f b;
+                Vec3f c;
                 a = offset;
                 b = GameObject::dir;
                 c = GameObject::up;
                 if (!tested || cond) {
-                    if (!gGameObjectManager->touchesPlayer(&a, getBoundRadius())) {
+                    GameObjectManager* manager = gGameObjectManager;
+                    if (!manager->touchesPlayer(&a, getBoundRadius())) {
                         moveTo(&a, 1);
                         turnTo(&b, &c);
                         for (u32 i = 0; i < actionCount; i++) {
@@ -1223,7 +1240,24 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                     }
                 }
                 break;
+            }
+            case OBB_JUMP: {
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    perform(OBB_JUMP, x);
+                }
+                break;
+            }
+            case OBB_TURBO: {
+                u8 x = readArg(&code, NULL);
+                if (!tested || cond) {
+                    perform(OBB_TURBO, x);
+                }
+                break;
+            }
             case OBB_SHOOT: {  // launch an object (offset, part, name)
+                Vec3f a;
+                Vec3f b;
                 f32 x = readArg(&code, NULL);
                 f32 y = readArg(&code, NULL);
                 f32 z = readArg(&code, NULL);
@@ -1251,27 +1285,30 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
             case OBB_GETSPEED:  // variable = its speed
                 if (!tested || cond) {
-                    getMotion(&a, &f);
+                    Vec3f v;
+                    f32 f;
+                    getMotion(&v, &f);
                     code++;
-                    index = *code++;
+                    readByte(&code, &index);
                     vars[index] = (s8)(s32)f;
                 }
                 break;
             case OBB_GETDIFFICULTY:  // variable = the difficulty
                 if (!tested || cond) {
                     code++;
-                    index = *code++;
-                    vars[index] = (s8)gGameSettings->difficulty;
+                    readByte(&code, &index);
+                    s8 difficulty = gGameSettings->difficulty;
+                    vars[index] = difficulty;
                 }
                 break;
             case OBB_GETSUBSCRIBERS: {  // variable = the route's subscribers (+3 on hard)
                 if (!tested || cond) {
                     code++;
-                    index = *code++;
+                    readByte(&code, &index);
                     Route* route = gRoute;
                     route->updateStats();
                     vars[index] = (s8)route->subscribers;
-                    if (gGameSettings->difficulty == 2) {
+                    if (isHard()) {
                         vars[index] += 3;
                     }
                 }
@@ -1301,47 +1338,63 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case OBB_GETQUADRANT:  // variable = the target's quadrant around the other object (1 without one)
-                c = pos;
-                getOrientation(&a, &b);
-                getTargetPos(&d);
+            case OBB_GETQUADRANT: {  // variable = the target's quadrant around the other object (1 without one)
+                Vec3f dir;
+                Vec3f up;
+                Vec3f p;
+                Vec3f to;
+                copyPosition(&p);
+                getOrientation(&dir, &up);
+                getTargetPos(&to);
                 code++;
-                index = *code++;
+                readByte(&code, &index);
                 if (!tested || cond) {
                     if (other != NULL) {
-                        vars[index] = Script_GetQuadrant(a, b, c, d);
+                        vars[index] = (s8)Script_GetQuadrant(dir, up, p, to);
                     } else {
                         vars[index] = 1;
                     }
                 }
                 break;
-            case OBB_GETFRONT:  // variable = the target is ahead
-            case OBB_GETLEFT:  // variable = the target is to the side
-                c = pos;
-                getOrientation(&a, &b);
-                if (op == OBB_GETLEFT) {
-                    vec3_cross(&a, &a, &b);
-                }
+            }
+            case OBB_GETLEFT: {  // variable = the target is to the side
+                Vec3f dir;
+                Vec3f up;
+                Vec3f side;
+                Vec3f p;
+                Vec3f to;
+                Vec3f d;
+                f32 radius;
+                copyPosition(&p);
+                getOrientation(&dir, &up);
+                vec3_cross(&side, &dir, &up);
                 if (target != NULL) {
-                    gCollisionManager->table.getSphere(target, &d, &f);
+                    gCollisionManager->table.getSphere(target, &d, &radius);
                 } else {
-                    vec3_diff(&d, &c, &targetPos);
+                    to = targetPos;
+                    vec3_diff(&d, &p, &to);
                 }
                 code++;
-                index = *code++;
+                readByte(&code, &index);
                 if (!tested || cond) {
-                    if (op == OBB_GETFRONT) {
-                        vars[index] = !(vec3_dot(&a, &d) < 0.0f);
+                    if (vec3_dot(&side, &d) > 0.0f) {
+                        vars[index] = 1;
                     } else {
-                        vars[index] = vec3_dot(&a, &d) > 0.0f;
+                        vars[index] = 0;
                     }
+                    break;
                 }
-                break;
+                // Not run: falls into the command below, which reads its own arguments.
+            }
             case OBB_TIG: {  // variable = a group holds the other object
+                u8 i;
                 u8 g = readArg(&code, NULL);
-                readArg(&code, &index);
-                if (groups != NULL && (!tested || cond)) {
-                    vars[index] = groups[g].contains(other);
+                readArg(&code, &i);
+                if (groups != NULL) {
+                    ObjectGroup* group = &groups[g];
+                    if (!tested || cond) {
+                        vars[i] = group->contains(other);
+                    }
                 }
                 break;
             }
@@ -1353,17 +1406,17 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
             }
             case OBB_RAND: {  // variable = random below the argument
+                u8 i;
                 u8 n = readArg(&code, NULL);
-                readArg(&code, &index);
+                readArg(&code, &i);
                 if (!tested || cond) {
-                    gRandIndex = (gRandIndex + 1) & 0x3FF;
-                    vars[index] = gRandTable[gRandIndex] % n;
+                    vars[i] = nextRandom() % n;
                 }
                 break;
             }
             case OBB_BPREV:  // back to the previous state
                 if (!tested || cond) {
-                    enterBehavior(prevState);
+                    enterBehavior((s8)prevState);
                 }
                 break;
 
@@ -1371,93 +1424,148 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case OBB_AIM: {  // head to intercept the target at the argument's speed
                 f32 speed = readArg(&code, NULL);
                 if ((!tested || cond) && target != NULL) {
-                    CollisionGrid* grid = &gCollisionManager->table;
+                    Vec3f a;
+                    Vec3f b;
+                    Vec3f c;
+                    Vec3f d;
+                    Vec3f side;
+                    Vec2f n;
+                    Vec3f vel;
+                    f32 radius;
+                    CollisionGrid* grid = collisionGrid();
                     grid->getPosition(this, &a);
                     grid->getPosition(target, &b);
                     grid->getOrientation(this, &c, &d);
-                    keepUp(&c, &d);
-                    Vec3f centre;
-                    grid->getSphere(target, &centre, &f);
-                    Script_InterceptDir(b, centre, a, speed, &c);
-                    if (c.z > 0.5f || c.z < -0.5f) {
-                        c.z = c.z > 0.5f ? 0.5f : -0.5f;
-                        vec2_normalize(&c.x, &c.x);
-                        c.x *= 0.75f;
-                        c.y *= 0.75f;
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&d, &side, &c);
+                    vec3_normalize(&d, &d);
+                    grid->getSphere(target, &vel, &radius);
+                    Script_InterceptDir(b, vel, a, speed, &c);
+                    if (c.z > 0.5f) {
+                        c.z = 0.5f;
+                        levelTo(&c, &n, 0.75f);
+                    } else if (c.z < -0.5f) {
+                        c.z = -0.5f;
+                        levelTo(&c, &n, 0.75f);
                     }
-                    keepUp(&c, &d);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&d, &side, &c);
+                    vec3_normalize(&d, &d);
                     turnTo(&c, &d);
                 }
                 break;
             }
             case OBB_FACE:  // face away from the target point
-            case OBB_AWAY:  // face the target point
                 if (!tested || cond) {
-                    a = pos;
+                    Vec3f a;
+                    Vec3f b;
+                    Vec3f c;
+                    Vec3f d;
+                    Vec3f side;
+                    copyPosition(&a);
                     getOrientation(&c, &d);
                     getTargetPos(&b);
-                    keepUp(&c, &d);
-                    if (op == OBB_FACE) {
-                        vec3_diff(&c, &a, &b);
-                    } else {
-                        vec3_diff(&c, &b, &a);
-                    }
-                    faceAlong(&c, &d);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&d, &side, &c);
+                    vec3_diff(&c, &a, &b);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&c, &d, &side);
+                    vec3_normalize(&c, &c);
+                    vec3_normalize(&d, &d);
                     turnTo(&c, &d);
                 }
                 break;
-            case OBB_VFACE:  // face away from the target object
-            case OBB_VAWAY:  // face the target object
+            case OBB_AWAY:  // face towards the target point
+                if (!tested || cond) {
+                    Vec3f a;
+                    Vec3f b;
+                    Vec3f c;
+                    Vec3f d;
+                    Vec3f side;
+                    copyPosition(&a);
+                    getOrientation(&c, &d);
+                    getTargetPos(&b);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&d, &side, &c);
+                    vec3_diff(&c, &b, &a);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&c, &d, &side);
+                    vec3_normalize(&c, &c);
+                    vec3_normalize(&d, &d);
+                    turnTo(&c, &d);
+                }
+                break;
+            case OBB_VFACE:  // face away from the target's velocity (its place without one)
                 if ((!tested || cond) && target != NULL) {
-                    CollisionGrid* grid = &gCollisionManager->table;
+                    Vec3f a;
+                    Vec3f b;
+                    Vec3f c;
+                    Vec3f d;
+                    Vec3f side;
+                    f32 radius;
+                    CollisionGrid* grid = collisionGrid();
                     grid->getPosition(this, &a);
                     grid->getPosition(target, &b);
                     grid->getOrientation(this, &c, &d);
-                    keepUp(&c, &d);
-                    Vec3f centre;
-                    grid->getSphere(target, &centre, &f);
-                    if (!vec3_isZero(&centre)) {
-                        if (op == OBB_VFACE) {
-                            c.x = -centre.x;
-                            c.y = -centre.y;
-                            c.z = -centre.z;
-                            vec3_normalize(&c, &c);
-                        } else {
-                            vec3_normalize(&centre, &c);
-                        }
-                        f32 k = vec3_dot(&c, &d);
-                        if (k < 0.0f) {
-                            k = -k;
-                        }
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&d, &side, &c);
+                    vec3_normalize(&d, &d);
+                    grid->getSphere(target, &c, &radius);
+                    if (!vec3_isZero(&c)) {
+                        vec3_negate(&c);
+                        vec3_normalize(&c, &c);
+                        f32 k = absf(vec3_dot(&c, &d));
                         if (k > 0.9f) {
-                            if (op == OBB_VFACE) {
-                                vec3_diff(&c, &a, &b);
-                            } else {
-                                vec3_diff(&c, &b, &a);
-                            }
+                            vec3_diff(&c, &a, &b);
                             vec3_normalize(&c, &c);
                         }
-                    } else if (op == OBB_VFACE) {
-                        vec3_diff(&c, &a, &b);
                     } else {
-                        vec3_diff(&c, &b, &a);
+                        vec3_diff(&c, &a, &b);
                     }
-                    if (op == OBB_VFACE && vec3_isZero(&c)) {
+                    if (vec3_isZero(&c)) {
                         c.x = 1.0f;
                     }
-                    faceAlong(&c, &d);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&c, &d, &side);
+                    vec3_normalize(&c, &c);
+                    vec3_normalize(&d, &d);
                     turnTo(&c, &d);
                 }
                 break;
-            case OBB_ROTATE: {  // turn by the argument in degrees about the up vector
-                u8 deg = readArg(&code, NULL);
-                if (!tested || cond) {
-                    getOrientation(&a, &b);
-                    vec3_rotate_axis_angle(&a, &a, &b, deg * 6.2831855f * 0.0027777778f);
-                    turnTo(&a, &b);
+            case OBB_VAWAY:  // face along the target's velocity (its place without one)
+                if ((!tested || cond) && target != NULL) {
+                    Vec3f a;
+                    Vec3f b;
+                    Vec3f c;
+                    Vec3f d;
+                    Vec3f side;
+                    Vec3f vel;
+                    f32 radius;
+                    CollisionGrid* grid = collisionGrid();
+                    grid->getPosition(this, &a);
+                    grid->getPosition(target, &b);
+                    grid->getOrientation(this, &c, &d);
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&d, &side, &c);
+                    vec3_normalize(&d, &d);
+                    grid->getSphere(target, &vel, &radius);
+                    if (!vec3_isZero(&vel)) {
+                        vec3_normalize(&vel, &c);
+                        f32 k = absf(vec3_dot(&c, &d));
+                        if (k > 0.9f) {
+                            vec3_diff(&c, &b, &a);
+                            vec3_normalize(&c, &c);
+                        }
+                    } else {
+                        vec3_diff(&c, &b, &a);
+                    }
+                    vec3_cross(&side, &c, &d);
+                    vec3_cross(&c, &d, &side);
+                    vec3_normalize(&c, &c);
+                    vec3_normalize(&d, &d);
+                    turnTo(&c, &d);
                 }
                 break;
-            }
             case OBB_REVERSE:  // reverse the current action
                 if (!tested || cond) {
                     actions[action]->reverse();
@@ -1501,45 +1609,56 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case 0x82:
                 readArg(&code, NULL);
                 break;
-            case OBB_GETPBOK:  // variable = the player can throw
-                readArg(&code, &index);
+            case OBB_GETPBOK: {  // variable = the player can throw
+                u8 i;
+                readArg(&code, &i);
                 if (!tested || cond) {
-                    vars[index] = gPlayer->canThrow();
+                    vars[i] = gPlayer->canThrow();
                 }
                 break;
-            case OBB_GETPBDIST:  // variable = the distance to the player (120 beyond 127)
-            case OBB_GETPBSIDE:  // variable = the player's sideways distance
-                readArg(&code, &index);
+            }
+            case OBB_GETPBDIST: {  // variable = the distance to the player (120 beyond 127)
+                u8 i;
+                readArg(&code, &i);
                 if (!tested || cond) {
-                    a = pos;
-                    b = gPlayer->pos;
-                    vec3_diff(&a, &a, &b);
-                    f32 dist;
-                    if (op == OBB_GETPBDIST) {
-                        dist = sqrtf(vec3_dot(&a, &a));
-                    } else {
-                        getOrientation(&c, &d);
-                        vec3_cross(&c, &c, &d);
-                        dist = vec3_dot(&a, &c);
-                        if (dist < 0.0f) {
-                            dist = -dist;
-                        }
+                    Vec3f a;
+                    Vec3f b;
+                    copyPosition(&a);
+                    gPlayer->copyPosition(&b);
+                    vec3_sub(&a, &b);
+                    f32 dist = vec3_length(&a);
+                    if (dist > 127.0f) {
+                        dist = 120.0f;
+                    }
+                    vars[i] = (u8)(u32)dist;
+                }
+                break;
+            }
+            case OBB_GETPBSIDE: {  // variable = the player's sideways distance
+                u8 i;
+                readArg(&code, &i);
+                if (!tested || cond) {
+                    Vec3f a;
+                    Vec3f b;
+                    Vec3f dir;
+                    Vec3f up;
+                    Vec3f side;
+                    copyPosition(&a);
+                    gPlayer->copyPosition(&b);
+                    getOrientation(&dir, &up);
+                    vec3_cross(&side, &dir, &up);
+                    vec3_sub(&a, &b);
+                    f32 dist = vec3_dot(&a, &side);
+                    if (dist < 0.0f) {
+                        dist = -dist;
                     }
                     if (dist > 127.0f) {
                         dist = 120.0f;
                     }
-                    vars[index] = (u8)(u32)dist;
+                    vars[i] = (u8)(u32)dist;
                 }
                 break;
-            case OBB_GRAP:  // variable = the player's height above it
-                readArg(&code, &index);
-                if (!tested || cond) {
-                    a = pos;
-                    b = gPlayer->pos;
-                    vars[index] = (s8)(s32)(b.z - a.z);
-                }
-                break;
-
+            }
             // Timers.
             case OBB_Time: {
                 u8 t = readArg(&code, NULL);
@@ -1549,19 +1668,19 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
-            case OBB_LoopTime: {
-                u8 t = readArg(&code, NULL);
+            case OBB_LoopTime: {  // the second argument is the timer's index too
+                readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (!tested || cond) {
-                    timers[t].period = v * 0x21;
+                    timers[v].period = v * 0x21;
                 }
                 break;
             }
-            case OBB_LoopCount: {
-                u8 t = readArg(&code, NULL);
+            case OBB_LoopCount: {  // the second argument is the timer's index too
+                readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (!tested || cond) {
-                    timers[t].repeat = v;
+                    timers[v].repeat = v;
                 }
                 break;
             }
@@ -1577,27 +1696,71 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             case OBB_R: {  // the sphere a variant needs (unk10C)
-                u8 s = *code++;
-                if ((!tested || cond) && s < numSpheres) {
+                u8** pc = &code;
+                s8 s = *(*pc)++;
+                if ((!tested || cond) && (u8)s < numSpheres) {
                     variantRegion = s;
                 }
                 break;
             }
             case OBB_P: {  // the path of the strict-path action (unk10D)
-                u8 p = *code++;
+                u8** pc = &code;
+                s8 p = *(*pc)++;
                 if (!tested || cond) {
-                    u32 i = 0;
-                    while (i < actionCount && actions[i]->kind != OBB_MS_StrictPath) {
-                        i++;
+                    u32 i;
+                    for (i = 0; i < actionCount; i++) {
+                        MotionState* state = actions[i];
+                        if (state->kind == OBB_MS_StrictPath) {
+                            break;
+                        }
                     }
-                    if (actions[i]->kind == OBB_MS_StrictPath) {
-                        ((StrictPathMotion*)actions[i])->path = &items[p];
+                    StrictPathMotion* motion = (StrictPathMotion*)actions[i];
+                    if (motion->kind == OBB_MS_StrictPath) {
+                        setPath(motion, &items[(u8)p]);
                     }
-                    if (p < numItems) {
+                    if ((u8)p < numItems) {
                         pathIndex = p;
                     }
                 }
                 break;
+            }
+            case OBB_ROTATE: {  // turn by the argument in degrees about the up vector
+                u8 deg = readArg(&code, NULL);
+                if (!tested || cond) {
+                    Vec3f a;
+                    Vec3f b;
+                    getOrientation(&a, &b);
+                    vec3_rotate_axis_angle(&a, &a, &b, deg * 6.2831855f * 0.0027777778f);
+                    turnTo(&a, &b);
+                }
+                break;
+            }
+            case OBB_GETFRONT: {  // variable = the target is ahead
+                Vec3f dir;
+                Vec3f up;
+                Vec3f p;
+                Vec3f to;
+                Vec3f d;
+                f32 radius;
+                copyPosition(&p);
+                getOrientation(&dir, &up);
+                if (target != NULL) {
+                    gCollisionManager->table.getSphere(target, &d, &radius);
+                } else {
+                    to = targetPos;
+                    vec3_diff(&d, &p, &to);
+                }
+                code++;
+                readByte(&code, &index);
+                if (!tested || cond) {
+                    if (vec3_dot(&dir, &d) < 0.0f) {
+                        vars[index] = 0;
+                    } else {
+                        vars[index] = 1;
+                    }
+                    break;
+                }
+                // Not run: falls into the command below, which reads its own arguments.
             }
             case OBB_BONUS:
                 if (!tested || cond) {
@@ -1606,13 +1769,21 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 break;
 
             // Messages EV_Send0 + n.
-            case OBB_SEND:  // to a group, from this object
-            case OBB_SENDCHILD: {  // to a group
+            case OBB_SEND: {  // to a group
                 s8 g = readArg(&code, NULL);
                 s8 n = readArg(&code, NULL);
                 if (!tested || cond) {
                     DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
-                    groups[g].sendMessage(msg, op == OBB_SEND ? this : NULL);
+                    groups[g].sendMessage(msg, NULL);
+                }
+                break;
+            }
+            case OBB_SENDCHILD: {  // to a group's children of this object
+                s8 g = readArg(&code, NULL);
+                s8 n = readArg(&code, NULL);
+                if (!tested || cond) {
+                    DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
+                    groups[g].sendMessage(msg, this);
                 }
                 break;
             }
@@ -1626,9 +1797,12 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             }
             case OBB_SENDTARGET: {  // to the target
                 s8 n = readArg(&code, NULL);
-                if ((!tested || cond) && target != NULL && target->isInstanced()) {
-                    DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
-                    target->onMessage(msg);
+                if (!tested || cond) {
+                    ScriptedObject* t = target;
+                    if (t != NULL && t->isInstanced()) {
+                        DispatchMessage msg((DispatchEntity*)NULL, this, n + OBB_EV_Send0);
+                        t->onMessage(msg);
+                    }
                 }
                 break;
             }
@@ -1713,8 +1887,19 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             }
+            case OBB_GRAP:  // variable = the player's height above it
+                readArg(&code, &index);
+                if (!tested || cond) {
+                    Vec3f a;
+                    Vec3f b;
+                    copyPosition(&a);
+                    gPlayer->copyPosition(&b);
+                    vars[index] = (s8)(s32)(b.z - a.z);
+                }
+                break;
             case OBB_FREEZE: {  // freeze for seconds at a rate
-                s32 ms = readArg(&code, NULL) * 1000;
+                s32 ms = readArg(&code, NULL);
+                ms *= 1000;
                 f32 rate = readArg(&code, NULL);
                 if (rate != 0.0f) {
                     rate = 1.0f / rate;
@@ -1730,7 +1915,8 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                 }
                 break;
             case OBB_FREEZETARGET: {  // freeze the target; a player target that is not fast takes damage
-                s32 ms = readArg(&code, NULL) * 1000;
+                s32 ms = readArg(&code, NULL);
+                ms *= 1000;
                 f32 rate = readArg(&code, NULL);
                 if (rate != 0.0f) {
                     rate = 1.0f / rate;
@@ -1741,8 +1927,10 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
                         if (parent != t) {
                             t->freeze(ms, rate);
                         }
-                        if (t->keepsSoundVolume() && !gPlayer->isFast()) {
-                            gGameSubContext->takeDamage(gPlayer->unk4F0);
+                        if (t->keepsSoundVolume()) {
+                            if (!gPlayer->isFast()) {
+                                gGameSubContext->takeDamage(gPlayer->unk4F0);
+                            }
                         }
                     }
                 }
@@ -1756,7 +1944,7 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
             case OBB_TUTORIAL: {  // a player action bit
                 s32 n = readArg(&code, NULL);
                 if (!tested || cond) {
-                    switch (n) {
+                    switch ((u32)n) {
                         case 0:
                             gPlayer->actions |= 0x200000;
                             break;
@@ -1792,16 +1980,6 @@ void ScriptedObject::interpret(u8* code) {  // differs: draft (written from the 
         }
     }
 }
-#else
-INCLUDE_RODATA("src/seg2/scripted_object", D_800B8F94);
-
-// interpret's "%d", which addScore shares.
-static inline void printNumber(char* out, s32 n) {
-    sprintf(out, "%d", n);
-}
-
-INCLUDE_ASM("src/seg2/scripted_object", interpret__14ScriptedObjectPUc);
-#endif
 
 void ScriptedObject::wake() {
     activate();
@@ -1864,8 +2042,8 @@ s32 ScriptedObject::handlesEvent(s32 key, u8 st) {
 // Enters state `state`: stops the sounds, sends EV_ExitBehavior and EV_InitBehavior around it,
 // starts the state's animation (looping unless the state handles EV_AnimOver, the animation's
 // end) with the movement speed it is meant for, and starts the state's action.
-void ScriptedObject::enterBehavior(u8 state) {
-    if (state < script->behaviorCount) {
+void ScriptedObject::enterBehavior(s8 state) {
+    if ((u8)state < script->behaviorCount) {
         stopLoops();
         handleEvent(OBB_EV_ExitBehavior);
         prevState = this->state;

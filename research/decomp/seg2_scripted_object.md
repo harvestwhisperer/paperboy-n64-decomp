@@ -29,7 +29,7 @@
 - Versions: none seen.
 
 ## Functions (ROM order)
-Built `-O3` (pass 14): 91 of 92 match; `interpret__14ScriptedObjectPUc` is the draft.
+Built `-O3` (pass 14): all 92 match.
 
 | Function | What | Status |
 |---|---|---|
@@ -42,7 +42,7 @@ Built `-O3` (pass 14): 91 of 92 match; `interpret__14ScriptedObjectPUc` is the d
 | `checkRegions__14ScriptedObject` | sphere enter/leave messages | matching |
 | `sendNear__14ScriptedObject` | 0x33 to near objects | matching |
 | `handleEvent__14ScriptedObjectl` | run the handler of a key | matching |
-| `interpret__14ScriptedObjectPUc` | the command interpreter (opcodes commented in the source) | NON_MATCHING tier 3 (pass 8: 0x3014 of 0x3568 bytes) |
+| `interpret__14ScriptedObjectPUc` | the command interpreter (opcodes commented in the source) | matching |
 | `enterBehavior__14ScriptedObjectUc` | enter a state | matching |
 | `nearestInGroupTo__14ScriptedObjectUlG5Vec3f`/`F434`/`F5D4` | nearest/nearest/farthest object of a group | matching |
 | `farthestPathPoint__14ScriptedObjectUl` | farthest point of a set | matching |
@@ -58,7 +58,6 @@ Built `-O3` (pass 14): 91 of 92 match; `interpret__14ScriptedObjectPUc` is the d
 | `__14ScriptedObject` | constructor | matching |
 
 ## Open questions
-- `interpret__14ScriptedObjectPUc`: the interpreter; its opcodes are the vocabulary of the `.ODB`/script data.
 - `unk10C`/`unk10D` (getters only here).
 
 ## Reported to the coordinator
@@ -88,6 +87,7 @@ Built `-O3` (pass 14): 91 of 92 match; `interpret__14ScriptedObjectPUc` is the d
   the clock/lives/health (0x96..0x98), player action bits (0x9E), sounds (0xA1..0x106, 0xE6).
 - Data: `D_800B8F94` (0, 0, 1) and `sAddTimeText` are declared in `scripted_object.h`; `"%d"`
   stays the `D_800B8FA0` stub (shared).
+- (pass 8's reading of the opcodes; the source is right where they differ)
 - 0x67 reads the difficulty's low byte (`lb 7`); 0x63/0x64's first argument is the timer as in
   0x62 (m2c read them otherwise; check when matching).
 
@@ -99,3 +99,11 @@ Built `-O3` (pass 14): 91 of 92 match; `interpret__14ScriptedObjectPUc` is the d
   (the world object, the entity's flags and table, the house's flags): written directly they count too few instructions.
 - GameObject's header accessors (`isRemoved`, `isFrozen`, `isInstanced`, `canPlaySounds`, `copyPosition`, `getPaths`..) and the
   vector helpers (`vec3_distSq`, `vec3_scale`..) were inlined everywhere here.
+- `interpret`: `x` and `v` are shared by the comparing and arithmetic commands, every other command has its own block of
+  variables; `nextByte`/`readByte` read the code through its address.
+- `enterBehavior` takes an `s8` (callers sign-extend): declared with an asm label until its name is `enterBehavior__14ScriptedObjectSc`.
+
+### Oddities of the game's interpreter (kept)
+- LoopTime and LoopCount drop their first argument and use the second both as the timer's index and as the value.
+- GETLEFT and GETFRONT have no `break` when their condition is false: they run on into TIG and BONUS.
+- ELSEIF after a true branch makes the condition false (it is not an "or").
