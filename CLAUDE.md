@@ -33,7 +33,7 @@ tools/setup/setup_libmus.py                 # libmus and n_audio source (proprie
 git submodule update --init ultralib        # libultra headers and source
 tools/setup/setup_ultralib.sh               # builds the 2.0J libgultra_rom archive the link uses
 make split VERSION=us && make VERSION=us    # one version
-make all-versions                           # split + build + verify us and pal
+make -j4 all-versions                       # split + build + verify us and pal (side by side)
 make lint                                   # atlas, stub and section checks
 make progress                               # matched/library share of the code (verified build)
 make assets                                 # convert the archive's files to assets/extract/

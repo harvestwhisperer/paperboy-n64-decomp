@@ -30,6 +30,7 @@ Exit status: 0 if every function matches, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import functools
 import os
 import re
 import shutil
@@ -66,6 +67,7 @@ def must(cmd: list[str], what: str) -> subprocess.CompletedProcess:
     return r
 
 
+@functools.lru_cache(maxsize=None)
 def make_var(target: str, ver: str) -> list[str]:
     """A piece of the Makefile's C pipeline (`make print-cpp` etc.), so this tool and the build
     can never drift apart."""

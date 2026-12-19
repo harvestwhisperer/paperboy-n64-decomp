@@ -10455,3 +10455,4 @@ date,old,new,reason
 2026-12-19,_GLOBAL_.D.gFontTexture,_GLOBAL_.D.gFontHeap,built -O3 (one TU with gol_font_base_inline): the compiler names the pair after the TU's first public definition
 2026-12-19,gFontTexture,sFontTexture,file-local static: .bss under -O3 (a public definition would go to .data)
 2026-12-19,gGlyphIndexBuf,sGlyphIndexBuf,file-local static: .bss under -O3 (a public definition would go to .data)
+2026-12-19,gErrorText,sErrorText,file-local static (game_main built -O3 defines it)
