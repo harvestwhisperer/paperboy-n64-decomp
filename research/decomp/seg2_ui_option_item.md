@@ -10,20 +10,17 @@
   selected one (`gUiManager->unk4C`), else 1.
 - Strings: "NULL" (unreferenced), "Paperboy", "Papergirl".
 - Data owned: `.rodata` "NULL", the strings, the vtable `_vt.12UiOptionItem`, then `render__12UiOptionItem`'s
-  literals (1.0, 0.5): that function comes after the vtable in the `.s`.
+  literals (1.0, 0.5).
+- Built `-O3`: `select` in place, the rest is the tail in reverse source order. Whole.
 - Types: `include/types/ui_option_item.h`; stand-in `ui_command_item.h` (U2's).
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `select__12UiOptionItem` | slot 62: next option, character choice | vtable | NON_MATCHING tier 2 | |
-| `_._12UiOptionItem`, `__12UiOptionItem` | destructor, constructor | hub | NON_MATCHING tier 1: needs atlas names | `_._12UiOptionItem`, `__12UiOptionItem` |
+| `select__12UiOptionItem` | slot 62: next option, character choice | vtable | matching | |
+| `_._12UiOptionItem`, `__12UiOptionItem` | destructor, constructor | hub | matching | `_._12UiOptionItem`, `__12UiOptionItem` |
 | `reset__12UiOptionItem` | slot 57: `UiElement`'s (skips ui_command_item's) | vtable | matching | |
-| `render__12UiOptionItem` | slot 27: `UiElement`'s draw, then the option | vtable | NON_MATCHING tier 2 | |
+| `render__12UiOptionItem` | slot 27: `UiElement`'s draw, then the option | vtable | matching | |
 | `advance__12UiOptionIteml` | slot 26 (dt): the model's vfunc3 | vtable | matching | |
 | `release__12UiOptionItem` | slot 24: ui_command_item's | vtable | matching | |
-
-## Reported to the coordinator
-- Renames: `_._12UiOptionItem -> _._12UiOptionItem`, `__12UiOptionItem -> __12UiOptionItem`,
-  `_vt.12UiOptionItem -> _vt.12UiOptionItem` (auto).

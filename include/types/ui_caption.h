@@ -1,10 +1,6 @@
 #ifndef UI_CAPTION_H
 #define UI_CAPTION_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_caption): the compiler does not emit it where the
-// ROM has it. This keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 

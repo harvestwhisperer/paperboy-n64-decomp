@@ -13,8 +13,8 @@
   `setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat(row, col, format)` set up tile (row, col) at its size (`vfunc14` with the
   device), 5 base `load__12TiledSurface`, 6 destructor `_._15N64TiledSurface`, 7 `reset__15N64TiledSurface` free all
   then the base's slot 7, 8 `getTile__15N64TiledSurfaceUlUl(row, col)` tile (row, col).
-- Data: `.rodata` `""` (`D_80002A60`, stub), `N64TiledSurface_DrawRegion`'s floats, the vtable (stub);
-  `.data` `gTiledSurfaceHeapId` (-1; `N64TiledSurface_SetHeapId` sets it).
+- Built `-O3`: `N64TiledSurface_DrawRegion` in place, the rest is the tail in reverse source order. Whole.
+- Data: `.rodata` `""` (the asserts), `N64TiledSurface_DrawRegion`'s floats, the vtable; `.data` `gTiledSurfaceHeapId` (-1; `N64TiledSurface_SetHeapId` sets it).
 - Callers: `n64_render_context` (`N64TiledSurface_Draw`, `N64TiledSurface_DrawRegion`); the constructor from `n64_tiled_surface_set`'s
   `new N64TiledSurface[count]` and `n64_platform`.
 - Versions: identical.
@@ -22,23 +22,18 @@
 ## Functions (ROM order)
 | Function | What | Status | Proposed name |
 |---|---|---|---|
-| `N64TiledSurface_DrawRegion` | draw a source rectangle (texels) of the image into a screen rectangle, clipped, one texrect per tile in view (see the source comment) | NON_MATCHING tier 3 (pass 8) | `N64TiledSurface::drawRegion` (tentative; `src` is the surface) |
+| `N64TiledSurface_DrawRegion` | draw a source rectangle (texels) of the image into a screen rectangle, clipped, one texrect per tile in view (see the source comment) | matching (pass 16: the four rectangles are `f32[4]`; one `dx` and one `dy` serve the clipping and the texrects) | `N64TiledSurface::drawRegion` (tentative; `src` is the surface) |
 | `N64TiledSurface_SetHeapId` | set the heap id | matching | |
 | `getTile__15N64TiledSurfaceUlUl` | `vfunc8`: tile (row, col) | matching | |
 | `N64TiledSurface_Draw` | draw the whole image | matching | |
 | `setupTile__15N64TiledSurfaceUlUlP16GolSurfaceFormat` | `vfunc4`: set up a tile | matching | |
 | `allocTiles__15N64TiledSurface` | `vfunc3`: allocate the tiles | matching | |
 | `allocTileHeights__15N64TiledSurface` | `vfunc2`: allocate the heights | matching | |
-| `allocTileWidths__15N64TiledSurface` | `vfunc1`: allocate the widths | NON_MATCHING tier 1 (matches; as the key function it emits the vtable) | |
+| `allocTileWidths__15N64TiledSurface` | `vfunc1`: allocate the widths | matching | |
 | `reset__15N64TiledSurface` | `vfunc7`: free all, reset the base | matching | |
-| `_._15N64TiledSurface` | destructor | NON_MATCHING tier 1 (matches as `_._15N64TiledSurface`) | `_._15N64TiledSurface` |
-| `__15N64TiledSurface` | constructor (asm label) | NON_MATCHING tier 1 (needs the vtable's name) | `__15N64TiledSurface` |
+| `_._15N64TiledSurface` | destructor | matching | |
+| `__15N64TiledSurface` | constructor (asm label) | matching | |
 
 ## Open questions
 - The `vfunc4` call passes the tile size through `tileDims` (an inline copy of
   `TiledSurface::getTileSize__12TiledSurfaceUlUlPlT3`, as gol_bmp_file/tu_27D10 have): the ROM keeps `w`/`h` in the frame.
-
-## Reported to the coordinator
-- Renames: `_vt.15N64TiledSurface _vt.15N64TiledSurface`, `_._15N64TiledSurface _._15N64TiledSurface`,
-  `__15N64TiledSurface __15N64TiledSurface` (auto). Then `vfunc1`, the destructor and the constructor
-  compile and the vtable stub goes.

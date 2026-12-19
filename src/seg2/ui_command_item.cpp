@@ -10,7 +10,10 @@
 #include "src/seg2/text_renderer.h"
 #include "ids/sounds.h"
 
-INCLUDE_RODATA("src/seg2/ui_command_item", D_800B5BD0);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
@@ -20,46 +23,85 @@ static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->flags |= 0x400000;
 }
 
-#ifdef NON_MATCHING
-// differs: this and the text drawer swapped (s3/s2), the two float constants' registers swapped and
-// the colour stored after the call's argument setup
-// Draws the item's caption (after "Name: " for the item "NGN"), in colour 5 while focused.
-s32 UiCommandItem::render() {
-    UiElement::render();
-    TextRenderer* text = gTextRenderer;
-    text->scale = 1.0f;
-    ObjectRecord_Props* desc = props;
-    if (desc != NULL) {
-        char* caption = desc->text;
-        if (caption != NULL) {
-            char prefix[32];
-            char line[256];
-            if (strcmp(desc->names[0], "NGN") == 0) {
-                strcpy(prefix, "Name: ");
-                strcat(prefix, caption);
-                sprintf(line, prefix);
-            } else {
-                sprintf(line, caption);
-            }
-            text->unk14 = this == gUiManager->focus ? 5 : 1;
-            text->drawShadowed(line, this, 0.0f, 0.0f, 0.1f);
-        }
-    }
-    return 0;
+void UiCommandItem::releaseRight() {
 }
-#else
-INCLUDE_ASM("src/seg2/ui_command_item", render__13UiCommandItem);
-#endif
 
-// Plays the highlight animations, runs the focus command and plays sound 0xEC.
-void UiCommandItem::focusIn() {
-    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC2));
-    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
-    blendTo(obj->obj->animEntity, anim);
+void UiCommandItem::releaseLeft() {
+}
+
+void UiCommandItem::releaseDown() {
+}
+
+void UiCommandItem::releaseUp() {
+}
+
+void UiCommandItem::vfunc71() {
+}
+
+void UiCommandItem::vfunc72() {
+}
+
+void UiCommandItem::vfunc73() {
+}
+
+void UiCommandItem::vfunc74() {
+}
+
+void UiCommandItem::reset() {
+    UiElement::reset();
+    GolAnimatedEntity* e = obj->obj->animEntity;
+    e->flags |= 0x10000;
+    obj->obj->animEntity->setAnim(0);
+}
+
+// Animates the model and runs the item's per-frame command.
+void UiCommandItem::advance(s32 dt) {
+    obj->update(dt);
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
-    playSound(0xEC);
-    focused = 1;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_TICK, dt);
+}
+
+void UiCommandItem::release() {
+    UiElement::release();
+}
+
+UiCommandItem::UiCommandItem() {
+    focused = 0;
+}
+
+UiCommandItem::~UiCommandItem() {
+}
+
+// Plays the release animations and clears the focus flag.
+void UiCommandItem::focusOut() {
+    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC4));
+    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC1);
+    blendTo(obj->obj->animEntity, anim);
+    focused = 0;
+}
+
+s32 UiCommandItem::pressRight() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_RIGHT, 0);
+    playSound(S_CURSMOVE);
+    return 1;
+}
+
+s32 UiCommandItem::pressLeft() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_LEFT, 0);
+    playSound(S_CURSMOVE);
+    return 1;
+}
+
+s32 UiCommandItem::pressUp() {
+    playSound(S_CURSMOVE);
+    return 1;
+}
+
+s32 UiCommandItem::pressDown() {
+    playSound(S_CURSMOVE);
+    return 1;
 }
 
 // While focused: plays the press animation and, for a button (description kind 2), runs the
@@ -76,85 +118,67 @@ void UiCommandItem::select() {
     }
 }
 
-s32 UiCommandItem::pressDown() {
-    playSound(S_CURSMOVE);
-    return 1;
-}
-
-s32 UiCommandItem::pressUp() {
-    playSound(S_CURSMOVE);
-    return 1;
-}
-
-s32 UiCommandItem::pressLeft() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_LEFT, 0);
-    playSound(S_CURSMOVE);
-    return 1;
-}
-
-s32 UiCommandItem::pressRight() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_RIGHT, 0);
-    playSound(S_CURSMOVE);
-    return 1;
-}
-
-// Plays the release animations and clears the focus flag.
-void UiCommandItem::focusOut() {
-    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC4));
-    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC1);
+// Plays the highlight animations, runs the focus command and plays sound 0xEC.
+void UiCommandItem::focusIn() {
+    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC2));
+    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
     blendTo(obj->obj->animEntity, anim);
-    focused = 0;
-}
-
-INCLUDE_RODATA("src/seg2/ui_command_item", _vt.13UiCommandItem);
-
-UiCommandItem::~UiCommandItem() {
-}
-
-UiCommandItem::UiCommandItem() {
-    focused = 0;
-}
-
-void UiCommandItem::release() {
-    UiElement::release();
-}
-
-// Animates the model and runs the item's per-frame command.
-void UiCommandItem::advance(s32 dt) {
-    obj->update(dt);
     UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_TICK, dt);
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
+    playSound(0xEC);
+    focused = 1;
 }
 
-void UiCommandItem::reset() {
-    UiElement::reset();
-    GolAnimatedEntity* e = obj->obj->animEntity;
-    e->flags |= 0x10000;
-    obj->obj->animEntity->setAnim(0);
+// The accessors keep render above -O3's limit for inlining, in its place in the ROM.
+static inline TextRenderer* textRenderer() {
+    return gTextRenderer;
 }
 
-void UiCommandItem::vfunc74() {
+static inline UiManager* uiManager() {
+    return gUiManager;
 }
 
-void UiCommandItem::vfunc73() {
+static inline ObjectRecord_Props* propsOf(UiElement* e) {
+    return e->props;
 }
 
-void UiCommandItem::vfunc72() {
+static inline char* nameOf(ObjectRecord_Props* props) {
+    return props->names[0];
 }
 
-void UiCommandItem::vfunc71() {
+static inline void setTextScale(TextRenderer* text, f32 scale) {
+    text->scale = scale;
 }
 
-void UiCommandItem::releaseUp() {
+static inline void setTextColour(TextRenderer* text, s32 colour) {
+    text->unk14 = colour;
 }
 
-void UiCommandItem::releaseDown() {
-}
-
-void UiCommandItem::releaseLeft() {
-}
-
-void UiCommandItem::releaseRight() {
+// Draws the item's caption (after "Name: " for the item "NGN"), in colour 5 while focused.
+s32 UiCommandItem::render() {
+    UiElement::render();
+    TextRenderer* text = textRenderer();
+    setTextScale(text, 1.0f);
+    ObjectRecord_Props* desc = propsOf(this);
+    if (desc != NULL) {
+        char* caption = desc->text;
+        if (caption != NULL) {
+            char prefix[32];
+            char line[256];
+            if (strcmp(nameOf(desc), "NGN") == 0) {
+                strcpy(prefix, "Name: ");
+                strcat(prefix, caption);
+                sprintf(line, prefix);
+            } else {
+                sprintf(line, caption);
+            }
+            if (this == uiManager()->focus) {
+                setTextColour(text, 5);
+            } else {
+                setTextColour(text, 1);
+            }
+            text->drawShadowed(line, this, 0.0f, 0.0f, 0.1f);
+        }
+    }
+    return 0;
 }

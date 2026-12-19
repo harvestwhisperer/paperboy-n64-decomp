@@ -12,7 +12,7 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `Headline_LoadPage` | reads the triples, keeps the current id's names | `loadPage__10HeadlineDb` | NON_MATCHING tier 1 | |
+| `Headline_LoadPage` | reads the triples, keeps the current id's names | `loadPage__10HeadlineDb` | matching (same code at `-O2` and `-O3`) | |
 
 ## Open questions
 - `GameSubContext::unk158` is an id the file is keyed on (a level or route?).

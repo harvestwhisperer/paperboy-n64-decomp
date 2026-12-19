@@ -1090,3 +1090,11 @@ pad/seg2_800B22E4,pad,,,split,linker padding after edb_reader's .rodata
 pad/seg2_8012901C,pad,,,split,linker padding after driving_motion's .data
 pad/seg2_800B1D68,pad,,,split,linker padding after pregame_state's .rodata
 pad/seg2_80125884,pad,,,split,linker padding after game_session_frame's .data
+pad/main_80076D14,pad,,,split,linker padding after sound_front_end's .data
+pad/main_80076694,pad,,,split,linker padding after gol_file_parser's .data
+pad/main_8000067C,pad,,,split,linker padding after game_close_archives's .rodata
+pad/main_800AE888,pad,,,split,linker padding after n64_controller_system's .bss
+pad/main_800768A8,pad,,,split,linker padding after n64_controller_system's .data
+pad/seg2_80127AC4,pad,,,split,linker padding after headline_db's .data
+pad/seg2_800B5E58,pad,,,split,linker padding after ui_command_item's .rodata
+pad/main_80072BE4,pad,,,split,linker padding after n64_tiled_surface's .data

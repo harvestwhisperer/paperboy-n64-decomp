@@ -1,20 +1,14 @@
 function,tu,tier,differs
 fill__10GolSurfaceUl,src/main/gol_surface,1,row counter and row end swap registers
 blitRaw__10GolSurfacellPUclP7GolRect,src/main/gol_surface,1,register allocation; address order in the 4-bit loop
-readInt__13GolFileParser,src/main/gol_file_parser,2,"TOKEN_INT case builds the value in $v0, not $a0 plus a copy (one instruction short)"
 load__11GolDirEntryP9GolStream,src/main/gol_file_source,2,"`this` in $s2, not $s3; 15 instructions longer (0x4EC vs 0x4B0)"
-poll__19N64ControllerSysteml,src/main/n64_controller_system,2,device loop strength-reduces &devices[i] to one pointer; ROM adds an offset to this
-onInput__16ControllerDevicelll,src/main/controller_device,1,value and index in t0/a0 (ROM: a0/a1)
 scaleRow__10GolImgFilePUclll,src/main/gol_img_file,3,jump-table load sequence and the scaling loops differ (paperboy-n64 draft)
 downsampleRows8__10GolImgFilePUcN21,src/main/gol_img_file,2,branch layout and register use in the pixel-pair loop
 SfxRegistry_ReadSpb,src/main/spb_reader,1,"one switch case constant in $a3 instead of $v0: the ROM's inner loop had 8 more instructions at loop.c's time"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
-Game_CloseArchives,src/main/game_close_archives,2,the inlined archive loop is rotated; the ROM keeps the test at the top (j back)
 Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
-Headline_LoadPage,src/main/headline_page,1,register allocation: the ROM holds the parser and buffer addresses in s-registers
-setFirstSlot__17GolBspModelEntityP12GolModelBasePvf,src/seg2/gol_bsp_model_entity,2,the ROM computes slot 0's offset at run time (li 0; sll 2; addu)
 enter__13FrontEndState,src/seg2/front_end_state,2,"levelName's address kept in a saved register (one more saved register, frame 0x58); ldb reloaded around the .LDB/.LDF choice"
 enter__10LevelState,src/seg2/level_state,2,"levelName's address not kept in a saved register (the ROM keeps it: one saved register more); strcpy(sub->unk110, \"LV1\") inlined (the ROM calls strcpy)"
 enter__12MemCardState,src/seg2/memcard_state,2,"levelName's address kept in a saved register (one saved register more)"
@@ -23,21 +17,14 @@ load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database
 loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in another order (s0-s4 permuted)
 getExtents__8TrackObjP5Vec3f,src/seg2/track_obj,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
-update__13SoundFrontEndl,src/main/sound_front_end,1,this and arg in s0/s1 swapped
 Collision_PushApart,src/seg2/collision_grid,1,a comparison whose two arms were the same left &va in $s2 and depth in $f18; nothing else differs
 pick__12HeadlineListl,src/seg2/headline_list,2,the ROM keeps the 1 of the used-flag stores in a saved register ($s6/$s7); one saved register more
-pickNext__10HeadlineDbPcPl,src/seg2/headline_db,2,the ROM reloads list->kind (dead) after each failed pick of the fall-through switch
 setName__10ObjectDescPCc,src/seg2/object_desc,2,loop rotated and index strength-reduced; the ROM tests at the top
 __10ObjectDesc,src/seg2/object_desc,2,names[] clearing loop shape (member array construction)
 func_800F4D48,src/seg2/object_desc_db,2,the ROM allocates a 0x18-byte frame
 getObject__12ObjectDescDbPCcl,src/seg2/object_desc_db,2,inner loop rotated; the ROM tests a copy of n at the top
 Str_CopyLower,src/seg2/object_desc_db,2,the ROM turns the tail call into a jump to the top
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
-render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
-playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)
-render__9UiCaption,src/seg2/ui_caption,2,the ROM reads the scale byte twice through two copies of the style pointer
-select__12UiOptionItem,src/seg2/ui_option_item,2,"gGameSettings kept in two registers in the ROM, so the two arms' calls are not cross-jumped"
-render__12UiOptionItem,src/seg2/ui_option_item,2,colour chosen by branch and jump in the ROM; ours sets 1 before the branch
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
@@ -46,7 +33,6 @@ destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions s
 updateMarkerKeys,src/seg2/route_map,1,"the -1 of findNearestShown (inlined) is set after the position copy, in v0 not v1"
 Ldb_Read,src/seg2/ldb_reader,1,the record list and its end swap saved registers (s1/s2)
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
-render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup
 testCondition__12HeadlineListUc,src/seg2/headline_list,2,the ROM returns 1/0 through branches in cases 2/10/11 where ours folds the compares into set-on-condition
 showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer swap saved registers (s3/s4)
 buildElements__9UiManagerP12ObjectRecordl,src/seg2/ui_manager,1,$s1/$s3 (the script's base name and the directory stack) swapped
@@ -54,5 +40,4 @@ showLevelSelect__9UiManager,src/seg2/ui_manager,1,saved registers numbered diffe
 enter__11CinemaState,src/seg2/cinema_state,2,levelName's address kept in a saved register (the ROM recomputes it): one instruction more and the saved registers shift
 update__11CinemaStatel,src/seg2/cinema_state,2,one saved register fewer (the ROM keeps gGameSettings in s3 and a copy in s4): every register shifts
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
-N64TiledSurface_DrawRegion,src/main/n64_tiled_surface,3,"draft: logic and display-list words from the asm, unverified (0xB68 vs 0xBAC)"
 func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

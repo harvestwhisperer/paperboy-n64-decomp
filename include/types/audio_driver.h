@@ -53,7 +53,7 @@ class AudioDriver {
     virtual void destroyListener(SoundListener*) = 0;
     virtual void activateListener(SoundListener*);
     virtual void deactivateListener(SoundListener*);
-    virtual void update() = 0;
+    virtual void update(s32 dt) = 0;
 
     SoundListener* removeListener(SoundListener*);
     void addListener(SoundListener*);

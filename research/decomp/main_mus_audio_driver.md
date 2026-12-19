@@ -24,7 +24,7 @@
 | `MusAudioDriver_ThreadMain` | audio thread | matching |
 | `MusAudioDriver_SetHeapId` | set heap id `gAudioDriverHeapId` | matching |
 | `syncAudioThread__14MusAudioDriver` | sync with the audio thread | matching |
-| `update__14MusAudioDriver` | `vfunc13`: update every `MusSoundBank` | matching |
+| `update__14MusAudioDriverl` | `vfunc13`: update every `MusSoundBank` | matching |
 | `resumeAll__14MusAudioDriver` | `vfunc4`: pause all | matching |
 | `pauseAll__14MusAudioDriver` | `vfunc3`: resume all | matching |
 | `destroyListener__14MusAudioDriverP13SoundListener` | `vfunc10(l)`: deactivate, unlink and delete a listener (`SoundListener`) | matching |

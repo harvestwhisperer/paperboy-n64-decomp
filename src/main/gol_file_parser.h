@@ -7,8 +7,6 @@
 extern "C" {
 #endif
 
-extern char D_80004C10[];
-extern char D_80004C14[];
 extern char* gIoErrorFormat;
 extern const char* gParseErrorMessages[];
 

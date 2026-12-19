@@ -12,10 +12,105 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg2/ui_model_item", D_800B7B20);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
-#ifdef NON_MATCHING
-// differs: s0/s1 swapped (the text drawer, the description)
+s32 UiModelItem::pressRight() {
+    return 1;
+}
+
+s32 UiModelItem::pressLeft() {
+    return 1;
+}
+
+void UiModelItem::releaseRight() {
+}
+
+void UiModelItem::releaseLeft() {
+}
+
+s32 UiModelItem::pressDown() {
+    return 1;
+}
+
+void UiModelItem::releaseDown() {
+}
+
+s32 UiModelItem::pressUp() {
+    return 1;
+}
+
+void UiModelItem::releaseUp() {
+}
+
+void UiModelItem::vfunc71() {
+}
+
+void UiModelItem::vfunc72() {
+}
+
+void UiModelItem::vfunc73() {
+}
+
+void UiModelItem::vfunc74() {
+}
+
+void UiModelItem::reset() {
+    UiElement::reset();
+    GolAnimatedEntity* e = obj->obj->animEntity;
+    e->flags |= 0x10000;
+    obj->obj->animEntity->setAnim(0);
+    playCharacterAnim();
+}
+
+void UiModelItem::advance(s32 dt) {
+    obj->update(dt);
+}
+
+void UiModelItem::release() {
+    UiElement::release();
+}
+
+UiModelItem::UiModelItem() {
+    appear();
+}
+
+UiModelItem::~UiModelItem() {
+}
+
+void UiModelItem::focusIn() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
+}
+
+void UiModelItem::focusOut() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
+}
+
+// Blends the animated entity into animation `anim`.
+static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
+    e->blendAnim = anim;
+    e->flags &= ~0x4E0000;
+    e->flags |= 0x100000;
+    e->flags |= 0x400000;
+}
+
+void UiModelItem::select() {
+    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xB7);
+    if (anim != 0xFF) {
+        obj->obj->animEntity->setAnim(anim);
+    }
+    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
+    if (anim != 0xFF) {
+        blendTo(obj->obj->animEntity, anim);
+    }
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
+}
+
 // Places the item on the skeleton root of its object 9, draws it, then its caption.
 s32 UiModelItem::render() {
     UiElement* anchor = getLink(9);
@@ -47,9 +142,8 @@ s32 UiModelItem::render() {
         obj->obj->entity->setRotation(&rot);
     }
     UiElement::render();
-    ObjectRecord_Props* desc;
     TextRenderer* text = gTextRenderer;
-    desc = props;
+    ObjectRecord_Props* desc = props;
     text->unkC = 1;
     if (desc != NULL) {
         char shape[8];
@@ -58,43 +152,27 @@ s32 UiModelItem::render() {
             text->unk14 = 5;
             text->scale = 1.6f;
             drawTextLines(desc->text, 1.6f);
-            text->font = 0;
         } else {
             char* caption = desc->text;
             if (caption != NULL) {
                 text->unk14 = 1;
                 text->draw(caption, this, 0.0f, 0.0f, 1.5f);
             }
-            text->font = 0;
         }
+        text->font = 0;
     }
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/ui_model_item", render__11UiModelItem);
-#endif
 
-// Blends the animated entity into animation `anim`.
-static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
-    e->blendAnim = anim;
-    e->flags &= ~0x4E0000;
-    e->flags |= 0x100000;
-    e->flags |= 0x400000;
+// True for the items "BY", "SBBY" and "BYWV".
+static inline s32 isCharacterItem(UiModelItem* e) {
+    return strcmp("BY", e->getProps()->names[UI_LINK_NAME]) == 0 || strcmp("SBBY", e->getProps()->names[UI_LINK_NAME]) == 0
+        || strcmp("BYWV", e->getProps()->names[UI_LINK_NAME]) == 0;
 }
 
-#ifdef NON_MATCHING
-// differs: s0/s1 swapped (this, the flag)
 // The boy's or the girl's animation for the "BY", "SBBY" and "BYWV" items.
 void UiModelItem::playCharacterAnim() {
-    s32 character = FALSE;
-    if (strcmp("BY", getProps()->names[UI_LINK_NAME]) == 0) {
-        character = TRUE;
-    } else if (strcmp("SBBY", getProps()->names[UI_LINK_NAME]) == 0) {
-        character = TRUE;
-    } else if (strcmp("BYWV", getProps()->names[UI_LINK_NAME]) == 0) {
-        character = TRUE;
-    }
-    if (character) {
+    if (isCharacterItem(this)) {
         AnimWorldObject* model = (AnimWorldObject*)obj;
         if (gGameSettings->unk18 == 0) {
             obj->obj->animEntity->setAnim((u8)model->data->indexOf(0xBD));
@@ -106,93 +184,4 @@ void UiModelItem::playCharacterAnim() {
             blendTo(obj->obj->animEntity, anim);
         }
     }
-}
-#else
-INCLUDE_ASM("src/seg2/ui_model_item", playCharacterAnim__11UiModelItem);
-#endif
-
-void UiModelItem::select() {
-    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xB7);
-    if (anim != 0xFF) {
-        obj->obj->animEntity->setAnim(anim);
-    }
-    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
-    if (anim != 0xFF) {
-        blendTo(obj->obj->animEntity, anim);
-    }
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_SELECT, 0);
-}
-
-void UiModelItem::focusOut() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
-}
-
-void UiModelItem::focusIn() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
-}
-
-UiModelItem::~UiModelItem() {
-}
-
-UiModelItem::UiModelItem() {
-    appear();
-}
-
-void UiModelItem::release() {
-    UiElement::release();
-}
-
-void UiModelItem::advance(s32 dt) {
-    obj->update(dt);
-}
-
-void UiModelItem::reset() {
-    UiElement::reset();
-    GolAnimatedEntity* e = obj->obj->animEntity;
-    e->flags |= 0x10000;
-    obj->obj->animEntity->setAnim(0);
-    playCharacterAnim();
-}
-
-void UiModelItem::vfunc74() {
-}
-
-void UiModelItem::vfunc73() {
-}
-
-void UiModelItem::vfunc72() {
-}
-
-void UiModelItem::vfunc71() {
-}
-
-void UiModelItem::releaseUp() {
-}
-
-s32 UiModelItem::pressUp() {
-    return 1;
-}
-
-void UiModelItem::releaseDown() {
-}
-
-s32 UiModelItem::pressDown() {
-    return 1;
-}
-
-void UiModelItem::releaseLeft() {
-}
-
-void UiModelItem::releaseRight() {
-}
-
-s32 UiModelItem::pressLeft() {
-    return 1;
-}
-
-s32 UiModelItem::pressRight() {
-    return 1;
 }

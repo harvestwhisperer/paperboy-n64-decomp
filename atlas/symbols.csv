@@ -31,6 +31,7 @@ _vt.11GameContext,rodata,,800005F8,800005F8,,src/main/game_context,,tentative,
 D_80000668,rodata,,80000668,80000668,,src/main/game_context,literal,auto,float 80
 D_8000066C,rodata,,8000066C,8000066C,,src/main/game_context,literal,auto,float 4
 D_80000670,rodata,,80000670,80000670,,src/main/game_close_archives,,auto,
+D_8000067C,rodata,,8000067C,8000067C,,pad/main_8000067C,,auto,linker padding after game_close_archives's .rodata
 _vt.15GameSessionBase,rodata,,80000680,80000680,,src/main/game_session_base,,tentative,
 D_80000718,rodata,,80000718,80000718,,pad/main_80000718,,auto,linker padding after tu_8E30's .rodata
 D_80000720,rodata,,80000720,80000720,,src/main/game_sub_context,literal,auto,string TITLES
@@ -2345,7 +2346,7 @@ shutdown__14MusAudioDriver,func,,8003D5AC,8003D5DC,,src/main/mus_audio_driver,,t
 MusAudioDriver_ThreadMain,func,,8003D6AC,8003D6DC,,src/main/mus_audio_driver,,tentative,
 MusAudioDriver_SetHeapId,func,,8003D76C,8003D79C,,src/main/mus_audio_driver,,tentative,
 syncAudioThread__14MusAudioDriver,func,,8003D778,8003D7A8,,src/main/mus_audio_driver,,tentative,
-update__14MusAudioDriver,func,,8003D7B8,8003D7E8,,src/main/mus_audio_driver,,tentative,
+update__14MusAudioDriverl,func,,8003D7B8,8003D7E8,,src/main/mus_audio_driver,,tentative,
 resumeAll__14MusAudioDriver,func,,8003D804,8003D834,,src/main/mus_audio_driver,,tentative,
 pauseAll__14MusAudioDriver,func,,8003D86C,8003D89C,,src/main/mus_audio_driver,,tentative,
 destroyListener__14MusAudioDriverP13SoundListener,func,,8003D8D8,8003D908,,src/main/mus_audio_driver,,tentative,
@@ -3470,6 +3471,7 @@ D_80072BC4,data,,80072BC4,80072C74,,pad/main_80072BC4,,auto,linker padding after
 gFontSetHeapId,data,,80072BD0,80072C80,,src/main/n64_font_set,global,tentative,heap id for Unk_800029A8's arrays (-1)
 D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after tu_2CD50's .data
 gTiledSurfaceHeapId,data,,80072BE0,80072C90,,src/main/n64_tiled_surface,,tentative,
+D_80072BE4,data,,80072BE4,80072C94,,pad/main_80072BE4,,auto,linker padding after n64_tiled_surface's .data
 gTiledSurfaceSetHeapId,data,,80072BF0,80072CA0,,src/main/n64_tiled_surface_set,,tentative,
 D_80072BF4,data,,80072BF4,80072CA4,,pad/main_80072BF4,,auto,linker padding after n64_tiled_surface_set's .data
 gMaterialSetHeapId,data,,80072C00,80072CB0,,src/main/n64_material_set,,tentative,
@@ -3533,24 +3535,26 @@ gGolStringTableHeapId,data,,80076630,800766E0,,src/main/gol_string_table,global,
 D_80076634,data,,80076634,800766E4,,pad/main_80076634,,auto,linker padding after tu_465A0's .data
 gIoErrorFormat,data,,80076640,800766F0,,src/main/gol_file_parser,,tentative,
 gParseErrorMessages,data,,80076644,800766F4,,src/main/gol_file_parser,,tentative,
-gContQueryMsg,data,,800766A0,80076750,,src/main/n64_controller_system,,tentative,
-gContReplyMsg,data,,800766C0,80076770,,src/main/n64_controller_system,,tentative,reply message the controller thread sends
-gPfsIsPlugMsg,data,,800766E0,80076790,,src/main/n64_controller_system,,tentative,
-gPfsInitPakMsg,data,,80076700,800767B0,,src/main/n64_controller_system,,tentative,
-gPfsAllocateFileMsg,data,,80076720,800767D0,,src/main/n64_controller_system,,tentative,
-gPfsFindFileMsg,data,,80076740,800767F0,,src/main/n64_controller_system,,tentative,
-gPfsDeleteFileMsg,data,,80076760,80076810,,src/main/n64_controller_system,,tentative,
-gPfsReadWriteFileMsg,data,,80076780,80076830,,src/main/n64_controller_system,,tentative,
-gPfsRepairIdMsg,data,,800767A0,80076850,,src/main/n64_controller_system,,tentative,
-gMotorInitMsg,data,,800767C0,80076870,,src/main/n64_controller_system,,tentative,
-gMotorStartMsg,data,,800767E0,80076890,,src/main/n64_controller_system,,tentative,
-gMotorStopMsg,data,,80076800,800768B0,,src/main/n64_controller_system,,tentative,
-gMotorForceStopMsg,data,,80076820,800768D0,,src/main/n64_controller_system,,tentative,
-gPfsNumFilesMsg,data,,80076840,800768F0,,src/main/n64_controller_system,,tentative,
-gPfsFileStateMsg,data,,80076860,80076910,,src/main/n64_controller_system,,tentative,
-gPfsFreeBlocksMsg,data,,80076880,80076930,,src/main/n64_controller_system,,tentative,
-gContThreadStarted,data,,800768A0,80076950,,src/main/n64_controller_system,,tentative,
-gContReadCallback,data,,800768A4,80076954,,src/main/n64_controller_system,,tentative,
+D_80076694,data,,80076694,80076744,,pad/main_80076694,,auto,linker padding after gol_file_parser's .data
+gContQueryMsg,data,,800766A0,80076750,,src/main/n64_controller_system,static,tentative,
+gContReplyMsg,data,,800766C0,80076770,,src/main/n64_controller_system,static,tentative,reply message the controller thread sends
+gPfsIsPlugMsg,data,,800766E0,80076790,,src/main/n64_controller_system,static,tentative,
+gPfsInitPakMsg,data,,80076700,800767B0,,src/main/n64_controller_system,static,tentative,
+gPfsAllocateFileMsg,data,,80076720,800767D0,,src/main/n64_controller_system,static,tentative,
+gPfsFindFileMsg,data,,80076740,800767F0,,src/main/n64_controller_system,static,tentative,
+gPfsDeleteFileMsg,data,,80076760,80076810,,src/main/n64_controller_system,static,tentative,
+gPfsReadWriteFileMsg,data,,80076780,80076830,,src/main/n64_controller_system,static,tentative,
+gPfsRepairIdMsg,data,,800767A0,80076850,,src/main/n64_controller_system,static,tentative,
+gMotorInitMsg,data,,800767C0,80076870,,src/main/n64_controller_system,static,tentative,
+gMotorStartMsg,data,,800767E0,80076890,,src/main/n64_controller_system,static,tentative,
+gMotorStopMsg,data,,80076800,800768B0,,src/main/n64_controller_system,static,tentative,
+gMotorForceStopMsg,data,,80076820,800768D0,,src/main/n64_controller_system,static,tentative,
+gPfsNumFilesMsg,data,,80076840,800768F0,,src/main/n64_controller_system,static,tentative,
+gPfsFileStateMsg,data,,80076860,80076910,,src/main/n64_controller_system,static,tentative,
+gPfsFreeBlocksMsg,data,,80076880,80076930,,src/main/n64_controller_system,static,tentative,
+gContThreadStarted,data,,800768A0,80076950,,src/main/n64_controller_system,static,tentative,
+gContReadCallback,data,,800768A4,80076954,,src/main/n64_controller_system,static,tentative,
+D_800768A8,data,,800768A8,80076958,,pad/main_800768A8,,auto,linker padding after n64_controller_system's .data
 gRomFileHalted,data,,800768B0,80076960,,src/main/rom_file,global,tentative,set by func_80048A30 (RomFile reads hang while set)
 gRomFileIoMesg,data,,800768B4,80076964,,src/main/rom_file,global,tentative,OSIoMesg of RomFile's PI DMA
 gRomFileDmaMsgBuf,data,,800768CC,8007697C,,src/main/rom_file,global,tentative,message buffer of D_800768D0
@@ -3563,6 +3567,7 @@ D_80076B44,data,,80076B44,80076BF4,,pad/main_80076B44,,auto,linker padding after
 gSoundFrontEnd,data,,80076B50,80076C00,,src/main/sound_front_end,,tentative,
 gLevelSoundSetsA,data,,80076B54,80076C04,,src/main/sound_front_end,,tentative,char[28][8] first sound set per level
 gLevelSoundSetsB,data,,80076C34,80076CE4,,src/main/sound_front_end,,tentative,char[28][8] second sound set per level
+D_80076D14,data,,80076D14,80076DC4,,pad/main_80076D14,,auto,linker padding after sound_front_end's .data
 gMusicPlayer,data,,80076D20,80076DD0,,src/main/music_player,,tentative,
 gSfxVoiceSerial,data,,80076D30,80076DE0,,src/main/sfx_voice,,tentative,
 D_80076D34,data,,80076D34,80076DE4,,pad/main_80076D34,,auto,linker padding after tu_4C630's .data
@@ -3687,15 +3692,16 @@ gAudioThread,bss,,800AE1C0,800AE270,,src/main/mus_audio_driver,static,tentative,
 gAudioThreadStack,bss,,800AE370,800AE420,,src/main/mus_audio_driver,static,tentative,
 gJamNameBuffer,bss,,800AE770,800AE820,,src/main/gol_file_source,,tentative,
 gJamLineBuffer,bss,,800AE780,800AE830,,src/main/gol_file_source,,tentative,
-gContRequestMQ,bss,,800AE7C0,800AE870,,src/main/n64_controller_system,,tentative,
-gContRequestMsgBuf,bss,,800AE7E0,800AE890,,src/main/n64_controller_system,,tentative,
-gContReplyMQ,bss,,800AE820,800AE8D0,,src/main/n64_controller_system,,tentative,
-gContReplyMsgBuf,bss,,800AE838,800AE8E8,,src/main/n64_controller_system,,tentative,
-gContSiMQ,bss,,800AE840,800AE8F0,,src/main/n64_controller_system,,tentative,
-gContSiMsgBuf,bss,,800AE858,800AE908,,src/main/n64_controller_system,,tentative,
-gContSpareMQ,bss,,800AE860,800AE910,,src/main/n64_controller_system,,tentative,
-gContSpareMsgBuf,bss,,800AE878,800AE928,,src/main/n64_controller_system,,tentative,
-gContScClient,bss,,800AE880,800AE930,,src/main/n64_controller_system,,tentative,
+gContRequestMQ,bss,,800AE7C0,800AE870,,src/main/n64_controller_system,static,tentative,
+gContRequestMsgBuf,bss,,800AE7E0,800AE890,,src/main/n64_controller_system,static,tentative,
+gContReplyMQ,bss,,800AE820,800AE8D0,,src/main/n64_controller_system,static,tentative,
+gContReplyMsgBuf,bss,,800AE838,800AE8E8,,src/main/n64_controller_system,static,tentative,
+gContSiMQ,bss,,800AE840,800AE8F0,,src/main/n64_controller_system,static,tentative,
+gContSiMsgBuf,bss,,800AE858,800AE908,,src/main/n64_controller_system,static,tentative,
+gContSpareMQ,bss,,800AE860,800AE910,,src/main/n64_controller_system,static,tentative,
+gContSpareMsgBuf,bss,,800AE878,800AE928,,src/main/n64_controller_system,static,tentative,
+gContScClient,bss,,800AE880,800AE930,,src/main/n64_controller_system,static,tentative,
+D_800AE888,bss,,800AE888,800AE938,,pad/main_800AE888,,auto,linker padding after n64_controller_system's .bss
 plr_player,bss,,800AE890,800AE940,0x14,lib/libmus/src/player,static,lib,
 max_channels,bss,,800AE8A4,800AE954,0x4,lib/libmus/src/player,static,lib,
 mus_voices,bss,,800AE8A8,800AE958,0x4,lib/libmus/src/player,static,lib,
@@ -4238,6 +4244,7 @@ D_800B5BDC,rodata,,800B5BDC,800B5C9C,,src/seg2/ui_command_item,,auto,
 D_800B5BE4,rodata,,800B5BE4,800B5CA4,,src/seg2/ui_command_item,,auto,
 D_800B5BE8,rodata,,800B5BE8,800B5CA8,,src/seg2/ui_command_item,,auto,
 _vt.13UiCommandItem,rodata,,800B5BF0,800B5CB0,,src/seg2/ui_command_item,,tentative,
+D_800B5E58,rodata,,800B5E58,800B5F18,,pad/seg2_800B5E58,,auto,linker padding after ui_command_item's .rodata
 D_800B5E60,rodata,,800B5E60,800B5F20,,src/seg2/ui_commands,,auto,object start before the first referenced label
 D_800B5E68,rodata,,800B5E68,800B5F28,,src/seg2/ui_commands,literal,auto,MCB0 (pakMenu)
 D_800B5E70,rodata,,800B5E70,800B5F30,,src/seg2/ui_commands,literal,auto,
@@ -8370,6 +8377,7 @@ gNextLevelName,data,,80127968,80127B68,,src/seg2/ui_commands,,tentative,
 gUiCommandRegistry,data,,80127970,80127B70,,src/seg2/ui_commands,,tentative,
 gUiCommandHandlers,data,,80127974,80127B74,,src/seg2/ui_commands,,tentative,
 gGeneralHeadlinesOnly,data,,80127AC0,80127CC0,,src/seg2/headline_db,,tentative,
+D_80127AC4,data,,80127AC4,80127CC4,,pad/seg2_80127AC4,,auto,linker padding after headline_db's .data
 gRoundHud,data,,80127AD0,80127CD0,,src/seg2/round_hud,,tentative,
 sLastClockSecond,data,,80127AD4,80127CD4,,src/seg2/round_hud,,tentative,
 gCrashQuips,data,,80127AD8,80127CD8,,src/seg2/round_hud,,tentative,

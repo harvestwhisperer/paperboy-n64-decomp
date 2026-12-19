@@ -5,7 +5,7 @@
   closes every archive of the app (`gGameContextPtr->unk48`, an `N64App`), then
   `GolStream::setCurrentDir("GAMEDATA")`. Both are inlined: `GolApp::closeArchives__6GolApp`'s loop
   and `setCurrentDir` (whose NULL test stays, the inlining being at RTL level).
-- Strings: `"GAMEDATA"` (`D_80000670`, still asm while the function is a draft).
+- Strings: `"GAMEDATA"` (`D_80000670`).
 - Data owned: none.
 - Types: none.
 - Versions: identical.
@@ -13,9 +13,8 @@
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `Game_CloseArchives` | closes the archives, `setCurrentDir("GAMEDATA")` | `Game_RunState` | NON_MATCHING tier 2 | |
+| `Game_CloseArchives` | closes the archives, `setCurrentDir("GAMEDATA")` | `Game_RunState` | matching | |
 
-## Open questions
-- The inlined loop keeps its test at the top (`j` back, induction variables reduced). A `for`
-  or `while` in an inline helper rotates; a `goto` loop keeps the shape but loses the strength
-  reduction. `GolApp::closeArchives__6GolApp` can't be declared `inline` while it has an asm label.
+## Notes
+- The inlined loop keeps its test at the top: its body declares a local (the archive). One function, the same code at `-O2`
+  and `-O3`.

@@ -10,6 +10,24 @@
 #include "src/main/name_utils.h"
 #include "src/seg2/game_state.h"
 
+SoundFrontEnd* gSoundFrontEnd = NULL;
+
+// The first sound set of each level.
+char gLevelSoundSetsA[28][8] = {
+    "Const", "Const", "Const", "Trailer", "Trailer", "Wild", "Wild",
+    "Docks", "Docks", "Haunted", "Haunted", "Boss1", "Const", "Const",
+    "Wild", "Wild", "Misc", "Misc", "Boss2", "Docks", "Docks",
+    "Haunted", "Haunted", "Trailer", "Trailer", "Alien", "Alien", "Boss3",
+};
+
+// The second sound set of each level.
+char gLevelSoundSetsB[28][8] = {
+    "Docks", "Docks", "Docks", "Misc", "Misc", "Misc", "Misc",
+    "Misc", "Misc", "Tesla", "Tesla", "Tesla", "Trailer", "Trailer",
+    "Misc", "Misc", "Wild", "Wild", "Misc", "Misc", "Misc",
+    "Grave", "Grave", "Misc", "Misc", "Misc", "Misc", "Alien",
+};
+
 // Starts the sound front end: the sound player with the sets "General", the level's two (or
 // "ui" outside a level) and "game", then the music player.
 void SoundFrontEnd::start() {
@@ -40,40 +58,22 @@ void SoundFrontEnd::start() {
     this->music->activate();
 }
 
-void SoundFrontEnd::stopAllSounds() {
-    this->sounds->stopAll();
+SoundFrontEnd::SoundFrontEnd() {
+    this->active = 0;
+    this->unk4 = 0;
+    this->sounds = NULL;
+    this->music = NULL;
+    this->unk10 = 0;
+    gSoundFrontEnd = this;
 }
 
-s32 SoundFrontEnd::isPaused() {
-    return this->unk4;
+SoundFrontEnd::~SoundFrontEnd() {
+    gSoundFrontEnd = NULL;
 }
 
-// Resumes the sound effects.
-void SoundFrontEnd::resume() {
-    if (this->unk4 != 0) {
-        this->sounds->resumeAll();
-        this->unk4 = 0;
-    }
+void SoundFrontEnd::attachListener() {
+    this->sounds->attachListener();
 }
-
-// Pauses the sound effects.
-void SoundFrontEnd::pause() {
-    if (this->unk4 == 0) {
-        this->sounds->pauseAll();
-        this->unk4 = 1;
-    }
-}
-
-#ifdef NON_MATCHING
-// Per frame: the audio manager, the sound player, the music tempo.
-void SoundFrontEnd::update(s32 arg) {  // differs: this/arg in s0/s1 swapped
-    gGameMusic->update();
-    this->sounds->update(arg);
-    this->music->applyTempo();
-}
-#else
-INCLUDE_ASM("src/main/sound_front_end", update__13SoundFrontEndl);
-#endif
 
 // Stops and deletes the music player and the sound player.
 void SoundFrontEnd::shutdown() {
@@ -90,21 +90,35 @@ void SoundFrontEnd::shutdown() {
     this->sounds = NULL;
 }
 
-void SoundFrontEnd::attachListener() {
-    this->sounds->attachListener();
+// Per frame: the audio manager, the sound player, the music tempo.
+void SoundFrontEnd::update(s32 dt) {
+    gGameMusic->update(dt);
+    this->sounds->update(dt);
+    this->music->applyTempo();
 }
 
-SoundFrontEnd::~SoundFrontEnd() {
-    gSoundFrontEnd = NULL;
+// Pauses the sound effects.
+void SoundFrontEnd::pause() {
+    if (this->unk4 == 0) {
+        this->sounds->pauseAll();
+        this->unk4 = 1;
+    }
 }
 
-SoundFrontEnd::SoundFrontEnd() {
-    this->active = 0;
-    this->unk4 = 0;
-    this->sounds = NULL;
-    this->music = NULL;
-    this->unk10 = 0;
-    gSoundFrontEnd = this;
+// Resumes the sound effects.
+void SoundFrontEnd::resume() {
+    if (this->unk4 != 0) {
+        this->sounds->resumeAll();
+        this->unk4 = 0;
+    }
+}
+
+s32 SoundFrontEnd::isPaused() {
+    return this->unk4;
+}
+
+void SoundFrontEnd::stopAllSounds() {
+    this->sounds->stopAll();
 }
 
 // The linker filled the rest of the word after the TU's last literal ("game").

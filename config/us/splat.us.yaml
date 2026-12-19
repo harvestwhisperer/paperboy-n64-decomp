@@ -71,6 +71,7 @@ segments:
       - [0x11B8, rodatabin, pad/main_800005B8]
       - [0x11C0, .rodata, src/main/game_context]
       - [0x1270, .rodata, src/main/game_close_archives]
+      - [0x127C, rodatabin, pad/main_8000067C]
       - [0x1280, .rodata, src/main/game_session_base]
       - [0x1318, rodatabin, pad/main_80000718]
       - [0x1320, .rodata, src/main/game_sub_context]
@@ -752,7 +753,8 @@ segments:
       - [0x737C4, databin, pad/main_80072BC4]
       - [0x737D0, .data, src/main/n64_font_set]
       - [0x737D4, databin, pad/main_80072BD4]
-      - [0x737E0, data, src/main/n64_tiled_surface]
+      - [0x737E0, .data, src/main/n64_tiled_surface]
+      - [0x737E4, databin, pad/main_80072BE4]
       - [0x737F0, .data, src/main/n64_tiled_surface_set]
       - [0x737F4, databin, pad/main_80072BF4]
       - [0x73800, .data, src/main/n64_material_set]
@@ -796,14 +798,17 @@ segments:
       - [0x77220, data, src/main/gol_file_source]
       - [0x77230, .data, src/main/gol_string_table]
       - [0x77234, databin, pad/main_80076634]
-      - [0x77240, data, src/main/gol_file_parser]
-      - [0x772A0, data, src/main/n64_controller_system]
+      - [0x77240, .data, src/main/gol_file_parser]
+      - [0x77294, databin, pad/main_80076694]
+      - [0x772A0, .data, src/main/n64_controller_system]
+      - [0x774A8, databin, pad/main_800768A8]
       - [0x774B0, .data, src/main/rom_file]
       - [0x774E8, databin, pad/main_800768E8]
       - [0x774F0, .data, src/main/heap_pool_global]
       - [0x77700, .data, src/main/operator_new]
       - [0x77744, databin, pad/main_80076B44]
-      - [0x77750, data, src/main/sound_front_end]
+      - [0x77750, .data, src/main/sound_front_end]
+      - [0x77914, databin, pad/main_80076D14]
       - [0x77920, data, src/main/music_player]
       - [0x77930, .data, src/main/sfx_voice]
       - [0x77934, databin, pad/main_80076D34]
@@ -867,7 +872,8 @@ segments:
       - { start: 0x79AE0, type: bss, vram: 0x800AE128, name: pad/main_800AE128 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE130, name: src/main/mus_audio_driver }
       - { start: 0x79AE0, type: bss, vram: 0x800AE770, name: src/main/gol_file_source }
-      - { start: 0x79AE0, type: bss, vram: 0x800AE7C0, name: src/main/n64_controller_system }
+      - { start: 0x79AE0, type: .bss, vram: 0x800AE7C0, name: src/main/n64_controller_system }
+      - { start: 0x79AE0, type: bss, vram: 0x800AE888, name: pad/main_800AE888 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE890, name: lib/libmus/src/player }
       - { start: 0x79AE0, type: bss, vram: 0x800AE8F8, name: pad/main_800AE8F8 }
       - { start: 0x79AE0, type: .bss, vram: 0x800AE900, name: lib/libmus/src/player_fx }
@@ -974,6 +980,7 @@ segments:
       - [0x7DD28, rodatabin, pad/seg2_800B5948]
       - [0x7DD40, .rodata, src/seg2/ui_background_item]
       - [0x7DFB0, .rodata, src/seg2/ui_command_item]
+      - [0x7E238, rodatabin, pad/seg2_800B5E58]
       - [0x7E240, .rodata, src/seg2/ui_commands]
       - [0x7E49C, rodatabin, pad/seg2_800B60BC]
       - [0x7E4A0, .rodata, src/seg2/headline_list]
@@ -1469,7 +1476,8 @@ segments:
       - [0xEFB70, .data, src/seg2/player_input]
       - [0xEFD20, databin, pad/seg2_80127940]
       - [0xEFD30, data, src/seg2/ui_commands]
-      - [0xEFEA0, data, src/seg2/headline_db]
+      - [0xEFEA0, .data, src/seg2/headline_db]
+      - [0xEFEA4, databin, pad/seg2_80127AC4]
       - [0xEFEB0, .data, src/seg2/round_hud]
       - [0xEFF0C, databin, pad/seg2_80127B2C]
       - [0xEFF10, data, src/seg2/ui_manager]

@@ -68,8 +68,10 @@ CFLAGS  := -quiet -G0 -O2
 # TUs the original built with -O3 (2.8.1: -O2 plus -finline-functions: small functions are
 # deferred to the end of the TU in reverse order, after the static constructor pair)
 O3_SRCS := \
+    src/main/controller_device.cpp \
     src/main/game_main.cpp \
     src/main/gol_animated_entity.cpp \
+    src/main/gol_file_parser.cpp \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
     src/main/input_event_queue.cpp \
@@ -77,14 +79,17 @@ O3_SRCS := \
     src/main/mus_sound_voice.cpp \
     src/main/n64_app.cpp \
     src/main/n64_camera.cpp \
+    src/main/n64_controller_system.cpp \
     src/main/n64_model.cpp \
     src/main/n64_offscreen_device.cpp \
     src/main/n64_platform.cpp \
     src/main/n64_render_context.cpp \
     src/main/n64_scene.cpp \
     src/main/n64_skeleton.cpp \
+    src/main/n64_tiled_surface.cpp \
     src/main/n64_tiled_surface_set.cpp \
     src/main/sfx_player.cpp \
+    src/main/sound_front_end.cpp \
     src/main/sound_source.cpp \
     src/main/string_hash_table.cpp \
     src/main/tiled_surface.cpp \
@@ -110,6 +115,8 @@ O3_SRCS := \
     src/seg2/game_object_manager.cpp \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
+    src/seg2/gol_bsp_model_entity.cpp \
+    src/seg2/headline_db.cpp \
     src/seg2/house.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \
@@ -140,9 +147,13 @@ O3_SRCS := \
     src/seg2/trail.cpp \
     src/seg2/trail_effect.cpp \
     src/seg2/tutorial.cpp \
+    src/seg2/ui_caption.cpp \
+    src/seg2/ui_command_item.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
     src/seg2/wander_motion.cpp \
+    src/seg2/ui_model_item.cpp \
+    src/seg2/ui_option_item.cpp \
     src/seg2/world_collision.cpp \
     src/seg2/world_object.cpp \
     src/seg3/level_sign.cpp \

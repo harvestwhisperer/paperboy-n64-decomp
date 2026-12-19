@@ -1393,3 +1393,28 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   one the variables' copies; with `||` all use the first (`testCollision__10GameObject...`).
 - The state classes' `enter`: the level's name goes through an inline helper (`getLevelName(level, out)`), which closes the open entry on the `char[8]` kept or
   recomputed (`enter__12PreGameState`, `enter__10PaperState`).
+- Two saved registers swapped between `this` and a parameter in a function of plain calls: the parameter goes to one more call, a
+  virtual one whose overrider ignores it. The copy to `$a1` is a no-op after allocation and disappears, its reference counts
+  (`update__13SoundFrontEndl`, `gGameMusic->update(dt)`).
+- Two values in each other's scratch registers (`$a0`/`$a1`) in a function that saves a parameter first (`addu $s2, $a1; andi $a1, $s2,
+  0xFFFF`): the masked value is the parameter itself (`s32 full = code; code &= 0xFFFF;`), which prefers its own register
+  (`onInput__16ControllerDevicelll`).
+- A result built in `$a0` and copied to `$v0` in the delay slot of the jump to the epilogue (`sw $a0; j; addu $v0, $a0`) where the other arms build
+  it in `$v0`: that arm leaves through a variable and a common `return value;` (local-alloc only prefers `$v0` for a direct copy), with a
+  loop note between the store and the assignment (`readInt__13GolFileParser`).
+- A local array's address kept in a saved register though it is a plain `$sp` offset (`addiu $s6, $sp, 0x768` ahead of the loop, after the one
+  of an inlined helper's result): `strcpy(buf, readString(&file))` with the helper returning the parser's string. An inlined call among the
+  arguments makes the others pseudos of their own, which cse shares and loop.c hoists; a helper that takes `buf` and copies inside
+  substitutes the address (`Headline_LoadPage`).
+- `x->colour = a == b ? 5 : 1;` loads the 1 before the branch or keeps the value in a register of its own, and moves every later register;
+  `if (a == b) x->colour = 5; else x->colour = 1;` gives the ROM's `j` over `li 1` and one merged store (`render` of `UiOptionItem`,
+  `UiCommandItem`, `UiCaption`).
+- `text->font = 0;` at the end of both arms against once after the `if`: the same code (reorg copies it into the jump's delay slot), one reference
+  less (`render__11UiModelItem`).
+- A vtable after the literals of a function small enough for `-O3`'s tail: the function was in place, so it read its globals and fields through
+  accessors (`render__13UiCommandItem`: 220 insns created against a limit of 216).
+- A dead `lw` of a field between a failed call and the next `case` label: `s32 kind = list->kind; list->kind = kind;` (`pickNext__10HeadlineDbPcPl`).
+- A large float function (`N64TiledSurface_DrawRegion`, 747 instructions, 522 off): floats both stored to the stack and kept in registers are the
+  elements of rectangles (`f32 box[4]`), written and read there; the spill slots' order gave the variables declared at the top (`start`, `scaleX`,
+  `scaleY`, `tileX1`). The last 224 were one thing: the same far register (`$f14`) for every x difference, `$f0` for every y one, is one `dx` and one
+  `dy` for the whole function.
