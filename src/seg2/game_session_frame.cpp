@@ -51,110 +51,159 @@
 #include "src/seg2/ui_commands.h"
 #include "ids/songs.h"
 
-INCLUDE_RODATA("src/seg2/game_session_frame", D_800B1700);
+u32 gSelectedLevel = 0;
 
-INCLUDE_RODATA("src/seg2/game_session_frame", D_800B1708);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
-INCLUDE_RODATA("src/seg2/game_session_frame", D_800B1710);
+static inline GameContext* context() {
+    return gGameContextPtr;
+}
 
-INCLUDE_RODATA("src/seg2/game_session_frame", D_800B1718);
+static inline GameSubContext* subContext() {
+    return gGameSubContext;
+}
 
-#ifdef NON_MATCHING
+static inline UiManager* uiManager() {
+    return gUiManager;
+}
+
+static inline MusicPlayer* music() {
+    return gMusicPlayer;
+}
+
+static inline ObjectNameTable* objectNames() {
+    return gObjectNameTable;
+}
+
+static inline RouteMap* routeMap() {
+    return gRouteMap;
+}
+
+static inline LevelInfo* levelAt(LevelTable* table, s32 i) {
+    return table->levels[i];
+}
+
+// The level's name, as its files have it.
+static inline void getLevelName(LevelInfo* level, char* out) {
+    Name8_ToBaseName(out, level->name);
+}
+
+// The time (ms) the last frame took.
+static inline u32 frameTime() {
+    return gGameContextPtr->unk48->unk90;
+}
+
 // Whether the session runs normally: not in a level (state 5) or cinema (6) whose title screen is
 // still up (GameSubContext::unk5F4).
 static inline s32 isRunning(GameSubContext* sub) {
-    s32 r = FALSE;
-    if ((sub->getState() != 5 && sub->getState() != 6) || sub->unk5F4 == 0) {
-        r = TRUE;
-    }
-    return r;
+    return (sub->getState() != 5 && sub->getState() != 6) || sub->unk5F4 == 0;
+}
+
+// Whether a level's or cinema's title screen is up.
+static inline s32 showsTitle(GameSubContext* sub) {
+    return (sub->getState() == 5 || sub->getState() == 6) && sub->unk5F4 != 0;
 }
 
 // Whether the UI takes a pause request: no screen up (UiManager::unk70) or the pause screen.
 static inline s32 canTogglePause(UiManager* ui) {
-    s32 r = FALSE;
-    if (ui->unk70 == 0 || ui->unkB4 != 0) {
-        r = TRUE;
-    }
-    return r;
+    return ui->unk70 == 0 || ui->unkB4 != 0;
+}
+
+static inline void setPauseShown(UiManager* ui, s32 on) {
+    ui->unkB4 = on;
+}
+
+static inline ObjectRecord_Props2* optionProps(GameObject* item) {
+    return (ObjectRecord_Props2*)item->props;
 }
 
 // vfunc13: the session's loop until GameSubContext::unk100 or unk4 ends it: per frame the input
 // (event 0: quit, 8: stop, 2: the pause menu "PARG" on or off, with the "PAGA"/"PAGM" options
 // set from the route map's arrows and map flags), the title screen of a level (closed by A or
 // Start, or after 5 s), update (vfunc14) and the track's drawing; then waits for the renderer.
-void GameSession::runFrame() {  // differs: 14 instructions longer: the event tests and flag helpers lay out differently
+void GameSession::runFrame() {
+    GameContext* game = gGameContextPtr;
     *(s32*)pad4 = 1;
     UiManager* ui = gUiManager;
-    N64App* app = gGameContextPtr->unk48;
-    GameSubContext* sub = &gGameContextPtr->unk54;
+    GameSubContext* sub = &game->unk54;
+    N64App* app = game->unk48;
     unk34->func_800F40D4(0);
     while (sub->unk100 == 0 && *(s32*)pad4 != 0) {
-        s32 event = -1;
         if (!app->updateFrame(this)) {
             break;
         }
+        s32 event = -1;
         if (isRunning(sub)) {
             event = unk4C->processEvents();
         }
-        if (event == 0) {
-            sub->unkB4 = 0;
-            *(s32*)pad4 = 0;
-        } else if (event == 8) {
-            *(s32*)pad4 = 0;
-        } else if (event == 2) {
-            GameSettings* settings = gGameSettings;
-            unk4C->setMode(0);
-            if (gGameSubContext->unkFC > 0) {
-                if (unk90 == 0) {
-                    if (canTogglePause(ui)) {
-                        if (settings->unkA8 != 0 && gTutorial->showing != 0) {
-                            ui->hideScreen();
-                        }
-                        unk28->setPaused(1);
-                        ui->showScreen("PARG");
-                        ui->unkB4 = 1;
-                        unk90 = 3;
-                        gMusicPlayer->setVolume(0);
-                        gSoundFrontEnd->pause();
-                        ObjectRecord_Props2* arrows =
-                            (ObjectRecord_Props2*)gObjectNameTable->find("PAGA")->props;
-                        if (gRouteMap->unk60 == 0) {
-                            arrows->index = 1;
-                        } else {
-                            arrows->index = 0;
-                        }
-                        ObjectRecord_Props2* map = (ObjectRecord_Props2*)gObjectNameTable->find("PAGM")->props;
-                        if (*(s32*)gRouteMap->pad64 != 0) {
-                            map->index = 0;
-                        } else {
-                            map->index = 1;
-                        }
-                    }
-                } else if (unk90 == 3) {
-                    if (canTogglePause(ui)) {
-                        if (ui->unk78 >= 4) {
-                            unk28->setPaused(0);
-                        }
-                        ui->hideScreen();
-                        ui->unkB4 = 0;
-                        unk4C->setMode(1);
-                        if (gPlayer != NULL) {
-                            gPlayer->unpause();
-                        }
-                        unk60->selectDriver(0);
-                        unk90 = 0;
-                        gMusicPlayer->setVolume(gGameSettings->musicVolume);
-                        gSoundFrontEnd->resume();
-                        if (settings->unkA8 != 0 && gTutorial->showing != 0) {
-                            ui->showScreen("TUDY");
-                        }
+        switch (event) {
+            case -1:
+                break;
+            case 0:
+                sub->unkB4 = 0;
+                // falls through
+            case 8:
+                *(s32*)pad4 = 0;
+                break;
+            case 2: {
+                GameSettings* settings = gGameSettings;
+                unk4C->setMode(0);
+                if ((s8)gGameSubContext->unkFC > 0) {
+                    switch (unk90) {
+                        case 0:
+                            if (canTogglePause(ui)) {
+                                if (settings->unkA8 != 0 && gTutorial->showing != 0) {
+                                    ui->hideScreen();
+                                }
+                                unk28->setPaused(1);
+                                ui->showScreen("PARG");
+                                setPauseShown(ui, 1);
+                                unk90 = 3;
+                                music()->setVolume(0);
+                                gSoundFrontEnd->pause();
+                                ObjectRecord_Props2* item = optionProps(objectNames()->find("PAGA"));
+                                if (gRouteMap->unk60) {
+                                    item->index = 0;
+                                } else {
+                                    item->index = 1;
+                                }
+                                item = optionProps(objectNames()->find("PAGM"));
+                                if (*(s32*)gRouteMap->pad64) {
+                                    item->index = 0;
+                                } else {
+                                    item->index = 1;
+                                }
+                            }
+                            break;
+                        case 3:
+                            if (canTogglePause(ui)) {
+                                if (ui->unk78 >= 4) {
+                                    unk28->setPaused(0);
+                                }
+                                ui->hideScreen();
+                                ui->unkB4 = 0;
+                                unk4C->setMode(1);
+                                if (gPlayer != NULL) {
+                                    gPlayer->unpause();
+                                }
+                                unk60->selectDriver(0);
+                                unk90 = 0;
+                                music()->setVolume(gGameSettings->musicVolume);
+                                gSoundFrontEnd->resume();
+                                if (settings->unkA8 != 0 && gTutorial->showing != 0) {
+                                    ui->showScreen("TUDY");
+                                }
+                            }
                     }
                 }
+                break;
             }
         }
-        if (!isRunning(sub)) {
-            unk8C += gGameContextPtr->unk48->unk90;
+        if (showsTitle(sub)) {
+            unk8C += frameTime();
             if (GameSession_IsAOrStartHeld() || unk8C >= 5000) {
                 sub->unk5F4 = 0;
                 func_800BFA74(0, 0);
@@ -174,24 +223,20 @@ void GameSession::runFrame() {  // differs: 14 instructions longer: the event te
     unk18->device->waitIdle();
     sub->unk100 = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/game_session_frame", runFrame__11GameSession);
-#endif
 
-#ifdef NON_MATCHING
-// Whether level `index` can be played: open and allowed at the difficulty, or every level is
-// unlocked (GameSubContext::unk120, cheat 0x2A).
-static inline s32 canPlayLevel(LevelTable* table, u8 index, GameSubContext* sub) {
-    s32 r = FALSE;
-    if ((table->isLevelOpen(index) && table->isAllowedAtDifficulty(index)) || sub->unk120 != 0) {
-        r = TRUE;
-    }
-    return r;
-}
-
-// Steps a ObjectRecord_Props2's current option against `off`/`on`: 0 for `off`, 1 for `on`.
+// The text of an option item's current choice.
 static inline const char* currentOption(ObjectRecord_Props2* props) {
     return props->options[props->index];
+}
+
+// Whether the round clock is held (RoundClock::unk8).
+static inline s32 isHeld(RoundClock* clock) {
+    return clock->unk8;
+}
+
+// The cinema to play next.
+static inline void setMovie(GameSubContext* sub, const char* name) {
+    strcpy(sub->unk1B0, name);
 }
 
 // vfunc14: one frame: the elapsed time (doubled by the rush cheat, halved by waking, at most 100
@@ -200,7 +245,7 @@ static inline const char* currentOption(ObjectRecord_Props2* props) {
 // screen, 0x24/0x25: the map and arrow options, 0x36..0x6B: the Controller Pak menu, ...), then
 // input, effects, UI, round clock (end of the round), objects, cameras, sound, collision and the
 // demo.
-void GameSession::update() {  // differs: 14 instructions longer; the switch is laid out differently
+void GameSession::update() {
     char name[8];
     u32 dt = gGameContextPtr->unk48->unk90;
     GameSubContext* sub = gGameSubContext;
@@ -209,8 +254,8 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
         dt *= 2;
     }
     if (gCheatCodes->waking) {
-        dt = (s32)dt / 2;
         if (gGameState->isInGame()) {
+            dt = (s32)dt / 2;
         }
     }
     if (dt > 100) {
@@ -231,11 +276,16 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
     s32 resume = 0;
     u32 result = gUiManager->updateResult();
     switch (result) {
+        case 0x00: case 0x01: case 0x02: case 0x03:
+            break;
         case 0x36: case 0x37: case 0x3A: case 0x3B: case 0x3C: case 0x3D: case 0x43: case 0x44:
         case 0x45: case 0x4A: case 0x4E: case 0x51: case 0x52: case 0x53: case 0x54: case 0x55:
         case 0x56: case 0x57: case 0x58: case 0x59: case 0x5A: case 0x5B: case 0x5C: case 0x5D:
         case 0x5E: case 0x5F: case 0x60: case 0x61: case 0x62: case 0x63: case 0x64: case 0x65:
-        case 0x66: case 0x67: case 0x68: case 0x69: case 0x6A: case 0x6B:
+        case 0x66: case 0x67: case 0x68: case 0x69: case 0x6A: case 0x6B: case 0x6C: case 0x6D:
+#if defined(VERSION_PAL)
+        case 0x6E: case 0x6F:
+#endif
             sub->unkA0->handleResult(result);
             break;
         case 0x04: case 0x05: case 0x06: case 0x07: case 0x08: case 0x09: case 0x0A: case 0x0B:
@@ -249,11 +299,13 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
                 noPak = TRUE;
             }
             if (noPak || gPakSaveMenu->touchPak()) {
-                if (canPlayLevel(gLevelTable, index, gGameSubContext)) {
+                s32 open = (gLevelTable->isLevelOpen(index) && gLevelTable->isAllowedAtDifficulty(index)) ||
+                    gGameSubContext->unk120 != 0;
+                if (open) {
                     pickLevel = 1;
                     gSelectedLevel = index;
                     GameSubContext* s = gGameSubContext;
-                    s->pad15C = s->countLevelFlags(gSelectedLevel);
+                    *(u8*)&s->pad15C = s->countLevelFlags(gSelectedLevel);
                     s->setNextState(3);
                 }
             }
@@ -278,46 +330,46 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
             gUiManager->showLevelSelect();
             break;
         case 0x20:
-            if (gUiManager->unkB4 == 0) {
-                resume = 1;
-                startLevel();
-            } else {
+            if (gUiManager->unkB4 != 0) {
                 gUiManager->hideScreen();
                 gUiManager->showScreen("PARG");
+            } else {
+                resume = 1;
+                startLevel();
             }
             break;
         case 0x48: {
-            UiManager* ui = gUiManager;
+            UiManager* ui = uiManager();
             if (gGameContextPtr->unk48->getControllerSystem()->count != 0) {
-                if (!gPakSaveMenu->isPakReady()) {
-                    ui->hideScreen();
-                    ui->showScreen("NMC0");
-                } else {
+                if (gPakSaveMenu->isPakReady()) {
                     ui->hideScreen();
                     ui->showScreen("TOP");
+                } else {
+                    ui->hideScreen();
+                    ui->showScreen("NMC0");
                 }
             }
             break;
         }
         case 0x46: {
-            UiManager* ui = gUiManager;
+            UiManager* ui = uiManager();
             ui->hideScreen();
-            if (!gPakSaveMenu->isPakReady()) {
-                ui->showScreen("NMD0");
-            } else {
+            if (gPakSaveMenu->isPakReady()) {
                 ui->showScreen("TOP");
+            } else {
+                ui->showScreen("NMD0");
             }
             break;
         }
         case 0x47: {
-            UiManager* ui = gUiManager;
+            UiManager* ui = uiManager();
             ui->hideScreen();
             ui->showScreen("TOP");
             break;
         }
         case 0x24: {
             ObjectRecord_Props2* props = (ObjectRecord_Props2*)gObjectNameTable->find("PAGM")->props;
-            RouteMap* map = gRouteMap;
+            RouteMap* map = routeMap();
             if (strcmp(currentOption(props), "Map: Off") == 0) {
                 *(s32*)map->pad64 = 0;
             } else if (strcmp(currentOption(props), "Map: On") == 0) {
@@ -380,11 +432,11 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
             resume = 1;
             break;
         case 0x22:
-            resume = 1;
             gMusicPlayer->setVolume(gGameSettings->musicVolume);
             gMusicPlayer->play(SONG_FILL05, 0);
             sub->unk5F0 = 1;
             startLevel();
+            resume = 1;
             break;
         case 0x30:
             sub->unk5F0 = 1;
@@ -432,12 +484,16 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
         gSelectedLevel = 1;
         sub->unk168 = 1;
     }
-    if (pickLevel == 1 && canPlayLevel(unk48, gSelectedLevel, sub)) {
-        sub->unk100 = 1;
-        sub->unk10C = 1;
-        sub->unk108 = 0;
-        sub->unkEC = gSelectedLevel;
-        return;
+    if (pickLevel == 1) {
+        s32 open = (unk48->isLevelOpen(gSelectedLevel) && unk48->isAllowedAtDifficulty(gSelectedLevel)) ||
+            sub->unk120 != 0;
+        if (open) {
+            sub->unk100 = 1;
+            sub->unk10C = 1;
+            sub->unk108 = 0;
+            sub->unkEC = gSelectedLevel;
+            return;
+        }
     }
     if (resume == 1) {
         gUiManager->unk70 = 1;
@@ -455,7 +511,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
     }
     unk28->updateFrameRate(dt);
     if (!unk28->isPaused()) {
-        if (unk28->unk8 == 0) {
+        if (!isHeld(unk28)) {
             unk28->update(dt);
             RoundClock* clock = unk28;
             s32 going = FALSE;
@@ -463,12 +519,12 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
                 going = TRUE;
             }
             if (!going) {
-                GameSubContext* s = gGameSubContext;
+                GameSubContext* s = subContext();
                 s->finishLevel();
                 if (s->unk168 != 0) {
                     s->setNextState(6);
                     s->unk5B0 = 1;
-                    strcpy(s->unk1B0, "TITLES");
+                    setMovie(s, "TITLES");
                 } else if (s->levelIndex == 0) {
                     s->unk178 = 5;
                 } else {
@@ -482,7 +538,7 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
                 }
             }
         }
-        if (unk28->unk8 == 0) {
+        if (!isHeld(unk28)) {
             unk34->update(dt);
         }
     }
@@ -490,16 +546,16 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
     unk34->updateBackdrop(dt);
     unk14->update(dt);
     if (!unk28->isPaused()) {
-        u32 left = dt;
         if (unk28->unk8 == 0) {
             unk2C->update(dt);
             unk18->func_800CA3D8(dt);
         }
-        while ((s32)left > 0) {
-            if (left <= 100) {
-                left = 0;
-            } else {
+        s32 left = dt;
+        while (left > 0) {
+            if ((u32)left > 100) {
                 left -= 100;
+            } else {
+                left = 0;
             }
         }
     }
@@ -507,24 +563,28 @@ void GameSession::update() {  // differs: 14 instructions longer; the switch is 
         if (unk6C != NULL) {
             unk6C->advance();
             if (unk6C->isFinished()) {
+#if defined(VERSION_PAL)
+                sub->unk178 = 8;
+#endif
                 sub->finishLevel();
             }
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/game_session_frame", update__11GameSession);
-#endif
 
-#if defined(VERSION_US)
-INCLUDE_RODATA("src/seg2/game_session_frame", D_800B1930);
-#endif
 
 // Starts the current level: its name into GameSubContext::unk17C, then state 6 (with the
 // level's name as the cinema to play) for a kind-7 level before GameSubContext::unk5B4 is set,
 // else state 5 with a random track (0x26..0x30) of music.
-#ifdef NON_MATCHING
-void GameSession::startLevel() {  // differs: unverified
+// Plays one of the level songs at random.
+static inline void playLevelSong(GameSubContext* sub) {
+    sub->setNextState(5);
+    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    sub->currentSong = (u16)(gRandTable[gRandIndex] % 11) + 0x26;
+    gMusicPlayer->play(sub->currentSong, 0);
+}
+
+void GameSession::startLevel() {
     char name[16];
     char levelName[8];
     char cinema[0x80];
@@ -532,45 +592,41 @@ void GameSession::startLevel() {  // differs: unverified
 
     sub->unk100 = 1;
     gRoundClock->setPaused(1);
-    LevelInfo* level = gLevelTable->levels[sub->levelIndex];
-    Name8_ToBaseName(levelName, level->name);
+    LevelInfo* level = levelAt(gLevelTable, sub->levelIndex);
+    getLevelName(level, levelName);
     Name8_ToString(name, levelName);
     strcpy(sub->unk17C, name);
-    if (sub->unk5B4 == 0 && level->kind == 7) {
+    if (sub->unk5B4 != 0) {
+        playLevelSong(sub);
+    } else if (level->kind == 7) {
         sub->setNextState(6);
         sub->unk5B0 = 5;
         strcpy(cinema, sub->unk17C);
         strcpy(sub->unk1B0, cinema);
     } else {
-        sub->setNextState(5);
-        gRandIndex = (gRandIndex + 1) & 0x3FF;
-        sub->currentSong = (u16)(gRandTable[gRandIndex] % 11) + 0x26;
-        gMusicPlayer->play(sub->currentSong, 0);
+        playLevelSong(sub);
     }
     if (sub->levelIndex == 0) {
         gRouteMap->loadHouses();
     }
 }
-#else
-INCLUDE_ASM("src/seg2/game_session_frame", startLevel__11GameSession);
-#endif
 
-void func_800BE8D8(void) {
-    gGameSubContext->unk100 = 1;
-}
-
-void GameSession::run() {
-    runFrame();
-}
-
-void GameSession::func_800BE914(s32 v) {
-    unk88 = v;
+GameSession* GameSession_Get(void) {
+    return gGameSession;
 }
 
 s32 GameSession::getPauseMenuState() {
     return unk90;
 }
 
-GameSession* GameSession_Get(void) {
-    return gGameSession;
+void GameSession::func_800BE914(s32 v) {
+    unk88 = v;
+}
+
+void GameSession::run() {
+    runFrame();
+}
+
+void func_800BE8D8(void) {
+    gGameSubContext->unk100 = 1;
 }

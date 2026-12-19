@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3158) ----
+// ---- .rodata (3157) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6744,7 +6744,6 @@ jtbl_80005F10 = 0x80005F10;
 D_80005F30 = 0x80005F30;
 D_80005F40 = 0x80005F40;
 D_80005F90 = 0x80005F90;
-D_800B1700 = 0x800B1700;
 D_800B1708 = 0x800B1708;
 D_800B1710 = 0x800B1710;
 D_800B1718 = 0x800B1718;
@@ -9154,7 +9153,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (499) ----
+// ---- .data (500) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9426,6 +9425,7 @@ osViClock = 0x80078EC8; // size:0x4
 __osShutdown = 0x80078ECC; // size:0x4
 __OSGlobalIntMask = 0x80078ED0; // size:0x4
 gSelectedLevel = 0x80125880;
+D_80125884 = 0x80125884;
 D_80125890 = 0x80125890;
 gGameSession = 0x80125894;
 gDebugText = 0x801258B0;
@@ -9814,3 +9814,6 @@ seg3_ROM_START = 0x000F19C0; // absolute:True
 jam_ROM_START = 0x001106A0; // absolute:True
 romfill_ROM_START = 0x00BDE740; // absolute:True
 seg3_VRAM_END = 0x80148370; // absolute:True
+
+// ---- constants (addresses code builds, not symbols) (1) ----
+D_800B1700 = 0x800B1700; // ignore:true
