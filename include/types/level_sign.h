@@ -1,9 +1,6 @@
 #ifndef LEVEL_SIGN_H
 #define LEVEL_SIGN_H
 
-// The vtable stays asm (INCLUDE_RODATA in level_sign): it keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/ui_element.h"
 #include "types/vector.h"
@@ -51,7 +48,7 @@ class LevelSign : public UiElement {
     void drawMedal();  // the medal
     void drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* level, s32 index);                   // the counts, "LEVEL COMPLETE!"
     void drawScore(LevelRecord* rec); // "SCORE"/"TOTAL"
-    void drawInfoPanel(UiElement* info, s8 index); // the info panel
+    void drawInfoPanel(UiElement* info, s32 index) asm("drawInfoPanel__9LevelSignP9UiElementSc"); // the info panel
     void findNextLocked();  // finds the first level not yet open
     static void setTextScale();
     void func_80139A7C() asm("func_80139A7C");

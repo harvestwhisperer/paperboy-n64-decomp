@@ -1,9 +1,6 @@
 #ifndef UI_LEVEL_INTRO_H
 #define UI_LEVEL_INTRO_H
 
-// The vtable stays asm (INCLUDE_RODATA in ui_level_intro): this keeps the compiler from emitting it.
-#pragma interface
-
 #include "common.h"
 #include "types/game.h"
 #include "types/ui_element.h"

@@ -1031,3 +1031,5 @@ pad/seg3_8012C998,pad,,,split,linker padding after movie_event's .rodata
 pad/seg3_8012C958,pad,,,split,linker padding after movie_light_event's .rodata
 pad/seg3_80148324,pad,,,split,linker padding after movie_model_event's .data
 pad/seg3_80148344,pad,,,split,linker padding after movie_set's .data
+pad/seg3_80148208,pad,,,split,linker padding after level_sign's .data
+pad/seg3_80148284,pad,,,split,linker padding after ui_level_intro's .data

@@ -328,25 +328,10 @@ mirrorY__5World,src/seg3/world,1,&pos is set up at the top of the function; the 
 bindEntityTracks__5WorldP14GolModelEntityP12World_Object,src/seg3/world,1,the slot's material table is computed before the track address
 finishEntry__13MenuNameEntry,src/seg3/menu_name_entry,1,the properties pointer and the field swap s0/s2
 render__15SoundMenuSlider,src/seg3/sound_menu_slider,1,s0/s1 swapped (the properties pointer and the flag)
-drawArrows__9LevelSign,src/seg3/level_sign,2,registers and scheduling: the link 7 element kept in s1; 1 instruction short
-drawMedal__9LevelSign,src/seg3/level_sign,2,registers and scheduling of the prologue; 4 instructions short
-drawCounts__9LevelSignP14LevelSlotFlagsP11LevelRecordP9LevelInfol,src/seg3/level_sign,1,"matches; shares its literals (""%d"", ""TOTAL"", ""DUMY"", ""MBOX"") with parked functions"
-drawScore__9LevelSignP11LevelRecord,src/seg3/level_sign,1,"matches; shares its literals (""%d"", ""TOTAL"", ""DUMY"") with parked functions"
-render__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 2 instructions short
-drawInfoPanel__9LevelSignP9UiElementSc,src/seg3/level_sign,2,registers and scheduling; 4 instructions short
-advance__9LevelSignl,src/seg3/level_sign,1,the byte at 0x15C loads into s0 instead of v1
-focusIn__9LevelSign,src/seg3/level_sign,1,the byte at 0x15C loads into s0 instead of v1
-select__9LevelSign,src/seg3/level_sign,2,the level index is masked once instead of at each call; registers
-pressRight__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 2 instructions short
-pressLeft__9LevelSign,src/seg3/level_sign,2,registers (the found element's copy); delay-slot use; 2 instructions short
-pressDown__9LevelSign,src/seg3/level_sign,2,registers and scheduling; 1 instruction short
 draw__10ScreenFadeP15GolRenderDevice,src/seg3/screen_fade,2,the ROM passes GolRenderDevice::vfunc34 a sixth argument (0) its declaration lacks
 update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
 startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
 removeItem__12UiScrollListSc,src/seg3/ui_scroll_list,1,s2/s3 swapped (the next item's properties and an index)
-render__12UiLevelIntro,src/seg3/ui_level_intro,1,s3/s4 swapped (this and the constant 1)
-drawHousesToHit__12UiLevelIntroP9LevelInfo,src/seg3/ui_level_intro,2,the ROM keeps a second copy of the text drawer (one more saved register)
-drawGoalAndTargets__12UiLevelIntro,src/seg3/ui_level_intro,1,"matches; shares ""%d"" with drawHousesToHit__12UiLevelIntroP9LevelInfo (asm)"
 draw__5MovieP15GolRenderDeviceUl,src/seg3/movie,2,the ROM also has the light loop's guard in the path without an ambient colour
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"

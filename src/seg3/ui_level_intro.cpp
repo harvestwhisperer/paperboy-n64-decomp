@@ -19,11 +19,47 @@
 #include "src/seg2/text_renderer.h"
 #include "src/seg3/ui_level_intro.h"
 
-// The goal texts of gLevelGoalTexts (its words point into this block).
-INCLUDE_RODATA("src/seg3/ui_level_intro", sLevelGoalStrings);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
-// Draws the intro: the goal text, the targets, the houses still to hit, "%VABT:GO" and the
-// character's caption from the level table.
+// The next draw marks the intro started.
+s32 gLevelIntroStartRequest = 0;
+
+// Each level's goal text.
+const char* gLevelGoalTexts[28] = {
+    "",
+    "",
+    "RACE TIME!%C\t FINISH WITH TIME%C\t ON THE CLOCK.",
+    "",
+    "RACE TIME! REACH%C\t ALL CHECKPOINTS WITH%C\t TIME ON THE CLOCK.",
+    "",
+    "Collect fireflies!",
+    "",
+    "Do stunts!",
+    "",
+    "Collect Brains!",
+    "The evil Dr. Tesla%C\t created a monster!%C\t Papers don't hurt it,%C\t but there must be%C\t a way to destroy it!",
+    "",
+    "DO STUNTS!",
+    "",
+    "Collect Frogs!",
+    "",
+    "Hit Animals!",
+    "Dr. Tesla's brain%C\t is in the big gorilla.%C\t Papers aren't enough%C\t to blow him up!",
+    "",
+    "Race around the%C\t docks 3 times and%C\t then up the Volcano!",
+    "",
+    "AHHHH!!! ZOMBIES!!!%C\t whack them!",
+    "",
+    "CHASE THE BOMBER'S%C\t CAR! RUN INTO TNT!%C\t AVOID BOMBS!",
+    "",
+    "HIT ALIENS!",
+    "The Aliens have%C\t kidnapped %P!%C\t Defeat all the aliens!%C\t Thwart their evil!%C\t Save the world!",
+};
+
+// The level table, read anew at each use.
 static inline LevelTable* levelTable() {
     return gLevelTable;
 }
@@ -35,8 +71,123 @@ static inline void drawCaption(TextRenderer* text, UiElement* e, const char* str
     e->drawTextLines(str, 1.6f);
 }
 
-#ifdef NON_MATCHING
-s32 UiLevelIntro::render() {  // differs: s3/s4 swapped (this, the constant 1)
+// The round state, read anew at each use.
+static inline GameSubContext* getSub() {
+    return gGameSubContext;
+}
+
+void UiLevelIntro::releaseRight() {
+}
+
+void UiLevelIntro::releaseLeft() {
+}
+
+void UiLevelIntro::releaseDown() {
+}
+
+void UiLevelIntro::releaseUp() {
+}
+
+s32 UiLevelIntro::isStarted() {
+    return started;
+}
+
+void UiLevelIntro::reset() {
+    UiElement::reset();
+    gLevelIntroStartRequest = 0;
+    RouteMap* map = gRouteMap;
+    focused = 0;
+    unk1A0 = 0.0f;
+    unk1A4.unk0 = 0;
+    unk1A4.unk4 = 0;
+    unk1AC.unk0 = 0;
+    unk1AC.unk4 = 0;
+    unk1AC.unk8 = 0;
+    started = 0;
+    map->unk58 = 1;
+    map->unk54 = 0;
+}
+
+void UiLevelIntro::release() {
+    UiElement::release();
+}
+
+UiLevelIntro::UiLevelIntro() {
+    unk188 = 0;
+    unk18C = 1000;
+}
+
+UiLevelIntro::~UiLevelIntro() {
+}
+
+// Gains the focus: keeps some of the round's state and shows the route map.
+void UiLevelIntro::focusIn() {
+    RouteMap* map = gRouteMap;
+    focused = 1;
+    unk1B8 = *(GameSubContext_Sub*)getSub()->pad198;
+    unk194 = getSub()->unk18C;
+    unk1A4 = *(UiLevelIntro_Pair*)&map->pad647[1];
+    unk1A0 = *(f32*)&getSub()->unk188;
+    unk1AC = getSub()->unk1A4;
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
+    map->unk44 = 1;
+    map->countShownHouses();
+}
+
+void UiLevelIntro::focusOut() {
+    focused = 0;
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
+}
+
+// Action 0: hides the route map; the next draw marks the intro started.
+void UiLevelIntro::select() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
+    RouteMap* map = gRouteMap;
+    map->unk44 = 0;
+    map->unk54 = 0;
+    gLevelIntroStartRequest = 1;
+}
+
+s32 UiLevelIntro::pressUp() {
+    return 1;
+}
+
+s32 UiLevelIntro::pressDown() {
+    return 1;
+}
+
+void UiLevelIntro::vfunc74() {
+}
+
+void UiLevelIntro::vfunc71() {
+}
+
+void UiLevelIntro::vfunc72() {
+}
+
+void UiLevelIntro::vfunc73() {
+}
+
+s32 UiLevelIntro::pressRight() {
+    return 1;
+}
+
+s32 UiLevelIntro::pressLeft() {
+    return 1;
+}
+
+void UiLevelIntro::func_8013B6AC() {
+}
+
+void UiLevelIntro::advance(s32 steps) {
+}
+
+// Draws the intro: the goal text, the targets, the houses still to hit, "%VABT:GO" and the
+// character's caption from the level table.
+s32 UiLevelIntro::render() {
     LevelTable* table = levelTable();
     RouteMap* map = gRouteMap;
     gObjectNameTable->find("BY")->obj->obj->animEntity->speed = 0.0f;
@@ -59,20 +210,19 @@ s32 UiLevelIntro::render() {  // differs: s3/s4 swapped (this, the constant 1)
     drawCaption(text, caption, level->title);
     drawGoalAndTargets();
     drawHousesToHit(level);
-    if (gLevelIntroStartRequest != 0) {
-        started = 1;
-    }
+    do {
+        if (gLevelIntroStartRequest != 0) {
+            started = 1;
+        }
+    } while (0);
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg3/ui_level_intro", render__12UiLevelIntro);
-#endif
 
 // The route map's houses still to hit ("HIT %d", by the "MBOX" object), or "LEVEL COMPLETE!
 // PLAY FOR HIGH SCORES!" once all are; only for levels of kind 0.
-#ifdef NON_MATCHING
-void UiLevelIntro::drawHousesToHit(LevelInfo* level) {  // differs: the ROM keeps a second copy of `text` (one more saved register)
+void UiLevelIntro::drawHousesToHit(LevelInfo* level) {
     TextRenderer* text = gTextRenderer;
+    TextRenderer* t2 = text;
     if (level->kind == 0) {
         RouteMap* map = gRouteMap;
         u8 hit = map->shownCount;
@@ -94,43 +244,19 @@ void UiLevelIntro::drawHousesToHit(LevelInfo* level) {  // differs: the ROM keep
             box->render();
             box->disappear();
         } else {
-            text->unk14 = 5;
-            text->scale = 2.0f;
-            text->drawShadowed("LEVEL", this, 1.0f, 3.0f, 1.5f);
-            text->drawShadowed("COMPLETE!", this, 1.0f, 1.0f, 1.5f);
-            text->drawShadowed("PLAY", this, 1.0f, -1.0f, 1.5f);
-            text->drawShadowed("FOR HIGH", this, 1.0f, -3.0f, 1.5f);
-            text->drawShadowed("SCORES!", this, 1.0f, -5.0f, 1.5f);
+            t2->unk14 = 5;
+            t2->scale = 2.0f;
+            t2->drawShadowed("LEVEL", this, 1.0f, 3.0f, 1.5f);
+            t2->drawShadowed("COMPLETE!", this, 1.0f, 1.0f, 1.5f);
+            t2->drawShadowed("PLAY", this, 1.0f, -1.0f, 1.5f);
+            t2->drawShadowed("FOR HIGH", this, 1.0f, -3.0f, 1.5f);
+            t2->drawShadowed("SCORES!", this, 1.0f, -5.0f, 1.5f);
         }
     }
 }
-#else
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B47C);
-INCLUDE_ASM("src/seg3/ui_level_intro", drawHousesToHit__12UiLevelIntroP9LevelInfo);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B484);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B490);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B498);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4A0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4AC);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4B4);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4C0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4C8);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4CC);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4D0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4D4);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4D8);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4DC);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4E0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4E4);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4E8);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4EC);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4F0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4F4);
-#endif
 
 // The level's goal text, and its gold/silver/bronze targets in the level's unit.
-#ifdef NON_MATCHING
-void UiLevelIntro::drawGoalAndTargets() {  // differs: matches; shares "%d" with drawHousesToHit (asm)
+void UiLevelIntro::drawGoalAndTargets() {
     u32 index = gGameSubContext->levelIndex;
     LevelTable* table = gLevelTable;
     LevelInfo* level = table->levels[index];
@@ -213,143 +339,4 @@ void UiLevelIntro::drawGoalAndTargets() {  // differs: matches; shares "%d" with
         text->unkC = 0;
         text->draw(buf, this, 3.0f, -6.75f, 1.5f);
     }
-}
-
-#else
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B4F8);
-INCLUDE_ASM("src/seg3/ui_level_intro", drawGoalAndTargets__12UiLevelIntro);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B524);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B52C);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B534);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B53C);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B544);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B548);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B550);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B558);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B55C);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B560);
-INCLUDE_RODATA("src/seg3/ui_level_intro", jtbl_8012B568);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5CC);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5D0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5D4);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5D8);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5DC);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5E0);
-INCLUDE_RODATA("src/seg3/ui_level_intro", D_8012B5E4);
-#endif
-
-void UiLevelIntro::advance(s32 steps) {
-}
-
-void UiLevelIntro::func_8013B6AC() {
-}
-
-s32 UiLevelIntro::pressLeft() {
-    return 1;
-}
-
-s32 UiLevelIntro::pressRight() {
-    return 1;
-}
-
-void UiLevelIntro::vfunc73() {
-}
-
-void UiLevelIntro::vfunc72() {
-}
-
-void UiLevelIntro::vfunc71() {
-}
-
-void UiLevelIntro::vfunc74() {
-}
-
-s32 UiLevelIntro::pressDown() {
-    return 1;
-}
-
-s32 UiLevelIntro::pressUp() {
-    return 1;
-}
-
-// Action 0: hides the route map; the next draw marks the intro started.
-void UiLevelIntro::select() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
-    RouteMap* map = gRouteMap;
-    map->unk44 = 0;
-    map->unk54 = 0;
-    gLevelIntroStartRequest = 1;
-}
-
-void UiLevelIntro::focusOut() {
-    focused = 0;
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
-}
-
-// The round state, read anew at each use.
-static inline GameSubContext* getSub() {
-    return gGameSubContext;
-}
-
-// Gains the focus: keeps some of the round's state and shows the route map.
-void UiLevelIntro::focusIn() {
-    RouteMap* map = gRouteMap;
-    focused = 1;
-    unk1B8 = *(GameSubContext_Sub*)getSub()->pad198;
-    unk194 = getSub()->unk18C;
-    unk1A4 = *(UiLevelIntro_Pair*)&map->pad647[1];
-    unk1A0 = *(f32*)&getSub()->unk188;
-    unk1AC = getSub()->unk1A4;
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
-    map->unk44 = 1;
-    map->countShownHouses();
-}
-
-INCLUDE_RODATA("src/seg3/ui_level_intro", _vt.12UiLevelIntro);
-
-UiLevelIntro::~UiLevelIntro() {
-}
-
-UiLevelIntro::UiLevelIntro() {
-    unk188 = 0;
-    unk18C = 1000;
-}
-
-void UiLevelIntro::release() {
-    UiElement::release();
-}
-
-void UiLevelIntro::reset() {
-    UiElement::reset();
-    gLevelIntroStartRequest = 0;
-    RouteMap* map = gRouteMap;
-    focused = 0;
-    unk1A0 = 0.0f;
-    unk1A4.unk0 = 0;
-    unk1A4.unk4 = 0;
-    unk1AC.unk0 = 0;
-    unk1AC.unk4 = 0;
-    unk1AC.unk8 = 0;
-    started = 0;
-    map->unk58 = 1;
-    map->unk54 = 0;
-}
-
-s32 UiLevelIntro::isStarted() {
-    return started;
-}
-
-void UiLevelIntro::releaseUp() {
-}
-
-void UiLevelIntro::releaseDown() {
-}
-
-void UiLevelIntro::releaseLeft() {
-}
-
-void UiLevelIntro::releaseRight() {
 }

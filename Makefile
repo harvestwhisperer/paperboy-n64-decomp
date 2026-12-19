@@ -70,7 +70,8 @@ CFLAGS  := -quiet -G0 -O2
 O3_SRCS := src/main/n64_app.cpp src/main/gol_font_base.cpp src/main/tiled_surface.cpp src/main/game_main.cpp \
            src/seg3/movie_event.cpp src/seg3/movie_light_event.cpp src/seg3/movie_ambient_event.cpp \
            src/seg3/movie_camera_event.cpp src/seg3/movie_placement_event.cpp src/seg3/movie_model_event.cpp \
-           src/seg3/movie_set.cpp src/seg3/material_anim.cpp src/seg3/movie.cpp
+           src/seg3/movie_set.cpp src/seg3/material_anim.cpp src/seg3/movie.cpp \
+           src/seg3/level_sign.cpp src/seg3/ui_level_intro.cpp
 cflags_for = $(if $(filter $(1),$(O3_SRCS)),$(subst -O2,-O3,$(CFLAGS)),$(CFLAGS))
 ASN64   := $(PYTHON) tools/modern-asn64/modern-asn64.py
 CPPFLAGS := -nostdinc -undef -D__GNUC__=2 -D__OPTIMIZE__ -Dmips -D__mips__ -D__mips \

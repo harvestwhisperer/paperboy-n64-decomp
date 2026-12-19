@@ -9152,7 +9152,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (462) ----
+// ---- .data (464) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9602,8 +9602,10 @@ gLevelSignTurnEnded = 0x80148408;
 gLevelSignBlink = 0x8014840C;
 gLevelSignBlinkPhase = 0x80148410;
 gLevelSignBlinkTimer = 0x80148414;
+D_80148208 = 0x80148418;
 gLevelIntroStartRequest = 0x80148420;
 gLevelGoalTexts = 0x80148424;
+D_80148284 = 0x80148494;
 gTitleSceneAngle = 0x801484A0;
 gResultsStep = 0x801484B0;
 sSecretCodes = 0x801484B4;

@@ -9749,8 +9749,10 @@ gLevelSignTurnEnded,data,,801481F8,80148408,,src/seg3/level_sign,,tentative,the 
 gLevelSignBlink,data,,801481FC,8014840C,,src/seg3/level_sign,,tentative,blink on (GameSubContext::func_80008F50 passes 3)
 gLevelSignBlinkPhase,data,,80148200,80148410,,src/seg3/level_sign,,tentative,blink phase (1)
 gLevelSignBlinkTimer,data,,80148204,80148414,,src/seg3/level_sign,,tentative,blink timer (ms); the next two words are junk (0 and an addu)
+D_80148208,data,,80148208,80148418,,pad/seg3_80148208,,auto,linker padding after level_sign's .data
 gLevelIntroStartRequest,data,,80148210,80148420,,src/seg3/ui_level_intro,,tentative,
 gLevelGoalTexts,data,,80148214,80148424,,src/seg3/ui_level_intro,,tentative,
+D_80148284,data,,80148284,80148494,,pad/seg3_80148284,,auto,linker padding after ui_level_intro's .data
 gTitleSceneAngle,data,,80148290,801484A0,,src/seg3/ui_title_screen,,tentative,
 gResultsStep,data,,801482A0,801484B0,,src/seg3/ui_round_results,,tentative,
 sSecretCodes,data,,801482A4,801484B4,,src/seg3/ui_round_results,,tentative,
