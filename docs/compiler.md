@@ -1423,3 +1423,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   before it are member initialisers (`__10ObjectDesc`, `ObjectDesc_Names`).
 - `names[i].isEmpty()` through an inline method keeps the loop top-tested, the element's address summed for the test and stepped
   apart for the body (`setName__10ObjectDescPCc`).
+- `j <own function>` at the end, with no frame: a loop whose body calls an inline function, tested at the top, whose label is the function's
+  first instruction (`while (*src != '\0') { *dst++ = to_lower(*src++); }`, `Str_CopyLower`; not a tail call, and closes the open entry).
+  The compiler does turn `return f(...)` into a jump in a function with a result, but `$v0` is then live at the end.
+- An empty function with a frame (`addiu $sp, -0x18; jr; addiu $sp, 0x18`): calls in an `if (0)`, deleted after their argument area was
+  counted; the epilogue's slot is filled only when the deleted code used a parameter (`func_800F4D48`).

@@ -8430,6 +8430,7 @@ D_801286D8,data,,801286D8,801288E8,,pad/seg2_801286D8,,auto,linker padding after
 gGameObjectManager,data,,801286E0,801288F0,,src/seg2/game_object_manager,,tentative,
 D_801286E4,data,,801286E4,801288F4,,pad/seg2_801286E4,,auto,linker padding after game_object_manager's .data (0x2C zero bytes)
 gObjectDescDb,data,,80128710,80128920,,src/seg2/object_desc_db,,tentative,
+D_80128714,data,,80128714,80128924,,pad/seg2_80128714,,auto,linker padding after object_desc_db's .data
 gRoute,data,,80128720,80128930,,src/seg2/route,,tentative,
 D_80128724,data,,80128724,80128934,,pad/seg2_80128724,,auto,linker padding after route's .data (0x1C zero bytes)
 gTricks,data,,80128740,80128950,,src/seg2/player,,tentative,
