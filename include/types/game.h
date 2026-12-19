@@ -323,7 +323,7 @@ class GameSubContext {
 
     void resetProgress();
     void init();
-    u32 getScoreTotal(s32);
+    u32 getScoreTotal() asm("getScoreTotal__14GameSubContextl");
     void takeDamage(s32);
     void updateUnlockedLevels();
     void resetUnlockedLevels();

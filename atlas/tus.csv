@@ -487,7 +487,8 @@ pad/seg2_800CBFA4,pad,94384-94390,944B4-944C0,split,linker padding: junk bytes
 src/seg2/object_name_table,game,94390-949E0,944C0-94B10,split,pad
 src/seg2/id_list,game,949E0-94A9C,94B10-94BCC,split,review
 pad/seg2_800CC6BC,pad,94A9C-94AA0,94BCC-94BD0,split,linker padding: junk bytes
-src/seg2/level_table,game,94AA0-96378,94BD0-964A8,split,pad
+src/seg2/level_table,game,94AA0-96190,94BD0-962C0,split,pad
+src/seg2/level_info,game,96190-96378,962C0-964A8,split,"LevelInfo: pad-less cut, LevelTable calls its getters, which one -O3 TU would inline; 16-aligned"
 pad/seg2_800CDF98,pad,96378-96380,964A8-964B0,split,linker padding: junk bytes
 src/seg2/long_name_table,game,96380-967E8,964B0-96918,split,pad
 pad/seg2_800CE408,pad,967E8-967F0,96918-96920,split,linker padding: junk bytes
@@ -571,8 +572,9 @@ src/seg2/object_desc_db,game,BCFA0-BD778,BD1A0-BD978,split,pad
 pad/seg2_800F5398,pad,BD778-BD780,BD978-BD980,split,linker padding: junk bytes
 src/seg2/billboard_object,game,BD780-BD99C,BD980-BDB9C,split,pad
 pad/seg2_800F55BC,pad,BD99C-BD9A0,BDB9C-BDBA0,split,linker padding: junk bytes
-src/seg2/house_events,game,BD9A0-BE2F0,BDBA0-BE4F0,split,pad
-src/seg2/route,game,BE2F0-BFF48,BE4F0-C0148,split,"junk; possible cut before func_800F7A40 (byte-set class like tu_B3770); no section evidence, kept whole"
+src/seg2/house_events,game,BD9A0-BEE10,BDBA0-BF010,split,pad; House (-O3)
+src/seg2/route,game,BEE10-BFE20,BF010-C0020,split,"pad-less cut: -O3 order (updateStats, restoreSaved, finish in place, then the reversed tail); 16-aligned"
+src/seg2/byte_set,game,BFE20-BFF48,C0020-C0148,split,pad-less cut: the Route constructor ends the tail before it; 16-aligned
 pad/seg2_800F7B68,pad,BFF48-BFF50,C0148-C0150,split,linker padding: junk bytes
 src/seg2/game_object,game,BFF50-C2E48,C0150-C3048,split,pad
 pad/seg2_800FAA68,pad,C2E48-C2E50,C3048-C3050,split,linker padding: junk bytes
@@ -1051,3 +1053,4 @@ pad/seg3_80129DEC,pad,,,split,linker padding after screen_fade's .rodata
 pad/seg2_8012770C,pad,,,split,linker padding after input_router's .data
 pad/main_80076D54,pad,,,split,linker padding after sfx_player's .data
 pad/main_800054E8,pad,,,split,linker padding after sfx_player's .rodata
+pad/seg2_80127484,pad,,,split,linker padding after level_table's .data

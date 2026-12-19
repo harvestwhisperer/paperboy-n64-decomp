@@ -8,7 +8,7 @@ for f in $U; do
     atlas/symbols.csv|atlas/tus.csv|research/nonmatching/tiers.csv) python3 tools/merge_resolve.py csv $f >/dev/null && git add $f;;
     config/*/splat.*.yaml) python3 tools/merge_resolve.py yaml $f >/dev/null && git add $f;;
     config/*/const_syms.ld|config/*/symbol_addrs.txt) ;;
-    docs/compiler.md|docs/version_diffs.md) sed -i '/^<<<<<<< /d;/^=======$/d;/^>>>>>>> /d' $f && git add $f;;
+    Makefile|atlas/renames.csv|docs/compiler.md|docs/version_diffs.md) sed -i '/^<<<<<<< /d;/^=======$/d;/^>>>>>>> /d' $f && git add $f;;
     src/*/tu_*.h) python3 tools/merge_resolve.py header $f >/dev/null && git add $f;;
   esac
 done

@@ -2441,7 +2441,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BB9E4	D_800BB9E4	rodata	src/seg2/homing_motion	ref	src/seg2/homing_motion
 800BB9E8	_vt.12HomingMotion	rodata	src/seg2/homing_motion	ref	src/seg2/homing_motion
 800BBA20	D_800BBA20	rodata	src/seg2/path	edge	
-800BBA2C	gPathUp	rodata	src/seg2/path	ref	src/seg2/path
+800BBA2C	D_800BBA2C	rodata	src/seg2/path	ref	src/seg2/path
 800BBA38	D_800BBA38	rodata	src/seg2/path	ref	src/seg2/path
 800BBA3C	D_800BBA3C	rodata	src/seg2/path	ref	src/seg2/path
 800BBA40	D_800BBA40	rodata	src/seg2/path	ref	src/seg2/path

@@ -12,7 +12,6 @@ struct House;
 extern "C" {
 #endif
 u8 Route_HouseIndex(House* house);
-extern const char D_800B8B68[]; // ".scb"
 #ifdef __cplusplus
 }
 #endif

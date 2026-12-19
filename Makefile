@@ -80,13 +80,20 @@ O3_SRCS := \
     src/main/n64_tiled_surface_set.cpp \
     src/main/sfx_player.cpp \
     src/main/tiled_surface.cpp \
+    src/seg2/byte_set.cpp \
     src/seg2/controller_pak_menu.cpp \
     src/seg2/game_object_manager.cpp \
+    src/seg2/house_events.cpp \
     src/seg2/input_handler.cpp \
     src/seg2/input_router.cpp \
+    src/seg2/level_info.cpp \
+    src/seg2/level_table.cpp \
+    src/seg2/path.cpp \
+    src/seg2/route.cpp \
     src/seg2/route_map.cpp \
     src/seg2/text_renderer.cpp \
     src/seg2/track_obj_manager.cpp \
+    src/seg2/tutorial.cpp \
     src/seg2/ui_commands.cpp \
     src/seg2/ui_element.cpp \
     src/seg3/level_sign.cpp \

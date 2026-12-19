@@ -12,28 +12,30 @@
 - Types: `include/types/level_table.h` (replaces game.h's `Unk_80127330`/`_Entry`; game_sub_context
   follows).
 
+## Structure
+Two `-O3` TUs (pass 14), both whole, data included:
+- `level_table` (60 functions): `load` to `LevelTable_InitFarClips` in place, then the vtable, then the reversed tail
+  from `isTargetReached` to `getLastGrade` (the getters are written first). The functions called and not inlined give the
+  place of the large ones: they come after `calcRemaining` and before `updateGrade` and `getExtraScore`.
+- `level_info` (`LevelInfo`'s 8 functions, 0x800CDDB0 on; cut without a pad, 16-aligned): LevelTable calls its
+  three-instruction getters, which one `-O3` TU would inline.
+
+The large functions read their globals and fields through inline getters: that is what gives the register copies
+(`gGameSubContext`, the round summary) and keeps `calcGrade`, `beginRoundSummary` and `endRoundSummary` over the `-O3`
+limit of 72.
+
 ## Functions
-- Matching (45): LevelTable_InitFarClips, CD56C, CD5D8, CD658, CD690, CD720 (qsort comparator), CD780,
-  CD788, CD808, CD8A8, CDA50 (`vfunc1`), CDA70 (append a level, returns it), CDBC8,
-  CDBD4..CDC98, CDCB4, CDCE0..CDD58, CDD64, CDD7C (`vfunc2`), CDD88, CDD94, CDDA4, and the level
-  methods CDDB0 (a random entry of unk40), CDE04..CDE30, CDEF0 (constructor, asm label).
-- NON_MATCHING tier 1 (match, wait for names): CDB20 (destructor), CDB4C (constructor),
-  CDE8C (level destructor).
-- Pass 4 (the 20 left as asm): matching CCC0C (kind bonus), CCD18 (goal met), CCE40 (grade
-  0..3), CCF0C (the five best scores), CD58C, CD6B0/CD6E8 (sum of best scores), CD8D0 (the
-  measure `unk58`; also a `static inline` the others inline), CD970, CD9C8 (gCheatCodes unlock
-  flags 0x22C/0x230/0x234), CDA14 (difficulty gate). NON_MATCHING: CC924 (unload; tier 1,
-  matches but calls `_._5Route` as `_._5Route`), CD03C, CD424, CD4AC, CD74C (tier 1),
-  CC6C0 (load), CCAAC (level open: prerequisites in `gLevelPrerequisites[28]`, -1 none), CD188, CD278
-  (the settings record `GameSettings::unk90`) (tier 2).
-- `updateGrade__10LevelTable` returns the grade it stores (round_clock uses the result).
-- `LevelRecord::unk4` is the round score (CD03C stores it; cast for now), not a pointer:
-  `setFlag__11LevelRecordll`/`testFlag__11LevelRecordl` (level_record) are methods of a stack object of ldb_reader.
-- `Route` (gRoute) is `Route`: its constructor `__5Route` stores
-  gRoute; 0xB28 bytes; `_._5Route` its deleting destructor.
+- `load`, `unload`, `isLevelOpen` (prerequisites in `gLevelPrerequisites[28]`, -1 none; kinds 0 and 7 by the total
+  score, 1..6 by the flags of the level before), `addKindBonus`, `isGoalMet`, `calcGrade` (0..3), `enterHighScore` (the
+  five best), `storeResults`, `beginRoundSummary`, `endRoundSummary` (the settings' `GameSettings::unk90`).
+- `getExtraScore` returns 0; `updateGrade` returns the grade it stores (round_clock uses the result).
+- `LevelRecord::unk4` is the round score (`storeResults` stores it; cast for now), not a pointer.
+- `unload` calls `Route::finish` with a 0 it ignores; `GameSubContext::getScoreTotal` is called without an argument.
 
 ## Reported to the coordinator
 - Renames: `_vt.10LevelTable -> _vt.10LevelTable`, `__10LevelTable -> __10LevelTable`,
   `_._10LevelTable -> _._10LevelTable`, `__9LevelInfo -> __9LevelInfo`,
   `_._9LevelInfo -> _._9LevelInfo`; S2's `__7LevelDb -> __7LevelDb`,
   `_._7LevelDb -> _._7LevelDb`, `D_800B47B0 -> _vt.12Unk_800B47B0`.
+- Pass 14: `finish__5Route -> finish__5Routel`, `getScoreTotal__14GameSubContextl -> getScoreTotal__14GameSubContext`
+  (both have asm labels until then).

@@ -14,50 +14,173 @@
 #include "src/seg2/text_renderer.h"
 #include "ids/tokens/obb.h"
 
-INCLUDE_RODATA("src/seg2/tutorial", D_800B8520);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
 
-// Steps 2..6: wait for one of the player's actions, then close the box.
-static inline void waitTrick(Tutorial* t) {
-    if (t->player->actions & 0x200) {
-        t->closeBox();
+Tutorial* gTutorial = NULL;
+
+// The steps' texts (%C: a line break), and a NULL.
+const char* gTutorialTexts[] = {
+    "NONE",
+    "Welcome to the Tutorial.%C"
+        "\t Drive to the checkered%C"
+        "\t Exit When you are to%C"
+        "\t leave, or complete your%C"
+        "\t Training for a reward.",
+    "Quickly tap (%VHOP)%C"
+        "\t to do a short%C"
+        "\t bunny hop",
+    "Hold and release%C"
+        "\t (%VHOP) to%C"
+        "\t do a high bunny hop",
+    "Quickly tap (R) to%C"
+        "\t throw a paper right",
+    "Hold and release (R)%C"
+        "\t to throw a Power%C"
+        "\t Paper right",
+    "Press and hold%C"
+        "\t accelerate(%VACC)%C"
+        "\t and brake (%VBRA)%C"
+        "\t at the same time%C"
+        "\t while turning to do%C"
+        "\t a powerslide",
+    "Throw a paper%C"
+        "\t at a mailbox",
+    "You delivered to%C"
+        "\t that subscriber",
+    "Throw a paper%C"
+        "\t at a porch",
+    "You delivered to%C"
+        "\t that subscriber",
+    "Drive off a ramp and%C"
+        "\t jump(%VHOP) when you reach%C"
+        "\t the top",
+    "Try jumping(%VHOP)%C"
+        "\t and pushing%C"
+        "\t left to spin in mid-air.",
+    "Try jumping(%VHOP)%C"
+        "\t and pushing%C"
+        "\t up to do a forward flip",
+    "Try jumping(%VHOP)%C"
+        "\t and pushing%C"
+        "\t down to do a back flip",
+    "To spin faster%C"
+        "\t while jumping,%C"
+        "\t press and hold brake(%VBRA)%C"
+        "\t and accelerate(%VACC)%C"
+        "\t at the same time",
+    "To perform pose stunts,%C"
+        "\t press and hold jump(%VHOP) plus%C"
+        "\t a direction on the%C"
+        "\t control stick while in%C"
+        "\t the air",
+    "Good Job.Now ride to the %C"
+        "\t %SYELCheckered Exit Zone %C"
+        "\t %SWHTOr stay and practice Stunts.%C"
+        "\t Secret:  Enough stunt points%C"
+        "\t will earn bonus subscribers!",
+    "",
+    "Well done",
+    "Congratulations",
+    "Wow, that was cool",
+    NULL,
+};
+
+// Whether the player has done one of the actions `bits`.
+static inline u32 didAction(Player* player, u32 bits) {
+    return player->actions & bits;
+}
+
+Tutorial::Tutorial() {
+    gTutorial = this;
+    hidden = 0;
+}
+
+Tutorial::~Tutorial() {
+    gTutorial = NULL;
+}
+
+void Tutorial::start(s32 arg) {
+    showing = 0;
+    unkC = arg;
+    step = 0;
+    timer = 0;
+    player = gPlayer;
+}
+
+void Tutorial::release() {
+}
+
+void Tutorial::testAccelerate() {
+    if (player->actions & 1) {
+        closeBox();
     }
 }
 
-static inline void waitJump(Tutorial* t) {
-    if (t->player->actions & 0x400) {
-        t->closeBox();
+void Tutorial::testBrake() {
+    if (player->actions & 2) {
+        closeBox();
     }
 }
 
-static inline void waitThrowLeft(Tutorial* t) {
-    t->player->showArrowRight();
-    if (t->player->actions & 0x4000) {
-        t->closeBox();
-        t->player->hideArrow();
+void Tutorial::testAnySpin() {
+    if (didAction(player, 4) || didAction(player, 8)) {
+        closeBox();
     }
 }
 
-static inline void waitThrowRight(Tutorial* t) {
-    t->player->showArrowRight();
-    if (t->player->actions & 0x1000) {
-        t->closeBox();
-        t->player->hideArrow();
+void Tutorial::testShortHop() {
+    if (player->actions & 0x200) {
+        closeBox();
     }
 }
 
-static inline void waitSpeed(Tutorial* t) {
-    u32 a = t->player->actions;
-    s32 done = FALSE;
-    if (((a & 0x10) || (a & 0x20) == 0x20) && (a & 1) && (a & 2)) {
-        done = TRUE;
-    }
-    if (done) {
-        t->closeBox();
+void Tutorial::testHighHop() {
+    if (player->actions & 0x400) {
+        closeBox();
     }
 }
 
-#ifdef NON_MATCHING
-// differs: the step-6 test folds 0x10|0x20 into one mask; gRoundClock not in a0 for isPaused
+void Tutorial::testThrowRight() {
+    player->showArrowRight();
+    if (player->actions & 0x4000) {
+        closeBox();
+        player->hideArrow();
+    }
+}
+
+void Tutorial::testThrowLeft() {
+    player->showArrowLeft();
+    if (player->actions & 0x2000) {
+        closeBox();
+        player->hideArrow();
+    }
+}
+
+void Tutorial::testPowerThrowRight() {
+    player->showArrowRight();
+    if (player->actions & 0x1000) {
+        closeBox();
+        player->hideArrow();
+    }
+}
+
+void Tutorial::testPowerThrowLeft() {
+    player->showArrowLeft();
+    if (player->actions & 0x800) {
+        closeBox();
+        player->hideArrow();
+    }
+}
+
+void Tutorial::testPowerslide() {
+    if ((didAction(player, 0x10) || didAction(player, 0x20)) && didAction(player, 1) && didAction(player, 2)) {
+        closeBox();
+    }
+}
+
 // Runs the current step while the round is on and not paused.
 void Tutorial::update(s32 dt) {
     RoundClock* clock = gRoundClock;
@@ -83,19 +206,19 @@ void Tutorial::update(s32 dt) {
             runTimedStep(dt, 12000);
             break;
         case 2:
-            waitTrick(this);
+            testShortHop();
             break;
         case 3:
-            waitJump(this);
+            testHighHop();
             break;
         case 4:
-            waitThrowLeft(this);
+            testThrowRight();
             break;
         case 5:
-            waitThrowRight(this);
+            testPowerThrowRight();
             break;
         case 6:
-            waitSpeed(this);
+            testPowerslide();
             break;
         case 7:
             testMailboxDelivery(dt);
@@ -132,12 +255,8 @@ void Tutorial::update(s32 dt) {
             break;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/tutorial", update__8Tutoriall);
-#endif
 
-// Pauses the round on the hub's "TUDY" screen while the step's text is up (not on difficulty 2).
-static inline void pauseForStep() {
+void Tutorial::pauseForStep() {
     if ((gGameSettings->difficulty ^ 2) != 0) {
         RoundClock* clock = gRoundClock;
         UiManager* hub = gUiManager;
@@ -147,9 +266,37 @@ static inline void pauseForStep() {
     }
 }
 
-// Closes the box: the "DUMY" object plays its closing animation (0xFA).
-static inline void closeBox(Tutorial* t) {
-    t->showing = 0;
+void Tutorial::resumeRound() {
+    InputRouter* camera = gInputRouter;
+    RoundClock* clock = gRoundClock;
+    gUiManager->hideScreen();
+    clock->setPaused(0);
+    camera->setMode(1);
+    if (gPlayer != NULL) {
+        gPlayer->unpause();
+    }
+}
+
+// Starts step `step` and, unless the difficulty is 2, pauses the round on the "TUDY" screen.
+void Tutorial::startStep(s32 step) {
+    if (this->step != step) {
+        this->step = step;
+        showing = 1;
+        timer = 0;
+        pauseForStep();
+    }
+}
+
+// Ends the tutorial's pause: the hub's tutorial screen closes and the round runs again.
+void Tutorial::endPause() {
+    timer = 0;
+    player->actions = 0;
+    resumeRound();
+    showing = 0;
+}
+
+void Tutorial::closeBox() {
+    showing = 0;
     gObjectNameTable->find("DUMY")->playSound(0xFA);
 }
 
@@ -178,26 +325,114 @@ void Tutorial::draw() {
     }
 }
 
-void Tutorial::testForwardFlip(s32 dt) {
-    if (gGameSettings->difficulty != 0) {
-        s32 done;
-        u32 a = player->actions;
-        done = FALSE;
-        if (a & 0x10000000) {
-            u32 bit = a & 0x04000000;
-            done = bit != 0;
-        }
-        if (!done) {
-            return;
+// After `duration` ms the next step starts (its box opens); the last step stays closed.
+void Tutorial::runTimedStep(s32 dt, s32 duration) {
+    if (step == 18) {
+        showing = 0;
+    } else {
+        timer += dt;
+        if (timer > duration) {
+            nextStep();
+            timer = 0;
+            player->actions = 0;
+            showing = 1;
+            if (step == 18) {
+                showing = 0;
+            }
         }
     }
-    ::closeBox(this);
 }
 
-void Tutorial::testPoseStunt(s32 dt) {
-    Player* p = player;
-    if ((p->unk184 | p->unk188 | p->unk18C | p->unk190) != 0) {
-        ::closeBox(this);
+void Tutorial::addTime(s32 dt) {
+    char unused[0x10];
+    timer += dt;
+}
+
+void Tutorial::nextStep() {
+    step++;
+}
+
+void Tutorial::func_800EA73C(s32 dt) {
+    s8 max = player->getVar(OBB_VAR_MAXPAPERS);
+    s8 cur = player->getVar(OBB_VAR_PAPERS);
+    if (cur == max) {
+        player->setVar(OBB_VAR_PAPERS, cur - 1);
+    }
+    if (player->actions & 0x80000) {
+        closeBox();
+    }
+}
+
+void Tutorial::testMailboxDelivery(s32 dt) {
+    if (player->actions & 0x200000) {
+        closeBox();
+    }
+}
+
+void Tutorial::testPorchDelivery(s32 dt) {
+    if (player->actions & 0x400000) {
+        closeBox();
+    }
+}
+
+void Tutorial::func_800EA628(s32 dt) {
+    if (player->actions & 0x800000) {
+        closeBox();
+    }
+}
+
+void Tutorial::func_800EA5CC(s32 dt) {
+    if (player->actions & 0x01000000) {
+        closeBox();
+    }
+}
+
+void Tutorial::func_800EA570(s32 dt) {
+    if (player->actions & 0x100000) {
+        closeBox();
+    }
+}
+
+void Tutorial::func_800EA514(s32 dt) {
+    if (player->actions & 0x02000000) {
+        closeBox();
+    }
+}
+
+void Tutorial::testRampJump(s32 dt) {
+    u32 a = player->actions;
+    s32 done = FALSE;
+    if (a & 0x10000000) {
+        done = a & 1;
+    }
+    if (done) {
+        closeBox();
+    }
+}
+
+void Tutorial::testSpin(s32 dt) {
+    s32 done;
+    u32 a = player->actions;
+    done = FALSE;
+    if (a & 0x10000000) {
+        u32 bit = a & 4;
+        done = bit != 0;
+    }
+    if (done) {
+        closeBox();
+    }
+}
+
+void Tutorial::testBackFlip(s32 dt) {
+    s32 done;
+    u32 a = player->actions;
+    done = FALSE;
+    if (a & 0x10000000) {
+        u32 bit = a & 0x08000000;
+        done = bit != 0;
+    }
+    if (done) {
+        closeBox();
     }
 }
 
@@ -218,277 +453,29 @@ void Tutorial::testFastSpin(s32 dt) {
         }
     }
     if (done) {
-        ::closeBox(this);
+        closeBox();
     }
 }
 
-void Tutorial::testBackFlip(s32 dt) {
-    s32 done;
-    u32 a = player->actions;
-    done = FALSE;
-    if (a & 0x10000000) {
-        u32 bit = a & 0x08000000;
-        done = bit != 0;
-    }
-    if (done) {
-        ::closeBox(this);
+void Tutorial::testPoseStunt(s32 dt) {
+    Player* p = player;
+    if ((p->unk184 | p->unk188 | p->unk18C | p->unk190) != 0) {
+        closeBox();
     }
 }
 
-void Tutorial::testSpin(s32 dt) {
-    s32 done;
-    u32 a = player->actions;
-    done = FALSE;
-    if (a & 0x10000000) {
-        u32 bit = a & 4;
-        done = bit != 0;
-    }
-    if (done) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::testRampJump(s32 dt) {
-    u32 a = player->actions;
-    s32 done = FALSE;
-    if (a & 0x10000000) {
-        done = a & 1;
-    }
-    if (done) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::func_800EA514(s32 dt) {
-    if (player->actions & 0x02000000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::func_800EA570(s32 dt) {
-    if (player->actions & 0x100000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::func_800EA5CC(s32 dt) {
-    if (player->actions & 0x01000000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::func_800EA628(s32 dt) {
-    if (player->actions & 0x800000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::testPorchDelivery(s32 dt) {
-    if (player->actions & 0x400000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::testMailboxDelivery(s32 dt) {
-    if (player->actions & 0x200000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::func_800EA73C(s32 dt) {
-    s8 max = player->getVar(OBB_VAR_MAXPAPERS);
-    s8 cur = player->getVar(OBB_VAR_PAPERS);
-    if (cur == max) {
-        player->setVar(OBB_VAR_PAPERS, cur - 1);
-    }
-    if (player->actions & 0x80000) {
-        ::closeBox(this);
-    }
-}
-
-void Tutorial::nextStep() {
-    step++;
-}
-
-#ifdef NON_MATCHING
-// differs: the ROM allocates an empty 16-byte frame
-void Tutorial::addTime(s32 dt) {
-    timer += dt;
-}
-#else
-INCLUDE_ASM("src/seg2/tutorial", addTime__8Tutoriall);
-#endif
-
-// Starts the next step: its box opens.
-static inline void nextStep(Tutorial* t) {
-    t->nextStep();
-    t->timer = 0;
-    t->player->actions = 0;
-    t->showing = 1;
-}
-
-// Advances the step timer.
-static inline void addTime(Tutorial* t, s32 dt) {
-    t->timer += dt;
-}
-
-#ifdef NON_MATCHING
-// differs: the ROM copies this to a0 again for nextStep
-// After `duration` ms the next step starts (its box opens); the last step stays closed.
-void Tutorial::runTimedStep(s32 dt, s32 duration) {
-    if (step != 18) {
-        ::addTime(this, dt);
-        if (duration < timer) {
-            ::nextStep(this);
-            if (step == 18) {
-                showing = 0;
-            }
+void Tutorial::testForwardFlip(s32 dt) {
+    if (gGameSettings->difficulty != 0) {
+        s32 done;
+        u32 a = player->actions;
+        done = FALSE;
+        if (a & 0x10000000) {
+            u32 bit = a & 0x04000000;
+            done = bit != 0;
         }
-    } else {
-        showing = 0;
+        if (!done) {
+            return;
+        }
     }
-}
-#else
-INCLUDE_ASM("src/seg2/tutorial", runTimedStep__8Tutorialll);
-#endif
-
-void Tutorial::closeBox() {
-    ::closeBox(this);
-}
-
-#ifdef NON_MATCHING
-// differs: s0/s1 swapped (the clock, the camera)
-// Ends the tutorial's pause: the hub's tutorial screen closes and the round runs again.
-void Tutorial::endPause() {
-    RoundClock* clock = gRoundClock;
-    InputRouter* camera;
-    timer = 0;
-    player->actions = 0;
-    camera = gInputRouter;
-    gUiManager->hideScreen();
-    clock->setPaused(0);
-    camera->setMode(1);
-    if (gPlayer != NULL) {
-        gPlayer->unpause();
-    }
-    showing = 0;
-}
-#else
-INCLUDE_ASM("src/seg2/tutorial", endPause__8Tutorial);
-#endif
-
-// Starts step `step` and, unless the difficulty is 2, pauses the round on the "TUDY" screen.
-void Tutorial::startStep(s32 step) {
-    if (this->step != step) {
-        this->step = step;
-        showing = 1;
-        timer = 0;
-        ::pauseForStep();
-    }
-}
-
-void Tutorial::resumeRound() {
-    InputRouter* camera = gInputRouter;
-    RoundClock* clock = gRoundClock;
-    gUiManager->hideScreen();
-    clock->setPaused(0);
-    camera->setMode(1);
-    if (gPlayer != NULL) {
-        gPlayer->unpause();
-    }
-}
-
-void Tutorial::pauseForStep() {
-    ::pauseForStep();
-}
-
-#ifdef NON_MATCHING
-// differs: 0x10|0x20 folded into one mask
-void Tutorial::testPowerslide() {
-    waitSpeed(this);
-}
-#else
-INCLUDE_ASM("src/seg2/tutorial", testPowerslide__8Tutorial);
-#endif
-
-void Tutorial::testPowerThrowLeft() {
-    player->showArrowLeft();
-    if (player->actions & 0x800) {
-        closeBox();
-        player->hideArrow();
-    }
-}
-
-void Tutorial::testPowerThrowRight() {
-    waitThrowRight(this);
-}
-
-void Tutorial::testThrowLeft() {
-    player->showArrowLeft();
-    if (player->actions & 0x2000) {
-        closeBox();
-        player->hideArrow();
-    }
-}
-
-void Tutorial::testThrowRight() {
-    waitThrowLeft(this);
-}
-
-void Tutorial::testHighHop() {
-    waitJump(this);
-}
-
-void Tutorial::testShortHop() {
-    waitTrick(this);
-}
-
-#ifdef NON_MATCHING
-// differs: 4|8 folded into one mask
-void Tutorial::testAnySpin() {
-    u32 a = player->actions;
-    s32 done = FALSE;
-    if (a & 4) {
-        done = TRUE;
-    } else if (a & 8) {
-        done = TRUE;
-    }
-    if (done) {
-        closeBox();
-    }
-}
-#else
-INCLUDE_ASM("src/seg2/tutorial", testAnySpin__8Tutorial);
-#endif
-
-void Tutorial::testBrake() {
-    if (player->actions & 2) {
-        closeBox();
-    }
-}
-
-void Tutorial::testAccelerate() {
-    if (player->actions & 1) {
-        closeBox();
-    }
-}
-
-void Tutorial::release() {
-}
-
-void Tutorial::start(s32 arg) {
-    showing = 0;
-    unkC = arg;
-    step = 0;
-    timer = 0;
-    player = gPlayer;
-}
-
-Tutorial::~Tutorial() {
-    gTutorial = NULL;
-}
-
-Tutorial::Tutorial() {
-    gTutorial = this;
-    hidden = 0;
+    closeBox();
 }
