@@ -129,12 +129,7 @@ destroy__11GameSession,src/seg2/game_session,3,"logic complete; 7 instructions s
 runFrame__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer (event tests, flag helpers)"
 update__11GameSession,src/seg2/game_session_frame,3,"logic complete; 14 instructions longer, switch layout"
 updateMarkerKeys,src/seg2/route_map,1,"the -1 of findNearestShown (inlined) is set after the position copy, in v0 not v1"
-Ldb_ReadProps,src/seg2/ldb_reader,3,"type tests and per-type blocks laid out differently, 3 instructions longer"
-Ldb_ReadPaths,src/seg2/ldb_reader,2,"closure loop and type switch laid out differently, one instruction short"
-Ldb_ReadObject,src/seg2/ldb_reader,3,"case order and registers, one instruction short"
-Ldb_Read,src/seg2/ldb_reader,3,"case layout and registers, 3 instructions short"
-Ldb_ReadColors,src/seg2/ldb_reader,2,"colour copy and loop layout, 4 instructions short"
-Ldb_SkipRecords,src/seg2/ldb_reader,2,"token tests laid out differently, 3 instructions short"
+Ldb_Read,src/seg2/ldb_reader,1,the record list and its end swap saved registers (s1/s2)
 Edb_Read,src/seg2/edb_reader,3,"logic complete; 11 instructions short, section and case layout, registers"
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
 render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup

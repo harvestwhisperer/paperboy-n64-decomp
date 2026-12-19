@@ -23,25 +23,32 @@
 - Strings: "NULL" (head, a header's inline literal).
 - Types: `FlagMask` (`include/types/flag_mask.h`); the properties blocks are
   `ObjectRecord_Props1..7`.
+- Built `-O3`; all but `Ldb_Read` match. The four list readers come first in the source, in reverse ROM order
+  (SkipRecords, Values, Placement, Colors); the rest is in place, `Ldb_ReadPropsName`/`Color`/`Hidden` because each
+  of their six cases reads the properties block through an inline getter (limit 80 instructions, 240 insns; Hidden
+  has 79/255 with a typed local per case).
+- `Ldb_Read` (left): the record list is in `$s1` and its end in `$s2`, the ROM has them the other way round. The end
+  has 3 weighted references over 15 instructions (priority 0.2), the list 6 over 21 (0.57); no wording found that
+  gives the end the two more it needs without turning the loop round or touching the list's.
 - Versions: identical.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `Ldb_ReadProps` | properties block entry `slot` (makes the block first: type by slot) | `Ldb_ReadObject` | NON_MATCHING tier 3 | |
+| `Ldb_ReadProps` | properties block entry `slot` (makes the block first: type by slot) | `Ldb_ReadObject` | matching | |
 | `Ldb_ReadPropsName` | caption text (types 1..6) | `Ldb_ReadObject` | matching | |
 | `Ldb_ReadPropsColor` | colour (types 1..6) | `Ldb_ReadObject` | matching | |
 | `Ldb_ReadPropsHidden` | hidden flag (types 1..6) | `Ldb_ReadObject` | matching | |
-| `Ldb_ReadPaths` | paths: anchoring, closure, type/tension, nodes | `Ldb_ReadObject` | NON_MATCHING tier 2 | |
+| `Ldb_ReadPaths` | paths: anchoring, closure, type/tension, nodes | `Ldb_ReadObject` | matching | |
 | `Ldb_ReadSpheres` | spheres: anchoring, radius, position | `Ldb_ReadObject` | matching | |
 | `Ldb_ReadDataBlocks` | named byte blocks (`GroupDef`) | `Ldb_ReadObject` | matching | |
-| `Ldb_ReadObject` | the object list | `Ldb_Read` | NON_MATCHING tier 3 | |
+| `Ldb_ReadObject` | the object list; returns the number of objects | `Ldb_Read` | matching | |
 | `Ldb_ReadCommand` | UI command table (name, kind, key) | `Ldb_Read` | matching | |
-| `Ldb_Read` | the database | ui_level_db, level_table, world_level_db | NON_MATCHING tier 3 (inlines Colors, Placement, SkipRecords) | |
-| `Ldb_ReadColors` | UI colours (RGB, alpha 0) into `UiCommandRegistry` 0x8C5 | none (inlined) | NON_MATCHING tier 2 | |
+| `Ldb_Read` | the database | ui_level_db, level_table, world_level_db | NON_MATCHING tier 1 (inlines Colors, Placement, SkipRecords) | |
+| `Ldb_ReadColors` | UI colours (RGB, alpha 0) into `UiCommandRegistry` 0x8C5 | none (inlined) | matching | |
 | `Ldb_ReadPlacement` | camera placement | none (inlined) | matching | |
 | `Ldb_ReadValues` | values list | none (inlined into `Ldb_ReadObject`) | matching | `Ldb_ReadValues` (tentative: fills `ObjectRecord::values`) |
-| `Ldb_SkipRecords` | skips `[n]` records | none (inlined) | NON_MATCHING tier 2 | |
+| `Ldb_SkipRecords` | skips `[n]` records | none (inlined) | matching | |
 
 ## Open questions
 - The word at 0x801286C0 (a depth counter around `setUp`/`setDir`) has no atlas row: splat
@@ -51,4 +58,6 @@
   ui_scroll_list).
 
 ## Reported to the coordinator
-- Renames: `Ldb_ReadValues -> Ldb_ReadValues` (tentative).
+- `ObjectRecord::setId` takes an `s32` (the reader passes the int unmasked): declared so under its old name by an asm
+  label; `setId__12ObjectRecordUc` -> `setId__12ObjectRecordl`.
+- The word at 0x801286C0 (pal 0x801288D0): a row in world_collision (`src/seg2/world_collision`).
