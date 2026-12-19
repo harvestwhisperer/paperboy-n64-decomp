@@ -253,8 +253,6 @@ build__5World,src/seg3/world,2,register allocation (the index and the radius poi
 setUpCamera__5WorldUlP13GolCameraBase,src/seg3/world,1,the animation set is loaded into its saved register directly; the ROM copies it from $a0
 mirrorY__5World,src/seg3/world,1,&pos is set up at the top of the function; the ROM sets it up before the billboard loop
 bindEntityTracks__5WorldP14GolModelEntityP12World_Object,src/seg3/world,1,the slot's material table is computed before the track address
-render__15SoundMenuSlider,src/seg3/sound_menu_slider,1,s0/s1 swapped (the properties pointer and the flag)
-update__15ParticleEmitterl,src/seg3/particle_emitter,1,the random table's address is in $a0 instead of $a2
 startEffect__17ParticleEffectSetPCcP5Vec3fN22,src/seg3/particle_effect_set,2,slot search loop rotated; the slot address is hoisted out of the emitter loop
 blendCharacterAnims__12GameSettings,src/seg2/game_settings,1,"the anim index is masked into $a2 before the entity loads, not after"
 Obb_Load,src/seg2/obb_loader,3,"logic complete; frame 8 bytes larger (separate Vec3f and name buffers), 14 instructions longer, register allocation"

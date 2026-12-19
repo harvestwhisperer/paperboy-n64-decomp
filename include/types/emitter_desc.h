@@ -47,6 +47,7 @@ class EmitterDesc {
     f32 getWidthGrowth() { return widthGrowth; }
     f32 getHeightGrowth() { return heightGrowth; }
     f32 getRadius() { return radius; }
+    u32 getPointCount() { return pointCount; }
     s32 getInterval() { return interval; }
 
     ~EmitterDesc();  // func_80135C68

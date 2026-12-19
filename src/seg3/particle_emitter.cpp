@@ -4,6 +4,106 @@
 #include "types/material_anim.h"
 #include "src/main/name_utils.h"
 
+EmitterSlot::EmitterSlot() {
+    emitter = NULL;
+    flags = 0;
+}
+
+EmitterSlot::~EmitterSlot() {
+    emitter = NULL;
+    flags = 0;
+}
+
+ParticleEmitter::ParticleEmitter() {
+    reset();
+}
+
+ParticleEmitter::~ParticleEmitter() {
+    release();
+}
+
+void ParticleEmitter::release() {
+    reset();
+}
+
+void ParticleEmitter::reset() {
+    pos.z = 0.0f;
+    desc = NULL;
+    slot = NULL;
+    timer = 0;
+    age = 0;
+    basis.m[0][1] = 0.0f;
+    basis.m[0][2] = 0.0f;
+    basis.m[1][0] = 0.0f;
+    basis.m[1][2] = 0.0f;
+    basis.m[2][0] = 0.0f;
+    basis.m[2][1] = 0.0f;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    basis.m[0][0] = 1.0f;
+    basis.m[1][1] = 1.0f;
+    basis.m[2][2] = 1.0f;
+    vel.x = vel.y = vel.z = pos.z;
+}
+
+void ParticleEmitter::setup(N64Platform* platform, GolRenderDevice* dev) {
+    particles.init((Unk_80123340*)platform, (s32)dev, 12, 16);
+}
+
+void ParticleEmitter::getBasis(Mat3f* out) {
+    out->m[0][0] = basis.m[0][0];
+    out->m[0][1] = basis.m[0][1];
+    out->m[0][2] = basis.m[0][2];
+    out->m[1][0] = basis.m[1][0];
+    out->m[1][1] = basis.m[1][1];
+    out->m[1][2] = basis.m[1][2];
+    out->m[2][0] = basis.m[2][0];
+    out->m[2][1] = basis.m[2][1];
+    out->m[2][2] = basis.m[2][2];
+}
+
+void ParticleEmitter::setPosition(Vec3f* p) {
+    pos.x = p->x;
+    pos.y = p->y;
+    pos.z = p->z;
+}
+
+void ParticleEmitter::getPosition(Vec3f* out) {
+    out->x = pos.x;
+    out->y = pos.y;
+    out->z = pos.z;
+}
+
+static inline void vec3_scale(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+// The velocity added to every spawned particle, per ms (`v` is per second).
+void ParticleEmitter::setVelocity(Vec3f* v) {
+    vec3_scale(&vel, v, 1000.0f);
+}
+
+void ParticleEmitter::kill() {
+    desc = NULL;
+    particles.reset();
+    slot = NULL;
+}
+
+void ParticleEmitter::finish() {
+    desc = NULL;
+    particles.stop();
+    slot = NULL;
+}
+
+void ParticleEmitter::drawLate(GolRenderDevice* dev) {
+}
+
+void ParticleEmitter::draw(GolRenderDevice* dev) {
+    particles.draw(dev);
+}
+
 static inline void vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
     out->x = a->y * b->z - a->z * b->y;
     out->y = a->z * b->x - a->x * b->z;
@@ -88,10 +188,9 @@ static inline s32 rollChance(EmitterDesc* d) {
     return (u8)nextRandom() >= d->chance;
 }
 
-#ifdef NON_MATCHING
 // Advances the emitter by `dt` ms: ends it after the description's duration, else spawns a
 // particle every interval (by chance) and moves the particles.
-void ParticleEmitter::update(s32 dt) {  // differs: the random table's address is in $a0, not $a2
+void ParticleEmitter::update(s32 dt) {
     Vec3f v;
     Vec3f w;
     EmitterDesc* d;
@@ -101,16 +200,14 @@ void ParticleEmitter::update(s32 dt) {  // differs: the random table's address i
     d = desc;
     if (d != NULL) {
         if (descExpired(d, age)) {
-            desc = NULL;
-            particles.stop();
-            slot = NULL;
+            finish();
             return;
         }
         if (d->interval > timer) {
             goto update;
         }
         if (rollChance(d)) {
-            desc->getSpawnVelocity(&v, nextRandom() % desc->pointCount);
+            desc->getSpawnVelocity(&v, nextRandom() % desc->getPointCount());
             w.x = basis.m[0][0] * v.x + basis.m[1][0] * v.y + basis.m[2][0] * v.z;
             w.y = basis.m[0][1] * v.x + basis.m[1][1] * v.y + basis.m[2][1] * v.z;
             w.z = basis.m[0][2] * v.x + basis.m[1][2] * v.y + basis.m[2][2] * v.z;
@@ -123,107 +220,4 @@ void ParticleEmitter::update(s32 dt) {  // differs: the random table's address i
     }
 update:
     particles.update(dt);
-}
-#else
-INCLUDE_ASM("src/seg3/particle_emitter", update__15ParticleEmitterl);
-#endif
-
-void ParticleEmitter::draw(GolRenderDevice* dev) {
-    particles.draw(dev);
-}
-
-void ParticleEmitter::drawLate(GolRenderDevice* dev) {
-}
-
-void ParticleEmitter::finish() {
-    desc = NULL;
-    particles.stop();
-    slot = NULL;
-}
-
-void ParticleEmitter::kill() {
-    desc = NULL;
-    particles.reset();
-    slot = NULL;
-}
-
-static inline void vec3_scale(Vec3f* out, Vec3f* v, f32 s) {
-    out->x = v->x * s;
-    out->y = v->y * s;
-    out->z = v->z * s;
-}
-
-// The velocity added to every spawned particle, per ms (`v` is per second).
-void ParticleEmitter::setVelocity(Vec3f* v) {
-    vec3_scale(&vel, v, 1000.0f);
-}
-
-void ParticleEmitter::getPosition(Vec3f* out) {
-    out->x = pos.x;
-    out->y = pos.y;
-    out->z = pos.z;
-}
-
-void ParticleEmitter::setPosition(Vec3f* p) {
-    pos.x = p->x;
-    pos.y = p->y;
-    pos.z = p->z;
-}
-
-void ParticleEmitter::getBasis(Mat3f* out) {
-    out->m[0][0] = basis.m[0][0];
-    out->m[0][1] = basis.m[0][1];
-    out->m[0][2] = basis.m[0][2];
-    out->m[1][0] = basis.m[1][0];
-    out->m[1][1] = basis.m[1][1];
-    out->m[1][2] = basis.m[1][2];
-    out->m[2][0] = basis.m[2][0];
-    out->m[2][1] = basis.m[2][1];
-    out->m[2][2] = basis.m[2][2];
-}
-
-void ParticleEmitter::setup(N64Platform* platform, GolRenderDevice* dev) {
-    particles.init((Unk_80123340*)platform, (s32)dev, 12, 16);
-}
-
-void ParticleEmitter::reset() {
-    pos.z = 0.0f;
-    desc = NULL;
-    slot = NULL;
-    timer = 0;
-    age = 0;
-    basis.m[0][1] = 0.0f;
-    basis.m[0][2] = 0.0f;
-    basis.m[1][0] = 0.0f;
-    basis.m[1][2] = 0.0f;
-    basis.m[2][0] = 0.0f;
-    basis.m[2][1] = 0.0f;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    basis.m[0][0] = 1.0f;
-    basis.m[1][1] = 1.0f;
-    basis.m[2][2] = 1.0f;
-    vel.x = vel.y = vel.z = pos.z;
-}
-
-void ParticleEmitter::release() {
-    reset();
-}
-
-ParticleEmitter::~ParticleEmitter() {
-    release();
-}
-
-ParticleEmitter::ParticleEmitter() {
-    reset();
-}
-
-EmitterSlot::~EmitterSlot() {
-    emitter = NULL;
-    flags = 0;
-}
-
-EmitterSlot::EmitterSlot() {
-    emitter = NULL;
-    flags = 0;
 }

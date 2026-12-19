@@ -13,12 +13,84 @@
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/text_renderer.h"
 
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A780);
+// An unused "NULL" of a header's inline function.
+static inline const char* nullName() {
+    return "NULL";
+}
+
+void SoundMenuSlider::reset() {
+    MenuSlider::reset();
+}
+
+// Reports the value while it moves (event 0x5E down, 0x5D up).
+void SoundMenuSlider::advance(s32 dt) {
+    MenuSlider::advance(dt);
+    if (step == -1) {
+        UiCommandRegistry* events = gUiCommandRegistry;
+        events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_LEFT, getSliderValue());
+    } else if (step == 1) {
+        UiCommandRegistry* events = gUiCommandRegistry;
+        events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_RIGHT, getSliderValue());
+    }
+}
+
+void SoundMenuSlider::release() {
+    MenuSlider::release();
+}
+
+SoundMenuSlider::SoundMenuSlider() {
+}
+
+SoundMenuSlider::~SoundMenuSlider() {
+}
+
+s32 SoundMenuSlider::pressLeft() {
+    step = -1;
+    return 1;
+}
+
+s32 SoundMenuSlider::pressUp() {
+    step = 0;
+    gSfxPlayer->stopAll();
+    return 1;
+}
+
+s32 SoundMenuSlider::pressDown() {
+    step = 0;
+    gSfxPlayer->stopAll();
+    return 1;
+}
+
+void SoundMenuSlider::releaseLeft() {
+    step = 0;
+    gSfxPlayer->stopAll();
+}
+
+s32 SoundMenuSlider::pressRight() {
+    step = 1;
+    return 1;
+}
+
+void SoundMenuSlider::releaseRight() {
+    step = 0;
+    gSfxPlayer->stopAll();
+}
+
+void SoundMenuSlider::focusIn() {
+    MenuSlider::focusIn();
+    UiCommandRegistry* events = gUiCommandRegistry;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
+}
+
+void SoundMenuSlider::focusOut() {
+    UiCommandRegistry* events = gUiCommandRegistry;
+    focused = 0;
+    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
+    step = 0;
+}
 
 // The "SDSE" and "SDM" sliders stand on the skeleton root of "SDRD" ("SDM" also draws "BACK"
 // there); then the slider's own drawing.
-#ifdef NON_MATCHING
-// differs: s0/s1 swapped (the properties pointer, the flag)
 s32 SoundMenuSlider::render() {
     Vec3f pos;
     Mat3f rot;
@@ -27,13 +99,8 @@ s32 SoundMenuSlider::render() {
 
     memset(&pos, 0, sizeof(pos));
     memset(&offset, 0, sizeof(offset));
-    s32 sound = FALSE;
     ObjectRecord_Props* desc = props;
-    if (strcmp(desc->names[0], "SDSE") == 0) {
-        sound = TRUE;
-    } else if (strcmp(desc->names[0], "SDM") == 0) {
-        sound = TRUE;
-    }
+    s32 sound = strcmp(desc->names[0], "SDSE") == 0 || strcmp(desc->names[0], "SDM") == 0;
     if (sound) {
         GameObject* anchor = gObjectNameTable->find("SDRD");
         if (strcmp(desc->names[0], "SDM") == 0) {
@@ -62,87 +129,4 @@ s32 SoundMenuSlider::render() {
     }
     MenuSlider::render();
     return 0;
-}
-#else
-INCLUDE_ASM("src/seg3/sound_menu_slider", render__15SoundMenuSlider);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A790);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A794);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A79C);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A7A4);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A7A8);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A7AC);
-INCLUDE_RODATA("src/seg3/sound_menu_slider", D_8012A7B0);
-#endif
-
-void SoundMenuSlider::focusOut() {
-    UiCommandRegistry* events = gUiCommandRegistry;
-    focused = 0;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_UNFOCUS, 0);
-    step = 0;
-}
-
-void SoundMenuSlider::focusIn() {
-    MenuSlider::focusIn();
-    UiCommandRegistry* events = gUiCommandRegistry;
-    events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
-}
-
-void SoundMenuSlider::releaseRight() {
-    step = 0;
-    gSfxPlayer->stopAll();
-}
-
-s32 SoundMenuSlider::pressRight() {
-    step = 1;
-    return 1;
-}
-
-void SoundMenuSlider::releaseLeft() {
-    step = 0;
-    gSfxPlayer->stopAll();
-}
-
-s32 SoundMenuSlider::pressDown() {
-    step = 0;
-    gSfxPlayer->stopAll();
-    return 1;
-}
-
-s32 SoundMenuSlider::pressUp() {
-    step = 0;
-    gSfxPlayer->stopAll();
-    return 1;
-}
-
-s32 SoundMenuSlider::pressLeft() {
-    step = -1;
-    return 1;
-}
-
-INCLUDE_RODATA("src/seg3/sound_menu_slider", _vt.15SoundMenuSlider);
-
-SoundMenuSlider::~SoundMenuSlider() {
-}
-
-SoundMenuSlider::SoundMenuSlider() {
-}
-
-void SoundMenuSlider::release() {
-    MenuSlider::release();
-}
-
-// Reports the value while it moves (event 0x5E down, 0x5D up).
-void SoundMenuSlider::advance(s32 dt) {
-    MenuSlider::advance(dt);
-    if (step == -1) {
-        UiCommandRegistry* events = gUiCommandRegistry;
-        events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_LEFT, getSliderValue());
-    } else if (step == 1) {
-        UiCommandRegistry* events = gUiCommandRegistry;
-        events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_RIGHT, getSliderValue());
-    }
-}
-
-void SoundMenuSlider::reset() {
-    MenuSlider::reset();
 }
