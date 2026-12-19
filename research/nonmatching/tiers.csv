@@ -30,16 +30,6 @@ attachSkeleton__17GolAnimatedEntityP11N64SkeletonP17GolAnimationTablef,src/main/
 attachModelSkeleton__17GolAnimatedEntityP12GolModelBaseP11N64SkeletonP17GolAnimationTablef,src/main/gol_animated_entity,2,the ROM has the one-slot loop folded away with the index (0) kept; this C keeps the loop
 computeMaxDlSize__8N64ModelP17N64Model_NodeList,src/main/n64_model,1,register allocation (count and pointers swap registers)
 computeDlSize__8N64ModellUl,src/main/n64_model,1,register allocation (count and pointer swap registers)
-N64RenderContext_PreNmiThread,src/main/n64_render_context,2,pal only: the ROM places its 1.0f literal after the vtable in .rodata (us matches)
-drawModelScrolled__16N64RenderContextP14GolModelEntityff,src/main/n64_render_context,1,the skeleton call keeps `override` in $s5 where the ROM copies it to $s0
-emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl,src/main/n64_render_context,2,register allocation and scheduling throughout (0x554 vs 0x574 bytes)
-drawSortedModel__16N64RenderContextP17GolBspModelEntity,src/main/n64_render_context,2,$a0/$v1 swapped in the billboard tests; the front/back flag is computed with srl/xori
-drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial,src/main/n64_render_context,1,"register allocation only (display list pointer, scale factors, ST temporaries)"
-emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface,src/main/n64_render_context,2,"load-block word: the ROM puts MIN(lrs, 0x7FF) and the dxt divisor in branch arms (0x6C bytes longer)"
-emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx,src/main/n64_render_context,1,"code matches; it makes the compiler emit sRenderModeTable (after the vtables), so it waits with vfunc1 and the constructor; pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
-drawModelTransformed__16N64RenderContextP14GolModelEntityP12DrawCallbackl,src/main/n64_render_context,2,"`this` in $s0 not $s2, the model in $s2 not $s3; two instructions shorter"
-restore__16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx and the constructor compiled too, us matches as a whole (checked), but pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
-__16N64RenderContext,src/main/n64_render_context,1,"matches; with emitMaterial__16N64RenderContextP11GolMaterialPP3Gfx and the constructor compiled too, us matches as a whole (checked), but pal puts N64RenderContext_PreNmiThread's 1.0f literal between the two vtables, which the build cannot place"
 beginFrame__18N64OffscreenDeviceG28N64OffscreenDevice_BeginArgs,src/main/n64_offscreen_device,1,"arg.flags is loaded before the surface and camera, the ROM loads it last"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 drawGlyph__7N64FontP7GolRectT1,src/main/n64_font,1,"du/dv registers t3/t4 swapped, three instructions scheduled differently"

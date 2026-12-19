@@ -760,7 +760,7 @@ segments:
       - [0x738B4, databin, pad/main_80072C04]
       - [0x738C0, .data, src/main/n64_palette]
       - [0x738C4, databin, pad/main_80072C14]
-      - [0x738D0, data, src/main/n64_render_context]
+      - [0x738D0, .data, src/main/n64_render_context]
       - [0x73920, data, src/main/n64_skeleton]
       - [0x73930, data, src/main/n64_billboard]
       - [0x74D30, .data, src/main/n64_platform]
@@ -857,7 +857,8 @@ segments:
       - { start: 0x79B90, type: .bss, vram: 0x80086560, name: src/main/boot }
       - { start: 0x79B90, type: bss, vram: 0x8008CAE8, name: pad/main_8008CA38 }
       - { start: 0x79B90, type: .bss, vram: 0x8008CAF0, name: src/main/gol_font_base }
-      - { start: 0x79B90, type: bss, vram: 0x8008CBC0, name: src/main/n64_render_context }
+      - { start: 0x79B90, type: .bss, vram: 0x8008CBC0, name: src/main/n64_render_context }
+      - { start: 0x79B90, type: bss, vram: 0x800AE1D8, name: pad/main_800AE128 }
       - { start: 0x79B90, type: bss, vram: 0x800AE1E0, name: src/main/mus_audio_driver }
       - { start: 0x79B90, type: bss, vram: 0x800AE820, name: src/main/gol_file_source }
       - { start: 0x79B90, type: bss, vram: 0x800AE870, name: src/main/n64_controller_system }

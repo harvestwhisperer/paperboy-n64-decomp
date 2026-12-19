@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3145) ----
+// ---- .rodata (3146) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6379,6 +6379,7 @@ D_80002DEC = 0x80002DEC;
 _vt.16N64RenderContext = 0x80002DF0;
 D_80003018 = 0x80003018;
 sRenderModeTable = 0x80003028;
+D_80003128 = 0x80003128;
 D_80003130 = 0x80003130;
 D_80003134 = 0x80003134;
 D_80003138 = 0x80003138;
@@ -9604,7 +9605,7 @@ gMovieSetHeapId = 0x80148340;
 gWorldHeapId = 0x80148350;
 gMaterialAnimHeapId = 0x80148360;
 
-// ---- .bss: static (76) ----
+// ---- .bss: static (84) ----
 nnsc_perf = 0x80078EF0;
 nnsc_perf_inptr = 0x80079350;
 sErrorText = 0x80079360;
@@ -9619,6 +9620,14 @@ sPiMesgBuf = 0x8008C9A0;
 sPiMesgQueue = 0x8008CA20;
 sFontTexture = 0x8008CA40;
 sGlyphIndexBuf = 0x8008CA90;
+gRspDramStack = 0x8008CB10;
+gRspFifoBuffer = 0x8008CF10;
+gRspYieldBuffer = 0x800ACF10;
+gPreNmiMsgQueue = 0x800ADB10;
+gPreNmiMsgBuf = 0x800ADB30;
+gPreNmiThread = 0x800ADB70;
+gPreNmiThreadStack = 0x800ADD20;
+gPreNmiScClient = 0x800AE120;
 plr_player = 0x800AE890; // size:0x14
 max_channels = 0x800AE8A4; // size:0x4
 mus_voices = 0x800AE8A8; // size:0x4
@@ -9709,20 +9718,13 @@ __osPfsPifRam = 0x800B15B0; // size:0x40
 __osPfsInodeCache = 0x800B15F0; // size:0x100
 __osFinalrom = 0x800B16F0; // size:0x4
 
-// ---- .bss: static or common not known yet (39) ----
+// ---- .bss: static or common not known yet (32) ----
 D_80078EE4 = 0x80078EE4;
 D_80079354 = 0x80079354;
 gN64Platform = 0x80079460;
 D_800864A8 = 0x800864A8;
 D_8008CA38 = 0x8008CA38;
-gRspDramStack = 0x8008CB10;
-gRspFifoBuffer = 0x8008CF10;
-gRspYieldBuffer = 0x800ACF10;
-gPreNmiMsgQueue = 0x800ADB10;
-gPreNmiMsgBuf = 0x800ADB30;
-gPreNmiThread = 0x800ADB70;
-gPreNmiThreadStack = 0x800ADD20;
-gPreNmiScClient = 0x800AE120;
+D_800AE128 = 0x800AE128;
 gAudioScClient = 0x800AE130;
 gAudioThreadMQ = 0x800AE140;
 gAudioThreadMsgBuf = 0x800AE160;

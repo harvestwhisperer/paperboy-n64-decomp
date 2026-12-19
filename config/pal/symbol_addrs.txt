@@ -9613,7 +9613,7 @@ gMovieSetHeapId = 0x80148550;
 gWorldHeapId = 0x80148560;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (76) ----
+// ---- .bss: static (84) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
 sErrorText = 0x80079410;
@@ -9628,6 +9628,14 @@ sPiMesgBuf = 0x8008CA50;
 sPiMesgQueue = 0x8008CAD0;
 sFontTexture = 0x8008CAF0;
 sGlyphIndexBuf = 0x8008CB40;
+gRspDramStack = 0x8008CBC0;
+gRspFifoBuffer = 0x8008CFC0;
+gRspYieldBuffer = 0x800ACFC0;
+gPreNmiMsgQueue = 0x800ADBC0;
+gPreNmiMsgBuf = 0x800ADBE0;
+gPreNmiThread = 0x800ADC20;
+gPreNmiThreadStack = 0x800ADDD0;
+gPreNmiScClient = 0x800AE1D0;
 plr_player = 0x800AE940; // size:0x14
 max_channels = 0x800AE954; // size:0x4
 mus_voices = 0x800AE958; // size:0x4
@@ -9718,20 +9726,13 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (39) ----
+// ---- .bss: static or common not known yet (32) ----
 D_80078EE4 = 0x80078F94;
 D_80079354 = 0x80079404;
 gN64Platform = 0x80079510;
 D_800864A8 = 0x80086558;
 D_8008CA38 = 0x8008CAE8;
-gRspDramStack = 0x8008CBC0;
-gRspFifoBuffer = 0x8008CFC0;
-gRspYieldBuffer = 0x800ACFC0;
-gPreNmiMsgQueue = 0x800ADBC0;
-gPreNmiMsgBuf = 0x800ADBE0;
-gPreNmiThread = 0x800ADC20;
-gPreNmiThreadStack = 0x800ADDD0;
-gPreNmiScClient = 0x800AE1D0;
+D_800AE128 = 0x800AE1D8;
 gAudioScClient = 0x800AE1E0;
 gAudioThreadMQ = 0x800AE1F0;
 gAudioThreadMsgBuf = 0x800AE210;

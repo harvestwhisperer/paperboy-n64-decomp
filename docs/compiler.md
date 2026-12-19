@@ -900,3 +900,22 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   to `$a1` was the only thing that made global-alloc prefer `$a1`: without it every later value of `size` lands in
   `$v1`. `cc1pln64 -dg` prints each pseudo's `preferences:`; look there when a whole run of instructions has the
   same wrong register (`Game_InitHeaps`).
+- `n64_render_context` was built `-O3` without a static pair. The signs: a vtable ahead of a later function's literal, with the
+  literals of the large functions before it, then a tail of small functions; the same few instructions in several
+  functions (a ring allocator, a matrix setter) that also exist as a method of their own.
+- A value read through an inline getter and used both in the fall-through path and past a branch lives in two registers
+  (`lw $s5; ...; addu $s0, $s5`): cse replaces the uses in the extended block by the getter's result and leaves the copy
+  for the others (`entity->overrideAnim[i]`, `drawModelScrolled__16N64RenderContextP14GolModelEntityff`).
+- `this->count + s->getCount() > 640` with an inline getter loads `getCount()`'s field first: call operands are evaluated
+  before plain ones (`emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl`).
+- `type() == 2 || type() == 3` through an inline getter keeps the two compares; on a local or a field they fold into a
+  range test (`drawSortedModel__16N64RenderContextP17GolBspModelEntity`).
+- `MIN(lrs, 0x7FF)` in gbi's load-block macro stays a branch with the constant folded into its arm when the width and height are
+  inline getters returning `u32`; a `(u32)` cast on the field makes it a `MIN_EXPR` (`sltiu 0x800`)
+  (`emitTextureLoad__16N64RenderContextPP3GfxP10GolSurface`).
+- Two halves packed into a word, the low one in a far register (`$t6`) in every copy: `a = ...; lo = ...; a = (a << 16) | lo;` with
+  one `lo` for the whole function (`drawScreenTriangle__16N64RenderContextP12ScreenVertexN21P11GolMaterial`).
+- Spill slots follow the order of declaration: variables the ROM spills at 0x30, 0x34, 0x38, 0x3C are declared in that order
+  at the top, even when set later (`emitModel__16N64RenderContextP14GolModelEntityP14N64DisplayListl`).
+- Two functions with the same body, one in place and one in the `-O3` tail: both call a third that is inlined, and the
+  one with fewer arguments is over its limit (`enableZBuffer__16N64RenderContext`, `disableZBuffer__16N64RenderContextl`).
