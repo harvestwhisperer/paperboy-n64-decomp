@@ -1420,3 +1420,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   `dy` for the whole function.
 - `if (c) t = 0.0f; else { t = 1.0f; ... }` puts the zero in front of the branch (jump.c takes a lone assignment opening the `else` for a conditional
   one); the ROM's `j` over the `else` had another statement first (`f32 term = k; t = 1.0f; t += term;`, `followTarget__12CameraDriverl`).
+- A sum of three float products whose registers fit no wording at once: `vx = a * r;` as one expression and every later step a statement of its own
+  (`vx += fx; vx += sx; vx *= fdt;`); steps for the first product too swap two components (`updateCamera__10FreeCamerall`).

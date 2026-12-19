@@ -110,6 +110,7 @@ O3_SRCS := \
     src/seg2/effect_resource_list.cpp \
     src/seg2/falling_motion.cpp \
     src/seg2/forward_motion.cpp \
+    src/seg2/free_camera.cpp \
     src/seg2/game_object.cpp \
     src/seg2/game_object_manager.cpp \
     src/seg2/game_session_frame.cpp \
