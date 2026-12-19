@@ -22,7 +22,7 @@ in the table below (23) is built `-O3` and matches whole, in both versions; no t
 | D (26) | `ui_scroll_list`, `menu_name_entry`, `particle_emitter`, `sound_menu_slider`, `particle_effect_set` (1 each), `world` (4), `obb_loader` (1), `chase_camera` (6), `player` (10) |
 
 - **A constructor before its destructor does not rule `-O3` out** (`player`, `chase_camera`, `obb_loader`): it is too large to
-  defer. No TU examined so far contradicts `-O3`.
+  defer. The one TU examined that does not fit `-O3` yet is `pak_save_menu` (`pass13.md`).
 - **Cuts without a pad**, all 16-aligned: `house`/`route`/`byte_set`, `level_table`/`level_info`, `object_group`/
   `object_record`, `level_record`/`flag_mask`. The sign is large functions after the end of a tail. `byte_set` is the
   weakest: nothing in the code contradicts keeping it in `route`.
