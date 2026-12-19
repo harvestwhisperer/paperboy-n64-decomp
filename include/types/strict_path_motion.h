@@ -23,7 +23,7 @@ class StrictPathMotion : public MotionState {
     /* 0x30 */ u32 lastSeg;
     /* 0x34 */ u32 seg;
 
-    virtual void begin(); // first: the key function
+    virtual void begin();
     virtual void update(s32 dt);
     void jumpToNode(u32 index);
     virtual void reverse();

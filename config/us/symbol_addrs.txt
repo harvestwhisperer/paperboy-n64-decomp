@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3157) ----
+// ---- .rodata (3158) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8153,6 +8153,7 @@ D_800BB924 = 0x800BB924;
 D_800BB928 = 0x800BB928;
 D_800BB92C = 0x800BB92C;
 _vt.12WanderMotion = 0x800BB930;
+D_800BB968 = 0x800BB968;
 sAnimationMotionUp = 0x800BB970;
 D_800BB97C = 0x800BB97C;
 D_800BB980 = 0x800BB980;
@@ -9153,7 +9154,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (498) ----
+// ---- .data (499) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9594,6 +9595,7 @@ sDrivingClampedLen = 0x80129010;
 gMotionStateFactory = 0x80129020;
 D_80129024 = 0x80129024;
 gFallingEffectFrame = 0x80129030;
+D_80129034 = 0x80129034;
 gCollisionManager = 0x80129040;
 D_80129044 = 0x80129044;
 gGroundTable = 0x80129050;

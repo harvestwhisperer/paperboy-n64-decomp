@@ -13,7 +13,7 @@ class HomingMotion : public MotionState {
     /* 0x10 */ f32 speed;    // key 0x32, or setSpeed's
     /* 0x14 */ GroundProbe probe;
 
-    virtual void setParam(MotionState_Arg arg); // first: the key function
+    virtual void setParam(MotionState_Arg arg);
     virtual void begin();
     virtual void update(s32 dt);
     ~HomingMotion();

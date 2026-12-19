@@ -23,6 +23,12 @@ static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
     out->z = v->z * s;
 }
 
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
 static inline void vec3_add(Vec3f* v, Vec3f* d) {
     v->x += d->x;
     v->y += d->y;
@@ -33,11 +39,20 @@ static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-// vfunc4: steers toward the target (ScriptedObject::getTargetCenter): the velocity turns toward
+static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline f32 vec3_length(Vec3f* v) {
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+// Steers toward the target (ScriptedObject::getTargetCenter): the velocity turns toward
 // it, the harder the more it points away, climbing or dropping to its height; on the ground it
 // follows the ground probe. Leaves a trail of the player's "FXturbo" particles.
-#ifdef NON_MATCHING
-void HomingMotion::update(s32 dt) {  // differs: the ROM keeps the time step on the stack and one more saved float: frame 0x18 bytes larger, allocation differs
+void HomingMotion::update(s32 dt) {
     Vec3f pos;
     Vec3f target;
     Vec3f dir;
@@ -52,25 +67,26 @@ void HomingMotion::update(s32 dt) {  // differs: the ROM keeps the time step on 
     char name[8];
     f32 t;
     f32 k;
+    f32 gravity = -16.0f;
+    f32 d;  // how far the velocity points at the target, 1 for straight
 
     pos = obj->pos;
     t = dt * 0.001f;
     obj->getOrientation(&dir, &up);
     obj->getMotion(&vel, &speed);
     obj->getTargetCenter(&target);
+    vec3_diff(&toTarget, &target, &pos);
     vec3_scaleTo(&step, &vel, t);
-    toTarget.x = target.x - pos.x;
-    toTarget.y = target.y - pos.y;
-    toTarget.z = target.z - pos.z;
-    vec3_cross(&axis, &toTarget, &vel);
     vec3_add(&pos, &step);
+    vec3_cross(&axis, &toTarget, &vel);
     vec3_cross(&toward, &toTarget, &axis);
     vec3_normalize(&toward, &axis);
     vec3_normalize(&toTarget, &toward);
     vec3_normalize(&vel, &velDir);
     k = t * 96.0f;
+    d = vec3_dot(&velDir, &toward);
+    vec3_scaleTo(&axis, &axis, k * (1.0f - d));
     vec3_scaleTo(&toTarget, &toward, k);
-    vec3_scaleTo(&axis, &axis, k * (1.0f - vec3_dot(&velDir, &toward)));
     vec3_add(&vel, &axis);
     vec3_add(&vel, &toTarget);
     vec3_normalize(&vel, &dir);
@@ -78,15 +94,15 @@ void HomingMotion::update(s32 dt) {  // differs: the ROM keeps the time step on 
     vec3_normalize(&side, &side);
     probe.pos = pos;
     gCollisionManager->unk0.followGround(&probe);
-    if (pos.z < probe.ground.z) {
+    if (probe.ground.z > pos.z) {
         pos = probe.ground;
         up = probe.normal;
     } else if (target.z < pos.z) {
-        vel.z += t * -16.0f;
+        vel.z += t * gravity;
     } else {
-        vel.z -= t * -16.0f;
+        vel.z -= t * gravity;
     }
-    speed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+    speed = vec3_length(&vel);
     vec3_cross(&dir, &up, &side);
     obj->setMotion(&vel, speed);
     obj->turnTo(&dir, &up);
@@ -94,16 +110,13 @@ void HomingMotion::update(s32 dt) {  // differs: the ROM keeps the time step on 
     Name8_Copy(name, "FXturbo");
     ((ParticleEffect*)gPlayer->findEffect(name))->emit((s32)obj, NULL, -1);
 }
-#else
-INCLUDE_ASM("src/seg2/homing_motion", update__12HomingMotionl);
-#endif
 
-HomingMotion::~HomingMotion() {
+void HomingMotion::setSpeed(f32 speed) {
+    this->speed = speed;
 }
 
-HomingMotion::HomingMotion() {
-    kind = 0x34;
-    obj = NULL;
+void HomingMotion::setParam(MotionState_Arg arg) {
+    unkC = arg.p;
 }
 
 // Sets off along the object's direction at the speed of key 0x32; clears the probe.
@@ -119,10 +132,10 @@ void HomingMotion::begin() {
     probe.reset();
 }
 
-void HomingMotion::setParam(MotionState_Arg arg) {
-    unkC = arg.p;
+HomingMotion::HomingMotion() {
+    kind = 0x34;
+    obj = NULL;
 }
 
-void HomingMotion::setSpeed(f32 speed) {
-    this->speed = speed;
+HomingMotion::~HomingMotion() {
 }

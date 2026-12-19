@@ -7,10 +7,42 @@
 #include "src/main/math.h"
 #include "ids/tokens/obb.h"
 
-#ifdef NON_MATCHING
+static inline void vec3_negate(Vec3f* v) {
+    v->x = -v->x;
+    v->y = -v->y;
+    v->z = -v->z;
+}
+
+static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline void vec3_add(Vec3f* v, Vec3f* d) {
+    v->x += d->x;
+    v->y += d->y;
+    v->z += d->z;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
 // Rolls along the ground (see the class); in the air it falls.
-void ForwardMotion::update(s32 dt) {  // differs: unverified draft
-    static const Vec3f worldUp = { 0.0f, 0.0f, 1.0f };
+void ForwardMotion::update(s32 dt) {
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
@@ -31,78 +63,42 @@ void ForwardMotion::update(s32 dt) {  // differs: unverified draft
     obj->getOrientation(&dir, &up);
     pos = obj->pos;
     obj->getMotion(&vel, &speed);
-    step.x = vel.x * t;
-    step.y = vel.y * t;
-    step.z = vel.z * t;
-    side.x = dir.y * up.z - dir.z * up.y;
-    side.y = dir.z * up.x - dir.x * up.z;
-    side.z = dir.x * up.y - dir.y * up.x;
-    pos.x += step.x;
-    pos.y += step.y;
-    pos.z += step.z;
+    vec3_cross(&side, &dir, &up);
+    vec3_scaleTo(&step, &vel, t);
+    vec3_add(&pos, &step);
     probe.pos = pos;
     gWorldCollision->followGround(&probe);
-    if (pos.z < probe.ground.z || obj->followsGround()) {
+    if (probe.ground.z > pos.z || obj->followsGround()) {
         if (!(obj->desc->flags & 0x2000)) {
-            vertical = worldUp;
+            vertical = (Vec3f){ 0.0f, 0.0f, 1.0f };
             i = 0;
-            if (probe.normal.x * vertical.x + probe.normal.y * vertical.y + probe.normal.z * vertical.z < 0.5f) {
-                side.x = -side.x;
-                side.z = -side.z;
-                side.y = -side.y;
+            if (vec3_dot(&probe.normal, &vertical) < 0.5f) {
+                vec3_negate(&side);
                 do {
-                    back.x = step.x * -3.0f;
-                    back.y = step.y * -3.0f;
-                    back.z = step.z * -3.0f;
-                    pos.x += back.x;
-                    pos.y += back.y;
-                    pos.z += back.z;
+                    vec3_scaleTo(&back, &step, -3.0f);
+                    vec3_add(&pos, &back);
                     probe.pos = pos;
                     gWorldCollision->followGround(&probe);
-                } while (probe.normal.x * vertical.x + probe.normal.y * vertical.y + probe.normal.z * vertical.z < 0.5f
+                } while (vec3_dot(&probe.normal, &vertical) < 0.5f
                          && ++i < 5);
             } else {
                 up = probe.normal;
             }
         }
         pos = probe.ground;
-        dir.x = up.y * side.z - up.z * side.y;
-        dir.y = up.z * side.x - up.x * side.z;
-        dir.z = up.x * side.y - up.y * side.x;
+        vec3_cross(&dir, &up, &side);
         vel = dir;
-        vel.x *= speed;
-        vel.y *= speed;
-        vel.z *= speed;
+        vec3_scale(&vel, speed);
     } else {
-        vel.z += t * gravity.z;
+        vel.z += t * -16.0f;
     }
     obj->setMotion(&vel, speed);
     if (obj->staysUpright()) {
-        up.y = 0.0f;
-        up.x = 0.0f;
+        up.x = up.y = 0.0f;
         up.z = 1.0f;
     }
     obj->turnTo(&dir, &up);
     obj->moveTo(&pos, 1);
-}
-#else
-INCLUDE_RODATA("src/seg2/forward_motion", sForwardMotionUp);
-
-INCLUDE_ASM("src/seg2/forward_motion", update__13ForwardMotionl);
-#endif
-
-ForwardMotion::~ForwardMotion() {
-}
-
-ForwardMotion::ForwardMotion() {
-    kind = 0x3C;
-    obj = NULL;
-}
-
-static inline void vec3_scale(Vec3f* v, f32 s) {
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
 }
 
 // Sets off along the object's direction at the speed of key 0x32; clears the probe.
@@ -118,4 +114,12 @@ void ForwardMotion::begin() {
     vec3_scale(&vel, speed);
     obj->setMotion(&vel, speed);
     probe.reset();
+}
+
+ForwardMotion::ForwardMotion() {
+    kind = 0x3C;
+    obj = NULL;
+}
+
+ForwardMotion::~ForwardMotion() {
 }

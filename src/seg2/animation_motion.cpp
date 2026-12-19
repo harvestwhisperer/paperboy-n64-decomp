@@ -6,13 +6,10 @@
 #include "types/gol_animated_entity.h"
 #include "types/gol_model_base.h"
 #include "src/main/math.h"
-#include "src/seg2/animation_motion.h"
 #include "src/seg2/world_collision.h"
 #include "types/game_object.h"
 #include "ultra_gu.h"
 #include "ids/tokens/obb.h"
-
-INCLUDE_RODATA("src/seg2/animation_motion", sAnimationMotionUp);
 
 static inline void vec3_add(Vec3f* v, Vec3f* d) {
     v->x += d->x;
@@ -26,22 +23,57 @@ static inline void vec3_sub(Vec3f* v, Vec3f* d) {
     v->z -= d->z;
 }
 
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
 static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
     out->x = v->x * s;
     out->y = v->y * s;
     out->z = v->z * s;
 }
 
+static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
 static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-// vfunc4: falls under gravity and follows the ground: on ground flat enough (normal within 60
+static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline f32 vec3_length(Vec3f* v) {
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+// Puts v's part along `normal` into out, the unit normal into n.
+static inline void vec3_project(Vec3f* out, Vec3f* v, Vec3f* normal, Vec3f* n) {
+    vec3_normalize(normal, n);
+    vec3_scaleTo(out, n, vec3_dot(v, n));
+}
+
+AnimationMotion::AnimationMotion() {
+    kind = 0x28;
+    obj = NULL;
+}
+
+AnimationMotion::~AnimationMotion() {
+}
+
+// Falls under gravity and follows the ground: on ground flat enough (normal within 60
 // degrees of the vertical) it moves along its animation's velocity turned to the world, the
 // facing flattened onto the ground; on a steep slope it slides down it. Objects with bit 9 of
 // their flags stop at walls (rays at the old and new positions, and two units ahead and behind).
-#ifdef NON_MATCHING
-void AnimationMotion::update(s32 dt) {  // differs: one saved register fewer (the ROM uses $fp), so the allocation shifts; two instructions short
+void AnimationMotion::update(s32 dt) {
     Vec3f pos;
     Vec3f vel;
     Vec3f dir;
@@ -53,8 +85,8 @@ void AnimationMotion::update(s32 dt) {  // differs: one saved register fewer (th
     Vec3f start;
     Vec3f hit;
     Vec3f hitNormal;
-    Vec3f n;
-    Vec3f proj;
+    Vec3f n;     // the ground normal of length 1, then a ray's start
+    Vec3f proj;  // the part along it, then the rays' end
     Vec3f from;
     Vec3f off;
     f32 s;
@@ -65,7 +97,7 @@ void AnimationMotion::update(s32 dt) {  // differs: one saved register fewer (th
     gravity.x = 0.0f;
     gravity.y = 0.0f;
     gravity.z = fall;
-    vertical = sAnimationMotionUp;
+    vertical = (Vec3f){ 0.0f, 0.0f, 1.0f };
     obj->getOrientation(&dir, &up);
     pos = obj->pos;
     start = pos;
@@ -75,26 +107,21 @@ void AnimationMotion::update(s32 dt) {  // differs: one saved register fewer (th
     vec3_add(&pos, &step);
     probe.pos = pos;
     gWorldCollision->followGround(&probe);
-    if (pos.z < probe.ground.z || obj->followsGround()) {
+    if (probe.ground.z > pos.z || obj->followsGround()) {
         fall = 0.0f;
         if (vec3_dot(&vertical, &probe.normal) > 0.5f) {
             pos.z = probe.ground.z;
             up = probe.normal;
             obj->obj->obj->animEntity->localToWorldDir(&velocity, &vel);
             vec3_normalize(&vel, &vel);
-            vec3_normalize(&up, &n);
-            vec3_scaleTo(&proj, &n, vec3_dot(&dir, &n));
+            vec3_project(&proj, &dir, &up, &n);
             vec3_sub(&dir, &proj);
         } else {
             vec3_sub(&pos, &step);
-            vec3_normalize(&probe.normal, &n);
-            vec3_scaleTo(&proj, &n, vec3_dot(&gravity, &n));
-            vel.x = gravity.x - proj.x;
-            vel.y = gravity.y - proj.y;
-            vel.z = gravity.z - proj.z;
+            vec3_project(&proj, &gravity, &probe.normal, &n);
+            vec3_diff(&vel, &gravity, &proj);
             vec3_scaleTo(&step, &vel, t);
-            vec3_normalize(&probe.normal, &n);
-            vec3_scaleTo(&proj, &n, vec3_dot(&step, &n));
+            vec3_project(&proj, &step, &probe.normal, &n);
             vec3_sub(&step, &proj);
             vec3_normalize(&step, &step);
             vec3_scaleTo(&n, &step, 0.5f);
@@ -104,9 +131,7 @@ void AnimationMotion::update(s32 dt) {  // differs: one saved register fewer (th
         vec3_normalize(&vel, &vel);
     }
     s = speed;
-    vel.x *= s;
-    vel.y *= s;
-    vel.z *= s;
+    vec3_scale(&vel, s);
     if (obj->keepsSoundVolume()) {
         n = start;
         proj = pos;
@@ -121,39 +146,22 @@ void AnimationMotion::update(s32 dt) {  // differs: one saved register fewer (th
         vec3_add(&from, &off);
         if (gWorldCollision->rayCast(&from, &proj, &tri, &hit, &hitNormal, &index)) {
             vec3_scaleTo(&off, &dir, -2.0f);
-            pos.x = hit.x + off.x;
-            pos.y = hit.y + off.y;
-            pos.z = hit.z + off.z;
+            vec3_sum(&pos, &hit, &off);
         }
         from = pos;
         vec3_scaleTo(&off, &dir, -2.0f);
         vec3_add(&from, &off);
         if (gWorldCollision->rayCast(&from, &proj, &tri, &hit, &hitNormal, &index)) {
             vec3_scaleTo(&off, &dir, 2.0f);
-            pos.x = hit.x + off.x;
-            pos.y = hit.y + off.y;
-            pos.z = hit.z + off.z;
+            vec3_sum(&pos, &hit, &off);
         }
     }
     obj->setMotion(&vel, s);
     obj->turnTo(&dir, &up);
     obj->moveTo(&pos, 1);
 }
-#else
-INCLUDE_ASM("src/seg2/animation_motion", update__15AnimationMotionl);
-#endif
 
-static inline void vec3_scale(Vec3f* v, f32 s) {
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
-}
-
-static inline f32 vec3_length(Vec3f* v) {
-    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-}
-
-// vfunc3: clears the probe and starts moving: with the velocity of the model's current
+// Clears the probe and starts moving: with the velocity of the model's current
 // animation (blend target if blending), turned to the world and scaled by the model's scale and
 // animation rate; without an animation table, along the object's direction at key 0x32's speed.
 void AnimationMotion::begin() {
@@ -198,12 +206,4 @@ void AnimationMotion::begin() {
         vec3_scale(&v, speed);
         obj->setMotion(&v, speed);
     }
-}
-
-AnimationMotion::~AnimationMotion() {
-}
-
-AnimationMotion::AnimationMotion() {
-    kind = 0x28;
-    obj = NULL;
 }

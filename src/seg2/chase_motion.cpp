@@ -1,6 +1,5 @@
 #include "common.h"
 #include "ultra_gu.h"
-#pragma implementation "chase_motion.h"
 #include "types/chase_motion.h"
 #include "types/scripted_object.h"
 #include "types/track_obj.h"
@@ -11,11 +10,60 @@
 #include "src/main/math.h"
 #include "ids/tokens/obb.h"
 
-#ifdef NON_MATCHING
+static inline void vec3_negate(Vec3f* v) {
+    v->x = -v->x;
+    v->y = -v->y;
+    v->z = -v->z;
+}
+
+static inline void vec3_cross(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline void vec3_scaleTo(Vec3f* out, Vec3f* v, f32 s) {
+    out->x = v->x * s;
+    out->y = v->y * s;
+    out->z = v->z * s;
+}
+
+static inline void vec3_scale(Vec3f* v, f32 s) {
+    v->x *= s;
+    v->y *= s;
+    v->z *= s;
+}
+
+static inline void vec3_add(Vec3f* v, Vec3f* d) {
+    v->x += d->x;
+    v->y += d->y;
+    v->z += d->z;
+}
+
+static inline void vec3_sum(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
+
+static inline void vec3_diff(Vec3f* out, Vec3f* a, Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline f32 vec3_length(Vec3f* v) {
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
 // Steers the object: toward its target (away for kind 0x31) at a turn rate from key 0x33,
 // around the nearest object in the way (not for kind 0x33); on the ground it slides along the
 // ground's normal at the speed of key 0x32, else it falls. Reaching the target sends key 0x3D.
-void ChaseMotion::update(s32 dt) {  // differs: unverified draft
+void ChaseMotion::update(s32 dt) {
     Vec3f pos;
     Vec3f targetPos;
     Vec3f dir;
@@ -35,13 +83,13 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
     Vec3f b;
     f32 speed;
     s32 reached = FALSE;
-    f32 turnRate = 5.0f;
+    f32 gravity = -16.0f;
+    f32 turnRate;
     f32 t;
     f32 radius;
-    f32 reach;
-    f32 targetRadius = 0.0f;
-    f32 weight;
-    f32 blend;
+    f32 reach = 0.0f;
+    f32 targetRadius;
+    f32 weight;  // how far it turns: first how near the object in the way is
     f32 accel;
     ScriptedObject* target;
     GameObject* near;
@@ -51,15 +99,15 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
     worldUp.z = 1.0f;
     t = dt * 0.001f;
     speed = 0.0f;
+    turnRate = 5.0f;
+    targetRadius = 0.0f;
     if (obj->hasVar(OBB_VAR_ROTSPEED)) {
         turnRate = obj->getVar(OBB_VAR_ROTSPEED) * 0.25f;
     }
     pos = obj->pos;
     pos.z -= height;
     obj->getOrientation(&dir, &up);
-    side.x = dir.y * up.z - dir.z * up.y;
-    side.y = dir.z * up.x - dir.x * up.z;
-    side.z = dir.x * up.y - dir.y * up.x;
+    vec3_cross(&side, &dir, &up);
     obj->getMotion(&vel, &speed);
     obj->getObjectCenter(&center);
     radius = obj->getBoundRadius();
@@ -75,17 +123,13 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
         targetRadius = target->getRadius();
     }
     if (kind == 0x31) {
-        want.x = pos.x - targetPos.x;
-        want.y = pos.y - targetPos.y;
-        want.z = pos.z - targetPos.z;
+        vec3_diff(&want, &pos, &targetPos);
     } else {
-        want.x = targetPos.x - pos.x;
-        want.y = targetPos.y - pos.y;
-        want.z = targetPos.z - pos.z;
+        vec3_diff(&want, &targetPos, &pos);
     }
     flat = want;
     flat.z = 0.0f;
-    if (sqrtf(flat.x * flat.x + flat.y * flat.y + flat.z) < radius + targetRadius) {
+    if (vec3_length(&flat) < radius + targetRadius) {
         reached = TRUE;
     }
     if (!reached) {
@@ -93,124 +137,77 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
         if (kind != 0x33) {
             f32 ahead = radius * 0.25f;
 
-            other.x = dir.x * ahead;
-            other.y = dir.y * ahead;
-            other.z = dir.z * ahead;
-            probePos.x = center.x + other.x;
-            probePos.y = center.y + other.y;
-            probePos.z = center.z + other.z;
+            vec3_scaleTo(&other, &dir, ahead);
+            vec3_sum(&probePos, &center, &other);
             near = gCollisionManager->table.findTouching(&probePos, reach, obj);
             if (near != NULL && near != target) {
-                f32 dist;
-                f32 ratio;
-
                 near->getObjectCenter(&other);
-                diff.x = probePos.x - other.x;
-                diff.y = probePos.y - other.y;
-                diff.z = probePos.z - other.z;
-                dist = sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+                vec3_diff(&diff, &probePos, &other);
+                weight = vec3_length(&diff) / (reach + near->getBoundRadius());
                 want = side;
-                ratio = dist / (reach + near->getBoundRadius());
-                weight = 1.0f - ratio * ratio * ratio;
-                if (want.x * diff.x + want.y * diff.y + want.z * diff.z < flat.z) {
-                    want.x = -want.x;
-                    want.y = -want.y;
-                    want.z = -want.z;
+                weight = 1.0f - weight * weight * weight;
+                if (vec3_dot(&want, &diff) < 0.0f) {
+                    vec3_negate(&want);
                 }
             }
         }
         vec3_normalize(&want, &want);
-        blend = weight * (t * turnRate);
-        probePos.x = want.x - dir.x;
-        probePos.y = want.y - dir.y;
-        probePos.z = want.z - dir.z;
-        if (blend > 1.0f) {
-            blend = 1.0f;
+        weight *= t * turnRate;
+        vec3_diff(&probePos, &want, &dir);
+        if (weight > 1.0f) {
+            weight = 1.0f;
         }
-        a.x = want.x * blend;
-        a.y = want.y * blend;
-        a.z = want.z * blend;
-        b.x = dir.x * (1.0f - blend);
-        b.y = dir.y * (1.0f - blend);
-        b.z = dir.z * (1.0f - blend);
-        dir.x = a.x + b.x;
-        dir.y = a.y + b.y;
-        dir.z = a.z + b.z;
+        Vec3f* part = &a;
+        vec3_scaleTo(&a, &want, weight);
+        vec3_scaleTo(&b, &dir, 1.0f - weight);
+        vec3_sum(&dir, part, &b);
         vec3_normalize(&dir, &dir);
-        side.x = dir.y * up.z - dir.z * up.y;
-        side.y = dir.z * up.x - dir.x * up.z;
-        side.z = dir.x * up.y - dir.y * up.x;
+        vec3_cross(&side, &dir, &up);
         vec3_normalize(&side, &side);
     }
     probe.pos = pos;
     gCollisionManager->unk0.followGround(&probe);
-    if (pos.z < probe.ground.z || obj->followsGround()) {
-        f32 target_speed;
+    if (probe.ground.z > pos.z || obj->followsGround()) {
+        f32 targetSpeed;
         f32 rate = 5.0f;
 
         pos = probe.ground;
         up = probe.normal;
-        target_speed = obj->getVar(OBB_VAR_SPEED);
+        targetSpeed = obj->getVar(OBB_VAR_SPEED);
         if (obj->hasVar(OBB_VAR_ACCEL)) {
             rate = obj->getVar(OBB_VAR_ACCEL);
         }
-        speed += (target_speed - speed) * rate * t * 0.125f;
-        if (worldUp.x * up.x + worldUp.y * up.y + worldUp.z * up.z < 0.5) {
+        speed += (targetSpeed - speed) * rate * t * 0.125f;
+        if (vec3_dot(&worldUp, &up) < 0.5) {
             probePos = side;
-            if (up.x * probePos.x + up.y * probePos.y + up.z * probePos.z < 0.0f) {
-                probePos.x = -probePos.x;
-                probePos.y = -probePos.y;
-                probePos.z = -probePos.z;
+            if (vec3_dot(&up, &probePos) < 0.0f) {
+                vec3_negate(&probePos);
             }
             accel = t * 0.1f;
-            other.x = dir.x * accel;
-            other.y = dir.y * accel;
-            other.z = dir.z * accel;
-            diff.x = probePos.x * (1.0f - accel);
-            diff.y = probePos.y * (1.0f - accel);
-            diff.z = probePos.z * (1.0f - accel);
-            dir.x = other.x + diff.x;
-            dir.y = other.y + diff.y;
-            dir.z = other.z + diff.z;
-            other.x = up.x * 0.4f;
-            other.y = up.y * 0.4f;
-            other.z = up.z * 0.4f;
-            diff.x = worldUp.x * 0.6f;
-            diff.y = worldUp.y * 0.6f;
-            diff.z = worldUp.z * 0.6f;
-            up.x = other.x + diff.x;
-            up.y = other.y + diff.y;
-            up.z = other.z + diff.z;
+            Vec3f* part = &other;
+            vec3_scaleTo(&other, &dir, accel);
+            vec3_scaleTo(&diff, &probePos, 1.0f - accel);
+            vec3_sum(&dir, part, &diff);
+            vec3_scaleTo(&other, &up, 0.4f);
+            vec3_scaleTo(&diff, &worldUp, 0.6f);
+            vec3_sum(&up, part, &diff);
             vel = up;
-            vel.x *= 24.0f;
-            vel.y *= 24.0f;
-            vel.z *= 24.0f;
+            vec3_scale(&vel, 24.0f);
         } else {
-            dir.x = up.y * side.z - up.z * side.y;
-            dir.y = up.z * side.x - up.x * side.z;
-            dir.z = up.x * side.y - up.y * side.x;
+            vec3_cross(&dir, &up, &side);
             vel = dir;
         }
-        vel.x *= speed;
-        vel.y *= speed;
-        vel.z *= speed;
+        vec3_scale(&vel, speed);
     } else {
-        vel.z += -16.0f * t;
-        speed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
-        dir.x = up.y * side.z - up.z * side.y;
-        dir.y = up.z * side.x - up.x * side.z;
-        dir.z = up.x * side.y - up.y * side.x;
+        vel.z += gravity * t;
+        speed = vec3_length(&vel);
+        vec3_cross(&dir, &up, &side);
     }
-    step.x = vel.x * t;
-    step.y = vel.y * t;
-    step.z = vel.z * t;
-    pos.x += step.x;
-    pos.y += step.y;
-    pos.z += step.z;
+    vec3_scaleTo(&step, &vel, t);
+    vec3_add(&pos, &step);
     obj->setMotion(&vel, speed);
     if (obj->staysUpright()) {
-        up.y = 0.0f;
-        up.x = 0.0f;
+        up.x = up.y = 0.0f;
         up.z = 1.0f;
     }
     obj->turnTo(&dir, &up);
@@ -220,17 +217,13 @@ void ChaseMotion::update(s32 dt) {  // differs: unverified draft
         obj->handleEvent(OBB_EV_PathComplete);
     }
 }
-#else
-INCLUDE_ASM("src/seg2/chase_motion", update__11ChaseMotionl);
-#endif
 
-// The inline tail, emitted after the vtable in reverse order.
-inline void ChaseMotion::setParam(MotionState_Arg arg) {
+void ChaseMotion::setParam(MotionState_Arg arg) {
     unkC = arg.p;
 }
 
 // Clears the probe; the height above the ground is key 0x28, if the object has it.
-inline void ChaseMotion::begin() {
+void ChaseMotion::begin() {
     probe.reset();
     if (obj->hasVar(OBB_VAR_ALTITUDE)) {
         height = obj->getVar(OBB_VAR_ALTITUDE);
@@ -239,18 +232,18 @@ inline void ChaseMotion::begin() {
     }
 }
 
-inline ChaseMotion::ChaseMotion() {
+ChaseMotion::ChaseMotion() {
     kind = 0x32;
     obj = NULL;
 }
 
-inline ChaseMotion::~ChaseMotion() {
+ChaseMotion::~ChaseMotion() {
 }
 
-inline ChaseDumbMotion::ChaseDumbMotion() {
+ChaseDumbMotion::ChaseDumbMotion() {
     kind = 0x33;
     obj = NULL;
 }
 
-inline ChaseDumbMotion::~ChaseDumbMotion() {
+ChaseDumbMotion::~ChaseDumbMotion() {
 }
