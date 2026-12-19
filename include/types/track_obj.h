@@ -26,8 +26,17 @@ class GolBspModelEntity;
 class GolSkeletonBase;
 class GameObject;
 
+// The resource names of the two parts of one variant of an object.
+struct ObjectDesc_Names {
+    /* 0x0 */ char name[2][8];
+
+    ObjectDesc_Names();
+    s32 isEmpty();
+};
+SIZE_ASSERT(ObjectDesc_Names, 0x10);
+
 // The description of a world object a track object is loaded from (an entry of the object
-// database ObjectDescDb, object_desc_db; the class's members are in object_desc): `names[variant][part]`
+// database ObjectDescDb, object_desc_db; the class's members are in object_desc): `names[variant].name[part]`
 // are the resource names, `flags` its options. The round objects made from it are kept in a
 // list (`head`..`tail`, linked through GameObject::next), handed out in turn from `cur`.
 struct ObjectDesc {
@@ -39,7 +48,7 @@ struct ObjectDesc {
     /* 0x20 */ s32 unk20;
     /* 0x24 */ u8 unk24;
     /* 0x28 */ s32 marked;   // set by mark
-    /* 0x2C */ char names[3][2][8];
+    /* 0x2C */ ObjectDesc_Names names[3];
     /* 0x5C */ s32 kind;
     /* 0x60 */ s32 unk60;
     /* 0x64 */ s32 objectClass;

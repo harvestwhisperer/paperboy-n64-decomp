@@ -11,7 +11,6 @@
 #include "src/main/name_utils.h"
 #include "ids/tokens/spb.h"
 
-#ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();
@@ -26,7 +25,7 @@ static inline void expectCloseBrace(GolFileParser* parser) {
 // Reads `<name>.SPB`: groups of named sounds, each sound naming an effect of a loaded sound set
 // (SPB_Effect), a flag (SPB_AtPlayer) and a volume in percent (SPB_Volume, last); adds every sound
 // whose effect is found to gSfxRegistry.
-void SfxRegistry_ReadSpb(const char* name) {  // differs: one switch case constant in $a3 instead of $v0
+void SfxRegistry_ReadSpb(const char* name) {
     SfxSetTable* sets = gSfxSetTable;
     void* table = gSfxRegistry;
     char path[16];
@@ -69,7 +68,12 @@ void SfxRegistry_ReadSpb(const char* name) {  // differs: one switch case consta
                 while (!done) {
                     switch ((u32)parser.nextToken()) {
                         case SPB_Effect:
-                            Name8_Copy(effect, (char*)nextString(&parser));
+                            nextString(&parser);
+                            if (parser.stringValue[0] != '\0') {
+                                Name8_Copy(effect, (char*)parser.stringValue);
+                            } else {
+                                Name8_Copy(effect, (char*)parser.stringValue);
+                            }
                             break;
                         case SPB_AtPlayer:
                             flag = 1;
@@ -99,10 +103,3 @@ void SfxRegistry_ReadSpb(const char* name) {  // differs: one switch case consta
         GolStream::setCurrentDir("GAMEDATA");
     }
 }
-#else
-INCLUDE_ASM("src/main/spb_reader", SfxRegistry_ReadSpb);
-#endif
-
-#if defined(VERSION_US)
-INCLUDE_RODATA("src/main/spb_reader", D_80005510);
-#endif

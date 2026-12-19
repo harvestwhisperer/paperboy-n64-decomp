@@ -8,20 +8,22 @@
   0x103 a key, a value and a byte. Lists are created in `gHeadlineDb`'s table
   (`addList__10HeadlineDbPCcUc`) and filled through `getEntry__12HeadlineListUc`.
 - Strings: none. `.rodata`: three jump tables (`jtbl_80005390`, `jtbl_800053B0`,
-  `jtbl_800053E0`), still asm.
+  `jtbl_800053E0`).
 - Types: new `HeadlineList` (the list, constructor `__12HeadlineList`) and `HeadlineEntry` (its
   0x14-byte entry, constructor `__13HeadlineEntry`), `include/types/headline_list.h`.
 - Versions: identical.
+- The bare List path jumps into the block loop's body: a `case HDB_List:` label inside the `for`. Each key is a `case` with an
+  inline setter (the constants are hoisted as its arguments); in a Conditional entry each case reads the value too, so an
+  unknown key reads only the operand. General (0x107) entries have no operands.
+- The one function compiles to the same code at `-O2` and `-O3`; built `-O2`. The nested `do { } while (0)` around the entry's fetch give
+  `list` the references that put it ahead of `i` in the allocator.
 
 ## Functions (ROM order)
 | Function | What | Callers | Status | Proposed name |
 |---|---|---|---|---|
-| `Headline_LoadLists` | loads the lists file | `load__10HeadlineDb` | NON_MATCHING tier 3 | |
+| `Headline_LoadLists` | loads the lists file | `load__10HeadlineDb` | matching | |
 
 ## Open questions
-- The bare 0x28 path jumps into the block loop's body (it shares the list code and the
-  `}` checks), written as a `case 0x28:` label inside the `for`. The key switches are written
-  as a mapping; the ROM has two jump tables (the second also takes 0x3B).
 - What the lists are (kinds 0x101..0x106 with keys 1..11): the seg2 owner of `gHeadlineDb`
   (`ui_commands`/`headline_db`) should tell.
 

@@ -903,7 +903,7 @@ void RouteMap::loadLevelMap() {
     ObjectDesc* desc = gObjectDescDb->add();
     Name8_Copy(name, "igmap");
     Name8_Copy(desc->name, name);
-    Name8_ToBaseName(desc->names[0][0], desc);
+    Name8_ToBaseName(desc->names[0].name[0], desc);
     desc->unk60 = 8;
     ObjectRecord* rec = gObjectRecordList->add(desc);
     desc->objectClass = 9;
@@ -1005,7 +1005,7 @@ void RouteMap::loadNeighborhoodMap() {
             }
         }
         Name8_Copy(desc->name, name);
-        Name8_ToBaseName(desc->names[0][0], desc);
+        Name8_ToBaseName(desc->names[0].name[0], desc);
         ObjectRecord* rec = gObjectRecordList->add(desc);
         desc->objectClass = 9;
         desc->passThrough = 1;

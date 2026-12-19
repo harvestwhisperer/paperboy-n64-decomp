@@ -601,9 +601,9 @@ jtbl_80005280,rodata,,80005280,80005280,,src/main/pak_file_system,,auto,
 jtbl_800052B0,rodata,,800052B0,800052B0,,src/main/pak_file_system,,auto,
 D_800052DC,rodata,,800052DC,800052DC,,pad/main_800052DC,,auto,linker padding after tu_4A000's .rodata
 _vt.16GolKeywordParser,rodata,,800052E0,800052E0,,src/main/gol_keyword_parser,,tentative,
-jtbl_80005390,rodata,,80005390,80005390,,src/main/headline_lists,,auto,
-jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/headline_lists,,auto,
-jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/headline_lists,,auto,
+jtbl_80005390,rodata,,80005390,80005390,,src/main/headline_lists,literal,auto,
+jtbl_800053B0,rodata,,800053B0,800053B0,,src/main/headline_lists,literal,auto,
+jtbl_800053E0,rodata,,800053E0,800053E0,,src/main/headline_lists,literal,auto,
 D_80005410,rodata,,80005410,80005410,,src/main/heap_pool,literal,auto,""""" passed to __assert"
 D_80005414,rodata,,80005414,80005414,,pad/main_80005414,,auto,linker padding after tu_4B7D0's .rodata
 D_80005420,rodata,,80005420,80005420,,src/main/sound_front_end,literal,auto,string General
@@ -635,10 +635,11 @@ D_800054C4,rodata,,800054C4,800054C4,,pad/main_800054C4,,auto,linker padding aft
 D_800054D0,rodata,,800054D0,800054D0,,src/main/sfx_player,literal,auto,"Vec3f {0,0,1}: default listener forward"
 D_800054DC,rodata,,800054DC,800054DC,,src/main/sfx_player,literal,auto,"Vec3f {0,1,0}: default listener up"
 D_800054E8,rodata,,800054E8,800054E8,,pad/main_800054E8,,auto,linker padding after sfx_player's .rodata
-D_800054F0,rodata,,800054F0,800054F0,,src/main/spb_reader,,auto,
-D_80005500,rodata,,80005500,80005500,,src/main/spb_reader,,auto,
-D_80005504,rodata,,80005504,80005504,,src/main/spb_reader,,auto,
-D_80005510,rodata,,80005510,80005510,,src/main/spb_reader,,auto,
+D_800054F0,rodata,,800054F0,800054F0,,src/main/spb_reader,literal,auto,
+D_80005500,rodata,,80005500,80005500,,src/main/spb_reader,literal,auto,
+D_80005504,rodata,,80005504,80005504,,src/main/spb_reader,literal,auto,
+D_80005510,rodata,,80005510,80005510,,src/main/spb_reader,literal,auto,
+D_80005518,rodata,,80005518,80005518,,pad/main_80005518,,auto,linker padding after spb_reader's .rodata
 D_80005520,rodata,,80005520,80005520,,src/main/smb_reader,literal,auto,string SMB
 D_80005524,rodata,,80005524,80005524,,pad/main_80005524,,auto,linker padding after tu_4ECE0's .rodata
 D_80005530,rodata,,80005530,80005530,,src/main/srb_reader,literal,auto,
@@ -3805,7 +3806,6 @@ D_800B1770,rodata,,800B1770,800B1820,,src/seg2/game_session_frame,,auto,
 D_800B1778,rodata,,800B1778,800B1828,,src/seg2/game_session_frame,,auto,
 jtbl_800B1780,rodata,,800B1780,800B1830,,src/seg2/game_session_frame,,auto,
 _vt.11GameSession,rodata,,800B1938,800B19F0,,src/seg2/game_session_frame,,tentative,
-D_pal_800B1A88,rodata,,,800B1A88,,pad/seg2_pal_800B1A88,,auto,linker padding after game_session_frame's .rodata (us: none)
 D_800B19D0,rodata,,800B19D0,800B1A90,,src/seg2/game_session,static,auto,"""NULL"": a header inline's unused literal"
 D_800B19D8,rodata,,800B19D8,800B1A98,,src/seg2/game_session,,auto,
 D_800B19E4,rodata,,800B19E4,800B1AA4,,src/seg2/game_session,,auto,
@@ -3823,6 +3823,7 @@ D_800B1A48,rodata,,800B1A48,800B1B08,,src/seg2/game_session,,auto,
 D_800B1A5C,rodata,,800B1A5C,800B1B1C,,src/seg2/game_session,,auto,
 D_800B1A6C,rodata,,800B1A6C,800B1B2C,,src/seg2/game_session,,auto,
 D_800B1A80,rodata,,800B1A80,800B1B40,,src/seg2/game_session,,auto,
+D_pal_800B1A88,rodata,,,800B1A88,,pad/seg2_pal_800B1A88,,auto,linker padding after game_session_frame's .rodata (us: none)
 D_800B1A90,rodata,,800B1A90,800B1B50,,src/seg2/game_session,,auto,
 D_800B1A98,rodata,,800B1A98,800B1B58,,src/seg2/game_session,,auto,
 D_800B1AA0,rodata,,800B1AA0,800B1B60,,src/seg2/game_session,,auto,
@@ -3924,7 +3925,8 @@ jtbl_800B2318,rodata,,800B2318,800B23D8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2330,rodata,,800B2330,800B23F0,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2348,rodata,,800B2348,800B2408,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2360,rodata,,800B2360,800B2420,,src/seg2/ldb_reader,literal,auto,
-jtbl_800B24E0,rodata,,800B24E0,800B25A0,,src/seg2/ldb_reader,,auto,
+jtbl_800B24E0,rodata,,800B24E0,800B25A0,,src/seg2/ldb_reader,literal,auto,
+D_800B269C,rodata,,800B269C,800B275C,,pad/seg2_800B269C,,auto,linker padding after ldb_reader's .rodata
 D_800B26A0,rodata,,800B26A0,800B2760,,src/seg2/obb_loader,literal,auto,
 D_800B27C8,rodata,,800B27C8,800B2888,,src/seg2/obb_loader,literal,auto,
 D_800B2808,rodata,,800B2808,800B28C8,,src/seg2/obb_loader,literal,auto,
@@ -3937,16 +3939,17 @@ jtbl_800B3F58,rodata,,800B3F58,800B4018,,src/seg2/obb_loader,literal,auto,
 jtbl_800B3F80,rodata,,800B3F80,800B4040,,src/seg2/obb_loader,literal,auto,
 _vt.9ObbParser,rodata,,800B4028,800B40E8,,src/seg2/obb_loader,,tentative,
 D_800B40D8,rodata,,800B40D8,800B4198,,pad/seg2_800B40D8,,auto,linker padding after obb_loader's .rodata
-jtbl_800B40E0,rodata,,800B40E0,800B41A0,,src/seg2/ocb_reader,,auto,
-jtbl_800B4230,rodata,,800B4230,800B42F0,,src/seg2/ocb_reader,,auto,
-jtbl_800B4398,rodata,,800B4398,800B4458,,src/seg2/ocb_reader,,auto,
+jtbl_800B40E0,rodata,,800B40E0,800B41A0,,src/seg2/ocb_reader,literal,auto,
+jtbl_800B4230,rodata,,800B4230,800B42F0,,src/seg2/ocb_reader,literal,auto,
+jtbl_800B4398,rodata,,800B4398,800B4458,,src/seg2/ocb_reader,literal,auto,
+D_800B4504,rodata,,800B4504,800B45C4,,pad/seg2_800B4504,,auto,linker padding after ocb_reader's .rodata
 D_800B4510,rodata,,800B4510,800B45D0,,src/seg2/odb_reader,literal,auto,"""ODB"""
 jtbl_800B4518,rodata,,800B4518,800B45D8,,src/seg2/odb_reader,literal,auto,
 D_800B452C,rodata,,800B452C,800B45EC,,pad/seg2_800B452C,,auto,linker padding after tu_8F080's .rodata
 jtbl_800B4530,rodata,,800B4530,800B45F0,,src/seg2/pgb_scb_reader,literal,auto,
-jtbl_800B4550,rodata,,800B4550,800B4610,,src/seg2/udb_reader,,auto,
-jtbl_800B4570,rodata,,800B4570,800B4630,,src/seg2/udb_reader,,auto,
-jtbl_800B45F0,rodata,,800B45F0,800B46B0,,src/seg2/udb_reader,,auto,
+jtbl_800B4550,rodata,,800B4550,800B4610,,src/seg2/udb_reader,literal,auto,
+jtbl_800B4570,rodata,,800B4570,800B4630,,src/seg2/udb_reader,literal,auto,
+jtbl_800B45F0,rodata,,800B45F0,800B46B0,,src/seg2/udb_reader,literal,auto,
 D_800B4610,rodata,,800B4610,800B46D0,,src/seg2/track_obj,,auto,
 D_800B4614,rodata,,800B4614,800B46D4,,src/seg2/track_obj,,auto,
 D_800B4620,rodata,,800B4620,800B46E0,,src/seg2/track_obj_manager,,auto,object start before the first referenced label
@@ -5563,12 +5566,12 @@ D_800BCF38,rodata,,800BCF38,800BD038,,pad/seg2_800BCF38,,auto,linker padding aft
 D_800BCF40,rodata,,800BCF40,800BD040,,src/seg2/material_key,literal,auto,Unable to find named material:
 D_800BCF60,rodata,,800BCF60,800BD060,,src/seg2/material_key,literal,auto,(assert message)
 D_800BCF64,rodata,,800BCF64,800BD064,,pad/seg2_800BCF64,,auto,linker padding after tu_E99D0's .rodata
-D_800BCF70,rodata,,800BCF70,800BD070,,src/seg2/gol_material_database,,auto,(assert message)
-D_800BCF74,rodata,,800BCF74,800BD074,,src/seg2/gol_material_database,,auto,.mdb (binary material database extension)
-D_800BCF7C,rodata,,800BCF7C,800BD07C,,src/seg2/gol_material_database,,auto,Mat def file references unknown texture: (strcpy source)
-jtbl_800BCFA8,rodata,,800BCFA8,800BD0A8,,src/seg2/gol_material_database,,auto,
-jtbl_800BD050,rodata,,800BD050,800BD150,,src/seg2/gol_material_database,,auto,
-jtbl_800BD070,rodata,,800BD070,800BD170,,src/seg2/gol_material_database,,auto,
+D_800BCF70,rodata,,800BCF70,800BD070,,src/seg2/gol_material_database,literal,auto,(assert message)
+D_800BCF74,rodata,,800BCF74,800BD074,,src/seg2/gol_material_database,literal,auto,.mdb (binary material database extension)
+D_800BCF7C,rodata,,800BCF7C,800BD07C,,src/seg2/gol_material_database,literal,auto,Mat def file references unknown texture: (strcpy source)
+jtbl_800BCFA8,rodata,,800BCFA8,800BD0A8,,src/seg2/gol_material_database,literal,auto,
+jtbl_800BD050,rodata,,800BD050,800BD150,,src/seg2/gol_material_database,literal,auto,
+jtbl_800BD070,rodata,,800BD070,800BD170,,src/seg2/gol_material_database,literal,auto,
 D_800BD0A0,rodata,,800BD0A0,800BD1A0,,src/seg2/gol_material_database,static,auto,local copy of _vt.12Unk_80001910 (the compiler emits it in each TU that constructs one)
 _vt.19GolMaterialDatabase,rodata,,800BD150,800BD250,,src/seg2/gol_material_database,,tentative,
 _vt.14GolWorldEntity,rodata,,800BD1B0,800BD2B0,,src/seg2/gol_world_entity,,tentative,
@@ -7091,7 +7094,7 @@ __5House,func,,800F69CC,800F6BCC,,src/seg2/house,,tentative,
 updateStats__5Route,func,,800F6A30,800F6C30,,src/seg2/route,,tentative,
 restoreSaved__5RouteUcP14LevelSlotFlags,func,,800F6BA0,800F6DA0,,src/seg2/route,,tentative,
 finish__5Routel,func,,800F6D74,800F6F74,,src/seg2/route,,tentative,
-setThreshold__5RoutelSc,func,,800F6EC4,800F70C4,,src/seg2/route,,tentative,
+setThreshold__5RoutelUc,func,,800F6EC4,800F70C4,,src/seg2/route,,tentative,
 getThreshold__5Routel,func,,800F6ED0,800F70D0,,src/seg2/route,,tentative,
 indexOf__5RouteP5House,func,,800F6EE0,800F70E0,,src/seg2/route,,tentative,
 findHouse__5RoutePCcl,func,,800F6F38,800F7138,,src/seg2/route,,tentative,
@@ -8446,6 +8449,7 @@ D_801286D8,data,,801286D8,801288E8,,pad/seg2_801286D8,,auto,linker padding after
 gGameObjectManager,data,,801286E0,801288F0,,src/seg2/game_object_manager,,tentative,
 D_801286E4,data,,801286E4,801288F4,,pad/seg2_801286E4,,auto,linker padding after game_object_manager's .data (0x2C zero bytes)
 gObjectDescDb,data,,80128710,80128920,,src/seg2/object_desc_db,,tentative,
+D_80128714,data,,80128714,80128924,,pad/seg2_80128714,,auto,linker padding after object_desc_db's .data
 gRoute,data,,80128720,80128930,,src/seg2/route,,tentative,
 D_80128724,data,,80128724,80128934,,pad/seg2_80128724,,auto,linker padding after route's .data (0x1C zero bytes)
 gTricks,data,,80128740,80128950,,src/seg2/player,,tentative,

@@ -824,7 +824,7 @@ levels, 73 scenes), `UI\` 6, `EMPTY.OCB` and `EMPTY_TS.OCB` in the root (2,378 d
 | Keyword | Name | Operands | Into |
 |---|---|---|---|
 | 0x4B | Name | string | `setName`; unset variant model names take it |
-| 0x58 0x59 / 0x68 0x69 / 0x63 0x64 | Model0, Model0b / Model1, Model1b / Model2, Model2b | string | `names[variant][part]`: the model base name (`TRACKOBJ\<first letter>\<name>.*`; variant 1 is a subscriber's house) |
+| 0x58 0x59 / 0x68 0x69 / 0x63 0x64 | Model0, Model0b / Model1, Model1b / Model2, Model2b | string | `names[variant].name[part]`: the model base name (`TRACKOBJ\<first letter>\<name>.*`; variant 1 is a subscriber's house) |
 | 0x3E | Kind | keyword | `kind`: 0x29→1, 0x36→2, 0x4C→3, 0x5D→4, 0x73→5, 0x7D→8, 0x42→9 (9: `GameObjectManager::unk4E0`, `pulsing_object`) |
 | 0x2B | Class | keyword | `objectClass`, the class built (31 values; `makeObject`, `buildElements`; OCB.tsv) |
 | 0x78 | (none) | keyword | `unk60`: 0x27→1, 0x31→2, 0x40→3, 0x46→4, 0x48→5, 0x67→6, 0x75→7, 0x79→8, 0x7F→9, 0x80→10; else a parse error |

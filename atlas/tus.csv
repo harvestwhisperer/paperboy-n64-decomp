@@ -1112,3 +1112,7 @@ pad/seg2_800B1AD4,pad,,,split,linker padding after game_session's .rodata
 pad/main_80076628,pad,,,split,linker padding after gol_file_source's .data
 pad/main_80070AF4,pad,,,split,linker padding after gol_img_file's .data
 pad/seg2_800B612C,pad,,,split,linker padding after headline_list's .rodata
+pad/seg2_80128714,pad,,,split,linker padding after object_desc_db's .data
+pad/seg2_800B4504,pad,,,split,linker padding after ocb_reader's .rodata
+pad/seg2_800B269C,pad,,,split,linker padding after ldb_reader's .rodata
+pad/main_80005518,pad,,,split,linker padding after spb_reader's .rodata

@@ -22,13 +22,12 @@
 - Strings: "NULL" (head, a header's inline literal).
 - Types: `FlagMask` (`include/types/flag_mask.h`); the properties blocks are
   `ObjectRecord_Props1..7`.
-- Built `-O3`; all but `Ldb_Read` match. The four list readers come first in the source, in reverse ROM order
+- Built `-O3`; matches whole. The four list readers come first in the source, in reverse ROM order
   (SkipRecords, Values, Placement, Colors); the rest is in place, `Ldb_ReadPropsName`/`Color`/`Hidden` because each
   of their six cases reads the properties block through an inline getter (limit 80 instructions, 240 insns; Hidden
   has 79/255 with a typed local per case).
-- `Ldb_Read` (left): the record list is in `$s1` and its end in `$s2`, the ROM has them the other way round. The end
-  has 3 weighted references over 15 instructions (priority 0.2), the list 6 over 21 (0.57); no wording found that
-  gives the end the two more it needs without turning the loop round or touching the list's.
+- `Ldb_Read`: the end of the record list needs 5 weighted references (it has 3) to come before the list in the allocator; two loop levels
+  around the test of the last loop (`do { } while (0)`, a statement macro's) give them.
 - Versions: identical.
 
 ## Functions (ROM order)
@@ -43,7 +42,7 @@
 | `Ldb_ReadDataBlocks` | named byte blocks (`GroupDef`) | `Ldb_ReadObject` | matching | |
 | `Ldb_ReadObject` | the object list; returns the number of objects | `Ldb_Read` | matching | |
 | `Ldb_ReadCommand` | UI command table (name, kind, key) | `Ldb_Read` | matching | |
-| `Ldb_Read` | the database | ui_level_db, level_table, world_level_db | NON_MATCHING tier 1 (inlines Colors, Placement, SkipRecords) | |
+| `Ldb_Read` | the database | ui_level_db, level_table, world_level_db | matching (inlines Colors, Placement, SkipRecords) | |
 | `Ldb_ReadColors` | UI colours (RGB, alpha 0) into `UiCommandRegistry` 0x8C5 | none (inlined) | matching | |
 | `Ldb_ReadPlacement` | camera placement | none (inlined) | matching | |
 | `Ldb_ReadValues` | values list | none (inlined into `Ldb_ReadObject`) | matching | `Ldb_ReadValues` (tentative: fills `ObjectRecord::values`) |

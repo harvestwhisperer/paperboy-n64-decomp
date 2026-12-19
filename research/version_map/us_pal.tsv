@@ -4091,7 +4091,7 @@ seg2	800F69CC	__5House	800F6BCC	__5House	same	1.000	25	25	asm/us/nonmatchings/sr
 seg2	800F6A30	updateStats__5Route	800F6C30	updateStats__5Route	same	1.000	92	92	asm/us/nonmatchings/src/seg2/route/updateStats__12Unk_800F79A8.s
 seg2	800F6BA0	restoreSaved__5RouteUcP14LevelSlotFlags	800F6DA0	restoreSaved__5RouteUcP14LevelSlotFlags	same	1.000	117	117	asm/us/nonmatchings/src/seg2/route/restoreSaved__12Unk_800F79A8UcP12Unk_8004A6AC.s
 seg2	800F6D74	finish__5Routel	800F6F74	finish__5Routel	same	1.000	84	84	asm/us/nonmatchings/src/seg2/route/finish__12Unk_800F79A8.s
-seg2	800F6EC4	setThreshold__5RoutelSc	800F70C4	setThreshold__5RoutelSc	same	1.000	3	3	asm/us/nonmatchings/src/seg2/route/setThreshold__12Unk_800F79A8lSc.s
+seg2	800F6EC4	setThreshold__5RoutelUc	800F70C4	setThreshold__5RoutelUc	same	1.000	3	3	asm/us/nonmatchings/src/seg2/route/setThreshold__12Unk_800F79A8lSc.s
 seg2	800F6ED0	getThreshold__5Routel	800F70D0	getThreshold__5Routel	same	1.000	4	4	asm/us/nonmatchings/src/seg2/route/getThreshold__12Unk_800F79A8l.s
 seg2	800F6EE0	indexOf__5RouteP5House	800F70E0	indexOf__5RouteP5House	same	1.000	22	22	asm/us/nonmatchings/src/seg2/route/indexOf__12Unk_800F79A8P18Unk_800F79A8_Entry.s
 seg2	800F6F38	findHouse__5RoutePCcl	800F7138	findHouse__5RoutePCcl	same	1.000	40	40	asm/us/nonmatchings/src/seg2/route/findHouse__12Unk_800F79A8PCcl.s

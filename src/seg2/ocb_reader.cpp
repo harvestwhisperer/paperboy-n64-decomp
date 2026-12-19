@@ -7,7 +7,6 @@
 #include "src/seg2/ocb_reader.h"
 #include "ids/tokens/ocb.h"
 
-#ifdef NON_MATCHING
 // Reads the next token as a string (a virtual call: the parser is reached through a pointer).
 static inline u8* nextString(GolFileParser* parser) {
     parser->nextToken();
@@ -17,46 +16,49 @@ static inline u8* nextString(GolFileParser* parser) {
 // Reads an `.OCB` file of object descriptions (`Descriptions [n] {`) into gObjectDescDb, each
 // flagged with `flags`: per description its name, resource names, kind, spawn name, sound bank,
 // class, type, options (Yes / No) and numbers, until `}`.
-void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; case layout and registers
+void Ocb_Read(const char* name, s32 flags) {
     GolBinParser parser;
     ObjectDescDb* db = gObjectDescDb;
     parser.selectDriver(name);
-    parser.expectToken(OCB_Descriptions);
-    parser.expectToken(TOKEN_OPEN_BRACKET);
-    u32 count = parser.readInt();
-    parser.expectToken(TOKEN_CLOSE_BRACKET);
-    parser.expectToken(TOKEN_OPEN_BRACE);
+    u32 count;
+    {
+        GolFileParser* p = &parser;
+        p->expectToken(OCB_Descriptions);
+        p->expectToken(TOKEN_OPEN_BRACKET);
+        count = p->readInt();
+        p->expectToken(TOKEN_CLOSE_BRACKET);
+        p->expectToken(TOKEN_OPEN_BRACE);
+    }
     for (u32 i = 0; i < count; i++) {
         ObjectDesc* desc = db->add();
         desc->flags |= flags;
-        GolFileParser* p = &parser;
         parser.expectToken(TOKEN_OPEN_BRACE);
         u32 token;
         while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
             switch (token) {
                 case OCB_Name:
-                    desc->setName((char*)nextString(p));
+                    desc->setName((char*)nextString(&parser));
                     break;
                 case OCB_Model0:
-                    Name8_Copy(desc->names[0][0], (char*)nextString(p));
+                    Name8_Copy(desc->names[0].name[0], (char*)nextString(&parser));
                     break;
                 case OCB_Model0b:
-                    Name8_Copy(desc->names[0][1], (char*)nextString(p));
+                    Name8_Copy(desc->names[0].name[1], (char*)nextString(&parser));
                     break;
                 case OCB_Model1:
-                    Name8_Copy(desc->names[1][0], (char*)nextString(p));
+                    Name8_Copy(desc->names[1].name[0], (char*)nextString(&parser));
                     break;
                 case OCB_Model1b:
-                    Name8_Copy(desc->names[1][1], (char*)nextString(p));
+                    Name8_Copy(desc->names[1].name[1], (char*)nextString(&parser));
                     break;
                 case OCB_Model2:
-                    Name8_Copy(desc->names[2][0], (char*)nextString(p));
+                    Name8_Copy(desc->names[2].name[0], (char*)nextString(&parser));
                     break;
                 case OCB_Model2b:
-                    Name8_Copy(desc->names[2][1], (char*)nextString(p));
+                    Name8_Copy(desc->names[2].name[1], (char*)nextString(&parser));
                     break;
                 case OCB_Kind:
-                    switch (parser.nextToken()) {
+                    switch (token = parser.nextToken()) {
                         case OCB_Kind1:
                             desc->kind = 1;
                             break;
@@ -78,19 +80,22 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                         case OCB_Pulsing:
                             desc->kind = 9;
                             break;
+                        default:
+                            parser.parseError(0);
+                            break;
                     }
                     break;
                 case OCB_Spawn:
-                    desc->setSpawnName((char*)nextString(p));
+                    desc->setSpawnName((char*)nextString(&parser));
                     break;
                 case OCB_SpawnCount:
                     desc->spawnCount = parser.readInt();
                     break;
                 case OCB_Script:
-                    desc->setScript((char*)nextString(p));
+                    desc->setScript((char*)nextString(&parser));
                     break;
                 case OCB_SoundBank:
-                    desc->setSoundBank((char*)nextString(p));
+                    desc->setSoundBank((char*)nextString(&parser));
                     break;
                 case OCB_Unk78:
                     switch (parser.nextToken()) {
@@ -185,6 +190,8 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     }
                     break;
                 case OCB_Unk38:
+                    parser.nextToken();
+                    break;
                 case OCB_Unk4E:
                     parser.nextToken();
                     break;
@@ -203,8 +210,10 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     }
                     break;
                 case OCB_Unk3D:
+                    nextString(&parser);
+                    break;
                 case OCB_Comment:
-                    nextString(p);
+                    nextString(&parser);
                     break;
                 case OCB_FullSize:
                     if (parser.nextToken() == OCB_No) {
@@ -231,13 +240,11 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
                     }
                     break;
                 case OCB_Unk61:
-                    switch (parser.nextToken()) {
-                        case OCB_Yes:
-                            desc->unk8C = 1;
-                            break;
-                        case OCB_No:
-                            desc->unk8C = 0;
-                            break;
+                    token = parser.nextToken();
+                    if (token == OCB_Yes) {
+                        desc->unk8C = 1;
+                    } else if (token == OCB_No) {
+                        desc->unk8C = 0;
                     }
                     break;
                 case OCB_Points:
@@ -269,13 +276,7 @@ void Ocb_Read(const char* name, s32 flags) {  // differs: 9 instructions short; 
             }
         }
     }
-    parser.expectToken(TOKEN_CLOSE_BRACE);
+    GolFileParser* p = &parser;
+    p->expectToken(TOKEN_CLOSE_BRACE);
     parser.close();
 }
-#else
-INCLUDE_ASM("src/seg2/ocb_reader", Ocb_Read);
-#endif
-
-#if defined(VERSION_US)
-INCLUDE_RODATA("src/seg2/ocb_reader", D_800B4504);
-#endif

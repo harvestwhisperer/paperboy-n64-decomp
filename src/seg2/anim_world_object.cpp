@@ -31,14 +31,14 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     cur = 0;
     odbMgr = gGameObjectManager;
     for (part = 0; part < 2; part++) {
-        if (*(char*)((u32)desc->names[this->variant] + part * 8) != 0) { // names[variant][part][0]
+        if (*(char*)((u32)desc->names[this->variant].name + part * 8) != 0) { // names[variant].name[part][0]
             s32 other = part - 1;
             s32 unique = TRUE;
             while (other > 0) {
                 if (!unique) {
                     break;
                 }
-                if (Name8_ICompare(desc->names[this->variant][part], desc->names[this->variant][other]) == 0) {
+                if (Name8_ICompare(desc->names[this->variant].name[part], desc->names[this->variant].name[other]) == 0) {
                     unique = FALSE;
                 }
                 other--;
@@ -54,9 +54,9 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
             } else {
                 objs[part] = NULL;
             }
-            Name8_MakeFileName(path, desc->names[this->variant][part], "ODB");
+            Name8_MakeFileName(path, desc->names[this->variant].name[part], "ODB");
             if (GolStream::findFile(path) != 8) {
-                odbs[part] = odbMgr->getOdb(desc->names[this->variant][part]);
+                odbs[part] = odbMgr->getOdb(desc->names[this->variant].name[part]);
                 datas[part] = odbs[part]->animStates;
             }
         }

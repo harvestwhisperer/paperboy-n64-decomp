@@ -245,7 +245,7 @@ void GameSession::create(const char* name, s32 arg) {
         getTrackName(info, base);
         Name8_Copy(desc->name, base);
         Name8_Copy(desc->script, "TRACK");
-        Name8_ToBaseName(desc->names[0][0], desc);
+        Name8_ToBaseName(desc->names[0].name[0], desc);
         ObjectRecord* rec = unk40->add(desc);
         desc->objectClass = 0x14;
         desc->passThrough = 1;

@@ -1,26 +1,13 @@
 function,tu,tier,differs
-SfxRegistry_ReadSpb,src/main/spb_reader,1,"one switch case constant in $a3 instead of $v0: the ROM's inner loop had 8 more instructions at loop.c's time"
 drawQuad__12N64BillboardP16N64RenderContextP14N64DisplayListP5Vec3fT3P3Mtx,src/main/n64_billboard,2,`verts` stays in $s7 where the ROM spills it (frame 0x98 vs 0xA0); a beq for a beql; one instruction shorter
 tri_contains_point,src/main/math,2,branch layout of the inside tests (result register)
 atanf,src/main/math,2,one move fewer and other registers in the series; literals and block order match
-Headline_LoadLists,src/main/headline_lists,3,draft: key switches written as a mapping; loops not laid out as the ROM (test at the top)
-load__19GolMaterialDatabaseP15GolRenderDevicePCcl,src/seg2/gol_material_database,1,v0/v1 and t-register choices in three blocks (flags constant; jump-table base; string copy)
-loadMaterials__19GolMaterialDatabase,src/seg2/gol_material_database,1,material and the index swap s0/s1
 load__8TrackObjP10ObjectDesclll,src/seg2/track_obj,1,saved registers assigned in another order (s0-s4 permuted)
 getExtents__8TrackObjP5Vec3f,src/seg2/track_obj,2,the two scaling tails are cross-jumped into one (ROM keeps both; factor in f2 vs f4)
 Collision_PushApart,src/seg2/collision_grid,1,a comparison whose two arms were the same left &va in $s2 and depth in $f18; nothing else differs
-setName__10ObjectDescPCc,src/seg2/object_desc,2,loop rotated and index strength-reduced; the ROM tests at the top
-__10ObjectDesc,src/seg2/object_desc,2,names[] clearing loop shape (member array construction)
-func_800F4D48,src/seg2/object_desc_db,2,the ROM allocates a 0x18-byte frame
-getObject__12ObjectDescDbPCcl,src/seg2/object_desc_db,2,inner loop rotated; the ROM tests a copy of n at the top
-Str_CopyLower,src/seg2/object_desc_db,2,the ROM turns the tail call into a jump to the top
-Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
 followTarget__12CameraDriverl,src/seg2/camera_driver,2,series-loop register allocation; the blends' temporaries are written through a pointer register
 setViewAngle__12CameraDriverf,src/seg2/camera_driver,1,float register allocation
 updateCamera__10FreeCamerall,src/seg2/free_camera,2,"float register allocation through the steering updates and the integration (same length)"
 updateMarkerKeys,src/seg2/route_map,1,"the -1 of findNearestShown (inlined) is set after the position copy, in v0 not v1"
-Ldb_Read,src/seg2/ldb_reader,1,the record list and its end swap saved registers (s1/s2)
-Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
 showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer swap saved registers (s3/s4)
 update__11ModelEffectl,src/seg2/model_effect,3,draft: frame 8 bytes larger (one more saved float register) and the arrow branch laid out differently
-func_80122178,src/seg2/gol_material_database,2,compiler-made local copy: emitted with the drafts of its TU (see its notes)

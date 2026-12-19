@@ -375,9 +375,9 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
     if (unk4D4 != 0) {
         u8 c = desc->name[0];
         s32 variant = rec->variant;
-        char (*names)[2][8] = desc->names;
-        if (names[variant] != NULL) {
-            c = desc->names[(u8)variant][0][0];
+        ObjectDesc_Names* names = desc->names;
+        if (names[variant].name != NULL) {
+            c = desc->names[(u8)variant].name[0][0];
         }
         DirectoryStack* ds = gDirectoryStack;
         dirName[0] = c;
@@ -452,7 +452,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
         ScriptedObject* so = (ScriptedObject*)obj;
 
         so->reset();
-        const char* odbName = rec->desc->names[0][0];
+        const char* odbName = rec->desc->names[0].name[0];
         if (odbName[0] != '\0') {
             odb = getOdb(odbName);
             so->odb = odb;
@@ -647,10 +647,10 @@ GameObject* GameObjectManager::makeCollideObject(ObjectRecord* rec) {
 
     if (recDesc(rec)->unk90 != 0) {
         obj->GameObject::setWorldObject(unk18->createBsp(recDesc(rec), rec->variant));
-        Name8_ToBaseName(name, recDesc(rec)->names[0][0]);
-        Name8_Copy(recDesc(rec)->names[0][0], "COLLIDE");
+        Name8_ToBaseName(name, recDesc(rec)->names[0].name[0]);
+        Name8_Copy(recDesc(rec)->names[0].name[0], "COLLIDE");
         collider = unk18->createCollision(recDesc(rec), rec->variant);
-        Name8_ToBaseName(recDesc(rec)->names[0][0], name);
+        Name8_ToBaseName(recDesc(rec)->names[0].name[0], name);
     } else {
         obj->GameObject::setWorldObject(unk18->createStatic(recDesc(rec), rec->variant));
         collider = unk18->createCollision(recDesc(rec), rec->variant);

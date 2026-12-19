@@ -3642,7 +3642,7 @@ __5House = 0x800F69CC; // type:func
 updateStats__5Route = 0x800F6A30; // type:func
 restoreSaved__5RouteUcP14LevelSlotFlags = 0x800F6BA0; // type:func
 finish__5Routel = 0x800F6D74; // type:func
-setThreshold__5RoutelSc = 0x800F6EC4; // type:func
+setThreshold__5RoutelUc = 0x800F6EC4; // type:func
 getThreshold__5Routel = 0x800F6ED0; // type:func
 indexOf__5RouteP5House = 0x800F6EE0; // type:func
 findHouse__5RoutePCcl = 0x800F6F38; // type:func
@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3169) ----
+// ---- .rodata (3172) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -6628,6 +6628,7 @@ D_800054F0 = 0x800054F0;
 D_80005500 = 0x80005500;
 D_80005504 = 0x80005504;
 D_80005510 = 0x80005510;
+D_80005518 = 0x80005518;
 D_80005520 = 0x80005520;
 D_80005524 = 0x80005524;
 D_80005530 = 0x80005530;
@@ -6879,6 +6880,7 @@ jtbl_800B2330 = 0x800B2330;
 jtbl_800B2348 = 0x800B2348;
 jtbl_800B2360 = 0x800B2360;
 jtbl_800B24E0 = 0x800B24E0;
+D_800B269C = 0x800B269C;
 D_800B26A0 = 0x800B26A0;
 D_800B27C8 = 0x800B27C8;
 D_800B2808 = 0x800B2808;
@@ -6894,6 +6896,7 @@ D_800B40D8 = 0x800B40D8;
 jtbl_800B40E0 = 0x800B40E0;
 jtbl_800B4230 = 0x800B4230;
 jtbl_800B4398 = 0x800B4398;
+D_800B4504 = 0x800B4504;
 D_800B4510 = 0x800B4510;
 jtbl_800B4518 = 0x800B4518;
 D_800B452C = 0x800B452C;
@@ -9165,7 +9168,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (519) ----
+// ---- .data (520) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9608,6 +9611,7 @@ D_801286D8 = 0x801286D8;
 gGameObjectManager = 0x801286E0;
 D_801286E4 = 0x801286E4;
 gObjectDescDb = 0x80128710;
+D_80128714 = 0x80128714;
 gRoute = 0x80128720;
 D_80128724 = 0x80128724;
 gTricks = 0x80128740;

@@ -124,6 +124,7 @@ O3_SRCS := \
     src/seg2/game_session_frame.cpp \
     src/seg2/game_settings.cpp \
     src/seg2/gol_bsp_model_entity.cpp \
+    src/seg2/gol_material_database.cpp \
     src/seg2/goto_motion.cpp \
     src/seg2/headline_db.cpp \
     src/seg2/headline_list.cpp \
@@ -138,6 +139,8 @@ O3_SRCS := \
     src/seg2/memcard_state.cpp \
     src/seg2/motion_state.cpp \
     src/seg2/obb_loader.cpp \
+    src/seg2/object_desc.cpp \
+    src/seg2/object_desc_db.cpp \
     src/seg2/object_group.cpp \
     src/seg2/object_record.cpp \
     src/seg2/paper_state.cpp \

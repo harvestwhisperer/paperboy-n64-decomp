@@ -215,7 +215,7 @@ void TextRenderer_Init(TextRenderer* text, s32 unused, s32 fonts) {
         ObjectDesc* desc = descs->add();
         sprintf(tag, gTextColorNames[i], suffix[0]);
         Name8_Copy(desc->name, tag);
-        Name8_ToBaseName(desc->names[0][0], desc);
+        Name8_ToBaseName(desc->names[0].name[0], desc);
         desc->unk60 = 8;
         desc->flags = 0x4000;
         text->objs[i] = text->factory->createStatic(desc, 0);

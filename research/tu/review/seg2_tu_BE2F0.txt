@@ -29,7 +29,7 @@ no | __5House | 800F69CC | 0x64 | - | __5Route | - | - | - | 0 | - | - | -
 open ro:- da:- | updateStats__5Route | 800F6A30 | 0x170 | - | finish__5Routel subscribeFirst__5RouteUc saveSubscriptions__5RouteP14LevelSlotFlags loadSubscriptions__5RouteP14LevelSlotFlags | level_table:5 round_clock:2 headline_list:1 route_map:1 game_object_manager:2 scripted_object:1 | - | - | 0 | - | - | -
 open ro:- da:- | restoreSaved__5RouteUcP14LevelSlotFlags | 800F6BA0 | 0x1D4 | - | initFromSave__5RouteP14LevelSlotFlagsl | - | - | - | 0 | -; shared 1 | - | -
 no | finish__5Routel | 800F6D74 | 0x150 | - | - | level_table:1 | updateStats__5Route addSubscriber__5Route hasSubscriber__5Route | - | 0 | -; shared 1 | - | -
-no | setThreshold__5RoutelSc | 800F6EC4 | 0xC | - | - | udb_reader:1 | - | - | 0 | - | - | -
+no | setThreshold__5RoutelUc | 800F6EC4 | 0xC | - | - | udb_reader:1 | - | - | 0 | - | - | -
 open ro:- da:- | getThreshold__5Routel | 800F6ED0 | 0x10 | - | - | round_clock:1 | - | - | 0 | - | - | -
 open ro:- da:- | indexOf__5RouteP5House | 800F6EE0 | 0x58 | - | Route_HouseIndex | - | - | - | 0 | - | - | -
 no | findHouse__5RoutePCcl | 800F6F38 | 0xA0 | - | - | game_object_manager:1 | hasKey__5HousePCcl | - | 0 | - | - | -
