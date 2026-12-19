@@ -538,7 +538,7 @@ Open from phase 6:
   (99.2%), 42 drafts, 305 of 332 game TUs fully matched. Every motion class with the 3,228-instruction `DrivingMotion::update`,
   `GameObject`, `WorldObject`, the session's frame, the effect database reader and the tiled surfaces match whole
   - [ ] From pass 16: the notes under "Open" in `pass16.md`
-- [ ] Later passes: the 42 drafts (phase 10); targets in `pass16.md`
+- [ ] Pass 17: the last 42 drafts (4 workers, `research/decomp/pass17.md`)
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in
