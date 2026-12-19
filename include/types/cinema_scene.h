@@ -13,7 +13,7 @@ class GolStringTable;
 class N64Platform;
 class MusSoundBank;
 class N64FontSet;
-struct N64TiledSurfaceSet;
+class N64TiledSurfaceSet;
 class CinemaImage;
 class CinemaParticles;
 class CinemaSound;

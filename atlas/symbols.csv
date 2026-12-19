@@ -386,9 +386,10 @@ D_80002DE4,rodata,,80002DE4,80002DE4,,src/main/n64_render_context,literal,auto,
 D_80002DE8,rodata,,80002DE8,80002DE8,,src/main/n64_render_context,literal,auto,
 D_80002DEC,rodata,,80002DEC,80002DEC,,src/main/n64_render_context,literal,auto,
 _vt.16N64RenderContext,rodata,,80002DF0,80002DF0,,src/main/n64_render_context,,tentative,
-D_80003018,rodata,,80003018,80003020,,src/main/n64_render_context,,auto,
+D_80003018,rodata,,80003018,80003020,,src/main/n64_render_context,static,auto,local copy of Unk_80003018's vtable
 D_pal_80003018,rodata,,,80003018,,,,auto,
 sRenderModeTable,rodata,,80003028,80003030,,src/main/n64_render_context,,tentative,
+D_80003128,rodata,,80003128,,,pad/main_80003128,,auto,linker padding after n64_render_context's .rodata
 D_80003130,rodata,,80003130,80003130,,src/main/n64_skeleton,,auto,"""""; Unk_80003140::vfunc4's assert string"
 D_80003134,rodata,,80003134,80003134,,src/main/n64_skeleton,,auto,
 D_80003138,rodata,,80003138,80003138,,src/main/n64_skeleton,,auto,
@@ -399,7 +400,7 @@ D_800031B0,rodata,,800031B0,800031B0,,src/main/n64_billboard,literal,auto,
 D_800031B4,rodata,,800031B4,800031B4,,src/main/n64_billboard,literal,auto,
 D_800031B8,rodata,,800031B8,800031B8,,src/main/n64_billboard,literal,auto,
 D_800031BC,rodata,,800031BC,800031BC,,src/main/n64_billboard,,auto,
-_vt.12N64Billboard,rodata,,800031C0,800031C0,,src/main/n64_platform,,tentative,local copy of the vtable of a GolBillboard subclass (vfunc20 = func_80037FD0)
+_vt.12N64Billboard,rodata,,800031C0,800031C0,,src/main/n64_billboard,,tentative,vfunc20 = setImage
 D_80003270,rodata,,80003270,80003270,,src/main/n64_platform,literal,auto,""""""
 _vt.11N64Platform,rodata,,80003278,80003278,,src/main/n64_platform,,tentative,
 D_80003360,rodata,,80003360,80003360,,src/main/n64_platform,static,auto,local copy of _vt.12Unk_80000BF8 (the compiler emits it in each TU that constructs one)
@@ -1714,8 +1715,8 @@ findTexture__15GolRenderDevicePCc,func,,800265CC,800265DC,,src/main/gol_render_d
 removeTextureSet__15GolRenderDeviceP13GolTextureSet,func,,80026630,80026640,,src/main/gol_render_device,,tentative,
 addTextureSet__15GolRenderDeviceP13GolTextureSet,func,,8002668C,8002669C,,src/main/gol_render_device,,tentative,
 findTiledSurface__15GolRenderDevicePCc,func,,8002669C,800266AC,,src/main/gol_render_device,,tentative,
-removeTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,func,,80026700,80026710,,src/main/gol_render_device,,tentative,
-addTiledSet__15GolRenderDeviceP18GolTiledSurfaceSet,func,,8002675C,8002676C,,src/main/gol_render_device,,tentative,
+removeTiledSet__15GolRenderDeviceP16GolImageDatabase,func,,80026700,80026710,,src/main/gol_render_device,,tentative,
+addTiledSet__15GolRenderDeviceP16GolImageDatabase,func,,8002675C,8002676C,,src/main/gol_render_device,,tentative,
 findFont__15GolRenderDevicePCc,func,,8002676C,8002677C,,src/main/gol_render_device,,tentative,
 removeFontSet__15GolRenderDeviceP12GolFontTable,func,,800267D0,800267E0,,src/main/gol_render_device,,tentative,
 addFontSet__15GolRenderDeviceP12GolFontTable,func,,8002682C,8002683C,,src/main/gol_render_device,,tentative,
@@ -2116,7 +2117,7 @@ getFrame__16N64RenderContext,func,,80037770,80037798,,src/main/n64_render_contex
 setFrustum__16N64RenderContextP11FrustumData,func,,8003777C,800377A4,,src/main/n64_render_context,,tentative,
 allocProjMtx__16N64RenderContext,func,,800377CC,800377F4,,src/main/n64_render_context,,tentative,
 allocViewport__16N64RenderContext,func,,800377F8,80037820,,src/main/n64_render_context,,tentative,
-func_80037824,func,,80037824,8003784C,,src/main/n64_render_context,,auto,
+func_80037824,func,,80037824,8003784C,,src/main/n64_render_context,static,auto,local copy of Unk_80003018's implicit destructor (_._12Unk_80003018)
 buildBoneMatrices__11N64SkeletonP5Mat4fP3Mtx,func,,80037840,80037870,,src/main/n64_skeleton,,tentative,"Unk_80003140: world matrices from a root, then one Mtx per node"
 buildScaledBoneMatrices__11N64SkeletonP5Mat4fP3Mtxf,func,,800379A0,800379D0,,src/main/n64_skeleton,,tentative,Unk_80003140: like func_80037840 with translations scaled
 N64Skeleton_SetHeapId,func,,80037C08,80037C38,,src/main/n64_skeleton,,tentative,set D_80072C70 (Unk_80003140 heap id)
@@ -3467,6 +3468,7 @@ gFontSetHeapId,data,,80072BD0,80072C80,,src/main/n64_font_set,global,tentative,h
 D_80072BD4,data,,80072BD4,80072C84,,pad/main_80072BD4,,auto,linker padding after tu_2CD50's .data
 gTiledSurfaceHeapId,data,,80072BE0,80072C90,,src/main/n64_tiled_surface,,tentative,
 gTiledSurfaceSetHeapId,data,,80072BF0,80072CA0,,src/main/n64_tiled_surface_set,,tentative,
+D_80072BF4,data,,80072BF4,80072CA4,,pad/main_80072BF4,,auto,linker padding after n64_tiled_surface_set's .data
 gMaterialSetHeapId,data,,80072C00,80072CB0,,src/main/n64_material_set,,tentative,
 D_80072C04,data,,80072C04,80072CB4,,pad/main_80072C04,,auto,linker padding after tu_2F430's .data
 gN64PaletteHeapId,data,,80072C10,80072CC0,,src/main/n64_palette,,tentative,
@@ -3477,11 +3479,13 @@ gGfxSubmitEnabled,data,,80072C28,80072CD8,,src/main/n64_render_context,,tentativ
 gDisplayListSize,data,,80072C2C,80072CDC,,src/main/n64_render_context,,tentative,
 gOrthoMtx,data,,80072C30,80072CE0,,src/main/n64_render_context,,tentative,
 gSkeletonHeapId,data,,80072C70,80072D20,,src/main/n64_skeleton,global,tentative,s32 heap id for Unk_80003140 nodes
+D_80072C74,data,,80072C74,80072D24,,pad/main_80072C74,,auto,linker padding after n64_skeleton's .data
 gBillboardQuads1,data,,80072C80,80072D30,,src/main/n64_billboard,,tentative,
 gBillboardQuads2,data,,80072E80,80072F30,,src/main/n64_billboard,,tentative,
 gBillboardQuads3,data,,80073280,80073330,,src/main/n64_billboard,,tentative,
 gBillboardQuads4,data,,80073880,80073930,,src/main/n64_billboard,,tentative,
 gPlatformHeapId,data,,80074080,80074130,,src/main/n64_platform,,tentative,
+D_80074084,data,,80074084,80074134,,pad/main_80074084,,auto,linker padding after n64_platform's .data
 gTextureSetHeapId,data,,80074090,80074140,,src/main/n64_texture_set,global,tentative,heap id for Unk_800034F8's textures (-1)
 D_80074094,data,,80074094,80074144,,pad/main_80074094,,auto,linker padding after tu_3A620's .data
 gN64TextureHeapId,data,,800740A0,80074150,,src/main/n64_texture,global,tentative,s32 heap id for Unk_800037A8 buffers
@@ -3657,14 +3661,15 @@ sPiMesgQueue,bss,,8008CA20,8008CAD0,,src/main/boot,static,tentative,
 D_8008CA38,bss,,8008CA38,8008CAE8,,pad/main_8008CA38,,auto,linker padding after tu_109C0's .bss
 sFontTexture,bss,,8008CA40,8008CAF0,,src/main/gol_font_base,static,tentative,
 sGlyphIndexBuf,bss,,8008CA90,8008CB40,,src/main/gol_font_base,static,tentative,
-gRspDramStack,bss,,8008CB10,8008CBC0,,src/main/n64_render_context,,tentative,
-gRspFifoBuffer,bss,,8008CF10,8008CFC0,,src/main/n64_render_context,,tentative,
-gRspYieldBuffer,bss,,800ACF10,800ACFC0,,src/main/n64_render_context,,tentative,
-gPreNmiMsgQueue,bss,,800ADB10,800ADBC0,,src/main/n64_render_context,,tentative,
-gPreNmiMsgBuf,bss,,800ADB30,800ADBE0,,src/main/n64_render_context,,tentative,
-gPreNmiThread,bss,,800ADB70,800ADC20,,src/main/n64_render_context,,tentative,
-gPreNmiThreadStack,bss,,800ADD20,800ADDD0,,src/main/n64_render_context,,tentative,
-gPreNmiScClient,bss,,800AE120,800AE1D0,,src/main/n64_render_context,,tentative,
+gRspDramStack,bss,,8008CB10,8008CBC0,,src/main/n64_render_context,static,tentative,
+gRspFifoBuffer,bss,,8008CF10,8008CFC0,,src/main/n64_render_context,static,tentative,
+gRspYieldBuffer,bss,,800ACF10,800ACFC0,,src/main/n64_render_context,static,tentative,
+gPreNmiMsgQueue,bss,,800ADB10,800ADBC0,,src/main/n64_render_context,static,tentative,
+gPreNmiMsgBuf,bss,,800ADB30,800ADBE0,,src/main/n64_render_context,static,tentative,
+gPreNmiThread,bss,,800ADB70,800ADC20,,src/main/n64_render_context,static,tentative,
+gPreNmiThreadStack,bss,,800ADD20,800ADDD0,,src/main/n64_render_context,static,tentative,
+gPreNmiScClient,bss,,800AE120,800AE1D0,,src/main/n64_render_context,static,tentative,
+D_800AE128,bss,,800AE128,800AE1D8,,pad/main_800AE128,,auto,linker padding after n64_render_context's .bss
 gAudioScClient,bss,,800AE130,800AE1E0,,src/main/mus_audio_driver,,tentative,
 gAudioThreadMQ,bss,,800AE140,800AE1F0,,src/main/mus_audio_driver,,tentative,
 gAudioThreadMsgBuf,bss,,800AE160,800AE210,,src/main/mus_audio_driver,,tentative,
@@ -8064,8 +8069,8 @@ getOwnMaterials__17GolBoundingVolume,func,,80120BBC,80120DBC,,src/seg2/gol_bound
 setMaterials__17GolBoundingVolumeP21GolModelMaterialTable,func,,80120BC4,80120DC4,,src/seg2/gol_bounding_volume,,tentative,
 isLoaded__17GolBoundingVolume,func,,80120BDC,80120DDC,,src/seg2/gol_bounding_volume,,tentative,
 load__16GolImageDatabaseP15GolRenderDevicePCcl,func,,80120BF0,80120DF0,,src/seg2/gol_image_database,,tentative,
-reloadImages__16GolImageDatabase,func,,80120FFC,801211FC,,src/seg2/gol_image_database,,tentative,
-unloadImages__16GolImageDatabase,func,,80121004,80121204,,src/seg2/gol_image_database,,tentative,
+restore__16GolImageDatabase,func,,80120FFC,801211FC,,src/seg2/gol_image_database,,tentative,
+release__16GolImageDatabase,func,,80121004,80121204,,src/seg2/gol_image_database,,tentative,
 func_8012100C,func,,8012100C,8012120C,,src/seg2/gol_image_database,,auto,
 createEmpty__16GolImageDatabaseP15GolRenderDeviceUl,func,,80121058,80121258,,src/seg2/gol_image_database,,tentative,
 func_8012110C,func,,8012110C,8012130C,,src/seg2/gol_image_database,,auto,

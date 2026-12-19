@@ -5,6 +5,7 @@
 #include "types/n64_material_set.h"
 #include "types/gol_font_table.h"
 #include "types/gol_texture_set.h"
+#include "types/gol_image_database.h"
 #include "types/gol_model_entity.h"
 #include "src/main/math.h"
 
@@ -39,9 +40,9 @@ void GolRenderDevice::destroyResources() {
         }
     }
     {
-        GolTiledSurfaceSet* n = self->tiledSets;
+        GolImageDatabase* n = self->tiledSets;
         while (n != NULL) {
-            GolTiledSurfaceSet* next = n->next;
+            GolImageDatabase* next = n->next;
             n->clear();
             n = next;
         }
@@ -78,7 +79,7 @@ void GolRenderDevice::release() {
         }
     }
     {
-        GolTiledSurfaceSet* n = self->tiledSets;
+        GolImageDatabase* n = self->tiledSets;
         while (n != NULL) {
             n->release();
             n = n->next;
@@ -103,7 +104,7 @@ void GolRenderDevice::release() {
 s32 GolRenderDevice::restore() {
     GolRenderDevice* self = this;
     {
-        GolTiledSurfaceSet* n = self->tiledSets;
+        GolImageDatabase* n = self->tiledSets;
         while (n != NULL) {
             n->restore();
             n = n->next;
@@ -708,7 +709,7 @@ void GolRenderDevice::addTextureSet(GolTextureSet* node) {
 
 TiledSurface* GolRenderDevice::findTiledSurface(const char* arg) {
     GolRenderDevice* self = this;
-    GolTiledSurfaceSet* n = self->tiledSets;
+    GolImageDatabase* n = self->tiledSets;
     TiledSurface* result;
     while (1) {
         if (n == NULL) {
@@ -726,30 +727,30 @@ TiledSurface* GolRenderDevice::findTiledSurface(const char* arg) {
     return result;
 }
 
-void GolRenderDevice::removeTiledSet(GolTiledSurfaceSet* node) {
+void GolRenderDevice::removeTiledSet(GolImageDatabase* node) {
     GolRenderDevice* self = this;
-    GolTiledSurfaceSet* head = self->tiledSets;
+    GolImageDatabase* head = self->tiledSets;
     if (head == NULL)
         return;
     if (node == head) {
         self->tiledSets = node->next;
         return;
     }
-    GolTiledSurfaceSet* prev = head;
-    GolTiledSurfaceSet* curr = head->next;
+    GolImageDatabase* prev = head;
+    GolImageDatabase* curr = head->next;
     while (curr != NULL) {
         if (curr == node) {
             prev->next = curr->next;
             curr->next = NULL;
             return;
         }
-        GolTiledSurfaceSet* next = curr->next;
+        GolImageDatabase* next = curr->next;
         prev = curr;
         curr = next;
     }
 }
 
-void GolRenderDevice::addTiledSet(GolTiledSurfaceSet* node) {
+void GolRenderDevice::addTiledSet(GolImageDatabase* node) {
     node->next = this->tiledSets;
     this->tiledSets = node;
 }
