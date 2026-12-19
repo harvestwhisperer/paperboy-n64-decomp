@@ -8,7 +8,7 @@ struct Unk_800CAA20;
 
 struct TrailEffectRecord_Item {
     /* 0x00 */ f32 unk0;
-    /* 0x04 */ s32 unk4;
+    /* 0x04 */ f32 unk4;
 };
 
 // trail_effect_record: a record of type 0x70000 (effect TrailEffect): `unk20` names a resource of which
@@ -21,7 +21,7 @@ struct TrailEffectRecord : EffectRecord {
     /* 0x34 */ f32 unk34;
     /* 0x38 */ TrailEffectRecord_Item unk38[6];
     /* 0x68 */ f32 unk68;
-    /* 0x6C */ s32 unk6C;
+    /* 0x6C */ f32 unk6C;
     /* 0x70 */ EffectRecordVec3 unk70;
     /* 0x7C */ u32 count;
     /* 0x80 */ Unk_800CAA20** handles;

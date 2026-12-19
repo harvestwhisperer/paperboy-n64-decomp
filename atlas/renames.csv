@@ -10500,3 +10500,7 @@ date,old,new,reason
 2026-12-19,gTrailColor1,sTrailColor1,file-local static const of trail_effect
 2026-12-19,gTrailColor2,sTrailColor2,file-local static const of trail_effect
 2026-12-19,D_800B85E0,kMaxContactDepth,the deepest nesting of collideNeighbors (5)
+2026-12-19,sForwardMotionUp,D_800BB620,"pooled literal (0, 0, 1)"
+2026-12-19,sStrictPathMotionUp,D_800BB880,"pooled literal (0, 0, 1)"
+2026-12-19,sWanderMotionUp,D_800BB8EC,"pooled literal (0, 0, 1)"
+2026-12-19,sAnimationMotionUp,D_800BB970,"pooled literal (0, 0, 1)"

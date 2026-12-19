@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// One entry of the gGroundTable table, read by Pgb_Read (pgb_scb_reader): two names and
+// One entry of the gGroundTable table (GroundProbe::surface, what a ground query found), read by Pgb_Read (pgb_scb_reader): two names and
 // parameters the file's tags 40-47 set; materials are linked to the entry of their name
 // (collision_world_object).
 struct GroundType {

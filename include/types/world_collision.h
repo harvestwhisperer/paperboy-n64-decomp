@@ -4,6 +4,7 @@
 #include "common.h"
 #include "types/vector.h"
 #include "types/gol_bounding_volume.h"
+#include "types/ground_table.h"
 
 class CollideObject;
 class GameObject;
@@ -11,14 +12,6 @@ class GameObject;
 // A point that follows the ground of the world's collision geometry (made by the player and
 // the effect objects): where it is and was, the ground point and the triangle under it, the
 // ground's normal, whether it stands on that triangle and the triangle's index.
-// What a ground query found (GroundProbe::surface, the material's unk10): a kind word, and a
-// word at 0x20 (the player tests both).
-struct GroundSurface {
-    /* 0x00 */ s32 kind;
-    /* 0x04 */ u8 pad4[0x20 - 0x4];
-    /* 0x20 */ s32 unk20;
-};
-
 class GroundProbe {
   public:
     /* 0x00 */ Vec3f pos;
@@ -27,7 +20,7 @@ class GroundProbe {
     /* 0x24 */ GolTriangle tri;
     /* 0x58 */ Vec3f normal;
     /* 0x64 */ s32 onGround;
-    /* 0x68 */ GroundSurface* surface;
+    /* 0x68 */ GroundType* surface;
 
     GroundProbe();
     void reset();

@@ -203,9 +203,6 @@ void DrivingMotion::reset() {
     gChaseCamera->setBlendRate(3.0f);
 }
 
-// Words of GroundSurface (world_collision's) that its header does not have yet (reported).
-#define SURFACE_F32(s, off) (*(f32*)((u8*)(s) + (off)))
-
 static inline f32 absf(f32 x) {
     if (x < 0.0f) {
         return -x;
@@ -362,7 +359,7 @@ static inline s32 Driving_scores(Player* p, s32 wasDown) {
 // Whether a wheel's ground is a place to respawn at (not water or the like: kinds 0x2D, 0x2E, 0x33).
 static inline s32 Driving_isSafe(GroundProbe* probe) {
     return probe->surface == NULL ||
-           (probe->surface->kind != 0x2D && probe->surface->kind != 0x33 && probe->surface->kind != 0x2E);
+           (probe->surface->id != 0x2D && probe->surface->id != 0x33 && probe->surface->id != 0x2E);
 }
 
 // vfunc4: drives the player. The stick steers (the turn buttons twice as hard) and pitches the
@@ -437,7 +434,7 @@ void DrivingMotion::update(s32 dt) {
             reset();
             return;
         }
-        if (probes2[0]->surface != NULL && (u32)(probes2[0]->surface->kind - 0x2D) < 2) {
+        if (probes2[0]->surface != NULL && (u32)(probes2[0]->surface->id - 0x2D) < 2) {
             reset();
             return;
         }
@@ -739,7 +736,7 @@ void DrivingMotion::update(s32 dt) {
     Vec3f hit;
     GolTriangle tri;
     Vec3f normal;
-    GroundSurface* surface;
+    GroundType* surface;
     Vec3f from;
     Vec3f to;
     vec3_clear(&normal);
@@ -751,7 +748,7 @@ void DrivingMotion::update(s32 dt) {
     surface = NULL;
     if (gWorldCollision->rayCast(&from, &to, &tri, &hit, &normal, (s32*)&surface)) {
         if (surface != NULL && surface->unk20 != 0) {
-            if (surface->kind == 0x33) {
+            if (surface->id == 0x33) {
                 sub->takeDamage(25);
             }
             unk3C = 1;
@@ -795,7 +792,7 @@ void DrivingMotion::update(s32 dt) {
     surface = NULL;
     if (gWorldCollision->rayCast(&backFrom, &backTo, &tri, &backHit, &normal, (s32*)&surface)) {
         if (surface != NULL && surface->unk20 != 0) {
-            if (surface->kind == 0x33) {
+            if (surface->id == 0x33) {
                 sub->takeDamage(25);
             }
             unk3C = 1;
@@ -870,7 +867,7 @@ void DrivingMotion::update(s32 dt) {
             }
         }
         if (probes2[0]->surface != NULL && probes2[0]->surface->unk20 != 0) {
-            if (probes2[0]->surface->kind == 0x33) {
+            if (probes2[0]->surface->id == 0x33) {
                 sub->takeDamage(25);
             }
             unk3C = 1;
@@ -935,16 +932,16 @@ void DrivingMotion::update(s32 dt) {
                 unk2C = 1.0f;
                 unk30 = 1.0f;
             } else {
-                unk2C = SURFACE_F32(probes2[1]->surface, 0x4);
-                unk30 = SURFACE_F32(probes2[1]->surface, 0xC);
+                unk2C = probes2[1]->surface->unk4;
+                unk30 = probes2[1]->surface->unkC;
             }
-            unk28 = SURFACE_F32(probes2[1]->surface, 0x8);
-            unk34 = SURFACE_F32(probes2[1]->surface, 0x24);
-            unk38 = SURFACE_F32(probes2[1]->surface, 0x28);
+            unk28 = probes2[1]->surface->unk8;
+            unk34 = probes2[1]->surface->unk24;
+            unk38 = probes2[1]->surface->unk28;
             Name8_ToBaseName(surfaceName, (u8*)probes2[1]->surface + 0x18);
             unk3C |= probes2[1]->surface->unk20;
             if (unk3C != 0) {
-                if (probes2[1]->surface->kind == 0x33) {
+                if (probes2[1]->surface->id == 0x33) {
                     sub->takeDamage(25);
                 }
                 reset();
@@ -1010,7 +1007,7 @@ void DrivingMotion::update(s32 dt) {
         if (probes[5]->surface != NULL) {
             unk3C = probes[5]->surface->unk20;
             if (unk3C != 0) {
-                if (probes[5]->surface->kind == 0x33) {
+                if (probes[5]->surface->id == 0x33) {
                     sub->takeDamage(25);
                 }
                 reset();

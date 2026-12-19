@@ -1494,7 +1494,7 @@ void Player::custom(u8 event) {
             break;
         case 12:
             if (unk3A4.surface != NULL) {
-                if (unk3A4.surface->kind == 0x2C) {
+                if (unk3A4.surface->id == 0x2C) {
                     spitEffect(4, (s32)this);
                     spitEffect(4, (s32)this);
                     spitEffect(4, (s32)this);
@@ -2444,7 +2444,7 @@ void Player::updateRiding() {
 
 // The riding sound of the ground under the back wheel (0xA0: none, 0xE6: turning).
 static inline s32 surfaceKind(GroundProbe* probe) {
-    return probe->surface->kind;
+    return probe->surface->id;
 }
 
 s32 Player::getGroundSound() {

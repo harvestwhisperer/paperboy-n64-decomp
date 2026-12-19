@@ -33,7 +33,7 @@
 - `reset` calls `startJump__12TrickCounter` (the ROM's `jal`): here through player.h's free-function alias `TrickCounter_startJump`, since the in-class body would be inlined. The original's driving_motion did not see that body inline.
 - `begin`'s literals are compiled (scope literal).
 
-- `GroundSurface` (world_collision's) fields this update reads: f32 at 0x4 (speed factor), 0x8 (steering), 0xC (grip), 0x24 (slide threshold), 0x28 (slide damping), the name at 0x18; read through a `SURFACE_F32` cast until its header has them. `rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl`'s last parameter receives the hit `GroundSurface*` (cast here).
+- A probe's `surface` is the `GroundType` (ground_table) of the material hit, linked by name in `collision_world_object`. `update` reads `unk4` (speed factor), `unk8` (steering), `unkC` (grip), `unk24` (slide threshold) and `unk28` (slide damping). `rayCast__14WorldCollisionP5Vec3fT1P11GolTriangleT1T1Pl`'s last parameter receives the hit `GroundType*` (cast here).
 - Fields named here (DrivingMotion is this TU's): 0x1C `lean` (f32), 0x98 `surfaceName`.
 
 ## `update__13DrivingMotionl`

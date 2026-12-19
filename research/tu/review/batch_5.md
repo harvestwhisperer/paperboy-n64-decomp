@@ -346,7 +346,7 @@ src/seg2/pulsing_object	_._12Unk_800B9900	proven	open+; vtable _vt.12Unk_800B990
 src/seg2/forward_motion	update__10GotoMotionl	proven	junk 42800000x2 after vtable _vt.13ForwardMotion ends class A rodata; class B vtable _vt.10GotoMotion, own ctor/create
 src/seg2/rotating_motion	update__11SlideMotionl	proven	junk 800F27C4.. at 800BB794 ends class A rodata; class B vtable _vt.11SlideMotion, own ctor/create
 src/seg2/smashing_motion	begin__16StationaryMotion	proven	ASCII junk at 800BB828 after vtable _vt.14SmashingMotion; class B vtable _vt.16StationaryMotion, own ctor/create
-src/seg2/wander_motion	update__15AnimationMotionl	proven	stale slot pair (0,getPosition__14GolWorldEntityP5Vec3f) pads vtable _vt.12WanderMotion; class B rodata from sAnimationMotionUp, vtable _vt.15AnimationMotion
+src/seg2/wander_motion	update__15AnimationMotionl	proven	stale slot pair (0,getPosition__14GolWorldEntityP5Vec3f) pads vtable _vt.12WanderMotion; class B rodata from D_800BB970, vtable _vt.15AnimationMotion
 src/seg2/ground_table	attachTo__6RegionP10GameObject	proven	junk 801004B0 at 800BBA8C ends GROUND.PGB table rodata; private gGroundTable left only; attachable-position class right
 src/seg2/text_renderer	draw__14BspWorldObject	proven	junk at 800BC328 ends game-data rodata; DE960-derived class with vtable _vt.14BspWorldObject follows
 src/seg2/world_object_factory	load__15AnimWorldObjectP10ObjectDescUcl	proven	open+; singleton manager (gWorldObjectFactory, vtable _vt.18WorldObjectFactory) left, DE960-derived "ODB" class (vtable _vt.15AnimWorldObject) right

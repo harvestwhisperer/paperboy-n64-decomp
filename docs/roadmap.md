@@ -512,7 +512,7 @@ Open from phase 6:
   - [x] `-O3` for `game_main` (pass 13), `gol_font_base` (pass 11) and `tiled_surface` (pass 12)
   - [ ] Layouts the workers proved but read through casts (`pass8_merge_notes.md`):
     `GameSubContext` 0x15C/0x188/0x18C..0x1A4, `RouteMap` 0x0/0x64/0x648, `LevelDb`, the effect
-    records' floats, `GroundSurface`, `GolRenderDevice::drawScreenTriangle`'s fifth argument
+    records' floats (done: pass 16), `GolRenderDevice::drawScreenTriangle`'s fifth argument
 - [x] Pass 9: the HUD and the screen manager (`research/decomp/pass9.md`): 5,035 / 5,539 matched
   (90.9%), 504 drafts. `tools/nm_rank.py` ranks the drafts by measured distance and lists wrong
   references; `ui_manager` → `+round_hud`

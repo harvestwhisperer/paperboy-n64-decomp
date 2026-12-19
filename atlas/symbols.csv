@@ -5137,7 +5137,7 @@ D_800BB5D4,rodata,,800BB5D4,800BB6D4,,src/seg2/falling_motion,literal,auto,
 D_800BB5D8,rodata,,800BB5D8,800BB6D8,,pad/seg2_800BB5D8,,auto,linker padding after tu_D5660's .rodata
 _vt.12FlyingMotion,rodata,,800BB5E0,800BB6E0,,src/seg2/flying_motion,global,named,
 D_800BB618,rodata,,800BB618,800BB718,,pad/seg2_800BB618,,auto,linker padding after tu_D5D00's .rodata
-sForwardMotionUp,rodata,,800BB620,800BB720,,src/seg2/forward_motion,literal,tentative,"const Vec3f (0, 0, 1)"
+D_800BB620,rodata,,800BB620,800BB720,,src/seg2/forward_motion,literal,auto,"const Vec3f (0, 0, 1)"
 D_800BB62C,rodata,,800BB62C,800BB72C,,src/seg2/forward_motion,literal,auto,
 D_800BB630,rodata,,800BB630,800BB730,,src/seg2/forward_motion,literal,auto,
 D_800BB634,rodata,,800BB634,800BB734,,src/seg2/forward_motion,literal,auto,
@@ -5172,7 +5172,7 @@ D_800BB828,rodata,,800BB828,800BB928,,pad/seg2_800BB828,,auto,linker padding aft
 sStationaryMotionUp,rodata,,800BB830,800BB930,,src/seg2/stationary_motion,,tentative,
 _vt.16StationaryMotion,rodata,,800BB840,800BB940,,src/seg2/stationary_motion,global,named,
 D_800BB878,rodata,,800BB878,800BB978,,pad/seg2_800BB878,,auto,linker padding after tu_D6FC0's .rodata
-sStrictPathMotionUp,rodata,,800BB880,800BB980,,src/seg2/strict_path_motion,literal,tentative,"const Vec3f (0, 0, 1)"
+D_800BB880,rodata,,800BB880,800BB980,,src/seg2/strict_path_motion,literal,auto,"const Vec3f (0, 0, 1)"
 D_800BB88C,rodata,,800BB88C,800BB98C,,src/seg2/strict_path_motion,literal,auto,
 D_800BB890,rodata,,800BB890,800BB990,,src/seg2/strict_path_motion,literal,auto,
 D_800BB894,rodata,,800BB894,800BB994,,src/seg2/strict_path_motion,literal,auto,
@@ -5183,7 +5183,7 @@ D_800BB8D8,rodata,,800BB8D8,800BB9D8,,pad/seg2_800BB8D8,,auto,linker padding aft
 D_800BB8E0,rodata,,800BB8E0,800BB9E0,,src/seg2/wander_motion,literal,auto,
 D_800BB8E4,rodata,,800BB8E4,800BB9E4,,src/seg2/wander_motion,literal,auto,
 D_800BB8E8,rodata,,800BB8E8,800BB9E8,,src/seg2/wander_motion,literal,auto,
-sWanderMotionUp,rodata,,800BB8EC,800BB9EC,,src/seg2/wander_motion,literal,tentative,"const Vec3f (0, 0, 1)"
+D_800BB8EC,rodata,,800BB8EC,800BB9EC,,src/seg2/wander_motion,literal,auto,"const Vec3f (0, 0, 1)"
 D_800BB8F8,rodata,,800BB8F8,800BB9F8,,src/seg2/wander_motion,literal,auto,
 D_800BB8FC,rodata,,800BB8FC,800BB9FC,,src/seg2/wander_motion,literal,auto,
 D_800BB900,rodata,,800BB900,800BBA00,,src/seg2/wander_motion,literal,auto,
@@ -5200,7 +5200,7 @@ D_800BB928,rodata,,800BB928,800BBA28,,src/seg2/wander_motion,literal,auto,
 D_800BB92C,rodata,,800BB92C,800BBA2C,,src/seg2/wander_motion,literal,auto,
 _vt.12WanderMotion,rodata,,800BB930,800BBA30,,src/seg2/wander_motion,,named,
 D_800BB968,rodata,,800BB968,800BBA68,,pad/seg2_800BB968,,auto,linker padding after wander_motion's .rodata
-sAnimationMotionUp,rodata,,800BB970,800BBA70,,src/seg2/animation_motion,literal,tentative,"const Vec3f (0, 0, 1)"
+D_800BB970,rodata,,800BB970,800BBA70,,src/seg2/animation_motion,literal,auto,"const Vec3f (0, 0, 1)"
 D_800BB97C,rodata,,800BB97C,800BBA7C,,src/seg2/animation_motion,literal,auto,
 D_800BB980,rodata,,800BB980,800BBA80,,src/seg2/animation_motion,literal,auto,
 D_800BB984,rodata,,800BB984,800BBA84,,src/seg2/animation_motion,literal,auto,

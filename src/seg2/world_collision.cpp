@@ -133,7 +133,7 @@ s32 WorldCollision::followGround(GroundProbe* p) {
         p->onGround = 1;
         geo->localToWorld(ground, &local);
         *ground = local;
-        p->surface = (GroundSurface*)((GolMaterial*)mat)->unk10;
+        p->surface = (GroundType*)((GolMaterial*)mat)->unk10;
         local.x = tri->normal.x;
         local.y = tri->normal.y;
         local.z = tri->normal.z;

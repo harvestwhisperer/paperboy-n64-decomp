@@ -123,10 +123,10 @@ void Edb_Read(const char* path) {
                                 rec = db->addType1(name);
                                 break;
                             case 0x38:
-                                *(f32*)&rec->unk24 = parser.readFloat();
+                                rec->unk24 = parser.readFloat();
                                 break;
                             case EDB_Scale:
-                                *(f32*)&rec->unk28 = parser.readFloat();
+                                rec->unk28 = parser.readFloat();
                                 break;
                             case 0x2F:
                                 rec->unk2C = parser.readInt();
@@ -169,7 +169,7 @@ void Edb_Read(const char* path) {
                                 rec->unk0 = parser.nextToken();
                                 break;
                             case 0x3E:
-                                *(f32*)&rec->unk34 = parser.readFloat();
+                                rec->unk34 = parser.readFloat();
                                 break;
                             case EDB_Resource:
                                 Name8_Copy(rec->unk2C, (char*)nextString(&parser));
@@ -239,7 +239,7 @@ void Edb_Read(const char* path) {
                                 Name8_Copy(rec->unk20, (char*)nextString(&parser));
                                 break;
                             case 0x3E:
-                                *(f32*)&rec->unk28 = parser.readFloat();
+                                rec->unk28 = parser.readFloat();
                                 break;
                             case EDB_Mode:
                                 rec->unk0 = parser.nextToken();
@@ -314,12 +314,12 @@ void Edb_Read(const char* path) {
                             case EDB_Offsets:
                                 for (u32 j = 0; j < (u32)rec->unk2C; j++) {
                                     rec->unk38[j].unk0 = parser.readFloat();
-                                    *(f32*)&rec->unk38[j].unk4 = parser.readFloat();
+                                    rec->unk38[j].unk4 = parser.readFloat();
                                 }
                                 break;
                             case EDB_Curve:
                                 rec->unk68 = parser.readFloat();
-                                *(f32*)&rec->unk6C = parser.readFloat();
+                                rec->unk6C = parser.readFloat();
                                 break;
                             case EDB_Resource:
                                 Name8_Copy(rec->unk20, (char*)nextString(&parser));

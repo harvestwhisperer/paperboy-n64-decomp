@@ -8,7 +8,7 @@
 // loads into list 1 of gEffectResources (EffectDatabase::loadModel).
 struct ModelEffectRecord : EffectRecord {
     /* 0x20 */ char unk20[8];
-    /* 0x28 */ s32 unk28;
+    /* 0x28 */ f32 unk28;
     /* 0x2C */ s32 unk2C;
     /* 0x30 */ EffectRecordVec3 unk30;
 

@@ -2471,7 +2471,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BB5D8	D_800BB5D8	data	src/seg2/game_session_frame	inside	
 800BB5E0	_vt.12FlyingMotion	rodata	src/seg2/flying_motion	slots	
 800BB618	D_800BB618	data	src/seg2/game_session_frame	inside	
-800BB620	sForwardMotionUp	rodata	src/seg2/forward_motion	ref	src/seg2/forward_motion
+800BB620	D_800BB620	rodata	src/seg2/forward_motion	ref	src/seg2/forward_motion
 800BB62C	D_800BB62C	rodata	src/seg2/forward_motion	ref	src/seg2/forward_motion
 800BB630	D_800BB630	rodata	src/seg2/forward_motion	ref	src/seg2/forward_motion
 800BB634	D_800BB634	rodata	src/seg2/forward_motion	ref	src/seg2/forward_motion
@@ -2506,7 +2506,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BB830	sStationaryMotionUp	rodata	src/seg2/stationary_motion	ref	src/seg2/stationary_motion
 800BB840	_vt.16StationaryMotion	rodata	src/seg2/stationary_motion	slots	
 800BB878	D_800BB878	data	src/seg2/game_session_frame	inside	
-800BB880	sStrictPathMotionUp	rodata	src/seg2/strict_path_motion	ref	src/seg2/strict_path_motion
+800BB880	D_800BB880	rodata	src/seg2/strict_path_motion	ref	src/seg2/strict_path_motion
 800BB88C	D_800BB88C	rodata	src/seg2/strict_path_motion	ref	src/seg2/strict_path_motion
 800BB890	D_800BB890	rodata	src/seg2/strict_path_motion	ref	src/seg2/strict_path_motion
 800BB894	D_800BB894	rodata	src/seg2/strict_path_motion	ref	src/seg2/strict_path_motion
@@ -2517,7 +2517,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BB8E0	D_800BB8E0	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB8E4	D_800BB8E4	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB8E8	D_800BB8E8	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
-800BB8EC	sWanderMotionUp	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
+800BB8EC	D_800BB8EC	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB8F8	D_800BB8F8	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB8FC	D_800BB8FC	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB900	D_800BB900	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
@@ -2533,7 +2533,7 @@ us_vram	name	section	tu	basis	referenced_by
 800BB928	D_800BB928	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB92C	D_800BB92C	rodata	src/seg2/wander_motion	ref	src/seg2/wander_motion
 800BB930	_vt.12WanderMotion	rodata	src/seg2/wander_motion	slots	
-800BB970	sAnimationMotionUp	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
+800BB970	D_800BB970	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
 800BB97C	D_800BB97C	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
 800BB980	D_800BB980	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
 800BB984	D_800BB984	rodata	src/seg2/animation_motion	ref	src/seg2/animation_motion
