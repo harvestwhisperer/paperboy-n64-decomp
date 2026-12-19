@@ -9613,9 +9613,10 @@ gMovieSetHeapId = 0x80148550;
 gWorldHeapId = 0x80148560;
 gMaterialAnimHeapId = 0x80148570;
 
-// ---- .bss: static (75) ----
+// ---- .bss: static (76) ----
 nnsc_perf = 0x80078FA0;
 nnsc_perf_inptr = 0x80079400;
+sErrorText = 0x80079410;
 sArgBuffer = 0x80086560;
 sArgc = 0x80086660;
 sArgv = 0x80086670;
@@ -9717,10 +9718,9 @@ __osPfsPifRam = 0x800B1660; // size:0x40
 __osPfsInodeCache = 0x800B16A0; // size:0x100
 __osFinalrom = 0x800B17A0; // size:0x4
 
-// ---- .bss: static or common not known yet (40) ----
+// ---- .bss: static or common not known yet (39) ----
 D_80078EE4 = 0x80078F94;
 D_80079354 = 0x80079404;
-gErrorText = 0x80079410;
 gN64Platform = 0x80079510;
 D_800864A8 = 0x80086558;
 D_8008CA38 = 0x8008CAE8;

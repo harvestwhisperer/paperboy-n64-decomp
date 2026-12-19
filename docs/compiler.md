@@ -812,7 +812,7 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   come out in place. With the source in that order, n64_app and gol_font_base match whole and
   tiled_surface too; game_main's pair and functions match. The tail of small functions after
   `_GLOBAL_.D` is the same TU's. The Makefile's `O3_SRCS` lists the files built `-O3` (`check-nm` and
-  `compare_func` follow it): all but game_main, which waits on a draft. A `static` global's pair is named
+  `compare_func` follow it). A `static` global's pair is named
   after the source file (`_GLOBAL_.I.src_main_n64_app.cpp`), a TU with an earlier public
   definition after that (`_GLOBAL_.I.Game_InitHeaps`); a plain uninitialised global goes to
   `.data`, a `static` one to `.bss`.
@@ -912,3 +912,8 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   inlined method (`drawWorld__15TrackObjManager`).
 - `const char* name = obj->name; if (name[0] != 0) { char path[N]; f(path, name, ...); }` sets the name argument before the
   path; `obj->name` in both places sets it after (`releaseObb__17GameObjectManagerP14ObjectBehavior`).
+- `total = size = X; f(size);` against `size = X; total = size; f(size);`: in the second form local-alloc
+  (`optimize_reg_copy_1`) replaces the argument's `size` by `total`. In a variable set several times, that copy
+  to `$a1` was the only thing that made global-alloc prefer `$a1`: without it every later value of `size` lands in
+  `$v1`. `cc1pln64 -dg` prints each pseudo's `preferences:`; look there when a whole run of instructions has the
+  same wrong register (`Game_InitHeaps`).
