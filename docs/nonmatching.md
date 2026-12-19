@@ -30,4 +30,6 @@ as the ROM, a tier-3 one may not be.
 `tools/nm_rank.py` measures them: it compiles every draft, aligns it with the ROM and lists the
 instructions that differ, the same with register numbers ignored, and the callees, globals and
 literals only one side has (`-d FUNC` prints the aligned diff). A draft whose references differ may
-behave differently from the ROM whatever its tier says.
+behave differently from the ROM whatever its tier says. It compares sets of references: two literals
+used in each other's place do not show (`drawBossOutcome__14UiRoundResults` had two y positions swapped); the
+compiled `.rodata` against the ROM's does.

@@ -312,6 +312,7 @@ def main() -> int:
     # the compiler emits for a class whose virtuals are all inline or pure
     local_copies = {r["name"] for r in rows if r["scope"] == "static"
                     and (source_name(r["name"]) or r["notes"].startswith("local copy"))}
+    literals = {r["name"] for r in rows if r["scope"] == "literal"}
     written = problems = 0
     for tu, ext in c_tus().items():
         path = ROOT / f"{tu}.{ext}"
@@ -354,6 +355,8 @@ def main() -> int:
                 for kind, name in items:
                     if kind == "RODATA" and name not in stubs and c_only_rodata(tu, name, defined, tu_vers):
                         continue  # data of a C function (e.g. a local array's initializer): cc1n64 emits it
+                    if kind == "RODATA" and name in literals:
+                        continue  # compiler-placed (atlas scope literal): no C names it
                     if name not in stubs and name in local_copies:
                         continue  # the compiler's local copy of a header class's vtable or inline member
                     if name not in stubs and name not in defined and not (kind == "RODATA" and name in old):

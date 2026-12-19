@@ -852,3 +852,25 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`drawPowerUp__8RoundHudP15ObjectNameTable`).
 - Include `ultra_gu.h` right after `common.h`: further down in `sound_source` and `player` (both drafts)
   the calls came out as `sqrtf__Ff`, which nothing defines (cause not traced).
+- Functions after a TU's vtable whose literals stand among the ordinary functions' are inline members
+  defined there: the literals give each one's place in the source, the reverse of the `.text` order the
+  rest (`ui_round_results`). One inlined into a caller calls another (`jal`) when that one is defined later
+  (`drawStep` → `drawMap`).
+- `slots[i]` beside another array indexed by `i`, against a pointer advanced with `slot++`: the same
+  instructions out of line, other registers once inlined (`countMapHits__14UiRoundResults`).
+- A literal loaded into a saved FPR in both arms of an `if` and used by their shared tail: each arm has the
+  whole tail in the source (`y -= 1.5f; sprintf(...); draw(...)`), cross-jumped later
+  (`drawCollected__14UiRoundResults`).
+- A copy of a loaded value used only in one arm (`bne $a2, $v1; addu $a3, $v1`) is a second local set before
+  the difference is computed; set before an intervening call it lands in a saved register
+  (`goal = total;`, `drawCollected`, `drawHitTally__14UiRoundResults`).
+- `return a() >= 3 && b() > field;` in a `static inline` helper loads `field` into its own register;
+  `field < b()` loads it before the call (`gotAllCoins`, `tickStepTimer__14UiRoundResultsl`).
+- A global's value copied to two saved registers (`lb $v0; addu $s0, $v0; addu $s3, $v0`) is an `s8` local
+  set from a `static inline` getter returning `s32`, then an `s32` local set from it
+  (`drawUnlocks__14UiRoundResults`).
+- The same test twice in a row on one register (`bnez $v0; nop; bnez $v0`) is an outer test on a `u32` copy of
+  a `u8` field and an inner one on a `u8` copy (`best >= medal`, `had >= medal`,
+  `drawMedalResult__14UiRoundResults`).
+- `if (!a && !b) { x = 5; break; } ...; x = 4; break;` keeps the store of 5 apart from the next case's;
+  `if (a || b)` first merges them (`advanceStep__14UiRoundResults`).

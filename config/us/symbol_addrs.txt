@@ -5994,7 +5994,7 @@ __umoddi3 = 0x80063E20; // type:func
 __builtin_vec_new = 0x80064320; // type:func
 __builtin_vec_delete = 0x80064340; // type:func
 
-// ---- .rodata (3144) ----
+// ---- .rodata (3145) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -9068,6 +9068,7 @@ _vt.14UiRoundResults = 0x8012C2B0;
 D_8012C518 = 0x8012C518;
 D_8012C51C = 0x8012C51C;
 D_8012C520 = 0x8012C520;
+D_8012C524 = 0x8012C524;
 D_8012C530 = 0x8012C530;
 _vt.16UiVerticalSlider = 0x8012C538;
 D_8012C7A0 = 0x8012C7A0;
@@ -9140,7 +9141,7 @@ _vt.12MaterialAnim = 0x8012D0D0;
 D_8012D0F0 = 0x8012D0F0;
 D_8012D0F4 = 0x8012D0F4;
 
-// ---- .data (457) ----
+// ---- .data (458) ----
 D_80064360 = 0x80064360; // size:0x100
 D_80064460 = 0x80064460;
 D_80064464 = 0x80064464;
@@ -9592,7 +9593,8 @@ gLevelIntroStartRequest = 0x80148210;
 gLevelGoalTexts = 0x80148214;
 gTitleSceneAngle = 0x80148290;
 gResultsStep = 0x801482A0;
-gSecretCodes = 0x801482A4;
+sSecretCodes = 0x801482A4;
+D_80148314 = 0x80148314;
 gMovieModelEventHeapId = 0x80148320;
 gMovieHeapId = 0x80148330;
 gMovieSetHeapId = 0x80148340;

@@ -10450,3 +10450,4 @@ date,old,new,reason
 2026-12-18,placeAtPlayer__9UiManagerP9UiElementP10GameObjectfff,placeAtPlayer__9UiManagerP9UiElementP10GameObjectG5Vec3f,"parameter types: the ROM's code (no sign extension, unsigned divide; a struct spilled to its home slots)"
 2026-12-18,UiCmd_ResetIdleTimer,resetIdleTimer__17UiCommandRegistry,called with gUiCommandRegistry as its (unused) this (handleAction__9UiManagerUl)
 2026-12-18,drawTime__8RoundHudP12TextRendererP12Unk_800C3A18,drawTime__8RoundHudP12TextRendererP10RoundClockP15ObjectNameTable,draw__8RoundHud passes the round clock and the name table (unused)
+2026-12-18,gSecretCodes,sSecretCodes,function-local static of UiRoundResults::drawSecretCode: its strings stand between drawRating's and drawSecretCode's literals

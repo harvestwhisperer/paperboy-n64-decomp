@@ -517,8 +517,10 @@ Open from phase 6:
 - [x] Pass 9: the HUD and the screen manager (`research/decomp/pass9.md`): 5,035 / 5,539 matched
   (90.9%), 504 drafts. `tools/nm_rank.py` ranks the drafts by measured distance and lists wrong
   references; `ui_manager` → `+round_hud`
-- [ ] Later passes: the 504 drafts (phase 10); first those whose references differ (table in
-  `pass9.md`), then `nm_rank.py`'s nearest
+- [x] Pass 10: the round's results screen (`research/decomp/pass10.md`): 5,053 / 5,539 matched
+  (91.2%), 486 drafts. `ui_round_results` matches whole, its `.data` compiled
+- [ ] Later passes: the 486 drafts (phase 10); first those whose references differ (table in
+  `pass10.md`), then `nm_rank.py`'s nearest
 
 ## 8. Identification
 - [x] Pass 7: naming (9 workers, `research/decomp/pass7.md`; proposals in
