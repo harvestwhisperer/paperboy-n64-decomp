@@ -295,12 +295,6 @@ getSegmentDirection__4PathUcP5Vec3f,src/seg2/path,2,this kept in another registe
 getNode__4PathUlP5Vec3f,src/seg2/path,2,branch layout of the zero-count cases (0x8C vs 0x94)
 getNodeDistance__4PathUlPf,src/seg2/path,2,the in-range store is laid out before the shared return
 update__16StrictPathMotionl,src/seg2/strict_path_motion,3,unverified draft (0x698 vs 0x6DC)
-getGlyphIndex__12TextRendererSc,src/seg2/text_renderer,3,unverified draft (0xCC vs 0xB8: the two shared return paths)
-getWidth__12TextRendererPCc,src/seg2/text_renderer,3,unverified draft (0x154 vs 0x130); its 10.0 is in the TU's literal stub
-drawClipped__12TextRendererPCcPvffff,src/seg2/text_renderer,1,this and dev in swapped saved registers
-draw__12TextRendererPCcPvfff,src/seg2/text_renderer,3,unverified draft (0x11C vs 0x108)
-drawAtObject__12TextRendererPCcP10GameObjectP5Mat3f,src/seg2/text_renderer,2,register allocation and the loop's length copy (0xBC vs 0xC0)
-getAdvance__12TextRendererc,src/seg2/text_renderer,2,branch layout of the three tables; its 10.0 is the stub D_800BC324
 begin__12WanderMotion,src/seg2/wander_motion,3,unverified draft (0x1E0 vs 0x1F0)
 _._17GameObjectManager,src/seg2/game_object_manager,1,"matches, but as the key function it makes the compiler emit the vtable and an out-of-line index() the ROM lacks"
 release__14ScriptedObject,src/seg2/scripted_object,2,the actions loop shape
@@ -390,10 +384,6 @@ func_800E69BC,src/seg2/pak_save_menu,1,compiler-made local copy of _._12GameSave
 func_800E69D8,src/seg2/pak_save_menu,1,compiler-made local copy of _._14GamePakManager; emitted under the compiler's name
 testCondition__12HeadlineListUc,src/seg2/headline_list,2,the ROM returns 1/0 through branches in cases 2/10/11 where ours folds the compares into set-on-condition
 showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer and loop index/entry swap saved registers
-TextRenderer_Init,src/seg2/text_renderer,3,draft: frame 8 bytes larger; name tables and loops unverified
-TextRenderer_Release,src/seg2/text_renderer,1,matches; parked with TextRenderer_Init because they share the font file names' literals
-drawShadowed__12TextRendererPCcPvfff,src/seg2/text_renderer,1,characters passed to getAdvance load with lb; the ROM's with lbu
-drawFormatted__12TextRendererPCcPvfffl,src/seg2/text_renderer,3,draft: tag ladder and loop registers differ (size 0x668 vs 0x698)
 UiCmd_GoNextScreen,src/seg2/ui_commands,3,"draft: the screen-name test and the registers differ (0x124 vs 0x118)"
 UiCmd_FillScoreScreen,src/seg2/ui_commands,2,"""%d"" comes from an earlier helper in the ROM (literal order); registers"
 UiCmd_FillHighScoresO,src/seg2/ui_commands,3,"draft: the totals loops differ (0x34C vs 0x35C)"

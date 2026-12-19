@@ -5998,7 +5998,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3150) ----
+// ---- .rodata (3152) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -8199,6 +8199,7 @@ D_800BBA90 = 0x800BBB90;
 D_800BBA94 = 0x800BBB94;
 _vt.6Visual = 0x800BBBA0;
 D_800BBAD0 = 0x800BBBD0;
+D_800BBAD8 = 0x800BBBD8;
 D_800BBB18 = 0x800BBC18;
 D_800BBB1C = 0x800BBC1C;
 D_800BBB20 = 0x800BBC20;
@@ -8405,6 +8406,7 @@ D_800BC318 = 0x800BC418;
 D_800BC31C = 0x800BC41C;
 D_800BC320 = 0x800BC420;
 D_800BC324 = 0x800BC424;
+D_800BC328 = 0x800BC428;
 _vt.14BspWorldObject = 0x800BC430;
 _vt.17HiddenWorldObject = 0x800BC490;
 _vt.18WorldObjectFactory = 0x800BC4F0;
@@ -9150,7 +9152,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (461) ----
+// ---- .data (462) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9574,6 +9576,7 @@ gTextColorNames = 0x80129274;
 gMainFontGlyphs = 0x80129290;
 gTitleFontGlyphs = 0x80129404;
 gPaperFontGlyphs = 0x80129578;
+D_801294DC = 0x801296EC;
 gWorldObjectFactory = 0x801296F0;
 D_801294E4 = 0x801296F4;
 gEffectMaster = 0x80129780;

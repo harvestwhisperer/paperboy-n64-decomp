@@ -923,3 +923,24 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
 - `if (a) { if (b()) return f(); } ...`-style checks inlined into several callers: one early return per test
   (`if (!dev) return FALSE; if (!dev->pakInit()) return FALSE; return x == 0;`) with the tested pointer read
   through a `static inline` getter gave all of pak_save_menu's callers at once.
+- A loop inlined from another method that is also emitted on its own, with no guard where the argument is a
+  local array (`if (str != NULL)` folded), is an `-O3` sign (`draw` in `drawFormatted`, `text_renderer`).
+- A value rebuilt from memory at each use in a register nothing else needs (`lui $a3; addiu $a3; lbu $a2,
+  0($a3)`), and block copies that start at `$a3` instead of `$t0`: a variable initialised from a constant that
+  got no register, reloaded from its constant in `.rodata` (`char suffix[1] = { 'A' };` as the first local,
+  `TextRenderer_Init`). A 1-byte constant between string literals is such an initialiser.
+- A statement before the declarations (`text->factory = g;` then `const char* names[64] = { ... };`) runs
+  before the tables are copied; locals keep their place in the frame (`TextRenderer_Init`).
+- A load whose value nothing uses is `s32 c = o->x; o->x = c;`: cse drops the store, the load stays
+  (`drawFormatted__12TextRendererPCcPvfffl`).
+- An element address computed again after a call that stands in one arm of an `if` (`andi; sll; addu`
+  repeated): the arms are an `if`/`else` (or two `return`s of an inline helper); `x = NULL; if (a) x = f();`
+  lets cse carry the address over the skipped block (`findFontMaterial` in `TextRenderer_Init`).
+- `if (a) { long } else { short }` in a loop puts the short arm after the long one with no label before the
+  long one, so reload keeps a spilled value in its register into it; `if (!a) { short; continue; }` reloads it.
+- `line[n] = ' '; line[n + 1] = '\0'; n++;` is `addiu $v0, $s2, 1; addu $s2, $v0`; `line[n++] = ' ';
+  line[n] = '\0';` adds to `$s2` itself.
+- `w /= 10.0f; return w * scale;` keeps the quotient in `w`'s register (`div.s $f4, $f4`); one expression does
+  not (`getAdvance__12TextRendererc`).
+- A fourth saved register order: `s16 i; const char* s = p; s16 len = strlen(s);`, walking the copy instead of
+  the parameter, moves `this` behind the other parameters (`drawClipped`, `drawAtObject`).
