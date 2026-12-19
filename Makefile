@@ -73,6 +73,7 @@ O3_SRCS := \
     src/main/gol_font_base.cpp \
     src/main/gol_name_table.cpp \
     src/main/mus_audio_driver.cpp \
+    src/main/mus_sound_voice.cpp \
     src/main/n64_app.cpp \
     src/main/n64_model.cpp \
     src/main/n64_offscreen_device.cpp \

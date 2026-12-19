@@ -1245,3 +1245,5 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   readable from the ROM (`SfxRegistry_ReadSpb`: at least 50, the draft has 42).
 - A struct passed by value whose last word is loaded late, after the call's other arguments: it is a smaller struct and a
   separate stack parameter (`beginFrame__18N64OffscreenDevice...`: three words and the flags).
+- Two loads before a call the scheduler would swap (`lw $a0, effect; lw $v0, priority; sw $v0, 0x10($sp)`): the notes of a compiled-out
+  assertion between them (`DEBUG_ASSERT`) keep what is before it before it (`start__13MusSoundVoicel`).

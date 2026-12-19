@@ -785,7 +785,7 @@ segments:
       - [0x74DE4, databin, pad/main_80074134]
       - [0x74DF0, .data, src/main/mus_sound_bank]
       - [0x74DF4, databin, pad/main_80074144]
-      - [0x74E00, data, src/main/mus_sound_voice]
+      - [0x74E00, .data, src/main/mus_sound_voice]
       - [0x76E00, .data, src/main/gol_text_parser]
       - [0x76E04, databin, pad/main_80076154]
       - [0x76E10, .data, src/main/gol_bin_parser]

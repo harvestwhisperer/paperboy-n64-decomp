@@ -780,7 +780,7 @@ segments:
       - [0x74D34, databin, pad/main_80074134]
       - [0x74D40, .data, src/main/mus_sound_bank]
       - [0x74D44, databin, pad/main_80074144]
-      - [0x74D50, data, src/main/mus_sound_voice]
+      - [0x74D50, .data, src/main/mus_sound_voice]
       - [0x76D50, .data, src/main/gol_text_parser]
       - [0x76D54, databin, pad/main_80076154]
       - [0x76D60, .data, src/main/gol_bin_parser]
