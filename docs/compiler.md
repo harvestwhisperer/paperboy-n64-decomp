@@ -1328,3 +1328,10 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   (`updateProjection__9N64Camera`).
 - `neg.s $f0, $f4` into a fresh register, where `neg.s $f4, $f4` was possible: the negated value is used again after it in the
   source (`left = -hw; top = -h; right = hw; bottom = h;`), whatever the order of the stores in the ROM (`setup__9CameraRig`).
+- A local object reached four ways in one loop nest: `addu $a0, $s6` for calls through a pointer local set once (`p->expectToken`), `addiu
+  $a0, $sp, N` for calls on the object itself, `addiu $s1, $sp, N` set before an inner loop for an inline helper taking `&parser` there
+  (its parameter is hoisted out of that loop only). Match each group before any register work (`Edb_Read`).
+- A variable set from an inline helper's result prefers the register the helper's local got (`preferences:` in `-dg`), and the others
+  then avoid it: `n = p->readInt();` in place instead of `n = readCount(&parser);` moved four saved registers (`Edb_Read`).
+- The same saved register for a loop counter in all sections of a function, the other locals' registers varying: one counter declared at the
+  top, the others in their blocks (`Edb_Read`).

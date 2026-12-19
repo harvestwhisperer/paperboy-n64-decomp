@@ -3893,15 +3893,16 @@ D_800B1F30,rodata,,800B1F30,800B1FF0,,src/seg2/bbb_reader,literal,auto,"""BBB"""
 D_800B1F34,rodata,,800B1F34,800B1FF4,,pad/seg2_800B1F34,,auto,linker padding after tu_8AB10's .rodata
 D_800B1F40,rodata,,800B1F40,800B2000,,src/seg2/dmb_reader,literal,auto,""".DMB"""
 D_800B1F48,rodata,,800B1F48,800B2008,,pad/seg2_800B1F48,,auto,linker padding after tu_8AC80's .rodata
-D_800B1F50,rodata,,800B1F50,800B2010,,src/seg2/edb_reader,,auto,
-jtbl_800B1F58,rodata,,800B1F58,800B2018,,src/seg2/edb_reader,,auto,
-jtbl_800B1FE8,rodata,,800B1FE8,800B20A8,,src/seg2/edb_reader,,auto,
-jtbl_800B2040,rodata,,800B2040,800B2100,,src/seg2/edb_reader,,auto,
-jtbl_800B2088,rodata,,800B2088,800B2148,,src/seg2/edb_reader,,auto,
-jtbl_800B20E8,rodata,,800B20E8,800B21A8,,src/seg2/edb_reader,,auto,
-jtbl_800B2150,rodata,,800B2150,800B2210,,src/seg2/edb_reader,,auto,
-jtbl_800B21C0,rodata,,800B21C0,800B2280,,src/seg2/edb_reader,,auto,
-jtbl_800B2248,rodata,,800B2248,800B2308,,src/seg2/edb_reader,,auto,
+D_800B1F50,rodata,,800B1F50,800B2010,0x4,src/seg2/edb_reader,literal,auto,0.00390625f
+jtbl_800B1F58,rodata,,800B1F58,800B2018,,src/seg2/edb_reader,literal,auto,
+jtbl_800B1FE8,rodata,,800B1FE8,800B20A8,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2040,rodata,,800B2040,800B2100,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2088,rodata,,800B2088,800B2148,,src/seg2/edb_reader,literal,auto,
+jtbl_800B20E8,rodata,,800B20E8,800B21A8,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2150,rodata,,800B2150,800B2210,,src/seg2/edb_reader,literal,auto,
+jtbl_800B21C0,rodata,,800B21C0,800B2280,,src/seg2/edb_reader,literal,auto,
+jtbl_800B2248,rodata,,800B2248,800B2308,,src/seg2/edb_reader,literal,auto,
+D_800B22E4,rodata,,800B22E4,800B23A4,,pad/seg2_800B22E4,,auto,linker padding after edb_reader's .rodata
 D_800B22F0,rodata,,800B22F0,800B23B0,,src/seg2/ldb_reader,literal,auto,"an unused ""NULL"""
 jtbl_800B22F8,rodata,,800B22F8,800B23B8,,src/seg2/ldb_reader,literal,auto,
 jtbl_800B2318,rodata,,800B2318,800B23D8,,src/seg2/ldb_reader,literal,auto,

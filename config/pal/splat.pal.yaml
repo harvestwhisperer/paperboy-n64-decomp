@@ -928,6 +928,7 @@ segments:
       - [0x7A3E0, .rodata, src/seg2/dmb_reader]
       - [0x7A3E8, rodatabin, pad/seg2_800B1F48]
       - [0x7A3F0, .rodata, src/seg2/edb_reader]
+      - [0x7A784, rodatabin, pad/seg2_800B22E4]
       - [0x7A790, .rodata, src/seg2/ldb_reader]
       - [0x7AB40, .rodata, src/seg2/obb_loader]
       - [0x7C578, rodatabin, pad/seg2_800B40D8]

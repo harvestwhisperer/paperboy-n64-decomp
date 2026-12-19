@@ -1084,3 +1084,4 @@ pad/seg2_801286C4,pad,,,split,linker padding after object_record's .data
 pad/main_80072BA8,pad,,,split,linker padding after n64_camera's .data
 pad/seg2_80127674,pad,,,split,linker padding after camera_rig's .data
 pad/seg2_800B55B8,pad,,,split,linker padding after camera_rig's .rodata
+pad/seg2_800B22E4,pad,,,split,linker padding after edb_reader's .rodata
