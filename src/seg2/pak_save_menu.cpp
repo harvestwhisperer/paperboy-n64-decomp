@@ -23,9 +23,19 @@
 #define SAVE_FILE "PBOY.1"
 #define SAVE_SIZE 0xC00
 
+// Milliseconds since the last poll.
+s32 sPakPollTime = 0;
+
+// An unused "NULL" of a header's inline function.
 INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B6F50);
 
-INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B6F58);
+static inline UiManager* uiManager() {
+    return gUiManager;
+}
+
+static inline void setScreen(PakSaveMenu* menu, const char* name) {
+    strcpy(menu->screen, name);
+}
 
 // The first controller port with a controller, or 0.
 static inline u8 firstPort(PakSaveMenu* self) {
@@ -62,56 +72,58 @@ static inline s32 pakReady(PakSaveMenu* self) {
 }
 
 // Asks to delete the save file (modes 4 and 5) when it is there.
-#ifdef NON_MATCHING
-// differs: the save-file object's construction and the branch layout
 void PakSaveMenu::askDeleteSave() {
     GameSaveFile file;
-    UiManager* ui = gUiManager;
+    UiManager* ui = uiManager();
     PakFileSystem* pak = getPak();
-    switch (mode) {
-        case 4:
-            if (pak->deleteFile(SAVE_FILE)) {
-                ui->hideScreen();
-                ui->showScreenById(0x37);
-            } else {
-                startSave();
-            }
-            break;
-        case 5:
-            if (pak->deleteFile(SAVE_FILE)) {
-                ui->hideScreen();
-                ui->showScreenById(0x2B);
-            } else {
-                saveGame();
-            }
-            break;
+    if (mode == 4) {
+        if (pak->deleteFile(SAVE_FILE)) {
+            ui->hideScreen();
+            ui->showScreenById(0x37);
+            return;
+        } else {
+            startSave();
+        }
+    } else if (mode == 5) {
+        if (pak->deleteFile(SAVE_FILE)) {
+            ui->hideScreen();
+            ui->showScreenById(0x2B);
+            return;
+        } else {
+            saveGame();
+        }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", askDeleteSave__11PakSaveMenu);
-#endif
 
 // Handles a screen's result code; nonzero leaves the menu.
-#ifdef NON_MATCHING
-// differs: draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
 s32 PakSaveMenu::handleResult(s32 result) {
     UiManager* ui = gUiManager;
     GameSubContext* sub = gGameSubContext;
     PakFileSystem* pak = getPak();
     switch (result) {
-        case 0x56: {
-            s32 ok = FALSE;
-            if (!wasPakSwapped() && !isPakFull()) {
-                ok = isPakReady() != 0;
+#if defined(VERSION_PAL)
+        case 0x6E:
+        case 0x6F:
+            if (!gPakSaveMenu->isPakReady()) {
+                ui->unk12C = 1;
             }
-            if (!ok) {
+            break;
+#endif
+        case 0x56: {
+            s32 ready = FALSE;
+            if (!wasPakSwapped()) {
+                if (!isPakFull()) {
+                    ready = isPakReady() != 0;
+                }
+            }
+            if (!ready) {
                 ui->hideScreen();
                 ui->showScreenById(9);
-                return 0;
+                break;
             }
             ui->hideScreen();
             ui->showScreenById(0xB);
-            return 0;
+            break;
         }
         case 0x6D:
             busy = 0;
@@ -121,7 +133,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             sub->resetProgress();
             ui->hideScreen();
             ui->showScreenById(0xB);
-            return 0;
+            break;
         case 0x5C:
         case 0x66:
         case 0x67:
@@ -129,122 +141,122 @@ s32 PakSaveMenu::handleResult(s32 result) {
         case 0x69:
         case 0x6A:
             busy = 0;
-        case 0x3D:
             ui->hideScreen();
             ui->showScreenById(0xD);
-            return 0;
+            break;
         case 0x63:
             mode = 4;
             startMode();
-            return 0;
+            break;
         case 0x64:
             startSave();
-            return 0;
+            break;
         case 0x5E:
-            if (gGameSubContext->unk8 == 0) {
-                checkPakForLoad();
-                return 0;
+            if (gGameSubContext->unk8 != 0) {
+                mode = 1;
+                ui->hideScreen();
+                ui->showScreenById(6);
+                break;
             }
-            mode = 1;
-            ui->hideScreen();
-            ui->showScreenById(6);
-            return 0;
-        case 0x61:
-            mode = 5;
-            startMode();
-            return 0;
-        case 0x5D:
-            mode = 3;
-            startMode();
-            return 0;
-        case 0x59:
-            if (gGameSubContext->unk8 == 0) {
-                checkPakForLoad();
-                return 0;
-            }
-            mode = 1;
-            ui->hideScreen();
-            ui->showScreenById(6);
-            return 0;
-        case 0x58:
-            mode = 2;
-            startMode();
-            return 0;
-        case 0x4E:
-            switch (mode) {
-                case 4:
-                    startSave();
-                    unkC1C = pak->flag;
-                    pak->flag = 0;
-                    break;
-                case 5:
-                    saveGame();
-                    return 0;
-                default:
-                    busy = 0;
-                    gUiManager->result = 0x4D;
-                    break;
-                case 1:
-                    ui->hideScreen();
-                    checkPakForMenu();
-                    return 0;
-            }
+            checkPakForLoad();
             break;
         case 0x62:
             saveGame();
-            return 0;
+            break;
+        case 0x61:
+            mode = 5;
+            startMode();
+            break;
+        case 0x5D:
+            mode = 3;
+            startMode();
+            break;
+        case 0x59:
+            if (gGameSubContext->unk8 != 0) {
+                mode = 1;
+                ui->hideScreen();
+                ui->showScreenById(6);
+                break;
+            }
+            checkPakForLoad();
+            break;
+        case 0x58:
+            mode = 2;
+            startMode();
+            break;
+        case 0x4E:
+            if (mode == 1) {
+                ui->hideScreen();
+                checkPakForMenu();
+                break;
+            } else if (mode == 4) {
+                startSave();
+                unkC1C = pak->flag;
+                pak->flag = 0;
+            } else if (mode == 5) {
+                saveGame();
+                break;
+            } else {
+                busy = 0;
+                gUiManager->result = 0x4D;
+            }
+            break;
         case 0x53:
         case 0x57:
             busy = 0;
             ui->hideScreen();
             ui->showScreenById(0xB);
-            return 0;
-        case 0x54:
-            if (gGameSubContext->unk8 == 0) {
-                ui->hideScreen();
-                checkPakForMenu();
-                return 0;
-            }
+            break;
         case 0x55:
             mode = 1;
             ui->hideScreen();
             ui->showScreenById(6);
-            return 0;
+            break;
+        case 0x54:
+            if (gGameSubContext->unk8 != 0) {
+                mode = 1;
+                ui->hideScreen();
+                ui->showScreenById(6);
+            } else {
+                ui->hideScreen();
+                checkPakForMenu();
+            }
+            break;
         case 0x52:
             mode = 1;
             startMode();
-            return 0;
+            break;
         case 0x4A:
             ui->hideScreen();
             ui->showScreenById(0x25);
-            return 0;
+            break;
         case 0x43:
             mode = 5;
             askDeleteSave();
-            return 0;
+            break;
         case 0x65:
             mode = 4;
             askDeleteSave();
-            return 0;
+            break;
         case 0x36:
             unkC1C = pak->flag;
             pak->flag = 0;
             mode = 2;
-            strcpy(screen, "MCLG");
+            setScreen(this, "MCLG");
             checkPakForLoad();
-            return 0;
+            break;
         case 0x37:
             unkC1C = pak->flag;
             pak->flag = 0;
             mode = 3;
-            strcpy(screen, "M2LG");
+            setScreen(this, "M2LG");
             checkPakForLoad();
-            return 0;
+            break;
         case 0x5A:
             mode = 2;
             gUiManager->hideScreen();
             gUiManager->showScreenById(0x16);
-            return 0;
+            break;
         case 0x5B:
             busy = 0;
             mode = 2;
@@ -255,7 +267,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             mode = 3;
             gUiManager->hideScreen();
             gUiManager->showScreenById(0x16);
-            return 0;
+            break;
         case 0x60:
             busy = 0;
             mode = 3;
@@ -268,7 +280,7 @@ s32 PakSaveMenu::handleResult(s32 result) {
             break;
         case 0x3B:
             touchPak();
-            return 0;
+            break;
         case 0x3E:
             return 1;
         case 0x45:
@@ -281,15 +293,19 @@ s32 PakSaveMenu::handleResult(s32 result) {
                 break;
             }
             ui->showScreenById(0xD);
-            return 0;
+            break;
         case 0x44:
             unkC0C = 1;
             mode = 5;
             ui->hideScreen();
             ui->showScreen("SGF0");
             break;
+        case 0x3D:
+            ui->hideScreen();
+            ui->showScreenById(0xD);
+            break;
         case 0x3C:
-            strcpy(screen, "M2LG");
+            setScreen(this, "M2LG");
             ui->hideScreen();
             mode = 4;
             ui->showScreen("SGF0");
@@ -302,41 +318,28 @@ s32 PakSaveMenu::handleResult(s32 result) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", handleResult__11PakSaveMenul);
-#endif
-
-INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B6F68);
-
-INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B6F70);
-
-INCLUDE_RODATA("src/seg2/pak_save_menu", jtbl_800B6F78);
 
 // Whether the pak holds no save file but has files: nonzero when it can't be read.
-#ifdef NON_MATCHING
-// differs: the pak check's branches and the result's register
 s32 PakSaveMenu::isPakUnreadable() {
     s32 files = 0;
     if (pakReady(this)) {
         PakFileSystem* pak = getPak();
         s32 err = pak->getFileCounts(&files, NULL);
         if (files == 0) {
-            return err == 0;
+            if (err == 0) {
+                return TRUE;
+            }
+        } else if (err == 0) {
+            err = pak->findFile(SAVE_FILE);
+            if (err != 0) {
+                return TRUE;
+            }
         }
-        if (err != 0) {
-            return FALSE;
-        }
-        return pak->findFile(SAVE_FILE) != 0;
     }
     return FALSE;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", isPakUnreadable__11PakSaveMenu);
-#endif
 
 // Whether the pak is too full for the save file (fewer than 12 free pages, or 16 files).
-#ifdef NON_MATCHING
-// differs: loop and branch layout of the page count
 s32 PakSaveMenu::isPakFull() {
     FileInfo info;
     s32 files = 0;
@@ -344,27 +347,22 @@ s32 PakSaveMenu::isPakFull() {
     if (!pak->findFile(SAVE_FILE)) {
         return FALSE;
     }
+    s32 err = pak->getFileCounts(&files, NULL);
     u32 pages = 123;
-    if (pak->getFileCounts(&files, NULL) != 0) {
-        return pages < 12;
-    }
-    for (u32 i = 0; i < 16; i++) {
-        if (pak->getFileInfo(i, &info) == 0) {
-            pages -= (u32)info.fileSize >> 8;
+    if (err == 0) {
+        for (u32 i = 0; i < 16; i++) {
+            if (pak->getFileInfo(i, &info) == 0) {
+                pages -= (u32)info.fileSize >> 8;
+            }
         }
-    }
-    if ((u32)files >= 16) {
-        return TRUE;
+        if ((u32)files >= 16) {
+            return TRUE;
+        }
     }
     return pages < 12;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", isPakFull__11PakSaveMenu);
-#endif
 
 // Whether the pak was swapped (status 10 after a change): remembers it in unkC20.
-#ifdef NON_MATCHING
-// differs: the status tests' branch order
 s32 PakSaveMenu::wasPakSwapped() {
     s32 buf[2];
     PakFileSystem* pak = getPak();
@@ -400,15 +398,10 @@ check:
     }
     return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", wasPakSwapped__11PakSaveMenu);
-#endif
 
 // Opens the screen that starts mode `mode` (whether the pak is present picks which).
-#ifdef NON_MATCHING
-// differs: cross-jumped calls and the mode tests' layout
 void PakSaveMenu::startMode() {
-    UiManager* ui = gUiManager;
+    UiManager* ui = uiManager();
     s32 ok = getPak()->repair();
     if (ok == 0) {
         busy = 0;
@@ -459,17 +452,13 @@ void PakSaveMenu::startMode() {
         }
     }
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", startMode__11PakSaveMenu);
-#endif
 
 // Loads the game from the pak and goes to the level select ("LV1").
-#ifdef NON_MATCHING
-// differs: branch layout and the file object's frame
 void PakSaveMenu::loadGame() {
     GameSaveFile file;
-    UiManager* ui = gUiManager;
+    UiManager* ui = uiManager();
     s32 err = file.openOnPak(getPak(), SAVE_FILE, 2, 0, SAVE_SIZE);
+    s32 loadMode = 2;
     if (!readSave(&err)) {
         err = 1;
     }
@@ -485,7 +474,7 @@ void PakSaveMenu::loadGame() {
         ui->showScreen("LV1");
         ui->moveFocus((UiElement*)gObjectNameTable->find(sub->unk110));
         err = file.close();
-    } else if (mode == 2) {
+    } else if (mode == loadMode) {
         ui->hideScreen();
         ui->showScreenById(0x15);
     } else if (mode == 3) {
@@ -496,13 +485,8 @@ void PakSaveMenu::loadGame() {
         ui->showScreen("LGF1");
     }
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", loadGame__11PakSaveMenu);
-#endif
 
 // Saves the game to the pak (mode 5).
-#ifdef NON_MATCHING
-// differs: branch layout of the checks
 void PakSaveMenu::saveGame() {
     GameSaveFile file;
     UiManager* ui = gUiManager;
@@ -525,12 +509,12 @@ void PakSaveMenu::saveGame() {
         if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0) {
             buildSaveImage();
             if (file.writeAt(0, save, SAVE_SIZE) == 0) {
-            busy = 0;
-            ui->hideScreen();
-            ui->showScreenById(0x28);
+                busy = 0;
+                ui->hideScreen();
+                ui->showScreenById(0x28);
             } else {
-            ui->hideScreen();
-            ui->showScreenById(0x2B);
+                ui->hideScreen();
+                ui->showScreenById(0x2B);
             }
         } else {
             ui->hideScreen();
@@ -539,19 +523,15 @@ void PakSaveMenu::saveGame() {
         file.close();
     }
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", saveGame__11PakSaveMenu);
-#endif
 
 // Saves the game to the pak (mode 4).
-#ifdef NON_MATCHING
-// differs: register allocation and branch layout of the checks
 void PakSaveMenu::startSave() {
     GameSaveFile file;
     mode = 4;
     UiManager* ui = gUiManager;
     PakFileSystem* pak = getPak();
-    busy = 1;
+    s32 writeMode = 1;
+    busy = writeMode;
     if (wasPakSwapped()) {
         ui->hideScreen();
         ui->showScreenById(0x30);
@@ -568,15 +548,15 @@ void PakSaveMenu::startSave() {
         ui->hideScreen();
         ui->showScreenById(0x2E);
     } else {
-        if (file.openOnPak(pak, SAVE_FILE, 1, 0, SAVE_SIZE) == 0) {
+        if (file.openOnPak(pak, SAVE_FILE, writeMode, 0, SAVE_SIZE) == 0) {
             buildSaveImage();
             if (file.writeAt(0, save, SAVE_SIZE) == 0) {
-            busy = 0;
-            ui->hideScreen();
-            ui->showScreenById(0x38);
+                busy = 0;
+                ui->hideScreen();
+                ui->showScreenById(0x38);
             } else {
-            ui->hideScreen();
-            ui->showScreenById(0x37);
+                ui->hideScreen();
+                ui->showScreenById(0x37);
             }
         } else {
             ui->hideScreen();
@@ -586,31 +566,37 @@ void PakSaveMenu::startSave() {
     }
     rereadPakStatus();
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", startSave__11PakSaveMenu);
-#endif
 
-#ifdef NON_MATCHING
-// differs: draft; the image's frame and the loops' registers are unverified, and "SGB4" (after
-// "Paperboy" in the ROM, used by no code) is not emitted
+static inline LevelInfo* levelAt(LevelTable* table, s32 i) {
+    return table->levels[i];
+}
+
+static inline PakSaveMenu_SaveScore* scoreAt(PakSaveMenu_Save* save, u32 i, s32 k) {
+    return &save->scores[i][k];
+}
+
 // Builds the save image in `save`: the options, the entered cheats, each level's progress and its
 // high scores, whose names are pooled in `names` (ten at most), then the magic 12345.
 void PakSaveMenu::buildSaveImage() {
+    GameSubContext* sub;
     GameSettings* settings = gGameSettings;
     PakSaveMenu_Save image;
     u32 i;
-    s32 k;
     s32 n;
 
     strcpy(image.name, "Paperboy");
-    GameSubContext* sub = gGameSubContext;
+    const char* unused = "SGB4"; // nothing reads it
+    sub = gGameSubContext;
     strcpy(image.name, settings->name);
     image.musicVolume = settings->musicVolume;
     image.cameraZoom = settings->getCameraZoom(-1);
     image.sfxVolume = settings->sfxVolume;
-    image.difficulty = settings->difficulty;
-    image.unk18 = settings->unk8;
-    image.girl = settings->unk18;
+    s32 difficulty = settings->difficulty;
+    image.difficulty = difficulty;
+    s32 unk8 = settings->unk8;
+    image.unk18 = unk8;
+    s32 girl = settings->unk18;
+    image.girl = girl;
     strcpy(image.screen, sub->unk110);
 
     CheatCodes* cheats = gCheatCodes;
@@ -625,24 +611,29 @@ void PakSaveMenu::buildSaveImage() {
         strcpy(image.cheats[i].name, cheat->name);
     }
 
-    PakSaveMenu_SaveRoute* route = image.routes;
-    PakSaveMenu_SaveBonus* bonus = image.bonuses;
+    s32 routes = 0;
+    s32 bonuses = 0;
     for (i = 0; i < 0x1C; i++) {
-        LevelInfo* level = gLevelTable->levels[i];
+        LevelInfo* level = levelAt(gLevelTable, i);
         if (level->kind == 0) {
             LevelRecord* rec = &gGameSubContext->unk98[i];
+            LevelSlotFlags_Slot* slots = rec->slots.slots;
+            PakSaveMenu_SaveRoute* route = &image.routes[routes];
             route->unk20 = rec->slots.unk0;
             for (u32 j = 0; j < 32; j++) {
-                route->slots[j].flag30 = rec->slots.slots[j].unkBit30;
-                route->slots[j].flag31 = rec->slots.slots[j].unkBit31;
+                PakSaveMenu_SaveSlot* to = &route->slots[j];
+                to->flag30 = slots[j].unkBit30;
+                to->flag31 = *(s32*)&slots[j] >> 31;
             }
-            route++;
+            routes++;
         } else {
-            bonus->unk4 = sub->unk98[i].slots.unk0;
+            LevelRecord* rec = &sub->unk98[i];
+            PakSaveMenu_SaveBonus* bonus = &image.bonuses[bonuses];
+            bonus->unk4 = rec->slots.unk0;
             bonus->unk0 = level->grade1;
             bonus->unk1 = level->grade2;
             bonus->unk2 = level->grade3;
-            bonus++;
+            bonuses++;
         }
     }
 
@@ -651,16 +642,22 @@ void PakSaveMenu::buildSaveImage() {
     for (i = 0; i < SAVE_NAME_COUNT; i++) {
         names[i][0] = '\0';
     }
+    i = 0;
     LevelRecord* records = sub->unk98;
-    LevelRecord* rec = records;
-    for (i = 0; i < 0x1C; i++, rec++) {
-        for (k = 0; k < 5; k++) {
+    for (; i < 0x1C; i++) {
+        LevelRecord* rec = &records[i];
+        for (s32 k = 0; k < 5; k++) {
             strcpy(name, rec->entries[(u8)k].name);
             s32 found = FALSE;
-            for (n = 0; n < SAVE_NAME_COUNT && !found; n++) {
+            n = 0;
+            while (!found) {
+                if (n >= SAVE_NAME_COUNT) {
+                    break;
+                }
                 if (strcmp(names[n], name) == 0) {
                     found = TRUE;
                 }
+                n++;
             }
             for (n = 0; !found && n < SAVE_NAME_COUNT; n++) {
                 if (names[n][0] == '\0') {
@@ -671,24 +668,30 @@ void PakSaveMenu::buildSaveImage() {
         }
     }
     for (i = 0; i < SAVE_NAME_COUNT; i++) {
-        strcpy(image.names[i], names[i]);
+        char* to = image.names[i];
+        strcpy(to, names[i]);
     }
-    rec = records;
-    for (i = 0; i < 0x1C; i++, rec++) {
-        PakSaveMenu_SaveScore* score = image.scores[i];
-        for (k = 0; k < 5; k++, score++) {
-            score->score = rec->entries[(u8)k].unk0;
-            strcpy(name, rec->entries[(u8)k].name);
+    for (i = 0; i < 0x1C; i++) {
+        for (s32 k = 0; k < 5; k++) {
+            PakSaveMenu_SaveScore* score = scoreAt(&image, i, k);
+            score->score = records->entries[(u8)k].unk0;
+            strcpy(name, records->entries[(u8)k].name);
             s32 found = FALSE;
+            n = 0;
             s8 index = -1;
-            for (n = 0; n < SAVE_NAME_COUNT && !found; n++) {
+            while (!found) {
+                if (n >= SAVE_NAME_COUNT) {
+                    break;
+                }
                 if (strcmp(names[n], name) == 0) {
                     found = TRUE;
                     index = n;
                 }
+                n++;
             }
             score->name = index;
         }
+        records++;
     }
 
     RoundSummary* summary = &settings->unk90;
@@ -699,41 +702,44 @@ void PakSaveMenu::buildSaveImage() {
     image.summary8 = summary->unk8;
     image.summaryC = summary->unkC;
     image.summary10 = summary->unk10;
-    image.unkA21 = sub->unk130;
+    s32 unk130 = sub->unk130;
+    image.unkA21 = unk130;
     image.throwAngle = settings->getThrowAngle();
     image.unk92E = settings->unk1E;
-    for (i = 0; i < 0x1C; i++) {
-        image.settings20[i] = settings->unk20[(u8)i];
+    u32 m;
+    for (m = 0; m < 0x1C; m++) {
+        u32 value = settings->unk20[(u8)m];
+        image.settings20[m] = value;
     }
-    for (i = 0; i < 0x1C; i++) {
-        image.sub24[i] = sub->unk24[(u8)i];
+    for (m = 0; m < 0x1C; m++) {
+        u32 value = sub->unk24[(u8)m];
+        image.sub24[m] = value;
     }
-    i = 0;
+    m = 0;
     do {
-        image.records[i].unk13C = sub->unk98[i].unk13C;
-        image.records[i].unk140 = sub->unk98[i].unk140;
-        i++;
-    } while (i < 0x1C);
-    image.magic = 12345;
+        image.records[m].unk13C = sub->unk98[m].unk13C;
+        image.records[m].unk140 = sub->unk98[m].unk140;
+        m++;
+    } while (m < 0x1C);
     image.unkB04 = sub->unk94;
+    image.magic = 12345;
     memset(save, 0, SAVE_SIZE);
-    *(PakSaveMenu_Save*)save = image;
+    memcpy(save, &image, sizeof(image));
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", buildSaveImage__11PakSaveMenu);
-#endif
 
-#ifdef NON_MATCHING
-// differs: draft; the frame and the loops' registers are unverified
+static inline void setEntryName(LevelRecord* rec, s32 i, const char* name) {
+    strcpy(rec->entries[(u8)i].name, name);
+}
+
 // Applies the save image in `save`: the reverse of buildSaveImage (the cheats are entered again
 // and their functions called, the route map is marked for redrawing).
 void PakSaveMenu::applySaveImage() {
     PakSaveMenu_Save image;
-    s32 i;
-    s32 k;
-
     GameSubContext* sub = gGameSubContext;
-    image = *(PakSaveMenu_Save*)save;
+    s32 i;
+
+    memcpy(&image, save, sizeof(image));
+    i = 0;
     GameSettings* settings = gGameSettings;
     settings->setMusicVolume(image.musicVolume);
     settings->setCameraZoom(image.cameraZoom, -1);
@@ -746,7 +752,7 @@ void PakSaveMenu::applySaveImage() {
 
     CheatCodes* cheats = gCheatCodes;
     cheats->resetCheats();
-    for (i = 0; i < image.cheatCount; i++) {
+    for (; i < image.cheatCount; i++) {
         cheats->enterCheat(image.cheats[i].name, NULL);
         CheatEntry* e = cheats->getEntry(i);
         e->enabled = image.cheats[i].enabled;
@@ -758,42 +764,53 @@ void PakSaveMenu::applySaveImage() {
     cheats->count = image.cheatCount;
     cheats->showCodes();
 
-    PakSaveMenu_SaveRoute* route = image.routes;
-    PakSaveMenu_SaveBonus* bonus = image.bonuses;
+    LevelTable* levels = gLevelTable;
+    GameSubContext* ctx = gGameSubContext;
+    Route* houses = gRoute;
+    s32 routes = 0;
+    s32 bonuses = 0;
     for (i = 0; i < 0x1C; i++) {
-        LevelInfo* level = gLevelTable->levels[i];
+        LevelInfo* level = levelAt(levels, i);
         if (level->kind == 0) {
-            LevelRecord* rec = &gGameSubContext->unk98[i];
+            LevelRecord* rec = &ctx->unk98[i];
+            PakSaveMenu_SaveRoute* route = &image.routes[routes];
+            LevelSlotFlags_Slot* slots = rec->slots.slots;
             if (route->unk20 != 0) {
                 rec->slots.unk0 = 1;
             }
             for (u32 j = 0; j < 32; j++) {
-                rec->slots.slots[j].unkBit30 = route->slots[j].flag30;
-                rec->slots.slots[j].unkBit31 = route->slots[j].flag31;
+                PakSaveMenu_SaveSlot* from = &route->slots[j];
+                slots[j].unkBit30 = from->flag30;
+                slots[j].unkBit31 = from->flag31;
             }
-            route++;
+            routes++;
         } else {
+            PakSaveMenu_SaveBonus* bonus = &image.bonuses[bonuses];
+            LevelRecord* rec = &sub->unk98[i];
             if (bonus->unk4 != 0) {
-                sub->unk98[i].slots.unk0 = 1;
+                rec->slots.unk0 = 1;
             }
             level->grade1 = bonus->unk0;
             level->grade2 = bonus->unk1;
             level->grade3 = bonus->unk2;
-            bonus++;
+            bonuses++;
         }
-        gRoute->dirty = 1;
+        houses->dirty = 1;
     }
 
     char names[SAVE_NAME_COUNT][SAVE_NAME_LENGTH];
     for (i = 0; i < SAVE_NAME_COUNT; i++) {
-        strcpy(names[i], image.names[i]);
+        char* name = image.names[i];
+        strcpy(names[i], name);
     }
-    LevelRecord* rec = sub->unk98;
-    for (i = 0; i < 0x1C; i++, rec++) {
-        PakSaveMenu_SaveScore* score = image.scores[i];
-        for (k = 0; k < 5; k++, score++) {
+    LevelRecord* records = sub->unk98;
+    for (i = 0; i < 0x1C; i++) {
+        PakSaveMenu_SaveScore* row = image.scores[i];
+        LevelRecord* rec = &records[i];
+        for (s32 k = 0; k < 5; k++) {
+            PakSaveMenu_SaveScore* score = &row[k];
             rec->entries[(u8)k].unk0 = score->score;
-            strcpy(rec->entries[(u8)k].name, names[(u8)score->name]);
+            setEntryName(rec, k, names[(u8)score->name]);
         }
     }
 
@@ -807,40 +824,34 @@ void PakSaveMenu::applySaveImage() {
     summary->unk10 = image.summary10;
     settings->unk1D = image.throwAngle;
     settings->unk1E = image.unk92E;
-    for (i = 0; (u8)i < 0x1C; i++) {
-        settings->unk20[(u8)i] = image.settings20[(u8)i];
+    u8 n;
+    for (n = 0; n < 0x1C; n++) {
+        u32 value = image.settings20[n];
+        settings->unk20[n] = value;
     }
-    for (i = 0; (u8)i < 0x1C; i++) {
-        sub->unk24[(u8)i] = image.sub24[(u8)i];
+    for (n = 0; n < 0x1C; n++) {
+        u32 value = image.sub24[n];
+        sub->unk24[n] = value;
     }
-    i = 0;
+    n = 0;
     do {
-        u8 j = i;
-        sub->unk98[j].unk13C = image.records[j].unk13C;
-        sub->unk98[j].unk140 = image.records[j].unk140;
-        i++;
-    } while ((u8)i < 0x1C);
+        sub->unk98[n].unk13C = image.records[n].unk13C;
+        sub->unk98[n].unk140 = image.records[n].unk140;
+        n++;
+    } while (n < 0x1C);
     sub->unk94 = image.unkB04;
     sub->unk130 = image.unkA21;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", applySaveImage__11PakSaveMenu);
-#endif
 
-#ifdef NON_MATCHING
-// differs: the return value is set before the frame is restored
 s32 PakSaveMenu::touchPak() {
     FileInfo info;
-    getPak();
+    do {
+        getPak();
+    } while (0);
     return 1;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", touchPak__11PakSaveMenu);
-#endif
 
 // Checks the pak before the save/load menu (mode 1).
-#ifdef NON_MATCHING
-// differs: the pak check's branches
 void PakSaveMenu::checkPakForMenu() {
     mode = 1;
     gGameContextPtr->unk48->getControllerSystem();
@@ -859,13 +870,8 @@ void PakSaveMenu::checkPakForMenu() {
     }
     rereadPakStatus();
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", checkPakForMenu__11PakSaveMenu);
-#endif
 
 // Checks the pak before loading (modes 2 and 3).
-#ifdef NON_MATCHING
-// differs: the pak checks' branches (0x214 vs 0x234)
 void PakSaveMenu::checkPakForLoad() {
     busy = 1;
     UiManager* ui = gUiManager;
@@ -904,13 +910,8 @@ void PakSaveMenu::checkPakForLoad() {
     }
     rereadPakStatus();
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", checkPakForLoad__11PakSaveMenu);
-#endif
 
 // Checks the pak before saving (mode 5).
-#ifdef NON_MATCHING
-// differs: the pak check's branches
 void PakSaveMenu::checkPakForSave() {
     busy = 1;
     mode = 5;
@@ -932,60 +933,52 @@ void PakSaveMenu::checkPakForSave() {
     }
     rereadPakStatus();
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", checkPakForSave__11PakSaveMenu);
-#endif
 
 // While busy, polls the pak every half second and restarts the menu when its status changes.
-#ifdef NON_MATCHING
-// differs: the timer test and the switch's layout
 void PakSaveMenu::pollPak(s32 dt) {
     if (busy == 0) {
         return;
     }
     PakFileSystem* pak = getPak();
     if (sPakPollTime > 500) {
-    rereadPak();
-    s32 changed = FALSE;
-    if (pak->state == 0x13 || pak->state == 1) {
-        changed = TRUE;
-    }
-    if (changed) {
-        if (pakReady(this) && pak->state == 0) {
-            if (!gInputRouter->hasRumblePak()) {
-                unkC1C = 1;
-            } else {
-                unkC1C = 0;
+        rereadPak();
+        s32 changed = FALSE;
+        if (pak->state == 0x13 || pak->state == 1) {
+            changed = TRUE;
+        }
+        if (changed) {
+            if (pakReady(this) && pak->state == 0) {
+                if (!gInputRouter->hasRumblePak()) {
+                    unkC1C = 1;
+                } else {
+                    unkC1C = 0;
+                }
             }
         }
-    }
-    if (pak->state != lastStatus && gGameSubContext->unkC == 0) {
-        rereadPakStatus();
-        switch (mode) {
-            case 1:
-                gUiManager->hideScreen();
-                checkPakForMenu();
-                break;
-            case 2:
-            case 3:
-                checkPakForLoad();
-                break;
-            case 4:
-                startSave();
-                break;
-            case 5:
-                checkPakForSave();
-                break;
+        if (pak->state != lastStatus && gGameSubContext->unkC == 0) {
+            rereadPakStatus();
+            switch (mode) {
+                case 1:
+                    gUiManager->hideScreen();
+                    checkPakForMenu();
+                    break;
+                case 2:
+                case 3:
+                    checkPakForLoad();
+                    break;
+                case 4:
+                    startSave();
+                    break;
+                case 5:
+                    checkPakForSave();
+                    break;
+            }
         }
-    }
-    sPakPollTime = 0;
+        sPakPollTime = 0;
     } else {
         sPakPollTime += dt;
     }
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", pollPak__11PakSaveMenul);
-#endif
 
 // Re-reads the first controller's pak.
 void PakSaveMenu::rereadPak() {
@@ -995,22 +988,8 @@ void PakSaveMenu::rereadPak() {
 }
 
 // Re-reads the pak and remembers its status.
-#ifdef NON_MATCHING
-// differs: the port loop's exit and the status test
 void PakSaveMenu::rereadPakStatus() {
-    N64ControllerSystem* sys = paks->system;
-    s32 i = 0;
-    u8 port;
-    do {
-        port = i;
-        i++;
-        if (sys->isJoyport(port)) {
-            goto found;
-        }
-    } while ((u8)i < 4);
-    port = 0;
-found:
-    PakFileSystem* pak = paks->getPak(port);
+    PakFileSystem* pak = paks->getPak(firstPort(this));
     rereadPak();
     s32 changed = FALSE;
     if (pak->state == 0x13 || pak->state == 1) {
@@ -1025,9 +1004,6 @@ found:
     }
     lastStatus = pak->state;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", rereadPakStatus__11PakSaveMenu);
-#endif
 
 // The first controller's pak file system.
 PakFileSystem* PakSaveMenu::getPak() {
@@ -1043,14 +1019,12 @@ s32 PakSaveMenu::isPal() {
 }
 
 // Whether `pak` has room for the save file (13 free pages).
-#ifdef NON_MATCHING
-// differs: the prologue's scheduling of the first call's arguments
 s32 PakSaveMenu::hasRoomForSave(PakFileSystem* pak) {
     FileInfo info;
-    s32 files;
+    s32 files = 0;
+    s32 err = pak->getFileCounts(&files, NULL);
     u32 pages = 123;
-    files = 0;
-    if (pak->getFileCounts(&files, NULL) == 0) {
+    if (err == 0) {
         for (u32 i = 0; i < 16; i++) {
             if (pak->getFileInfo(i, &info) == 0) {
                 pages -= (u32)info.fileSize >> 8;
@@ -1059,48 +1033,36 @@ s32 PakSaveMenu::hasRoomForSave(PakFileSystem* pak) {
     }
     return !(pages < 13);
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", hasRoomForSave__11PakSaveMenuP13PakFileSystem);
-#endif
-
-INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B7090);
 
 // Reads the save file into `save`; whether it holds a valid save.
-#ifdef NON_MATCHING
-// differs: the save image copy is a word loop in the ROM
 s32 PakSaveMenu::readSave(s32* status) {
     GameSaveFile file;
     file.openOnPak(getPak(), SAVE_FILE, 2, 0, SAVE_SIZE);
     s32 read;
     *status = file.readAt(0, save, SAVE_SIZE, &read);
-    PakSaveMenu_Save image = *(PakSaveMenu_Save*)save;
-    if (image.magic != 12345) {
-        return 0;
+    PakSaveMenu_Save image;
+    memcpy(&image, save, sizeof(image));
+    if (image.magic == 12345) {
+        return 1;
     }
-    return 1;
+    return 0;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", readSave__11PakSaveMenuPl);
-#endif
 
-#ifdef NON_MATCHING
-// differs: the pak check's return paths
 s32 PakSaveMenu::isPakReady() {
     PakFileSystem* pak = getPak();
     N64ControllerSystem* sys = gGameContextPtr->unk48->getControllerSystem();
     rereadPak();
     ControllerDevice* dev = deviceAt(sys, 0);
+    s32 ready;
     if (dev == NULL) {
-        return FALSE;
+        ready = FALSE;
+    } else if (dev->pakInit()) {
+        ready = pak->state == 0;
+    } else {
+        ready = FALSE;
     }
-    if (dev->pakInit()) {
-        return pak->state == 0;
-    }
-    return FALSE;
+    return ready;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", isPakReady__11PakSaveMenu);
-#endif
 
 void PakSaveMenu::notePakChange(s32 a) {
     if (a != 0 && !gInputRouter->hasRumblePak()) {
@@ -1122,10 +1084,6 @@ void PakSaveMenu::shutdown() {
     delete paks;
 }
 
-INCLUDE_RODATA("src/seg2/pak_save_menu", D_800B7128);
-
-#ifdef NON_MATCHING
-// differs: matches; constructs GamePakManager, whose local vtable copy waits for the TU's others
 void PakSaveMenu::init() {
     paks = new GamePakManager;
     screen[0] = '\0';
@@ -1141,9 +1099,6 @@ void PakSaveMenu::init() {
     unkC1C = 0;
     unkC20 = 0;
 }
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", init__11PakSaveMenu);
-#endif
 
 void PakSaveMenu::setReturnScreen(const char* name) {
     strcpy(screen, name);
@@ -1156,14 +1111,3 @@ PakSaveMenu::~PakSaveMenu() {
 PakSaveMenu::PakSaveMenu() {
     gPakSaveMenu = this;
 }
-
-#ifdef NON_MATCHING
-// differs: compiler-made: the local copies of GameSaveFile's and GamePakManager's implicit
-// destructors (with their vtables) that the class definitions (types/game_save_file.h,
-// game_pak_manager.h) make the compiler emit here; under the compiler's names
-// _._12GameSaveFile/_._14GamePakManager, the atlas's func_800E69BC/func_800E69D8
-#else
-INCLUDE_ASM("src/seg2/pak_save_menu", func_800E69BC);
-
-INCLUDE_ASM("src/seg2/pak_save_menu", func_800E69D8);
-#endif

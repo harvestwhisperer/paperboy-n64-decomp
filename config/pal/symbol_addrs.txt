@@ -5998,7 +5998,7 @@ __umoddi3 = 0x80063ED0; // type:func
 __builtin_vec_new = 0x800643D0; // type:func
 __builtin_vec_delete = 0x800643F0; // type:func
 
-// ---- .rodata (3152) ----
+// ---- .rodata (3153) ----
 D_80000460 = 0x80000460; // size:0x10
 D_80000470 = 0x80000470;
 D_80000478 = 0x80000478;
@@ -7589,6 +7589,7 @@ D_800B7064 = 0x800B715C;
 jtbl_800B7078 = 0x800B7170;
 D_800B7090 = 0x800B7188;
 D_800B7128 = 0x800B7220;
+D_pal_800B7248 = 0x800B7248;
 D_800B7150 = 0x800B7250;
 D_800B7158 = 0x800B7258;
 D_800B7160 = 0x800B7260;
@@ -9152,7 +9153,7 @@ _vt.12MaterialAnim = 0x8012D2E0;
 D_8012D0F0 = 0x8012D300;
 D_8012D0F4 = 0x8012D304;
 
-// ---- .data (462) ----
+// ---- .data (463) ----
 D_80064360 = 0x80064410; // size:0x100
 D_80064460 = 0x80064510;
 D_80064464 = 0x80064514;
@@ -9541,6 +9542,7 @@ gScreenTableEntries = 0x801284D0;
 gScreenTable = 0x80128690;
 gScreenEntries = 0x80128694;
 sPakPollTime = 0x801286A0;
+D_80128494 = 0x801286A4;
 sPakMessageTime = 0x801286B0;
 D_801284A4 = 0x801286B4;
 gCheatTable = 0x801286C0;

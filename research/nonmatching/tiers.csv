@@ -223,25 +223,6 @@ writeBatch__5Trail,src/seg2/trail,2,the ROM reloads each command word between th
 addCurve__5TrailP5Vec3fl,src/seg2/trail,3,draft from the control flow (curve control point; stack layout)
 writeIndices__5Trail,src/seg2/trail,2,the index loop keeps fewer pointers
 Udb_Read,src/seg2/udb_reader,2,registers and scheduling differ (size 0x10 smaller); the structure follows the asm
-askDeleteSave__11PakSaveMenu,src/seg2/pak_save_menu,2,the save-file object's construction and the branch layout
-handleResult__11PakSaveMenul,src/seg2/pak_save_menu,3,draft; the switch's case blocks are laid out differently (0x498 vs 0x42C)
-isPakUnreadable__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches and the result's register
-isPakFull__11PakSaveMenu,src/seg2/pak_save_menu,2,loop and branch layout of the page count
-wasPakSwapped__11PakSaveMenu,src/seg2/pak_save_menu,2,the status tests' branch order
-startMode__11PakSaveMenu,src/seg2/pak_save_menu,2,cross-jumped calls and the mode tests' layout
-loadGame__11PakSaveMenu,src/seg2/pak_save_menu,2,branch layout and the file object's frame
-saveGame__11PakSaveMenu,src/seg2/pak_save_menu,2,branch layout of the checks
-startSave__11PakSaveMenu,src/seg2/pak_save_menu,2,register allocation and branch layout of the checks
-touchPak__11PakSaveMenu,src/seg2/pak_save_menu,1,the return value is set before the frame is restored
-checkPakForMenu__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches
-checkPakForLoad__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak checks' branches (0x214 vs 0x234)
-checkPakForSave__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's branches
-pollPak__11PakSaveMenul,src/seg2/pak_save_menu,2,the timer test and the switch's layout
-rereadPakStatus__11PakSaveMenu,src/seg2/pak_save_menu,2,the port loop's exit and the status test
-hasRoomForSave__11PakSaveMenuP13PakFileSystem,src/seg2/pak_save_menu,1,the prologue's scheduling of the first call's arguments
-readSave__11PakSaveMenuPl,src/seg2/pak_save_menu,2,the save image copy is a word loop in the ROM
-isPakReady__11PakSaveMenu,src/seg2/pak_save_menu,2,the pak check's return paths
-init__11PakSaveMenu,src/seg2/pak_save_menu,1,"matches; constructs GamePakManager, whose local vtable copy waits for the TU's other users"
 render__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (the text drawer and the description)
 playCharacterAnim__11UiModelItem,src/seg2/ui_model_item,1,s0/s1 swapped (this and the flag)
 render__9UiCaption,src/seg2/ui_caption,2,the ROM reads the scale byte twice through two copies of the style pointer
@@ -378,10 +359,6 @@ Ldb_SkipRecords,src/seg2/ldb_reader,2,"token tests laid out differently, 3 instr
 Edb_Read,src/seg2/edb_reader,3,"logic complete; 11 instructions short, section and case layout, registers"
 Ocb_Read,src/seg2/ocb_reader,3,"logic complete; 9 instructions short, case layout and registers"
 render__13UiCommandItem,src/seg2/ui_command_item,1,this and the text drawer swap saved registers; float constants swap registers; colour stored after the argument setup
-buildSaveImage__11PakSaveMenu,src/seg2/pak_save_menu,3,"draft: settings' word fields loaded narrowed, the route/bonus offsets and loop registers differ; ""SGB4"" not emitted"
-applySaveImage__11PakSaveMenu,src/seg2/pak_save_menu,3,draft: frame and loop registers unverified
-func_800E69BC,src/seg2/pak_save_menu,1,compiler-made local copy of _._12GameSaveFile; emitted under the compiler's name
-func_800E69D8,src/seg2/pak_save_menu,1,compiler-made local copy of _._14GamePakManager; emitted under the compiler's name
 testCondition__12HeadlineListUc,src/seg2/headline_list,2,the ROM returns 1/0 through branches in cases 2/10/11 where ours folds the compares into set-on-condition
 showCodes__10CheatCodes,src/seg2/cheat_codes,1,list item/entry pointer and loop index/entry swap saved registers
 UiCmd_GoNextScreen,src/seg2/ui_commands,3,"draft: the screen-name test and the registers differ (0x124 vs 0x118)"

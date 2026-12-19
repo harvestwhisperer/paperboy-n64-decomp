@@ -4602,17 +4602,18 @@ D_800B6D90,rodata,,800B6D90,800B6E80,,src/seg2/route_map,,auto,
 D_800B6D94,rodata,,800B6D94,800B6E84,,src/seg2/route_map,,auto,
 D_800B6DA0,rodata,,800B6DA0,800B6E90,,src/seg2/screen_table,,auto,object start after linker junk (tools/sect_junk.py)
 D_800B6F50,rodata,,800B6F50,800B7040,,src/seg2/pak_save_menu,,auto,object start before the first referenced label
-D_800B6F58,rodata,,800B6F58,800B7048,,src/seg2/pak_save_menu,,auto,
-D_800B6F60,rodata,,800B6F60,800B7050,,src/seg2/pak_save_menu,,auto,
-D_800B6F68,rodata,,800B6F68,800B7058,,src/seg2/pak_save_menu,,auto,
-D_800B6F70,rodata,,800B6F70,800B7060,,src/seg2/pak_save_menu,,auto,
-jtbl_800B6F78,rodata,,800B6F78,800B7068,,src/seg2/pak_save_menu,,auto,
-D_800B7058,rodata,,800B7058,800B7150,,src/seg2/pak_save_menu,,auto,
-D_800B705C,rodata,,800B705C,800B7154,,src/seg2/pak_save_menu,,auto,
-D_800B7064,rodata,,800B7064,800B715C,,src/seg2/pak_save_menu,,auto,
-jtbl_800B7078,rodata,,800B7078,800B7170,,src/seg2/pak_save_menu,,auto,
-D_800B7090,rodata,,800B7090,800B7188,,src/seg2/pak_save_menu,,auto,
-D_800B7128,rodata,,800B7128,800B7220,,src/seg2/pak_save_menu,,auto,
+D_800B6F58,rodata,,800B6F58,800B7048,,src/seg2/pak_save_menu,literal,auto,
+D_800B6F60,rodata,,800B6F60,800B7050,,src/seg2/pak_save_menu,literal,auto,
+D_800B6F68,rodata,,800B6F68,800B7058,,src/seg2/pak_save_menu,literal,auto,
+D_800B6F70,rodata,,800B6F70,800B7060,,src/seg2/pak_save_menu,literal,auto,
+jtbl_800B6F78,rodata,,800B6F78,800B7068,,src/seg2/pak_save_menu,literal,auto,
+D_800B7058,rodata,,800B7058,800B7150,,src/seg2/pak_save_menu,literal,auto,
+D_800B705C,rodata,,800B705C,800B7154,,src/seg2/pak_save_menu,literal,auto,
+D_800B7064,rodata,,800B7064,800B715C,,src/seg2/pak_save_menu,literal,auto,
+jtbl_800B7078,rodata,,800B7078,800B7170,,src/seg2/pak_save_menu,literal,auto,
+D_800B7090,rodata,,800B7090,800B7188,,src/seg2/pak_save_menu,static,auto,local copy of GameSaveFile's vtable
+D_800B7128,rodata,,800B7128,800B7220,,src/seg2/pak_save_menu,static,auto,local copy of GamePakManager's vtable
+D_pal_800B7248,rodata,,,800B7248,,pad/seg2_pal_800B7248,,auto,linker padding after pak_save_menu's .rodata (pal: its jump table is two entries longer)
 D_800B7150,rodata,,800B7150,800B7250,,src/seg2/controller_pak_menu,,auto,object start before the first referenced label
 D_800B7158,rodata,,800B7158,800B7258,,src/seg2/controller_pak_menu,literal,auto,
 D_800B7160,rodata,,800B7160,800B7260,,src/seg2/controller_pak_menu,literal,auto,
@@ -6549,8 +6550,8 @@ init__11PakSaveMenu,func,,800E68C4,800E6AC8,,src/seg2/pak_save_menu,,tentative,
 setReturnScreen__11PakSaveMenuPCc,func,,800E6964,800E6B68,,src/seg2/pak_save_menu,,tentative,
 _._11PakSaveMenu,func,,800E6980,800E6B84,,src/seg2/pak_save_menu,,tentative,
 __11PakSaveMenu,func,,800E69AC,800E6BB0,,src/seg2/pak_save_menu,,tentative,
-func_800E69BC,func,,800E69BC,800E6BC0,,src/seg2/pak_save_menu,,auto,
-func_800E69D8,func,,800E69D8,800E6BDC,,src/seg2/pak_save_menu,,auto,
+func_800E69BC,func,,800E69BC,800E6BC0,,src/seg2/pak_save_menu,static,auto,local copy of _._12GameSaveFile (the compiler emits it)
+func_800E69D8,func,,800E69D8,800E6BDC,,src/seg2/pak_save_menu,static,auto,local copy of _._14GamePakManager (the compiler emits it)
 render__17ControllerPakMenu,func,,800E6A00,800E6C00,,src/seg2/controller_pak_menu,,named,
 drawDialogue__17ControllerPakMenu,func,,800E6BBC,800E6DBC,,src/seg2/controller_pak_menu,,named,
 readNotes__17ControllerPakMenuP13PakFileSystem,func,,800E6E74,800E7074,,src/seg2/controller_pak_menu,,tentative,
@@ -8369,6 +8370,7 @@ gScreenTableEntries,data,,801282C0,801284D0,,src/seg2/screen_table,,tentative,
 gScreenTable,data,,80128480,80128690,,src/seg2/screen_table,,tentative,
 gScreenEntries,data,,80128484,80128694,,src/seg2/screen_table,,tentative,
 sPakPollTime,data,,80128490,801286A0,,src/seg2/pak_save_menu,,tentative,
+D_80128494,data,,80128494,801286A4,,pad/seg2_80128494,,auto,linker padding after pak_save_menu's .data
 sPakMessageTime,data,,801284A0,801286B0,,src/seg2/controller_pak_menu,,tentative,
 D_801284A4,data,,801284A4,801286B4,,pad/seg2_801284A4,,auto,linker padding after controller_pak_menu's .data
 gCheatTable,data,,801284B0,801286C0,,src/seg2/cheat_codes,,tentative,

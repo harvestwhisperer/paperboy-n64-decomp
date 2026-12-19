@@ -1029,3 +1029,5 @@ pad/main_80070AE4,pad,,,split,linker padding after tiled_surface's .data
 pad/seg2_801284A4,pad,,,split,linker padding after controller_pak_menu's .data
 pad/seg2_801294DC,pad,,,split,linker padding after text_renderer's .data
 pad/seg2_800BC328,pad,,,split,linker padding after text_renderer's .rodata
+pad/seg2_80128494,pad,,,split,linker padding after pak_save_menu's .data
+pad/seg2_pal_800B7248,pad,,,split,linker padding after pak_save_menu's .rodata (pal only)

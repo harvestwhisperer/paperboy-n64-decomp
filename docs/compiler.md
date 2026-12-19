@@ -914,8 +914,11 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   3 * 8 * (8 + arguments), 240 for a method with one argument. Accessor inlines raise it without changing the
   code, so a function the ROM has in place although it is small read its fields through accessors
   (`getLink__9UiElementl`).
-- A tiny function in place among large ones rules `-O3` out (`pressDown` in controller_pak_menu, `isPal` in
-  pak_save_menu); so does a ROM order that is not "large ones in place, then the small ones in reverse".
+- `-O3` is not ruled out by tiny functions between larger ones: everything from the first of them on may be the
+  deferred tail (`controller_pak_menu`: `focusIn` to the destructor, with `select`, `pressUp`, `pressDown` before the
+  constructor). A large function that repeats a small later one (`deleteNote`, `hideDeleteButtons`) inlined it. What does
+  not fit is a small function before a large one that cannot be deferred (`touchPak`, 8 instructions, in
+  pak_save_menu, which matches at `-O2` with the repeated bodies as `static inline` helpers).
 - `x->kind == 8` as `xori; beqz` before a constant result is an inlined `return kind == 8;`
   (`isListItem__9UiElement`); written in place it is `li; beq`.
 - `e->f(); while ((e = e->next()) != NULL) e->f();` merges the two calls and keeps the argument's copy in the
@@ -944,3 +947,20 @@ One line per "this C/C++ shape gives that asm" finding, with the function that s
   not (`getAdvance__12TextRendererc`).
 - A fourth saved register order: `s16 i; const char* s = p; s16 len = strlen(s);`, walking the copy instead of
   the parameter, moves `this` behind the other parameters (`drawClipped`, `drawAtObject`).
+- A `switch` whose cases share tails the ROM keeps in the last copy, with `j end; addu $v0, $zero, $zero` after
+  most: every case ends in `break` and the function in one `return 0;` (the delay slot takes it from there).
+  `return 0;` in each case keeps the first copies (`handleResult__11PakSaveMenul`).
+- `u32 pages = 123;` after a call in the source moves past the call's argument setup but still before the call
+  (`hasRoomForSave__11PakSaveMenuP13PakFileSystem`, `isPakFull__11PakSaveMenu`).
+- A local object's destructor call repeated with `addu $a0, $s1` in some arms and `addiu $a0, $sp, N` in others: those
+  arms `return` (`askDeleteSave__11PakSaveMenu`).
+- `memcpy(&local, bytes, sizeof(local))` from a byte array tests the alignment at run time and has both copy loops;
+  a struct assignment through a cast has one (`readSave__11PakSaveMenuPl`).
+- An array element's address built as `(index + frame) + offset`, sharing the frame's base register with another local,
+  is an argument of an inline call (arguments expand as sums): `setEntryName(rec, k, names[n])`
+  (`applySaveImage__11PakSaveMenu`). Through an accessor (`scoreAt(&image, i, k)`) the base is also computed in place
+  instead of hoisted (`buildSaveImage__11PakSaveMenu`).
+- The order in which a loop's induction variables are stepped is the order of the pointers' declarations in its body
+  (`row = image.scores[i]; rec = &records[i];` in `applySaveImage`).
+- `nm_rank.py` prints `j sym` for every jump, so a jump to the wrong label inside a function does not show; the full
+  build does (`applySaveImage`: `gRoute->dirty` is set after both arms).
