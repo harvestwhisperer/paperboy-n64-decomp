@@ -15,6 +15,7 @@ C/C++; then byte-matching code. Roadmap and status: `docs/roadmap.md`. Guidebook
 | `config/<ver>/symbol_addrs.txt`, `const_syms.ld` | generated from the atlas | **no** (`atlas.py gen`) |
 | `config/jam/layout.tsv` | the LJAM archive's tree and data order (`tools/assets/ljam.py layout`) | regenerate |
 | `config/jam/bmp_buffer.tsv` | the image encoder's buffer patches (`research/assets/lzss.md`) | yes |
+| `config/shift_syms.tsv` | the symbols around the constructor lists a shiftable link builds | yes |
 | `boot/` | hand-written entry stub | yes |
 | `src/` | game code: one `.cpp` (`.c`, or hand-written `.s`) per TU, shared by all versions, and its `<tu>.h` | yes |
 | `lib/<lib>/src/` | library code and headers; vendored source keeps its own headers | yes |
@@ -36,12 +37,20 @@ make split VERSION=us && make VERSION=us    # one version
 make -j4 all-versions                       # split + build + verify us and pal (side by side)
 make lint                                   # atlas, stub and section checks
 make progress                               # matched/library share of the code (verified build)
+make SHIFTABLE=1 VERSION=us                 # the shiftable ROM (docs/shiftable.md)
+make shift-check VERSION=us                 # moved layouts: every address must move
+make boot-test VERSION=us                   # and play like the matching ROM in mupen64plus
 make assets                                 # convert the archive's files to assets/extract/
 make assets-check                           # round trip: convert, rebuild, same bytes
 ```
 
 ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. `make` ends with
 `OK ... matches` or a list of differing ranges. This is a local research project: no remotes.
+
+## Branches
+
+- `master`: the matching build only. Fixes and names that hold for the matching ROM go there.
+- `dev` (this branch): `master` plus the shiftable build. Merge `master` into it, never back.
 
 ## Hard rules
 
@@ -98,6 +107,7 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - Never rely on the original layout in C or asm: no fixed addresses, no "the label after this array",
   no function's address as the end of something else. Segment addresses are the linker script's
   symbols (`segment_symbols.h`); a binary object's end is an atlas `end` row.
+  After a change to linking, data or addresses, `make shift-check` must pass in both versions.
 
 ## Assets
 

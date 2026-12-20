@@ -607,3 +607,12 @@ The notes of passes 1 to 16 ticked without a pass of their own were settled by f
   (-76): check when `ScriptedObject::interpret` matches (HEADLINE 131..134 the same); UDB 0x34
   has no name (never read); SRB rebuild takes the keyword from `id`
 - [ ] Open questions per family (`research/assets/*.md`)
+
+## 12. Shiftable build (branch `dev`, `docs/shiftable.md`)
+
+- [x] `make SHIFTABLE=1`: the layout follows the content (`tools/shift_ld.py`), both versions
+- [x] `make shift-check`: every address moves in the `pad` and `scatter` layouts, 0 problems in both
+  versions (`tools/shift_check.py`)
+- [x] `make boot-test`: the moved ROMs play like the matching one up to the first level and back
+- [ ] The open list of `docs/shiftable.md`: the 4 MiB heap end, size changes inside objects, ares or
+  hardware, a grown archive

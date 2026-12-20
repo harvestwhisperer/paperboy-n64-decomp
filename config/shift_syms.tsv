@@ -1,0 +1,7 @@
+symbol	place	of
+D_80005F40	ctors	main
+D_80005F90	dtors	main
+addr_80005FD0	dtors_end	main
+D_800BD7D0	ctors	seg2
+seg2_DTORS_START	dtors	seg2
+addr_800BD7E0	dtors_end	seg2

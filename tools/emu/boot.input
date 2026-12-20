@@ -1,0 +1,50 @@
+# Boot, logos, title, a new game (A takes every default), the first level (ride, throw, pause),
+# exit it and start it again.
+wait 400
+shot copyright
+wait 600
+shot midway
+wait 520
+mash START 60
+wait 20
+shot title
+mash A 200
+shot menu1
+mash A 200
+shot menu2
+mash A 200
+shot menu3
+mash A 200
+shot menu4
+mash A 200
+shot level
+wait 300
+stick 0 80 120
+shot ride
+mash Z 40
+shot throw
+stick 60 80 100
+shot turn
+stick -60 80 100
+shot turn_back
+press START
+wait 30
+shot pause
+press DD
+wait 10
+press DD
+wait 10
+shot pause_exit
+mash A 60
+wait 60
+shot exited
+mash A 200
+shot again1
+mash A 200
+shot again2
+mash A 200
+shot again3
+wait 250
+stick 0 80 120
+shot again4
+wait 20

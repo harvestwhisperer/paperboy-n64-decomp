@@ -3,6 +3,9 @@
 #   make split   [VERSION=us|pal]          regenerate asm/ + assets/ with splat
 #   make         [VERSION=...]             build and verify against the original ROM
 #   make all-versions                      split + build + verify every version
+#   make SHIFTABLE=1 [VERSION=...]         the shiftable ROM, build/<ver>/shift/ (docs/shiftable.md)
+#   make shift-check [VERSION=...]         shiftable and moved test ROMs: every address must move
+#   make boot-test [VERSION=...]           those ROMs in mupen64plus against the matching one
 #   make progress [VERSION=...]           matched/asm/library share of the code (verified build)
 #   make assets                            convert the archive's files to assets/extract/ (docs/assets.md)
 #   make lint / clean / distclean
@@ -39,10 +42,24 @@ JAM_DIR   := assets/jam
 JAM_LAYOUT:= config/jam/layout.tsv
 JAM_FILES  = $(shell find $(JAM_DIR) -type f 2>/dev/null)
 
-ROM := $(BUILD_DIR)/$(BASENAME).z64
-ELF := $(BUILD_DIR)/$(BASENAME).elf
-LD_SCRIPT := $(BUILD_DIR)/$(BASENAME).ld
-LD_MAP := $(BUILD_DIR)/$(BASENAME).map
+# SHIFTABLE links the same objects with a layout that follows their content (tools/shift_ld.py):
+# 1 = the ROM to play or mod; pad, scatter = test layouts in which everything has moved.
+SHIFTABLE  ?=
+SHIFT_PAD  ?= 0x10
+SHIFT_SEED ?= 1
+SHIFT_ARGS_1       :=
+SHIFT_ARGS_pad     := --pad $(SHIFT_PAD)
+SHIFT_ARGS_scatter := --pad $(SHIFT_PAD) --scatter $(SHIFT_SEED)
+ifneq ($(filter-out 1 pad scatter,$(SHIFTABLE)),)
+$(error Unknown SHIFTABLE '$(SHIFTABLE)'; expected 1, pad or scatter)
+endif
+OUT_DIR := $(BUILD_DIR)$(if $(SHIFTABLE),/shift$(patsubst %,-%,$(filter-out 1,$(SHIFTABLE))))
+
+ROM := $(OUT_DIR)/$(BASENAME).z64
+ELF := $(OUT_DIR)/$(BASENAME).elf
+SPLAT_LD := $(BUILD_DIR)/$(BASENAME).ld
+LD_SCRIPT := $(OUT_DIR)/$(BASENAME).ld
+LD_MAP := $(OUT_DIR)/$(BASENAME).map
 
 # ---------------------------------------------------------------- toolchain
 CROSS   ?= mips-linux-gnu-
@@ -57,6 +74,10 @@ ASFLAGS := -G0 -EB -march=vr4300 -mabi=32 -mips3 --no-pad-sections -Iinclude -I.
            --defsym $(VERSION_DEFINE_$(VERSION))=1
 LDFLAGS := -T $(LD_SCRIPT) -T config/n64_fixed_syms.ld -T $(CONFIG)/const_syms.ld -T $(CONFIG)/undefined_syms_auto.txt \
            -T $(CONFIG)/undefined_funcs_auto.txt -Map $(LD_MAP) --no-check-sections
+ifneq ($(SHIFTABLE),)
+# no atlas addresses; the ELF keeps its relocations for tools/shift_check.py
+LDFLAGS := -T $(LD_SCRIPT) -T config/n64_fixed_syms.ld -Map $(LD_MAP) --emit-relocs --no-warn-rwx-segments
+endif
 
 # C and C++: SN "2.8.1 SN32 BUILD 4.0.0010" cc1n64 (C) / cc1pln64 (C++), -O2 -G0; asn64 syntax via
 # modern-asn64 + GNU as (docs/compiler.md). Tools ask for these with `make print-*`.
@@ -81,12 +102,18 @@ C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 
 # ---------------------------------------------------------------- sources
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
-O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(LD_SCRIPT) 2>/dev/null))
+O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(SPLAT_LD) 2>/dev/null))
+ifneq ($(SHIFTABLE),)
+O_FILES := $(filter-out $(BUILD_DIR)/$(ASM_DIR)/data/pad/% $(BUILD_DIR)/$(ASM_DIR)/data/link/% \
+             $(BUILD_DIR)/$(ASSET_DIR)/romfill.o,$(O_FILES))
+endif
 
-.PHONY: all assets assets-check split verify progress clean distclean all-versions atlas lint check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
+.PHONY: all assets assets-check split verify progress clean distclean all-versions atlas lint shift-check boot-test FORCE check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
+ifeq ($(SHIFTABLE),)
 all: verify
+endif
 
 split:
 	$(PYTHON) tools/atlas/atlas.py gen
@@ -108,8 +135,8 @@ splat-%:
 build-%:
 	@$(MAKE) --no-print-directory VERSION=$*
 
-$(LD_SCRIPT):
-	@echo "Missing $(LD_SCRIPT); run 'make split VERSION=$(VERSION)' first" && false
+$(SPLAT_LD):
+	@echo "Missing $(SPLAT_LD); run 'make split VERSION=$(VERSION)' first" && false
 
 .SECONDEXPANSION:
 # C/C++ file -> preprocessed -> cc1 asm -> object; also rebuilt when its INCLUDE_ASM'd asm changes.
@@ -160,6 +187,7 @@ $(BUILD_DIR)/%.o: %.bin
 	@mkdir -p $(dir $@)
 	$(OBJCOPY) -I binary -O elf32-tradbigmips -B mips $< $@
 
+ifeq ($(SHIFTABLE),)
 $(ELF): $(O_FILES) $(LD_SCRIPT)
 	$(LD) $(LDFLAGS) -o $@
 
@@ -168,6 +196,35 @@ $(ROM): $(ELF)
 
 verify: $(ROM)
 	@$(PYTHON) tools/verify_rom.py $(ROM) $(BASEROM)
+else
+all: $(ROM)
+
+# written again only when it changes
+$(LD_SCRIPT): $(SPLAT_LD) $(O_FILES) FORCE
+	$(PYTHON) tools/shift_ld.py $(VERSION) $(OUT_DIR) $(SHIFT_ARGS_$(SHIFTABLE))
+$(OUT_DIR)/link_lists.s: $(LD_SCRIPT)
+$(OUT_DIR)/link_lists.o: $(OUT_DIR)/link_lists.s
+	$(AS) $(ASFLAGS) -o $@ $<
+
+$(ELF): $(O_FILES) $(LD_SCRIPT) $(OUT_DIR)/link_lists.o config/n64_fixed_syms.ld
+	$(LD) $(LDFLAGS) -o $@
+
+$(ROM): $(ELF)
+	$(OBJCOPY) -O binary $< $@
+	$(PYTHON) tools/romfix.py $@
+endif
+
+# The matching ROM, the shiftable one and the two moved ones, then every word of the moved ones.
+shift-check:
+	@$(MAKE) --no-print-directory VERSION=$(VERSION)
+	@$(MAKE) --no-print-directory -j3 $(foreach l,1 pad scatter,shiftable-$(VERSION)-$(l))
+	$(PYTHON) tools/shift_check.py $(VERSION)
+shiftable-$(VERSION)-%:
+	@$(MAKE) --no-print-directory VERSION=$(VERSION) SHIFTABLE=$*
+
+# the matching ROM and the moved ones play the same inputs (needs mupen64plus and Pillow)
+boot-test: shift-check
+	$(PYTHON) tools/emu/boot_test.py -v $(VERSION)
 
 all-versions:
 	$(PYTHON) tools/atlas/atlas.py gen
