@@ -23,7 +23,7 @@ static OSMesgQueue sPiMesgQueue;
 // Main thread: static constructors, the heap over the rest of RAM, argv, main, static destructors.
 void mainproc(void*) {
     Boot_RunConstructors();
-    gHeapSize = 0x400000 - ((u32)seg3_VRAM_END - 0x80000000);
+    gHeapSize = osMemSize - ((u32)seg3_VRAM_END - 0x80000000);  // 8 MiB with the Expansion Pak
     gHeapPool.init((u8*)seg3_VRAM_END, gHeapSize, 0x40);
     RomFile_InitDma();
     Boot_ParseArgs();

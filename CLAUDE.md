@@ -52,7 +52,10 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - `master`: the matching build only. Fixes and names that hold for the matching ROM go there.
 - `dev`: `master` plus the shiftable build, with the game's code unchanged. Merge `master` into it,
   never back.
-- `dev-qol`: `dev` plus changes to the game itself. Merge `dev` into it, never back.
+- `dev-qol` (this branch): `dev` plus changes to the game itself, listed in `docs/qol.md`. Merge
+  `dev` into it, never back. Its ROM does not match, so here `make` builds the shiftable ROM, and
+  instead of hard rule 1 both versions must build and pass `make shift-check` and `make boot-test`.
+  `make progress`, `tu_check.py` and `compare_func.py` are only meaningful on `master` and `dev`.
 
 ## Hard rules
 

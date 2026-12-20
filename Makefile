@@ -1,10 +1,9 @@
 # Paperboy (N64) decompilation
 #
 #   make split   [VERSION=us|pal]          regenerate asm/ + assets/ with splat
-#   make         [VERSION=...]             build and verify against the original ROM
-#   make all-versions                      split + build + verify every version
-#   make SHIFTABLE=1 [VERSION=...]         the shiftable ROM, build/<ver>/shift/ (docs/shiftable.md)
-#   make shift-check [VERSION=...]         shiftable and moved test ROMs: every address must move
+#   make         [VERSION=...]             build the ROM, build/<ver>/shift/ (docs/shiftable.md)
+#   make all-versions                      split + build every version
+#   make shift-check [VERSION=...]         the ROM and moved test ROMs: every address must move
 #   make boot-test [VERSION=...]           those ROMs in mupen64plus against the retail one
 #   make progress [VERSION=...]           matched/asm/library share of the code (verified build)
 #   make assets                            convert the archive's files to assets/extract/ (docs/assets.md)
@@ -44,7 +43,8 @@ JAM_FILES  = $(shell find $(JAM_DIR) -type f 2>/dev/null)
 
 # SHIFTABLE links the same objects with a layout that follows their content (tools/shift_ld.py):
 # 1 = the ROM to play or mod; pad, scatter = test layouts in which everything has moved.
-SHIFTABLE  ?=
+# This branch changes the game, so there is no matching ROM to build: 1 is the default.
+SHIFTABLE  ?= 1
 SHIFT_PAD  ?= 0x10
 SHIFT_SEED ?= 1
 SHIFT_ARGS_1       :=
@@ -214,17 +214,18 @@ $(ROM): $(ELF)
 	$(PYTHON) tools/romfix.py $@
 endif
 
-# The matching ROM, the shiftable one and the two moved ones, then every word of the moved ones.
+# The ROM and the two moved ones, then every word of the moved ones against the first.
 shift-check:
-	@$(MAKE) --no-print-directory VERSION=$(VERSION)
-	@$(MAKE) --no-print-directory -j3 $(foreach l,1 pad scatter,shiftable-$(VERSION)-$(l))
-	$(PYTHON) tools/shift_check.py $(VERSION)
+	@$(MAKE) --no-print-directory VERSION=$(VERSION) SHIFTABLE=1
+	@$(MAKE) --no-print-directory -j2 $(foreach l,pad scatter,shiftable-$(VERSION)-$(l))
+	$(PYTHON) tools/shift_check.py $(VERSION) --base shift
 shiftable-$(VERSION)-%:
 	@$(MAKE) --no-print-directory VERSION=$(VERSION) SHIFTABLE=$*
 
 # the retail ROM and the shiftable ones play the same inputs (needs mupen64plus and Pillow)
 boot-test: shift-check
 	$(PYTHON) tools/emu/boot_test.py -v $(VERSION)
+	$(PYTHON) tools/emu/boot_test.py -v $(VERSION) --no-pak shift
 
 all-versions:
 	$(PYTHON) tools/atlas/atlas.py gen

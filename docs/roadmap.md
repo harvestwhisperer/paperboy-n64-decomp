@@ -616,3 +616,8 @@ The notes of passes 1 to 16 ticked without a pass of their own were settled by f
 - [x] `make boot-test`: the moved ROMs play like the matching one up to the first level and back
 - [ ] The open list of `docs/shiftable.md`: the 4 MiB heap end, size changes inside objects, ares or
   hardware, a grown archive
+
+## 13. Changes to the game (branch `dev-qol`, `docs/qol.md`)
+
+- [x] Expansion Pak: the heap ends at `osMemSize`
+- [ ] A message at boot when a mod needs the Pak and there is none
