@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "tools/emu/input_script.c"
 PLUGIN = ROOT / "build/emu/mupen64plus-input-script.so"
 BASEROMS = {"us": "baserom.z64", "pal": "baserom.pal.z64"}
+OS_MEM_SIZE = 0x80000318
 LIMIT = 4.0
 COLS = 10
 MIN_SHOTS = 12
@@ -39,18 +40,24 @@ def run(rom: Path, out: Path, script: Path, core: int, pak: bool) -> list[Path]:
     for d in ("shots", "save", "config"):
         (out / d).mkdir(parents=True)
     log = out / "harness.log"
+    played = out / "script.input"  # ends by logging osMemSize: the RAM the game really had
+    played.write_text(script.read_text() + f"log 0x{OS_MEM_SIZE:X} 4\n")
     cmd = ["taskset", "-c", str(core), "nice", "-n", "19", "mupen64plus", "--nosaveoptions", "--noosd",
            "--configdir", str(out / "config"), "--sshotdir", str(out / "shots"),
            "--gfx", "mupen64plus-video-glide64mk2", "--input", str(PLUGIN),
            "--set", f"Core[SaveSRAMPath]={out / 'save'}", "--set", f"Core[SaveStatePath]={out / 'save'}",
-           "--set", f"Core[DisableExtraMem]={int(not pak)}",
+           "--set", f"Core[DisableExtraMem]={not pak}",
            "--audio", "dummy", "--nospeedlimit", str(rom)]
-    env = dict(os.environ, M64H_SCRIPT=str(script), M64H_LOG=str(log), SDL_VIDEODRIVER="offscreen")
+    env = dict(os.environ, M64H_SCRIPT=str(played), M64H_LOG=str(log), SDL_VIDEODRIVER="offscreen")
     try:
         p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=TIMEOUT)
         (out / "mupen64plus.log").write_text(p.stdout + p.stderr)
     except subprocess.TimeoutExpired:
         print(f"{out.name}: no end after {TIMEOUT} s (see {log})")
+    want = 0x800000 if pak else 0x400000
+    if f"log 0x{OS_MEM_SIZE:x} = 0x{want:x}" not in (log.read_text() if log.exists() else ""):
+        print(f"{out.name}: did not end with 0x{want:X} bytes of RAM (see {log})")
+        return []
     return sorted((out / "shots").glob("*.png"))
 
 
