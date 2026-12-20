@@ -18,13 +18,17 @@ plus a debug .glb each. Readers: tools/assets/_model.py; formats: research/asset
 Writes `<dir>/<FILE>.json` and `<dir>/<FILE>.glb` per file, and index.tsv.
 
 Rebuild (`tools/assets/rebuild.py volumes`): the JSON holds everything the file does
-(_model.write_bvb/write_bbb/write_bdb say which fields count); all 72 are byte-identical. The
-.glb files are for viewing only: a BVB's BSP and a BDB's leaf runs do not follow from a mesh.
+(_model.write_bvb/write_bbb/write_bdb say which fields count); all 72 are byte-identical. A BVB
+also comes from its .glb (`read_bvb_glb`: the mesh and its materials). When its faces or vertices
+changed, in either form, the nodes are built anew (_bsp.collision_tree), unless the JSON's were
+edited too. The .glb files of BBB and BDB are for viewing only; a track's BDB follows its model's
+.glb (models).
 """
 from __future__ import annotations
 
 import colorsys
 import json
+import math
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -32,7 +36,7 @@ import jamfs
 import _glb
 import _model as M
 import models
-from _gamedata import dumps, same_json
+from _gamedata import dumps, round_f32, same_json
 from extract import Result
 
 KIND = "volumes"
@@ -97,15 +101,18 @@ def convert_bvb(path: str, notes: list) -> tuple:
         faces = [fc for fc in b.faces if fc[3] == mi]
         if not faces:
             continue
-        remap = {}
+        remap, seen = {}, {}
         pts = []
         idx = []
         for fc in faces:
+            # the second face of three vertices (a two-sided one) gets its own: Blender drops a
+            # face whose vertices another has
+            n = seen[k] = seen.get(k := frozenset(fc[:3]), -1) + 1
             for v in fc[:3]:
-                if v not in remap:
-                    remap[v] = len(pts)
+                if (v, n) not in remap:
+                    remap[v, n] = len(pts)
                     pts.append(list(b.vertices[v]))
-                idx.append(remap[v])
+                idx.append(remap[v, n])
         prims.append(_prim(g, pts, idx, _glb.TRIANGLES,
                            _flat_material(g, name, mi, len(b.materials), {"mdb": found[0] if found else None})))
     if prims:
@@ -128,6 +135,131 @@ def convert_bvb(path: str, notes: list) -> tuple:
                        **({"d": nd.d} if nd.d is not None else {})} for nd in b.nodes],
             "leaves": leaves}
     return g.bytes(), info, (len(b.vertices), len(b.faces), len(b.nodes), len(b.materials))
+
+
+NEAR = 2e-3      # world units an editor's rounding may move a collision vertex
+
+
+def read_bvb_glb(data: bytes, info: dict) -> dict:
+    """The BVB's JSON with the mesh of an edited .glb: `info` itself when the .glb has the same
+    triangles (NEAR apart at most). Kept vertices and faces keep their numbers; materials go by
+    name and must be in an MDB."""
+    doc = _glb.Doc(data)
+    path = info["file"]
+    d, _, f = path.rpartition("/")
+    root = doc.find(f)
+    to_game = _glb.mat_inv(doc.world(root) if root is not None else _glb.trs((0, 0, 0), _glb.Z_UP_TO_Y_UP))
+    vertices = [list(v) for v in info["vertices"]]
+    first: dict = {}                       # a place's first vertex
+    same_place = [first.setdefault(tuple(v), i) for i, v in enumerate(vertices)]
+    grid: dict = {}
+
+    def cell(p):
+        return tuple(math.floor(x / (4 * NEAR)) for x in p)
+
+    for p, i in first.items():
+        grid.setdefault(cell(p), []).append(i)
+
+    def vertex(p) -> int:
+        c = cell(p)
+        near = [(math.dist(p, vertices[i]), i) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+                for i in grid.get((c[0] + dx, c[1] + dy, c[2] + dz), ())]
+        if near and min(near)[0] <= NEAR:
+            return min(near)[1]
+        vertices.append([round_f32(x) for x in p])
+        grid.setdefault(c, []).append(len(vertices) - 1)
+        return len(vertices) - 1
+
+    materials = [m["name"] for m in info["materials"]]
+
+    def material(p) -> int:
+        if "material" not in p:
+            raise M.FormatError("a face without a material")
+        name = I.plain(doc.j["materials"][p["material"]].get("name", ""))[:8]
+        names = [m.upper()[:8] for m in materials]
+        if name.upper() in names:
+            return names.index(name.upper())
+        if models.resolve_material(name, d, f.rpartition(".")[0]) is None:
+            raise M.FormatError(f"material {name!r} is in no MDB: add it to one first")
+        materials.append(name)
+        return len(materials) - 1
+
+    import _import_glb as I
+    faces = []
+    for n, node in enumerate(doc.nodes):
+        if "mesh" not in node:
+            continue
+        m = _glb.mat_mul(to_game, doc.world(n))
+        for p in doc.j["meshes"][node["mesh"]]["primitives"]:
+            if p.get("mode", _glb.TRIANGLES) != _glb.TRIANGLES:
+                raise M.FormatError(f"mesh {node.get('name')}: only triangles")
+            points = [vertex(_glb.mat_apply(m, v)) for v in doc.values(p["attributes"]["POSITION"])]
+            idx = [r[0] for r in doc.values(p["indices"])] if "indices" in p else range(len(points))
+            corners = [points[i] for i in idx]
+            mat = material(p)
+            faces += [[*corners[i:i + 3], mat] for i in range(0, len(corners) - 2, 3)]
+
+    def key(fc):
+        v = [same_place[i] if i < len(same_place) else i for i in fc[:3]]
+        # two materials of one name are the same MDB entry
+        return materials.index(materials[fc[3]]), min(tuple(v[k:] + v[:k]) for k in range(3))
+
+    left: dict = {}
+    for i, fc in enumerate(info["faces"]):
+        left.setdefault(key(fc), []).append(i)
+    kept, new = [], []
+    for fc in faces:
+        if left.get(key(fc)):
+            kept.append(left[key(fc)].pop(0))
+        else:
+            new.append(fc)
+    gone = [i for v in left.values() for i in v if len(set(key(info["faces"][i])[1])) == 3]
+    if not new and not gone:
+        return info
+    faces = [list(info["faces"][i]) for i in sorted(kept)] + new
+    if not faces:
+        raise M.FormatError("no triangles")
+    used = {v: k for k, v in enumerate(sorted({v for fc in faces for v in fc[:3]}))}
+    known = {m["name"]: m for m in info["materials"]}
+    return {**info, "materials": [known.get(m, {"name": m}) for m in materials], "vertices": [vertices[v] for v in used],
+            "faces": [[used[v] for v in fc[:3]] + [fc[3]] for fc in faces]}
+
+
+def new_nodes(j: dict) -> dict:
+    """The BVB's JSON with nodes built from its faces (which it reorders)."""
+    import _bsp
+    faces, nodes = _bsp.collision_tree(j["vertices"], j["faces"])
+    if j["nodeForm"] == "float":
+        for n in nodes:
+            v = j["vertices"][faces[n["faceStart"]][0]]
+            n["d"] = round_f32(-sum(a * b for a, b in zip(n["normal"], v)))
+    return {**j, "faces": faces, "nodes": nodes}
+
+
+def _rebuild_bvb(path: str, src: Path, every: bool) -> tuple:
+    """(the file's bytes or None when nothing changed, notes)."""
+    glb, fresh = _document(path)[:2]
+    edited, forms = fresh, []
+    jpath, gpath = src / f"{path}.json", src / f"{path}.glb"
+    if jpath.exists() and not same_json(jpath, fresh):
+        edited = json.loads(jpath.read_text())
+        forms.append("json")
+    if gpath.exists() and (data := gpath.read_bytes()) != glb:
+        if (from_glb := read_bvb_glb(data, fresh)) is not fresh:
+            edited = from_glb
+            forms.append("glb")
+    elif every and gpath.exists() and read_bvb_glb(glb, fresh) is not fresh:
+        raise M.FormatError("the unedited .glb reads as changed")
+    if len(forms) == 2:
+        raise M.FormatError("edited in the .json and in the .glb: undo one")
+    if not forms:
+        return (M.write_bvb(fresh) if every else None), []
+    notes = []
+    if any(edited[k] != fresh[k] for k in ("vertices", "faces")) and edited["nodes"] == fresh["nodes"]:
+        edited = new_nodes(edited)
+        notes.append(f"{path}: {len(edited['faces'])} faces, collision tree built anew: {len(edited['nodes'])} "
+                     f"nodes (was {len(fresh['nodes'])})")
+    return M.write_bvb(edited), notes
 
 
 # ---------------------------------------------------------------- BBB
@@ -203,16 +335,21 @@ def convert_bdb(path: str, notes: list) -> tuple:
             g.node(f"leaf{i}.bound", parent=lnode, mesh=mesh)
     if model is None:
         notes.append("no GDB of the same stem: leaves without geometry")
-    info = {"file": path, "model": gdb, "root": b.root,
+    info = {"file": path, "model": gdb, **bdb_json(b)}
+    if model is not None:
+        info["commandsDrawn"] = {"once": covered.count(1), "never": covered.count(0),
+                                 "more": sum(1 for c in covered if c > 1), "total": len(covered)}
+    return g.bytes(), info, (len(b.nodes), len(leaves), len(b.bounds), len(b.vis))
+
+
+def bdb_json(b: M.Bdb) -> dict:
+    """The fields of the BDB's JSON that `_model.write_bdb` reads, and the root."""
+    return {"root": b.root,
             "nodes": [{k: v for k, v in asdict(n).items()
                        if (k in ("leaf", "parent")) or (k in ("front", "back", "plane")) != n.leaf}
                       for n in b.nodes],
             "bounds": [{"min": list(lo), "max": list(hi)} for lo, hi in b.bounds],
             "visibleLeaves": b.vis}
-    if model is not None:
-        info["commandsDrawn"] = {"once": covered.count(1), "never": covered.count(0),
-                                 "more": sum(1 for c in covered if c > 1), "total": len(covered)}
-    return g.bytes(), info, (len(b.nodes), len(leaves), len(b.bounds), len(b.vis))
 
 
 CONVERT = {"BVB": convert_bvb, "BBB": convert_bbb, "BDB": convert_bdb}
@@ -231,19 +368,26 @@ def _document(path: str) -> tuple:
 
 
 def rebuild(src: Path, every: bool) -> tuple:
-    """BVB, BBB and BDB files from `src/<archive path>.json`: those whose JSON differs from the
-    archive file's conversion (every=True: all). The .glb files are for viewing."""
+    """BVB, BBB and BDB files from `src/<archive path>.json`, and BVB files from their .glb: those
+    that differ from the archive file's conversion (every=True: all, from the JSON)."""
     r = Result()
     files = {}
     paths = jamfs.by_ext(*WRITERS)
     for path in paths:
         f = src / f"{path}.json"
-        if not f.exists():
-            continue
         try:
+            if jamfs.ext(path) == "BVB":
+                data, notes = _rebuild_bvb(path, src, every)
+                for n in notes:
+                    print(f"  volumes: {n}")
+                if data is not None and (f.exists() or not every):
+                    files[path] = data
+                continue
+            if not f.exists():
+                continue
             if every or not same_json(f, _document(path)[1]):
                 files[path] = WRITERS[jamfs.ext(path)](json.loads(f.read_text()))
-        except (M.FormatError, KeyError, TypeError, ValueError) as e:
+        except (M.FormatError, _glb.GlbError, KeyError, TypeError, ValueError, IndexError) as e:
             r.problems.append(f"{path}: {type(e).__name__}: {e}")
     r.summary = f"{len(paths)} BVB/BBB/BDB files"
     return r, files

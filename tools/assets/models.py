@@ -176,20 +176,27 @@ def add_mesh(g: _glb.Glb, model: M.Model, bones: list | None, name: str, directo
     for d in draws:
         remap = {}
         pos, uv, col, nrm, joints = [], [], [], [], []
-        for c in d.corners:
+        # a second triangle of the same three vertices (a two-sided face) gets vertices of its
+        # own: Blender drops a face whose vertices another has
+        corners, seen = [], {}
+        for i in range(0, len(d.corners), 3):
+            t = d.corners[i:i + 3]
+            n = seen[k] = seen.get(k := frozenset(t), -1) + 1
+            corners += [(*c, n) for c in t]
+        for c in corners:
             if c in remap:
                 continue
             remap[c] = len(pos)
-            vi, bone = c
+            vi, bone, _ = c
             v = model.vertices[vi]
             p = [float(x) for x in v.pos]
             if skinned:
                 if bone is None:
                     need_root_joint = True
-                    joints.append([0, 0, 0, 0])
+                    joints.append([len(bones), 0, 0, 0])
                 else:
                     p = _glb.mat_apply(binds[bone], p)
-                    joints.append([bone + 1, 0, 0, 0])
+                    joints.append([bone, 0, 0, 0])
             pos.append(p)
             uv.append([v.st[0] / 4096, v.st[1] / 4096])
             col.append(list(v.color))
@@ -197,7 +204,7 @@ def add_mesh(g: _glb.Glb, model: M.Model, bones: list | None, name: str, directo
                 n = [x / 127 for x in v.normal]
                 ln = math.sqrt(sum(x * x for x in n)) or 1.0
                 nrm.append([x / ln for x in n])
-        idx = [remap[c] for c in d.corners]
+        idx = [remap[c] for c in corners]
         stats["triangles"] += len(idx) // 3
         prim = {"attributes": {"POSITION": g.accessor(pos, "VEC3", target=_glb.ARRAY_BUFFER, minmax=True),
                                "TEXCOORD_0": g.accessor(uv, "VEC2", target=_glb.ARRAY_BUFFER),
@@ -219,12 +226,14 @@ def add_mesh(g: _glb.Glb, model: M.Model, bones: list | None, name: str, directo
     mesh = g.add("meshes", {"name": name, "primitives": prims})
     props = {"mesh": mesh}
     if skinned:
-        # joint 0 is the model root (vertices loaded before any bone command use the entity
-        # matrix); joint i + 1 is bone i
-        ibm = [_glb.column_major([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])]
-        ibm += [_glb.column_major(_glb.mat_inv_rigid(b)) for b in binds]
-        props["skin"] = g.add("skins", {"name": stem, "joints": [root_joint] + joint_nodes,
-                                        "skeleton": root_joint,
+        # joint i is bone i; after them, when vertices are loaded before any bone command (none in
+        # the archive), the model root, whose matrix those use. Blender makes a bone of every
+        # joint, so the scaled root is not one of them otherwise.
+        ibm = [_glb.column_major(_glb.mat_inv_rigid(b)) for b in binds]
+        if need_root_joint:
+            ibm.append(_glb.column_major([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]))
+        props["skin"] = g.add("skins", {"name": f"{stem}.skin",
+                                        "joints": joint_nodes + ([root_joint] if need_root_joint else []),
                                         "inverseBindMatrices": g.accessor(ibm, "MAT4")})
         stats["root_joint_used"] = need_root_joint
     g.node(name, parent=parent, **props)
@@ -265,8 +274,8 @@ def wrapped_keys(keys: list, total: int, rot: bool) -> list:
 def split_equal_times(keys: list) -> list:
     """Keys with equal times (35 tracks): the samplers look for the first key later than the
     time, so a run of equal keys is reached at its first and left from its last; the inner ones
-    are never used. glTF needs increasing times: the first stays, the last moves 1/1000 frame
-    later, the inner ones go."""
+    are never used. glTF needs increasing times: the first stays, the last moves 1/50 frame
+    later (Blender merges keys less than 1/100 of its frames apart), the inner ones go."""
     out = []
     i = 0
     while i < len(keys):
@@ -275,7 +284,7 @@ def split_equal_times(keys: list) -> list:
             j += 1
         out.append(keys[i])
         if j > i:
-            out.append((keys[j][0] + 0.001, keys[j][1]))
+            out.append((keys[j][0] + 0.02, keys[j][1]))
         i = j + 1
     return out
 
@@ -308,12 +317,20 @@ def add_animations(g: _glb.Glb, aset: M.AnimSet, bones: list, joint_nodes: list,
                     continue
                 keys = wrapped_keys(keys, total, which == "rot")
                 keys = split_equal_times(keys)
-                vals = []
+                vals, sign = [], 1
                 for _, v in keys:
                     if which == "rot":
+                        # signed as the game turns between two keys (quat_nlerp: the second
+                        # one's sign changes at 0 too)
                         q = gltf_quat(v)
-                        if vals and sum(x * y for x, y in zip(q, vals[-1])) < 0:
-                            q = [-x for x in q]
+                        if vals and not sum(x * y for x, y in zip(v, last)) > 0:
+                            sign = -sign
+                        last = v
+                        q = [sign * x for x in q]
+                        # half a turn: an editor's rounding must not send it the other way
+                        # round, so a little (less than the file's steps) of the key before
+                        if vals and sum(x * y for x, y in zip(q, vals[-1])) < 0.003:
+                            q = _glb.quat_norm([x + 0.003 * y for x, y in zip(q, vals[-1])])
                         vals.append(q)
                     else:
                         vals.append(list(v))
@@ -484,15 +501,15 @@ def _check_bones(j: dict):
 
 
 def _rebuild_set(job: tuple) -> tuple:
-    """(problems, {path: bytes}) of one set: the files its edited JSON makes, and those its edited
-    .glb makes. every: all of them from the JSON, and the .glb read back and compared."""
+    """(problems, {path: bytes}, notes) of one set: the files its edited JSON makes, and those its
+    edited .glb makes. every: all of them from the JSON, and the .glb read back and compared."""
     src, every, directory, stem, files = job
     import _import_glb as I
     jpath, gpath = src / directory / f"{stem}.json", src / directory / f"{stem}.glb"
     if not jpath.exists() and not gpath.exists():
-        return [], {}
+        return [], {}, []
     label = f"{directory}/{stem}"
-    problems, out = [], {}
+    problems, out, notes = [], {}, []
     glb, fresh = convert_set(directory, stem, files, [])
     edited = fresh
     if jpath.exists():
@@ -506,9 +523,9 @@ def _rebuild_set(job: tuple) -> tuple:
                 out[files[e]] = WRITERS[e][1](j)
             edited = j
         except ERRORS as ex:
-            return [f"{label}.json: {type(ex).__name__}: {ex}"], {}
+            return [f"{label}.json: {type(ex).__name__}: {ex}"], {}, []
     if not gpath.exists():
-        return problems, out
+        return problems, out, notes
     data = gpath.read_bytes()
     try:
         if every:
@@ -516,6 +533,7 @@ def _rebuild_set(job: tuple) -> tuple:
         elif data != glb:
             # against the .glb the archive's files give: an editor's parts that differ from those
             parts = I.read_set(data, stem, fresh)
+            notes += [f"{label}.glb: {n}" for n in parts.pop("notes", [])]
             for e, (part, write) in WRITERS.items():
                 if part not in parts:
                     continue
@@ -523,10 +541,12 @@ def _rebuild_set(job: tuple) -> tuple:
                     problems.append(f"{label}: {e} edited in the .json and in the .glb: undo one")
                     continue
                 out[files[e]] = write({**edited, **parts})
+                if e == "GDB" and "bdb" in parts:  # only with its model
+                    out[jamfs.find(f"{directory}/{stem}.BDB")] = M.write_bdb(parts["bdb"])
             _check_bones({**edited, **parts})
     except (I.ImportFailed, *ERRORS) as ex:
-        return problems + [f"{label}.glb: {type(ex).__name__}: {ex}"], out if every else {}
-    return problems, out
+        return problems + [f"{label}.glb: {type(ex).__name__}: {ex}"], out if every else {}, notes
+    return problems, out, notes
 
 
 def _check_glb(I, data: bytes, stem: str, info: dict) -> list:
@@ -539,6 +559,8 @@ def _check_glb(I, data: bytes, stem: str, info: dict) -> list:
         a, b = (M.read_gdb(M.write_gdb(m)) for m in (info["model"], new["model"]))
         if I.triangle_set(I.stored_triangles(a, bones)) != I.triangle_set(I.stored_triangles(b, bones)):
             out.append("the mesh built from it draws other triangles")
+    if "bdb" in new:
+        out += _check_leaves(I, stem, info, new)
     if "animations" in new:
         a = M.read_adb(M.write_adb(info["animations"], info["animationData"].get("negativeBytes", False)))
         b = M.read_adb(M.write_adb(new["animations"]))
@@ -552,14 +574,35 @@ def _check_glb(I, data: bytes, stem: str, info: dict) -> list:
     return out
 
 
+def _check_leaves(I, stem: str, info: dict, new: dict) -> list:
+    """A track's mesh built anew leaf by leaf: each leaf must draw the triangles it did."""
+    import _bsp
+    import volumes
+    old = volumes.bdb_json(M.read_bdb(jamfs.read(jamfs.find(f"{info['directory']}/{stem}.BDB"))))
+    drawn = []
+    for model, tree in ((info["model"], old), (new["model"], new["bdb"])):
+        tris = I.stored_triangles(M.read_gdb(M.write_gdb(model)), None)
+        leaves: dict = {}
+        for leaf, t in zip(_bsp.leaf_of_triangles(model, tree), tris):
+            leaves.setdefault(leaf, []).append(t)
+        drawn.append({k: I.triangle_set(v) for k, v in leaves.items()})
+    out = [] if drawn[0] == drawn[1] else ["the BSP leaves built from it draw other triangles"]
+    if any(old[k] != new["bdb"][k] for k in ("bounds", "visibleLeaves")):
+        out.append("the BSP tree's boxes or visible lists changed")
+    return out
+
+
 def rebuild(src: Path, every: bool) -> tuple:
     """GDB, SDB, ADB and ODB files of the sets whose `<STEM>.json` or `<STEM>.glb` was edited
-    (every=True: all, from the JSON; each .glb is read back too, and must give the same model)."""
+    (every=True: all, from the JSON; each .glb is read back too, and must give the same model). A
+    track's edited .glb also makes its BDB."""
     r = Result()
     files = {}
     jobs = [(src, every, d, s, fs) for d, s, fs in sorted(model_sets())]
-    for problems, out in jamfs.parallel(_rebuild_set, jobs):
+    for problems, out, notes in jamfs.parallel(_rebuild_set, jobs):
         r.problems += problems
+        for n in notes:
+            print(f"  models: {n}")
         files.update(out)
     r.summary = f"{len(jobs)} model sets"
     return r, files

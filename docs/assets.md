@@ -21,7 +21,7 @@ Everything under `assets/` is generated and never committed. Formats: `docs/reso
 | `scripts` | `GAMEDATA/.../<file>.OBB.txt`: object behaviour scripts with the game's own names, lossless (they rebuild); `index.json` (objects, states, events, cross-references) | 251 scripts, 9,029 statements |
 | `cinema` | `MOVIES/<m>/<file>.json` (movie sets, scenes, worlds, references resolved), `<SET>.timeline.txt`; `index.json` | 34 files |
 | `audio` | `<dir>/<BANK>/NNN_<name>.aifc` (VADPCM, codebook, loop) + `.wav` (`smpl` loop, root key), `bank.json` (the bank's samples in order); `index.tsv`, `banks.tsv` | 22 banks, 697 samples |
-| `songs` | `<NAME>.mid` (format 1), `GENMIDI.sf2`; `index.tsv` (song number, where the code starts it), `waves.tsv` | 57 songs |
+| `songs` | `<NAME>.mid` (format 1), `<NAME>.song.txt` (the file as text), `GENMIDI.sf2`; `index.tsv` (song number, where the code starts it), `waves.tsv` | 57 songs |
 | `sfx` | `<dir>/<BANK>.json` (effect banks), `sets.json` (sets per level), `smb/<NAME>.json` (sets' effect names), `GAME.SPB.json`, `srb/<NAME>.json`, `srb.tsv` | 21 banks, 538 effects, 14 sets, 301 sounds, 253 object banks |
 
 Every kind fails loudly: `extract.py` exits 1 and lists each file it could not convert (none
@@ -55,8 +55,9 @@ each comes back byte-identical.
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
 | `sfx` | `sfx/smb/<NAME>.json`, `sfx/GAME.SPB.json`, `sfx/srb/<NAME>.json` | list order is file order. SMB: `effects[]` `name`, `loop` (`index` derived). SPB: `sounds[]` `written` (the name as written, `""` continues the previous sound) and `variants[]` `effect`, `ignored` (an SPB keyword name, `kNN`, or null), `at_player`, `volume` (an integer), written in that order; `name`, `in_sets`, `variants_without_set` derived. SRB: `entries[]` `id` (keyword 0x29 + id), `sound`; `entry`, `game_id`, `keyword`, `in_spb`, `variants` derived. Names are kept as written (the game cuts them to 8). BFX (`sfx/<dir>/<BANK>.json`): `wave_table` and `effects[]` `priority`, `wave` (index in `wave_table`), `envelope`, `pan`, `volume`, `note` (0..95), `ticks`; the rest derived. `sets.json` and the TSVs are readings | 289/289 (14 SMB, 1 SPB, 253 SRB, 21 BFX) |
 | `cinema` | `cinema/GAMEDATA/MOVIES/<m>/<file>.json` (CDB, CEB, WDB) | only `movie_set` (CDB) / `scene` (CEB) / `world` (WDB) counts: blocks and fields are written in the JSON's order and only those present (the reader keeps the file's); JSON ints and floats must match the field's type; derived and ignored: an event's `end`, `world_camera`, `world_object`, a movie's `frames`, `file`, the scene path, `refs`; the timelines and `index.json` are for reading | 34/34 (9 CDB, 9 CEB, 16 WDB) |
-| `models` | `models/GAMEDATA/.../<STEM>.json` (GDB, SDB, ADB, ODB) or `<STEM>.glb` | the JSON is exact; the .glb is read back by node name and only the files whose part of it changed are built ("Editing models" below) | 2,026/2,026 from the JSON; each of the 636 .glb reads back as the same model |
-| `volumes` | `volumes/GAMEDATA/.../<FILE>.json` (BVB, BBB, BDB) | BVB `materials[].name`, `vertices`, `faces`, `nodes`, `nodeForm`; BBB `boxes[]` `min`, `max` (one per bone); BDB `nodes`, `bounds`, `visibleLeaves`. Nothing is recomputed: moved BVB faces need their nodes' `normal` and order. The .glb files are for viewing | 72/72 (32 BVB, 23 BBB, 17 BDB) |
+| `models` | `models/GAMEDATA/.../<STEM>.json` (GDB, SDB, ADB, ODB) or `<STEM>.glb` (these, and a track's BDB) | the JSON is exact; the .glb is read back by node name and only the files whose part of it changed are built ("Editing models" below) | 2,026/2,026 from the JSON; each of the 636 .glb reads back as the same model, also after Blender |
+| `volumes` | `volumes/GAMEDATA/.../<FILE>.json` (BVB, BBB, BDB) or `<FILE>.glb` (BVB) | BVB `materials[].name`, `vertices`, `faces`, `nodes`, `nodeForm`; BBB `boxes[]` `min`, `max` (one per bone); BDB `nodes`, `bounds`, `visibleLeaves`. A BVB whose vertices or faces changed gets new nodes ("Editing collision" below). The .glb files of BBB and BDB are for viewing | 72/72 (32 BVB, 23 BBB, 17 BDB) |
+| `songs` | `songs/<NAME>.song.txt` or `<NAME>.mid` (BIN) | "Editing songs" below | 57/57 from the text; each .mid builds a song that plays the same |
 | `audio` | `audio/<dir>/<BANK>/bank.json` and its samples' `.aifc`/`.wav` (PTR + WBK) | "Editing samples" below | 44/44 |
 | `gamedata` | `gamedata/STBASIC.DMB.json`, `MASTER.EDB.json` | fields in the JSON's order; DMB events by `eventName` (`event` derived), stick one token per axis, `frames` last; EDB sections and record fields in order, `mode` by name, `ignored` runs written in place (keyword names, `{"str": s}`, numbers); the `.txt` forms are for reading | 2/2 |
 | `headlines` | `headlines/HEADLINE.HDB.json`, `HEADLINE.HLB.json`, `GENERAL.HLB.json` | HDB entries by `kind` and `conditionName` (names), `headline`, `operand`; `kindValue`, `condition` derived; HLB `number`, `title` (latin-1 characters for the Windows-1252 bytes), `page`; `text` derived; the `.txt` forms are for reading | 3/3 |
@@ -69,7 +70,7 @@ way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` 
 definitions (1,476); the other eight formats use structs, whose rules are recovered too
 (`docs/resources.md`, "The original compiler").
 
-Not rebuilt: the songs (MIDI and SoundFont do not hold libmus' commands), the text lists (`.MBK`,
+Not rebuilt: `GENMIDI.sf2` (edit the bank's samples, kind `audio`), the text lists (`.MBK`,
 `.SBK`: edit them in `assets/jam/`) and the `fonts` kind's outputs (edit the images and FDB).
 
 ### Editing models
@@ -82,19 +83,70 @@ velocity, bounds and animation states are edited here.
 
 `<STEM>.glb` (`tools/assets/_import_glb.py`) takes geometry, poses and keys from a 3D program:
 - Keep the node names (`<STEM>.model`, the bones, `<STEM>.odb` and its records) and the animation
-  names. Parts that differ from the original by rounding only keep the original numbers, so a
-  moved vertex rewrites the GDB and nothing else.
-- Meshes: triangles, below `<STEM>.model`; positions round to whole model units, each vertex
-  follows its strongest joint, vertex colours and one UV set are used, materials go by name and
-  must be in an MDB. A changed mesh is batched anew: not the exporter's commands, but the same
-  triangles, and about the same size (over all the models 2% more vertices, 10% fewer commands).
+  names; the `.001` Blender adds to a name is ignored. Parts that differ from the original by
+  rounding only keep the original numbers, so a moved vertex rewrites the GDB and nothing else.
+- Meshes: triangles, anywhere in the scene but below `<STEM>.odb`; positions round to whole model
+  units, each vertex follows its strongest joint, vertex colours and one UV set are used, materials
+  go by name and must be in an MDB. A changed mesh is batched anew: not the exporter's commands,
+  but the same triangles, and about the same size (over all the models 2% more vertices, 10% fewer
+  commands).
 - Bones can be added (last in the skeleton), not removed. Animations can be changed, not added:
-  add one to the JSON (and its state to `odb`) first.
-- The 17 track models with a BSP (`.BDB`) are refused: the tree counts their draw commands. Edit
-  the JSON together with the `volumes` JSON.
+  add one to the JSON (and its state to `odb`) first. A changed track's keys go to whole frames;
+  one that was resampled (Blender's default) is thinned to the keys it needs.
+- The 17 track models with a BSP (`.BDB`): the planes stay, changed triangles are cut at them and
+  go to the leaves they lie in, and only those leaves are drawn anew (`_bsp.world_model`). Their
+  boxes are refitted, and the visible-leaf lists gain every leaf the edit may have brought into
+  view, up to the farthest pair the original lists have. The collision mesh is a separate file
+  (`COLLIDE.BVB`); the model's scale cannot change.
 - One file edited in the JSON and in the .glb is an error.
-- Only checked against files this project writes and copies altered the way an editor would
-  (`research/assets/pass3.md`); no round trip through a 3D program was made.
+
+Blender (checked with 5.3, `tools/assets/blender_check.py`): import and export with the default
+options work. To edit animations, set the scene to 30 frames a second before importing, so that
+the keys fall on frames. What Blender loses, and what the importer makes of it:
+- Vertex colours pass through 8-bit sRGB. A colour within that rounding of the old one at the same
+  vertex keeps the old; a new one can be a step or two off.
+- The alpha of vertices with an opaque material, and the colours of some materials in a mesh that
+  has both opaque and blended ones, are not exported. They come back from the original for the
+  triangles that were there; new triangles get white, or alpha 255.
+- Bones are rebuilt from head, tail and roll: one moved by less than 1/200 of the skeleton's
+  longest offset, or turned by less than half a degree, counts as unmoved.
+- Without a skin (cameras, rigid sets) an animated bone's own pose is not exported; edit it in the
+  JSON.
+
+### Editing collision
+
+A `.BVB` is a triangle mesh, a material per face, with a BSP tree of the faces' planes. Edit the
+vertices, faces and materials in `<FILE>.BVB.glb` or `<FILE>.BVB.json`; `rebuild.py` then builds the tree
+(`_bsp.collision_tree`) and puts the faces in its order. In the JSON leave `nodes` as they are: nodes
+that were edited too are written as given. A face is solid from the side it is seen
+counterclockwise; a two-sided wall is two faces. Vertices within 0.002 units of an old one are that
+one. New trees are about the size of the originals and answer the game's ray test as well
+(`research/assets/pass4.md`).
+
+### Editing songs
+
+`<NAME>.song.txt` is the file itself: the wave table (song wave: GENMIDI sample), the envelopes, and
+for the master track and each channel its volume and bend streams (`97x2859`: 2,859 ticks of 97) and
+its commands, one a line, named as in `lib/libmus/src/player_commands.c`. `note 36 vel 95 len 23`: a
+libmus note (MIDI key less 12, before `Ftrans`), `rest` for 96; `vel 95!` makes the velocity the
+default and turns velocities off until `Fvelon`; `len` is missing under `Flength`. `# 480` is the tick.
+
+`<NAME>.mid` is what a sequencer edits (`_song.from_midi`); `GENMIDI.sf2` plays it. Any MIDI file can
+replace a song, under its name:
+- Every track with notes is a libmus channel, and more where its notes overlap; at most 15.
+- Program (and bank, CC 0) is the GENMIDI sample: bank n / 128, program n mod 128.
+- Used: velocity, volume (CC 7, times CC 11), pan (10), reverb (91), pitch bend and its range, fine
+  tuning (RPN 1), tempo (whole beats a minute). Times round to 48 ticks a beat. Aftertouch and the
+  sustain pedal are reported and ignored.
+- The markers `loopStart` and `loopEnd` give the loop; without them the song plays once.
+- Controllers for what MIDI has none for, undefined ones that players ignore: 20 the envelope (its
+  number in the .song.txt), 21/22/23 vibrato delay, speed (0: off) and depth, 24 vibrato downwards,
+  25/26 pan sweep (the speed's high 7 bits and low bit), 5 portamento (ticks). Without CC 20 a sample gets
+  the envelope the song plays it with most.
+- The envelopes themselves come from the song being replaced: edit them in the .song.txt, rebuild,
+  then the MIDI.
+- Notes above a sample's highest pitch are silent in the game; `rebuild.py` counts them.
+- A file that only was saved again by another program does not count as edited.
 
 ### Editing samples
 

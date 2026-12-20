@@ -109,6 +109,8 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
   `tools/assets/extract.py`; they follow the game's readers and cite them. A kind that can build
   files back also defines `rebuild(src, every)` (`tools/assets/rebuild.py` writes the edited ones
   into `assets/jam/`); each must pass `make assets-check` byte-identically.
+- After a change to the `.glb` writers or importers, also run `tools/assets/blender_check.py` (real
+  Blender, about 2 minutes; `--edits` for scripted edits).
 
 ## Toolchain facts
 

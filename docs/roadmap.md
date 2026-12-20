@@ -593,9 +593,12 @@ The notes of passes 1 to 16 ticked without a pass of their own were settled by f
   format (all 3,444 files from plain values), WDB (16), model sets from their JSON (2,026 files) and
   from an edited .glb, volumes (72), sample banks from AIFC/WAV (44, with a VADPCM encoder),
   effect banks (21)
-- [ ] Left from it: songs from MIDI; world models from a .glb (the BDB's leaves count the model's
-  commands); a BVB's nodes from its faces; the exporter's vertex batching; a .glb through a real
-  3D program
+- [x] The gaps of pass 3 (`research/assets/pass4.md`): songs from MIDI and from an exact text (57),
+  track models from a .glb with their BSP (17), collision meshes from a .glb or JSON with a new tree
+  (32), and every .glb through real Blender (`tools/assets/blender_check.py`: 668 files unchanged by
+  an import and export, scripted edits checked)
+- [ ] Left from it: an edited track, collision mesh and song tried in the game; the exporter's vertex
+  batching; new animations from a .glb; GENMIDI's envelopes in the SoundFont
 - [ ] From the rebuild work: 30 `ROTATE I180` statements send 0xB4, which `readArg` reads signed
   (-76): check when `ScriptedObject::interpret` matches (HEADLINE 131..134 the same); UDB 0x34
   has no name (never read); SRB rebuild takes the keyword from `id`

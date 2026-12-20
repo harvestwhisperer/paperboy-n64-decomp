@@ -66,10 +66,13 @@ COMMANDS = {0x80: "Fstop", 0x81: "Fwave", 0x82: "Fport", 0x83: "Fportoff", 0x84:
             0x9F: "Fdrumsoff", 0xA0: "Fprint", 0xA1: "Fgoto", 0xA2: "Freverb", 0xA3: "FrandNote",
             0xA4: "FrandVolume", 0xA5: "FrandPan", 0xA6: "Fvolume", 0xA7: "Fstartfx", 0xA8: "Fbendrange",
             0xA9: "Fsweep", 0xAA: "Fchangefx", 0xAB: "Fmarker", 0xAC: "Flength0"}
-# Commands the MIDI cannot carry (listed per song as "not converted").
-UNSUPPORTED = {0x82: "Fport", 0x88: "Fvibup", 0x89: "Fvibdown", 0x8F: "Fdistort", 0x91: "Fenvoff",
-               0x93: "Ftroff", 0x97: "Fwobble", 0xA3: "FrandNote", 0xA4: "FrandVolume", 0xA5: "FrandPan",
-               0xA9: "Fsweep", 0xAA: "Fchangefx"}
+# What MIDI has no message for goes in controllers: portamento in its own, the rest in undefined
+# ones, which players ignore. Fdistort is RPN 1 (fine tuning, hundredths of a semitone).
+CC = {"portamento": 5, "envelope": 20, "vibrato delay": 21, "vibrato speed": 22, "vibrato depth": 23,
+      "vibrato down": 24, "sweep": 25, "sweep low": 26}
+# Commands the MIDI cannot carry (listed per song as "not converted"; no song uses one).
+UNSUPPORTED = {0x91: "Fenvoff", 0x93: "Ftroff", 0x97: "Fwobble", 0xA3: "FrandNote", 0xA4: "FrandVolume",
+               0xA5: "FrandPan", 0xAA: "Fchangefx"}
 
 
 class SongError(Exception):
@@ -216,6 +219,11 @@ class Track:
     tempos: list = field(default_factory=list)   # (tick, bpm)
     startfx: list = field(default_factory=list)  # (tick, effect) of each Fstartfx
     drums: bool = False
+    # what is heard: (tick, sample, note, velocity, release tick, settings) of each note, and the
+    # volume and bend streams' values per tick
+    played: list = field(default_factory=list)
+    volumes: list = field(default_factory=list)
+    bends: list = field(default_factory=list)
 
 
 @dataclass
@@ -231,7 +239,7 @@ class Context:
 def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: int | None = None) -> Track:
     """Interprets one channel and returns its MIDI events on MIDI channel `ch`: up to the end of
     its first pass (Fstop, or the jump back of a loop that never ends; `end` and `loop_start`
-    give the loop), or with `until`, looping on up to that tick."""
+    give the loop), or with `until`, looping on up to that tick (a note may end after it)."""
     tr = Track()
     p = start
     t = 0
@@ -254,6 +262,15 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
         ev(tick, bytes([0xB0 | ch, num, max(0, min(127, val))]), 0)
 
     last = {"vol": None, "bend": None, "pan": None}
+    settings = {"envelope": None, "pan": 64, "reverb": 0, "port": 0, "vibrato": None, "sweep": 0, "distort": 0}
+    sent: dict = {}
+
+    def game_cc(tick: int, name: str, val: int) -> None:
+        if sent.get(name, 0 if name != "envelope" else None) != val:
+            if val > 127:
+                tr.unsupported.add(f"{name} {val}")
+            cc(tick, CC[name], val)
+            sent[name] = val
 
     def set_pan(tick: int, value: int) -> None:
         if value != last["pan"]:
@@ -263,12 +280,14 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
     def streams_to(tick: int) -> None:
         while volume.pos is not None and volume.tick < tick:
             volume.step()
+            tr.volumes.append(volume.value)
             if volume.value != last["vol"]:
                 cc(volume.tick, 7, volume.value)
                 last["vol"] = volume.value
             volume.tick += 1
         while bend.pos is not None and bend.tick < tick:
             bend.step()
+            tr.bends.append(bend.value)
             if bend.value != last["bend"]:
                 v = max(0, min(16383, 8192 + (bend.value - 64) * 128))
                 ev(bend.tick, bytes([0xE0 | ch, v & 0x7F, v >> 7]), 0)
@@ -280,8 +299,9 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
         for num, val in ((101, 0), (100, 0), (6, semis), (38, 0), (101, 127), (100, 127)):
             cc(tick, num, val)
 
+    # the pan starts in the middle (General MIDI's default too) but is not written: after a loop
+    # back it stays as the loop left it
     cc(0, 7, 127)
-    set_pan(0, 64)
     cc(0, 91, 0)
     last["vol"] = 127
     if pb:
@@ -337,7 +357,33 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
             elif c == 0x9B:
                 default_vel, vel_on = a[0], False
             elif c == 0x9C:
+                settings["pan"] = a[0] // 2
                 set_pan(t, a[0] // 2)
+            elif c in (0x82, 0x83):
+                settings["port"] = vval if c == 0x82 else 0
+                game_cc(t, "portamento", settings["port"])
+            elif c in (0x88, 0x89):
+                settings["vibrato"] = (c == 0x89, *a[:3]) if a[1] else None
+                game_cc(t, "vibrato delay", a[0])
+                game_cc(t, "vibrato depth", a[2])
+                game_cc(t, "vibrato down", int(c == 0x89))
+                game_cc(t, "vibrato speed", a[1])
+            elif c == 0x8A:
+                settings["vibrato"] = None
+                game_cc(t, "vibrato speed", 0)
+            elif c == 0x8F:
+                if s8(a[0]) != settings["distort"]:
+                    v = 8192 + round(s8(a[0]) * 8192 / 100)
+                    for num, val in ((101, 0), (100, 1), (6, min(v >> 7, 127)), (38, v & 0x7F), (101, 127), (100, 127)):
+                        cc(t, num, val)
+                settings["distort"] = s8(a[0])
+            elif c == 0x90 and ctx.is_song:
+                settings["envelope"] = vval
+                game_cc(t, "envelope", vval)
+            elif c == 0xA9:
+                settings["sweep"] = a[0]
+                game_cc(t, "sweep", a[0] >> 1)
+                game_cc(t, "sweep low", a[0] & 1)
             elif c == 0x9E:
                 if not ctx.is_song or ctx.drum_table is None:
                     raise SongError(f"Fdrums outside a song at 0x{p - ln - 1:X}")
@@ -346,6 +392,7 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
             elif c == 0x9F:
                 drums = None
             elif c == 0xA2:
+                settings["reverb"] = a[0]
                 cc(t, 91, a[0])
             elif c == 0xA6:
                 volume.value = a[0]
@@ -387,7 +434,7 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
                 p = dest
             elif c == 0xAB:
                 ev(t, b"\xFF\x06" + bytes([len(m := f"marker {a[0]}".encode())]) + m, 0)
-            elif c in UNSUPPORTED and not (c == 0x82 and a[0] == 0):
+            elif c in UNSUPPORTED:
                 tr.unsupported.add(UNSUPPORTED[c])
             continue
         # note (__MusIntGetNewNote)
@@ -449,12 +496,11 @@ def run(d: bytes, ctx: Context, start: int, vol: int, pb: int, ch: int, until: i
                     ev(t, bytes([0xC0 | ch, sample & 0x7F]), 0)
                     program = sample
                 off = min(end, t + cutoff if cutoff else end - endit)  # __MusIntInitEnvelope release
-                if until is not None:
-                    off = min(off, until)
                 key = max(0, min(127, pitch + NOTE_SHIFT))
                 ev(t, bytes([0x90 | ch, key, velocity]), 2)
                 ev(max(t + 1, off), bytes([0x80 | ch, key, 0]), -1)
                 tr.notes += 1
+                tr.played.append((t, sample, pitch, velocity, max(t + 1, off), tuple(settings.values())))
         t = end
     if until is not None:
         t = min(t, until)

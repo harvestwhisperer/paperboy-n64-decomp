@@ -7,11 +7,19 @@ line, then one name per line, 8 characters kept); `GameMusic::playSong(n)` makes
 (`MusSong::load`, src/main/mus_song.cpp) and starts it with `MusStartSong` (`MusSong::play`).
 Songs play with the default sample bank, `GENMIDI.PTR`/`GENMIDI.WBK` (`MusAudioDriver::init`).
 
-Writes a format-1 `<NAME>.mid` per song file: one pass of the song (the channel commands
-interpreted as libmus' `player.c`/`player_commands.c` do, _libmus.run), with loopStart/loopEnd
-markers where every channel loops with one period; programs are GENMIDI sample numbers (bank
-n >> 7, program n & 0x7F), so `GENMIDI.sf2` (every sample of the bank, at its root key) plays
-them. `index.tsv`: per song its number in GAMEMSC.MBK, where the game starts it (literal song
+Writes per song file:
+- `<NAME>.mid` (format 1): one pass of the song (the channel commands interpreted as libmus'
+  `player.c`/`player_commands.c` do, _libmus.run), with loopStart/loopEnd markers where every
+  channel loops with one period; programs are GENMIDI sample numbers (bank n >> 7, program
+  n & 0x7F), so `GENMIDI.sf2` (every sample of the bank, at its root key) plays them. What MIDI
+  has no message for is in controllers (_libmus.CC);
+- `<NAME>.song.txt`: the file as it is, as text (_song.to_text): waves, envelopes, streams, commands.
+
+Rebuild (`tools/assets/rebuild.py songs`): a song's .song.txt gives its bytes back; an edited .mid is
+built into a song (_song.from_midi) that takes the envelopes from the file it replaces. Not the
+original converter's commands, but the same music (`_differences`: every note, setting, volume and
+bend, over three passes of the loop).
+ `index.tsv`: per song its number in GAMEMSC.MBK, where the game starts it (literal song
 numbers passed to `MusicPlayer::play` or stored as the current song, `GameSubContext::currentSong`,
 in src/; the computed ones are listed in COMPUTED), header facts and what the MIDI leaves out;
 `waves.tsv`: each song's wave table (song wave -> GENMIDI sample).
@@ -26,12 +34,13 @@ import struct
 from pathlib import Path
 
 import _libmus as L
+import _song
 import jamfs
 from extract import Result
 
 KIND = "songs"
 ORDER = 31
-DOC = "songs/<NAME>.mid (libmus songs), GENMIDI.sf2 (the song bank); index.tsv, waves.tsv"
+DOC = "songs/<NAME>.mid + .song.txt (libmus songs), GENMIDI.sf2 (the song bank); index.tsv, waves.tsv"
 
 # Song numbers the code computes (src/seg2): where they come from.
 COMPUTED = [
@@ -146,6 +155,82 @@ def sample_users() -> dict[int, list[str]]:
     return out
 
 
+def _heard(d: bytes, until: int) -> tuple:
+    """(the tempo changes, per channel the notes and the volume and bend at every tick while one
+    can be heard) of a song played up to a tick."""
+    song = L.song_header(d)
+    ctx = L.Context(song.waves, True, song.drum_table, L.bank(L.SONG_BANK).by_index)
+    tempos = L.run(d, ctx, song.master, 0, 0, 0, until).tempos
+    out = []
+    for k in range(song.channels):
+        tr = L.run(d, ctx, song.data[k], song.volume[k], song.pbend[k], 0, until)
+        last = min(until, max([n[4] for n in tr.played] or [0]))
+        streams = [(v + [v[-1] if v else start] * last)[:last] for v, start in ((tr.volumes, 127), (tr.bends, 64))]
+        out.append((tr.played, *streams))
+    return [t for i, t in enumerate(tempos) if not i or t[1] != tempos[i - 1][1]], out
+
+
+def _differences(path: str) -> list:
+    """What the song built from the unedited .mid plays otherwise than the file."""
+    d, stem = jamfs.read(path), path.rsplit("/", 1)[1][:-4]
+    mid, info = midi(d, stem)
+    new = _song.write_song(_song.from_midi(mid, _song.read_song(d)))
+    end, loop = info["ticks"], info["loop_start"]
+    until = end if loop is None else end + 2 * (end - loop)
+    (tempo, a), (tempo2, b) = _heard(d, until), _heard(new, until)
+    out = ["the tempo"] if tempo != tempo2 else []
+    if len(a) != len(b):
+        return out + [f"{len(b)} channels for {len(a)}"]
+    for k, (x, y) in enumerate(zip(a, b)):
+        out += [f"channel {k}: {what}" for what, p, q in zip(("notes", "volume", "pitch bend"), x, y) if p != q]
+    return out
+
+
+def _rebuild_song(job: tuple) -> tuple:
+    """(problems, the file's bytes or None, notes)."""
+    src, every, path = job
+    stem = path.rsplit("/", 1)[1][:-4]
+    text, mid = src / f"{stem}.song.txt", src / f"{stem}.mid"
+    d, notes, out = jamfs.read(path), [], None
+    try:
+        song = _song.read_song(d)
+        if text.exists() and (every or text.read_text() != _song.to_text(song, stem)):
+            out = _song.write_song(_song.from_text(text.read_text()))
+        if mid.exists():
+            fresh = midi(d, stem)[0]
+            data = mid.read_bytes()
+            if every and data == fresh:
+                return [f"{stem}.mid: built back, {x} differs" for x in _differences(path)], out, notes
+            if data != fresh:
+                new = _song.from_midi(data, song, notes)
+                # a program may write the same music in other bytes
+                if new != _song.from_midi(fresh, song):
+                    if out is not None and not every:
+                        return [f"{stem}: edited in the .song.txt and in the .mid: undo one"], None, []
+                    out = _song.write_song(new)
+                    notes = [f"{stem}.mid: {len(new['channels'])} channels, {len(out)} bytes (was {len(d)})"] + \
+                        [f"{stem}.mid: {n}" for n in notes]
+    except (L.SongError, struct.error, IndexError, ValueError) as ex:
+        return [f"{stem}: {type(ex).__name__}: {ex}"], None, []
+    return [], out, notes
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """Songs whose .song.txt or .mid was edited (every=True: all, from the text; each .mid is built
+    too, and must play the same)."""
+    r = Result()
+    files = {}
+    paths = [p for p in jamfs.by_ext("BIN") if p.startswith(L.SONG_DIR + "/")]
+    for path, (problems, data, notes) in zip(paths, jamfs.parallel(_rebuild_song, [(src, every, p) for p in paths])):
+        r.problems += problems
+        for n in notes:
+            print(f"  songs: {n}")
+        if data is not None:
+            files[path] = data
+    r.summary = f"{len(paths)} songs"
+    return r, files
+
+
 def extract(out: Path) -> Result:
     r = Result()
     out.mkdir(parents=True, exist_ok=True)
@@ -171,6 +256,7 @@ def extract(out: Path) -> Result:
         note = err
         if info:
             (out / f"{stem}.mid").write_bytes(info["mid"])
+            (out / f"{stem}.song.txt").write_text(_song.to_text(_song.read_song(jamfs.read(path)), stem))
             nmid += 1
             notes = []
             if info["version"] != 0x215:

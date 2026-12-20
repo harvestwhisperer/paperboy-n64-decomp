@@ -644,7 +644,13 @@ tents) and every track's `COLLIDE.BVB` (17).
 | 0x8E | FixedNodes | front back (-1 solid, -2 empty, else a node) nx ny nz (ints / 2^30) faceStart faceCount; all 32 files |
 | 0x8B | Nodes | the float form: front back (int, 0x8C Solid, 0x8D Empty) nx ny nz d faceStart faceCount; d is read and dropped; unused |
 
-A node's plane passes through its first face's first vertex (`rayTest`, `containsPoint`).
+A node's plane passes through its first face's first vertex (`rayTest`, `containsPoint`). Nodes are
+numbered in pairs as their parent is made, front side first; faces follow the order nodes first
+use them. The tree cuts faces at its planes (within 1e-4 to 1e-5 units) but lists them whole: a cut
+face is in the run of a node on each side (up to 28 nodes). A side without faces is Solid in front
+and Empty behind, or Solid behind too when the node has faces that look both ways. `containsPoint`,
+the only reader of these, has no caller. The splitting face is nearly always among those that cut the
+fewest others, from a sample of the faces.
 **Converter** (`volumes`): JSON (all fields) and a glb of the mesh, one coloured primitive
 per material.
 
@@ -670,7 +676,13 @@ skeleton bone in the bone's space and model units (`WorldObject::collideParts`,
 | 0x2A | LeafBounds | min xyz, max xyz (`Frustum_TestBox`) |
 | 0x2B | VisibleLeaves | node indices (`cullFrustumVis`) |
 
-In every file the leaves' runs cover the GDB's command list exactly once.
+In every file the leaves' runs cover the GDB's command list exactly once, in node order, and each
+stands alone: it selects its materials (once each) and loads its vertices. Planes and boxes are in
+world units (the GDB's coordinates times its Scale). Triangles were cut at the planes (they reach at
+most 0.6 units over, 1.3 in SBBASIC), boxes are the leaf's exact bounds, leaf i has box i. The
+visible lists are mostly a matter of distance (no pair listed is more than 185 units apart, few under
+80 are missing), not quite symmetric, and in no order by distance; without the block the game walks the
+tree instead (`cullFrustum`).
 **Converter**: JSON (nodes, bounds, visible lists, coverage) and a glb with the GDB cut into
 one mesh per leaf (`leaf<i>.mesh`, the material in effect carried over) and each leaf's box as
 lines.
@@ -1410,10 +1422,16 @@ effect of that set's bank on a `MusSoundSource`.
   plays), and the level songs 9..27
   (from level data).
 - Converter `songs`: `<NAME>.mid` (format 1, one pass, loopStart/loopEnd where all channels share
-  a loop period; programs = GENMIDI sample numbers), `GENMIDI.sf2` (every sample at its root key,
-  looped as the bank says; no ADSR), `index.tsv`, `waves.tsv`. 57/57 convert. Left out (listed
-  per song): vibrato (`Fvibup`/`Fvibdown`), portamento, `Fdistort`, `Fsweep`; FTTwo has one note
-  above libmus' pitch limit (silent in the game).
+  a loop period; programs = GENMIDI sample numbers; envelope, vibrato, portamento and pan sweep in
+  controllers, `Fdistort` as fine tuning), `<NAME>.song.txt` (the file as text), `GENMIDI.sf2` (every
+  sample at its root key, looped as the bank says; no ADSR), `index.tsv`, `waves.tsv`. 57/57 convert.
+  Left out: one note of FTTwo above libmus' pitch limit (silent in the game).
+- File order (the original converter's, all 57): header (0x38 bytes), data, volume and bend lists,
+  wave table (padded to 4 bytes), envelopes, the volume streams, the bend streams, the master track, the
+  channels, nothing between them. Streams write a run of 3 or more ticks as value | 0x80 and count - 2.
+  A channel is an optional intro, then one endless `Ffor 255` ... `Fnext`, or `Fstop`; no other loop,
+  `Fgoto` or drum map is used. Channels may start their loops at different ticks, with one period.
+- Rebuilt from the text 57/57, and from the MIDI to the same music (`_song.py`, `docs/assets.md`).
 
 ### BFX: effect bank (`fx_header_t`)
 
