@@ -11,8 +11,8 @@
 .section .text, "ax"
 
 glabel entrypoint
-    lui        $sp, %hi(D_8006F5F8)
-    addiu      $sp, $sp, %lo(D_8006F5F8)
+    lui        $sp, %hi(gBootStack + 0x2000)
+    addiu      $sp, $sp, %lo(gBootStack + 0x2000)
     lui        $t0, %hi(main_BSS_START)
     addiu      $t0, $t0, %lo(main_BSS_START)
     lui        $t1, %hi(main_BSS_END)

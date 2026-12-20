@@ -11008,3 +11008,5 @@ date,old,new,reason
 2026-12-19,drawPointer,drawPointer__8RouteMap,a free function with a RouteMap* first argument: a method
 2026-12-19,setScreenCamera,setScreenCamera__8RouteMap,a free function with a RouteMap* first argument: a method
 2026-12-19,drawMapModel,drawMapModel__8RouteMap,a free function with a RouteMap* first argument: a method
+2026-12-19,D_800B1700,seg2_VRAM,seg2's load address: the linker script's own symbol
+2026-12-19,addr_80129690,seg3_VRAM,seg3's load address: the linker script's own symbol

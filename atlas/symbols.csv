@@ -3001,8 +3001,8 @@ SfxSet_ReadSmb,func,,8004E0E0,8004E120,,src/main/smb_reader,,tentative,
 SfxBank_ReadSrb,func,,8004E250,8004E290,,src/main/srb_reader,,tentative,
 rspbootTextStart,text,,8004E4A0,8004E4E0,,rsp/rspboot,global,lib,RSP boot microcode text
 gspF3DEX2_NoN_fifoTextStart,text,,8004E570,8004E5B0,,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 text (version string in its data)
-rspbootTextEnd,const,,8004E570,8004E5B0,,rsp/rspboot,global,lib,"end of rspboot's text (= gspF3DEX2_NoN_fifoTextStart), libmus __OsSchedDoTask"
-gspF3DEX2_NoN_fifoTextEnd,const,,8004F900,8004F940,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo text (= n_aspMainTextStart); N64RenderContext::vfunc60
+rspbootTextEnd,end,,8004E570,8004E5B0,,rsp/rspboot,global,lib,"end of rspboot's text (= gspF3DEX2_NoN_fifoTextStart), libmus __OsSchedDoTask"
+gspF3DEX2_NoN_fifoTextEnd,end,,8004F900,8004F940,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo text (= n_aspMainTextStart); N64RenderContext::vfunc60
 n_aspMainTextStart,text,,8004F900,8004F940,,rsp/n_aspMain,global,lib,n_audio microcode text
 Fstop,func,,80050560,800505A0,,lib/libmus/src/player,global,lib,
 Fwave,func,,80050580,800505C0,,lib/libmus/src/player,global,lib,
@@ -3588,7 +3588,7 @@ D_80076D74,data,,80076D74,80076E24,,pad/main_80076D74,,auto,linker padding after
 gSfxRegistry,data,,80076D80,80076E30,,src/main/sfx_registry,global,tentative,Unk_8004DDA0* the sound registry (set by its constructor)
 D_80076D84,data,,80076D84,80076E34,,pad/main_80076D84,,auto,linker padding after tu_4E790's .data
 gspF3DEX2_NoN_fifoDataStart,data,,80076D90,80076E40,0x420,rsp/gspF3DEX2_NoN_fifo,global,lib,F3DEX2.NoN fifo 2.08 data
-gspF3DEX2_NoN_fifoDataEnd,const,,800771B0,80077260,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo data (= n_aspMainDataStart); N64RenderContext::vfunc60
+gspF3DEX2_NoN_fifoDataEnd,end,,800771B0,80077260,,rsp/gspF3DEX2_NoN_fifo,global,lib,end of F3DEX2.NoN fifo data (= n_aspMainDataStart); N64RenderContext::vfunc60
 n_aspMainDataStart,data,,800771B0,80077260,0x2B0,rsp/n_aspMain,global,lib,n_audio microcode data
 jumptable,data,,80077460,80077510,,lib/libmus/src/player,global,lib,
 D_80077514,data,,80077514,800775C4,,pad/main_80077514,,auto,linker padding after player's .data
@@ -3792,7 +3792,7 @@ __MotorDataBuf,bss,,800B14B0,800B1560,0x100,lib/libultra/src/io/motor,static,lib
 __osPfsPifRam,bss,,800B15B0,800B1660,0x40,lib/libultra/commons/pfsisplug,global,lib,
 __osPfsInodeCache,bss,,800B15F0,800B16A0,0x100,lib/libultra/commons/contpfs,global,lib,
 __osFinalrom,bss,,800B16F0,800B17A0,0x4,lib/libultra/commons/initialize,global,lib,
-D_800B1700,const,,800B1700,800B17B0,,src/seg2/game_session_frame,,auto,"seg2's load address (the seg2 loader's DMA target, boot/entry); its first literal, ""NULL"", is unused"
+seg2_VRAM,segsym,,800B1700,800B17B0,,,,named,"seg2's load address (the seg2 loader's DMA target, boot/entry); its first literal, ""NULL"", is unused"
 D_800B1708,rodata,,800B1708,800B17B8,,src/seg2/game_session_frame,,auto,
 D_800B1710,rodata,,800B1710,800B17C0,,src/seg2/game_session_frame,,auto,
 D_800B1718,rodata,,800B1718,800B17C8,,src/seg2/game_session_frame,,auto,
@@ -5628,6 +5628,7 @@ _vt.12Unk_800BD7A0,rodata,,800BD7A0,800BD8A0,,src/seg2/empty_virtuals,,auto,obje
 D_800BD7D0,rodata,,800BD7D0,800BD8D0,,link/seg2_ctors,,auto,
 addr_800BD7E0,const,,800BD7E0,800BD8E0,,link/seg2_ctors,,auto,end of seg2's static-destructor list (empty; = its start runFrame__11GameSession) in func_80007CB8
 runFrame__11GameSession,func,,800BD7E0,800BD8E0,,src/seg2/game_session_frame,,tentative,
+seg2_DTORS_START,const,,800BD7E0,800BD8E0,,link/seg2_ctors,,tentative,"end of seg2's static-constructor list and start of its (empty) destructor list: Seg2_RunConstructors, Seg2_RunDestructors"
 update__11GameSession,func,,800BDC7C,800BDD7C,,src/seg2/game_session_frame,,tentative,
 startLevel__11GameSession,func,,800BE768,800BE86C,,src/seg2/game_session_frame,,tentative,
 Game_EndState,func,,800BE8D8,800BE9DC,,src/seg2/game_session_frame,,tentative,
@@ -8528,7 +8529,7 @@ sEdge0,bss,,80129660,80129870,0xC,src/seg2/gol_bounding_volume,static,tentative,
 sEdge1,bss,,80129670,80129880,0xC,src/seg2/gol_bounding_volume,static,tentative,scratch vector of the ray test
 sHitNormal,bss,,80129680,80129890,0xC,src/seg2/gol_bounding_volume,static,tentative,scratch vector of the ray test
 D_80129690,rodata,,80129690,801298A0,,src/seg3/cinema_element,literal,auto,""": unable to find jointed model"""
-addr_80129690,const,,80129690,801298A0,,,,auto,seg3's load address (game_state's DMA target; the end of seg2's clear in game_context)
+seg3_VRAM,segsym,,80129690,801298A0,,,,named,seg3's load address (game_state's DMA target; the end of seg2's clear in game_context)
 D_801296B0,rodata,,801296B0,801298C0,,src/seg3/cinema_element,literal,auto,
 D_801296B4,rodata,,801296B4,801298C4,,src/seg3/cinema_element,literal,auto,
 D_801296CC,rodata,,801296CC,801298DC,,src/seg3/cinema_element,literal,auto,

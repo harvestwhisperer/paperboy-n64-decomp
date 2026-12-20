@@ -9383,7 +9383,7 @@ gSfxBankList = 0x80076D70;
 D_80076D74 = 0x80076D74;
 gSfxRegistry = 0x80076D80;
 D_80076D84 = 0x80076D84;
-gspF3DEX2_NoN_fifoDataStart = 0x80076D90; // size:0x420
+gspF3DEX2_NoN_fifoDataStart = 0x80076D90; // size:0x420 name_end:gspF3DEX2_NoN_fifoDataEnd
 n_aspMainDataStart = 0x800771B0; // size:0x2B0
 jumptable = 0x80077460;
 D_80077514 = 0x80077514;
@@ -9863,16 +9863,14 @@ D_801295F4 = 0x801295F4;
 D_8012961C = 0x8012961C;
 
 // ---- RSP microcode (textbin labels) (3) ----
-rspbootTextStart = 0x8004E4A0;
-gspF3DEX2_NoN_fifoTextStart = 0x8004E570;
+rspbootTextStart = 0x8004E4A0; // name_end:rspbootTextEnd
+gspF3DEX2_NoN_fifoTextStart = 0x8004E570; // name_end:gspF3DEX2_NoN_fifoTextEnd
 n_aspMainTextStart = 0x8004F900;
 
-// ---- segment symbols (defined by the linker script) (5) ----
+// ---- segment symbols (defined by the linker script) (6) ----
 seg2_ROM_START = 0x00079AE0; // absolute:True
 seg3_ROM_START = 0x000F19C0; // absolute:True
 jam_ROM_START = 0x001106A0; // absolute:True
 romfill_ROM_START = 0x00BDE740; // absolute:True
+seg2_VRAM = 0x800B1700; // absolute:True
 seg3_VRAM_END = 0x80148370; // absolute:True
-
-// ---- constants (addresses code builds, not symbols) (1) ----
-D_800B1700 = 0x800B1700; // ignore:true

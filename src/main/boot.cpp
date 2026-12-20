@@ -8,7 +8,7 @@
 #include "src/main/pak_note_name.h"
 // The heap's size, set by the main thread.
 s32 gHeapSize = 0;
-// The boot stack: entrypoint starts with $sp at its end (D_8006F5F8, the padding after it).
+// The boot stack: entrypoint starts with $sp at its end.
 u64 gBootStack[0x2000 / sizeof(u64)] = { 0 };
 static u8 sArgBuffer[0x100];
 static s32 sArgc;

@@ -6,7 +6,7 @@
   jointed model), found by name while the cinema player (cinema_scene) parses its `.ceb` file, or
   handed over by a movie event. Also `CinemaEffect`, the player's named binding of an element,
   whose methods forward one kind of movie event each to the element.
-- Strings: ": unable to find jointed model" (`D_80129690`; seg3's load address, `addr_80129690`, is the
+- Strings: ": unable to find jointed model" (`D_80129690`; seg3's load address, `seg3_VRAM`, is the
   same), ": unable to find model", ": unable to find bsp model",
   `""` (`__assert`).
 - Data owned: `.rodata` only: the strings, the vtable `_vt.13CinemaElement` (compiled),

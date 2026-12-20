@@ -431,6 +431,8 @@ with open(input_filename, mode="r") as input_file:
             preprocessed.append("\t.align 4\n")
         elif int(size) > 4:
             preprocessed.append("\t.align 3\n")
+        elif int(size) % 2 == 0:  # so that a word after a 2-byte one is aligned in any layout
+            preprocessed.append(f"\t.align {2 if int(size) == 4 else 1}\n")
 
     for (symbol, size) in lcomm_symbols:  # statics stay local to the object
         bss_align(size)

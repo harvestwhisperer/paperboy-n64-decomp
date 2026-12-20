@@ -95,6 +95,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 - Each game TU is a `cpp` subsegment: `src/<seg>/tu_<rom>.cpp` of `INCLUDE_ASM`/`INCLUDE_RODATA`
   stubs from `tools/gen_c.py` (never hand-edit a stub-only file; it is regenerated). After a cut:
   `make split` both versions, `tools/gen_c.py`, split again (asm moves to `nonmatchings/`).
+- Never rely on the original layout in C or asm: no fixed addresses, no "the label after this array",
+  no function's address as the end of something else. Segment addresses are the linker script's
+  symbols (`segment_symbols.h`); a binary object's end is an atlas `end` row.
 
 ## Assets
 

@@ -139,7 +139,11 @@ Open from phase 5:
   (`tu_4B2F0`), operator new/delete (`tu_4BF70`), the player class (`tu_CA860`): phase 8
 - [x] libultra/libmus/n_audio `.data`/`.bss` owners from the library objects (phase 6), not
   from the monotone assignment; libc keeps the assigned ones until it is C
-- [x] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol
+- [x] `D_800B1700` (seg2's start, used by `boot/entry` and the seg2 loader) as a linker symbol:
+  the linker script's own `seg2_VRAM`, like `seg3_VRAM`
+- [x] References that held only by position: the boot stack's end (`gBootStack + 0x2000`), the end of
+  seg2's constructor list (`seg2_DTORS_START`, was the address of `GameSession::runFrame`), the
+  microcode ends (atlas kind `end`: labels in their objects)
 
 ## 6. C skeleton
 - [x] Game TUs are `cpp` subsegments: `src/<seg>/tu_<rom>.cpp` of `INCLUDE_ASM`/`INCLUDE_RODATA`

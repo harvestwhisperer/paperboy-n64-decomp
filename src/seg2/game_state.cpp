@@ -23,12 +23,12 @@ s32 gSeg3HeapId = 0;
 
 // Loads seg3 (cleared, then read from the ROM) and starts its subsystems.
 void GameState::loadSeg3() {
-    u32 size = seg3_VRAM_END - addr_80129690;
-    memset(addr_80129690, 0, size);
-    osInvalDCache(addr_80129690, size);
-    osInvalICache(addr_80129690, size);
+    u32 size = seg3_VRAM_END - seg3_VRAM;
+    memset(seg3_VRAM, 0, size);
+    osInvalDCache(seg3_VRAM, size);
+    osInvalICache(seg3_VRAM, size);
     OSMesgQueue* mq = &gGameContextPtr->dmaQueue;
-    osPiStartDma(&gGameContextPtr->dmaIoMesg, OS_MESG_PRI_NORMAL, OS_READ, (u32)seg3_ROM_START, addr_80129690,
+    osPiStartDma(&gGameContextPtr->dmaIoMesg, OS_MESG_PRI_NORMAL, OS_READ, (u32)seg3_ROM_START, seg3_VRAM,
                  jam_ROM_START - seg3_ROM_START, mq);
     osRecvMesg(mq, NULL, OS_MESG_BLOCK);
     World_SetHeapId(gGameHeap);
@@ -133,7 +133,7 @@ void GameState::freeSeg3Heap() {
 
 // Makes seg3's memory a heap (gSeg3HeapId) while seg3 is not loaded.
 void GameState::bindSeg3Heap() {
-    gSeg3HeapId = gHeapPool.bind((jam_ROM_START - seg3_ROM_START) & ~3, (u8*)addr_80129690, 3);
+    gSeg3HeapId = gHeapPool.bind((jam_ROM_START - seg3_ROM_START) & ~3, (u8*)seg3_VRAM, 3);
     gSeg3HeapBound = 1;
 }
 

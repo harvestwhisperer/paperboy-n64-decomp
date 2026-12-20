@@ -1125,7 +1125,7 @@ us_vram	name	section	tu	basis	referenced_by
 800B15F0	__osPfsInodeCache	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/io/contpfs
 800B16F0	__osFinalrom	bss	lib/libultra/src/io/motor	conflict	lib/libultra/src/os/initialize
 800B16F4	D_800B16F4	bss	lib/libultra/src/io/motor	inside	
-800B1700	D_800B1700	rodata	src/seg2/game_session_frame	conflict	boot/entry
+800B1700	seg2_VRAM	rodata	src/seg2/game_session_frame	conflict	boot/entry
 800B1708	D_800B1708	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 800B1710	D_800B1710	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame
 800B1718	D_800B1718	rodata	src/seg2/game_session_frame	ref	src/seg2/game_session_frame

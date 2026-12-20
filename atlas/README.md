@@ -55,10 +55,13 @@ Columns: `name,kind,seg,us,pal,size,tu,scope,status,notes`
 - **kind** — `func`, `text` (a non-function label in `.text`: the start of an RSP microcode
   `textbin`), `data`, `rodata`, `bss`, or `const`: an address that code builds with
   `%hi/%lo` but uses as a plain number (e.g. a cache-loop bound). `gen` emits it with
-  `ignore:true`, so splat never makes a label there. Name: `addr_<vram>`, or the library's name
-  for a linker-defined symbol (`rspbootTextEnd`) or a weak alias (`sinf` = `__sinf`): a const at
-  another row's address is only defined in `const_syms.ld`, never given to splat. `segsym`: a segment
-  symbol the splat linker script defines (`seg3_ROM_START`) that code builds with `%hi/%lo`
+  `ignore:true`, so splat never makes a label there. Name: `addr_<vram>`, the library's name
+  for a weak alias (`sinf` = `__sinf`), or a linker-style name (`seg2_DTORS_START`): a const at
+  a label's address is only defined in `const_syms.ld`, never given to splat. Prefer one of the next
+  two kinds, whose value follows the object or segment. `end`: the label after the last byte of a
+  binary object (`rspbootTextEnd`; tu = the object's); `gen` gives it to splat as the object's
+  `name_end:`, so it is defined in the object. `segsym`: a segment
+  symbol the splat linker script defines (`seg3_ROM_START`, `seg2_VRAM`) that code builds with `%hi/%lo`
   (DMA sources); `gen` emits it with `absolute:True`, so splat names it and leaves its definition
   to the linker script.
 - **seg** — blank. The code segments (`main`, `seg2`, `seg3`) have disjoint vram, so an address is

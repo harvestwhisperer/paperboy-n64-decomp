@@ -56,11 +56,11 @@ f32 gCameraFar = 127.0f;
 GameContext* gGameContextPtr = NULL;
 
 void GameContext::mainLoop() {
-    s32 size = (s32)(addr_80129690 - D_800B1700);
-    memset(D_800B1700, 0, size);
-    osInvalDCache(D_800B1700, size);
-    osInvalICache(D_800B1700, size);
-    osPiStartDma(&this->dmaIoMesg, 0, 0, (u32)seg2_ROM_START, D_800B1700, (s32)(seg3_ROM_START - seg2_ROM_START),
+    s32 size = (s32)(seg3_VRAM - seg2_VRAM);
+    memset(seg2_VRAM, 0, size);
+    osInvalDCache(seg2_VRAM, size);
+    osInvalICache(seg2_VRAM, size);
+    osPiStartDma(&this->dmaIoMesg, 0, 0, (u32)seg2_ROM_START, seg2_VRAM, (s32)(seg3_ROM_START - seg2_ROM_START),
                  &this->dmaQueue);
     osRecvMesg(&this->dmaQueue, NULL, OS_MESG_BLOCK);
 
@@ -214,7 +214,7 @@ void GameContext::shutdown() {
 
 void Seg2_RunConstructors(void) {
     InitFunc* p = (InitFunc*)D_800BD7D0;
-    InitFunc* end = (InitFunc*)GameSession_RunFrameAddr;
+    InitFunc* end = (InitFunc*)seg2_DTORS_START;
     if (p < end) {
         do {
             if (*p != NULL) {
@@ -226,7 +226,7 @@ void Seg2_RunConstructors(void) {
 }
 
 void Seg2_RunDestructors(void) {
-    InitFunc* p = (InitFunc*)GameSession_RunFrameAddr;
+    InitFunc* p = (InitFunc*)seg2_DTORS_START;
     InitFunc* end = (InitFunc*)addr_800BD7E0;
     if (p < end) {
         do {

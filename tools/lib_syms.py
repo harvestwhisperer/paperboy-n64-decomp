@@ -421,7 +421,7 @@ def cmd_apply(dry: bool) -> int:
                 if by_name[n][ref] and int(by_name[n][ref], 16) != a:
                     notes.append(f"{tu}: external {n} at {a:08X}, atlas {by_name[n][ref]}")
                 continue
-            hit = [x for x in rows if x[ref] and int(x[ref], 16) == a and x["kind"] != "const"]
+            hit = [x for x in rows if x[ref] and int(x[ref], 16) == a and x["kind"] not in ("const", "segsym", "end")]
             if len(hit) == 1 and hit[0]["status"] == "auto" and (hit[0]["name"], n) not in renames:
                 renames.append((hit[0]["name"], n))
             elif not hit:

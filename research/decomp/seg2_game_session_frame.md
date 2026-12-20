@@ -6,7 +6,7 @@
   (update__11GameSession: the session's per-frame work, a 110-case switch on the UI's commands,
   "Map: On/Off", "Arrows: On/Off", "SBTY", "SPNP", "TITLES"), the level start
   (startLevel__11GameSession) and accessors.
-- Strings: "NULL" first (D_800B1700, used by no function here: a header's inline literal),
+- Strings: "NULL" first (seg2_VRAM, used by no function here: a header's inline literal),
   "PARG", "PAGA", "PAGM", "TUDY", "TOP", "NMC0", "NMD0", ....
 - Data: `.rodata` jtbl_800B1780, then the vtable `_vt.11GameSession` (0x800B1938..0x800B19D0).
   `.data` `gSelectedLevel`: one 0 word, then 12 bytes of junk (code).
@@ -29,7 +29,7 @@ order.
   `GameSubContext::pad15C` is the picked level's flag count (`countLevelFlags`); `RouteMap::pad64` the
   pause menu's map flag ("Map: On").
 - `gSelectedLevel` is read as a byte (`lbu` of its low byte) by `countLevelFlags`/`isLevelOpen`.
-- `D_800B1700` is a `const` row: seg2's load address.
+- `seg2_VRAM` is a `const` row: seg2's load address.
 - `GameSubContext::pad15C` is a `u8` (`update` stores it with `sb`; the three readers cast it): the picked level's flag
   count. `GameSubContext::unkFC` is read signed (`lb`, `blez`) in `runFrame`.
 

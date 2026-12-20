@@ -8,8 +8,6 @@
 #include "src/main/music_player.h"
 #include "src/main/pak_note_name.h"
 #include "src/main/name_utils.h"
-// This TU defines GameSession::runFrame (game_session_frame.h hides the address alias here).
-#define GAME_SESSION_FRAME_TU
 #include "src/seg2/game_session_frame.h"
 #include "src/seg2/game_session.h"
 #include "src/seg2/level_table.h"

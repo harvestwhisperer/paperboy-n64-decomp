@@ -4,7 +4,7 @@
 - Purpose: `GameContext` (paperboy-n64's name, behaviour) creates the app (`N64App`)
   with the title `Paperboy` and the archive name `gArchiveName` (`"game.jam"`), sets the display
   mode, starts the audio manager (`GameMusic`, dir `GAMEDATA\AUDIO`, 0x14 channels), DMAs
-  seg2 in (`seg2_ROM_START`..`seg3_ROM_START` → `D_800B1700`..`D_80129690`), sets every
+  seg2 in (`seg2_ROM_START`..`seg3_ROM_START` → `seg2_VRAM`..`D_80129690`), sets every
   subsystem's heap id, runs seg2's static constructors (`Seg2_RunConstructors`), loops
   `Game_RunState` (the game state machine, `game_state_machine`) while `unk54.unkB4`, then runs seg2's
   (empty) destructor list.

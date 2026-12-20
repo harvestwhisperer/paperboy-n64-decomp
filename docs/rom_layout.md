@@ -19,7 +19,7 @@ Addresses are `us` unless noted; `pal` in brackets where it differs. The splat c
 ## Boot
 
 IPL3 copies ROM 0x1000–0x101000 to 0x80000400 and jumps to `entrypoint`. The stub sets `$sp` to
-`D_8006F5F8` (a stack inside main's `.data`), zeroes main's `.bss` (`main_BSS_START` –
+the end of `gBootStack` (0x2000 bytes in main's `.data`), zeroes main's `.bss` (`main_BSS_START` –
 `main_BSS_END`), runs a second clear loop over an empty range, and calls `boot`
 [0x8000FE94]. The 1 MB IPL3 copy also brings in the start of seg2's ROM, which the `.bss` clear
 then overwrites; seg2 and seg3 are loaded by code:
@@ -162,7 +162,7 @@ right after junk is preferred), and
   used from another TU are vtables that a constructor elsewhere stores (`_vt.11N64Platform`, three in
   seg2, ...), tables shared by related classes in neighbouring TUs (`_vt.10N64Texture`, ...), libultra
   tables shared by two objects (`__osRcpImTable`-like `__osRcpImTable`, cosf/sinf), the linker lists,
-  and the load addresses of seg2 (`D_800B1700`, = the end of main's `.bss`) and seg3
+  and the load addresses of seg2 (`seg2_VRAM`, = the end of main's `.bss`) and seg3
   (`D_80129690`).
 - libgcc's `.rodata` (three copies of a 256-byte table, 0x80005680) precedes libultra's, though
   libgcc's `.text` follows libultra's.
@@ -183,7 +183,8 @@ in one TU and in TU order. seg2's list is 0x800BD7D0 (one entry, `LevelTable_Ini
 ## Linker-defined symbols
 
 Code builds four ROM offsets with `%hi/%lo`; they are splat's segment symbols (atlas kind
-`segsym`, defined by the generated linker script): `seg2_ROM_START`, `seg3_ROM_START`
+`segsym`, defined by the generated linker script; so are the load addresses `seg2_VRAM`, `seg3_VRAM` and
+the heap's start `seg3_VRAM_END`): `seg2_ROM_START`, `seg3_ROM_START`
 (= seg2's end), `jam_ROM_START` (= seg3's end), `romfill_ROM_START` (= the archive's end).
 `D_72C30` (0x00072C30) is the physical address of `gOrthoMtx`, a matrix in main's `.data`
 (RSP DMA): a `K0_TO_PHYS` the linker computed; still an `undefined_syms_auto` entry.
