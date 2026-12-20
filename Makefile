@@ -5,7 +5,7 @@
 #   make all-versions                      split + build + verify every version
 #   make SHIFTABLE=1 [VERSION=...]         the shiftable ROM, build/<ver>/shift/ (docs/shiftable.md)
 #   make shift-check [VERSION=...]         shiftable and moved test ROMs: every address must move
-#   make boot-test [VERSION=...]           those ROMs in mupen64plus against the matching one
+#   make boot-test [VERSION=...]           those ROMs in mupen64plus against the retail one
 #   make progress [VERSION=...]           matched/asm/library share of the code (verified build)
 #   make assets                            convert the archive's files to assets/extract/ (docs/assets.md)
 #   make lint / clean / distclean
@@ -222,7 +222,7 @@ shift-check:
 shiftable-$(VERSION)-%:
 	@$(MAKE) --no-print-directory VERSION=$(VERSION) SHIFTABLE=$*
 
-# the matching ROM and the moved ones play the same inputs (needs mupen64plus and Pillow)
+# the retail ROM and the shiftable ones play the same inputs (needs mupen64plus and Pillow)
 boot-test: shift-check
 	$(PYTHON) tools/emu/boot_test.py -v $(VERSION)
 

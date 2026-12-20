@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Check that moved ROMs moved every address: nothing in the code or data is hard-coded.
 
-    tools/shift_check.py VERSION [LAYOUT ...]        (layouts: shift shift-pad shift-scatter)
+    tools/shift_check.py VERSION [--base LAYOUT] [LAYOUT ...]
+        (layouts: shift shift-pad shift-scatter)
+    --base: compare with this layout, not the matching build (for a branch whose code has changed)
     -v: list the %lo relocations whose %hi was not found
 
-Compares the matching build (build/<ver>/) with each shiftable layout (build/<ver>/<layout>/,
+Compares the matching build (build/<ver>/; or --base) with each shiftable layout (build/<ver>/<layout>/,
 `make shift-check`), object section by object section:
 
 1. a word without a relocation is the same in both;
@@ -216,7 +218,7 @@ def check(ver: str, old: Build, layout: str) -> int:
     by = len({m[2] - m[0] for m in moves})
     print(f"{ver} {layout}: {len(moves)} sections moved by {by} distances; "
           + ", ".join(f"{v} {k}" for k, v in count.items())
-          + f"; heap 0x{0x80400000 - new.syms['seg3_VRAM_END']:X} (retail 0x{0x80400000 - hi:X}); {len(problems)} problem(s)")
+          + f"; heap 0x{0x80400000 - new.syms['seg3_VRAM_END']:X} (base 0x{0x80400000 - hi:X}); {len(problems)} problem(s)")
     return len(problems)
 
 
@@ -227,8 +229,14 @@ ANCHORS = {ln.split("\t")[0] for ln in (ROOT / "config/shift_syms.tsv").read_tex
 def main() -> int:
     if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
-    old = Build(sys.argv[1])
-    return 1 if sum([check(sys.argv[1], old, la) for la in [x for x in sys.argv[2:] if x != "-v"] or LAYOUTS]) else 0
+    args = [x for x in sys.argv[2:] if x != "-v"]
+    base = ""
+    if "--base" in args:
+        i = args.index("--base")
+        base = args[i + 1]
+        del args[i:i + 2]
+    old = Build(sys.argv[1], base)
+    return 1 if sum([check(sys.argv[1], old, la) for la in args or LAYOUTS if la != base]) else 0
 
 
 if __name__ == "__main__":

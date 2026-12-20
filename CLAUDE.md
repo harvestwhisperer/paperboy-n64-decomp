@@ -39,7 +39,7 @@ make lint                                   # atlas, stub and section checks
 make progress                               # matched/library share of the code (verified build)
 make SHIFTABLE=1 VERSION=us                 # the shiftable ROM (docs/shiftable.md)
 make shift-check VERSION=us                 # moved layouts: every address must move
-make boot-test VERSION=us                   # and play like the matching ROM in mupen64plus
+make boot-test VERSION=us                   # and play like the retail ROM in mupen64plus
 make assets                                 # convert the archive's files to assets/extract/
 make assets-check                           # round trip: convert, rebuild, same bytes
 ```
@@ -50,7 +50,9 @@ ROMs (`baserom.z64` = `us`, `baserom.pal.z64`) sit in the repo root, untracked. 
 ## Branches
 
 - `master`: the matching build only. Fixes and names that hold for the matching ROM go there.
-- `dev` (this branch): `master` plus the shiftable build. Merge `master` into it, never back.
+- `dev`: `master` plus the shiftable build, with the game's code unchanged. Merge `master` into it,
+  never back.
+- `dev-qol`: `dev` plus changes to the game itself. Merge `dev` into it, never back.
 
 ## Hard rules
 

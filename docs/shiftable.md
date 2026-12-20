@@ -33,7 +33,7 @@ A C reference to a `const` without a row in `config/shift_syms.tsv` is an undefi
   of the code segments with the matching ROM: pointers, jumps and `%hi`/`%lo` pairs must give the
   place their target moved to, and nothing without a relocation may hold an address.
 - `make boot-test` plays `tools/emu/boot.input` on those ROMs in mupen64plus (no window) and
-  compares the screenshots with the matching ROM's: boot, menus, the first level, its exit and a
+  compares the screenshots with the retail ROM's: boot, menus, the first level, its exit and a
   second start. mupen64plus tolerates misaligned accesses and odd RSP input: the verdict on
   alignment needs ares or hardware.
 
@@ -45,10 +45,10 @@ retail the boot test passes; at 0xBED0 (48 KB) the game stops drawing after "Exi
 0x17ED0 (96 KB) it stops after the logos. Other levels may need more, so treat 36 KB as an upper bound.
 With the heap's end at 8 MiB (the Expansion Pak; `0x400000` in `mainproc` patched to `0x800000`) the
 48 KB and 96 KB cases pass. `make shift-check` prints each layout's heap size next to retail's.
+`dev` keeps the retail limit; the branch `dev-qol` ends the heap at `osMemSize`.
 
 ## Open
 
-- [ ] Heap end from `osMemSize` in shiftable builds, so that mods can use the Expansion Pak
 - [ ] Size changes *inside* objects: an array or struct declared smaller than its use, types
   narrower than their accesses, DMA and cache-line buffers that are aligned only by luck. Moving
   whole objects keeps all of these as they were, so no test here finds them
