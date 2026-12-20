@@ -13,8 +13,8 @@ The loaders replay that code (helper _cinema.py). Writes:
   world objects they use and the scene's effects they trigger;
 - `cinema/index.json`: per cinema directory, the sets, worlds, scenes, movies and every
   referenced file (missing ones are reported as problems).
-Rebuild (`tools/assets/rebuild.py cinema`): an edited CDB/CEB JSON is written back by
-_cinema.write_cdb/write_ceb from its `movie_set`/`scene` (rules there); WDB is not rebuilt.
+Rebuild (`tools/assets/rebuild.py cinema`): an edited JSON is written back by
+_cinema.write_cdb/write_ceb/write_wdb from its `movie_set`/`scene`/`world` (rules there).
 Format: research/assets/scripts.md.
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ class Refs:
 def wdb_refs(w, refs):
     out = {}
     for key, ext in WDB_FILES.items():
-        out[key] = [refs(n, ext, key) for n in w[key]]
+        out[key] = [refs(n, ext, key) for n in w.get(key, [])]
     return out
 
 
@@ -84,7 +84,7 @@ def _find(worlds, key, name):
     for wname, w in worlds:
         if w is None:
             continue
-        for i, o in enumerate(w[key]):
+        for i, o in enumerate(w.get(key, [])):
             if o.get("name") and o["name"][:8] == name[:8]:
                 return wname, i, o
     return None
@@ -98,7 +98,7 @@ def _object_files(w, o, refs_of_world):
         lod = lods[0]
         for k, key in (("model", "models"), ("skeleton", "skeletons"), ("anim_set", "anim_sets"),
                        ("bsp_tree", "bsp_trees")):
-            if k in lod and 0 <= lod[k] < len(w[key]):
+            if k in lod and 0 <= lod[k] < len(w.get(key, [])):
                 files[k] = refs_of_world[key][lod[k]] or w[key][lod[k]]
     return files
 
@@ -116,8 +116,8 @@ def resolve_cdb(cdb, worlds, wrefs, problems):
             c["world_camera"] = {"world": wname, "index": i}
             t = cam.get("target")
             w = dict(worlds)[wname]
-            if t is not None and 0 <= t < len(w["anim_entities"]):
-                c["world_camera"]["target"] = w["anim_entities"][t]["name"]
+            if t is not None and 0 <= t < len(w.get("anim_entities", [])):
+                c["world_camera"]["target"] = w["anim_entities"][t].get("name")
         for e in m.get("models", []):
             if e.get("kind") in kinds:
                 hit = _find(worlds, kinds[e["kind"]], e["model"])
@@ -306,13 +306,14 @@ def _write(path, doc):
 
 
 # the formats rebuild writes, and the document field holding the reader's JSON
-WRITERS = {"CDB": (_cinema.write_cdb, "movie_set"), "CEB": (_cinema.write_ceb, "scene")}
+WRITERS = {"CDB": (_cinema.write_cdb, "movie_set"), "CEB": (_cinema.write_ceb, "scene"),
+           "WDB": (_cinema.write_wdb, "world")}
 
 
 def rebuild(src: Path, every: bool) -> tuple:
-    """CDB and CEB files from `src/<archive path>.json`: those whose JSON differs from the
+    """CDB, CEB and WDB files from `src/<archive path>.json`: those whose JSON differs from the
     archive file's conversion (every=True: all). Only the reader's part counts (`movie_set`,
-    `scene`); `file`, the scene path, `refs` and the resolved world objects are derived."""
+    `scene`, `world`); `file`, the scene path, `refs` and the resolved world objects are derived."""
     r = Result()
     fresh = _convert(Result())
     files = {}
@@ -326,5 +327,5 @@ def rebuild(src: Path, every: bool) -> tuple:
             files[path] = fn(json.loads(f.read_text())[field])
         except (_cinema.CinemaError, FormatError, KeyError, TypeError, ValueError, AttributeError) as e:
             r.problems.append(f"{path}: {type(e).__name__}: {e}")
-    r.summary = f"{len(paths)} CDB/CEB files (WDB not rebuilt)"
+    r.summary = f"{len(paths)} CDB/CEB/WDB files"
     return r, files

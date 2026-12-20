@@ -13,7 +13,11 @@ token files; notes in research/assets/models.md):
 
 Each `read_<ext>(data)` returns plain dataclasses with the values the game stores (f32 maths
 and integer conversions as the reader does them), and raises FormatError where the game's
-parser would call parseError or read past the end.
+parser would call parseError or read past the end. What the file says beyond that (a vertex's
+floats before the game's s16 conversion, names longer than 8 characters) is kept beside it.
+
+Each `write_<ext>(json)` is the reverse, from the converted JSON (the `models` and `volumes`
+kinds), compiled as the original exporter did (`_gamedata.Writer`, gol_bin.STRUCTS).
 """
 from __future__ import annotations
 
@@ -22,20 +26,20 @@ from dataclasses import dataclass, field
 import numpy as np
 
 import gol_bin
+from _gamedata import FormatError, Writer
 
 F32 = np.float32
 F127 = F32(127.0)
 F32X = F32(32.0)
 
 
-class FormatError(Exception):
-    pass
-
-
 class _GameReader(gol_bin.Reader):
     """gol_bin.Reader whose float values are the f32 the game's readFloat returns."""
 
+    norm = None  # the signed value / 127 of the last float if it was a NORMB (its writer's number)
+
     def _flat(self, tok, raw):
+        self.norm = round(s8(raw[0]) / 127, 6) if tok == gol_bin.NORMB else None
         if tok == gol_bin.NORMB:
             return ("float", F32(raw[0]) * F32(0.007874015719))
         if tok in (gol_bin.FIX12, gol_bin.FIX5, gol_bin.SHORTF, gol_bin.FLOAT):
@@ -80,6 +84,17 @@ class Parser:
         if k != "float":
             raise FormatError(f"expected a float, got {k} {v!r}")
         return F32(v)
+
+    def read_dec(self) -> float:
+        """readFloat, as the shortest decimal that gives the same f32."""
+        return float(str(self.read_float()))
+
+    def read_both(self) -> tuple:
+        """readFloat's value, and the number the exporter wrote: they differ for a negative
+        NORMB, which the game reads unsigned (-3/127 as 253/127)."""
+        f = self.read_float()
+        dec = float(str(f))
+        return f, dec if self.r.norm is None else self.r.norm
 
     def read_str(self) -> str:
         k, v = self.r.next()
@@ -141,34 +156,41 @@ class Model:
     faces: list = field(default_factory=list)       # (a, b, c) vertex-buffer slots
     commands: list = field(default_factory=list)    # the 32-bit words readCommands stores
     command_count: int = 0                           # the array count in the file
+    written: list = field(default_factory=list)     # the vertices' numbers as the file has them
+    command_list: list = field(default_factory=list)  # the file's commands: (keyword, int...)
     keywords: list = field(default_factory=list)    # top-level keywords in file order
 
 
+# a vertex's numbers in the file: how many floats, then ints
+VERTEX_FORM = {"tex": (5, 0), "lit": (8, 0), "color": (5, 4), "position": (3, 0)}
+
+
+def make_vertex(kind: str, v: list) -> Vertex:
+    """The vertex the game stores for the numbers `v` (N64*VertexArray::read; GdbVertexArray
+    keeps the floats)."""
+    if kind == "position":
+        return Vertex(tuple(v))
+    out = Vertex(tuple(s16(x) for x in v[:3]), tuple(s16(F32(x) * F127 * F32X) for x in v[3:5]))
+    if kind == "color":
+        out.color = tuple(u8(x) for x in v[5:9])
+    elif kind == "lit":
+        out.normal = tuple(s8(F32(x) * F127) for x in v[5:8])
+    return out
+
+
 def _read_vertices(p: Parser, kind: str) -> list:
-    out = []
-    if kind == "position":  # GdbVertexArray::read: beginArray, float triples
-        n = p.begin_array()
-        for _ in range(n):
-            out.append(Vertex(tuple(p.read_float() for _ in range(3))))
-        p.expect("}")
-        return out
-    p.expect("[")
-    n = p.read_int()
-    if n == 0:
+    """The vertices' numbers as written, a list per vertex."""
+    n = p.begin_array()
+    if n == 0 and kind != "position":
         raise FormatError("empty vertex array (parseError 4)")
-    p.expect("]")
-    p.expect("{")
-    for _ in range(n):
-        pos = tuple(s16(p.read_float()) for _ in range(3))
-        st = tuple(s16(p.read_float() * F127 * F32X) for _ in range(2))
-        v = Vertex(pos, st)
-        if kind == "color":
-            v.color = tuple(u8(p.read_int()) for _ in range(4))
-        elif kind == "lit":
-            v.normal = tuple(s8(p.read_float() * F127) for _ in range(3))
-        out.append(v)
+    floats, ints = VERTEX_FORM[kind]
+    out = [[p.read_dec() for _ in range(floats)] + [p.read_int() for _ in range(ints)] for _ in range(n)]
     p.expect("}")
     return out
+
+
+# draw commands: keyword -> int arguments
+COMMAND_ARGS = {0x31: 3, 0x2D: 2, 0x2F: 1, 0x30: 0, 0x32: 1, 0x27: 1}
 
 
 def _read_commands(p: Parser, m: Model):
@@ -181,21 +203,24 @@ def _read_commands(p: Parser, m: Model):
     stack = []
     for _ in range(n):
         t = p.token()
+        if t in COMMAND_ARGS:
+            args = [p.read_int() for _ in range(COMMAND_ARGS[t])]
+            m.command_list.append((t, *args))
         if t in (0x31, 0x2D, 0x27) and cur is not None:
             words.append(cur)
             cur = None
         if t == 0x31:
-            slot, start, count = p.read_int(), p.read_int(), p.read_int()
+            slot, start, count = args
             if slot >= 0x20 or slot + count >= 0x21:
                 raise FormatError(f"vertex load {slot} {start} {count} (parseError 0x11)")
             words.append((slot & 0x3F) << 22 | ((count - 1) & 0x3F) << 16 | start & 0xFFFF)
         elif t == 0x2D:
-            start, count = p.read_int(), p.read_int()
+            start, count = args
             if count >= 0x100:
                 raise FormatError(f"triangle run of {count} (parseError 0x11)")
             words.append(0x10000000 | (count & 0xFFF) << 16 | start & 0xFFFF)
         elif t == 0x2F:
-            i = p.read_int()
+            i = args[0]
             if len(stack) >= 10:
                 raise FormatError("bone stack overflow (parseError 0x12)")
             stack.append(i)
@@ -207,9 +232,9 @@ def _read_commands(p: Parser, m: Model):
             # the game reloads refStack[depth - 1] after the decrement (the entry below)
             cur = 0x50000000 | (stack[-1] if stack else 0) & 0xFFFFFF
         elif t == 0x32:
-            cur = 0x50000000 | p.read_int() & 0xFFFFFF
+            cur = 0x50000000 | args[0] & 0xFFFFFF
         elif t == 0x27:
-            words.append(0x40000000 | p.read_int() & 0xFFFFFF)
+            words.append(0x40000000 | args[0] & 0xFFFFFF)
         else:
             raise FormatError(f"unknown command {t!r} (parseError 0)")
     if p.token() != "}":
@@ -235,7 +260,8 @@ def read_gdb(data: bytes) -> Model:
             if m.vertex_kind:
                 raise FormatError("second vertex array (parseError 0x12)")
             m.vertex_kind = GDB_VERTEX_KINDS[t]
-            m.vertices = _read_vertices(p, m.vertex_kind)
+            m.written = _read_vertices(p, m.vertex_kind)
+            m.vertices = [make_vertex(m.vertex_kind, v) for v in m.written]
         elif t == 0x2D:
             if m.faces:
                 raise FormatError("second index array (parseError 0x12)")
@@ -249,7 +275,7 @@ def read_gdb(data: bytes) -> Model:
             seen_cmd = True
             _read_commands(p, m)
         elif t == 0x33:
-            m.scale = float(p.read_float())
+            m.scale = p.read_dec()
             m.has_scale = True
         else:
             raise FormatError(f"unknown GDB keyword {t!r} (parseError 0)")
@@ -337,10 +363,10 @@ def read_sdb(data: bytes) -> list:
             p.expect("{")
             while (k := p.token()) != "}":
                 if k == 0x28:
-                    b.pos = tuple(float(p.read_float()) for _ in range(3))
+                    b.pos = tuple(p.read_dec() for _ in range(3))
                     b.has_pos = True
                 elif k == 0x29:
-                    b.quat = tuple(float(p.read_float()) for _ in range(4))
+                    b.quat = tuple(p.read_dec() for _ in range(4))
                     b.has_rot = True
                 elif k == 0x2A:
                     b.parent_name = p.read_str()[:8]
@@ -375,7 +401,7 @@ class Anim:
     speed_raw: int = 0         # 0x2F: speed = raw * 0.001 (time units per update step)
     vel: tuple = (0.0, 0.0, 0.0)          # 0x30
     bounds: tuple = (0.0, 0.0, 0.0, 5e36)  # 0x31 centre, radius
-    pos: tuple = (0.0, 0.0, 0.0)          # 0x32
+    pos: tuple | None = None              # 0x32 (absent: 0 0 0)
     keywords: list = field(default_factory=list)
 
 
@@ -383,6 +409,7 @@ class Anim:
 class AnimSet:
     offsets: list = field(default_factory=list)    # 0x28 Vec3f
     rotations: list = field(default_factory=list)  # 0x29 Quat4b: (s8)(f * 127) x4
+    written: dict = field(default_factory=dict)    # "pos", "rot": both arrays as the exporter wrote them
     times: list = field(default_factory=list)      # 0x2A u16
     tracks: list = field(default_factory=list)     # 0x2B
     anims: list = field(default_factory=list)      # 0x2C
@@ -399,9 +426,13 @@ def read_adb(data: bytes) -> AnimSet:
                 if k in (0x28, 0x29, 0x2A):
                     n = p.begin_array()
                 if k == 0x28:
-                    a.offsets = [tuple(float(p.read_float()) for _ in range(3)) for _ in range(n)]
+                    vals = [[p.read_both() for _ in range(3)] for _ in range(n)]
+                    a.offsets = [tuple(float(str(f)) for f, _ in v) for v in vals]
+                    a.written["pos"] = [tuple(w for _, w in v) for v in vals]
                 elif k == 0x29:
-                    a.rotations = [tuple(s8(p.read_float() * F127) for _ in range(4)) for _ in range(n)]
+                    vals = [[p.read_both() for _ in range(4)] for _ in range(n)]
+                    a.rotations = [tuple(s8(f * F127) for f, _ in q) for q in vals]
+                    a.written["rot"] = [tuple(w for _, w in q) for q in vals]
                 elif k == 0x2A:
                     a.times = [p.read_int() & 0xFFFF for _ in range(n)]
                 else:
@@ -430,11 +461,11 @@ def read_adb(data: bytes) -> AnimSet:
                     elif k == 0x2F:
                         an.speed_raw = p.read_int()
                     elif k == 0x30:
-                        an.vel = tuple(float(p.read_float()) for _ in range(3))
+                        an.vel = tuple(p.read_dec() for _ in range(3))
                     elif k == 0x31:
-                        an.bounds = tuple(float(p.read_float()) for _ in range(4))
+                        an.bounds = tuple(p.read_dec() for _ in range(4))
                     elif k == 0x32:
-                        an.pos = tuple(float(p.read_float()) for _ in range(3))
+                        an.pos = tuple(p.read_dec() for _ in range(3))
                     else:
                         raise FormatError(f"unknown animation keyword {k!r} (parseError 0)")
                 a.anims.append(an)
@@ -458,11 +489,23 @@ def quat_b(q4) -> tuple:
     return tuple(float(F32(c) * k) for c in q4)
 
 
-def track_keys(a: AnimSet, tr: Track, which: str) -> list:
-    """[(time, value)] of a track's rotation ("rot") or offset ("pos") keys."""
-    if which == "rot":
-        return [(a.times[tr.rot_time + j], quat_b(a.rotations[tr.rot_start + j])) for j in range(tr.rot_count)]
-    return [(a.times[tr.pos_time + j], a.offsets[tr.pos_start + j]) for j in range(tr.pos_count)]
+def game_rot(raw) -> tuple:
+    """The bytes the game stores for a rotation key's file bytes: (s8)(f * 127) of the decoded
+    floats truncates, so some end one unit nearer to 0."""
+    return tuple(s8(F32(x & 0xFF) * F32(0.007874015719) * F127) for x in raw)
+
+
+def track_keys(a: AnimSet, tr: Track, which: str, written: bool = False) -> list:
+    """[(time, value)] of a track's rotation ("rot") or offset ("pos") keys: the game's values,
+    or (`written`) the exporter's, which `write_adb` takes."""
+    start, time, count = ((tr.rot_start, tr.rot_time, tr.rot_count) if which == "rot" else
+                          (tr.pos_start, tr.pos_time, tr.pos_count))
+    if written:
+        vals = a.written[which]
+    else:
+        vals = a.rotations if which == "rot" else a.offsets
+    return [(a.times[time + j], quat_b(vals[start + j]) if which == "rot" and not written else vals[start + j])
+            for j in range(count)]
 
 
 # ================================================================ ODB
@@ -480,7 +523,7 @@ class OdbRecord:
 class Odb:
     table: list | None = None            # 0x2C: the animation-state keyword of each animation index
                                          # (a value token: (its token type, value))
-    records: list = field(default_factory=list)  # 0x2D
+    records: list | None = None          # 0x2D
 
 
 def read_odb(data: bytes) -> Odb:
@@ -514,7 +557,7 @@ def read_odb(data: bytes) -> Odb:
                     elif k == 0x2F:
                         r.value = p.read_int()
                     elif k in (0x30, 0x31, 0x32):
-                        v = tuple(float(p.read_float()) for _ in range(3))
+                        v = tuple(p.read_dec() for _ in range(3))
                         setattr(r, {0x30: "pos", 0x31: "dir", 0x32: "up"}[k], v)
                     elif k is None:
                         raise FormatError("truncated record")
@@ -558,7 +601,7 @@ def read_bvb(data: bytes) -> Bvb:
             p.expect("}")
         elif t == 0x34:
             n = p.begin_array()
-            b.vertices = [tuple(float(p.read_float()) for _ in range(3)) for _ in range(n)]
+            b.vertices = [tuple(p.read_dec() for _ in range(3)) for _ in range(n)]
             p.expect("}")
         elif t == 0x2D:
             n = p.begin_array()
@@ -587,11 +630,11 @@ def read_bvb(data: bytes) -> Bvb:
                             raise FormatError(f"node child {v} (parseError 0)")
                         ch.append({-1: 0xFFFF, -2: 0xFFFE}.get(v, v & 0xFFFF))
                 if t == 0x8B:
-                    vals = [float(p.read_float()) for _ in range(4)]
+                    vals = [p.read_dec() for _ in range(4)]
                     normal, d = tuple(vals[:3]), vals[3]
                 else:
-                    k30 = F32(1.0) / F32(1 << 30)
-                    normal = tuple(float(F32(p.read_int()) * k30) for _ in range(3))
+                    # the game keeps (f32)n * 2^-30; n / 2^30 here is exact (a double holds it)
+                    normal = tuple(p.read_int() / (1 << 30) for _ in range(3))
                     d = None
                 b.nodes.append(BvNode(tuple(ch), normal, p.read_int() & 0xFFFF, p.read_int() & 0xFFFF, d))
             p.expect("}")
@@ -617,7 +660,7 @@ def read_bbb(data: bytes) -> list:
     n = p.begin_array()
     out = []
     for _ in range(n):
-        v = [float(p.read_float()) for _ in range(6)]
+        v = [p.read_dec() for _ in range(6)]
         out.append((tuple(v[:3]), tuple(v[3:])))
     p.expect("}")
     if not p.at_end():
@@ -664,7 +707,7 @@ def read_bdb(data: bytes) -> Bdb:
                         raise FormatError(f"node {i}: no child (parseError 0x11)")
                     nd = BspNode(False, None if par < 0 else par & 0xFFFF, None if fr < 0 else fr & 0xFFFF,
                                  None if bk < 0 else bk & 0xFFFF,
-                                 tuple(float(p.read_float()) for _ in range(4)))
+                                 tuple(p.read_dec() for _ in range(4)))
                 elif k == 0x29:
                     par = p.read_int()
                     vals = [p.read_int() for _ in range(5)]
@@ -680,7 +723,7 @@ def read_bdb(data: bytes) -> Bdb:
             n = p.begin_array()
             b.bounds = []
             for _ in range(n):
-                v = [float(p.read_float()) for _ in range(6)]
+                v = [p.read_dec() for _ in range(6)]
                 b.bounds.append((tuple(v[:3]), tuple(v[3:])))
             p.expect("}")
         elif t == 0x2B:
@@ -690,3 +733,314 @@ def read_bdb(data: bytes) -> Bdb:
         else:
             raise FormatError(f"unknown BDB keyword {t!r} (parseError 0)")
     return b
+
+
+# ================================================================ writers: BVB, BBB, BDB
+_LEAF = {"solid": -1, "empty": -2}
+
+
+def _list_block(w: Writer, key: int, items: list, put):
+    """`key [ n ] { item ... }`"""
+    w.key(key)
+    w.begin_array(len(items))
+    for it in items:
+        put(it)
+    w.punct("}")
+
+
+def write_bvb(j: dict) -> bytes:
+    """GolBoundingVolume::load's file from the `volumes` JSON: `materials`, `vertices`, `faces`
+    (v0 v1 v2 material), `nodes` in the `nodeForm` (`fixed`: the archive's)."""
+    w = Writer("BVB")
+    _list_block(w, 0x27, j["materials"], lambda m: w.str(m["name"]))
+    _list_block(w, 0x34, j["vertices"], w.vec)
+    for i, f in enumerate(j["faces"]):
+        if len(f) != 4 or not all(0 <= v < len(j["vertices"]) for v in f[:3]) or not 0 <= f[3] < len(j["materials"]):
+            raise FormatError(f"face {i}: {f}")
+    _list_block(w, 0x2D, j["faces"], lambda f: [w.int(v) for v in f])
+    fixed = {"fixed": True, "float": False}[j["nodeForm"]]
+
+    def node(n):
+        for c in (n["front"], n["back"]):
+            if c not in _LEAF and not (isinstance(c, int) and 0 <= c < len(j["nodes"])):
+                raise FormatError(f"node child {c!r}")
+            if fixed:
+                w.int(_LEAF.get(c, c))
+            elif c in _LEAF:
+                w.key({"solid": 0x8C, "empty": 0x8D}[c])
+            else:
+                w.int(c)
+        if fixed:
+            for v in n["normal"]:
+                w.int(round(v * (1 << 30)))
+        else:
+            w.vec(list(n["normal"]) + [n["d"]], 4)
+        if not 0 <= n["faceStart"] <= n["faceStart"] + n["faceCount"] <= len(j["faces"]):
+            raise FormatError(f"node faces {n['faceStart']}+{n['faceCount']} of {len(j['faces'])}")
+        w.int(n["faceStart"])
+        w.int(n["faceCount"])
+
+    _list_block(w, 0x8E if fixed else 0x8B, j["nodes"], node)
+    return w.bytes()
+
+
+def write_bbb(j: dict) -> bytes:
+    """Bbb_Read's file from the `volumes` JSON: `boxes`, each `min` and `max`."""
+    w = Writer("BBB")
+    _list_block(w, 0x27, j["boxes"], lambda b: (w.vec(b["min"]), w.vec(b["max"])))
+    return w.bytes()
+
+
+def write_bdb(j: dict) -> bytes:
+    """BspTree::load's file from the `volumes` JSON: `nodes` (splits with `front`, `back`,
+    `plane`; leaves with `first`, `count`, `bound`, `vis_start`, `vis_count`), `bounds`,
+    `visibleLeaves`."""
+    w = Writer("BDB")
+
+    def link(v):
+        if v is not None and not 0 <= v < len(j["nodes"]):
+            raise FormatError(f"node {v} of {len(j['nodes'])}")
+        w.int(-1 if v is None else v)
+
+    def node(n):
+        w.key(0x29 if n["leaf"] else 0x28)
+        link(n["parent"])
+        if n["leaf"]:
+            for k in ("first", "count", "bound", "vis_start", "vis_count"):
+                w.int(n[k])
+        else:
+            link(n["front"])
+            link(n["back"])
+            w.vec(n["plane"], 4)
+
+    _list_block(w, 0x27, j["nodes"], node)
+    _list_block(w, 0x2A, j["bounds"], lambda b: (w.vec(b["min"]), w.vec(b["max"])))
+    _list_block(w, 0x2B, j["visibleLeaves"], w.int)
+    return w.bytes()
+
+
+# ================================================================ writers: GDB, SDB, ADB, ODB
+def _key_names(ext: str, context: str = "") -> dict:
+    return {n: k for k, n in gol_bin.load_keys(ext, context).items()}
+
+
+def write_gdb(j: dict) -> bytes:
+    """GolModelBase::load's file from a model set's `model` JSON: `materials`, `scale` (null:
+    absent), `vertices` in the `vertexArray` form (colour: x y z s t r g b a; the game keeps
+    (s16)xyz and (s16)(st * 4064)), `faces` (vertex-buffer slots) and `commands`."""
+    kind = j["vertexArray"]
+    names = _key_names("GDB")
+    commands = [(names[c[0]], *c[1:]) for c in j["commands"]]
+    _check_commands(commands, j)
+    w = Writer("GDB")
+    _list_block(w, 0x27, j["materials"], w.str)
+    if j["scale"] is not None:
+        w.key(0x33)
+        w.float(j["scale"])
+    floats, ints = VERTEX_FORM[kind]
+
+    def vertex(v):
+        if len(v) != floats + ints:
+            raise FormatError(f"{kind} vertex with {len(v)} numbers")
+        w.vec(v[:floats], floats)
+        for x in v[floats:]:
+            w.int(x)
+
+    _list_block(w, {v: k for k, v in GDB_VERTEX_KINDS.items()}[kind], j["vertices"], vertex)
+    _list_block(w, 0x2D, j["faces"], lambda f: [w.int(v) for v in _three(f)])
+
+    def command(c):
+        w.key(c[0])
+        for a in c[1:]:
+            w.int(a)
+
+    _list_block(w, 0x2E, commands, command)
+    return w.bytes()
+
+
+def _three(f):
+    if len(f) != 3:
+        raise FormatError(f"face {f!r}")
+    return f
+
+
+def _check_commands(commands: list, j: dict):
+    """The limits the reader checks, and the ranges it does not."""
+    for c in commands:
+        if len(c) - 1 != COMMAND_ARGS.get(c[0], -1):
+            raise FormatError(f"command {c!r}")
+        if c[0] == 0x31 and (c[1] + c[3] > 32 or c[3] < 1 or c[2] + c[3] > len(j["vertices"])):
+            raise FormatError(f"vertex load {c[1:]}: 32 slots, {len(j['vertices'])} vertices")
+        if c[0] == 0x2D and (c[2] >= 0x100 or c[1] + c[2] > len(j["faces"])):
+            raise FormatError(f"triangles {c[1:]}: at most 255 of {len(j['faces'])} faces")
+        if c[0] == 0x27 and c[1] >= len(j["materials"]):
+            raise FormatError(f"material {c[1]} of {len(j['materials'])}")
+
+
+def write_sdb(bones: list) -> bytes:
+    """GolSkeletonBase::load's file from the `skeleton` JSON: `name`, `position`, `rotation`
+    (x y z w as stored), `parent` (a bone before it, or null)."""
+    w = Writer("SDB")
+    seen = set()
+
+    def bone(b):
+        w.key(0x27)
+        w.str(b["name"])
+        w.punct("{")
+        w.key(0x28)
+        w.vec(b["position"])
+        w.key(0x29)
+        w.vec(b["rotation"], 4)
+        if b["parent"] is not None:
+            if b["parent"][:8] not in seen:
+                raise FormatError(f"bone {b['name']}: parent {b['parent']} is not before it")
+            w.key(0x2A)
+            w.str(b["parent"])
+        seen.add(b["name"][:8])
+        w.punct("}")
+
+    _list_block(w, 0x27, bones, bone)
+    return w.bytes()
+
+
+class _Pool:
+    """A key array the tracks share: the exporter puts a run of keys where the array already has
+    it (its first place), else at the end."""
+
+    def __init__(self):
+        self.items = []
+        self.at = {}  # item -> its places
+
+    def add(self, run: list, want: int | None = None) -> int:
+        """The run's place. `want`: where the file has it when that is not the first place (the
+        exporter compared keys before rounding them); used while it still holds or ends there."""
+        if not run:
+            return 0
+        n = len(run)
+        if want is not None and want < len(self.items) and self.items[want:want + n] == run:
+            return want
+        if want != len(self.items):
+            for i in self.at.get(run[0], ()):
+                if self.items[i:i + n] == run:
+                    return i
+        start = len(self.items)
+        for k, x in enumerate(run):
+            self.at.setdefault(x, []).append(start + k)
+        self.items += run
+        return start
+
+
+def rot_raw(q) -> tuple:
+    """A rotation key's bytes (s8, 1/127 units) from its JSON values. -127 has no NORMB (`_fit`:
+    the key would lose its precision); the opposite quaternion is the same rotation."""
+    raw = tuple(round(x * 127) for x in q)
+    if len(raw) != 4 or any(not -127 <= x <= 127 for x in raw):
+        raise FormatError(f"rotation {q!r}")
+    return tuple(-x for x in raw) if -127 in raw else raw
+
+
+def rot_for(q) -> list:
+    """JSON values for a rotation: the bytes that come nearest once the game has truncated them
+    (`game_rot`)."""
+    out = []
+    for x in q:
+        r = round(x * 127)
+        near = [c for c in (r, r - 1, r + 1) if -127 <= c <= 127]
+        out.append(round(min(near, key=lambda c: abs(game_rot((c,))[0] - x * 127)) / 127, 6))
+    return out
+
+
+def pool_tracks(anims: list) -> tuple:
+    """(rotations, offsets, times, tracks) of the animations' per-bone keys, shared as the
+    exporter shares them: per track its rotation keys, their times, its offsets, their times.
+    An array with no keys gets one that nothing uses."""
+    rots, offs, times = _Pool(), _Pool(), _Pool()
+    tracks = []
+    for an in anims:
+        for tr in an["tracks"]:
+            rec = []
+            for pool, keys, conv, want in ((rots, tr["rot"], rot_raw, tr.get("rotAt")),
+                                           (offs, tr["pos"], lambda v: tuple(map(float, v)), tr.get("posAt"))):
+                start = pool.add([conv(v) for _, v in keys], want)
+                rec += [start, times.add([t for t, _ in keys]), len(keys)]
+            tracks.append(tuple(rec))
+    return (rots.items or [(0, 0, 0, 127)], offs.items or [(0.0, 0.0, 0.0)], times.items or [0], tracks)
+
+
+def write_adb(anims: list, negative_bytes: bool = False) -> bytes:
+    """GolAnimationTable::load's file from the `animations` JSON: per animation `name`, `frames`,
+    `loopFrames`, `speed`, `velocity`, `position` (null: absent), `bounds`, and `tracks`, one per
+    bone in skeleton order: `rot` [[frame, [x, y, z, w]]...], `pos` [[frame, [x, y, z]]...].
+    The key arrays, the track list and the track bases follow from those (`pool_tracks`).
+
+    `negative_bytes`: write four offsets in a row that all lie in -1..1 as NORMB bytes even when
+    one is negative, as the exporter did; the game reads those wrong (-0.04 as 1.98)."""
+    counts = {len(a["tracks"]) for a in anims}
+    if len(counts) > 1:
+        raise FormatError(f"animations with {sorted(counts)} tracks: each needs one per bone")
+    for a in anims:
+        for tr in a["tracks"]:
+            for keys in (tr["rot"], tr["pos"]):
+                ts = [t for t, _ in keys]
+                if ts != sorted(ts) or any(not isinstance(t, int) or not 0 <= t <= 0xFFFF for t in ts):
+                    raise FormatError(f"animation {a['name']}: bone {tr['bone']}: key frames {ts}")
+    rots, offs, times, tracks = pool_tracks(anims)
+    w = Writer("ADB")
+    w.key(0x27)
+    w.punct("{")
+    start = len(w.toks)
+    _list_block(w, 0x28, offs, w.vec)
+    if not negative_bytes:
+        w.toks[start:] = [("float+", v) if k == "float" else (k, v) for k, v in w.toks[start:]]
+    _list_block(w, 0x29, rots, lambda q: w.vec([x / 127 for x in q], 4))
+    _list_block(w, 0x2A, times, w.int)
+    w.punct("}")
+    _list_block(w, 0x2B, tracks, lambda t: [w.int(x) for x in t])
+
+    def anim(i):
+        a = anims[i]
+        w.key(0x2C)
+        w.str(a["name"])
+        w.punct("{")
+        for key, v in ((0x2D, a["frames"]), (0x2E, a["loopFrames"]), (0x2F, a["speed"])):
+            w.key(key)
+            w.int(v)
+        w.key(0x30)
+        w.vec(a["velocity"])
+        if a["position"] is not None:
+            w.key(0x32)
+            w.vec(a["position"])
+        w.key(0x31)
+        w.vec(a["bounds"], 4)
+        w.key(0x2B)
+        w.int(i * len(a["tracks"]))
+        w.punct("}")
+
+    _list_block(w, 0x2C, range(len(anims)), anim)
+    return w.bytes()
+
+
+def write_odb(j: dict) -> bytes:
+    """Odb_Read's file from the `odb` JSON: `animStates` (null: absent; per animation index its
+    `keyword`, or the value token the file has there) and `records` (null: absent)."""
+    w = Writer("ODB")
+    if j["animStates"] is not None:
+        def state(s):
+            if "token" in s:
+                w.value({2: "str", 3: "float", 4: "int"}[s["token"]], s["value"])
+            else:
+                w.key(int(s["keyword"], 16))
+        _list_block(w, 0x2C, j["animStates"], state)
+    if j["records"] is not None:
+        def record(r):
+            w.punct("{")
+            w.key(0x2E)
+            w.str(r["name"])
+            w.key(0x2F)
+            w.int(r["value"])
+            for key, f in ((0x30, "position"), (0x31, "forward"), (0x32, "up")):
+                w.key(key)
+                w.vec(r[f])
+            w.punct("}")
+        _list_block(w, 0x2D, j["records"], record)
+    return w.bytes()

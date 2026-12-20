@@ -264,3 +264,97 @@ def check(data: bytes) -> dict:
             if not 0 <= ch["target"]["node"] < nnodes:
                 raise GlbError("animation target node")
     return j
+
+
+# ---------------------------------------------------------------- reading
+_COMP = {5120: ("b", 127.0), 5121: ("B", 255.0), 5122: ("h", 32767.0), 5123: ("H", 65535.0), 5125: ("I", 1.0),
+         5126: ("f", 1.0)}
+
+
+class Doc:
+    """A .glb from any writer: its JSON, accessor values, and the nodes' world matrices."""
+
+    def __init__(self, data: bytes):
+        if len(data) < 20 or data[:4] != b"glTF":
+            raise GlbError("not a .glb file")
+        jlen, jtype = struct.unpack_from("<I4s", data, 12)
+        if jtype != b"JSON":
+            raise GlbError("no JSON chunk")
+        self.j = json.loads(data[20:20 + jlen])
+        pos = 20 + jlen
+        self.bin = b""
+        if pos + 8 <= len(data):
+            blen, btype = struct.unpack_from("<I4s", data, pos)
+            if btype == b"BIN\0":
+                self.bin = data[pos + 8:pos + 8 + blen]
+        self.nodes = self.j.get("nodes", [])
+        self.parent = {c: i for i, n in enumerate(self.nodes) for c in n.get("children", [])}
+        self._world: dict = {}
+
+    def values(self, index: int) -> list:
+        """An accessor's rows (tuples), normalized integers as floats."""
+        a = self.j["accessors"][index]
+        if "sparse" in a or "bufferView" not in a:
+            raise GlbError(f"accessor {index}: sparse or empty accessors are not supported")
+        v = self.j["bufferViews"][a["bufferView"]]
+        if self.j["buffers"][v["buffer"]].get("uri"):
+            raise GlbError("external buffers are not supported: export a single .glb")
+        fmt, top = _COMP[a["componentType"]]
+        w = _WIDTH[a["type"]]
+        row = struct.Struct(f"<{w}{fmt}")
+        stride = v.get("byteStride") or row.size
+        base = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        rows = [row.unpack_from(self.bin, base + k * stride) for k in range(a["count"])]
+        if a.get("normalized"):
+            rows = [tuple(max(x / top, -1.0) for x in r) for r in rows]
+        return rows
+
+    def local(self, i: int) -> list:
+        """A node's local matrix (4x4 rows, column vectors)."""
+        n = self.nodes[i]
+        if "matrix" in n:
+            m = n["matrix"]
+            return [[m[c * 4 + r] for c in range(4)] for r in range(4)]
+        m = trs(n.get("translation", (0, 0, 0)), quat_norm(n.get("rotation", (0, 0, 0, 1))))
+        s = n.get("scale", (1, 1, 1))
+        return [[m[r][c] * (s[c] if c < 3 else 1) for c in range(4)] for r in range(4)]
+
+    def world(self, i: int) -> list:
+        if i not in self._world:
+            m = self.local(i)
+            self._world[i] = mat_mul(self.world(self.parent[i]), m) if i in self.parent else m
+        return self._world[i]
+
+    def find(self, name: str) -> int | None:
+        return next((i for i, n in enumerate(self.nodes) if n.get("name") == name), None)
+
+    def under(self, i: int) -> list:
+        """Every node below node i, parents first."""
+        out = []
+        for c in self.nodes[i].get("children", []):
+            out += [c] + self.under(c)
+        return out
+
+
+def mat_inv(m) -> list:
+    """Inverse of an affine matrix (rotation, scale, translation)."""
+    a = [r[:3] for r in m[:3]]
+    det = (a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+           + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]))
+    if not det:
+        raise GlbError("a node with scale 0")
+    inv = [[(a[(c + 1) % 3][(r + 1) % 3] * a[(c + 2) % 3][(r + 2) % 3]
+             - a[(c + 1) % 3][(r + 2) % 3] * a[(c + 2) % 3][(r + 1) % 3]) / det for c in range(3)] for r in range(3)]
+    t = [-sum(inv[r][k] * m[k][3] for k in range(3)) for r in range(3)]
+    return [inv[0] + [t[0]], inv[1] + [t[1]], inv[2] + [t[2]], [0.0, 0.0, 0.0, 1.0]]
+
+
+def mat_scale(m) -> float:
+    """The scale of a matrix (the mean of its columns' lengths)."""
+    return sum(math.sqrt(sum(m[r][c] ** 2 for r in range(3))) for c in range(3)) / 3
+
+
+def mat_rotation(m) -> list:
+    """The 3x3 rotation (rows) of a matrix, its scale divided out."""
+    n = [math.sqrt(sum(m[r][c] ** 2 for r in range(3))) or 1.0 for c in range(3)]
+    return [[m[r][c] / n[c] for c in range(3)] for r in range(3)]

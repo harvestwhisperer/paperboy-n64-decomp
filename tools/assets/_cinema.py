@@ -14,11 +14,10 @@ A token the game would reject (parseError) or misread (readInt of a float, readF
 int) raises CinemaError. Keyword names: keywords/{CDB,CEB,WDB}.tsv. Format notes:
 research/assets/scripts.md.
 
-`write_cdb`/`write_ceb` are the reverse (plain tokens compiled by _gamedata.Writer). The CDB/CEB
-JSON is lossless: a block or record holds only the fields its file has, in the file's order,
+`write_cdb`/`write_ceb`/`write_wdb` are the reverse (plain tokens compiled by _gamedata.Writer).
+The JSON is lossless: a block or record holds only the fields its file has, in the file's order,
 and the writers follow that order; values a reader derives (an event's `end`, a movie's
-`frames`) are ignored. WDB has no writer yet (11 of 16 use struct definitions; its JSON fills
-in defaults and folds negative LOD distances to null).
+`frames`) are ignored.
 """
 from __future__ import annotations
 
@@ -546,155 +545,159 @@ NAME_EXT = {"textures": ".tdf", "material_sets": ".mdf", "anim_sets": ".adf", "m
 RESOURCE_EXT = {".tdf": "TDB", ".mdf": "MDB", ".adf": "ADB", ".gdf": "GDB", ".sdf": "SDB", ".bdf": "BDB",
                 ".maf": "MAB"}
 OBJECT_BLOCKS = {0x2E: "entities", 0x2F: "anim_entities", 0x30: "bsp_entities", 0x41: "bounded_entities"}
+# an object's levels of detail, by block: keyword -> the index fields before the distance
+# (a distance < 0 is unlimited: World keeps 1e37)
+LODS = {0x2E: {0x2A: ("model",)},
+        0x2F: {0x33: ("model", "skeleton", "anim_set"), 0x2C: ("skeleton", "anim_set")},
+        0x30: {0x34: ("model", "bsp_tree")}}
+_WDB_PLACE = {0x31: ("position", "3f"), 0x32: ("orientation", "6f")}
+_ENTITY = {**_WDB_PLACE, 0x2B: ("material_tables", "tables"), 0x36: ("scale", "f"), 0x3E: ("tracks", "tracks"),
+           0x3F: ("spin", "2f"), 0x42: ("flag2", "flag")}
+OBJECT_FIELDS = {0x2E: {**_ENTITY, 0x4C: ("rotated", "flag")},
+                 0x2F: {**_ENTITY, 0x35: ("anim", "anim"), 0x4C: ("rotated", "flag")},
+                 0x30: _ENTITY,
+                 0x41: {**_WDB_PLACE, 0x2B: ("material_table", "i"), 0x40: ("bounding_volume", "i")}}
+# the other records: keyword -> (world field, named, the record's fields)
+RECORD_BLOCKS = {
+    0x37: ("billboards", False, {
+        0x2B: (("frame_table", "frame"), "ii"), 0x31: ("position", "3f"), 0x38: ("axis", "3f"),
+        0x39: ("material", "s"), 0x3A: ("width", "f"), 0x3B: ("height", "f"), 0x3C: ("radius", "f"),
+        0x3E: (("maf", "track"), "ii")}),
+    0x43: ("cameras", True, {
+        0x2F: (("target", "target_node"), "ii"), 0x35: ("anim", "anim"), **_WDB_PLACE, 0x44: ("look_at", "3f"),
+        0x45: ("near", "f"), 0x46: ("far", "f"), 0x47: ("fov", "f")}),
+    0x48: ("ambient_lights", True, {0x4A: ("color", "3i")}),
+    0x49: ("directional_lights", True, {0x4A: ("color", "3i"), 0x4B: ("direction", "3f")}),
+}
+WORLD_TRACK = ("maf", "track", "frame", "slot")
+WDB_SPECIAL = ("anim", "tables", "tracks")
 
 
-def _lod(dist):
-    return None if dist < 0 else dist  # < 0: unlimited (1e37)
-
-
-def _object(inp, block, w):
+def _world_record(inp, block, named, table, lods):
+    """One `kind ["name"] { fields }`: the fields the file gives, in its order."""
     inp.expect_key(block)
-    o = {"name": inp.opt_name(), "lods": [], "position": [0.0, 0.0, 0.0],
-         "orientation": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0]}
-    if block != 0x41:
-        o["scale"] = 1.0
+    o = {}
+    if named and (name := inp.opt_name()) is not None:
+        o["name"] = name
     inp.expect("{")
-    where = f"{OBJECT_BLOCKS[block]} {o['name']}"
+    where = f"WDB record {block:#x} {o.get('name')}"
     for t in inp.fields():
-        if t == 0x31:
-            o["position"] = inp.floats(3)
-        elif t == 0x32:
-            o["orientation"] = inp.floats(6)
-        elif t == 0x2B and block != 0x41:
-            table, slot = inp.ints(2)
-            o.setdefault("material_tables", {})[slot] = table
-        elif t == 0x2B:
-            o["material_table"] = inp.int()
-        elif t == 0x2A and block == 0x2E:
-            o["lods"].append({"model": inp.int(), "distance": _lod(inp.float())})
-        elif t == 0x33 and block == 0x2F:
-            o["lods"].append(dict(zip(("model", "skeleton", "anim_set"), inp.ints(3)), distance=_lod(inp.float())))
-        elif t == 0x2C and block == 0x2F:
-            o["lods"].append(dict(zip(("skeleton", "anim_set"), inp.ints(2)), distance=_lod(inp.float())))
-        elif t == 0x34 and block == 0x30:
-            o["lods"].append(dict(zip(("model", "bsp_tree"), inp.ints(2)), distance=_lod(inp.float())))
-        elif t == 0x40 and block == 0x41:
-            o["bounding_volume"] = inp.int()
-        elif t == 0x35 and block == 0x2F:
+        if t in lods:
+            lod = dict(zip(lods[t], inp.ints(len(lods[t]))), distance=inp.float())
+            if "lods" in o and list(o)[-1] != "lods":
+                raise CinemaError(f"{where}: levels of detail apart from each other")
+            o.setdefault("lods", []).append(lod)
+            continue
+        if t not in table:
+            _bad(where, t)
+        field, how = table[t]
+        if (field if isinstance(field, str) else field[0]) in o and how != "tables":
+            raise CinemaError(f"{where}: {field} twice")
+        if how == "anim":
             k, v = inp.next()
             if k not in ("str", "int"):
                 raise CinemaError(f"{where}: anim {k}")
-            o["anim"] = v
-        elif t == 0x36 and block != 0x41:
-            o["scale"] = inp.float()
-        elif t == 0x3E and block != 0x41:
-            n = inp.array()
-            o["tracks"] = [dict(zip(("maf", "track", "frame", "slot"), inp.ints(4))) for _ in range(n)]
+            o[field] = v
+        elif how == "tables":
+            o.setdefault(field, []).append(dict(zip(("table", "slot"), inp.ints(2))))
+        elif how == "tracks":
+            o[field] = [dict(zip(WORLD_TRACK, inp.ints(4))) for _ in range(inp.array())]
             inp.expect("}")
-        elif t == 0x3F and block != 0x41:
-            o["spin"] = inp.floats(2)
-        elif t == 0x42 and block != 0x41:
-            o["flag2"] = True
-        elif t == 0x4C and block in (0x2E, 0x2F):
-            o["rotated"] = True
         else:
-            _bad(where, t)
-    if block == 0x41:
-        del o["lods"]
+            _read_field(inp, o, field, how)
     return o
 
 
 def load_wdb(data):
+    """World::load: the blocks and fields the file gives, in its order. What the game takes for
+    the absent ones: position 0, orientation forward (1, 0, 0) up (0, 0, 1), scale 1, a
+    camera's near 1, far 100, fov 65; a LOD distance < 0 is unlimited."""
     inp = In(data)
-    w = {k: [] for k in NAME_LISTS.values()}
-    w.update({k: [] for k in OBJECT_BLOCKS.values()})
-    w.update(billboards=[], cameras=[], ambient_lights=[], directional_lights=[])
+    w = {}
     while True:
         k, tok = inp.next()
         if k is None:
-            break
+            return w
         if k != "key":
             raise CinemaError(f"top level: {k} {tok!r}")
         if tok in NAME_LISTS:
-            w[NAME_LISTS[tok]] = inp.names()
+            key, v = NAME_LISTS[tok], inp.names()
         elif tok in OBJECT_BLOCKS:
-            n = inp.array()
-            w[OBJECT_BLOCKS[tok]] = [_object(inp, tok, w) for _ in range(n)]
+            key = OBJECT_BLOCKS[tok]
+            v = [_world_record(inp, tok, True, OBJECT_FIELDS[tok], LODS.get(tok, {})) for _ in range(inp.array())]
             inp.expect("}")
-        elif tok == 0x37:
-            n = inp.array()
-            for _ in range(n):
-                inp.expect_key(0x37)
-                inp.expect("{")
-                b = {"radius": None}
-                for t in inp.fields():
-                    if t == 0x2B:
-                        b["frame_table"], b["frame"] = inp.ints(2)
-                    elif t == 0x31:
-                        b["position"] = inp.floats(3)
-                    elif t == 0x38:
-                        b["axis"] = inp.floats(3)
-                    elif t == 0x39:
-                        b["material"] = inp.string()
-                    elif t == 0x3A:
-                        b["width"] = inp.float()
-                    elif t == 0x3B:
-                        b["height"] = inp.float()
-                    elif t == 0x3C:
-                        b["radius"] = inp.float()
-                    elif t == 0x3E:
-                        b["maf"], b["track"] = inp.ints(2)
-                    else:
-                        _bad("billboard", t)
-                w["billboards"].append(b)
-            inp.expect("}")
-        elif tok == 0x43:
-            n = inp.array()
-            for _ in range(n):
-                inp.expect_key(0x43)
-                c = {"name": inp.opt_name(), "target": None, "position": [0.0, 0.0, 0.0],
-                     "near": 1.0, "far": 100.0, "fov": 65.0}
-                inp.expect("{")
-                for t in inp.fields():
-                    if t == 0x2F:
-                        c["target"], c["target_node"] = inp.ints(2)
-                    elif t == 0x35:
-                        k2, v = inp.next()
-                        if k2 not in ("str", "int"):
-                            raise CinemaError(f"camera {c['name']}: anim {k2}")
-                        c["anim"] = v
-                    elif t == 0x31:
-                        c["position"] = inp.floats(3)
-                    elif t == 0x44:
-                        c["look_at"] = inp.floats(3)
-                    elif t == 0x32:
-                        c["orientation"] = inp.floats(6)
-                    elif t == 0x45:
-                        c["near"] = inp.float()
-                    elif t == 0x46:
-                        c["far"] = inp.float()
-                    elif t == 0x47:
-                        c["fov"] = inp.float()
-                    else:
-                        _bad(f"camera {c['name']}", t)
-                w["cameras"].append(c)
-            inp.expect("}")
-        elif tok in (0x48, 0x49):
-            key = "ambient_lights" if tok == 0x48 else "directional_lights"
-            n = inp.array()
-            for _ in range(n):
-                inp.expect_key(tok)
-                lt = {"name": inp.opt_name()}
-                inp.expect("{")
-                for t in inp.fields():
-                    if t == 0x4A:
-                        lt["color"] = inp.ints(3)
-                    elif t == 0x4B and tok == 0x49:
-                        lt["direction"] = inp.floats(3)
-                    else:
-                        _bad(key, t)
-                w[key].append(lt)
+        elif tok in RECORD_BLOCKS:
+            key, named, fields = RECORD_BLOCKS[tok]
+            v = [_world_record(inp, tok, named, fields, {}) for _ in range(inp.array())]
             inp.expect("}")
         else:  # World::load's switch skips other keywords
             raise CinemaError(f"top level: keyword {tok:#x} (skipped by the game)")
-    return w
+        if key in w:
+            raise CinemaError(f"top level: {key} twice")
+        w[key] = v
+
+
+def write_wdb(d):
+    """load_wdb's JSON back to the file, blocks and fields in the JSON's order; a world with no
+    blocks is an empty file."""
+    w = Writer("WDB")
+    lists = {v: t for t, v in NAME_LISTS.items()}
+    blocks = {v: (t, True, OBJECT_FIELDS[t], LODS.get(t, {})) for t, v in OBJECT_BLOCKS.items()}
+    blocks.update({v: (t, named, fields, {}) for t, (v, named, fields) in RECORD_BLOCKS.items()})
+    for key, v in d.items():
+        if key in lists:
+            w.key(lists[key])
+            _write_names(w, v)
+        elif key in blocks:
+            _write_world_block(w, key, v, *blocks[key])
+        else:
+            raise CinemaError(f"world: unknown field {key!r}")
+    return w.bytes()
+
+
+def _write_world_block(w, key, records, block, named, table, lods):
+    specials = {f: (t, how) for t, (f, how) in table.items() if how in WDB_SPECIAL}
+    plain = {t: f for t, f in table.items() if f[1] not in WDB_SPECIAL}
+
+    def special(w, field, v):
+        if field == "lods" and lods:
+            for lod in v:
+                kw = next((t for t, fs in lods.items() if set(fs) | {"distance"} == set(lod)), None)
+                if kw is None:
+                    raise CinemaError(f"{key}: level of detail with fields {sorted(lod)}")
+                w.key(kw)
+                for f in lods[kw]:
+                    w.int(lod[f])
+                w.float(lod["distance"])
+            return True
+        if field not in specials:
+            return False
+        tok, how = specials[field]
+        if how == "tables":
+            for t in v:
+                w.key(tok)
+                w.int(t["table"])
+                w.int(t["slot"])
+            return True
+        w.key(tok)
+        if how == "anim":
+            (w.str if isinstance(v, str) else w.int)(v)
+        else:
+            w.begin_array(len(v))
+            for t in v:
+                for f in WORLD_TRACK:
+                    w.int(t[f])
+            w.punct("}")
+        return True
+
+    w.key(block)
+    w.begin_array(len(records))
+    for o in records:
+        w.key(block)
+        if named and "name" in o:
+            w.str(o["name"])
+        w.punct("{")
+        _write_fields(w, {f: v for f, v in o.items() if f != "name" or not named}, plain, special,
+                      where=f"{key} {o.get('name')}")
+        w.punct("}")
+    w.punct("}")

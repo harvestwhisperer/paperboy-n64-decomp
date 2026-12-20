@@ -26,51 +26,58 @@ TOKEN_EXTS = ("ADB", "BBB", "BDB", "BVB", "CDB", "CEB", "DMB", "EDB", "FDB", "GD
               "TDB", "UDB", "WDB")
 
 
+def _text(path: str) -> str:
+    return gol_bin.to_text(gol_bin.decode(jamfs.read(path)), gol_bin.load_keys(jamfs.ext(path)), header=path)
+
+
+def _extract_file(job: tuple) -> str | None:
+    """Writes one file's text; the problem, if any."""
+    out, path = job
+    try:
+        text = _text(path)
+        if gol_bin.encode(gol_bin.from_text(text, gol_bin.load_keys(jamfs.ext(path)))) != jamfs.read(path):
+            raise gol_bin.DecodeError("text round trip differs")
+    except Exception as e:  # noqa: BLE001 - every failure is reported
+        return f"{path}: {e}"
+    dest = out / f"{path}.txt"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text)
+    return None
+
+
 def extract(out: Path) -> Result:
     r = Result()
-    names = {}
-    n = 0
-    for path in jamfs.by_ext(*TOKEN_EXTS):
-        data = jamfs.read(path)
-        ext = jamfs.ext(path)
-        keys = names.setdefault(ext, gol_bin.load_keys(ext))
-        try:
-            ev = gol_bin.decode(data)
-            text = gol_bin.to_text(ev, keys, header=path)
-            if gol_bin.encode(gol_bin.from_text(text, keys)) != data:
-                raise gol_bin.DecodeError("text round trip differs")
-        except Exception as e:  # noqa: BLE001 - every failure is reported
-            r.problems.append(f"{path}: {e}")
-            continue
-        dest = out / f"{path}.txt"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(text)
-        n += 1
-    r.summary = f"{n} files"
+    paths = jamfs.by_ext(*TOKEN_EXTS)
+    r.problems = [p for p in jamfs.parallel(_extract_file, [(out, p) for p in paths]) if p]
+    r.summary = f"{len(paths) - len(r.problems)} files"
     return r
 
 
-def _text(path: str, keys: dict) -> str:
-    return gol_bin.to_text(gol_bin.decode(jamfs.read(path)), keys, header=path)
+def _rebuild_file(job: tuple) -> tuple[str | None, bytes | None]:
+    """(problem, bytes) of one file; (None, None) when its text is missing or unedited."""
+    src, every, path = job
+    f = src / f"{path}.txt"
+    if not f.exists():
+        return None, None
+    text = f.read_text()
+    if not every and text == _text(path):
+        return None, None
+    try:
+        return None, gol_bin.encode(gol_bin.from_text(text, gol_bin.load_keys(jamfs.ext(path))))
+    except Exception as e:  # noqa: BLE001 - every failure is reported
+        return f"{path}: {e}", None
 
 
 def rebuild(src: Path, every: bool) -> tuple:
     """Token files from `src/GAMEDATA/.../<file>.txt`: those whose text differs from the
     archive file's (every=True: all)."""
     r = Result()
-    names = {}
     files = {}
-    for path in jamfs.by_ext(*TOKEN_EXTS):
-        f = src / f"{path}.txt"
-        if not f.exists():
-            continue
-        keys = names.setdefault(jamfs.ext(path), gol_bin.load_keys(jamfs.ext(path)))
-        text = f.read_text()
-        if not every and text == _text(path, keys):
-            continue
-        try:
-            files[path] = gol_bin.encode(gol_bin.from_text(text, keys))
-        except Exception as e:  # noqa: BLE001 - every failure is reported
-            r.problems.append(f"{path}: {e}")
-    r.summary = f"{len(jamfs.by_ext(*TOKEN_EXTS))} token files"
+    paths = jamfs.by_ext(*TOKEN_EXTS)
+    for path, (problem, data) in zip(paths, jamfs.parallel(_rebuild_file, [(src, every, p) for p in paths])):
+        if problem:
+            r.problems.append(problem)
+        elif data is not None:
+            files[path] = data
+    r.summary = f"{len(paths)} token files"
     return r, files

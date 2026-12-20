@@ -232,7 +232,7 @@ def write_tdb(j: dict) -> bytes:
                 w.int(t["param"])
         w.punct("}")
     w.punct("}")
-    return gol_bin.compile_tokens(w.toks, {ids["ColorKey"]: (0, 3)})
+    return gol_bin.compile_tokens(w.toks, "TDB")
 
 
 def write_mdb(j: dict) -> bytes:
@@ -256,7 +256,7 @@ def write_mdb(j: dict) -> bytes:
                     w.int(a)
         w.punct("}")
     w.punct("}")
-    return gol_bin.compile_tokens(w.toks, {ids["Ambient"]: (0, 4), ids["Diffuse"]: (1, 4)})
+    return gol_bin.compile_tokens(w.toks, "MDB")
 
 
 def write_idb(j: dict) -> bytes:

@@ -13,14 +13,14 @@ Everything under `assets/` is generated and never committed. Formats: `docs/reso
 | `textures` | `GAMEDATA/.../<NAME>.png`: every BMP as an indexed PNG, the users' colour key as `tRNS`; `index.tsv` | 473 images |
 | `materials` | `GAMEDATA/.../<file>.json`: texture sets, material databases, the image database, textures resolved to the PNGs; `index.tsv` | 263 TDB, 263 MDB, 1 IDB |
 | `fonts` | `GAME.FDB/` (the debug font cut into glyphs), `text/{main,title,paper}.json` + sheet PNG (the text drawer's fonts, character maps from code `.data`) | 4 fonts |
-| `models` | `GAMEDATA/.../<STEM>.glb` + `.json` per model set: mesh (skinned where the GDB has bone commands), skeleton, animations named `<AS_state>/<name>`, ODB parts as nodes, textured materials; `index.tsv` | 636 sets |
+| `models` | `GAMEDATA/.../<STEM>.glb` + `.json` per model set: mesh (skinned where the GDB has bone commands), skeleton, animations named `<AS_state>/<name>`, ODB parts as nodes, textured materials; the JSON has all the files hold; `index.tsv` | 636 sets |
 | `volumes` | `GAMEDATA/.../<FILE>.json` + debug `.glb` per BVB (collision), BBB (bone boxes), BDB (BSP leaves) | 72 files |
 | `levels` | `<path>.json` for LDB/OCB/SCB/UDB/PGB; `index.tsv`/`index.json` (the 29 levels with their files, scripts, headlines); `overview/<level>.txt`; `ui/<db>.txt` (screens) | 260 files, 29 levels |
 | `gamedata` | `STBASIC.DMB.json/.txt` (the demo's timeline), `MASTER.EDB.json/.txt` (effects) | 2 files |
 | `headlines` | `HEADLINE.txt`, `GENERAL.txt` (UTF-8, `%`-codes explained), `lists.txt`, JSON | 288 headlines, 28 lists |
 | `scripts` | `GAMEDATA/.../<file>.OBB.txt`: object behaviour scripts with the game's own names, lossless (they rebuild); `index.json` (objects, states, events, cross-references) | 251 scripts, 9,029 statements |
 | `cinema` | `MOVIES/<m>/<file>.json` (movie sets, scenes, worlds, references resolved), `<SET>.timeline.txt`; `index.json` | 34 files |
-| `audio` | `<dir>/<BANK>/NNN_<name>.aifc` (VADPCM, codebook, loop) + `.wav` (`smpl` loop, root key); `index.tsv`, `banks.tsv` | 22 banks, 697 samples |
+| `audio` | `<dir>/<BANK>/NNN_<name>.aifc` (VADPCM, codebook, loop) + `.wav` (`smpl` loop, root key), `bank.json` (the bank's samples in order); `index.tsv`, `banks.tsv` | 22 banks, 697 samples |
 | `songs` | `<NAME>.mid` (format 1), `GENMIDI.sf2`; `index.tsv` (song number, where the code starts it), `waves.tsv` | 57 songs |
 | `sfx` | `<dir>/<BANK>.json` (effect banks), `sets.json` (sets per level), `smb/<NAME>.json` (sets' effect names), `GAME.SPB.json`, `srb/<NAME>.json`, `srb.tsv` | 21 banks, 538 effects, 14 sets, 301 sounds, 253 object banks |
 
@@ -42,7 +42,8 @@ Estimates and conventions the outputs rely on (details in `docs/resources.md`):
 `tools/assets/rebuild.py [KIND ...]` builds the files whose converted form was edited and writes
 them into `assets/jam/`; `make` then packs them into the ROM. A converted file counts as edited
 when it differs from what `extract.py` would write from the archive's current file, so untouched
-or stale forms never overwrite anything; one file edited in two forms (say its `.txt` and its
+forms never overwrite anything (after a change to the converters run `make assets` again: their old
+output would count as edited); one file edited in two forms (say its `.txt` and its
 JSON) with different results is an error. `make assets-check` is the round-trip gate: it
 converts each rebuilding kind into a temporary directory, builds every file, and fails unless
 each comes back byte-identical.
@@ -52,8 +53,11 @@ each comes back byte-identical.
 | `tokens` | `tokens/GAMEDATA/.../<file>.txt` | the text form as written (value types, structs and repeats are in the text) | 3,444/3,444 |
 | `materials` | `materials/GAMEDATA/.../<file>.json` (TDB, MDB, IDB) | each entry's `name` and `keywords` in order; TDB `color_key`/`param`, IDB `color_key`/`color` give those keywords' numbers; MDB keywords carry their arguments (alpha function and blend factors by name); flags, shading, blend, resolved textures and images are derived and ignored | 527/527 |
 | `textures` | `textures/GAMEDATA/.../<NAME>.png` | the BMP's size and depth stay; an indexed PNG (indices within the depth) or an RGB(A) PNG using only palette colours; alpha is ignored (colour keys come from the TDB/IDB/FDB) | 473/473 |
-| `sfx` | `sfx/smb/<NAME>.json`, `sfx/GAME.SPB.json`, `sfx/srb/<NAME>.json` | list order is file order. SMB: `effects[]` `name`, `loop` (`index` derived). SPB: `sounds[]` `written` (the name as written, `""` continues the previous sound) and `variants[]` `effect`, `ignored` (an SPB keyword name, `kNN`, or null), `at_player`, `volume` (an integer), written in that order; `name`, `in_sets`, `variants_without_set` derived. SRB: `entries[]` `id` (keyword 0x29 + id), `sound`; `entry`, `game_id`, `keyword`, `in_spb`, `variants` derived. Names are kept as written (the game cuts them to 8). The effect banks (BFX JSON, `sets.json`, the TSVs) are readings and are not rebuilt | 268/268 (14 SMB, 1 SPB, 253 SRB) |
-| `cinema` | `cinema/GAMEDATA/MOVIES/<m>/<file>.json` (CDB, CEB) | only `movie_set` (CDB) / `scene` (CEB) counts: blocks and fields are written in the JSON's order and only those present (the reader keeps the file's); JSON ints and floats must match the field's type; derived and ignored: an event's `end`, `world_camera`, `world_object`, a movie's `frames`, `file`, the scene path, `refs`; the timelines and `index.json` are for reading. WDB is not rebuilt (11 of 16 need struct rules; the other 5 are empty) | 18/18 (9 CDB, 9 CEB) |
+| `sfx` | `sfx/smb/<NAME>.json`, `sfx/GAME.SPB.json`, `sfx/srb/<NAME>.json` | list order is file order. SMB: `effects[]` `name`, `loop` (`index` derived). SPB: `sounds[]` `written` (the name as written, `""` continues the previous sound) and `variants[]` `effect`, `ignored` (an SPB keyword name, `kNN`, or null), `at_player`, `volume` (an integer), written in that order; `name`, `in_sets`, `variants_without_set` derived. SRB: `entries[]` `id` (keyword 0x29 + id), `sound`; `entry`, `game_id`, `keyword`, `in_spb`, `variants` derived. Names are kept as written (the game cuts them to 8). BFX (`sfx/<dir>/<BANK>.json`): `wave_table` and `effects[]` `priority`, `wave` (index in `wave_table`), `envelope`, `pan`, `volume`, `note` (0..95), `ticks`; the rest derived. `sets.json` and the TSVs are readings | 289/289 (14 SMB, 1 SPB, 253 SRB, 21 BFX) |
+| `cinema` | `cinema/GAMEDATA/MOVIES/<m>/<file>.json` (CDB, CEB, WDB) | only `movie_set` (CDB) / `scene` (CEB) / `world` (WDB) counts: blocks and fields are written in the JSON's order and only those present (the reader keeps the file's); JSON ints and floats must match the field's type; derived and ignored: an event's `end`, `world_camera`, `world_object`, a movie's `frames`, `file`, the scene path, `refs`; the timelines and `index.json` are for reading | 34/34 (9 CDB, 9 CEB, 16 WDB) |
+| `models` | `models/GAMEDATA/.../<STEM>.json` (GDB, SDB, ADB, ODB) or `<STEM>.glb` | the JSON is exact; the .glb is read back by node name and only the files whose part of it changed are built ("Editing models" below) | 2,026/2,026 from the JSON; each of the 636 .glb reads back as the same model |
+| `volumes` | `volumes/GAMEDATA/.../<FILE>.json` (BVB, BBB, BDB) | BVB `materials[].name`, `vertices`, `faces`, `nodes`, `nodeForm`; BBB `boxes[]` `min`, `max` (one per bone); BDB `nodes`, `bounds`, `visibleLeaves`. Nothing is recomputed: moved BVB faces need their nodes' `normal` and order. The .glb files are for viewing | 72/72 (32 BVB, 23 BBB, 17 BDB) |
+| `audio` | `audio/<dir>/<BANK>/bank.json` and its samples' `.aifc`/`.wav` (PTR + WBK) | "Editing samples" below | 44/44 |
 | `gamedata` | `gamedata/STBASIC.DMB.json`, `MASTER.EDB.json` | fields in the JSON's order; DMB events by `eventName` (`event` derived), stick one token per axis, `frames` last; EDB sections and record fields in order, `mode` by name, `ignored` runs written in place (keyword names, `{"str": s}`, numbers); the `.txt` forms are for reading | 2/2 |
 | `headlines` | `headlines/HEADLINE.HDB.json`, `HEADLINE.HLB.json`, `GENERAL.HLB.json` | HDB entries by `kind` and `conditionName` (names), `headline`, `operand`; `kindValue`, `condition` derived; HLB `number`, `title` (latin-1 characters for the Windows-1252 bytes), `page`; `text` derived; the `.txt` forms are for reading | 3/3 |
 | `levels` | `levels/GAMEDATA/.../<file>.json` (LDB, OCB, SCB, UDB, PGB) | each record's `order` (keyword names in file order, repeats and skipped keywords included) says which keywords are written, its fields give their operands; derived, ignored: OCB `className`, `flags`, `ownModel`, model slots no Model keyword names; LDB `count`, `use.flags`, `props.kind`/`type`, `coin`; UDB `index`, `kindName`, `allowsClockStop`, `untimed`; PGB `resetsPlayer`, `ignored`; index/overview/ui outputs | 260/260 |
@@ -62,16 +66,55 @@ each comes back byte-identical.
 Converters that write JSON build their files as plain tokens (`_gamedata.Writer`), compiled the
 way the original tools did (`gol_bin.compile_tokens`: i32 and f32 values, `EXT` keywords from
 0x100, a run of 4+ same-type tokens as one `REPEAT`). That reproduces every file without struct
-definitions (1,476). The material exporter's structs are recovered too (a keyword with a fixed
-count of numbers, defined just before the token that precedes its first use: MDB
-`Ambient`/`Diffuse`, TDB `ColorKey`); the model formats' structs (GDB, ADB, SDB, BVB, BDB, 11
-WDB) are not yet.
+definitions (1,476); the other eight formats use structs, whose rules are recovered too
+(`docs/resources.md`, "The original compiler").
+
+Not rebuilt: the songs (MIDI and SoundFont do not hold libmus' commands), the text lists (`.MBK`,
+`.SBK`: edit them in `assets/jam/`) and the `fonts` kind's outputs (edit the images and FDB).
+
+### Editing models
+
+`<STEM>.json` holds the four files: `model` (GDB: `materials`, `scale`, `vertices` as `x y z s t r g b
+a`, `faces`, `commands`), `skeleton` (SDB), `animations` (ADB: per animation its fields and, per bone,
+`rot` `[[frame, [x, y, z, w]], ...]` and `pos` `[[frame, [x, y, z]], ...]`), `odb` (ODB). `modelData`,
+`animationData` (but `negativeBytes`), `state`, `files` and `notes` are derived. Frame counts, speed,
+velocity, bounds and animation states are edited here.
+
+`<STEM>.glb` (`tools/assets/_import_glb.py`) takes geometry, poses and keys from a 3D program:
+- Keep the node names (`<STEM>.model`, the bones, `<STEM>.odb` and its records) and the animation
+  names. Parts that differ from the original by rounding only keep the original numbers, so a
+  moved vertex rewrites the GDB and nothing else.
+- Meshes: triangles, below `<STEM>.model`; positions round to whole model units, each vertex
+  follows its strongest joint, vertex colours and one UV set are used, materials go by name and
+  must be in an MDB. A changed mesh is batched anew: not the exporter's commands, but the same
+  triangles, and about the same size (over all the models 2% more vertices, 10% fewer commands).
+- Bones can be added (last in the skeleton), not removed. Animations can be changed, not added:
+  add one to the JSON (and its state to `odb`) first.
+- The 17 track models with a BSP (`.BDB`) are refused: the tree counts their draw commands. Edit
+  the JSON together with the `volumes` JSON.
+- One file edited in the JSON and in the .glb is an error.
+- Only checked against files this project writes and copies altered the way an editor would
+  (`research/assets/pass3.md`); no round trip through a 3D program was made.
+
+### Editing samples
+
+`bank.json` lists a bank's samples in order: `file` (the stem of the sample's files), `basenote`,
+`detune` (cents, -128..127); `rate` is derived, the rate its WAV must have.
+- An edited `.aifc` (VADPCM, as `vadpcm_enc` makes) is used as it is. An edited `.wav` (mono,
+  16-bit, at `rate`) is encoded with the sample's codebook or a new one, whichever is closer, and
+  the signal-to-noise ratio is printed. Both edited is an error. The loop is the file's own.
+- A new entry with a new `file` adds a sample. Effects and songs use samples by number, so add
+  at the end; a new effect also needs an entry in the BFX JSON and in the set's SMB.
+
+### Images
 
 Images are encoded in archive order with the recovered LZSS encoder (`tools/assets/_lzss.py`),
 which replays the original tool's block buffer (`config/jam/bmp_buffer.tsv`); an edited image
 compresses validly whatever that buffer holds. When an edited file shares its data block with
 other entries (the same image in several directories), `ljam.py pack` stores it separately
 and says so; edit every copy to change them all.
+
+### Level databases
 
 The level databases' JSON (`levels`) keeps values as the files write them: ints and floats as
 JSON `1` and `1.0`, the OCB's Yes/No fields as `"Yes"`/`"No"`, keyword values as the reader

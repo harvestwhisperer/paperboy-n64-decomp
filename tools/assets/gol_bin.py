@@ -15,7 +15,8 @@ Most files in the LJAM archive (*.GDB, *.MDB, *.LDB, *.OBB, ...) are token strea
 
     gol_bin.py dump FILE [--keys EXT]       text form on stdout
     gol_bin.py build TEXT OUT               text form back to binary
-    gol_bin.py check FILE...                decode -> text -> encode must give the same bytes
+    gol_bin.py check FILE...                decode -> text -> encode must give the same bytes,
+                                            and so must compiling the plain tokens
     gol_bin.py tokens FILE                  the values the game's reader sees, one per line
 
 Keyword names come from `tools/assets/keywords/<EXT>.tsv` (value, name, context, status,
@@ -23,6 +24,7 @@ evidence; `load_keys`); without a name a keyword prints as `k<hex>`.
 """
 
 import argparse
+import functools
 import re
 import struct
 import sys
@@ -219,77 +221,151 @@ def encode(events):
     return bytes(out)
 
 
-def compile_tokens(tokens, structs=None):
-    """The original compiler's bytes for a plain token sequence (`Reader` tuples: ("key", id),
-    ("int", v), ("float", v), ("str", s), ("{"/"}"/"["/"]", None)). Its rules, which reproduce
-    every struct-free file in the archive: ints are i32 and floats f32; keywords from 0x100 use
-    EXT; a run of 4 or more tokens of the same type (the same keyword or punctuation, values of
-    the same type, instances of the same struct) is one REPEAT (at most 0xFFFF).
+# The original tools' struct definitions, per format: struct id -> member tokens (value types, or
+# the keyword that starts the struct). Every file of a format uses these and no others.
+STRUCTS = {
+    "MDB": {0: (0x28, INT, INT, INT, INT), 1: (0x29, INT, INT, INT, INT)},
+    "TDB": {0: (0x2C, INT, INT, INT)},
+    "GDB": {0: (SHORTF, SHORTF, SHORTF, FIX12, FIX12, BYTE, BYTE, BYTE, BYTE),  # a colour vertex
+            2: (BYTE, BYTE, BYTE),                                              # a face
+            3: (0x31, BYTE, USHORT, USHORT), 4: (0x2D, USHORT, USHORT),         # LoadVertices, Faces
+            5: (0x27, USHORT), 6: (0x32, USHORT)},                              # Material, Bone
+    "ADB": {0: (FIX5, FIX5, FIX5), 1: (NORMB, NORMB, NORMB, NORMB), 2: (SHORT,)},
+    "SDB": {0: (0x28, FLOAT, FLOAT, FLOAT), 1: (0x29, FLOAT, FLOAT, FLOAT, FLOAT)},
+    "BVB": {0: (USHORT, USHORT, USHORT, USHORT)},
+    "BDB": {0: (0x28, USHORT, USHORT, USHORT, FIX12, FIX12, FIX12, FLOAT),
+            1: (0x29, USHORT, USHORT, USHORT, SHORT, SHORT, SHORT)},
+    "WDB": {0: (0x31, FLOAT, FLOAT, FLOAT), 1: (0x32, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT),
+            2: (0x33, INT, INT, INT, FLOAT)},
+}
+_INT_FMT = {BYTE: "<B", SBYTE: "<b", SHORT: "<h", USHORT: "<H", INT: "<i"}
+_INT_RANGE = {BYTE: (0, 0xFF), SBYTE: (-0x80, 0x7F), SHORT: (-0x8000, 0x7FFF), USHORT: (0, 0xFFFF),
+              INT: (-0x80000000, 0x7FFFFFFF)}
 
-    `structs` {keyword: (struct id 0-15, value count)}: that keyword followed by that many
-    numbers is a struct instance (members: the keyword, then i32/f32 as the values are); its
-    definition is written once, just before the token that precedes the first instance (the
-    material exporter's rule: all MDB and TDB files). The model formats' compact member types
-    are not reproduced here."""
-    structs = structs or {}
-    units = []  # (type bytes, payload); instances: (("inst", sid), payload)
-    first = {}
-    i = 0
-    while i < len(tokens):
-        k, v = tokens[i]
-        if k == "key" and v in structs:
-            sid, n = structs[v]
-            vals = tokens[i + 1:i + 1 + n]
-            if len(vals) == n and all(t[0] in ("int", "float") for t in vals):
-                kinds = tuple(t[0] for t in vals)
-                if sid in first and first[sid][1] != (v, kinds):
-                    raise ValueError(f"struct {sid}: {v:#x} {kinds} after {first[sid][1]}")
-                if sid not in first:
-                    first[sid] = (max(len(units) - 1, 0), (v, kinds))
-                units.append(((("inst", sid),), b"".join(
-                    struct.pack("<i" if t == "int" else "<f", x) for t, x in vals)))
-                i += 1 + n
-                continue
-        if k == "key":
-            if not 0x27 <= v <= 0xFFFF:
-                raise ValueError(f"keyword {v:#x} out of range")
-            units.append((bytes([EXT]) + struct.pack("<H", v) if v >= 0x100 else bytes([v]), b""))
-        elif k in PUNCT_TOK:
-            units.append((bytes([PUNCT_TOK[k]]), b""))
-        elif k == "int":
-            units.append((bytes([INT]), struct.pack("<i", v)))
-        elif k == "float":
-            units.append((bytes([FLOAT]), struct.pack("<f", v)))
-        elif k == "str":
-            if "\0" in v:
-                raise ValueError("a string with a NUL")
-            units.append((bytes([STRING]), v.encode("latin1") + b"\0"))
+
+def _fit(member, kind, v):
+    """The payload of token (kind, v) as a struct member of type `member`, or None if it does
+    not fit: integers by range, fixed point by range too (the fraction is truncated), `NORMB`
+    for -1 < v <= 1 (v * 127, truncated)."""
+    if member not in VALUE:
+        return b"" if kind == "key" and v == member else None
+    if member in _INT_FMT:
+        lo, hi = _INT_RANGE[member]
+        return struct.pack(_INT_FMT[member], v) if kind == "int" and lo <= v <= hi else None
+    if kind == "float+":
+        if member == NORMB and v < 0:
+            return None
+    elif kind != "float":
+        return None
+    if member == FLOAT:
+        return struct.pack("<f", v)
+    if member == NORMB:
+        # a multiple of 1/127 comes back as itself whatever its float rounding
+        return struct.pack("<b", int(v * 127 + (1e-4 if v > 0 else -1e-4))) if -1.0 < v <= 1.0 else None
+    raw = struct.unpack("<f", struct.pack("<f", v))[0] * SCALE[member]  # as an f32: a short decimal is exact again
+    return struct.pack("<h", int(raw)) if -32768 < raw < 32768 else None
+
+
+def _units(tokens, structs):
+    """The tokens as units (type bytes, payload): plain tokens, and struct instances where the
+    original compiler makes them. It reads tokens with every struct still possible and drops
+    those a token does not fit; the longest struct completed wins and reading resumes after it.
+    When none completes, every token read so far is plain, the one that failed included (so a
+    struct starting inside them is missed: `38 (34 5 255)` beside `(38 34 5) 255` in the GDBs)."""
+    members = [(bytes([STRUCT0 + sid]), ms) for sid, ms in sorted((structs or {}).items())]
+    out = []
+    i, n = 0, len(tokens)
+    while i < n:
+        alive = [(tb, ms, b"") for tb, ms in members]
+        best = None
+        read = 0
+        while alive and i + read < n:
+            kind, v = tokens[i + read]
+            read += 1
+            left = []
+            for tb, ms, payload in alive:
+                raw = _fit(ms[read - 1], kind, v)
+                if raw is None:
+                    continue
+                if len(ms) == read:
+                    if best is None or best[0] < read:
+                        best = (read, tb, payload + raw)
+                else:
+                    left.append((tb, ms, payload + raw))
+            alive = left
+        if best:
+            out.append(best[1:])
+            i += best[0]
         else:
-            raise ValueError(f"token kind {k!r}")
-        i += 1
-    defs_at = {}
-    for sid, (at, (kw, kinds)) in first.items():
-        d = bytes([STRUCTDEF, STRUCT0 + sid, 1 + len(kinds)])
-        d += bytes([EXT]) + struct.pack("<H", kw) if kw >= 0x100 else bytes([kw])
-        d += bytes(INT if t == "int" else FLOAT for t in kinds)
-        defs_at.setdefault(at, []).append(d)
-    out = bytearray()
+            read = max(read, 1)
+            out += [_plain(*t) for t in tokens[i:i + read]]
+            i += read
+    return out
+
+
+def _plain(k, v):
+    if k == "key":
+        if not 0x27 <= v <= 0xFFFF:
+            raise ValueError(f"keyword {v:#x} out of range")
+        return (bytes([EXT]) + struct.pack("<H", v) if v >= 0x100 else bytes([v])), b""
+    if k in PUNCT_TOK:
+        return bytes([PUNCT_TOK[k]]), b""
+    if k == "int":
+        return bytes([INT]), struct.pack("<i", v)
+    if k in ("float", "float+"):
+        return bytes([FLOAT]), struct.pack("<f", v)
+    if k == "str":
+        if "\0" in v:
+            raise ValueError("a string with a NUL")
+        return bytes([STRING]), v.encode("latin1") + b"\0"
+    raise ValueError(f"token kind {k!r}")
+
+
+def compile_tokens(tokens, ext=None):
+    """The original compiler's bytes for a plain token sequence (`Reader` tuples: ("key", id),
+    ("int", v), ("float", v), ("str", s), ("{"/"}"/"["/"]", None)) of a file of format `ext`
+    (STRUCTS; without one, or for a format not listed, no structs). Its rules, which reproduce
+    every token file in the archive:
+    - ints are i32 and floats f32; keywords from 0x100 use EXT; values in a struct take its
+      member types (`_fit`, `_units`);
+    - a run of 4 or more units of the same type (the same keyword or punctuation, values of the
+      same type, instances of the same struct) is one REPEAT (at most 0xFFFF);
+    - a struct is defined once, just before the run of equal units that precedes its first use.
+
+    A `Reader` reads NORMB unsigned, as the game does (253 is 1.992; only a rotation's s8 makes it
+    -3/127 again): give such values signed (-3/127). A negative number the game keeps as a float
+    must not become a NORMB: ("float+", v) never does (the original tool did not mind)."""
+    structs = STRUCTS.get((ext or "").upper(), {})
+    units = _units(tokens, structs)
+    runs = []  # (type bytes, encoded)
     i = 0
     while i < len(units):
-        j = i + 1
-        while j < len(units) and units[j][0] == units[i][0] and j - i < 0xFFFF and j not in defs_at:
-            j += 1
-        out += b"".join(defs_at.get(i, []))
         t = units[i][0]
-        tb = bytes([STRUCT0 + t[0][1]]) if isinstance(t[0], tuple) else t
+        j = i + 1
+        while j < len(units) and units[j][0] == t and j - i < 0xFFFF:
+            j += 1
         if j - i >= 4:
-            out += bytes([REPEAT]) + struct.pack("<H", j - i) + tb
-            out += b"".join(u[1] for u in units[i:j])
+            runs.append((t, bytes([REPEAT]) + struct.pack("<H", j - i) + t + b"".join(u[1] for u in units[i:j])))
         else:
-            for _, payload in units[i:j]:
-                out += tb + payload
+            runs.append((t, b"".join(t + u[1] for u in units[i:j])))
         i = j
-    return bytes(out)
+    defs_at = {}
+    seen = set()
+    for k, (t, _) in enumerate(runs):
+        sid = t[0] - STRUCT0
+        if len(t) == 1 and sid in structs and t not in seen:
+            seen.add(t)
+            defs_at.setdefault(max(k - 1, 0), []).append(
+                bytes([STRUCTDEF, t[0], len(structs[sid])])
+                + b"".join(bytes([m]) if m < 0x100 else bytes([EXT]) + struct.pack("<H", m) for m in structs[sid]))
+    return b"".join(b"".join(defs_at.get(k, [])) + r for k, (_, r) in enumerate(runs))
+
+
+def plain_tokens(data):
+    """A file as the plain tokens `compile_tokens` takes: `Reader`'s, with NORMB signed."""
+    r = Reader(data)
+    r.signed = True
+    return list(r)
 
 
 # ---------------------------------------------------------------- values
@@ -400,6 +476,7 @@ def parse_value(tok, text):
 
 
 # ---------------------------------------------------------------- keyword names
+@functools.lru_cache(maxsize=None)
 def load_keys(ext, context=""):
     """{id: name} from tools/assets/keywords/<EXT>.tsv, the rows of one context.
 
@@ -648,10 +725,13 @@ class Reader:
         self.queue = []
         self.defs = {}
         self.pushed = None
+        self.signed = False  # NORMB as signed / 127 (plain_tokens), not as the game reads it
 
     def _flat(self, tok, raw):
         if tok == STRING:
             return ("str", value(tok, raw))
+        if tok == NORMB and self.signed:
+            return ("float", struct.unpack("b", raw)[0] / 127)
         if tok in (FLOAT, FIX12, FIX5, SHORTF, NORMB):
             return ("float", value(tok, raw))
         return ("int", value(tok, raw))
@@ -778,6 +858,8 @@ def main():
                     raise DecodeError("encode(decode) differs")
                 if encode(from_text(to_text(ev, names), names)) != data:
                     raise DecodeError("text round trip differs")
+                if compile_tokens(plain_tokens(data), ext_of(f)) != data:
+                    raise DecodeError("compile_tokens differs")
             except (DecodeError, ValueError, KeyError, AssertionError, IndexError) as e:
                 print(f"{f}: {e}")
                 bad += 1

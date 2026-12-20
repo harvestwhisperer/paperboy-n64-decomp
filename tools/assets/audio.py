@@ -23,18 +23,26 @@ the `.SBK` list's spelling (the source `.pcm` file names; not read either) where
 sample (TITLE.SBK names sample 2 JNKYRDBK, but its data is JNKYRDG1's in TRAILER and INTRO).
 GENMIDI has no names. `same_data_as` lists the samples of other banks with the same VADPCM bytes.
 Every looped sample is checked: its loop state is the decoded frame at the loop start.
+
+Rebuild (`tools/assets/rebuild.py audio`): each bank's `bank.json` lists its samples in order
+(`file`, the stem of the sample's files; `basenote`; `detune` in cents; `rate`, derived, the rate
+a WAV must have). Editing an `.aifc` replaces the sample's VADPCM, editing a `.wav` encodes it
+(_vadpcm.encode_wav); the loop comes from the file. An entry with a new `file` adds a sample.
 Format: research/assets/audio.md.
 """
 from __future__ import annotations
 
 import csv
+import json
 import re
+import struct
 from pathlib import Path
 
 import _libmus as L
 import _vadpcm as vadpcm
 import jamfs
 import songs
+from _gamedata import dumps
 from extract import Result
 
 KIND = "audio"
@@ -42,6 +50,7 @@ ORDER = 30
 DOC = "audio/<dir>/<BANK>/NNN_<name>.aifc + .wav (libmus VADPCM samples); index.tsv, banks.tsv"
 
 C4 = 48
+CHECK_WAVS, CHECK_DB = 4, 20.0   # rebuild --check: WAVs encoded back per bank, and how close they must be
 
 
 def _safe(name: str) -> str:
@@ -109,6 +118,113 @@ def played_notes(ptr_path: str) -> dict[int, set[int]]:
     return out
 
 
+def sample_files(ptr_path: str) -> list[tuple[vadpcm.Sample, str, int, int]]:
+    """Per sample of a bank (sample, file stem, the libmus note its files are for, their rate)."""
+    names, _ = bank_names(ptr_path)
+    notes_by = played_notes(ptr_path)
+    out = []
+    for s in L.bank(ptr_path).samples:
+        name = names.get(s.index, ("", ""))[0]
+        note = min(notes_by.get(s.index, {C4}))
+        out.append((s, f"{s.index:03d}" + (f"_{_safe(name)}" if name else ""), note, round(L.note_rate(s, note))))
+    return out
+
+
+def bank_json(ptr_path: str) -> dict:
+    """What a bank holds besides its samples' sound: their order, files, base notes and detunes."""
+    return {"pointer_bank": ptr_path, "wave_bank": L.bank(ptr_path).wbk_path,
+            "samples": [{"file": stem, "basenote": s.basenote, "detune": L.s8(s.detune), "rate": rate}
+                        for s, stem, _, rate in sample_files(ptr_path)]}
+
+
+def _sample(src: Path, e: dict, old: tuple | None, note: int) -> tuple[vadpcm.Sample, str]:
+    """One bank.json entry as a sample: its present sound, or the edited .aifc or .wav; and a
+    line about an encoded WAV."""
+    if not isinstance(e["basenote"], int) or not 0 <= e["basenote"] <= 255 or not -128 <= e["detune"] <= 127:
+        raise vadpcm.BankError(f"base note {e['basenote']}, detune {e['detune']}")
+    s = vadpcm.Sample(0, 0, 0, vadpcm.AL_ADPCM_WAVE, 0, None, None, e["basenote"], e["detune"], b"")
+    aifc, wav = (f.read_bytes() if (f := src / f"{e['file']}{x}").exists() else None for x in (".aifc", ".wav"))
+    if old is not None:
+        o, _, onote, orate = old
+        s.book, s.loop, s.adpcm = o.book, o.loop, o.adpcm
+        aifc = None if aifc == vadpcm.aifc_bytes(o, orate) else aifc
+        wav = None if wav is None or wav == vadpcm.wav_bytes(vadpcm.decode(o.adpcm, o.book), orate, o.loop,
+                                                             onote + L.NOTE_SHIFT) else wav
+        if aifc and wav:
+            raise vadpcm.BankError("edited in the .aifc and in the .wav: undo one")
+        note = onote
+    elif not aifc and not wav:
+        raise vadpcm.BankError("no .aifc and no .wav")
+    if aifc:
+        s.book, s.loop, s.adpcm = vadpcm.read_aifc(aifc)
+    elif wav:
+        s.book, s.loop, s.adpcm, snr = vadpcm.encode_wav(wav, round(L.note_rate(s, note)), s.book)
+        return s, f"{e['file']}.wav encoded, {len(s.adpcm)} bytes, {snr:.0f} dB"
+    return s, ""
+
+
+def _rebuild_bank(job: tuple) -> tuple[list[str], dict[str, bytes], list[str]]:
+    """(problems, {path: bytes}, lines about encoded WAVs) of one bank."""
+    src, every, ptr_path = job
+    d = src / ptr_path[len("GAMEDATA/"):-4]
+    if not (d / "bank.json").exists():
+        return [], {}, []
+    problems, samples, lines = [], [], []
+    olds = {stem: (s, stem, note, rate) for s, stem, note, rate in sample_files(ptr_path)}
+    # a new sample is converted at the note every effect plays (19), or c4 in the song bank
+    note = C4 if ptr_path == L.SONG_BANK else min(min(v[2] for v in olds.values()), C4)
+    try:
+        entries = json.loads((d / "bank.json").read_text())["samples"]
+    except (ValueError, KeyError, TypeError) as ex:
+        return [f"{ptr_path}: bank.json: {type(ex).__name__}: {ex}"], {}, []
+    for e in entries:
+        try:
+            s, line = _sample(d, e, olds.get(e["file"]), note)
+            samples.append(s)
+            lines += [f"{ptr_path}: {line}"] if line else []
+        except (vadpcm.BankError, KeyError, TypeError, ValueError, IndexError, struct.error) as ex:
+            problems.append(f"{ptr_path}: {e.get('file')}: {type(ex).__name__}: {ex}")
+    if problems:
+        return problems, {}, lines
+    ptr, wbk = vadpcm.build_bank(samples)
+    if every:
+        problems = [f"{ptr_path}: {p}" for p in _check_files(d, olds)]
+    bk = L.bank(ptr_path)
+    out = {p: b for p, b, was in ((ptr_path, ptr, bk.ptr), (bk.wbk_path, wbk, bk.wbk)) if every or b != was}
+    return problems, out, lines
+
+
+def _check_files(d: Path, olds: dict) -> list[str]:
+    """Every .aifc must hold its sample, and the WAVs of the bank's shortest samples must encode
+    back to the same sound (exactly, but at peaks the decoder clips)."""
+    out = []
+    for stem, (s, _, _, rate) in olds.items():
+        if vadpcm.read_aifc((d / f"{stem}.aifc").read_bytes()) != (s.book, s.loop, s.adpcm):
+            out.append(f"{stem}.aifc reads back differently")
+    for stem, (s, _, _, rate) in sorted(olds.items(), key=lambda x: len(x[1][0].adpcm))[:CHECK_WAVS]:
+        _, loop, _, snr = vadpcm.encode_wav((d / f"{stem}.wav").read_bytes(), rate, s.book)
+        if snr < CHECK_DB:
+            out.append(f"{stem}.wav encodes at {snr:.1f} dB")
+        if (loop and (loop.start, loop.end, loop.count)) != (s.loop and (s.loop.start, s.loop.end, s.loop.count)):
+            out.append(f"{stem}.wav: loop {loop}")
+    return out
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """Pointer and wave banks from `<dir>/<BANK>/bank.json` and its samples' files: the banks
+    whose list or samples were edited (every=True: all). A sample whose `.aifc` was edited or
+    replaced takes its VADPCM as it is; one whose `.wav` was, is encoded."""
+    r = Result()
+    files = {}
+    for problems, out, lines in jamfs.parallel(_rebuild_bank, [(src, every, p) for p in jamfs.by_ext("PTR")]):
+        r.problems += problems
+        files.update(out)
+        for line in lines:
+            print(f"  audio: {line}")
+    r.summary = f"{len(jamfs.by_ext('PTR'))} PTR/WBK banks"
+    return r, files
+
+
 def extract(out: Path) -> Result:
     r = Result()
     rows, brows = [], []
@@ -132,14 +248,12 @@ def extract(out: Path) -> Result:
         notes_by = played_notes(ptr_path)
         bdir = out / rel
         bdir.mkdir(parents=True, exist_ok=True)
+        (bdir / "bank.json").write_text(dumps(bank_json(ptr_path)) + "\n")
         end = 0
         rates = set()
-        for s in bk.samples:
+        for s, stem, note, rate in sample_files(ptr_path):
             name, src = names.get(s.index, ("", ""))
-            stem = f"{s.index:03d}" + (f"_{_safe(name)}" if name else "")
             ks = notes_by.get(s.index, set())
-            note = min(ks) if ks else C4
-            rate = round(L.note_rate(s, note))
             rates.add(rate)
             vadpcm.write_aifc(bdir / f"{stem}.aifc", s, rate)
             remark = []

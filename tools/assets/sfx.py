@@ -19,15 +19,15 @@ The layers (src/main; research/assets/audio.md):
   the OBB S_* sounds) to SPB sound names (`SfxRegistry::findInSet`).
 
 Writes `sfx/<dir>/<BANK>.json` per effect bank (every effect: name, loop flag, priority, wave and
-sample, envelope, pan, volume, note, length, its command stream), `sets.json` (the sound sets
+sample, envelope, pan, volume, note, length), `sets.json` (the sound sets
 and the sets each level loads), `smb/<NAME>.json` per sound set's name list, `GAME.SPB.json`
 (the named sounds, each variant resolved to the sets holding its effect), `srb/<NAME>.json` per
 object bank and `srb.tsv` (every entry: id, S_* name, sound, resolved effects), and `index.tsv`
 (one row per effect).
 
 Rebuild (`tools/assets/rebuild.py sfx`): the SMB, SPB and SRB files from `smb/`, `GAME.SPB.json`
-and `srb/` (the fields that count: docs/assets.md), all 268 byte-identical. The effect banks'
-JSON is a reading only.
+and `srb/`, the effect banks from their JSON (the fields that count: docs/assets.md), all 289
+byte-identical.
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ from pathlib import Path
 import _libmus as L
 import gol_bin
 import jamfs
-from _gamedata import FormatError, Parser, Writer, same_json
+from _gamedata import FormatError, Parser, Writer, dumps, same_json
 from extract import Result
 
 KIND = "sfx"
@@ -56,20 +56,6 @@ LEVEL_SETS = ("gLevelSoundSetsA", "gLevelSoundSetsB")   # char[28][8], SoundFron
 LEVELS = 28
 SOUND_ID_BASE = 0xA1                  # GameObject::playSound(id) -> bank entry id - 0xA1
 SRB_BASE = 0x29                       # SfxBank_ReadSrb: entry id = token - 0x29
-
-
-def dumps(obj, indent: int = 0, width: int = 100) -> str:
-    """JSON with every list or object that fits in `width` characters on one line."""
-    flat = json.dumps(obj)
-    if len(flat) + indent <= width or not isinstance(obj, (list, dict)) or not obj:
-        return flat
-    pad = " " * (indent + 1)
-    if isinstance(obj, list):
-        items = [pad + dumps(v, indent + 1, width) for v in obj]
-        return "[\n" + ",\n".join(items) + "\n" + " " * indent + "]"
-    items = [f"{pad}{json.dumps(k)}: {dumps(v, indent + 1, width)}"
-             for k, v in obj.items()]
-    return "{\n" + ",\n".join(items) + "\n" + " " * indent + "}"
 
 
 # --- the level -> sound set tables (main .data, read from the us ROM) ---------------------------
@@ -116,8 +102,7 @@ def _effect_fields(cmds: list[str]) -> dict:
         if w[0] == "Fwave":
             out["wave"] = int(w[1])
         elif w[0] == "Fdefa":
-            out["envelope"] = dict(zip(("speed", "initial", "attack", "peak", "decay", "sustain", "release"),
-                                       map(int, w[1:])))
+            out["envelope"] = dict(zip(ENVELOPE, map(int, w[1:])))
         elif w[0] == "Fpan":
             out["pan"] = int(w[1])
         elif w[0] == "Fvolume":
@@ -126,6 +111,45 @@ def _effect_fields(cmds: list[str]) -> dict:
             out["note"] = int(w[1])
             out["ticks"] = int(w[-1])
     return out
+
+
+EFFECT_SHAPE = ["Fwave", "Fdefa", "Fpan", "Fvolume", "note", "Fstop"]
+ENVELOPE = ("speed", "initial", "attack", "peak", "decay", "sustain", "release")
+
+
+def _number(n: int) -> bytes:
+    """A command's 1-or-2-byte number (bit 7 of the first: two bytes)."""
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 0x7FFF:
+        raise FormatError(f"number {n!r}: 0 to 32767")
+    return bytes([n]) if n < 0x80 else bytes([0x80 | n >> 8, n & 0xFF])
+
+
+def write_bfx(js: dict) -> bytes:
+    """An effect bank (`fx_header_t`) from its JSON: the header, the effects' streams one after
+    the other, the wave table. Each effect has the one shape the archive's all have: `wave` (index
+    in `wave_table`), `envelope`, `pan`, `volume`, `note` for `ticks`, then the end."""
+    effects, waves = js["effects"], js["wave_table"]
+    streams = []
+    for e in effects:
+        if not 0 <= e["wave"] < len(waves):
+            raise FormatError(f"effect {e['index']}: wave {e['wave']} of {len(waves)}")
+        if not 0 <= e["note"] < L.REST:
+            raise FormatError(f"effect {e['index']}: note {e['note']}: 0 to {L.REST - 1}")
+        code = {n: c for c, n in L.COMMANDS.items()}
+        streams.append(bytes([code["Fwave"]]) + _number(e["wave"])
+                       + bytes([code["Fdefa"], *(e["envelope"][k] for k in ENVELOPE)])
+                       + bytes([code["Fpan"], e["pan"], code["Fvolume"], e["volume"], e["note"]])
+                       + _number(e["ticks"]) + bytes([code["Fstop"]]))
+    pos = 0x18 + 8 * len(effects)
+    table = b""
+    for e, st in zip(effects, streams):
+        table += struct.pack(">Ii", pos, e["priority"])
+        pos += len(st)
+    # the wave table is on 2 bytes; the tool's padding byte holds the effect count's low byte
+    pad = bytes([len(effects) & 0xFF]) if pos & 1 else b""
+    pos += len(pad)
+    return (struct.pack(">6I", len(effects), len(effects), len(waves), 0, 0, pos) + table + b"".join(streams) + pad
+            + struct.pack(f">{len(waves)}H", *waves))
 
 
 def bank_json(bfx: str, r: Result) -> tuple[dict, list[list]]:
@@ -145,6 +169,8 @@ def bank_json(bfx: str, r: Result) -> tuple[dict, list[list]]:
         if e.error:
             r.problems.append(f"{bfx} effect {e.index}: {e.error}")
         cmds = L.disasm(d, e.offset)
+        if [c.split()[0] for c in cmds] != EFFECT_SHAPE:
+            r.problems.append(f"{bfx} effect {e.index}: commands {cmds}: not the shape write_bfx makes")
         f = _effect_fields(cmds)
         tr = e.track
         smp = fx.waves[f["wave"]] if "wave" in f and f["wave"] < len(fx.waves) else None
@@ -153,7 +179,7 @@ def bank_json(bfx: str, r: Result) -> tuple[dict, list[list]]:
             ent["loop"] = bool(flags.get(e.index))
         ent.update({"priority": e.priority, "offset": e.offset, "bytes": e.size, **f, "sample": smp,
                     "seconds": round(L.seconds(tr.tempos, tr.end), 3) if tr else None,
-                    "samples_played": sorted(tr.samples) if tr else None, "commands": cmds})
+                    "samples_played": sorted(tr.samples) if tr else None})
         effects.append(ent)
         rows.append([bfx[len("GAMEDATA/"):], e.index, ent["name"] or "", src.rsplit("/", 1)[-1] if names else "",
                      "" if not flags else int(bool(flags.get(e.index))), e.priority, smp if smp is not None else "",
@@ -175,7 +201,7 @@ def bank_json(bfx: str, r: Result) -> tuple[dict, list[list]]:
 SMB_TABLE, SMB_EFFECT, SMB_ONE_SHOT, SMB_LOOP = 0x27, 0x28, 0x29, 0x2A
 SPB_TABLE, SPB_SOUND, SPB_EFFECT, SPB_AT_PLAYER, SPB_IGNORED, SPB_VOLUME = 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2F
 SRB_TABLE = 0x28
-TABLE_ERRORS = (FormatError, ValueError, KeyError, TypeError, AttributeError, gol_bin.DecodeError)
+TABLE_ERRORS = (FormatError, struct.error, ValueError, KeyError, TypeError, AttributeError, gol_bin.DecodeError)
 
 
 def name8(s: str) -> str:
@@ -387,9 +413,9 @@ def srb_json(srb: str, registry: dict) -> dict:
 
 
 def rebuild(src: Path, every: bool) -> tuple:
-    """SMB, SPB and SRB bytes from `smb/<NAME>.json`, `GAME.SPB.json` and `srb/<NAME>.json`:
-    those that differ from a fresh conversion of the archive's file (every=True: all). Derived
-    fields are ignored (docs/assets.md). The effect banks (BFX) are not rebuilt."""
+    """SMB, SPB and SRB bytes from `smb/<NAME>.json`, `GAME.SPB.json` and `srb/<NAME>.json`,
+    and BFX bytes from `<dir>/<BANK>.json`: those that differ from a fresh conversion of the
+    archive's file (every=True: all). Derived fields are ignored (docs/assets.md)."""
     r = Result()
     files = {}
     where = effect_index()
@@ -399,7 +425,9 @@ def rebuild(src: Path, every: bool) -> tuple:
              for smb in jamfs.by_ext("SMB")]
             + [(spb, f"{spb.rsplit('/', 1)[1]}.json", lambda p: spbs[p], write_spb) for spb in spbs]
             + [(srb, f"srb/{srb.rsplit('/', 1)[1][:-4]}.json", lambda p: srb_json(p, registry), write_srb)
-               for srb in jamfs.by_ext("SRB")])
+               for srb in jamfs.by_ext("SRB")]
+            + [(bfx, f"{bfx[len('GAMEDATA/'):-4]}.json", lambda p: bank_json(p, Result())[0], write_bfx)
+               for bfx in jamfs.by_ext("BFX")])
     for path, rel, fresh, write in jobs:
         f = src / rel
         if not f.exists():
@@ -411,7 +439,7 @@ def rebuild(src: Path, every: bool) -> tuple:
         except TABLE_ERRORS as e:
             r.problems.append(f"{path} (from {rel}): {type(e).__name__}: {e}")
     r.summary = (f"{len(jamfs.by_ext('SMB'))} SMB, {len(jamfs.by_ext('SPB'))} SPB, "
-                 f"{len(jamfs.by_ext('SRB'))} SRB")
+                 f"{len(jamfs.by_ext('SRB'))} SRB, {len(jamfs.by_ext('BFX'))} BFX")
     return r, files
 
 

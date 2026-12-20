@@ -16,6 +16,10 @@ plus a debug .glb each. Readers: tools/assets/_model.py; formats: research/asset
   The .glb has the stem's GDB cut into one mesh per leaf, and each leaf's box as lines.
 
 Writes `<dir>/<FILE>.json` and `<dir>/<FILE>.glb` per file, and index.tsv.
+
+Rebuild (`tools/assets/rebuild.py volumes`): the JSON holds everything the file does
+(_model.write_bvb/write_bbb/write_bdb say which fields count); all 72 are byte-identical. The
+.glb files are for viewing only: a BVB's BSP and a BDB's leaf runs do not follow from a mesh.
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ import jamfs
 import _glb
 import _model as M
 import models
+from _gamedata import dumps, same_json
 from extract import Result
 
 KIND = "volumes"
@@ -214,25 +219,53 @@ CONVERT = {"BVB": convert_bvb, "BBB": convert_bbb, "BDB": convert_bdb}
 COLUMNS = {"BVB": "vertices,faces,nodes,materials", "BBB": "boxes,bones", "BDB": "nodes,leaves,bounds,visible"}
 
 
+WRITERS = {"BVB": M.write_bvb, "BBB": M.write_bbb, "BDB": M.write_bdb}
+
+
+def _document(path: str) -> tuple:
+    """(glb bytes, the JSON document, the index counts, notes) of one file."""
+    notes = []
+    data, info, counts = CONVERT[jamfs.ext(path)](path, notes)
+    info["notes"] = notes
+    return data, info, counts, notes
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """BVB, BBB and BDB files from `src/<archive path>.json`: those whose JSON differs from the
+    archive file's conversion (every=True: all). The .glb files are for viewing."""
+    r = Result()
+    files = {}
+    paths = jamfs.by_ext(*WRITERS)
+    for path in paths:
+        f = src / f"{path}.json"
+        if not f.exists():
+            continue
+        try:
+            if every or not same_json(f, _document(path)[1]):
+                files[path] = WRITERS[jamfs.ext(path)](json.loads(f.read_text()))
+        except (M.FormatError, KeyError, TypeError, ValueError) as e:
+            r.problems.append(f"{path}: {type(e).__name__}: {e}")
+    r.summary = f"{len(paths)} BVB/BBB/BDB files"
+    return r, files
+
+
 def extract(out: Path) -> Result:
     r = Result()
     rows = ["file\text\tcounts\tvalues"]
     n = 0
     for path in jamfs.by_ext(*CONVERT):
         ext = jamfs.ext(path)
-        notes = []
         try:
-            data, info, counts = CONVERT[ext](path, notes)
+            data, info, counts, notes = _document(path)
             _glb.check(data)
         except Exception as e:  # noqa: BLE001 - every failure is reported
             r.problems.append(f"{path}: {type(e).__name__}: {e}")
             continue
         r.problems += [f"{path}: {m}" for m in notes]
-        info["notes"] = notes
         dest = out / f"{path}.glb"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
-        (out / f"{path}.json").write_text(json.dumps(info, indent=1) + "\n")
+        (out / f"{path}.json").write_text(dumps(info) + "\n")
         rows.append(f"{path}\t{ext}\t{COLUMNS[ext]}\t{','.join(map(str, counts))}")
         n += 1
     (out / "index.tsv").write_text("\n".join(rows) + "\n")

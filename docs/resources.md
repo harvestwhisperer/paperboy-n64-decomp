@@ -78,8 +78,25 @@ A stream is a sequence of tokens; the first byte says what follows. Numbers are 
 A struct definition lists member token types (value types, keywords, punctuation); a struct
 token then supplies only the members' payloads. A repeat of a struct type gives `count`
 instances. Struct definitions last until the parser is closed (`GolBinParser::close` calls
-`GolFileParser::init`, which clears them). The longest string in the archive is 59 bytes. Encoders used the compact forms freely: a vertex list is a struct of
-`q0 q0 q0 q12 q12 u8 u8 u8 u8` repeated, so the same field can be any numeric token.
+`GolFileParser::init`, which clears them). The longest string in the archive is 59 bytes. The same field can be any numeric token: a vertex is
+a struct of `q0 q0 q0 q12 q12 u8 u8 u8 u8` where its numbers fit, else plain floats and ints.
+
+### The original compiler
+
+`gol_bin.compile_tokens(tokens, ext)` turns plain values (keywords, i32, f32, strings) into the
+original bytes of all 3,444 files (`gol_bin.py check`):
+
+- Each format has a fixed set of structs (`gol_bin.STRUCTS`: GDB, ADB, SDB, BVB, BDB, WDB, MDB,
+  TDB). They are tried on every token, not only where they are meant: an ADB's times, counts
+  and frame numbers all become its one-`i16` struct, four offsets between -1 and 1 a rotation's.
+- A struct's tokens are matched one by one with every struct still possible; the longest one
+  completed is written. When none completes, all the tokens read so far are written plain, the
+  one that failed included, and matching starts after them. (So after a vertex that does not
+  fit, its colour is `38 (34 5 255)` or `(38 34 5) 255` depending on which number failed.)
+- A number fits a compact type by its range; fixed-point types truncate the fraction. `n8` takes
+  -1 < v <= 1 (no file has -127, and one offset of -1.0 is `q5`).
+- A run of 4 or more units of one type is a `repeat`; a struct is defined once, just before the
+  run of equal units that precedes its first use.
 
 The common shapes: `key [ n ] { ... }` for a list of n items (`beginArray`), `key value` for a
 field, `{ key value ... }` for a record. Keyword values are per format; OBB reuses the same
@@ -558,7 +575,10 @@ Anim [n] {
 Sampling (`sampleOffset`/`sampleRotation`): the first key later than the time; linear offsets,
 `quat_nlerp` rotations (shortest way, not normalised; `setRotation` normalises); before the
 first key and after the last the value runs from the last key to the first over
-LoopFrames - (last - first) frames. A track with no keys of a kind leaves the bone's current
+LoopFrames - (last - first) frames. The file's rotation bytes lose up to a unit on the way in: the
+reader's float × 127 is truncated (26 becomes 25). Offsets the exporter wrote as `n8` bytes are read
+unsigned, so a small negative one arrives near 2 (-0.04 as 1.98): 9 files have such keys (LEFTBAR,
+RIGHTBAR, SBUTTON, SRBUTTON, SORCAR, ACBOSS, ACFORC, HSANKR, PULSE2). A track with no keys of a kind leaves the bone's current
 value (the previous animation's pose, not the SDB's). 35 tracks have equal key times (the inner
 keys of such a run are never sampled). 152 animations have no keys at all (UI placeholders
 named `noname`/`a0`).
@@ -566,7 +586,12 @@ named `noname`/`a0`).
 **Converter**: a glTF animation per animation with keys (1,544), channels per bone, times =
 key / Speed seconds, wrap keys added at 0 and LoopFrames, quaternions conjugated and sign
 aligned; equal-time runs keep their first key and their last 1/1000 frame later. The JSON has
-every animation with its raw keys per bone and the fields above.
+every animation with its keys per bone as the exporter wrote them and the fields above, and builds the
+file back (`_model.write_adb`). The key arrays follow from the per-bone keys: the tracks are in
+animation, then bone order, and each takes its rotations, their times, its offsets and their times
+from the first place the array already has that run, else appends it (`pool_tracks`; an empty array
+gets one unused key). The exporter compared the keys before rounding them, so 17 files share fewer
+than the rounded keys allow: `rotAt`/`posAt` on those tracks give the file's place.
 
 ### ODB: object database (425 files)
 
@@ -1283,8 +1308,9 @@ The CDB and CEB JSON (`movie_set`, `scene`) builds the files back (`_cinema.writ
 values after one keyword (`bank`+`effect`, `emb_set`+`emitter`, `string_table`+`string_entry`,
 `kind`+`model`/`billboard`) is written at the first. Derived and ignored: an event's `end`,
 `world_camera`, `world_object`, a movie's `frames` (the length, else the cameras' last end),
-the document's `file`, `scene` path and `refs`. WDB is not rebuilt yet: 11 of 16 use struct
-definitions, and its JSON fills in defaults and turns negative LOD distances into null.
+the document's `file`, `scene` path and `refs`. The WDB JSON (`world`, `_cinema.write_wdb`) works the
+same way: only the blocks and fields its file has, in order; the defaults of the others are the ones
+above. An object's levels of detail are `lods`, with the distance as written (< 0: unlimited).
 
 
 ## Audio
@@ -1405,11 +1431,12 @@ effect of that set's bank on a `MusSoundSource`.
   (`SfxVoice::update` restarts a set's loop effect), not libmus'.
 - 21 files: 14 sound sets (AUDION64) and 7 movie banks.
 - Converter `sfx`: `<dir>/<BANK>.json` per bank: per effect name, loop flag (SMB), priority,
-  wave/sample, envelope, pan, volume, note, ticks, seconds, the command stream as text;
-  `index.tsv` one row per effect. No per-effect MIDI: each effect is one note of one sample, so
-  the sample's WAV (at the effect's rate) is the effect. A reading only, not rebuilt: the names
-  and loop flags come from the SMB (edit `smb/<NAME>.json`); a BFX writer would need an
-  assembler for the command text and the header/table/wave-table layout.
+  wave/sample, envelope, pan, volume, note, ticks, seconds; `index.tsv` one row per effect. No
+  per-effect MIDI: each effect is one note of one sample, so the sample's WAV (at the effect's
+  rate) is the effect.
+- Rebuilt from the JSON (`sfx.write_bfx`), 21/21 identical: the streams follow the table in
+  order, then the wave table on an even offset (a padding byte holds the effect count's low byte).
+  Only the one effect shape is written. Names and loop flags are the SMB's.
 
 ### SMB: a sound set's effect names (token file)
 

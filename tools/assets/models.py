@@ -29,12 +29,14 @@ from __future__ import annotations
 import io
 import json
 import math
+import struct
 from pathlib import Path
 
 import gol_bin
 import jamfs
 import _glb
 import _model as M
+from _gamedata import dumps
 from extract import Result
 
 KIND = "models"
@@ -169,7 +171,7 @@ def add_mesh(g: _glb.Glb, model: M.Model, bones: list | None, name: str, directo
     binds = bind_matrices(bones) if skinned else None
     prims = []
     stats = {"vertices": len(model.vertices), "faces": len(model.faces), "triangles": 0,
-             "skinned": skinned, "materials": list(model.materials)}
+             "commands": len(model.commands), "skinned": skinned}
     need_root_joint = False
     for d in draws:
         remap = {}
@@ -294,10 +296,10 @@ def add_animations(g: _glb.Glb, aset: M.AnimSet, bones: list, joint_nodes: list,
                 notes.append(f"animation {an.name}: no track {ti} for bone {b.name}")
                 break
             tr = aset.tracks[ti]
-            tj = {"bone": b.name, "track": ti}
+            tj = {"bone": b.name}
             for which, path in (("rot", "rotation"), ("pos", "translation")):
                 keys = M.track_keys(aset, tr, which)
-                tj[which] = [[t, list(v)] for t, v in keys]
+                tj[which] = [[t, list(v)] for t, v in M.track_keys(aset, tr, which, written=True)]
                 if not keys:
                     continue
                 times = [k[0] for k in keys]
@@ -322,16 +324,34 @@ def add_animations(g: _glb.Glb, aset: M.AnimSet, bones: list, joint_nodes: list,
                                  "interpolation": "LINEAR"})
                 channels.append({"sampler": s, "target": {"node": joint_nodes[p], "path": path}})
             tracks_json.append(tj)
-        meta = {"name": an.name, "trackBase": an.track_base, "frames": an.frames,
-                "loopFrames": an.loop_frames, "speed": an.speed_raw, "velocity": list(an.vel),
-                "bounds": list(an.bounds), "position": list(an.pos)}
+        meta = {"name": an.name, "frames": an.frames, "loopFrames": an.loop_frames, "speed": an.speed_raw,
+                "velocity": list(an.vel), "position": None if an.pos is None else list(an.pos),
+                "bounds": list(an.bounds)}
         if state:
             meta["state"] = state
         if channels:
             g.add("animations", {"name": f"{state}/{an.name}" if state else an.name, "samplers": samplers, "channels": channels,
                                  "extras": {k: v for k, v in meta.items() if k != "name"}})
         out.append({**meta, "tracks": tracks_json})
+    _mark_places(aset, out)
     return out
+
+
+def _mark_places(aset: M.AnimSet, anims: list):
+    """`rotAt`/`posAt` on the few tracks whose keys the file has elsewhere than `M.pool_tracks`
+    would put them (17 files: the exporter shared keys before rounding them)."""
+    flat = [(an, tr) for an in anims for tr in an["tracks"]]
+    while True:
+        tracks = M.pool_tracks(anims)[3]
+        for (an, tr), got, t in zip(flat, tracks, aset.tracks):
+            if t.rot_count and got[0] != t.rot_start and "rotAt" not in tr:
+                tr["rotAt"] = t.rot_start
+                break
+            if t.pos_count and got[3] != t.pos_start and "posAt" not in tr:
+                tr["posAt"] = t.pos_start
+                break
+        else:
+            return
 
 
 # ---------------------------------------------------------------- ODB
@@ -356,8 +376,9 @@ def odb_json(o: M.Odb) -> dict:
                 table.append({"token": k[0], "value": k[1]})
             else:
                 table.append({"keyword": f"{k:#x}", "state": names.get(k)})
-    recs = [{"name": r.name, "value": r.value, "position": list(r.pos), "forward": list(r.dir),
-             "up": list(r.up)} for r in o.records]
+    recs = None if o.records is None else [
+        {"name": r.name, "value": r.value, "position": list(r.pos), "forward": list(r.dir), "up": list(r.up)}
+        for r in o.records]
     return {"animStates": table, "records": recs}
 
 
@@ -413,9 +434,12 @@ def convert_set(directory: str, stem: str, files: dict, notes: list) -> tuple:
         info["skeleton"] = [{"name": b.name, "parent": b.parent_name, "position": list(b.pos),
                              "rotation": list(b.quat)} for b in bones]
     if model is not None:
-        info["model"] = {"scale": model.scale if model.has_scale else None,
-                         "vertexArray": model.vertex_kind, "commands": len(model.commands),
-                         **add_mesh(g, model, bones, f"{stem}.mesh", directory, stem, mroot, joints, mroot, notes)}
+        names = gol_bin.load_keys("GDB")
+        info["modelData"] = add_mesh(g, model, bones, f"{stem}.mesh", directory, stem, mroot, joints, mroot, notes)
+        info["model"] = {"materials": list(model.materials), "scale": model.scale if model.has_scale else None,
+                         "vertexArray": model.vertex_kind, "vertices": model.written,
+                         "faces": [list(f) for f in model.faces],
+                         "commands": [[names[c[0]], *c[1:]] for c in model.command_list]}
     odb = M.read_odb(jamfs.read(files["ODB"])) if "ODB" in files else None
     states = None
     if odb is not None and odb.table is not None:
@@ -430,6 +454,8 @@ def convert_set(directory: str, stem: str, files: dict, notes: list) -> tuple:
                                    "loopFrames": a.loop_frames, "speed": a.speed_raw} for a in aset.anims]
         else:
             info["animations"] = add_animations(g, aset, bones, joints, notes, states)
+            if M.write_adb(info["animations"]) != jamfs.read(files["ADB"]):
+                info["animationData"]["negativeBytes"] = True
     if odb is not None:
         o = odb
         info["odb"] = odb_json(o)
@@ -441,32 +467,134 @@ def convert_set(directory: str, stem: str, files: dict, notes: list) -> tuple:
     return g.bytes(), info
 
 
+# the files a set's JSON makes: extension -> (its part of the JSON, the writer)
+WRITERS = {"GDB": ("model", lambda j: M.write_gdb(j["model"])),
+           "SDB": ("skeleton", lambda j: M.write_sdb(j["skeleton"])),
+           "ADB": ("animations", lambda j: M.write_adb(j["animations"], j["animationData"].get("negativeBytes", False))),
+           "ODB": ("odb", lambda j: M.write_odb(j["odb"]))}
+ERRORS = (M.FormatError, _glb.GlbError, KeyError, TypeError, ValueError, IndexError, AttributeError, struct.error)
+
+
+def _check_bones(j: dict):
+    """Each animation needs a track per bone (CmbModelPartData: track base + bone)."""
+    if j.get("skeleton") is not None:
+        for a in j.get("animations", []):
+            if len(a["tracks"]) != len(j["skeleton"]):
+                raise M.FormatError(f"animation {a['name']}: {len(a['tracks'])} tracks for {len(j['skeleton'])} bones")
+
+
+def _rebuild_set(job: tuple) -> tuple:
+    """(problems, {path: bytes}) of one set: the files its edited JSON makes, and those its edited
+    .glb makes. every: all of them from the JSON, and the .glb read back and compared."""
+    src, every, directory, stem, files = job
+    import _import_glb as I
+    jpath, gpath = src / directory / f"{stem}.json", src / directory / f"{stem}.glb"
+    if not jpath.exists() and not gpath.exists():
+        return [], {}
+    label = f"{directory}/{stem}"
+    problems, out = [], {}
+    glb, fresh = convert_set(directory, stem, files, [])
+    edited = fresh
+    if jpath.exists():
+        try:
+            j = json.loads(jpath.read_text())
+            changed = [e for e, (part, _) in WRITERS.items()
+                       if e in files and (every or json.dumps(j[part]) != json.dumps(fresh[part]))]
+            if changed:
+                _check_bones(j)
+            for e in changed:
+                out[files[e]] = WRITERS[e][1](j)
+            edited = j
+        except ERRORS as ex:
+            return [f"{label}.json: {type(ex).__name__}: {ex}"], {}
+    if not gpath.exists():
+        return problems, out
+    data = gpath.read_bytes()
+    try:
+        if every:
+            problems += [f"{label}.glb: {p}" for p in _check_glb(I, data, stem, fresh)]
+        elif data != glb:
+            # against the .glb the archive's files give: an editor's parts that differ from those
+            parts = I.read_set(data, stem, fresh)
+            for e, (part, write) in WRITERS.items():
+                if part not in parts:
+                    continue
+                if files[e] in out:
+                    problems.append(f"{label}: {e} edited in the .json and in the .glb: undo one")
+                    continue
+                out[files[e]] = write({**edited, **parts})
+            _check_bones({**edited, **parts})
+    except (I.ImportFailed, *ERRORS) as ex:
+        return problems + [f"{label}.glb: {type(ex).__name__}: {ex}"], out if every else {}
+    return problems, out
+
+
+def _check_glb(I, data: bytes, stem: str, info: dict) -> list:
+    """What reading an unedited .glb back gets wrong: nothing may count as changed, and the mesh
+    and keys built anew from it must draw and play the same."""
+    out = [f"unedited, but its {part} reads as changed" for part in I.read_set(data, stem, info)]
+    new = I.read_set(data, stem, info, force=True)
+    if "model" in new:
+        bones = len(info["skeleton"]) if any(c[0] == "Bone" for c in info["model"]["commands"]) else None
+        a, b = (M.read_gdb(M.write_gdb(m)) for m in (info["model"], new["model"]))
+        if I.triangle_set(I.stored_triangles(a, bones)) != I.triangle_set(I.stored_triangles(b, bones)):
+            out.append("the mesh built from it draws other triangles")
+    if "animations" in new:
+        a = M.read_adb(M.write_adb(info["animations"], info["animationData"].get("negativeBytes", False)))
+        b = M.read_adb(M.write_adb(new["animations"]))
+        for an in a.anims:
+            total = an.loop_frames or an.frames
+            for k in range(len(info["skeleton"])):
+                for which, tol in (("rot", 2.1 / 127), ("pos", 0.04)):
+                    x, y = (M.track_keys(s, s.tracks[an.track_base + k], which) for s in (a, b))
+                    if not I.same_motion(x, y, total, which == "rot", tol):
+                        out.append(f"animation {an.name}: bone {info['skeleton'][k]['name']}: {which} keys differ")
+    return out
+
+
+def rebuild(src: Path, every: bool) -> tuple:
+    """GDB, SDB, ADB and ODB files of the sets whose `<STEM>.json` or `<STEM>.glb` was edited
+    (every=True: all, from the JSON; each .glb is read back too, and must give the same model)."""
+    r = Result()
+    files = {}
+    jobs = [(src, every, d, s, fs) for d, s, fs in sorted(model_sets())]
+    for problems, out in jamfs.parallel(_rebuild_set, jobs):
+        r.problems += problems
+        files.update(out)
+    r.summary = f"{len(jobs)} model sets"
+    return r, files
+
+
+def _extract_set(job: tuple) -> tuple:
+    """Writes one set's .glb and .json; (problems, index row or None)."""
+    out, directory, stem, files = job
+    notes = []
+    try:
+        data, info = convert_set(directory, stem, files, notes)
+        _glb.check(data)
+    except Exception as e:  # noqa: BLE001 - every failure is reported
+        return [f"{directory}/{stem}: {type(e).__name__}: {e}"], None
+    info["notes"] = notes
+    dest = out / directory / f"{stem}.glb"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    (out / directory / f"{stem}.json").write_text(dumps(info) + "\n")
+    m = info.get("modelData", {})
+    row = "\t".join(str(x) for x in (
+        directory, stem, ",".join(e for e in SET_EXTS + ("BBB",) if e in files),
+        m.get("vertices", ""), m.get("triangles", ""), len(info.get("model", {}).get("materials", [])),
+        len(info.get("skeleton", [])), m.get("skinned", ""), len(info.get("animations", [])),
+        len((info.get("odb") or {}).get("records") or [])))
+    return [f"{directory}/{stem}: {msg}" for msg in notes], row
+
+
 def extract(out: Path) -> Result:
     r = Result()
     rows = ["directory\tstem\tfiles\tvertices\ttriangles\tmaterials\tbones\tskinned\tanimations\todb_records"]
-    n = 0
-    for directory, stem, files in sorted(model_sets()):
-        notes = []
-        try:
-            data, info = convert_set(directory, stem, files, notes)
-            _glb.check(data)
-        except Exception as e:  # noqa: BLE001 - every failure is reported
-            r.problems.append(f"{directory}/{stem}: {type(e).__name__}: {e}")
-            continue
-        for msg in notes:
-            r.problems.append(f"{directory}/{stem}: {msg}")
-        info["notes"] = notes
-        dest = out / directory / f"{stem}.glb"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-        (out / directory / f"{stem}.json").write_text(json.dumps(info, indent=1) + "\n")
-        m = info.get("model", {})
-        rows.append("\t".join(str(x) for x in (
-            directory, stem, ",".join(e for e in SET_EXTS + ("BBB",) if e in files),
-            m.get("vertices", ""), m.get("triangles", ""), len(m.get("materials", [])),
-            len(info.get("skeleton", [])), m.get("skinned", ""), len(info.get("animations", [])),
-            len((info.get("odb") or {}).get("records", [])))))
-        n += 1
+    for problems, row in jamfs.parallel(_extract_set, [(out, d, s, fs) for d, s, fs in sorted(model_sets())]):
+        r.problems += problems
+        rows += [row] if row else []
+    out.mkdir(parents=True, exist_ok=True)
     (out / "index.tsv").write_text("\n".join(rows) + "\n")
-    r.summary = f"{n} model sets"
+    r.summary = f"{len(rows) - 1} model sets"
     return r

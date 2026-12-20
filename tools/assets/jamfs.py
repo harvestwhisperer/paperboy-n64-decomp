@@ -7,8 +7,10 @@ upper case); `find` looks a name up the way the game does (case-insensitive, `\\
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -67,3 +69,13 @@ def read(path: str) -> bytes:
 
 def ext(path: str) -> str:
     return path.rpartition(".")[2].upper()
+
+
+def parallel(fn, jobs: list, workers: int = 8):
+    """fn(job) for every job, in order, over processes (at most half the machine's cores)."""
+    workers = min(workers, max(1, (os.cpu_count() or 2) // 2), len(jobs) or 1)
+    if workers == 1:
+        yield from map(fn, jobs)
+        return
+    with ProcessPoolExecutor(workers) as pool:
+        yield from pool.map(fn, jobs, chunksize=max(1, len(jobs) // (workers * 8)))

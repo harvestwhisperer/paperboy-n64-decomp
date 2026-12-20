@@ -589,8 +589,13 @@ The notes of passes 1 to 16 ticked without a pass of their own were settled by f
   scripts from the readable `.OBB.txt` (251), sound tables (268), cinema CDB/CEB (18), demo and
   effects (2), headlines (3). The original compilers' rules: `gol_bin.compile_tokens` (plain
   tokens, repeats, the material exporter's structs)
-- [ ] Rebuild the rest: WDB and the model formats (their struct rules: compact member types),
-  ODB, volumes, models from glTF; audio banks; the binary effect banks (BFX)
+- [x] The rest rebuilds (`research/assets/pass3.md`): the original token compiler recovered for every
+  format (all 3,444 files from plain values), WDB (16), model sets from their JSON (2,026 files) and
+  from an edited .glb, volumes (72), sample banks from AIFC/WAV (44, with a VADPCM encoder),
+  effect banks (21)
+- [ ] Left from it: songs from MIDI; world models from a .glb (the BDB's leaves count the model's
+  commands); a BVB's nodes from its faces; the exporter's vertex batching; a .glb through a real
+  3D program
 - [ ] From the rebuild work: 30 `ROTATE I180` statements send 0xB4, which `readArg` reads signed
   (-76): check when `ScriptedObject::interpret` matches (HEADLINE 131..134 the same); UDB 0x34
   has no name (never read); SRB rebuild takes the keyword from `id`

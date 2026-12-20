@@ -111,10 +111,12 @@ class Parser:
 
 
 class Writer:
-    """Plain tokens in Parser's terms; `bytes()` gives the file."""
+    """Plain tokens in Parser's terms; `bytes()` gives the file. `ext` is the format's extension,
+    for the formats whose files use structs (gol_bin.STRUCTS)."""
 
-    def __init__(self):
+    def __init__(self, ext=None):
         self.toks = []
+        self.ext = ext
 
     def key(self, k):
         """A keyword by id (punctuation ids 5-8 as punctuation)."""
@@ -165,7 +167,7 @@ class Writer:
         self.punct("]")
 
     def bytes(self):
-        return gol_bin.compile_tokens(self.toks)
+        return gol_bin.compile_tokens(self.toks, self.ext)
 
 
 def same_json(path, obj):
@@ -175,6 +177,20 @@ def same_json(path, obj):
         return json.dumps(json.loads(Path(path).read_text())) == json.dumps(obj)
     except (OSError, ValueError):
         return False
+
+
+def dumps(obj, indent: int = 0, width: int = 100) -> str:
+    """JSON with every list or object that fits in `width` characters on one line."""
+    flat = json.dumps(obj)
+    if len(flat) + indent <= width or not isinstance(obj, (list, dict)) or not obj:
+        return flat
+    pad = " " * (indent + 1)
+    if isinstance(obj, list):
+        items = [pad + dumps(v, indent + 1, width) for v in obj]
+        return "[\n" + ",\n".join(items) + "\n" + " " * indent + "]"
+    items = [f"{pad}{json.dumps(k)}: {dumps(v, indent + 1, width)}"
+             for k, v in obj.items()]
+    return "{\n" + ",\n".join(items) + "\n" + " " * indent + "}"
 
 
 def round_f32(v):
