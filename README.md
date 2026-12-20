@@ -31,8 +31,10 @@ ROMs are not included and must never be committed.
 
 ## Layout
 
+- `docs/engine.md` — **start here**: how the game and its asset files work, and a first edit
 - `docs/rom_layout.md` — boot, segments, sections, junk padding
 - `docs/versions.md` — the versions and how they relate; related projects
 - `docs/compiler.md` — SN 2.8.1, probes, the pattern log
+- `docs/resources.md`, `docs/assets.md` — every asset format; converting and rebuilding the files
 - `atlas/` — the symbol and TU registry (`atlas/README.md`)
 - `CLAUDE.md` — project rules
