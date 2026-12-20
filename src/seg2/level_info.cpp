@@ -74,6 +74,6 @@ s32 LevelInfo::getTimeLimit() {
 
 // One of the pickCount entries of `picks`, at random (the gRandTable table).
 u8 LevelInfo::pickRandomEntry() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return picks[(u8)gRandTable[gRandIndex] % pickCount];
 }

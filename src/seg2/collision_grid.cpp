@@ -134,7 +134,7 @@ s32 CollisionBand::collideNeighbors(GameObject* obj) {
         }
         curLink = cur->getLink();
         f = link->flags & curLink->flags;
-        if (!(f & 0x20) || (f & mask)) {
+        if (!(f & GRIDLINK_TWO_BANDS) || (f & mask)) {
             d = 0.0f;
             if (testContact(obj, cur, &d, &normal, &point)) {
                 reportContact(obj, cur, &d, &normal, &point);
@@ -157,7 +157,7 @@ s32 CollisionBand::collideNeighbors(GameObject* obj) {
         }
         curLink = cur->getLink();
         f = link->flags & curLink->flags;
-        if (!(f & 0x20) || (f & mask)) {
+        if (!(f & GRIDLINK_TWO_BANDS) || (f & mask)) {
             d = 0.0f;
             if (testContact(obj, cur, &d, &normal, &point)) {
                 reportContact(obj, cur, &d, &normal, &point);
@@ -729,7 +729,7 @@ void CollisionGrid::remove(GameObject* obj) {
         if (lo < hi) {
             bands[hi].unlink(obj);
         }
-        link->flags |= 2;
+        link->flags |= GRIDLINK_REMOVED;
     }
 }
 
@@ -864,7 +864,7 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 a->crash(b);
                 msg.set(a, b, OBB_EV_Smash);
             }
-            dispatcher()->send(msg, 1);
+            dispatcher()->send(msg, SEND_TO_FIRST);
         } else if (b->getDesc()->slamSpeed + extra <= dist) {
             if (a->isPlayerObject() && bounced) {
                 a->bump(b);
@@ -873,23 +873,23 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 a->crash(b);
                 msg.set(a, b, OBB_EV_Slam);
             }
-            dispatcher()->send(msg, 1);
+            dispatcher()->send(msg, SEND_TO_FIRST);
             if (b->isPaper() || bounced) {
                 a->addScore(msg.c);
             }
         } else if (a->isPlayerObject() && (b->getDesc()->slamSpeed + b->getDesc()->bumpSpeed) / 2 + extra <= dist) {
             a->bump(b);
             msg.set(a, b, OBB_EV_Hit);
-            dispatcher()->send(msg, 1);
+            dispatcher()->send(msg, SEND_TO_FIRST);
         } else if (b->getDesc()->bumpSpeed + extra <= dist) {
             if (a->isPlayerObject()) {
                 a->bump(b);
                 msg.set(a, b, OBB_EV_Bump);
-                dispatcher()->send(msg, 1);
+                dispatcher()->send(msg, SEND_TO_FIRST);
             } else {
                 a->bump(b);
                 msg.set(a, b, OBB_EV_Bump);
-                dispatcher()->send(msg, 1);
+                dispatcher()->send(msg, SEND_TO_FIRST);
             }
             if (b->isPaper() || bounced) {
                 a->addScore(msg.c);
@@ -903,7 +903,7 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 b->crash(a);
                 msg.set(b, a, OBB_EV_Smash);
             }
-            dispatcher()->send(msg, 1);
+            dispatcher()->send(msg, SEND_TO_FIRST);
         } else if (a->getDesc()->slamSpeed + extra < dist) {
             if (b->isPlayerObject() && bounced) {
                 b->bump(a);
@@ -912,23 +912,23 @@ void CollisionGrid::handleContact(GameObject* a, GameObject* b, f32* depth, Vec3
                 b->crash(a);
                 msg.set(b, a, OBB_EV_Slam);
             }
-            dispatcher()->send(msg, 1);
+            dispatcher()->send(msg, SEND_TO_FIRST);
             if (a->isPaper() || bounced) {
                 b->addScore(msg.c);
             }
         } else if (b->isPlayerObject() && (b->getDesc()->slamSpeed + b->getDesc()->bumpSpeed) / 2 + extra <= dist) {
             b->bump(a);
             msg.set(b, a, OBB_EV_Hit);
-            dispatcher()->send(msg, 1);
+            dispatcher()->send(msg, SEND_TO_FIRST);
         } else if (a->getDesc()->bumpSpeed + extra < dist) {
             if (b->isPlayerObject()) {
                 b->bump(a);
                 msg.set(b, a, OBB_EV_Bump);
-                dispatcher()->send(msg, 1);
+                dispatcher()->send(msg, SEND_TO_FIRST);
             } else {
                 b->bump(a);
                 msg.set(b, a, OBB_EV_Bump);
-                dispatcher()->send(msg, 1);
+                dispatcher()->send(msg, SEND_TO_FIRST);
             }
             if (a->isPaper() || bounced) {
                 b->addScore(msg.c);
@@ -961,7 +961,7 @@ void CollisionGrid::updateObject(GameObject* obj, s32 moved) {
     }
     link = obj->getLink();
     if (moved) {
-        link->flags |= 1;
+        link->flags |= GRIDLINK_MOVED;
     }
     oldLo = link->getLowBand();
     oldHi = link->getHighBand();

@@ -11,6 +11,7 @@
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/text_renderer.h"
 #include "ids/objects.h"
+#include "ids/tokens/obb.h"
 
 // Unused strings of headers' inline functions.
 static inline const char* nullName() {
@@ -100,17 +101,17 @@ static inline void playAnim(UiElement* e, s32 id) {
     s32 first = 0;
     u8 anim = ((AnimWorldObject*)m)->data->indexOf(id);
     if (anim >= first && anim < count) {
-        e->obj->obj->animEntity->flags |= 0x10000;
+        e->obj->obj->animEntity->flags |= ENTITY_PLAYING;
         e->obj->obj->animEntity->setAnim(anim);
     }
 }
 
 void UiElement::playSelectAnim() {
-    ::playAnim(this, 0xB8);
+    ::playAnim(this, OBB_AS_DISABLED);
 }
 
 void UiElement::playIdleAnim() {
-    ::playAnim(this, 0x4D);
+    ::playAnim(this, OBB_AS_IDLE);
 }
 
 void UiElement::playAnim(s32 id) {
@@ -127,7 +128,7 @@ UiElement::UiElement() {
         links[i] = NULL;
     }
     callerName[0] = '\0';
-    flags |= 8;
+    flags |= GAMEOBJ_ALWAYS_ACTIVE;
 }
 
 UiElement::~UiElement() {
@@ -219,7 +220,7 @@ void UiElement::setCallerName(const char* name) {
 void UiElement::drawTextLines(const char* text, f32 lineHeight) {
     char delims[3] = " \n";
     TextRenderer* font = gTextRenderer;
-    char buf[0x68];
+    char buf[104];
     char* line;
     s32 lines;
     f32 y;

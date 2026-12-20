@@ -133,7 +133,7 @@ void HomingMotion::begin() {
 }
 
 HomingMotion::HomingMotion() {
-    kind = 0x34;
+    kind = OBB_MS_Homing;
     obj = NULL;
 }
 

@@ -69,7 +69,7 @@ void ForwardMotion::update(s32 dt) {
     probe.pos = pos;
     gWorldCollision->followGround(&probe);
     if (probe.ground.z > pos.z || obj->followsGround()) {
-        if (!(obj->desc->flags & 0x2000)) {
+        if (!(obj->desc->flags & OBJDESC_NO_GROUND_TILT)) {
             vertical = (Vec3f){ 0.0f, 0.0f, 1.0f };
             i = 0;
             if (vec3_dot(&probe.normal, &vertical) < 0.5f) {
@@ -117,7 +117,7 @@ void ForwardMotion::begin() {
 }
 
 ForwardMotion::ForwardMotion() {
-    kind = 0x3C;
+    kind = OBB_MS_Forward;
     obj = NULL;
 }
 

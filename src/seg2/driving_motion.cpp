@@ -26,6 +26,7 @@
 #include "ultra_gu.h"
 #include "ids/sounds.h"
 #include "ids/tokens/obb.h"
+#include "ids/tokens/pgb.h"
 
 f32 sDrivingClampedLen = 0.0f;
 // Two values nothing refers to.
@@ -70,8 +71,8 @@ s32 Driving_SnapToGround(Vec3f* pos, GolTriangle* tri) {
 // Puts the player back (reset) when the last crash was under 660 ms ago, unless it is the monster;
 // TRUE if restarted.
 s32 DrivingMotion::respawn() {
-    if (timer < 0x294 && !((Player*)obj)->isMonster()) {
-        timer = 0x294;
+    if (timer < 660 && !((Player*)obj)->isMonster()) {
+        timer = 660;
         needsReset = 1;
         reset();
         return 1;
@@ -83,8 +84,8 @@ s32 DrivingMotion::respawn() {
 DrivingMotion::DrivingMotion() {
     Player* player;
 
-    kind = 0x3A;
-    timer = 0x294;
+    kind = OBB_MS_Driving;
+    timer = 660;
     obj = NULL;
     lean = 0.0f;
     timeSinceStand = 1000;
@@ -174,7 +175,7 @@ void DrivingMotion::reset() {
     player->custom(0x10);
     noGroundFrames = 0;
     needsReset = 0;
-    timer = 0x294;
+    timer = 660;
     safePosPending = 0;
     pos = safePos;
     dir.z = 0.0f;
@@ -353,7 +354,7 @@ static inline s32 Driving_scores(Player* p, s32 wasDown) {
 // Whether a wheel's ground is a place to respawn at (not water or the like: kinds 0x2D, 0x2E, 0x33).
 static inline s32 Driving_isSafe(GroundProbe* probe) {
     return probe->surface == NULL ||
-           (probe->surface->id != 0x2D && probe->surface->id != 0x33 && probe->surface->id != 0x2E);
+           (probe->surface->id != PGB_ResetGround && probe->surface->id != PGB_Lava && probe->surface->id != PGB_Edge);
 }
 
 // Drives the player. The stick steers (the turn buttons twice as hard) and pitches the
@@ -428,11 +429,11 @@ void DrivingMotion::update(s32 dt) {
             reset();
             return;
         }
-        if (probes2[0]->surface != NULL && (u32)(probes2[0]->surface->id - 0x2D) < 2) {
+        if (probes2[0]->surface != NULL && (u32)(probes2[0]->surface->id - PGB_ResetGround) < 2) {
             reset();
             return;
         }
-    } else if ((u32)noGroundFrames >= 0x5B) {
+    } else if ((u32)noGroundFrames >= 91) {
         reset();
         return;
     }
@@ -514,7 +515,7 @@ void DrivingMotion::update(s32 dt) {
         if (player->brakeHeld == 0) {
             CollideObject* rail = player->groundObject;
 
-            if (rail != NULL && rail->desc->mass == 0x32) {
+            if (rail != NULL && rail->desc->mass == 50) {
                 Vec3f railUp;
                 Vec3f railDir;
                 Vec3f myUp;
@@ -742,7 +743,7 @@ void DrivingMotion::update(s32 dt) {
     surface = NULL;
     if (gWorldCollision->rayCast(&from, &to, &tri, &hit, &normal, (s32*)&surface)) {
         if (surface != NULL && surface->resetsPlayer != 0) {
-            if (surface->id == 0x33) {
+            if (surface->id == PGB_Lava) {
                 sub->takeDamage(25);
             }
             needsReset = 1;
@@ -786,7 +787,7 @@ void DrivingMotion::update(s32 dt) {
     surface = NULL;
     if (gWorldCollision->rayCast(&backFrom, &backTo, &tri, &backHit, &normal, (s32*)&surface)) {
         if (surface != NULL && surface->resetsPlayer != 0) {
-            if (surface->id == 0x33) {
+            if (surface->id == PGB_Lava) {
                 sub->takeDamage(25);
             }
             needsReset = 1;
@@ -861,7 +862,7 @@ void DrivingMotion::update(s32 dt) {
             }
         }
         if (probes2[0]->surface != NULL && probes2[0]->surface->resetsPlayer != 0) {
-            if (probes2[0]->surface->id == 0x33) {
+            if (probes2[0]->surface->id == PGB_Lava) {
                 sub->takeDamage(25);
             }
             needsReset = 1;
@@ -935,7 +936,7 @@ void DrivingMotion::update(s32 dt) {
             Name8_ToBaseName(surfaceName, (u8*)probes2[1]->surface + 0x18);
             needsReset |= probes2[1]->surface->resetsPlayer;
             if (needsReset != 0) {
-                if (probes2[1]->surface->id == 0x33) {
+                if (probes2[1]->surface->id == PGB_Lava) {
                     sub->takeDamage(25);
                 }
                 reset();
@@ -1001,7 +1002,7 @@ void DrivingMotion::update(s32 dt) {
         if (probes[5]->surface != NULL) {
             needsReset = probes[5]->surface->resetsPlayer;
             if (needsReset != 0) {
-                if (probes[5]->surface->id == 0x33) {
+                if (probes[5]->surface->id == PGB_Lava) {
                     sub->takeDamage(25);
                 }
                 reset();
@@ -1035,7 +1036,7 @@ void DrivingMotion::update(s32 dt) {
         player->shadowVisible = 0;
         return;
     }
-    if (timer < 0x294) {
+    if (timer < 660) {
         timer += dt;
     }
     pos = next;
@@ -1107,9 +1108,9 @@ void DrivingMotion::update(s32 dt) {
 
             player->playSound(S_STUNT);
             if (points > 100) {
-                player->handleEvent(0x4D);
+                player->handleEvent(OBB_EV_BigStunt);
             } else {
-                player->handleEvent(0x4C);
+                player->handleEvent(OBB_EV_Stunt);
             }
             Name8_Copy(name, "FXfont");
             fx = (ParticleEffect*)player->findEffect(name);

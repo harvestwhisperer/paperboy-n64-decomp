@@ -69,7 +69,7 @@ void GolModelMaterialTable::load(GolRenderDevice* ctx, const char* path, s32 use
 void GolModelMaterialTable::read(GolRenderDevice* ctx, GolFileParser* file) {
     u32 i;
     char nameBuf[8];
-    char msgBuf[0x40];
+    char msgBuf[64];
 
     if (this->context) {
         this->free();
@@ -98,7 +98,7 @@ void GolModelMaterialTable::read(GolRenderDevice* ctx, GolFileParser* file) {
     }
 
     if (file->nextToken() != TOKEN_CLOSE_BRACE) {
-        file->parseError(TOKEN_CLOSE_BRACE);
+        file->parseError(PARSEERR_EXPECTED_CLOSE_BRACE);
     }
 }
 
@@ -129,7 +129,7 @@ s32 GolModelMaterialTable::findMaterial(const char* name) {
 }
 
 void GolModelMaterialTable::setMaterialByName(s32 index, const char* name) {
-    char buf[0x40];
+    char buf[64];
 
     this->entries[index] = this->context->findMaterial(name);
     if (this->entries[index] == NULL) {

@@ -35,7 +35,7 @@ void SfxBank_ReadSrb(const char* name, SfxBank* bank) {
 
     Name8_MakeFileName(path, name, "SRB");
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
-    if (GolStream::findFile(path) == 8) {
+    if (GolStream::findFile(path) == IOERR_NOT_FOUND) {
         GolStream::setCurrentDir("GAMEDATA");
         return;
     }

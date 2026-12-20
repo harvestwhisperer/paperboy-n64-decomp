@@ -20,7 +20,7 @@ struct UiCaption_Style {
 // (makeProps), all starting with this. ui_element, the UI element's TU, defines its methods.
 struct ObjectRecord_Props {
     /* 0x00 */ char names[UI_LINK_COUNT][5]; // "NULL" when unset; a UI element's links
-    /* 0x37 */ char text[0x14];
+    /* 0x37 */ char text[20];
     /* 0x4B */ union {
         u8 color[4];                  // RGBA, white by default
         UiCaption_Style style;
@@ -49,7 +49,7 @@ struct ObjectRecord_Props5 : ObjectRecord_Props {
     /* 0x70 */ f32 top;
     /* 0x74 */ f32 bottom;
     /* 0x78 */ f32 start;
-    /* 0x7C */ char caption[0x3C];
+    /* 0x7C */ char caption[60];
     /* 0xB8 */ f32 delay;       // before the caption shows
 
     ObjectRecord_Props5();
@@ -68,7 +68,7 @@ struct ObjectRecord_Props4 : ObjectRecord_Props {
     /* 0x54 */ u8 pad54[0x10];
     /* 0x64 */ s32 unk64;
     /* 0x68 */ s32 unk68;
-    /* 0x6C */ char level[0x10];
+    /* 0x6C */ char level[16];
     /* 0x7C */ Vec3f mapEye;
     /* 0x88 */ f32 mapAngle;
     /* 0x8C */ Vec2f mapOffset;
@@ -85,7 +85,7 @@ struct ObjectRecord_Props4 : ObjectRecord_Props {
 struct ObjectRecord_Props2 : ObjectRecord_Props {
     /* 0x54 */ u8 count;
     /* 0x55 */ u8 index;
-    /* 0x56 */ char options[5][0x14];
+    /* 0x56 */ char options[5][20];
     /* 0xBA */ u8 padBA[2];
 
     ObjectRecord_Props2();
@@ -95,7 +95,7 @@ struct ObjectRecord_Props2 : ObjectRecord_Props {
 // type 6: the lines of a scrolling text (MenuTextScroller)
 struct ObjectRecord_Props6 : ObjectRecord_Props {
     /* 0x54 */ s32 lineCount;
-    /* 0x58 */ char lines[0x8C][0x20];
+    /* 0x58 */ char lines[0x8C][32];
 
     ObjectRecord_Props6();
 };

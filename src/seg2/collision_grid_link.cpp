@@ -23,19 +23,19 @@ void CollisionGridLink::reset() {
     lastTime = 0;
 }
 
-// Sets the current value: flags 0x10 if it is odd, else 0x8; 0x20 while it differs from the
+// Sets the current value: GRIDLINK_ODD or GRIDLINK_EVEN; GRIDLINK_TWO_BANDS while it differs from the
 // requested one.
 void CollisionGridLink::setLowBand(s32 value) {
     cur = value;
     if (value & 1) {
-        flags = (flags & ~0x8) | 0x10;
+        flags = (flags & ~GRIDLINK_EVEN) | GRIDLINK_ODD;
     } else {
-        flags = (flags & ~0x10) | 0x8;
+        flags = (flags & ~GRIDLINK_ODD) | GRIDLINK_EVEN;
     }
     if (cur != next) {
-        flags |= 0x20;
+        flags |= GRIDLINK_TWO_BANDS;
     } else {
-        flags &= ~0x20;
+        flags &= ~GRIDLINK_TWO_BANDS;
     }
 }
 
@@ -43,13 +43,13 @@ s32 CollisionGridLink::getLowBand() {
     return cur;
 }
 
-// Requests `value`; flags 0x20 while it differs from the current one.
+// Requests `value`; GRIDLINK_TWO_BANDS while it differs from the current one.
 void CollisionGridLink::setHighBand(s32 value) {
     next = value;
     if (cur != value) {
-        flags |= 0x20;
+        flags |= GRIDLINK_TWO_BANDS;
     } else {
-        flags &= ~0x20;
+        flags &= ~GRIDLINK_TWO_BANDS;
     }
 }
 

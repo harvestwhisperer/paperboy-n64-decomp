@@ -114,38 +114,38 @@ void Tutorial::release() {
 }
 
 void Tutorial::testAccelerate() {
-    if (player->actions & 1) {
+    if (player->actions & PLAYERACT_ACCELERATE) {
         closeBox();
     }
 }
 
 void Tutorial::testBrake() {
-    if (player->actions & 2) {
+    if (player->actions & PLAYERACT_BRAKE) {
         closeBox();
     }
 }
 
 void Tutorial::testAnySpin() {
-    if (didAction(player, 4) || didAction(player, 8)) {
+    if (didAction(player, PLAYERACT_TURN_LEFT) || didAction(player, PLAYERACT_TURN_RIGHT)) {
         closeBox();
     }
 }
 
 void Tutorial::testShortHop() {
-    if (player->actions & 0x200) {
+    if (player->actions & PLAYERACT_SHORT_HOP) {
         closeBox();
     }
 }
 
 void Tutorial::testHighHop() {
-    if (player->actions & 0x400) {
+    if (player->actions & PLAYERACT_FULL_HOP) {
         closeBox();
     }
 }
 
 void Tutorial::testThrowRight() {
     player->showArrowRight();
-    if (player->actions & 0x4000) {
+    if (player->actions & PLAYERACT_THROW_RIGHT) {
         closeBox();
         player->hideArrow();
     }
@@ -153,7 +153,7 @@ void Tutorial::testThrowRight() {
 
 void Tutorial::testThrowLeft() {
     player->showArrowLeft();
-    if (player->actions & 0x2000) {
+    if (player->actions & PLAYERACT_THROW_LEFT) {
         closeBox();
         player->hideArrow();
     }
@@ -161,7 +161,7 @@ void Tutorial::testThrowLeft() {
 
 void Tutorial::testPowerThrowRight() {
     player->showArrowRight();
-    if (player->actions & 0x1000) {
+    if (player->actions & PLAYERACT_POWER_THROW_RIGHT) {
         closeBox();
         player->hideArrow();
     }
@@ -169,14 +169,15 @@ void Tutorial::testPowerThrowRight() {
 
 void Tutorial::testPowerThrowLeft() {
     player->showArrowLeft();
-    if (player->actions & 0x800) {
+    if (player->actions & PLAYERACT_POWER_THROW_LEFT) {
         closeBox();
         player->hideArrow();
     }
 }
 
 void Tutorial::testPowerslide() {
-    if ((didAction(player, 0x10) || didAction(player, 0x20)) && didAction(player, 1) && didAction(player, 2)) {
+    if ((didAction(player, PLAYERACT_SKID_LEFT) || didAction(player, PLAYERACT_SKID_RIGHT)) &&
+        didAction(player, PLAYERACT_ACCELERATE) && didAction(player, PLAYERACT_BRAKE)) {
         closeBox();
     }
 }
@@ -344,7 +345,7 @@ void Tutorial::runTimedStep(s32 dt, s32 duration) {
 }
 
 void Tutorial::addTime(s32 dt) {
-    char unused[0x10];
+    char unused[16];
     timer += dt;
 }
 
@@ -358,43 +359,43 @@ void Tutorial::testBundle(s32 dt) {
     if (cur == max) {
         player->setVar(OBB_VAR_PAPERS, cur - 1);
     }
-    if (player->actions & 0x80000) {
+    if (player->actions & PLAYERACT_BUNDLE) {
         closeBox();
     }
 }
 
 void Tutorial::testMailboxDelivery(s32 dt) {
-    if (player->actions & 0x200000) {
+    if (player->actions & PLAYERACT_HIT_MAILBOX) {
         closeBox();
     }
 }
 
 void Tutorial::testPorchDelivery(s32 dt) {
-    if (player->actions & 0x400000) {
+    if (player->actions & PLAYERACT_HIT_PORCH) {
         closeBox();
     }
 }
 
 void Tutorial::testWindow(s32 dt) {
-    if (player->actions & 0x800000) {
+    if (player->actions & PLAYERACT_HIT_WINDOW) {
         closeBox();
     }
 }
 
 void Tutorial::testTrashCan(s32 dt) {
-    if (player->actions & 0x01000000) {
+    if (player->actions & PLAYERACT_HIT_TRASH_CAN) {
         closeBox();
     }
 }
 
 void Tutorial::testTurbo(s32 dt) {
-    if (player->actions & 0x100000) {
+    if (player->actions & PLAYERACT_TURBO) {
         closeBox();
     }
 }
 
 void Tutorial::testUsePowerup(s32 dt) {
-    if (player->actions & 0x02000000) {
+    if (player->actions & PLAYERACT_USE_POWERUP) {
         closeBox();
     }
 }
@@ -402,8 +403,8 @@ void Tutorial::testUsePowerup(s32 dt) {
 void Tutorial::testRampJump(s32 dt) {
     u32 a = player->actions;
     s32 done = FALSE;
-    if (a & 0x10000000) {
-        done = a & 1;
+    if (a & PLAYERACT_RAMP_JUMP) {
+        done = a & PLAYERACT_ACCELERATE;
     }
     if (done) {
         closeBox();
@@ -414,8 +415,8 @@ void Tutorial::testSpin(s32 dt) {
     s32 done;
     u32 a = player->actions;
     done = FALSE;
-    if (a & 0x10000000) {
-        u32 bit = a & 4;
+    if (a & PLAYERACT_RAMP_JUMP) {
+        u32 bit = a & PLAYERACT_TURN_LEFT;
         done = bit != 0;
     }
     if (done) {
@@ -427,8 +428,8 @@ void Tutorial::testBackFlip(s32 dt) {
     s32 done;
     u32 a = player->actions;
     done = FALSE;
-    if (a & 0x10000000) {
-        u32 bit = a & 0x08000000;
+    if (a & PLAYERACT_RAMP_JUMP) {
+        u32 bit = a & PLAYERACT_LEAN_BACK;
         done = bit != 0;
     }
     if (done) {
@@ -469,8 +470,8 @@ void Tutorial::testForwardFlip(s32 dt) {
         s32 done;
         u32 a = player->actions;
         done = FALSE;
-        if (a & 0x10000000) {
-            u32 bit = a & 0x04000000;
+        if (a & PLAYERACT_RAMP_JUMP) {
+            u32 bit = a & PLAYERACT_LEAN_FORWARD;
             done = bit != 0;
         }
         if (!done) {

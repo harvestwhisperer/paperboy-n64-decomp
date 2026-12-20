@@ -12,11 +12,11 @@ SaveGameFile::~SaveGameFile() {
 }
 
 s32 SaveGameFile::func_80045934() {
-    return 8;
+    return IOERR_NOT_FOUND;
 }
 
 s32 SaveGameFile::open(const char*, s32, s32) {
-    return 8;
+    return IOERR_NOT_FOUND;
 }
 
 s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFlags, s32 capacity, s32 length) {
@@ -29,8 +29,8 @@ s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFl
     s32 r = this->openPakFile(pakFile, path, length);
     if (r != 0)
         return r;
-    this->state = 1;
-    if (openFlags & 0x20 && this->buffer) {
+    this->state = STREAM_OPEN;
+    if (openFlags & OPEN_KEEP_BUFFER && this->buffer) {
     } else {
         if (this->buffer != NULL) {
             delete[] this->buffer;
@@ -43,7 +43,7 @@ s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFl
             Heap_PopId();
             if (this->buffer == NULL) {
                 this->close();
-                return 4;
+                return IOERR_NO_MEMORY;
             }
         }
         this->bufferCapacity = capacity;
@@ -53,7 +53,7 @@ s32 SaveGameFile::openOnPak(PakFileSystem* pakFile, const char* path, s32 openFl
 }
 
 s32 SaveGameFile::close() {
-    if (!(this->openFlags & 0x20)) {
+    if (!(this->openFlags & OPEN_KEEP_BUFFER)) {
         if (this->buffer != NULL) {
             delete[] this->buffer;
             this->buffer = NULL;

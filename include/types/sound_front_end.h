@@ -8,6 +8,15 @@
 #include "common.h"
 #include "types/audio.h"
 
+// MusicPlayer::flags bits: why the music is faster (applyTempo), and a pending change.
+#define TEMPO_1 0x1             // UiManager
+#define TEMPO_CLOCK 0x2         // the round clock runs out (RoundHud)
+#define TEMPO_4 0x4             // Player
+#define TEMPO_8 0x8             // GameSubContext
+#define TEMPO_10 0x10           // never cleared; not counted
+#define TEMPO_CHANGED 0x20
+#define TEMPO_REASONS (TEMPO_1 | TEMPO_CLOCK | TEMPO_4 | TEMPO_8)
+
 /* The music player (music_player), singleton gMusicPlayer: the playing track's handle and volume
  * flags. */
 class MusicPlayer {

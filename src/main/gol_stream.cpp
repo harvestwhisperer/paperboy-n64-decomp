@@ -73,19 +73,19 @@ void GolStream::reset() {
 }
 
 s32 GolStream::locateInArchives() {
-    s32 result = 8;
+    s32 result = IOERR_NOT_FOUND;
     u32 i = 0;
     if (gGolStreamArchives == NULL) {
         return result;
     }
-    if (this->openFlags & 0x45) {
-        return 8;
+    if (this->openFlags & (OPEN_WRITE | OPEN_CREATE | OPEN_ROM)) {
+        return IOERR_NOT_FOUND;
     }
     for (i = 0; i < gGolStreamArchiveCount; i++) {
         result = gGolStreamArchives[i].locate(gGolStreamPath, &this->fileOffset, &this->fileSize);
         if (result == 0) {
             this->archiveIndex = i;
-            this->state = 3;
+            this->state = STREAM_OPEN | STREAM_IN_ARCHIVE;
             break;
         }
     }
@@ -93,23 +93,23 @@ s32 GolStream::locateInArchives() {
 }
 
 s32 GolStream::findFile(const char* filename) {
-    s32 result = 8;
+    s32 result = IOERR_NOT_FOUND;
     s32 isAbsolute = isAbsolutePath(filename);
     if (isAbsolute == 0) {
         buildPath(NULL, filename);
         u32 i = 0;
-        for (i = 0; result == 8; i++) {
+        for (i = 0; result == IOERR_NOT_FOUND; i++) {
             if (i >= gGolStreamArchiveCount) {
                 break;
             }
             result = gGolStreamArchives[i].findFile(gGolStreamPath);
         }
-        if (result != 8) {
+        if (result != IOERR_NOT_FOUND) {
             return result;
         }
     }
     if (gGolStreamSearchPathCount != 0 && isAbsolute == 0) {
-        result = 8;
+        result = IOERR_NOT_FOUND;
         u32 i = 0;
         while (1) {
             if (i >= gGolStreamSearchPathCount) {
@@ -118,7 +118,7 @@ s32 GolStream::findFile(const char* filename) {
             buildPath(gGolStreamSearchPaths[i], filename);
             s32 err = RomFile::rawFindFile(gGolStreamPath);
             i++;
-            if (err != 8) {
+            if (err != IOERR_NOT_FOUND) {
                 result = err;
                 break;
             }
@@ -147,14 +147,14 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
     if (isAbsolute == 0) {
         buildPath(NULL, filename);
         result = locateInArchives();
-        if (result != 8) {
+        if (result != IOERR_NOT_FOUND) {
             this->state |= (result == 0);
             return result;
         }
     }
 
     if (gGolStreamSearchPathCount != 0 && isAbsolute == 0) {
-        result = 8;
+        result = IOERR_NOT_FOUND;
         u32 j = 0;
         while (1) {
             if (j >= gGolStreamSearchPathCount) {
@@ -163,7 +163,7 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
             buildPath(gGolStreamSearchPaths[j], filename);
             s32 err = this->rawOpen(gGolStreamPath);
             j++;
-            if (err != 8) {
+            if (err != IOERR_NOT_FOUND) {
                 result = err;
                 break;
             }
@@ -178,8 +178,8 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
         return result;
     }
 
-    this->state = 1;
-    if (!(flags & 0x20) || this->buffer == 0) {
+    this->state = STREAM_OPEN;
+    if (!(flags & OPEN_KEEP_BUFFER) || this->buffer == 0) {
         if (this->buffer != NULL) {
             delete[] this->buffer;
             this->buffer = NULL;
@@ -192,7 +192,7 @@ s32 GolStream::open(const char* filename, s32 flags, s32 bufferSize) {
             Heap_PopId();
             if (this->buffer == NULL) {
                 this->close();
-                return 4;
+                return IOERR_NO_MEMORY;
             }
         }
         this->bufferCapacity = bufferSize;
@@ -209,7 +209,7 @@ s32 GolStream::close() {
         return result;
     }
     this->rawClose();
-    if (!(this->openFlags & 0x20)) {
+    if (!(this->openFlags & OPEN_KEEP_BUFFER)) {
         if (this->buffer) {
             delete[] this->buffer;
             this->buffer = NULL;
@@ -231,10 +231,10 @@ s32 GolStream::readAt(u32 pos, void* buf, u32 len, s32* actual) {
     u32 avail;
     *actual = 0;
     if (!isOpen()) {
-        return 7;
+        return IOERR_NOT_OPEN;
     }
     if (len == 0) {
-        return 3;
+        return IOERR_INVALID_VALUE;
     }
 
     while (len >= 0x1001) {
@@ -250,7 +250,7 @@ s32 GolStream::readAt(u32 pos, void* buf, u32 len, s32* actual) {
 
     if (isArchiveMode()) {
         if (pos >= this->fileSize) {
-            return 0x10;
+            return IOERR_EOF;
         }
         if (this->fileSize < (pos + len)) {
             len = this->fileSize - pos;
@@ -287,15 +287,15 @@ s32 GolStream::readAt(u32 pos, void* buf, u32 len, s32* actual) {
 
     if (this->buffer) {
         while (1) {
-            this->state &= ~4;
+            this->state &= ~STREAM_BUFFERED;
             result = this->rawRead(this->buffer, this->bufferCapacity, &rawActual);
             if (result != 0) {
-                if (result == 0x10 && *actual != 0) {
+                if (result == IOERR_EOF && *actual != 0) {
                     return 0;
                 }
                 return result;
             }
-            this->state |= 4;
+            this->state |= STREAM_BUFFERED;
             this->bufferStart = this->fileOffset;
             this->bufferEnd = this->fileOffset + rawActual;
             src = this->buffer + (pos - this->bufferStart);
@@ -319,7 +319,7 @@ s32 GolStream::readAt(u32 pos, void* buf, u32 len, s32* actual) {
     } else {
         result = this->rawRead(buf, len, &rawActual);
         if (result != 0) {
-            if (result == 0x10 && *actual != 0) {
+            if (result == IOERR_EOF && *actual != 0) {
                 return 0;
             }
             return result;
@@ -333,14 +333,14 @@ s32 GolStream::readAt(u32 pos, void* buf, u32 len, s32* actual) {
 s32 GolStream::read(u8* buf, s32 len) {
     s32 result;
     if (!isOpen()) {
-        return 7;
+        return IOERR_NOT_OPEN;
     }
     if (len == 0) {
-        return 3;
+        return IOERR_INVALID_VALUE;
     }
     if (isArchiveMode()) {
         if (this->readCursor >= this->fileSize) {
-            return 0x10;
+            return IOERR_EOF;
         }
         u32 origLen = len;
         if (this->fileSize < this->readCursor + len) {
@@ -385,17 +385,17 @@ s32 GolStream::read(u8* buf, s32 len) {
                 }
             }
         }
-        this->state &= ~4;
+        this->state &= ~STREAM_BUFFERED;
         s32 actual;
         result = this->rawRead(this->buffer, this->bufferCapacity, &actual);
         if (result != 0) {
-            if (result == 0x10 && bytesRead != 0) {
+            if (result == IOERR_EOF && bytesRead != 0) {
                 *(buf + bytesRead) = 0;
                 return 0;
             }
             return result;
         }
-        this->state |= 4;
+        this->state |= STREAM_BUFFERED;
         this->bufferStart = this->fileOffset;
         this->bufferEnd = this->fileOffset + actual;
     }
@@ -472,12 +472,12 @@ void GolStream::buildPath(const char* dir, const char* filename) {
 
 s32 GolStream::writeAt(s32 pos, void* buf, s32 len) {
     if (!isOpen()) {
-        return 7;
+        return IOERR_NOT_OPEN;
     }
     if (this->buffer == NULL || this->bufferCapacity < len) {
         if (this->fileOffset != pos) {
             if (this->seek(pos)) {
-                return 0xF;
+                return IOERR_SEEK;
             }
             this->fileOffset = pos;
         }
@@ -493,7 +493,7 @@ s32 GolStream::writeAt(s32 pos, void* buf, s32 len) {
         if (len + buffered > this->bufferCapacity || pos != this->bufferEnd) {
             if (this->fileOffset != this->bufferStart) {
                 if (this->seek(this->bufferStart)) {
-                    return 0xF;
+                    return IOERR_SEEK;
                 }
                 this->fileOffset = this->bufferStart;
             }
@@ -510,7 +510,7 @@ s32 GolStream::writeAt(s32 pos, void* buf, s32 len) {
     }
     this->bufferStart = pos;
     this->bufferEnd = pos + len;
-    this->state |= 0xC;
+    this->state |= STREAM_BUFFERED | STREAM_DIRTY;
     memcpy(this->buffer, buf, len);
     return 0;
 }
@@ -518,7 +518,7 @@ s32 GolStream::writeAt(s32 pos, void* buf, s32 len) {
 s32 GolStream::writeLine(void* buf, s32 len) {
     char newline[1] = { '\n' };
     if (!isOpen()) {
-        return 7;
+        return IOERR_NOT_OPEN;
     }
     if (this->buffer == NULL || this->bufferCapacity < len + 1) {
         if (isDirty()) {
@@ -539,13 +539,13 @@ s32 GolStream::writeLine(void* buf, s32 len) {
     this->bufferEnd += len;
     this->buffer[this->bufferEnd - this->bufferStart] = newline[0];
     this->bufferEnd++;
-    this->state |= 0xC;
+    this->state |= STREAM_BUFFERED | STREAM_DIRTY;
     return 0;
 }
 
 s32 GolStream::flush() {
     if (!isOpen()) {
-        return 7;
+        return IOERR_NOT_OPEN;
     }
     s32 buffered = this->bufferEnd - this->bufferStart;
     if (this->buffer == NULL || !isDirty()) {
@@ -557,7 +557,7 @@ s32 GolStream::flush() {
     if (!isSequentialMode()) {
         if (this->fileOffset != this->bufferStart) {
             if (this->seek(this->bufferStart)) {
-                return 0xF;
+                return IOERR_SEEK;
             }
             this->fileOffset = this->bufferStart;
         }
@@ -571,7 +571,7 @@ s32 GolStream::flush() {
     } else {
         this->fileOffset += buffered;
     }
-    this->state &= ~8;
+    this->state &= ~STREAM_DIRTY;
     return this->sync();
 }
 
@@ -657,7 +657,7 @@ void GolStream::setBuffer(s32 size, s32 allocate, u8* buffer) {
         this->bufferEnd = 0;
         this->bufferStart = 0;
         this->bufferCapacity = size;
-        this->state &= ~8;
+        this->state &= ~STREAM_DIRTY;
     }
     Heap_PopId();
 }

@@ -18,7 +18,7 @@ ParticleEffectRecord::ParticleEffectRecord() {
     spread.clear();
     offset.clear();
     resource[0] = '\0';
-    type = 0x30000;
+    type = EFFECT_PARTICLE;
 }
 
 ParticleEffectRecord::~ParticleEffectRecord() {

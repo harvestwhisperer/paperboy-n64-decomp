@@ -18,7 +18,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
             case ADB_Frames: {
                 s32 t = parser->nextToken();
                 if (t != TOKEN_INT) {
-                    parser->parseError(TOKEN_INT);
+                    parser->parseError(PARSEERR_EXPECTED_INT);
                 }
                 s32 v = parser->intValue;
                 frames = v;
@@ -27,7 +27,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
             case ADB_LoopFrames: {
                 s32 t = parser->nextToken();
                 if (t != TOKEN_INT) {
-                    parser->parseError(TOKEN_INT);
+                    parser->parseError(PARSEERR_EXPECTED_INT);
                 }
                 s32 v = parser->intValue;
                 loopFrames = v;
@@ -53,7 +53,7 @@ void CmbModelPartData::read(GolFileParser* parser) {
                 pos[2] = parser->readFloat();
                 break;
             default:
-                parser->parseError(0);
+                parser->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }

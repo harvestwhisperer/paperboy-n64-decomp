@@ -25,11 +25,22 @@ struct FrustumFarData {
     /* 0x0C */ f32 farCorners[4][3];
 };
 
+// What Frustum_TestBox and Frustum_TestSphere say (GolWorldEntity_FrustumResult::result).
+#define FRUSTUM_OUTSIDE 0
+#define FRUSTUM_CROSSING 1
+#define FRUSTUM_INSIDE 2
+
 struct FrustumData {
     /* 0x00 */ FrustumFarData far;
     /* 0x3C */ f32 nearCorners[4][3];
     /* 0x6C */ f32 planes[6][4];
 };
+
+// GolCameraBase::flags bits.
+#define CAMERA_VIEW_DIRTY 0x1
+#define CAMERA_PROJ_DIRTY 0x2
+#define CAMERA_WINDOW 0x4
+#define CAMERA_FIXED_ASPECT 0x8
 
 struct GolCameraBase {
     /* 0x000 */ GolTransformBase* node;

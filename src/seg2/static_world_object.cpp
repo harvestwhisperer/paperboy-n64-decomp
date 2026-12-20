@@ -21,9 +21,9 @@ StaticWorldObject::~StaticWorldObject() {
 s32 StaticWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     WorldObject::load(desc, variant, binary);
     TrackObjManager* mgr = gTrackObjManager;
-    s32 parts = 9;
-    if (!(desc->flags & 0x4000)) {
-        parts = 0xF;
+    s32 parts = TRACKRES_MODEL | TRACKRES_ENTITY;
+    if (!(desc->flags & OBJDESC_NO_TEXTURES)) {
+        parts = TRACKRES_MODEL | TRACKRES_MATERIALS | TRACKRES_TEXTURES | TRACKRES_ENTITY;
     }
     obj = mgr->makeTrackObj(desc, variant, 0, parts, binary);
     return 0;

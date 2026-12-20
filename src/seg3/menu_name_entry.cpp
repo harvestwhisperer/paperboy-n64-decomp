@@ -14,6 +14,7 @@
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/tokens/obb.h"
 
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
@@ -23,9 +24,9 @@ static inline const char* nullName() {
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->blendAnim = anim;
-    e->flags &= ~0x4E0000;
-    e->flags |= 0x100000;
-    e->flags |= 0x400000;
+    e->flags &= ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_NEXT_LOOPING);
+    e->flags |= ENTITY_QUEUED;
+    e->flags |= ENTITY_NEXT_LOOPING;
 }
 
 void MenuNameEntry::releaseRight() {
@@ -74,8 +75,8 @@ void MenuNameEntry::func_80137080() {
 
 void MenuNameEntry::reset() {
     UiElement::reset();
-    getWorldObject()->obj->animEntity->flags |= 0x10000;
-    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0x4D);
+    getWorldObject()->obj->animEntity->flags |= ENTITY_PLAYING;
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_IDLE);
     if (anim != 0xFF) {
         getWorldObject()->obj->animEntity->setAnim(anim);
     }
@@ -121,11 +122,11 @@ MenuNameEntry::~MenuNameEntry() {
 
 // Loses the focus: plays animations 0xC4 and 0x4D.
 void MenuNameEntry::focusOut() {
-    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xC4);
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_UNFOCUS);
     if (anim != 0xFF) {
         getWorldObject()->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0x4D);
+    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_IDLE);
     if (anim != 0xFF) {
         blendTo(getWorldObject()->obj->animEntity, anim);
     }
@@ -138,11 +139,11 @@ void MenuNameEntry::focusIn() {
     len = 0;
     name[0] = '\0';
     name2[0] = '\0';
-    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xC2);
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_GETFOCUS);
     if (anim != 0xFF) {
         getWorldObject()->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xC3);
+    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_INFOCUS);
     if (anim != 0xFF) {
         blendTo(getWorldObject()->obj->animEntity, anim);
     }
@@ -155,7 +156,7 @@ void MenuNameEntry::focusIn() {
 
 // Draws the item, then a key's caption ("\xNN": the character of code NN) or the field's name.
 s32 MenuNameEntry::render() {
-    char buf[0x100];
+    char buf[256];
     f32 y;
 
     UiElement::render();
@@ -189,11 +190,11 @@ s32 MenuNameEntry::render() {
 
 // Pressed: plays animations 0xB7 and 0x4D; a key edits its field (link 8) or ends the entry.
 void MenuNameEntry::select() {
-    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0xB7);
+    s32 anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_PRESS);
     if (anim != 0xFF) {
         getWorldObject()->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(0x4D);
+    anim = (u8)((AnimWorldObject*)getWorldObject())->data->indexOf(OBB_AS_IDLE);
     if (anim != 0xFF) {
         blendTo(getWorldObject()->obj->animEntity, anim);
     }
@@ -277,12 +278,12 @@ void MenuNameEntry::finishEntry() {
             if (game->girl == 1) {
                 s32 anim;
                 e = gObjectNameTable->find("BY");
-                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(0xC0));
-                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
+                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_TOBOY));
+                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_BOYIDLE);
                 blendTo(e->obj->obj->animEntity, anim);
                 e = gObjectNameTable->find("BYWV");
-                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(0xC0));
-                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
+                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_TOBOY));
+                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_BOYIDLE);
                 blendTo(e->obj->obj->animEntity, anim);
                 playSound(0xEB);
                 game->setGirl(0);
@@ -293,12 +294,12 @@ void MenuNameEntry::finishEntry() {
             if (game->girl == 0) {
                 s32 anim;
                 e = gObjectNameTable->find("BYWV");
-                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBE));
-                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
+                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_TOGIRL));
+                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_GIRLIDLE);
                 blendTo(e->obj->obj->animEntity, anim);
                 e = gObjectNameTable->find("BY");
-                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBE));
-                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
+                e->obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_TOGIRL));
+                anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_GIRLIDLE);
                 blendTo(e->obj->obj->animEntity, anim);
                 playSound(0xEB);
                 game->setGirl(1);

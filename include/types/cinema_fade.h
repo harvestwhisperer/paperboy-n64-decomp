@@ -12,6 +12,10 @@ class CinemaScene;
 class ScreenFadePool;
 class ScreenFade;
 
+// CinemaFade::flags bits.
+#define CINEFADE_IN 0x1
+#define CINEFADE_OUT 0x2
+
 // A fade scene element (cinema_fade): starting it starts a fade of the cinema player's fade pool
 // in `color` with the named material, `duration` ticks long; flag 1 fades in, flag 2 out.
 class CinemaFade : public CinemaElement {
@@ -21,7 +25,7 @@ class CinemaFade : public CinemaElement {
     /* 0x1C */ ScreenFade* fade;  // the running fade
     /* 0x20 */ ColorRGBA color;     // token 0x66
     /* 0x24 */ u32 duration;        // token 0x61
-    /* 0x28 */ u8 flags;            // token 0x62: 0x63 sets 1, 0x64 sets 2
+    /* 0x28 */ u8 flags;            // CINEFADE_*
 
     CinemaFade();
     virtual void begin();

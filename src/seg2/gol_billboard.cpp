@@ -6,15 +6,15 @@
 #include "ultra_gu.h"
 
 s32 GolBillboard::hasImage() {
-    return this->flags & 1;
+    return this->flags & BILLBOARD_HAS_IMAGE;
 }
 
 s32 GolBillboard::hasAxis() {
-    return this->flags & 2;
+    return this->flags & BILLBOARD_HAS_AXIS;
 }
 
 s32 GolBillboard::isAnimated() {
-    return this->flags & 4;
+    return this->flags & BILLBOARD_ANIMATED;
 }
 
 void GolBillboard::setMaterial(GolMaterial* val) {
@@ -46,12 +46,12 @@ void GolBillboard::setPosition(Vec3f* v) {
 }
 
 void GolBillboard::setAxis(Vec3f* v) {
-    this->flags |= 2;
+    this->flags |= BILLBOARD_HAS_AXIS;
     axis = *v;
 }
 
 void GolBillboard::clearAxis() {
-    this->flags &= ~2;
+    this->flags &= ~BILLBOARD_HAS_AXIS;
 }
 
 f32 GolBillboard::getMaxDistSq() {
@@ -83,7 +83,7 @@ void GolBillboard::setImage(GolMaterial* obj, f32 width, f32 height, f32 radius)
     f32 hw = width * 0.5f;
     f32 hh = height * 0.5f;
     material = obj;
-    this->flags = 1;
+    this->flags = BILLBOARD_HAS_IMAGE;
     imageWidth = width;
     imageHeight = height;
     maxDistSq = radius;
@@ -95,7 +95,7 @@ void GolBillboard::setAnimatedImage(GolModelMaterialTable* data, s32 index, f32 
     frames = data;
     GolMaterial* entry = data->entries[index];
     setImage(entry, width, height, radius);
-    this->flags |= 4;
+    this->flags |= BILLBOARD_ANIMATED;
 }
 
 void GolBillboard::clearImage() {
@@ -118,11 +118,11 @@ void GolBillboard::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumResul
         f32 dz = eye->z - p->z;
         f32 distSq = dx * dx + dy * dy + dz * dz;
         if (distSq == 0.0f) {
-            out->result = 0;
+            out->result = FRUSTUM_OUTSIDE;
             return;
         }
         if (radius < distSq) {
-            out->result = 0;
+            out->result = FRUSTUM_OUTSIDE;
             return;
         }
     }
@@ -139,18 +139,18 @@ void GolBillboard::testRange(Vec3f* point, GolWorldEntity_FrustumResult* out) {
     f32 dz = point->z - p->z;
     f32 distSq = dx * dx + dy * dy + dz * dz;
     if (distSq == 0.0f) {
-        out->result = 0;
+        out->result = FRUSTUM_OUTSIDE;
         return;
     }
     if (maxDistSq < distSq) {
-        out->result = 0;
+        out->result = FRUSTUM_OUTSIDE;
         return;
     }
-    out->result = 1;
+    out->result = FRUSTUM_CROSSING;
 }
 
 GolMaterial* GolBillboard::getCurrentMaterial() {
-    if (this->flags & 4) {
+    if (this->flags & BILLBOARD_ANIMATED) {
         material = frames->entries[frameIndex];
     }
     return material;
@@ -161,8 +161,8 @@ void GolBillboard::draw(GolRenderDevice* dev) {
 }
 
 s32 GolBillboard::isTranslucent() {
-    if (this->flags & 4) {
+    if (this->flags & BILLBOARD_ANIMATED) {
         material = frames->entries[frameIndex];
     }
-    return material->flags & 0x1100;
+    return material->flags & (MATERIAL_BLEND | MATERIAL_FOG);
 }

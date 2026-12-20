@@ -26,7 +26,7 @@ Trail::~Trail() {
 }
 
 void Trail::clear() {
-    batchLimit = 0x20;
+    batchLimit = VERTEX_CACHE_SIZE;
     platform = NULL;
     model = NULL;
     vertices = NULL;
@@ -93,7 +93,7 @@ void Trail::build(TrailParams* params) {
     }
     indexCount = sections * steps * width * 2;
     n = (sections * steps + 1) * width;
-    batch = n / (0x20 - width * 2) * 2 + 4;
+    batch = n / (VERTEX_CACHE_SIZE - width * 2) * 2 + 4;
     vertexCount = n;
     model = platform->createModel();
     model->create(params->device, 1, vertexCount, indexCount, batch, 1);
@@ -132,8 +132,8 @@ void Trail::start(Vec3f* pos, Vec3f* dir) {
     written = 0;
     batchVert = 0;
     batchTri = 0;
-    batchLimit = 0x20;
-    flags &= ~1;
+    batchLimit = VERTEX_CACHE_SIZE;
+    flags &= ~TRAIL_STARTED;
     model->writeMaterialCmd(command++, 0);
     origin.x = pos->x;
     origin.y = pos->y;
@@ -165,23 +165,23 @@ void Trail::end() {
     if (trisWritten != 0) {
         writeBatch();
         model->writeEndCmd(command);
-        flags |= 1;
+        flags |= TRAIL_STARTED;
     }
     model->markDirty(0);
     model->markDirtyAndBound(0, 0);
 }
 
 // Writes a row of `width` points around `p` (in the entity's space, plus `jitter[row]` while
-// flag 2 is set) with `color`, starting a new batch of vertices when this one is full.
+// TRAIL_JITTER is set) with `color`, starting a new batch of vertices when this one is full.
 void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {
     Vec3f v;
     u32 i;
 
     if (batchLimit < curRow + width + width) {
         writeBatch();
-        if (batchLimit < 0x20) {
+        if (batchLimit < VERTEX_CACHE_SIZE) {
             prevRow = 0;
-            batchLimit = 0x20;
+            batchLimit = VERTEX_CACHE_SIZE;
             curRow = width;
         } else {
             prevRow = curRow;
@@ -192,7 +192,7 @@ void Trail::writeRow(Vec3f* p, ColorRGBA* color, u32 row) {
         prevRow = curRow;
         curRow += width;
     }
-    if (flags & 2) {
+    if (flags & TRAIL_JITTER) {
         for (i = 0; i < width; i++) {
             v.x = p->x + jitter[row].x;
             v.y = p->y + offsets[i][0] + jitter[row].y;
@@ -226,7 +226,7 @@ void Trail::writeBatch() {
         u32 end = written;
         u32 first = batchVert;
         u32 count = end - first;
-        if (batchLimit >= 0x20 && first >= width) {
+        if (batchLimit >= VERTEX_CACHE_SIZE && first >= width) {
             LOAD_VERTICES(first - width, count + width);
         } else {
             LOAD_VERTICES(first, count);
@@ -334,7 +334,7 @@ void Trail::setColors(const ColorRGBA* a, const ColorRGBA* b, const ColorRGBA* c
 
 // Draws the trail once it has started.
 void Trail::draw(GolRenderDevice* dev) {
-    if (flags & 1) {
+    if (flags & TRAIL_STARTED) {
         dev->drawModel(&entity);
     }
 }
@@ -360,10 +360,10 @@ void Trail::lerpPoint(Vec3f* a, Vec3f* b, ColorRGBA* ca, ColorRGBA* cb, f32 t, V
 
 void Trail::setJitter(Vec3f* j) {
     jitter = j;
-    flags |= 2;
+    flags |= TRAIL_JITTER;
 }
 
 void Trail::clearJitter() {
     jitter = NULL;
-    flags &= ~2;
+    flags &= ~TRAIL_JITTER;
 }

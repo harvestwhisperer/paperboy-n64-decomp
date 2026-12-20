@@ -42,53 +42,53 @@ void N64Font::beginDraw(GolRenderDevice* device, u32 numChars) {
     gDPSetTexturePersp(this->dl++, G_TP_NONE);
 
     u32 state = n64Context(this->device)->stateFlags;
-    if (!(state & 0x800)) {
+    if (!(state & MATERIAL_POINT)) {
         gDPSetTextureFilter(this->dl++, G_TF_POINT);
-        state |= 0x800;
-        state &= ~0x400;
+        state |= MATERIAL_POINT;
+        state &= ~MATERIAL_BILINEAR;
     }
-    if (!(state & 2)) {
+    if (!(state & MATERIAL_FLAT)) {
         gSPClearGeometryMode(this->dl++, G_SHADING_SMOOTH);
-        state |= 2;
-        state &= ~4;
+        state |= MATERIAL_FLAT;
+        state &= ~MATERIAL_SMOOTH;
     }
-    if (this->flags & 0x20) {
+    if (this->flags & TEXTURE_COLOR_KEYED) {
         gDPSetCombineMode(this->dl++, G_CC_MODULATERGBA_PRIM, G_CC_MODULATERGBA_PRIM);
     } else {
         gDPSetCombineMode(this->dl++, G_CC_MODULATERGB_PRIM, G_CC_MODULATERGB_PRIM);
     }
-    state &= ~0x30;
+    state &= ~(MATERIAL_DECAL | MATERIAL_MODULATE);
     gDPSetPrimColor(this->dl++, 0, 0, this->color.r, this->color.g, this->color.b, this->color.a);
-    state |= 8;
+    state |= MATERIAL_TEXTURED;
 
-    if (this->flags & 0x20) {
+    if (this->flags & TEXTURE_COLOR_KEYED) {
         gDPSetAlphaCompare(this->dl++, G_AC_THRESHOLD);
-        if (device->flags & 0x40) {
+        if (device->flags & RENDERDEV_ANTI_ALIAS) {
             gDPSetRenderMode(this->dl++, G_RM_AA_TEX_EDGE, G_RM_NOOP2);
         } else {
             gDPSetRenderMode(this->dl++, G_RM_TEX_EDGE, G_RM_NOOP2);
         }
         gDPSetBlendColor(this->dl++, 0, 0, 0, 0);
-        state |= 0x2240;
-        state &= ~0x1180;
+        state |= MATERIAL_ALPHA_TEST | MATERIAL_NO_BLEND | MATERIAL_NO_FOG;
+        state &= ~(MATERIAL_NO_ALPHA_TEST | MATERIAL_BLEND | MATERIAL_FOG);
         n64Context(this->device)->alphaRef = 0;
     } else {
-        if (state & 0x40) {
+        if (state & MATERIAL_ALPHA_TEST) {
             gDPSetAlphaCompare(this->dl++, G_AC_NONE);
         }
-        if (device->flags & 0x40) {
-            if (device->flags & 0x20) {
+        if (device->flags & RENDERDEV_ANTI_ALIAS) {
+            if (device->flags & RENDERDEV_ZBUFFER_ON) {
                 gDPSetRenderMode(this->dl++, G_RM_AA_ZB_OPA_SURF, G_RM_NOOP2);
             } else {
                 gDPSetRenderMode(this->dl++, G_RM_AA_OPA_SURF, G_RM_NOOP2);
             }
-        } else if (device->flags & 0x20) {
+        } else if (device->flags & RENDERDEV_ZBUFFER_ON) {
             gDPSetRenderMode(this->dl++, G_RM_ZB_OPA_SURF, G_RM_NOOP2);
         } else {
             gDPSetRenderMode(this->dl++, G_RM_OPA_SURF, G_RM_NOOP2);
         }
-        state |= 0x2280;
-        state &= ~0x1140;
+        state |= MATERIAL_NO_ALPHA_TEST | MATERIAL_NO_BLEND | MATERIAL_NO_FOG;
+        state &= ~(MATERIAL_ALPHA_TEST | MATERIAL_BLEND | MATERIAL_FOG);
     }
     n64Context(this->device)->stateFlags = state;
 }

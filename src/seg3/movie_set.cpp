@@ -104,7 +104,7 @@ void GolMovieSet::load(N64Platform* platform, GolRenderDevice* device, const cha
                 readMovies(p);
                 break;
             default:
-                p->parseError(0);
+                p->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }

@@ -216,7 +216,7 @@ void SfxVoice::resume() {
 void SfxVoice::fadeOut() {
     if (::isPlaying(this)) {
         s32 fade = FALSE;
-        if (!((this->owner->flags >> 9) & 1)) {
+        if (!this->owner->isPlayerObject()) {
             fade = this->owner->isBoss() == 0;
         }
         if (fade) {

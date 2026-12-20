@@ -54,6 +54,16 @@ class Unk_8000C74C {
     virtual void vfunc1();
 };
 
+// GolApp::flags bits; APP_8 to APP_ANTI_ALIAS come from openDisplay's last argument.
+#define APP_OPEN 0x1
+#define APP_DISPLAY_OPEN 0x2
+#define APP_8 0x8
+#define APP_ZBUFFER 0x10
+#define APP_20 0x20
+#define APP_ANTI_ALIAS 0x40
+#define APP_100 0x100
+#define APP_4000 0x4000
+
 class GolApp {
   public:
     /* 0x00 */ s32 flags;

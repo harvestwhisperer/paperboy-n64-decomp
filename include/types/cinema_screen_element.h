@@ -9,6 +9,17 @@
 struct GolFileParser;
 class GolRenderDevice;
 
+// CinemaScreenElement::flags bits.
+#define SCREENELEM_CENTER_X 0x1
+#define SCREENELEM_CENTER_Y 0x2
+#define SCREENELEM_HAS_X 0x4        // startPos.x was given
+#define SCREENELEM_HAS_Y 0x8
+#define SCREENELEM_HAS_WIDTH 0x10   // startSize.x was given
+#define SCREENELEM_HAS_HEIGHT 0x20
+#define SCREENELEM_RUNNING 0x40
+#define SCREENELEM_NEEDS_LAYOUT 0x80
+#define SCREENELEM_HAS_COLOR 0x100
+
 // A scene element drawn on the screen (cinema_screen_element, abstract): a rectangle in
 // screen fractions that moves and grows while running, centred in the camera's viewport unless
 // its position or size was given. Subclasses measure and draw (drawContent) the content.
@@ -20,8 +31,7 @@ class CinemaScreenElement : public CinemaElement {
     /* 0x2C */ Vec2f size;
     /* 0x34 */ Vec2f vel;        // tokens 0x49, 0x4A
     /* 0x3C */ Vec2f grow;       // tokens 0x4B, 0x4C
-    /* 0x44 */ s32 flags;        // 1, 2, 4, 8: placement; 0x10, 0x20: size given; 0x40 running;
-                                 // 0x80 to be laid out; 0x100 tinted
+    /* 0x44 */ s32 flags;        // SCREENELEM_*
     /* 0x48 */ char name[8];     // CinemaText's font
     /* 0x50 */ s32 stringTable;        // CinemaText's string table
     /* 0x54 */ ColorRGBA color;  // token 0x66

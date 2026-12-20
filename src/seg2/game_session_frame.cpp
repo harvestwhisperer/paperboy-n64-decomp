@@ -48,6 +48,7 @@
 #include "src/seg2/headline_db.h"
 #include "src/seg2/ui_commands.h"
 #include "ids/songs.h"
+#include "ids/levels.h"
 
 u32 gSelectedLevel = 0;
 
@@ -421,7 +422,7 @@ void GameSession::update() {
                     } else {
                         sub->stateDone = done;
                         sub->setNextState(4);
-                        sub->currentSong = 0x24;
+                        sub->currentSong = SONG_MAP;
                         gMusicPlayer->play(SONG_MAP, 0);
                     }
                 }
@@ -532,7 +533,7 @@ void GameSession::update() {
                     s->frontEndScreen = 5;
                 } else {
                     s32 met = FALSE;
-                    if (s->levelIndex == 0x1B) {
+                    if (s->levelIndex == LEVEL_COUNT - 1) {
                         met = gLevelTable->isGoalMet() != 0;
                     }
                     if (!met) {
@@ -582,7 +583,7 @@ void GameSession::update() {
 // Plays one of the level songs at random.
 static inline void playLevelSong(GameSubContext* sub) {
     sub->setNextState(5);
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     sub->currentSong = (u16)(gRandTable[gRandIndex] % 11) + 0x26;
     gMusicPlayer->play(sub->currentSong, 0);
 }
@@ -590,7 +591,7 @@ static inline void playLevelSong(GameSubContext* sub) {
 void GameSession::startLevel() {
     char name[16];
     char levelName[8];
-    char cinema[0x80];
+    char cinema[128];
     GameSubContext* sub = gGameSubContext;
 
     sub->stateDone = 1;

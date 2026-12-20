@@ -51,6 +51,34 @@ struct GolWorldEntity_FrustumDirs : GolWorldEntity_FrustumResult {
     /* 0x18 */ Vec3f vec_b;
 };
 
+// GolRenderDevice::flags bits.
+#define RENDERDEV_OPEN 0x1
+#define RENDERDEV_ZBUFFER 0x2              // has a z-buffer
+#define RENDERDEV_ZBUFFER_ON 0x20
+#define RENDERDEV_ANTI_ALIAS 0x40
+#define RENDERDEV_COLOR_KEY_BLEND 0x80     // draws colour-keyed textures blended
+#define RENDERDEV_COLOR_KEY_TEST 0x100     // ... with the alpha test
+#define RENDERDEV_COLOR_KEY_ALPHA 0x200    // ... with the key colour replaced by zero alpha
+#define RENDERDEV_800 0x800
+#define RENDERDEV_1000 0x1000
+#define RENDERDEV_ALPHA_OVERRIDE 0x4000    // alphaOverride
+#define RENDERDEV_LIGHTS 0x8000
+#define RENDERDEV_10000 0x10000
+#define RENDERDEV_20000 0x20000
+#define RENDERDEV_40000 0x40000
+#define RENDERDEV_80000 0x80000            // unk114
+
+// beginScene flags.
+#define SCENE_CLEAR 0x1         // clear the colour image and the z-buffer
+#define SCENE_2 0x2             // sets FRAME_2 and FRAME_4
+#define SCENE_CLEAR_ZBUFFER 0x4
+
+// N64RenderContext::frameFlags bits.
+#define FRAME_OPEN 0x1
+#define FRAME_2 0x2
+#define FRAME_4 0x4
+#define FRAME_WAIT_IDLE 0x8     // endScene waits for the tasks (waitIdle during a frame)
+
 class GolRenderDevice {
   public:
     /* 0x000 */ s32 flags;

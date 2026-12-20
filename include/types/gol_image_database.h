@@ -60,7 +60,7 @@ inline void GolImageDatabase::setImageFlags(u32 index, u16 texFlags) {
 inline void GolImageDatabase::setColorKey(u32 index, ColorRGBA* colorKey) {
     TiledSurface* image = getSurface(index);
     image->colorKey = *colorKey;
-    image->texFlags |= 0x800;
+    image->texFlags |= TEXTURE_COLOR_KEY_SET;
 }
 
 inline u32 GolImageDatabase::getCount() {

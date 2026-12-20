@@ -8,7 +8,7 @@
 // Built -O3 (Makefile O3_SRCS): every function is emitted at the end of the TU in reverse order.
 
 s32 GolModelEntity::hasModel() {
-    return flags & 1;
+    return flags & ENTITY_HAS_MODEL;
 }
 
 GolModelBase* GolModelEntity::getDrawModel(s32 index) {
@@ -81,35 +81,35 @@ s32 GolModelEntity::isScrolling() {
 }
 
 s32 GolModelEntity::func_8002492C() {
-    return flags & 2;
+    return flags & ENTITY_2;
 }
 
 void GolModelEntity::func_8002491C() {
-    flags |= 2;
+    flags |= ENTITY_2;
 }
 
 void GolModelEntity::func_80024908() {
-    flags &= ~2;
+    flags &= ~ENTITY_2;
 }
 
 s32 GolModelEntity::isEnvMapped() {
-    return flags & 4;
+    return flags & ENTITY_ENV_MAPPED;
 }
 
 void GolModelEntity::setEnvMapped() {
-    flags |= 4;
+    flags |= ENTITY_ENV_MAPPED;
 }
 
 void GolModelEntity::clearEnvMapped() {
-    flags &= ~4;
+    flags &= ~ENTITY_ENV_MAPPED;
 }
 
 s32 GolModelEntity::func_800248CC() {
-    return flags & 0x10;
+    return flags & ENTITY_10;
 }
 
 void GolModelEntity::func_800248BC() {
-    flags |= 0x10;
+    flags |= ENTITY_10;
 }
 
 void GolModelEntity::getMatrix34Scaled(f32* out) {
@@ -153,7 +153,7 @@ GolModelEntity::GolModelEntity() {
 }
 
 void GolModelEntity::setModel(GolModelBase* model, f32 radius) {
-    if (flags & 1) {
+    if (flags & ENTITY_HAS_MODEL) {
         reset();
     }
     models[0] = model;
@@ -164,7 +164,7 @@ void GolModelEntity::setModel(GolModelBase* model, f32 radius) {
     scrollSpeedT = 0;
     scale = 1.0f;
     halfExtent = -1.0f;
-    flags |= 1;
+    flags |= ENTITY_HAS_MODEL;
 }
 
 void GolModelEntity::reset() {
@@ -214,14 +214,14 @@ void GolModelEntity::selectLod(Vec3f* point, GolWorldEntity_FrustumResult* resul
             i++;
             if (i >= N_ANIM_SLOTS) {
                 result->lod = N_ANIM_SLOTS;
-                result->result = 0;
+                result->result = FRUSTUM_OUTSIDE;
                 return;
             }
         }
     }
     result->lod = i;
     if (models[i] == NULL) {
-        result->result = 0;
+        result->result = FRUSTUM_OUTSIDE;
     }
 }
 
@@ -240,14 +240,14 @@ void GolModelEntity::testFrustum(FrustumData* frustum, GolWorldEntity_FrustumRes
         while (r < distSq) {
             i++;
             if (i >= N_ANIM_SLOTS) {
-                result->result = 0;
+                result->result = FRUSTUM_OUTSIDE;
                 return;
             }
         }
     }
     result->lod = i;
     if (models[i] == NULL) {
-        result->result = 0;
+        result->result = FRUSTUM_OUTSIDE;
         return;
     }
     Vec3f dpos;
@@ -326,14 +326,14 @@ void GolModelEntity::getLodBounds(s32 index, Vec3f* outPos, f32* outRadius) {
 
 void GolModelEntity::draw(GolRenderDevice* dev) {
     s32 f = flags;
-    if (f & 0xC) {
+    if (f & (ENTITY_ENV_MAPPED | ENTITY_SCROLLED)) {
         if (*(s32*)&scrollS != 0) {
             f32 yaw = getScrollS();
             f32 pitch = getScrollT();
             dev->drawModelScrolled(this, yaw, pitch);
             return;
         }
-        if (f & 4) {
+        if (f & ENTITY_ENV_MAPPED) {
             dev->drawModelEnvMapped(this);
             return;
         }
@@ -366,12 +366,12 @@ f32 GolModelEntity::getScrollT() {
 }
 
 void GolModelEntity::setScrollS(f32 val) {
-    flags |= 8;
+    flags |= ENTITY_SCROLLED;
     scrollS = (s32)(val * 65536.0f);
 }
 
 void GolModelEntity::setScrollT(f32 val) {
-    flags |= 8;
+    flags |= ENTITY_SCROLLED;
     scrollT = (s32)(val * 65536.0f);
 }
 
@@ -384,12 +384,12 @@ f32 GolModelEntity::getScrollSpeedT() {
 }
 
 void GolModelEntity::setScrollSpeedS(f32 val) {
-    flags |= 8;
+    flags |= ENTITY_SCROLLED;
     scrollSpeedS = (s32)(val * 65.536f);
 }
 
 void GolModelEntity::setScrollSpeedT(f32 val) {
-    flags |= 8;
+    flags |= ENTITY_SCROLLED;
     scrollSpeedT = (s32)(val * 65.536f);
 }
 
@@ -407,7 +407,7 @@ s32 GolModelEntity::isTranslucent() {
         GolMaterial* entry = a->materialTable.entries[i];
         if (entry == NULL)
             continue;
-        if (entry->flags & 0x1100)
+        if (entry->flags & (MATERIAL_BLEND | MATERIAL_FOG))
             return 1;
     }
     return 0;

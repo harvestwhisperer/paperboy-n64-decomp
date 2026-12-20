@@ -16,25 +16,25 @@ void CinemaScreenElement::parseScreenToken(GolFileParser* parser, u32 token, Cin
     switch (token) {
         case CEB_X:
             startPos.x = parser->readFloat();
-            flags = (flags | 4) & ~1;
+            flags = (flags | SCREENELEM_HAS_X) & ~SCREENELEM_CENTER_X;
             break;
         case CEB_Y:
             startPos.y = parser->readFloat();
-            flags = (flags | 8) & ~2;
+            flags = (flags | SCREENELEM_HAS_Y) & ~SCREENELEM_CENTER_Y;
             break;
         case CEB_CenterX:
-            flags = (flags | 1) & ~4;
+            flags = (flags | SCREENELEM_CENTER_X) & ~SCREENELEM_HAS_X;
             break;
         case CEB_CenterY:
-            flags = (flags | 2) & ~8;
+            flags = (flags | SCREENELEM_CENTER_Y) & ~SCREENELEM_HAS_Y;
             break;
         case CEB_Width:
             startSize.x = parser->readFloat();
-            flags |= 0x10;
+            flags |= SCREENELEM_HAS_WIDTH;
             break;
         case CEB_Height:
             startSize.y = parser->readFloat();
-            flags |= 0x20;
+            flags |= SCREENELEM_HAS_HEIGHT;
             break;
         case CEB_VelocityX:
             vel.x = parser->readFloat();
@@ -52,10 +52,10 @@ void CinemaScreenElement::parseScreenToken(GolFileParser* parser, u32 token, Cin
             color.r = parser->readInt();
             color.g = parser->readInt();
             color.b = parser->readInt();
-            flags |= 0x100;
+            flags |= SCREENELEM_HAS_COLOR;
             break;
         default:
-            parser->parseError(0);
+            parser->parseError(PARSEERR_SYNTAX);
             break;
     }
 }
@@ -71,7 +71,7 @@ static inline u32 surfaceHeight(GolSurface* s) {
 }
 
 void CinemaScreenElement::draw(GolRenderDevice* dev) {
-    if (flags & 0x40) {
+    if (flags & SCREENELEM_RUNNING) {
         s32 screenW = surfaceWidth(dev->getSurface());
         s32 screenH = surfaceHeight(dev->getSurface());
         f32 fw = screenW;
@@ -83,7 +83,7 @@ void CinemaScreenElement::draw(GolRenderDevice* dev) {
         s32 contentW;
         s32 contentH;
 
-        if (flags & 0x80) {
+        if (flags & SCREENELEM_NEEDS_LAYOUT) {
             layout(dev, fw, fh);
         }
         if (pos.x < 0.0f || pos.y < 0.0f) {
@@ -155,21 +155,21 @@ void CinemaScreenElement::resetScreen() {
 }
 
 void CinemaScreenElement::begin() {
-    if (!(flags & 0x40) && !started) {
+    if (!(flags & SCREENELEM_RUNNING) && !started) {
         pos = startPos;
         size = startSize;
-        flags |= 0xC0;
+        flags |= SCREENELEM_RUNNING | SCREENELEM_NEEDS_LAYOUT;
     }
 }
 
 void CinemaScreenElement::stop() {
-    flags &= ~0x40;
+    flags &= ~SCREENELEM_RUNNING;
 }
 
 // Moves and grows the element by `dt` seconds.
 void CinemaScreenElement::update(f32 dt) {
-    if (flags & 0x40) {
-        if (!(flags & 0x80)) {
+    if (flags & SCREENELEM_RUNNING) {
+        if (!(flags & SCREENELEM_NEEDS_LAYOUT)) {
             f32 dx = vel.x * dt;
             f32 dy = vel.y * dt;
             f32 dw = grow.x * dt;
@@ -195,10 +195,10 @@ void CinemaScreenElement::layout(GolRenderDevice* dev, f32 width, f32 height) {
     s32 y;
 
     measure(&contentW, &contentH);
-    if (flags & 0x10) {
+    if (flags & SCREENELEM_HAS_WIDTH) {
         contentW = size.x * width;
     }
-    if (flags & 0x20) {
+    if (flags & SCREENELEM_HAS_HEIGHT) {
         contentH = size.y * height;
     }
     s32 dx = (vw - contentW) / 2;
@@ -206,17 +206,17 @@ void CinemaScreenElement::layout(GolRenderDevice* dev, f32 width, f32 height) {
 
     x = vp.left + dx;
     y = vp.top + dy;
-    if (!(flags & 4)) {
+    if (!(flags & SCREENELEM_HAS_X)) {
         pos.x = x / width;
     }
-    if (!(flags & 8)) {
+    if (!(flags & SCREENELEM_HAS_Y)) {
         pos.y = y / height;
     }
-    if (!(flags & 0x10)) {
+    if (!(flags & SCREENELEM_HAS_WIDTH)) {
         size.x = contentW / width;
     }
-    if (!(flags & 0x20)) {
+    if (!(flags & SCREENELEM_HAS_HEIGHT)) {
         size.y = contentH / height;
     }
-    flags &= ~0x80;
+    flags &= ~SCREENELEM_NEEDS_LAYOUT;
 }

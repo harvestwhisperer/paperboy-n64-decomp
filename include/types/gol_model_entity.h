@@ -10,6 +10,13 @@
 
 class GolSkeletonBase;
 
+// GolModelEntity::flags bits; an animated entity's are in gol_animated_entity.h.
+#define ENTITY_HAS_MODEL 0x1
+#define ENTITY_2 0x2
+#define ENTITY_ENV_MAPPED 0x4
+#define ENTITY_SCROLLED 0x8     // a texture scroll or scroll speed was set
+#define ENTITY_10 0x10
+
 // A world entity drawn with a model (GolModelBase), with a scale and texture scroll.
 struct GolModelEntity : public GolOrientedEntity {
     /* 0x64 */ f32 scale;

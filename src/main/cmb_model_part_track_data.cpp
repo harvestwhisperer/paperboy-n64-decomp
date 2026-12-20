@@ -107,7 +107,7 @@ void CmbModelPartTrackData::read(GolFileParser* file) {
             }
 
             default:
-                file->parseError(0);
+                file->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }

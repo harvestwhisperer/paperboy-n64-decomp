@@ -49,7 +49,7 @@ PaperState::~PaperState() {
 
 // Starts the paper screen: "PAPER.LDB", then the level's `LEVELS\<name>.LDB` ("STBASIC").
 void PaperState::enter() {
-    char path[0x400];
+    char path[1024];
     char name[16];
     char levelName[8];
     ColorRGBA black;

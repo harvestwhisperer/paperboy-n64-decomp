@@ -2,9 +2,10 @@
 #define HEADLINE_DB_H
 
 #include "common.h"
+#include "ids/levels.h"
 #include "types/headline_list.h"
 
-#define HEADLINE_LIST_COUNT 0x1C
+#define HEADLINE_LIST_COUNT LEVEL_COUNT
 
 // headline_db: the headlines (its one instance is gHeadlineDb, GameSubContext::headlineDb): the named
 // lists of headline.hdb, one per level, and the files that hold the headline pages
@@ -15,9 +16,9 @@ class HeadlineDb {
     /* 0x004 */ u8 pad4[0xC];
     /* 0x010 */ HeadlineList* lists[HEADLINE_LIST_COUNT];
     /* 0x080 */ u8 count;
-    /* 0x084 */ s32 queuedEvent; // a kind-0x102 headline to show next (0: none)
-    /* 0x088 */ char title[0x3C];
-    /* 0x0C4 */ char pageName[0x3C]; // a level name
+    /* 0x084 */ s32 queuedEvent; // an HDB_Event headline to show next (0: none)
+    /* 0x088 */ char title[60];
+    /* 0x0C4 */ char pageName[60]; // a level name
     /* 0x100 */ u32 pageCount;
 
     s32 pickNext(char* name, s32* general);

@@ -12,7 +12,7 @@ void N64ColorVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_OPEN_BRACKET);
     numVertices = parser->readInt();
     if (numVertices == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);

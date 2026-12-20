@@ -14,7 +14,7 @@ void Collectable::custom(u8 event) {
     Player* player;
     s32 kind;
 
-    if (!(flags & 1)) {
+    if (!(flags & GAMEOBJ_ACTIVE)) {
         return;
     }
     player = gPlayer;
@@ -32,7 +32,7 @@ void Collectable::custom(u8 event) {
         } else {
             disappear();
         }
-        player->actions |= 0x80000;
+        player->actions |= PLAYERACT_BUNDLE;
     } else if (kind == 10) {
         if (gGameSubContext->health < gGameSubContext->maxHealth) {
             gGameSubContext->addHealth(event);
@@ -47,7 +47,7 @@ void Collectable::custom(u8 event) {
             disappear();
         }
         if (kind == 9) {
-            player->actions |= 0x100000;
+            player->actions |= PLAYERACT_TURBO;
         }
     }
 }
@@ -63,7 +63,7 @@ static inline MessageDispatcher* dispatcher() {
 // Tells every object of its list it touches (message 0x3B).
 void Collectable::advance(s32 dt) {
     ScriptedObject::advance(dt);
-    if (flags & 1) {
+    if (flags & GAMEOBJ_ACTIVE) {
         ObjectGroupIter it;
         Vec3f a;
         Vec3f b;
@@ -80,9 +80,9 @@ void Collectable::advance(s32 dt) {
             f32 depth;
 
             if (testCollision(obj, &depth, &a, &b)) {
-                DispatchMessage msg(this, obj, 0x3B);
+                DispatchMessage msg(this, obj, OBB_EV_Register1);
 
-                dispatcher()->send(msg, 1);
+                dispatcher()->send(msg, SEND_TO_FIRST);
             }
         }
     }

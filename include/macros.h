@@ -19,6 +19,9 @@
 /* x rounded up to a multiple of n (a power of two). */
 #define ALIGN_UP(x, n) (((u32)(x) + ((n) - 1)) & ~((n) - 1))
 
+/* osGetTime ticks (the CPU counter) in a millisecond. */
+#define TICKS_PER_MSEC (OS_CPU_COUNTER / 1000)
+
 /* Cartridge address of a ROM offset (PI domain 1 through KSEG1), e.g. CART(<segment>_ROM_START). */
 #define CART(rom) ((u32)(rom) + 0xB0000000)
 

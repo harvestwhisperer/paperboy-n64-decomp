@@ -10,6 +10,7 @@ struct LevelSlotFlags_Slot {
     u32 unkBits : 30;
 };
 SIZE_ASSERT(LevelSlotFlags_Slot, 0x4);
+#define LEVELSLOT_SUBSCRIBED 0x40000000 // `subscribed` in the slot read as a word
 
 /* 32 flagged slots (level_slot_flags); seg2's LevelRecord holds one at 0xB8. */
 class LevelSlotFlags {

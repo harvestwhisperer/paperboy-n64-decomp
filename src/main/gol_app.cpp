@@ -2,19 +2,19 @@
 #include "types/app.h"
 
 s32 GolApp::isOpen() {
-    return this->flags & 1;
+    return this->flags & APP_OPEN;
 }
 
 s32 GolApp::isDisplayOpen() {
-    return this->flags & 2;
+    return this->flags & APP_DISPLAY_OPEN;
 }
 
 s32 GolApp::func_8000CAF0() {
-    return this->flags & 8;
+    return this->flags & APP_8;
 }
 
 s32 GolApp::func_8000CAE0() {
-    return this->drawState->flags & 0x2000;
+    return this->drawState->flags & DRAWSTATE_2000;
 }
 
 N64Platform* GolApp::getPlatform() {
@@ -50,11 +50,11 @@ void GolApp::setMaxFrameTicks(s32 v) {
 }
 
 s32 GolApp::func_8000CA78() {
-    return this->flags & 0x100;
+    return this->flags & APP_100;
 }
 
 s32 GolApp::usesZBuffer() {
-    return this->flags & 0x10;
+    return this->flags & APP_ZBUFFER;
 }
 
 s32 GolApp::func_8000CA60() {
@@ -66,15 +66,15 @@ s32 GolApp::getArchiveCount() {
 }
 
 s32 GolApp::func_8000CA48() {
-    return this->flags & 0x4000;
+    return this->flags & APP_4000;
 }
 
 void GolApp::func_8000CA38() {
-    this->flags |= 0x4000;
+    this->flags |= APP_4000;
 }
 
 void GolApp::func_8000CA24() {
-    this->flags &= ~0x4000;
+    this->flags &= ~APP_4000;
 }
 
 GolFileSource* GolApp::getArchive(s32 idx) {
@@ -96,7 +96,7 @@ void GolApp::reset() {
     this->displayDepth = 0;
     this->timeStamp = 0;
     this->frameTicks = 0;
-    this->maxFrameTicks = 0x64;
+    this->maxFrameTicks = 100;
     this->archiveCount = 0;
     this->unk98 = 0;
     this->unk88 = NULL;
@@ -113,7 +113,7 @@ GolApp::GolApp() {
     this->displayDepth = 0;
     this->timeStamp = 0;
     this->frameTicks = 0;
-    this->maxFrameTicks = 0x64;
+    this->maxFrameTicks = 100;
     this->archiveCount = 0;
     this->unk98 = 0;
     this->unk88 = 0;
@@ -130,7 +130,7 @@ GolApp::~GolApp() {
     this->displayDepth = 0;
     this->timeStamp = 0;
     this->frameTicks = 0;
-    this->maxFrameTicks = 0x64;
+    this->maxFrameTicks = 100;
     this->archiveCount = 0;
     this->unk98 = 0;
     this->unk88 = NULL;

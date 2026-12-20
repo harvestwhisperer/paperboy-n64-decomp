@@ -19,7 +19,7 @@ N64OffscreenDevice::~N64OffscreenDevice() {
 void N64OffscreenDevice::attach(GolCommonDrawState* drawState, GolSurface* surface) {
     this->GolSurfaceDevice::attach(drawState, surface);
     this->ctx = (N64RenderContext*)drawState->currentDevice;
-    this->flags |= 0x100;
+    this->flags |= RENDERDEV_COLOR_KEY_TEST;
 }
 
 void N64OffscreenDevice::close() {
@@ -110,7 +110,7 @@ u32 N64OffscreenDevice::getMinTextureWidth(u32) {
 }
 
 u32 N64OffscreenDevice::getMaxTextureWidth(u32) {
-    return 0x40;
+    return 64;
 }
 
 u32 N64OffscreenDevice::getMinTextureHeight(u32) {
@@ -118,7 +118,7 @@ u32 N64OffscreenDevice::getMinTextureHeight(u32) {
 }
 
 u32 N64OffscreenDevice::getMaxTextureHeight(u32 bitDepth) {
-    return bitDepth < 8 ? 0x40 : 0x20;
+    return bitDepth < 8 ? 64 : 32;
 }
 
 s32 N64OffscreenDevice::needsPow2Textures() {

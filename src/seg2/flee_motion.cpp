@@ -1,8 +1,9 @@
 #include "common.h"
 #include "types/flee_motion.h"
+#include "ids/tokens/obb.h"
 
 FleeMotion::FleeMotion() {
-    kind = 0x31;
+    kind = OBB_MS_Flee;
     obj = NULL;
 }
 

@@ -9,8 +9,14 @@ class CinemaScene;
 class ParticleEffectSet;
 struct EmitterSlot;
 
+// CinemaParticles::flags bits.
+#define CINEPART_POSITION 0x1       // `pos` was given
+#define CINEPART_ORIENTATION 0x2    // `forward` and `up` were given
+#define CINEPART_FOLLOW_OBJECT 0x4
+#define CINEPART_JOINT 0x8          // on joint `joint`
+
 // A particle-effect scene element (cinema_particles): starting it starts the named effect of one of the
-// scene's `.emb` sets (particle_effect_set) at a position and orientation: given in the file (flags 1, 2),
+// scene's `.emb` sets (particle_effect_set) at a position and orientation: given in the file (CINEPART_POSITION, CINEPART_ORIENTATION),
 // taken from the attached object, or following a joint of the jointed model (flag 8).
 class CinemaParticles : public CinemaElement {
   public:
@@ -20,7 +26,7 @@ class CinemaParticles : public CinemaElement {
     /* 0x24 */ Vec3f pos;           // token 0x39
     /* 0x30 */ Vec3f forward;       // token 0x3E
     /* 0x3C */ Vec3f up;            // token 0x3E
-    /* 0x48 */ u32 flags;           // 1: pos given; 2: axes given; 4: token 0x3A; 8: on a joint
+    /* 0x48 */ u32 flags;           // CINEPART_*
     /* 0x4C */ s32 joint;           // token 0x3B
 
     CinemaParticles();

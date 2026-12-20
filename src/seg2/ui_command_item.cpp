@@ -10,6 +10,7 @@
 #include "src/seg2/text_renderer.h"
 #include "ids/objects.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
@@ -19,9 +20,9 @@ static inline const char* nullName() {
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->blendAnim = anim;
-    e->flags &= ~0x4E0000;
-    e->flags |= 0x100000;
-    e->flags |= 0x400000;
+    e->flags &= ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_NEXT_LOOPING);
+    e->flags |= ENTITY_QUEUED;
+    e->flags |= ENTITY_NEXT_LOOPING;
 }
 
 void UiCommandItem::releaseRight() {
@@ -51,7 +52,7 @@ void UiCommandItem::pressCRight() {
 void UiCommandItem::reset() {
     UiElement::reset();
     GolAnimatedEntity* e = obj->obj->animEntity;
-    e->flags |= 0x10000;
+    e->flags |= ENTITY_PLAYING;
     obj->obj->animEntity->setAnim(0);
 }
 
@@ -75,8 +76,8 @@ UiCommandItem::~UiCommandItem() {
 
 // Plays the release animations and clears the focus flag.
 void UiCommandItem::focusOut() {
-    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC4));
-    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC1);
+    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_UNFOCUS));
+    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_NORMAL);
     blendTo(obj->obj->animEntity, anim);
     focused = 0;
 }
@@ -109,8 +110,8 @@ s32 UiCommandItem::pressDown() {
 // select command.
 void UiCommandItem::select() {
     if (focused != 0) {
-        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xB7));
-        u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
+        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_PRESS));
+        u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_INFOCUS);
         blendTo(obj->obj->animEntity, anim);
         if (desc->objectClass == OBJCLASS_UI_COMMAND) {
             UiCommandRegistry* events = gUiCommandRegistry;
@@ -121,8 +122,8 @@ void UiCommandItem::select() {
 
 // Plays the highlight animations, runs the focus command and plays sound 0xEC.
 void UiCommandItem::focusIn() {
-    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC2));
-    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xC3);
+    obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_GETFOCUS));
+    u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_INFOCUS);
     blendTo(obj->obj->animEntity, anim);
     UiCommandRegistry* events = gUiCommandRegistry;
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);

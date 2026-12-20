@@ -592,14 +592,14 @@ void World::readEntities(GolFileParser* file) {
             switch (token) {
                 case WDB_Model:
                     if (file->nextToken() != TOKEN_INT) {
-                        file->parseError(4);
+                        file->parseError(PARSEERR_EXPECTED_INT);
                     }
                     if ((u32)file->intValue >= this->modelCount && this->modelCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->model[lod] = file->intValue;
                     if (file->nextToken() != TOKEN_FLOAT) {
-                        file->parseError(3);
+                        file->parseError(PARSEERR_EXPECTED_FLOAT);
                     }
                     if (file->floatValue < 0.0f) {
                         desc->lodDist[lod] = 1e37f;
@@ -623,17 +623,17 @@ void World::readEntities(GolFileParser* file) {
                     break;
                 case WDB_MaterialTable: {
                     if (file->nextToken() != TOKEN_INT) {
-                        file->parseError(4);
+                        file->parseError(PARSEERR_EXPECTED_INT);
                     }
                     if ((u32)file->intValue >= this->materialTableCount && this->materialTableCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     s32 table = file->intValue;
                     if (file->nextToken() != TOKEN_INT) {
-                        file->parseError(4);
+                        file->parseError(PARSEERR_EXPECTED_INT);
                     }
                     if (file->intValue >= N_ANIM_SLOTS) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->materialTable[file->intValue] = table;
                     break;
@@ -645,18 +645,18 @@ void World::readEntities(GolFileParser* file) {
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
                 case WDB_ScrollSpeed:
-                    desc->flags |= 8;
+                    desc->flags |= ENTITY_SCROLLED;
                     desc->scrollSpeedS = file->readFloat();
                     desc->scrollSpeedT = file->readFloat();
                     break;
                 case 0x42:
-                    desc->flags |= 2;
+                    desc->flags |= ENTITY_2;
                     break;
                 case WDB_EnvMapped:
-                    desc->flags |= 4;
+                    desc->flags |= ENTITY_ENV_MAPPED;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -701,15 +701,15 @@ void World::readAnimEntities(GolFileParser* file) {
             switch (token) {
                 case WDB_AnimModel:
                     if ((u32)file->readInt() >= this->modelCount && this->modelCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->model[lod] = file->intValue;
                     if ((u32)file->readInt() >= this->skeletonCount && this->skeletonCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->resource[lod] = file->intValue;
                     if ((u32)file->readInt() >= this->animSetCount && this->animSetCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->animSet[lod] = file->intValue;
                     if (file->readFloat() < 0.0f) {
@@ -721,11 +721,11 @@ void World::readAnimEntities(GolFileParser* file) {
                     break;
                 case WDB_Skeleton:
                     if ((u32)file->readInt() >= this->skeletonCount && this->skeletonCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->resource[lod] = file->intValue;
                     if ((u32)file->readInt() >= this->animSetCount && this->animSetCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->animSet[lod] = file->intValue;
                     if (file->readFloat() < 0.0f) {
@@ -750,11 +750,11 @@ void World::readAnimEntities(GolFileParser* file) {
                     break;
                 case WDB_MaterialTable: {
                     if ((u32)file->readInt() >= this->materialTableCount && this->materialTableCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     s32 table = file->intValue;
                     if (file->readInt() >= N_ANIM_SLOTS) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->materialTable[file->intValue] = table;
                     break;
@@ -766,7 +766,7 @@ void World::readAnimEntities(GolFileParser* file) {
                         strncpy(desc->animName, (char*)file->stringValue, 8);
                     } else {
                         if (type != TOKEN_INT) {
-                            file->parseError(4);
+                            file->parseError(PARSEERR_EXPECTED_INT);
                         }
                         s32 anim = file->intValue;
                         desc->animName[0] = '\0';
@@ -781,18 +781,18 @@ void World::readAnimEntities(GolFileParser* file) {
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
                 case WDB_ScrollSpeed:
-                    desc->flags |= 8;
+                    desc->flags |= ENTITY_SCROLLED;
                     desc->scrollSpeedS = file->readFloat();
                     desc->scrollSpeedT = file->readFloat();
                     break;
                 case 0x42:
-                    desc->flags |= 2;
+                    desc->flags |= ENTITY_2;
                     break;
                 case WDB_EnvMapped:
-                    desc->flags |= 4;
+                    desc->flags |= ENTITY_ENV_MAPPED;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -834,11 +834,11 @@ void World::readBspModels(GolFileParser* file) {
             switch (token) {
                 case WDB_BspModel:
                     if ((u32)file->readInt() >= this->modelCount && this->modelCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->model[lod] = file->intValue;
                     if ((u32)file->readInt() >= this->bspTreeCount && this->bspTreeCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->resource[lod] = file->intValue;
                     if (file->readFloat() < 0.0f) {
@@ -863,11 +863,11 @@ void World::readBspModels(GolFileParser* file) {
                     break;
                 case WDB_MaterialTable: {
                     if ((u32)file->readInt() >= this->materialTableCount && this->materialTableCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     s32 table = file->intValue;
                     if (file->readInt() >= N_ANIM_SLOTS) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->materialTable[file->intValue] = table;
                     break;
@@ -876,15 +876,15 @@ void World::readBspModels(GolFileParser* file) {
                     this->readBindings(file, &desc->bindings, &desc->bindingCount);
                     break;
                 case WDB_ScrollSpeed:
-                    desc->flags |= 8;
+                    desc->flags |= ENTITY_SCROLLED;
                     desc->scrollSpeedS = file->readFloat();
                     desc->scrollSpeedT = file->readFloat();
                     break;
                 case 0x42:
-                    desc->flags |= 2;
+                    desc->flags |= ENTITY_2;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -936,7 +936,7 @@ void World::readBoundedEntities(GolFileParser* file) {
                 case WDB_BoundingVolume:
                     desc->resource[0] = file->readInt();
                     if ((u32)desc->resource[0] >= this->boundsCount && this->boundsCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     break;
                 case WDB_Position:
@@ -955,13 +955,13 @@ void World::readBoundedEntities(GolFileParser* file) {
                 case WDB_MaterialTable: {
                     u32 table = file->readInt();
                     if (table >= this->materialTableCount && this->materialTableCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->materialTable[0] = table;
                     break;
                 }
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -988,7 +988,7 @@ void World::readBillboards(GolFileParser* file) {
             }
             switch (token) {
                 case WDB_MaterialTable:
-                    desc->flags |= 4;
+                    desc->flags |= BILLBOARD_ANIMATED;
                     desc->frameTable = file->readInt();
                     desc->frame = file->readInt();
                     break;
@@ -998,7 +998,7 @@ void World::readBillboards(GolFileParser* file) {
                     desc->pos.z = file->readFloat();
                     break;
                 case WDB_Axis:
-                    desc->flags |= 2;
+                    desc->flags |= BILLBOARD_HAS_AXIS;
                     desc->axis.x = file->readFloat();
                     desc->axis.y = file->readFloat();
                     desc->axis.z = file->readFloat();
@@ -1022,7 +1022,7 @@ void World::readBillboards(GolFileParser* file) {
                     desc->track = file->readInt();
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -1069,7 +1069,7 @@ void World::readCameras(GolFileParser* file) {
                 case WDB_AnimEntity:
                     desc->target = file->readInt();
                     if ((u32)desc->target >= this->animEntityCount && this->animEntityCount != 0) {
-                        file->parseError(0xF);
+                        file->parseError(PARSEERR_INVALID_VALUE);
                     }
                     desc->targetNode = file->readInt();
                     break;
@@ -1080,7 +1080,7 @@ void World::readCameras(GolFileParser* file) {
                         strncpy(desc->animName, (char*)file->stringValue, 8);
                     } else {
                         if (type != TOKEN_INT) {
-                            file->parseError(4);
+                            file->parseError(PARSEERR_EXPECTED_INT);
                         }
                         s32 anim = file->intValue;
                         desc->animName[0] = '\0';
@@ -1117,7 +1117,7 @@ void World::readCameras(GolFileParser* file) {
                     desc->fov = file->readFloat();
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -1156,7 +1156,7 @@ void World::readAmbientLights(GolFileParser* file) {
                     this->ambientDescs[i].a = 0xFF;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -1195,7 +1195,7 @@ void World::readDirectionalLights(GolFileParser* file) {
                     this->lightDescs[i].dir.z = file->readFloat();
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -1282,7 +1282,7 @@ void World::bindEntityTracks(GolModelEntity* entity, World_Object* desc) {
 // Binds a billboard's .maf track to its frames.
 void World::bindBillboardTrack(N64Billboard* billboard, World_Billboard* desc) {
     if (desc->hasTrack) {
-        if (!(billboard->flags & 4)) {
+        if (!(billboard->flags & BILLBOARD_ANIMATED)) {
             __assert("", NULL, 0, NULL);
         }
         if (desc->maf < this->mafCount) {
@@ -1326,15 +1326,15 @@ void World::build() {
             entity->setPosition(&desc->pos);
             entity->setOrientation(&desc->dir, &desc->up);
             setScale(entity, desc->scale);
-            if (desc->flags & 8) {
+            if (desc->flags & ENTITY_SCROLLED) {
                 entity->setScrollSpeedS(desc->scrollSpeedS);
                 entity->setScrollSpeedT(desc->scrollSpeedT);
             }
-            if (desc->flags & 2) {
-                entity->flags |= 2;
+            if (desc->flags & ENTITY_2) {
+                entity->flags |= ENTITY_2;
             }
-            if (desc->flags & 4) {
-                entity->flags |= 4;
+            if (desc->flags & ENTITY_ENV_MAPPED) {
+                entity->flags |= ENTITY_ENV_MAPPED;
             }
             bindEntityTracks(entity, desc);
             if (desc->name[0] != '\0') {
@@ -1378,7 +1378,7 @@ void World::build() {
             entity->setPosition(&desc->pos);
             entity->setOrientation(&desc->dir, &desc->up);
             setScale(entity, desc->scale);
-            if (desc->flags & 8) {
+            if (desc->flags & ENTITY_SCROLLED) {
                 entity->setScrollSpeedS(desc->scrollSpeedS);
                 entity->setScrollSpeedT(desc->scrollSpeedT);
             }
@@ -1387,15 +1387,15 @@ void World::build() {
             }
             if (desc->anim >= 0) {
                 entity->setAnim(desc->anim);
-                entity->flags |= 0x10000;
+                entity->flags |= ENTITY_PLAYING;
             } else {
-                entity->flags &= ~0x10000;
+                entity->flags &= ~ENTITY_PLAYING;
             }
-            if (desc->flags & 2) {
-                entity->flags |= 2;
+            if (desc->flags & ENTITY_2) {
+                entity->flags |= ENTITY_2;
             }
-            if (desc->flags & 4) {
-                entity->flags |= 4;
+            if (desc->flags & ENTITY_ENV_MAPPED) {
+                entity->flags |= ENTITY_ENV_MAPPED;
             }
             bindEntityTracks(entity, desc);
             if (desc->name[0] != '\0') {
@@ -1432,12 +1432,12 @@ void World::build() {
             entity->setModelTree((GolModelBase*)this->getModel(desc->model[0]), this->getBspTree(desc->resource[0]), radius[0]);
             entity->setPosition(&desc->pos);
             entity->setOrientation(&desc->dir, &desc->up);
-            if (desc->flags & 8) {
+            if (desc->flags & ENTITY_SCROLLED) {
                 entity->setScrollSpeedS(desc->scrollSpeedS);
                 entity->setScrollSpeedT(desc->scrollSpeedT);
             }
-            if (desc->flags & 2) {
-                entity->flags |= 2;
+            if (desc->flags & ENTITY_2) {
+                entity->flags |= ENTITY_2;
             }
             bindEntityTracks(entity, desc);
             if (desc->name[0] != '\0') {
@@ -1507,27 +1507,27 @@ void World::build() {
 
 static inline void setNearClip(GolCameraBase* camera, f32 value) {
     camera->nearClip = value;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
 }
 
 static inline void setFarClip(GolCameraBase* camera, f32 value) {
     camera->farClip = value;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
 }
 
 static inline void setFov(GolCameraBase* camera, f32 value) {
     camera->fov = value;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
 }
 
 static inline void setPos(GolCameraBase* camera, f32* pos) {
     camera->node->setPosition(pos);
-    camera->flags |= 1;
+    camera->flags |= CAMERA_VIEW_DIRTY;
 }
 
 static inline void setOrientation(GolCameraBase* camera, f32* dir, f32* up) {
     camera->node->setForwardUp(dir, up);
-    camera->flags |= 1;
+    camera->flags |= CAMERA_VIEW_DIRTY;
 }
 
 static inline GolAnimationTable* animSetOf(GolAnimatedEntity* entity) {
@@ -1552,9 +1552,9 @@ void World::setUpCamera(u32 i, GolCameraBase* camera) {
         }
         if (desc->anim >= 0) {
             target->setAnim(desc->anim);
-            target->flags |= 0x10000;
+            target->flags |= ENTITY_PLAYING;
         } else {
-            target->flags &= ~0x10000;
+            target->flags &= ~ENTITY_PLAYING;
         }
     }
     if (desc->name[0] != '\0') {

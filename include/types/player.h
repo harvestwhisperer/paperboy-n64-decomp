@@ -44,6 +44,35 @@ class TrickCounter {
 };
 SIZE_ASSERT(TrickCounter, 0x34);
 
+// Player::actions: what the player does and has done (the tutorial's lessons test them). The held
+// buttons' bits are cleared on release.
+#define PLAYERACT_ACCELERATE 0x1
+#define PLAYERACT_BRAKE 0x2
+#define PLAYERACT_TURN_LEFT 0x4
+#define PLAYERACT_TURN_RIGHT 0x8
+#define PLAYERACT_SKID_LEFT 0x10
+#define PLAYERACT_SKID_RIGHT 0x20
+#define PLAYERACT_SHORT_HOP 0x200
+#define PLAYERACT_FULL_HOP 0x400
+#define PLAYERACT_POWER_THROW_LEFT 0x800
+#define PLAYERACT_POWER_THROW_RIGHT 0x1000
+#define PLAYERACT_THROW_LEFT 0x2000
+#define PLAYERACT_THROW_RIGHT 0x4000
+#define PLAYERACT_POSE1 0x8000
+#define PLAYERACT_POSE2 0x10000
+#define PLAYERACT_POSE3 0x20000
+#define PLAYERACT_POSE4 0x40000
+#define PLAYERACT_BUNDLE 0x80000           // picked up papers
+#define PLAYERACT_TURBO 0x100000           // picked up a turbo
+#define PLAYERACT_HIT_MAILBOX 0x200000
+#define PLAYERACT_HIT_PORCH 0x400000
+#define PLAYERACT_HIT_WINDOW 0x800000
+#define PLAYERACT_HIT_TRASH_CAN 0x1000000
+#define PLAYERACT_USE_POWERUP 0x2000000
+#define PLAYERACT_LEAN_FORWARD 0x4000000
+#define PLAYERACT_LEAN_BACK 0x8000000
+#define PLAYERACT_RAMP_JUMP 0x10000000
+
 // The player (paperboy-n64 `ObjDB8`): the object at gPlayer (player; 0x554 bytes, built by makePlayer).
 // 0x154..0x190 are the held states of the control actions (PlayerInput sets them), each with a
 // bit in `actions` (0x254).

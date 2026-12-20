@@ -14,7 +14,7 @@
 HeadlineList::HeadlineList() {
     entries = NULL;
     count = 0;
-    kind = 0x101;
+    kind = HDB_Intro;
 }
 
 HeadlineList::~HeadlineList() {
@@ -123,7 +123,7 @@ s32 HeadlineList::testCondition(u8 index) {
 
 // The next entry of the shared random table (name_utils).
 static inline u16 random() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return gRandTable[gRandIndex];
 }
 
@@ -160,7 +160,7 @@ s32 HeadlineList::pick(s32 kind) {
         case HDB_Event:
             for (i = 0; i < count; i++) {
                 if (isAvailable(this, i, kind) && entries[i].value == h->queuedEvent) {
-                    if (kind == 0x105 || kind == 0x106) {
+                    if (kind == HDB_Random || kind == HDB_Random2) {
                         if ((random() & 3) == 0) {
                             entries[i].setUsed(1);
                             return entries[i].value;
@@ -178,7 +178,7 @@ s32 HeadlineList::pick(s32 kind) {
         case HDB_Random2:
             for (i = 0; i < count; i++) {
                 if (isAvailable(this, i, kind)) {
-                    if (kind == 0x105 || kind == 0x106) {
+                    if (kind == HDB_Random || kind == HDB_Random2) {
                         if ((random() & 3) == 0) {
                             entries[i].setUsed(1);
                             return entries[i].value;

@@ -23,14 +23,14 @@ N64App::~N64App() {
 }
 
 void N64App::open(const char* name, s32 doInit) {
-    if (this->flags & 1) {
+    if (this->flags & APP_OPEN) {
         this->close();
     }
     if (doInit) {
         this->openRomArchive();
     }
     this->createDrawState();
-    this->flags |= 1;
+    this->flags |= APP_OPEN;
     u32 t = osGetTime();
     this->lastFrameTime = t;
     this->timeStamp = t / 1000000;
@@ -40,10 +40,10 @@ void N64App::closeDisplay() {
     N64DrawState* h = this->drawState;
     this->renderSurface = NULL;
     this->renderDevice = NULL;
-    if (h != NULL && (h->flags & 1)) {
+    if (h != NULL && (h->flags & DRAWSTATE_OPEN)) {
         h->close();
     }
-    this->flags &= ~2;
+    this->flags &= ~APP_DISPLAY_OPEN;
 }
 
 void N64App::close() {
@@ -73,7 +73,7 @@ void N64App::releaseDrawState() {
 
 void N64App::openRomArchive() {
     GolFile* io = &this->io[0];
-    if (io->openRom((s32)jam_ROM_START, romfill_ROM_START - jam_ROM_START, 0x82, 0x8000)) {
+    if (io->openRom((s32)jam_ROM_START, romfill_ROM_START - jam_ROM_START, OPEN_READ | OPEN_80, 0x8000)) {
         __assert("", 0, 0, 0);
     }
     GolFileSource* archive = &this->archives[0];
@@ -84,20 +84,21 @@ void N64App::openRomArchive() {
 }
 
 s32 N64App::openDisplay(s32 a, s32 b, s32 c, s32 d) {
-    if (this->flags & 2) {
+    if (this->flags & APP_DISPLAY_OPEN) {
         this->stopControllers();
         this->closeDisplay();
     }
     this->displayWidth = a;
     this->displayHeight = b;
     this->displayDepth = c;
-    this->flags = (this->flags & ~0x7A) | (d & 0x78);
+    this->flags = (this->flags & ~(APP_DISPLAY_OPEN | APP_8 | APP_ZBUFFER | APP_20 | APP_ANTI_ALIAS)) |
+                  (d & (APP_8 | APP_ZBUFFER | APP_20 | APP_ANTI_ALIAS));
     s32 r = this->getVideoFlags(this->flags);
     s32 result = this->drawState->resetMode(a, b, c, r);
     GolRenderDevice* device = this->drawState->currentDevice;
     this->renderDevice = device;
     this->renderSurface = device->getSurface();
-    this->flags |= 2;
+    this->flags |= APP_DISPLAY_OPEN;
     this->startControllers();
     return result;
 }
@@ -109,7 +110,7 @@ s32 N64App::updateFrame(void* session) {
     OSTime t = osGetTime();
     u32 lo = t;
     u64 dt = lo - this->lastFrameTime;
-    this->frameTicks = dt / 0xB71B;
+    this->frameTicks = dt / TICKS_PER_MSEC;
     if (this->maxFrameTicks < this->frameTicks) {
         this->frameTicks = this->maxFrameTicks;
     }
@@ -124,17 +125,17 @@ N64ControllerSystem* N64App::getControllerSystem() {
 }
 
 s32 N64App::getVideoFlags(s32 flags) {
-    s32 v = 0x80;
-    if (flags & 0x10) {
-        v = 0x1080;
+    s32 v = DRAWSTATE_DITHER_FILTER;
+    if (flags & APP_ZBUFFER) {
+        v = DRAWSTATE_DITHER_FILTER | DRAWSTATE_ZBUFFER;
     }
-    if (flags & 0x40) {
-        v |= 0x8;
+    if (flags & APP_ANTI_ALIAS) {
+        v |= DRAWSTATE_ANTI_ALIAS;
     }
-    if (osTvType == 0) {
-        v |= 0x10;
-    } else if (osTvType == 2) {
-        v |= 0x100000;
+    if (osTvType == OS_TV_PAL) {
+        v |= DRAWSTATE_PAL;
+    } else if (osTvType == OS_TV_MPAL) {
+        v |= DRAWSTATE_MPAL;
     }
     return v;
 }

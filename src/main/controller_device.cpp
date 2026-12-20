@@ -3,7 +3,7 @@
 #include "types/n64_controller_system.h"
 
 s32 ControllerDevice::getButtonCount() {
-    return 0x10;
+    return 16;
 }
 
 s32 ControllerDevice::getAxisCount() {
@@ -66,15 +66,15 @@ void ControllerDevice::init() {
     memset(&this->prev, 0, sizeof(this->prev));
     memset(this->buttonStates, 0, 4);
     memset(this->sticks, 0, 8);
-    this->numButtons = 0xE;
+    this->numButtons = 14;
     this->numAxes = 2;
     this->repeatMask = 3;
-    this->setDeadzone(0xB);
+    this->setDeadzone(11);
     this->flagBC = 0;
     this->flagB8 = 0;
     this->deviceType = 4;
     this->unk50 = 2;
-    memset(&this->pfs, 0, 0x68);
+    memset(&this->pfs, 0, sizeof(this->pfs));
     this->rumblePakPresent = 0;
 }
 
@@ -126,7 +126,7 @@ void ControllerDevice::sendButtonChanges() {
             do {
                 s32 curBit = this->pad->button & mask;
                 if (curBit != (this->prev.button & mask)) {
-                    this->onInput(i | 0x30000000, curBit != 0, 1);
+                    this->onInput(i | INPUT_PAD_BUTTON, curBit != 0, 1);
                 }
                 i++;
                 mask <<= 1;
@@ -139,11 +139,11 @@ void ControllerDevice::sendButtonChanges() {
 }
 
 s32 ControllerDevice::getButtonState(s32 code) {
-    switch (code & 0xF0000000) {
-        case 0x30000000:
+    switch (code & INPUT_KIND) {
+        case INPUT_PAD_BUTTON:
             return this->prev.button & (1 << code);
-        case 0x40000000:
-            return this->buttonStates[code & 0xFFFF];
+        case INPUT_ANALOG:
+            return this->buttonStates[code & INPUT_INDEX];
         default:
             return 0;
     }
@@ -161,14 +161,14 @@ f32 ControllerDevice::getAxisValue(s32 mask) {
 
 // Updates the state behind a button or stick code and tells the handler, then the key repeat.
 void ControllerDevice::onInput(s32 code, s32 value, s32 deliver) {
-    s32 outCode = code & 0xF0000000;
+    s32 outCode = code & INPUT_KIND;
     s32 fullCode = code;
-    code &= 0xFFFF;
+    code &= INPUT_INDEX;
     s8 state = value;
     s32 bit = 1 << code;
 
     switch (outCode) {
-        case 0x30000000:
+        case INPUT_PAD_BUTTON:
             if (state != 0) {
                 this->prev.button |= bit;
             } else {
@@ -176,7 +176,7 @@ void ControllerDevice::onInput(s32 code, s32 value, s32 deliver) {
             }
             outCode |= this->buttonMap[code];
             break;
-        case 0x40000000:
+        case INPUT_ANALOG:
             this->buttonStates[code] = state;
             outCode |= this->analogMap[code];
             break;
@@ -291,13 +291,13 @@ void ControllerDevice::vfunc26() {
 }
 
 void ControllerDevice::sendStickChanges() {
-    this->sendAxisChange(this->scaleStick(this->pad->stick_x), this->sticks[0], 0x40000000);
-    this->sendAxisChange(this->scaleStick(this->pad->stick_y), this->sticks[1], 0x40000002);
+    this->sendAxisChange(this->scaleStick(this->pad->stick_x), this->sticks[0], INPUT_ANALOG);
+    this->sendAxisChange(this->scaleStick(this->pad->stick_y), this->sticks[1], INPUT_ANALOG | 2);
 }
 
 s32 ControllerDevice::update(s32 arg1) {
     if (this->pad->errno != 0) {
-        s32 err = this->pad->errno & 8;
+        s32 err = this->pad->errno & CONT_NO_RESPONSE_ERROR;
         return err != 0;
     }
     this->pad->stick_y = -this->pad->stick_y;

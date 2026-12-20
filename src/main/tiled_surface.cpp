@@ -21,7 +21,7 @@ void TiledSurface::setTexFlags(u16 v) {
 
 void TiledSurface::setColorKey(ColorRGBA* src) {
     colorKey = *src;
-    texFlags |= 0x800;
+    texFlags |= TEXTURE_COLOR_KEY_SET;
 }
 
 void TiledSurface::setName(GolResourceName* src) {
@@ -33,7 +33,7 @@ void TiledSurface::setDevice(GolRenderDevice* dev) {
 }
 
 s32 TiledSurface::isColorKeyed() {
-    s32 keyed = texFlags & 0x20;
+    s32 keyed = texFlags & TEXTURE_COLOR_KEYED;
     return keyed != 0;
 }
 
@@ -42,15 +42,15 @@ void TiledSurface::getColorKey(ColorRGBA* dst) {
 }
 
 void TiledSurface::useBmp() {
-    texFlags = (texFlags & ~0x10) | 8;
+    texFlags = (texFlags & ~TEXTURE_TGA) | TEXTURE_BMP;
 }
 
 void TiledSurface::useTga() {
-    texFlags = (texFlags & ~8) | 0x10;
+    texFlags = (texFlags & ~TEXTURE_BMP) | TEXTURE_TGA;
 }
 
 void TiledSurface::setFlipped() {
-    texFlags |= 4;
+    texFlags |= TEXTURE_FLIPPED;
 }
 
 u32 TiledSurface::getColCount() {
@@ -92,57 +92,57 @@ void TiledSurface::getName(char* dst) {
 }
 
 s32 TiledSurface::isLoaded() {
-    return flags & 1;
+    return flags & MATERIAL_LOADED;
 }
 
 s32 TiledSurface::isUnshaded() {
-    return (flags & 6) == 0;
+    return (flags & (MATERIAL_FLAT | MATERIAL_SMOOTH)) == 0;
 }
 
 s32 TiledSurface::isFlatShaded() {
-    return flags & 2;
+    return flags & MATERIAL_FLAT;
 }
 
 s32 TiledSurface::isSmoothShaded() {
-    return flags & 4;
+    return flags & MATERIAL_SMOOTH;
 }
 
 s32 TiledSurface::isTextured() {
-    return flags & 8;
+    return flags & MATERIAL_TEXTURED;
 }
 
 s32 TiledSurface::isDecal() {
-    return flags & 0x10;
+    return flags & MATERIAL_DECAL;
 }
 
 s32 TiledSurface::isModulated() {
-    return flags & 0x20;
+    return flags & MATERIAL_MODULATE;
 }
 
 void TiledSurface::setFlatShaded() {
-    flags = (flags & ~4) | 2;
+    flags = (flags & ~MATERIAL_SMOOTH) | MATERIAL_FLAT;
 }
 
 void TiledSurface::setSmoothShaded() {
-    flags = (flags & ~2) | 4;
+    flags = (flags & ~MATERIAL_FLAT) | MATERIAL_SMOOTH;
 }
 
 void TiledSurface::setUnshaded() {
-    flags &= ~6;
+    flags &= ~(MATERIAL_FLAT | MATERIAL_SMOOTH);
 }
 
 void TiledSurface::setDecal() {
-    flags = (flags & ~0x20) | 0x10;
+    flags = (flags & ~MATERIAL_MODULATE) | MATERIAL_DECAL;
 }
 
 void TiledSurface::setModulated() {
-    flags = (flags & ~0x10) | 0x20;
+    flags = (flags & ~MATERIAL_DECAL) | MATERIAL_MODULATE;
 }
 
 void TiledSurface::setTextured() {
-    flags = (flags & ~6) | 8;
-    if (!(flags & 0x30)) {
-        flags |= 0x10;
+    flags = (flags & ~(MATERIAL_FLAT | MATERIAL_SMOOTH)) | MATERIAL_TEXTURED;
+    if (!(flags & (MATERIAL_DECAL | MATERIAL_MODULATE))) {
+        flags |= MATERIAL_DECAL;
     }
 }
 
@@ -172,7 +172,7 @@ void TiledSurface::reset() {
 }
 
 void TiledSurface::clear() {
-    flags = 0x22;
+    flags = MATERIAL_FLAT | MATERIAL_MODULATE;
     device = NULL;
     colCount = 0;
     rowCount = 0;
@@ -191,7 +191,7 @@ void TiledSurface::clear() {
     tileHeights = NULL;
 }
 
-// Loads the image file `name` (a .tga when texFlags & 0x10, else a .bmp) into the tiles.
+// Loads the image file `name` (a .tga when texFlags & TEXTURE_TGA, else a .bmp) into the tiles.
 void TiledSurface::load() {
     char fileName[9];
     GolSurfaceFormat pf;
@@ -199,26 +199,26 @@ void TiledSurface::load() {
 
     *(GolResourceName*)fileName = name;
     fileName[8] = 0;
-    if (texFlags & 0x10) {
+    if (texFlags & TEXTURE_TGA) {
         file = &gTgaReader;
     } else {
         file = &gBmpReader;
     }
     file->open(fileName);
     pf = file->pixelFormat;
-    device->findFormat(&pf, &format, texFlags & 0x20);
+    device->findFormat(&pf, &format, texFlags & TEXTURE_COLOR_KEYED);
     totalWidth = file->width;
     totalHeight = file->height;
     computeGrid();
-    if (texFlags & 0x20) {
-        if (device->flags & 0x200) {
+    if (texFlags & TEXTURE_COLOR_KEYED) {
+        if (device->flags & RENDERDEV_COLOR_KEY_ALPHA) {
             file->keyReplaceColor = gZeroColorKey;
         } else {
             file->keyReplaceColor = colorKey;
         }
-        file->readToTiledSurface(this, texFlags & 4, (u8*)&colorKey);
+        file->readToTiledSurface(this, texFlags & TEXTURE_FLIPPED, (u8*)&colorKey);
     } else {
-        file->readToTiledSurface(this, texFlags & 4, NULL);
+        file->readToTiledSurface(this, texFlags & TEXTURE_FLIPPED, NULL);
     }
     file->close();
 }
@@ -330,7 +330,7 @@ void TiledSurface::computeGrid() {
         x += w;
     }
     setupTiles();
-    flags |= 0x281;
+    flags |= MATERIAL_LOADED | MATERIAL_NO_ALPHA_TEST | MATERIAL_NO_BLEND;
 }
 
 // For devices that need square power-of-two tiles: cuts the shorter side first, then picks
@@ -530,7 +530,7 @@ void TiledSurface::computeGridPow2() {
     }
     allocTiles();
     setupTiles();
-    flags |= 0x281;
+    flags |= MATERIAL_LOADED | MATERIAL_NO_ALPHA_TEST | MATERIAL_NO_BLEND;
 }
 
 // Sets up every tile not yet set up, with this surface's format, flags and colour key.
@@ -538,21 +538,21 @@ void TiledSurface::setupTiles() {
     for (u32 col = 0; col < colCount; col++) {
         for (u32 row = 0; row < rowCount; row++) {
             GolTexture* tile = getTile(col, row);
-            if (tile->surfaceFlags & 1) {
+            if (tile->surfaceFlags & SURFACE_ALLOCATED) {
                 continue;
             }
             u16 fl = texFlags;
             if (device->vfunc68()) {
-                fl |= 0x40;
+                fl |= TEXTURE_40;
             }
-            if ((fl & 0x20) && (device->flags & 0x200)) {
-                fl |= 0x80;
+            if ((fl & TEXTURE_COLOR_KEYED) && (device->flags & RENDERDEV_COLOR_KEY_ALPHA)) {
+                fl |= TEXTURE_COLOR_KEY_ALPHA;
             }
             tile->flags = fl;
             tile->param = 0;
             tile->colorKey = colorKey;
             tile->colorKey.a = 0;
-            tile->flags |= 0x800;
+            tile->flags |= TEXTURE_COLOR_KEY_SET;
             setupTile(col, row, &format);
         }
     }

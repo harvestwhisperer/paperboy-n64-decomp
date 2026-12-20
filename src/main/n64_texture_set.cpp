@@ -27,7 +27,7 @@ void N64TextureSet::release() {
     u32 i = 0;
     if (this->device != NULL) {
         for (; i < this->count; i++) {
-            if (this->textures[i].surfaceFlags & 1) {
+            if (this->textures[i].surfaceFlags & SURFACE_ALLOCATED) {
                 N64Texture* tex = &this->textures[i];
                 tex->destroy();
             }

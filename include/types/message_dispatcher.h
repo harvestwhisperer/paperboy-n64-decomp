@@ -21,6 +21,10 @@ struct MessageSender {
 };
 SIZE_ASSERT(MessageSender, 0xC);
 
+// MessageDispatcher::send's receivers.
+#define SEND_TO_FIRST 0x1       // msg.a
+#define SEND_TO_SECOND 0x2      // msg.b, with the message's objects swapped
+
 // message_dispatcher: the message dispatcher (its one instance is gMessageDispatcher). Objects register in a slot
 // (their DispatchEntity::slot) with a type; listeners subscribe to one object's slot or to every object of a
 // type, for one message key.

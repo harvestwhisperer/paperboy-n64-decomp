@@ -14,7 +14,7 @@ TrailEffectRecord::TrailEffectRecord() {
         offsets[i].y = 1.0f;
         offsets[i].z = 0;
     }
-    type = 0x70000;
+    type = EFFECT_TRAIL;
     curveBulge = 0;
     resource[0] = '\0';
     curveLift = 1.0f;

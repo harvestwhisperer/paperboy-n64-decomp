@@ -26,6 +26,10 @@ struct TrailParams {
     /* 0x50 */ f32 curveBulge;
 };
 
+// Trail::flags bits.
+#define TRAIL_STARTED 0x1
+#define TRAIL_JITTER 0x2        // `jitter` applies
+
 // trail: a trail (a ribbon of strips) drawn with a model built at run time: its points are
 // written into the model's vertex array and its strips into the command list as the owner
 // moves (TrackObj::trail of the type-0x70000 effects; built by track_obj_manager).
@@ -54,7 +58,7 @@ struct Trail {
     /* 0x100 */ Vec3f origin;
     /* 0x10C */ Vec3f last;        // the last point, in the entity's space
     /* 0x118 */ ColorRGBA colors[3];
-    /* 0x124 */ s32 flags;         // 1: started; 2: `jitter` applies
+    /* 0x124 */ s32 flags;         // TRAIL_*
     /* 0x128 */ Vec3f* jitter;
     /* 0x12C */ f32 curveLift;
     /* 0x130 */ f32 curveBulge;

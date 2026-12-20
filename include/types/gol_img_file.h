@@ -37,7 +37,7 @@ struct GolImgFile {
     /* 0x09C */ ColorRGBA keyReplaceColor;
     /* 0x0A0 */ u32 keyReplacePixel;
     /* 0x0A4 */ ColorRGBA palette[256];
-    /* 0x4A4 */ u8 indexMap[0x100];
+    /* 0x4A4 */ u8 indexMap[256];
     /* 0x5A4 */ s32 unk5A4;
     /* 0x5A8 */ s32 remapBlack;
     /* 0x5AC */ // vtable

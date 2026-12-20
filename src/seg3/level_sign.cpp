@@ -29,6 +29,7 @@
 #include "src/seg3/level_sign.h"
 #include "ids/sounds.h"
 #include "ids/songs.h"
+#include "ids/tokens/obb.h"
 
 s32 gLevelSignTurn = 0;
 s32 gLevelSignTurning = 0;
@@ -45,9 +46,9 @@ static inline const char* nullName() {
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->blendAnim = anim;
-    e->flags &= ~0x4E0000;
-    e->flags |= 0x100000;
-    e->flags |= 0x400000;
+    e->flags &= ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_NEXT_LOOPING);
+    e->flags |= ENTITY_QUEUED;
+    e->flags |= ENTITY_NEXT_LOOPING;
 }
 
 // The goalMet word of level `level`.
@@ -130,10 +131,10 @@ void LevelSign::reset() {
     GolAnimatedEntity* e = obj->obj->animEntity;
     gLevelSignTurnEnded = 0;
     gLevelSignBlink = 0;
-    e->flags |= 0x10000;
+    e->flags |= ENTITY_PLAYING;
     gLockedLevelTimer = 0;
     gCoinsNeededTimer = 0;
-    e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0x4D));
+    e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE));
 }
 
 void LevelSign::func_80139C90() {
@@ -141,7 +142,7 @@ void LevelSign::func_80139C90() {
 
 // The level's name on "OVMM".
 void LevelSign::drawName(const char* name) {
-    char buf[0x68];
+    char buf[104];
     strcpy(buf, name);
     TextRenderer* text = gTextRenderer;
     text->align = 1;
@@ -202,7 +203,7 @@ void LevelSign::focusOut() {
 // points the level needs and, for 3 s after a refused turn, "GET n more").
 void LevelSign::drawArrows() {
     Vec3f pos = {0.0f, 0.0f, 1.0f};
-    char text[0x20];
+    char text[32];
     char code[8];
     GameSubContext* sub = gGameSubContext;
     pos.x = -11.0f;
@@ -344,7 +345,7 @@ void LevelSign::drawMedal() {
 
 // Draws the level's counts ("TOTAL", the points, "n of m") and "LEVEL COMPLETE!".
 void LevelSign::drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* level, s32 index) {
-    char buf[0x20];
+    char buf[32];
     s32 got;
     TextRenderer* t = gTextRenderer;
     GameSubContext* sub = gGameSubContext;
@@ -395,7 +396,7 @@ void LevelSign::drawCounts(LevelSlotFlags* save, LevelRecord* rec, LevelInfo* le
 
 // Draws "SCORE" and "TOTAL" with the record's score and the level table's total.
 void LevelSign::drawScore(LevelRecord* rec) {
-    char buf[0x20];
+    char buf[32];
     TextRenderer* t = gTextRenderer;
     s32 score = rec->entries[0].score;
     s32 total = gLevelTable->getTotalBestScore();
@@ -558,7 +559,7 @@ void LevelSign::drawInfoPanel(UiElement* info, s32 index) {
         }
         if (gCoinsNeededTimer != 0) {
             Vec3f boxPos;
-            char text[0x20];
+            char text[32];
             e = gObjectNameTable->find("TBOX");
             e->appear();
             memset(&boxPos, 0, sizeof(boxPos));
@@ -585,7 +586,7 @@ void LevelSign::drawInfoPanel(UiElement* info, s32 index) {
 void LevelSign::advance(s32 dt) {
     obj->update(dt);
     if (shown) {
-        gRandIndex = (gRandIndex + 1) & 0x3FF;
+        gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
         GameSubContext* sub = gGameSubContext;
         updateArrows(dt);
         if (strcmp(sub->levelSignName, getProps()->names[UI_LINK_NAME]) == 0) {
@@ -620,23 +621,23 @@ void LevelSign::advance(s32 dt) {
     if (shown && gLevelSignTurnEnded) {
         s32 kind = gLevelSignTurn;
         if (kind == 0) {
-            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC8));
-            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
+            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_LTIN));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE);
             blendTo(obj->obj->animEntity, anim);
             modelShown = 1;
         } else if (kind == 1) {
-            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC6));
-            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
+            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_RTIN));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE);
             blendTo(obj->obj->animEntity, anim);
             modelShown = 1;
         } else if (kind == 2) {
-            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xCC));
-            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
+            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_UPIN));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE);
             blendTo(obj->obj->animEntity, anim);
             modelShown = 1;
         } else if (kind == 3) {
-            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xCA));
-            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
+            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_DNIN));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE);
             blendTo(obj->obj->animEntity, anim);
             modelShown = 1;
         }
@@ -654,7 +655,7 @@ void LevelSign::focusIn() {
     if (gLevelSignTurnEnded == 0 && gLevelSignTurning == 0) {
         modelShown = 1;
         GolAnimatedEntity* e = obj->obj->animEntity;
-        e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0x4D));
+        e->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE));
     }
     UiCommandRegistry* events = gUiCommandRegistry;
     events->run(getProps()->names[UI_LINK_NAME], UI_EVENT_FOCUS, 0);
@@ -700,7 +701,7 @@ void LevelSign::select() {
         }
         gRouteMap->applyLevelPlacement();
         gHeadlineDb->loadPage();
-        sub->currentSong = 0x25;
+        sub->currentSong = SONG_NEWS;
         gMusicPlayer->play(SONG_NEWS, 0);
         findNextLocked();
     }
@@ -776,8 +777,8 @@ s32 LevelSign::pressRight() {
         turning = 1;
         gLevelSignTurning = 1;
         gLevelSignTurn = 1;
-        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC5));
-        obj->obj->animEntity->flags &= ~0x40000;
+        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_RTOUT));
+        obj->obj->animEntity->flags &= ~ENTITY_LOOPING;
         next = element("RRAR");
         next->select();
         playSound(0xFD);
@@ -801,8 +802,8 @@ s32 LevelSign::pressLeft() {
         turning = 1;
         gLevelSignTurn = 0;
         gLevelSignTurning = 1;
-        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC7));
-        obj->obj->animEntity->flags &= ~0x40000;
+        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_LTOUT));
+        obj->obj->animEntity->flags &= ~ENTITY_LOOPING;
         e = element("LRAR");
         e->select();
         playSound(0xFD);
@@ -819,8 +820,8 @@ s32 LevelSign::pressUp() {
         if (gLevelSignTurning == 0 && gLevelSignTurnEnded == 0) {
             turning = 1;
             gLevelSignTurning = 1;
-            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xCB));
-            obj->obj->animEntity->flags &= ~0x40000;
+            obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_UPOUT));
+            obj->obj->animEntity->flags &= ~ENTITY_LOOPING;
             gLevelSignTurn = 2;
             playSound(0xFD);
             return 1;
@@ -867,8 +868,8 @@ s32 LevelSign::pressDown() {
         }
         turning = 1;
         gLevelSignTurning = 1;
-        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(0xC9));
-        obj->obj->animEntity->flags &= ~0x40000;
+        obj->obj->animEntity->setAnim((u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_DNOUT));
+        obj->obj->animEntity->flags &= ~ENTITY_LOOPING;
         gLevelSignTurn = 3;
         playSound(0xFD);
         return 1;

@@ -12,13 +12,13 @@ GolSurfaceDevice::GolSurfaceDevice() {
 }
 
 void GolSurfaceDevice::attach(GolCommonDrawState* ds, GolSurface* surf) {
-    if (flags & 1) {
+    if (flags & RENDERDEV_OPEN) {
         close();
     }
     this->surface = surf;
     ds->addDevice(this);
     this->drawState = ds;
-    flags = 1;
+    flags = RENDERDEV_OPEN;
 }
 
 void GolSurfaceDevice::close() {

@@ -24,7 +24,7 @@ void RomFile_InitDma(void) {
 }
 
 s32 RomFile::getRomAddress() {
-    if (this->state & 2) {
+    if (this->state & STREAM_IN_ARCHIVE) {
         u32 offset = this->archiveIndex * sizeof(GolFileSource);
         RomFile* parent = *(RomFile**)(offset + (u32)gGolStreamArchives);
         return this->fileOffset + parent->getRomAddress();
@@ -33,20 +33,20 @@ s32 RomFile::getRomAddress() {
 }
 
 s32 RomFile::rawFindFile(char* path) {
-    return 8;
+    return IOERR_NOT_FOUND;
 }
 
 s32 RomFile::rawOpen(const char*) {
-    return 8;
+    return IOERR_NOT_FOUND;
 }
 
 s32 RomFile::rawClose() {
-    return 8;
+    return IOERR_NOT_FOUND;
 }
 
 s32 RomFile::seek(u32 arg1) {
     if (arg1 >= (u32)this->fileSize) {
-        return 0xF;
+        return IOERR_SEEK;
     }
     this->fileOffset = arg1;
     return 0;
@@ -57,7 +57,7 @@ s32 RomFile::rawRead(void* buf, s32 size, s32* outActual) {
     s32 remaining = this->fileSize - this->fileOffset;
     if (remaining <= 0) {
         *outActual = 0;
-        return 0x10;
+        return IOERR_EOF;
     }
     s32 align = this->fileOffset & 1;
     this->fileOffset -= align;
@@ -83,7 +83,7 @@ s32 RomFile::rawReadAsync(void* buf, s32 size, s32* outActual) {
     s32 remaining = this->fileSize - this->fileOffset;
     if (remaining <= 0) {
         *outActual = 0;
-        return 0x10;
+        return IOERR_EOF;
     }
     s32 align = this->fileOffset & 1;
     this->fileOffset -= align;
@@ -106,13 +106,13 @@ s32 RomFile::rawReadWait() {
 }
 
 s32 RomFile::openRom(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (this->state & 1) {
+    if (this->state & STREAM_OPEN) {
         this->close();
     }
     if (arg4 == 0) {
-        return 3;
+        return IOERR_INVALID_VALUE;
     }
-    if (!(arg3 & 0x20) || this->buffer == NULL) {
+    if (!(arg3 & OPEN_KEEP_BUFFER) || this->buffer == NULL) {
         if (this->buffer != NULL) {
             delete[] this->buffer;
             this->buffer = NULL;
@@ -122,17 +122,17 @@ s32 RomFile::openRom(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         this->buffer = new u8[arg4];
         Heap_PopId();
         if (this->buffer == NULL) {
-            return 4;
+            return IOERR_NO_MEMORY;
         }
         this->bufferCapacity = arg4;
     }
-    this->openFlags = arg3 | 0x40;
+    this->openFlags = arg3 | OPEN_ROM;
     this->bufferStart = 0;
     this->bufferEnd = 0;
     this->fileOffset = 0;
     this->romAddress = arg1;
     this->fileSize = arg2;
-    this->state = 1;
+    this->state = STREAM_OPEN;
     return 0;
 }
 

@@ -5,7 +5,7 @@
 // Handler codes: 0x5 in bits 28-31, the listener's id from bit 24, the direction in the low
 // bits.
 static inline s32 dirTag(s32 dir) {
-    return dir | 0x50000000;
+    return dir | INPUT_PAD_DIRECTION;
 }
 
 static inline s32 shiftId(s32 id) {

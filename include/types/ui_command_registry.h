@@ -52,7 +52,7 @@ SIZE_ASSERT(UiCommandRegistry, 0x8D8);
 struct HighScoreEntry {
     /* 0x00 */ u32 score;
     /* 0x04 */ s8 unk4;
-    /* 0x05 */ char name[0x17];
+    /* 0x05 */ char name[23];
 };
 SIZE_ASSERT(HighScoreEntry, 0x1C);
 

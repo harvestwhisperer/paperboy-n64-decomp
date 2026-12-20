@@ -13,34 +13,34 @@ void GolTexture::loadImage(GolRenderDevice* ctx, GolImgFile* arg2) {
     pf1 = arg2->pixelFormat;
 
     if (ctx->vfunc68()) {
-        flags |= 0x40;
+        flags |= TEXTURE_40;
     }
 
     u16 fl = flags;
-    if ((fl & 0x20) && (ctx->flags & 0x200)) {
-        flags = fl | 0x80;
+    if ((fl & TEXTURE_COLOR_KEYED) && (ctx->flags & RENDERDEV_COLOR_KEY_ALPHA)) {
+        flags = fl | TEXTURE_COLOR_KEY_ALPHA;
     }
 
-    ctx->findFormat(&pf1, &pf2, flags & 0x20);
+    ctx->findFormat(&pf1, &pf2, flags & TEXTURE_COLOR_KEYED);
 
     s32 a40 = arg2->width;
     s32 a44 = arg2->height;
     create(ctx, &pf2, a40, a44);
 
     u16 fl2 = flags;
-    if (fl2 & 0x20) {
+    if (fl2 & TEXTURE_COLOR_KEYED) {
         ColorRGBA mark;
         mark = colorKey;
 
-        if (ctx->flags & 0x200) {
+        if (ctx->flags & RENDERDEV_COLOR_KEY_ALPHA) {
             arg2->keyReplaceColor = gZeroColorKey;
         } else {
             arg2->keyReplaceColor = mark;
         }
 
-        arg2->readToSurface(this, flags & 0x4, (u8*)&mark);
+        arg2->readToSurface(this, flags & TEXTURE_FLIPPED, (u8*)&mark);
     } else {
-        arg2->readToSurface(this, fl2 & 0x4, NULL);
+        arg2->readToSurface(this, fl2 & TEXTURE_FLIPPED, NULL);
     }
 }
 
@@ -49,45 +49,45 @@ u16 GolTexture::getParam() {
 }
 
 u16 GolTexture::hasParam() {
-    return flags & 0x1;
+    return flags & TEXTURE_PARAM;
 }
 
 u16 GolTexture::func_80029290() {
-    return flags & 0x2;
+    return flags & TEXTURE_2;
 }
 
 u16 GolTexture::isFlipped() {
-    return flags & 0x4;
+    return flags & TEXTURE_FLIPPED;
 }
 
 u16 GolTexture::func_80029278() {
-    return flags & 0x100;
+    return flags & TEXTURE_100;
 }
 
 u16 GolTexture::func_8002926C() {
-    return flags & 0x200;
+    return flags & TEXTURE_200;
 }
 
 u16 GolTexture::isBmp() {
-    return flags & 0x8;
+    return flags & TEXTURE_BMP;
 }
 
 u16 GolTexture::isTga() {
-    return flags & 0x10;
+    return flags & TEXTURE_TGA;
 }
 
 u16 GolTexture::isColorKeyed() {
-    return flags & 0x20;
+    return flags & TEXTURE_COLOR_KEYED;
 }
 
 u16 GolTexture::func_8002923C() {
-    return flags & 0x1000;
+    return flags & TEXTURE_1000;
 }
 
 void GolTexture::setColorKey(ColorRGBA* src) {
     colorKey = *src;
     colorKey.a = 0;
-    flags |= 0x800;
+    flags |= TEXTURE_COLOR_KEY_SET;
 }
 
 void GolTexture::getColorKey(ColorRGBA* dst) {

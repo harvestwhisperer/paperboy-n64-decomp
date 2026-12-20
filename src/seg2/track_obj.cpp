@@ -41,49 +41,49 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
         }
     }
     flags = parts;
-    if (parts & 4) {
+    if (parts & TRACKRES_TEXTURES) {
         setTextures(mgr->acquireTextures(name));
     }
-    if (parts & 2) {
+    if (parts & TRACKRES_MATERIALS) {
         setMaterials(mgr->acquireMaterials(name));
     }
-    if (parts & 0x10) {
-        if (desc->flags & 0x400) {
+    if (parts & TRACKRES_SKELETON) {
+        if (desc->flags & OBJDESC_HAS_BBB) {
             setSkeleton(mgr->acquireSkeleton(name, &bbb));
         } else {
             bbb = NULL;
             setSkeleton(mgr->acquireSkeleton(name, NULL));
         }
     }
-    if (parts & 0x20) {
-        if (flags & 0x2000) {
-            setAnims(mgr->acquireAnims(desc->names[0].name[(u8)part], descFlag(desc, 0x8000)));
+    if (parts & TRACKRES_ANIMS) {
+        if (flags & TRACKRES_VARIANT0_ANIMS) {
+            setAnims(mgr->acquireAnims(desc->names[0].name[(u8)part], descFlag(desc, OBJDESC_FULL_SIZE)));
         } else {
-            setAnims(mgr->acquireAnims(name, desc->flags & 0x8000));
+            setAnims(mgr->acquireAnims(name, desc->flags & OBJDESC_FULL_SIZE));
         }
     }
-    if (parts & 0x40) {
+    if (parts & TRACKRES_BSP_TREE) {
         setBspTree(mgr->acquireBspTree(name));
     }
-    if (parts & 1) {
+    if (parts & TRACKRES_MODEL) {
         setModel(mgr->acquireModel(name, desc->ownModel));
     }
-    if ((parts & 0x80) && model != NULL) {
+    if ((parts & TRACKRES_MATERIAL_TABLE) && model != NULL) {
         setMaterialTable(mgr->makeMaterialTable());
     }
-    if (parts & 0x200) {
+    if (parts & TRACKRES_BOUNDING_VOLUME) {
         setBoundingVolume(mgr->acquireBoundingVolume(name));
     }
-    if (parts & 0x100) {
+    if (parts & TRACKRES_BILLBOARD) {
         setBillboard(mgr->makeBillboard(name));
     }
-    if (parts & 0x800) {
+    if (parts & TRACKRES_PARTICLES) {
         setParticles(mgr->makeParticles());
     }
-    if (parts & 0x1000) {
+    if (parts & TRACKRES_TRAIL) {
         setTrail(mgr->makeTrail());
     }
-    if (parts & 0x400) {
+    if (parts & TRACKRES_BOUNDED) {
         setBounded(mgr->makeBounded());
         pos.x = 0;
         pos.y = 0;
@@ -95,7 +95,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
         bounded->setPosition(&pos);
         bounded->setOrientation(&dir, &up);
     }
-    if ((parts & 8) && model != NULL) {
+    if ((parts & TRACKRES_ENTITY) && model != NULL) {
         if (skeleton != NULL && anims != NULL) {
             setAnimEntity(mgr->makeAnimEntity());
             entity = (GolModelEntity*)animEntity;
@@ -103,7 +103,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
             setBspEntity(mgr->makeBspEntity());
             entity = bspEntity;
         } else {
-            setEntity(mgr->makeEntity(desc->flags & 0x8000));
+            setEntity(mgr->makeEntity(desc->flags & OBJDESC_FULL_SIZE));
         }
         if (entity != NULL) {
             pos.x = 0;
@@ -130,47 +130,47 @@ void TrackObj::unload(ObjectDesc* desc, s32 variant, s32 part) {
     if (desc != NULL) {
         Name8_ToBaseName(name, desc->names[(u8)variant].name[(u8)part]);
     }
-    if (flags & 4) {
+    if (flags & TRACKRES_TEXTURES) {
         mgr->releaseTextures(name, textures);
     }
-    if (flags & 2) {
+    if (flags & TRACKRES_MATERIALS) {
         mgr->releaseMaterials(name, materials);
     }
-    if (flags & 0x10) {
+    if (flags & TRACKRES_SKELETON) {
         mgr->releaseSkeleton(name, skeleton, &bbb);
     }
-    if (flags & 0x20) {
-        if (flags & 0x2000) {
+    if (flags & TRACKRES_ANIMS) {
+        if (flags & TRACKRES_VARIANT0_ANIMS) {
             mgr->releaseAnims(desc->names[0].name[(u8)part], anims);
         } else {
             mgr->releaseAnims(name, anims);
         }
     }
-    if (flags & 0x40) {
+    if (flags & TRACKRES_BSP_TREE) {
         mgr->releaseBspTree(name, bspTree);
     }
-    if (flags & 1) {
+    if (flags & TRACKRES_MODEL) {
         mgr->releaseModel(name, desc->ownModel, model);
     }
-    if (flags & 0x100) {
+    if (flags & TRACKRES_BILLBOARD) {
         mgr->deleteBillboard(billboard);
     }
-    if (flags & 0x800) {
+    if (flags & TRACKRES_PARTICLES) {
         mgr->deleteParticles(particles);
     }
-    if (flags & 0x1000) {
+    if (flags & TRACKRES_TRAIL) {
         mgr->deleteTrail(trail);
     }
-    if ((flags & 0x80) && model != NULL) {
+    if ((flags & TRACKRES_MATERIAL_TABLE) && model != NULL) {
         mgr->deleteMaterialTable(materialTable);
     }
-    if (flags & 0x200) {
+    if (flags & TRACKRES_BOUNDING_VOLUME) {
         mgr->releaseBoundingVolume(name, boundingVolume);
     }
-    if (flags & 0x400) {
+    if (flags & TRACKRES_BOUNDED) {
         mgr->deleteBounded(bounded);
     }
-    if ((flags & 8) && model != NULL) {
+    if ((flags & TRACKRES_ENTITY) && model != NULL) {
         if (skeleton != NULL && anims != NULL) {
             mgr->deleteAnimEntity(animEntity);
         } else if (bspTree != NULL) {
@@ -351,7 +351,7 @@ s32 TrackObj::getKind() {
 void TrackObj::playAnim(s32 anim, s32 loop) {
     u16 cur;
 
-    if (animEntity->flags & 0x20000) {
+    if (animEntity->flags & ENTITY_BLENDING) {
         cur = animEntity->blendAnim;
     } else {
         cur = animEntity->animIndex;

@@ -19,7 +19,7 @@ MovieCameraEvent::MovieCameraEvent() {
 }
 
 void MovieCameraEvent::begin(Movie* movie, MovieListener* listener) {
-    char msg[0x40];
+    char msg[64];
 
     if (set != NULL) {
         if (camera == NULL) {

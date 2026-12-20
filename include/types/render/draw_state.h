@@ -29,6 +29,25 @@ class AudioDriver;
 class MusAudioDriver;
 class GameMusic;
 
+// GolDrawState::flags bits.
+#define DRAWSTATE_OPEN 0x1
+#define DRAWSTATE_SUSPENDED 0x2
+#define DRAWSTATE_INTERLACED 0x4
+#define DRAWSTATE_ANTI_ALIAS 0x8
+#define DRAWSTATE_PAL 0x10
+#define DRAWSTATE_GAMMA 0x20
+#define DRAWSTATE_GAMMA_DITHER 0x40
+#define DRAWSTATE_DITHER_FILTER 0x80
+#define DRAWSTATE_DIVOT 0x100
+#define DRAWSTATE_200 0x200
+#define DRAWSTATE_400 0x400
+#define DRAWSTATE_ZBUFFER 0x1000
+#define DRAWSTATE_2000 0x2000
+#define DRAWSTATE_10000 0x10000
+#define DRAWSTATE_40000 0x40000
+#define DRAWSTATE_80000 0x80000
+#define DRAWSTATE_MPAL 0x100000
+
 class GolDrawState {
   public:
     /* 0x00 */ s32 width;

@@ -30,19 +30,19 @@ void GolSurface::copyFormat(GolSurface* dst) {
 }
 
 s32 GolSurface::isAllocated() {
-    return this->surfaceFlags & 1;
+    return this->surfaceFlags & SURFACE_ALLOCATED;
 }
 
 s32 GolSurface::isLocked() {
-    return this->surfaceFlags & 2;
+    return this->surfaceFlags & SURFACE_LOCKED;
 }
 
 s32 GolSurface::isBackLocked() {
-    return this->backFlags & 2;
+    return this->backFlags & SURFACE_LOCKED;
 }
 
 s32 GolSurface::func_8001679C() {
-    return this->surfaceFlags & 4;
+    return this->surfaceFlags & SURFACE_4;
 }
 
 s32 GolSurface::isPaletted() {
@@ -150,19 +150,19 @@ void GolSurface::lock(u8** outAddr, s32* outPitch, s32 mode) {
     *outPitch = this->pitch;
     *outAddr = this->pixels;
     u16 v = this->surfaceFlags;
-    this->surfaceFlags = v | 2;
-    if (mode & 1) {
-        this->surfaceFlags = v | 0xA;
+    this->surfaceFlags = v | SURFACE_LOCKED;
+    if (mode & LOCK_READ) {
+        this->surfaceFlags = v | SURFACE_LOCKED | SURFACE_LOCKED_READ;
     }
-    if (mode & 2) {
-        this->surfaceFlags = this->surfaceFlags | 0x10;
+    if (mode & LOCK_WRITE) {
+        this->surfaceFlags = this->surfaceFlags | SURFACE_LOCKED_WRITE;
     }
 }
 
 void GolSurface::unlock() {
     u16 v = this->surfaceFlags;
-    if (v & 2) {
-        this->surfaceFlags = v & 0xFFE5;
+    if (v & SURFACE_LOCKED) {
+        this->surfaceFlags = v & (u16)~(SURFACE_LOCKED | SURFACE_LOCKED_READ | SURFACE_LOCKED_WRITE);
     }
 }
 
@@ -170,19 +170,19 @@ void GolSurface::lockBack(u8** outAddr, s32* outPitch, s32 mode) {
     *outPitch = this->pitch;
     *outAddr = this->backPixels;
     u16 v = this->backFlags;
-    this->backFlags = v | 2;
-    if (mode & 1) {
-        this->backFlags = v | 0xA;
+    this->backFlags = v | SURFACE_LOCKED;
+    if (mode & LOCK_READ) {
+        this->backFlags = v | SURFACE_LOCKED | SURFACE_LOCKED_READ;
     }
-    if (mode & 2) {
-        this->backFlags = this->backFlags | 0x10;
+    if (mode & LOCK_WRITE) {
+        this->backFlags = this->backFlags | SURFACE_LOCKED_WRITE;
     }
 }
 
 void GolSurface::unlockBack() {
     u16 v = this->backFlags;
-    if (v & 2) {
-        this->backFlags = v & 0xFFE5;
+    if (v & SURFACE_LOCKED) {
+        this->backFlags = v & (u16)~(SURFACE_LOCKED | SURFACE_LOCKED_READ | SURFACE_LOCKED_WRITE);
     }
 }
 
@@ -218,11 +218,11 @@ void GolSurface::blit(s32 a1, s32 a2, GolSurface* src, GolRect* clip) {
     u8* addr;
     s32 pitch;
     s32 didLock = 0;
-    if (src->surfaceFlags & 2) {
+    if (src->surfaceFlags & SURFACE_LOCKED) {
         addr = src->pixels;
         pitch = src->pitch;
     } else {
-        src->lock(&addr, &pitch, 1);
+        src->lock(&addr, &pitch, LOCK_READ);
         didLock = 1;
     }
     this->blitRaw(a1, a2, addr, pitch, clip);
@@ -236,12 +236,12 @@ void GolSurface::fill(u32 fill) {
     s32 pitch;
     s32 didLock;
     u32 y;
-    if (this->surfaceFlags & 2) {
+    if (this->surfaceFlags & SURFACE_LOCKED) {
         addr = this->pixels;
         pitch = this->pitch;
         didLock = 0;
     } else {
-        this->lock(&addr, &pitch, 2);
+        this->lock(&addr, &pitch, LOCK_WRITE);
         didLock = 1;
     }
     u32 width = this->width;
@@ -366,12 +366,12 @@ void GolSurface::blitRaw(s32 dstX, s32 dstY, u8* srcAddr, s32 srcPitch, GolRect*
     u8* d;
     u8* s;
     u32 y;
-    if (this->surfaceFlags & 2) {
+    if (this->surfaceFlags & SURFACE_LOCKED) {
         dstAddr = this->pixels;
         dstPitch = this->pitch;
         didLock = 0;
     } else {
-        this->lock(&dstAddr, &dstPitch, 2);
+        this->lock(&dstAddr, &dstPitch, LOCK_WRITE);
         didLock = 1;
     }
     if (this->hdr.bitDepth == 4) {

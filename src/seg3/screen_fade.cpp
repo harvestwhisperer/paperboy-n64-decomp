@@ -36,9 +36,9 @@ void ScreenFade::start(u32 duration, s32 fadeIn, GolMaterial* material, GolCamer
     remaining = duration;
     this->duration = duration;
     this->camera = camera;
-    flags |= 1;
+    flags |= SCREENFADE_ACTIVE;
     if (fadeIn) {
-        flags |= 2;
+        flags |= SCREENFADE_IN;
     }
 }
 
@@ -56,12 +56,12 @@ void ScreenFade::stop() {
 
 // Counts the fade down; it stops on the update after it reaches zero.
 void ScreenFade::update(u32 dt) {
-    if (flags & 1) {
+    if (flags & SCREENFADE_ACTIVE) {
         if (remaining == 0) {
-            if (flags & 4) {
+            if (flags & SCREENFADE_DONE) {
                 stop();
             } else {
-                flags |= 4;
+                flags |= SCREENFADE_DONE;
             }
         }
         if (remaining < dt) {
@@ -83,7 +83,7 @@ void ScreenFade::draw(GolRenderDevice* dev) {
     f32 y1;
     u8 alpha;
 
-    if (flags & 1) {
+    if (flags & SCREENFADE_ACTIVE) {
         if (camera != NULL) {
             vp = camera->viewport;
         } else {
@@ -93,7 +93,7 @@ void ScreenFade::draw(GolRenderDevice* dev) {
             vp.right = dev->getSurface()->width;
         }
         t = (f32)(s32)remaining / (f32)(s32)duration;
-        if (!(flags & 2)) {
+        if (!(flags & SCREENFADE_IN)) {
             t = 1.0f - t;
         }
         v[0].x = x0 = vp.left;

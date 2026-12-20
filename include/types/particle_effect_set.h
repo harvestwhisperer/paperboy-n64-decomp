@@ -13,6 +13,9 @@ class GolRenderDevice;
 
 #define EMITTER_SLOT_COUNT 100
 
+// EmitterSlot::flags bits.
+#define EMITTER_SLOT_IN_USE 0x1
+
 // A particle-effect set loaded from an `.emb` file (particle_effect_set): a GolNameTable of named
 // emitter descriptions (EmitterDesc) and a pool of emitters (ParticleEmitter) that run them;
 // startEffect starts the named effect on a free emitter (or the lowest-priority one) and, for

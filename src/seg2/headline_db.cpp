@@ -7,6 +7,7 @@
 #include "src/seg2/directory_stack.h"
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/headline_db.h"
+#include "ids/tokens/hdb.h"
 
 s32 gGeneralHeadlinesOnly = FALSE;
 
@@ -73,7 +74,7 @@ void HeadlineDb::freeLists() {
 HeadlineList* HeadlineDb::findList(char* name) {
     u32 i;
     for (i = 0; i < HEADLINE_LIST_COUNT; i++) {
-        char buf[0x10];
+        char buf[16];
         char* upper = strupr(name);
         Name8_ToString(buf, lists[i]->name);
         if (strcmp(buf, upper) == 0) {
@@ -85,7 +86,7 @@ HeadlineList* HeadlineDb::findList(char* name) {
 
 // A random general headline, 0..80.
 s32 HeadlineDb::randomGeneral() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return (u16)(gRandTable[gRandIndex] % 81);
 }
 
@@ -100,7 +101,7 @@ void HeadlineDb::setPageName(const char* name) {
 void HeadlineDb::func_800DA580() {
 }
 
-// Makes the current level's unused kind-0x102 headline with this value the next one, unless
+// Makes the current level's unused HDB_Event headline with this value the next one, unless
 // one is already set.
 void HeadlineDb::queueSpecial(s32 value) {
     if (queuedEvent == 0) {
@@ -109,7 +110,7 @@ void HeadlineDb::queueSpecial(s32 value) {
         for (i = 0; i < list->count; i++) {
             HeadlineEntry* e = list->getEntry(i);
             s32 match = FALSE;
-            if (e->kind == 0x102 && e->value == value) {
+            if (e->kind == HDB_Event && e->value == value) {
                 match = e->used == 0;
             }
             if (match && queuedEvent == 0) {
@@ -139,50 +140,50 @@ static inline void keepKind(HeadlineList* list) {
 }
 
 // The next headline of the named level's list: entries of the list's kind and the kinds after
-// it, in turn (0x101..0x107); a kind-0x107 pick is a general headline (*general = 1).
+// it, in turn (HDB_Intro..HDB_General); an HDB_General pick is a general headline (*general = 1).
 s32 HeadlineDb::pickNext(char* name, s32* general) {
     HeadlineList* list = findList(name);
     s32 r;
 
     switch (list->kind) {
-        case 0x101:
-            r = list->pick(0x101);
+        case HDB_Intro:
+            r = list->pick(HDB_Intro);
             if (r != 0) {
                 return r;
             }
             keepKind(list);
-        case 0x102:
-            r = list->pick(0x102);
+        case HDB_Event:
+            r = list->pick(HDB_Event);
             if (r != 0) {
                 return r;
             }
             keepKind(list);
-        case 0x103:
-            r = list->pick(0x103);
+        case HDB_Conditional:
+            r = list->pick(HDB_Conditional);
             if (r != 0) {
                 return r;
             }
             keepKind(list);
-        case 0x104:
-            r = list->pick(0x104);
+        case HDB_Ordered:
+            r = list->pick(HDB_Ordered);
             if (r != 0) {
                 return r;
             }
             keepKind(list);
-        case 0x105:
-            r = list->pick(0x105);
+        case HDB_Random:
+            r = list->pick(HDB_Random);
             if (r != 0) {
                 return r;
             }
             keepKind(list);
-        case 0x106:
-            r = list->pick(0x106);
+        case HDB_Random2:
+            r = list->pick(HDB_Random2);
             if (r != 0) {
                 return r;
             }
             keepKind(list);
-        case 0x107:
-            r = list->pick(0x107);
+        case HDB_General:
+            r = list->pick(HDB_General);
             *general = 1;
             return r;
     }
@@ -200,17 +201,17 @@ void HeadlineDb::loadPage() {
     if (sub->headlineRun != 0) {
         page = sub->lastHeadlinePage;
         page++;
-        if (list->kind == 0x107 || gGeneralHeadlinesOnly != 0) {
+        if (list->kind == HDB_General || gGeneralHeadlinesOnly != 0) {
             general = TRUE;
             if (page >= 81 || gGeneralHeadlinesOnly != 0) {
-                list->kind = 0x101;
+                list->kind = HDB_Intro;
                 sub->lastHeadlinePage = 0;
                 sub->headlineRun = 0;
                 sub->setNextState(4);
             }
         } else if (page >= pageCount) {
             page = 0;
-            list->kind = 0x107;
+            list->kind = HDB_General;
             general = TRUE;
         }
     } else if (sub->repeatHeadline != 0) {

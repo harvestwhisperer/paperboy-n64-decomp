@@ -41,7 +41,7 @@ void GolAnimationTable::load(const char* name, s32 useBinaryParser) {
                 this->readAnims(file);
                 break;
             default:
-                file->parseError(0);
+                file->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }
@@ -82,7 +82,7 @@ void GolAnimationTable::readAnims(GolFileParser* file) {
         char name[8];
 
         if (file->nextToken() != ADB_Anim) {
-            file->parseError(0x13);
+            file->parseError(PARSEERR_EXPECTED_KEYWORD);
         }
         file->nextToken();
         strncpy(name, (char*)file->stringValue, sizeof(name));

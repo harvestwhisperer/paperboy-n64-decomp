@@ -24,11 +24,11 @@ void GolKeywordParser::prepare() {
         entryOffset += sizeof(GolKeywordParser_Entry);
     }
 
-    for (i = 0; i < 0x1A; i++) {
+    for (i = 0; i < 26; i++) {
         this->alphaIndex[i] = 0xFFFF;
     }
 
-    this->alphaIndex[0x1A] = this->count;
+    this->alphaIndex[26] = this->count;
 
     for (i = 0; i < this->count; i++) {
         s32 c = toupper(this->entries[i].name[0]);
@@ -38,7 +38,7 @@ void GolKeywordParser::prepare() {
         }
     }
 
-    for (i = 0x19; i >= 0; i--) {
+    for (i = 25; i >= 0; i--) {
         if (this->alphaIndex[i] == 0xFFFF) {
             this->alphaIndex[i] = this->alphaIndex[i + 1];
         }
@@ -91,6 +91,6 @@ s32 GolKeywordParser::lookupKeyword(char* name, s32 len) {
         start++;
     }
 
-    this->parseError(0xD);
+    this->parseError(PARSEERR_INVALID_KEYWORD);
     return 1;
 }

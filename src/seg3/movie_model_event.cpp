@@ -128,7 +128,7 @@ void MovieModelEvent::drawTranslucent(GolRenderDevice* dev) {
 void MovieModelEvent::stop(Movie* movie, MovieListener* listener) {
     if (model != NULL) {
         if (kind == 2 && anim >= 0) {
-            model->flags &= ~0x10000;
+            model->flags &= ~ENTITY_PLAYING;
         }
         MovieEvent::stop(movie, listener);
         if (listener != NULL) {
@@ -219,7 +219,7 @@ void MovieModelEvent::read(GolMovieSet* set, GolFileParser* p) {
 
 // Finds the model in the set's worlds (by name or index), and the tracks' `.maf` resources.
 void MovieModelEvent::findModel() {
-    char msg[0x40];
+    char msg[64];
 
     if (model == NULL) {
         switch (kind) {
@@ -282,7 +282,7 @@ void MovieModelEvent::begin(Movie* movie, MovieListener* listener) {
         }
         if (kind == 2 && anim >= 0) {
             ((GolAnimatedEntity*)model)->setAnim(anim);
-            model->flags |= 0x10000;
+            model->flags |= ENTITY_PLAYING;
         }
         MovieEvent::begin(movie, listener);
         if (listener != NULL) {

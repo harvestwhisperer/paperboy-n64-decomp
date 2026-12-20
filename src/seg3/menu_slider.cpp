@@ -6,6 +6,7 @@
 #include "types/gol_animated_entity.h"
 #include "types/text_renderer.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/tokens/obb.h"
 
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
@@ -18,15 +19,15 @@ void MenuSlider::stepAndPose() {
     if (step != 0 || changed) {
         applyStep();
         GolAnimationTable* anims = obj->obj->anims;
-        s32 anim = ((AnimWorldObject*)obj)->data->indexOf(0x4D);
+        s32 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE);
         s32 first = 0;
         if (anim >= first && anim < anims->getAnimCount()) {
             u32 frames = anims->getFrameCount(anim);
             u32 frame = getSliderValue() / 100.0f * (frames - 1) * 33.0f;
-            obj->obj->animEntity->flags |= 0x10000;
+            obj->obj->animEntity->flags |= ENTITY_PLAYING;
             obj->obj->animEntity->setAnimAt(anim, frame);
             obj->obj->animEntity->poseSkeleton(0);
-            obj->obj->animEntity->flags &= ~0x10000;
+            obj->obj->animEntity->flags &= ~ENTITY_PLAYING;
         }
         changed = 0;
     }
@@ -102,7 +103,7 @@ s32 MenuSlider::render() {
 
 void MenuSlider::reset() {
     UiElement::reset();
-    obj->obj->animEntity->flags &= ~0x10000;
+    obj->obj->animEntity->flags &= ~ENTITY_PLAYING;
 }
 
 void MenuSlider::advance(s32 dt) {

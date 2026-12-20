@@ -1,12 +1,13 @@
 #include "common.h"
 #include "types/compiled_script.h"
+#include "ids/tokens/obb.h"
 
 void CompiledScript::allocCode(u32 size) {
     if (code != NULL) {
         delete[] code;
         code = NULL;
     }
-    event = 0x27;
+    event = OBB_EV_None;
     this->size = size;
     if (size != 0) {
         code = new u8[size];

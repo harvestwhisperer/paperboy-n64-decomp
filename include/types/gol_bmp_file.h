@@ -18,14 +18,14 @@ struct BmpHeader {
     /* 0x0A */ u16 reserved2;
     /* 0x0C */ u32 dataOffset;
     /* 0x10 */ u8 fileHdr[16];
-    /* 0x20 */ u8 dibHdr[0x40];
+    /* 0x20 */ u8 dibHdr[64];
 };
 
 #pragma pack(pop)
 
 struct GolBmpFile : public GolImgFile {
-    /* 0x5B0 */ char pathBuf[0x40];
-    /* 0x5F0 */ u8 paletteBuf[0x300];
+    /* 0x5B0 */ char pathBuf[64];
+    /* 0x5F0 */ u8 paletteBuf[768];
     /* 0x8F0 */ u8 blockBuffer[0x5DC];
     /* 0xECC */ s32 dataOffset;
     /* 0xED0 */ s32 imageSize;

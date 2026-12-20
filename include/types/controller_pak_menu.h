@@ -9,7 +9,7 @@ class TextRenderer;
 
 // A note of the Controller Pak as the menu lists it.
 struct ControllerPakMenu_Entry {
-    /* 0x00 */ char name[0x20]; // "EMPTY" when the slot is free
+    /* 0x00 */ char name[32]; // "EMPTY" when the slot is free
     /* 0x20 */ u8 pages;
 };
 

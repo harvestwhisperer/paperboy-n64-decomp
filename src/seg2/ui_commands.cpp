@@ -27,6 +27,8 @@
 #include "src/seg2/text_renderer.h"
 #include "ids/songs.h"
 #include "ids/tokens/ldb.h"
+#include "ids/levels.h"
+#include "ids/tokens/obb.h"
 
 HeadlineDb* gHeadlineDb = NULL;
 PakSaveMenu* gPakSaveMenu = NULL;
@@ -202,8 +204,8 @@ void UiCmd_GoNextScreen() {
 // Plays music track 0x1C (unless it is the current one).
 void UiCmd_PlayMainUiMusic(s32) {
     GameSubContext* sub = gGameSubContext;
-    if (sub->currentSong != 0x1C) {
-        sub->currentSong = 0x1C;
+    if (sub->currentSong != SONG_MAINUI) {
+        sub->currentSong = SONG_MAINUI;
         gMusicPlayer->play(SONG_MAINUI, 1);
     }
 }
@@ -211,8 +213,8 @@ void UiCmd_PlayMainUiMusic(s32) {
 // Plays music track 0x1D (unless it is the current one).
 void UiCmd_PlayTallyMusic(s32) {
     GameSubContext* sub = gGameSubContext;
-    if (sub->currentSong != 0x1D) {
-        sub->currentSong = 0x1D;
+    if (sub->currentSong != SONG_TALLY) {
+        sub->currentSong = SONG_TALLY;
         gMusicPlayer->play(SONG_TALLY, 1);
     }
 }
@@ -220,8 +222,8 @@ void UiCmd_PlayTallyMusic(s32) {
 // Plays music track 0x1E (unless it is the current one).
 void UiCmd_PlayCreditsMusic(s32) {
     GameSubContext* sub = gGameSubContext;
-    if (sub->currentSong != 0x1E) {
-        sub->currentSong = 0x1E;
+    if (sub->currentSong != SONG_CREDITS) {
+        sub->currentSong = SONG_CREDITS;
         gMusicPlayer->play(SONG_CREDITS, 1);
     }
 }
@@ -253,7 +255,7 @@ static inline void setLevelItem(GameSubContext* sub, const char* name) {
 // level of the table (the level select's "LV1").
 void UiCmd_CountdownToDemo(s32 dt) {
     char base[8];
-    char name[0x80];
+    char name[128];
     GameSubContext* sub = gGameSubContext;
     s32 left = sub->idleTimer - dt;
     sub->idleTimer = left;
@@ -304,7 +306,7 @@ void UiCmd_ShowSdls() {
     e->playIdleAnim();
     e = (UiElement*)gObjectNameTable->find("SDSW");
     DEBUG_ASSERT(e != NULL);
-    e->playAnim(0xBB);
+    e->playAnim(OBB_AS_FX);
     e->playSound(0xFF);
 }
 
@@ -320,7 +322,7 @@ void UiCmd_FillTotalScore() {
 // player's name ("YSC4").
 void UiCmd_FillScoreScreen() {
     char level[8];
-    char score[0x10];
+    char score[16];
     ObjectRecord_Props5* props = (ObjectRecord_Props5*)gObjectNameTable->find("YSC1")->props;
     Name8_Copy(level, gGameSubContext->levelName);
     strcpy(props->caption, gLevelTable->find(level)->title);
@@ -393,7 +395,7 @@ void UiCmd_FillHighScoresO() {
         totals[i].unk4 = -1;
         totals[i].name[0] = '\0';
     }
-    for (level = 0; level < 0x1C; level++) {
+    for (level = 0; level < LEVEL_COUNT; level++) {
         rec = &records[level];
         for (i = 0; i < 5; i++) {
             if (rec->entries[(u8)i].score != 0) {
@@ -403,7 +405,7 @@ void UiCmd_FillHighScoresO() {
         }
     }
     for (n = 0; n < 5; n++) {
-        for (level = 0; level < 0x1C; level++) {
+        for (level = 0; level < LEVEL_COUNT; level++) {
             rec = &records[level];
             u32 best = 0;
             for (i = 0; i < 5; i++) {
@@ -564,7 +566,7 @@ void UiCmd_FillLevelNameB() {
 
 // Shows the normal level's name on "NHB4" (and draws it once on "DUMY").
 void UiCmd_FillLevelNameN() {
-    char name[0x20];
+    char name[32];
     LevelInfo* level = levelTable()->levels[subContext()->highScoreLevel];
     ObjectRecord_Props5* props = (ObjectRecord_Props5*)item("NHB4")->props;
     strcpy(name, level->title);
@@ -674,7 +676,7 @@ void UiCmd_ShowSdlm() {
     e->playIdleAnim();
     e = (UiElement*)gObjectNameTable->find("SDSW");
     DEBUG_ASSERT(e != NULL);
-    e->playAnim(0xBA);
+    e->playAnim(OBB_AS_MUSIC);
     e->playSound(0xFF);
 }
 
@@ -724,7 +726,7 @@ void UiCmd_OpenSoundMenu() {
     e->playIdleAnim();
     e = (UiElement*)gObjectNameTable->find("SDSW");
     DEBUG_ASSERT(e != NULL);
-    e->playAnim(0xB9);
+    e->playAnim(OBB_AS_POWER);
     GameSettings* settings = gGameSettings;
     MenuSlider* slider = (MenuSlider*)gObjectNameTable->find("SDSE");
     DEBUG_ASSERT(slider != NULL);
@@ -835,7 +837,7 @@ void UiCommand::setKey(s32 key) {
 
 // The next command slot (the count, up to 0x6F).
 u8 UiCommandRegistry::nextSlot() {
-    if (count < 0x6F) {
+    if (count < 111) {
         count++;
     }
     return count;

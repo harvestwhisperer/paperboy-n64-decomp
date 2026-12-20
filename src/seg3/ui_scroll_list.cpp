@@ -18,6 +18,7 @@
 #include "src/seg2/text_renderer.h"
 #include "src/seg3/ui_scroll_list.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 // Clears a link name. Defined first: its "NULL" heads the TU's .rodata.
 static inline void clearName(char* name) {
@@ -173,17 +174,17 @@ void UiScrollList::updateScrollArrows() {
     GameObject* arrow;
     if (selected != 0) {
         arrow = names->find("SCUA");
-        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(0xB7));
+        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(OBB_AS_PRESS));
     } else {
         arrow = names->find("SCUA");
-        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(0xC1));
+        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(OBB_AS_NORMAL));
     }
     if (selected < count - 1) {
         arrow = names->find("SCDA");
-        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(0xB7));
+        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(OBB_AS_PRESS));
     } else {
         arrow = names->find("SCDA");
-        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(0xC1));
+        arrow->obj->obj->animEntity->setAnim(((AnimWorldObject*)arrow->obj)->data->indexOf(OBB_AS_NORMAL));
     }
 }
 

@@ -45,18 +45,18 @@ s32 AnimWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
                 other--;
             }
             if (unique) {
-                if (!(desc->flags & 0x4000)) {
-                    parts |= 6;
+                if (!(desc->flags & OBJDESC_NO_TEXTURES)) {
+                    parts |= TRACKRES_MATERIALS | TRACKRES_TEXTURES;
                 }
-                parts |= 0x39;
+                parts |= TRACKRES_MODEL | TRACKRES_ENTITY | TRACKRES_SKELETON | TRACKRES_ANIMS;
                 objs[part] = mgr->makeTrackObj(desc, this->variant, part, parts, binary);
-                objs[part]->animEntity->flags |= 0x10000;
+                objs[part]->animEntity->flags |= ENTITY_PLAYING;
                 objs[part]->animEntity->setAnim(0);
             } else {
                 objs[part] = NULL;
             }
             Name8_MakeFileName(path, desc->names[this->variant].name[part], "ODB");
-            if (GolStream::findFile(path) != 8) {
+            if (GolStream::findFile(path) != IOERR_NOT_FOUND) {
                 odbs[part] = odbMgr->getOdb(desc->names[this->variant].name[part]);
                 datas[part] = odbs[part]->animStates;
             }
@@ -117,7 +117,7 @@ void AnimWorldObject::release() {
 
 s32 AnimWorldObject::update(s32 steps) {
     obj->update(steps);
-    return obj->animEntity->isFinished() ? 1 : ((obj->animEntity->flags & 0x2000000) != 0) * 2;
+    return obj->animEntity->isFinished() ? 1 : ((obj->animEntity->flags & ENTITY_WRAPPED) != 0) * 2;
 }
 
 s32 AnimWorldObject::draw() {
@@ -131,7 +131,7 @@ void AnimWorldObject::showPart(s32 index) {
         data = datas[index];
     }
     if (obj->animEntity != NULL) {
-        obj->animEntity->flags |= 0x10000;
+        obj->animEntity->flags |= ENTITY_PLAYING;
         obj->animEntity->setAnim(0);
     }
 }

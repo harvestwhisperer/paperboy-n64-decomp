@@ -87,8 +87,8 @@ void N64Camera::updateVp() {
     h >>= 1;
     this->vp.vp.vscale[0] = w * 16;
     this->vp.vp.vscale[1] = h * 16;
-    this->vp.vp.vscale[2] = 0x1FF;
-    this->vp.vp.vtrans[2] = 0x1FF;
+    this->vp.vp.vscale[2] = G_MAXZ / 2;
+    this->vp.vp.vtrans[2] = G_MAXZ / 2;
     this->vp.vp.vtrans[0] = ((u16)this->viewport.left + w) * 4;
     this->vp.vp.vtrans[1] = ((u16)this->viewport.top + h) * 4;
 }

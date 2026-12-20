@@ -21,7 +21,7 @@ void InputDevice::sendAxisChange(f32 val, f32 prev, u32 id) {
     s32 pressed = -1;
     s32 released = pressed;
     u32 code = id;
-    id &= 0xFFFF;
+    id &= INPUT_INDEX;
     if (val > 0.0f) {
         if (prev <= 0.0f)
             pressed = id;
@@ -42,10 +42,10 @@ void InputDevice::sendAxisChange(f32 val, f32 prev, u32 id) {
         }
     }
     if (pressed >= 0) {
-        this->onInput(pressed | 0x40000000, 1, 1);
+        this->onInput(pressed | INPUT_ANALOG, 1, 1);
     }
     if (released >= 0) {
-        this->onInput(released | 0x40000000, 0, 1);
+        this->onInput(released | INPUT_ANALOG, 0, 1);
     }
 }
 
@@ -61,13 +61,13 @@ void InputDevice::updateRepeat(s32 delta) {
 
     switch (this->deviceType) {
         case 4:
-            prefix = 0x30000000;
+            prefix = INPUT_PAD_BUTTON;
             break;
         case 3:
-            prefix = 0x10000000;
+            prefix = INPUT_10000000;
             break;
         case 2:
-            prefix = 0x20000000;
+            prefix = INPUT_20000000;
             break;
     }
     s32 repeated = 0;
@@ -86,9 +86,9 @@ void InputDevice::updateRepeat(s32 delta) {
         while (1) {
             if (j >= this->getAxisCount() * 2)
                 break;
-            if (this->getButtonState(j | 0x40000000)) {
+            if (this->getButtonState(j | INPUT_ANALOG)) {
                 repeated++;
-                this->handler->onRepeat(this, this->analogMap[j] | 0x40000000, this->timestamp);
+                this->handler->onRepeat(this, this->analogMap[j] | INPUT_ANALOG, this->timestamp);
             }
             j++;
         }
@@ -112,11 +112,11 @@ s32 InputDevice::getAnalogHooks() {
 }
 
 u32 Input_GetCodeType(u32 id) {
-    return id & 0xF0000000;
+    return id & INPUT_KIND;
 }
 
 u32 InputEvent::getCodeType() {
-    return (u32)code & 0xF0000000;
+    return (u32)code & INPUT_KIND;
 }
 
 InputDevice::Callback* InputDevice::getHandler() {
@@ -229,7 +229,7 @@ void InputDevice::init() {
     this->enabled = 0;
     this->analogMap = gIdentityCodeMap;
     this->buttonMap = gIdentityCodeMap;
-    memset(this, 0, 0x10);
+    memset(this, 0, 16);
     this->unk10 = 0;
     this->buttonNames = 0;
     this->analogNames = 0;
@@ -259,13 +259,13 @@ void InputDevice::releaseAllButtons() {
     u32 prefix = 0;
     switch (this->deviceType) {
         case 4:
-            prefix = 0x30000000;
+            prefix = INPUT_PAD_BUTTON;
             break;
         case 3:
-            prefix = 0x10000000;
+            prefix = INPUT_10000000;
             break;
         case 2:
-            prefix = 0x20000000;
+            prefix = INPUT_20000000;
             break;
     }
     s32 i = 0;
@@ -309,8 +309,8 @@ void InputDevice::setRepeat(s32 rate, s32 delay) {
 }
 
 void InputDevice::setName(const char* n) {
-    strncpy(this->name, n, 0x1F);
-    this->name[0x1F] = 0;
+    strncpy(this->name, n, 31);
+    this->name[31] = 0;
 }
 
 void InputDevice::setCodeMaps(u16* a1, u16* a2) {
@@ -339,15 +339,15 @@ u16* InputDevice::getAnalogMap() {
 const u16* InputDevice::getCodeName(s32 code) {
     u16 index = code;
     GolStringTable* device;
-    code &= 0xF0000000;
+    code &= INPUT_KIND;
     u32 type = code;
     switch (type) {
-        case 0x10000000:
-        case 0x20000000:
-        case 0x30000000:
+        case INPUT_10000000:
+        case INPUT_20000000:
+        case INPUT_PAD_BUTTON:
             device = this->buttonNames;
             break;
-        case 0x40000000:
+        case INPUT_ANALOG:
             device = this->analogNames;
             break;
         default:
@@ -363,7 +363,7 @@ void InputDevice::resetRepeatAxes() {
     s32 mask = 1;
     s32 buttons = this->repeatMask;
     s32 i = 0;
-    while (i < 0x10) {
+    while (i < 16) {
         if (mask & buttons) {
             this->onRepeat(mask, 0);
         }
@@ -433,11 +433,11 @@ s32 InputDevice::removeListener(DirectionPad* listener) {
 }
 
 s32 InputDevice::getButtonCount() {
-    return 0x100;
+    return 256;
 }
 
 s32 InputDevice::getAxisCount() {
-    return 0x10;
+    return 16;
 }
 
 s32 InputDevice::vfunc18() {

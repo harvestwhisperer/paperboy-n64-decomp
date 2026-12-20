@@ -6,7 +6,7 @@ PaletteCycleRecord::PaletteCycleRecord() {
     last = 0;
     rate = 0;
     texture = 0;
-    type = 0x60000;
+    type = EFFECT_PALETTE_CYCLE;
 }
 
 PaletteCycleRecord::~PaletteCycleRecord() {

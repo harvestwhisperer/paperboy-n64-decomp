@@ -227,7 +227,7 @@ void UiLevelIntro::drawHousesToHit(LevelInfo* level) {
         RouteMap* map = gRouteMap;
         u8 hit = map->shownCount;
         if (hit != map->count) {
-            char buf[0x68];
+            char buf[104];
             sprintf(buf, "%d", hit);
             text->color = 5;
             text->scale = 2.0f;
@@ -261,8 +261,8 @@ void UiLevelIntro::drawGoalAndTargets() {
     LevelTable* table = gLevelTable;
     LevelInfo* level = table->levels[index];
     TextRenderer* text = gTextRenderer;
-    char buf[0x28];
-    char unit[0x18];
+    char buf[40];
+    char unit[24];
     text->scale = 1.5f;
     text->color = 1;
     text->drawFormatted(gLevelGoalTexts[index], this, 0.0f, 3.0f, 1.8f, 1);

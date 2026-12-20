@@ -22,7 +22,7 @@ s32 GolStringTable::load(const char* filename) {
         freeBuffers();
     }
 
-    if (file.open(filename, 2, 0)) {
+    if (file.open(filename, OPEN_READ, 0)) {
         return 0;
     }
     if (file.readAt(0, buf, 2, &bytesRead) || bytesRead != 2) {

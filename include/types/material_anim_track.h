@@ -8,6 +8,11 @@
 struct GolModelMaterialTable;
 class GolMaterial;
 
+// MaterialAnimTrack::flags bits.
+#define MATTRACK_READY 0x1      // the timing is set
+#define MATTRACK_PLAYING 0x2
+#define MATTRACK_LOOPING 0x4
+
 // A material animation track (material_anim_track): plays keys `first`..`first + count - 1` of a key array
 // (MaterialKey: a material and the frame it starts on) over `length` frames at `rate` frames
 // per millisecond, setting entry `index` of a model's material table. Flags: 1 = set up,

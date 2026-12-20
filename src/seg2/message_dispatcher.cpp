@@ -31,16 +31,16 @@ static inline void MessageDispatcher_send(MessageDispatcher* self, DispatchMessa
     }
 }
 
-// Sends msg to its first object's side (flags & 1), then, from the other's point of view (a and
-// b swapped), to the second's (flags & 2).
+// Sends msg to its first object's side (SEND_TO_FIRST), then, from the other's point of view
+// (a and b swapped), to the second's (SEND_TO_SECOND).
 void MessageDispatcher::send(DispatchMessage msg, s32 flags) {
-    if (msg.a != NULL && (flags & 1)) {
+    if (msg.a != NULL && (flags & SEND_TO_FIRST)) {
         MessageDispatcher_send(this, msg);
     }
     DispatchEntity* tmp = msg.b;
     msg.b = msg.a;
     msg.a = tmp;
-    if (msg.a != NULL && (flags & 2)) {
+    if (msg.a != NULL && (flags & SEND_TO_SECOND)) {
         MessageDispatcher_send(this, msg);
     }
 }

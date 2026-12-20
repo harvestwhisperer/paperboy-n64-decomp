@@ -18,7 +18,7 @@ void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRender
     u32 token;
 
     parser->expectToken(TOKEN_OPEN_BRACE);
-    flags = 3;
+    flags = SCREENELEM_CENTER_X | SCREENELEM_CENTER_Y;
     while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         switch (token) {
             case CEB_StringEntry:
@@ -49,7 +49,7 @@ void CinemaText::parseText(GolFileParser* parser, CinemaScene* player, GolRender
         }
     }
     if (name[0] == '\0') {
-        parser->parseError(0x13);
+        parser->parseError(PARSEERR_EXPECTED_KEYWORD);
     }
 }
 
@@ -76,7 +76,7 @@ void CinemaText::initText() {
 
 // Fetches the string-table entry (unless the element has its own text) and finds the font.
 void CinemaText::bindText(CinemaScene* player, GolRenderDevice* dev) {
-    char msg[0x40];
+    char msg[64];
 
     if (text == NULL) {
         if (player->stringTableCount <= (u32)stringTable) {
@@ -127,7 +127,7 @@ void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f
                           f32 scaleY) {
     ColorRGBA white;
 
-    if (flags & 0x100) {
+    if (flags & SCREENELEM_HAS_COLOR) {
         font->color = color;
     }
     if (text != NULL) {
@@ -135,7 +135,7 @@ void CinemaText::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, f
     } else {
         dev->drawString(&string, font, x, y, scaleX, scaleY, 0, 0);
     }
-    if (flags & 0x100) {
+    if (flags & SCREENELEM_HAS_COLOR) {
         white.r = 0xFF;
         white.g = 0xFF;
         white.b = 0xFF;

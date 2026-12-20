@@ -5,6 +5,11 @@
 #include "types/gol_material.h"
 #include "types/gol_model_material_table.h"
 
+// GolBillboard::flags bits.
+#define BILLBOARD_HAS_IMAGE 0x1
+#define BILLBOARD_HAS_AXIS 0x2
+#define BILLBOARD_ANIMATED 0x4     // the material is frames' entry frameIndex
+
 struct GolBillboard : GolWorldEntity {
     /* 0x34 */ GolMaterial* material;
     /* 0x38 */ GolModelMaterialTable* frames; // the material per frame (frameIndex)

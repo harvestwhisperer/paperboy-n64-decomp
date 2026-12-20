@@ -64,13 +64,13 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
         while ((token = file->nextToken()) != TOKEN_CLOSE_BRACE) {
             switch (token) {
                 case FDB_Bmp:
-                    flags = (flags | 8) & ~0x10;
+                    flags = (flags | TEXTURE_BMP) & ~TEXTURE_TGA;
                     break;
                 case FDB_Tga:
-                    flags = (flags | 0x10) & ~8;
+                    flags = (flags | TEXTURE_TGA) & ~TEXTURE_BMP;
                     break;
                 case FDB_ColorKey:
-                    flags |= 0x20;
+                    flags |= TEXTURE_COLOR_KEYED;
                     color.r = file->readInt();
                     color.g = file->readInt();
                     color.b = file->readInt();
@@ -93,16 +93,16 @@ void GolFontTable::load(GolRenderDevice* device, const char* name, s32 useBinary
                     color2.b = file->readInt();
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
         font->imageName.raw = fontName;
         font->flags = flags;
         font->color = color2;
-        if (flags & 0x20) {
+        if (flags & TEXTURE_COLOR_KEYED) {
             font->colorKey = color;
-            font->flags |= 0x800;
+            font->flags |= TEXTURE_COLOR_KEY_SET;
         }
     }
     file->expectToken(TOKEN_CLOSE_BRACE);
@@ -118,13 +118,13 @@ void GolFontTable::readCharList(GolFileParser* file, u16* chars, u16* count) {
 
     *count = 0;
     if (file->nextToken() != TOKEN_OPEN_BRACKET) {
-        file->parseError(TOKEN_OPEN_BRACKET);
+        file->parseError(PARSEERR_EXPECTED_OPEN_BRACKET);
     }
     while ((token = file->nextToken()) != TOKEN_CLOSE_BRACKET) {
         switch (token) {
             case TOKEN_STRING:
                 if (strlen((char*)file->stringValue) >= 2) {
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                 }
                 strncpy(buf, (char*)file->stringValue, 1);
                 ch = (u8)buf[0];
@@ -133,12 +133,12 @@ void GolFontTable::readCharList(GolFileParser* file, u16* chars, u16* count) {
             case TOKEN_INT:
                 ch = file->intValue;
                 if (ch > 0xFFFF) {
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                 }
                 chars[*count] = ch;
                 break;
             default:
-                file->parseError(0);
+                file->parseError(PARSEERR_SYNTAX);
                 break;
         }
         (*count)++;

@@ -68,13 +68,13 @@ static inline void vec3_scale(Vec3f* v, f32 s) {
 
 // A random byte of the shared table (name_utils) as -127..128, times 1/64.
 static inline f32 randomByte() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return ((u8)gRandTable[gRandIndex] - 0x7F) * 0.015625f;
 }
 
 // The next entry of the shared random table (name_utils), as -0.5..0.5.
 static inline f32 randomSigned() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return gRandTable[gRandIndex] / 1023.0f - 0.5f;
 }
 

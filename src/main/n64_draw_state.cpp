@@ -6,6 +6,14 @@
 
 u64 gSchedulerStack[0x2000 / sizeof(u64)];
 
+// The bits of an index into sViModeTable: the video mode of a display.
+#define VIMODE_INTERLACED 0x1
+#define VIMODE_ANTI_ALIAS 0x2
+#define VIMODE_32BIT 0x4
+#define VIMODE_HIGH_RES 0x8
+#define VIMODE_PAL 0x10
+#define VIMODE_MPAL 0x20
+
 static const s32 sViModeTable[] = {
     OS_VI_NTSC_LPN1, OS_VI_NTSC_LPF1, OS_VI_NTSC_LAN1, OS_VI_NTSC_LAF1,
     OS_VI_NTSC_LPN2, OS_VI_NTSC_LPF2, OS_VI_NTSC_LAN2, OS_VI_NTSC_LAF2,
@@ -33,27 +41,27 @@ static const s32 sViModeTable[] = {
 
 s32 N64DrawState::applyVideoMode() {
     s32 idx = 0;
-    if (this->flags & 4) {
-        idx |= 1;
+    if (this->flags & DRAWSTATE_INTERLACED) {
+        idx |= VIMODE_INTERLACED;
     }
-    if (this->flags & 8) {
-        idx |= 2;
+    if (this->flags & DRAWSTATE_ANTI_ALIAS) {
+        idx |= VIMODE_ANTI_ALIAS;
     }
-    if (this->depth == 0x20) {
-        idx |= 4;
+    if (this->depth == 32) {
+        idx |= VIMODE_32BIT;
     }
-    if ((u32)this->height > 0xF0U) {
-        idx |= 8;
+    if ((u32)this->height > 240U) {
+        idx |= VIMODE_HIGH_RES;
     }
-    if (this->flags & 0x10) {
-        idx |= 0x10;
-    } else if (this->flags & 0x100000) {
-        idx |= 0x20;
+    if (this->flags & DRAWSTATE_PAL) {
+        idx |= VIMODE_PAL;
+    } else if (this->flags & DRAWSTATE_MPAL) {
+        idx |= VIMODE_MPAL;
     }
     s32 vimode = sViModeTable[idx];
     OSViMode* vi_mode = &osViModeTable[vimode];
     if (this->schedulerCreated == 0) {
-        osCreateScheduler(&this->scheduler, gSchedulerStack + ARRAY_COUNT(gSchedulerStack), 0x13, vimode, 1);
+        osCreateScheduler(&this->scheduler, gSchedulerStack + ARRAY_COUNT(gSchedulerStack), 19, vimode, 1);
         this->schedulerCreated = 1;
     } else {
         osViSetMode(vi_mode);
@@ -64,13 +72,13 @@ s32 N64DrawState::applyVideoMode() {
     this->unblankOnSwap = 1;
 #endif
 
-    if (idx & 8) {
-        if (this->width != 0x280) {
+    if (idx & VIMODE_HIGH_RES) {
+        if (this->width != 640) {
             vi_mode->comRegs.width = this->width;
             vi_mode->comRegs.xScale = (s32)((this->width << 10) / 640.0f);
             vi_mode->fldRegs[1].origin = vi_mode->fldRegs[0].origin = this->width << 1;
         }
-        if (this->height != 0x1E0) {
+        if (this->height != 480) {
             vi_mode->fldRegs[1].yScale = vi_mode->fldRegs[0].yScale = (s32)((this->height << 10) / 480.0f);
         }
     } else {
@@ -113,30 +121,30 @@ N64DrawState::~N64DrawState() {
 s32 N64DrawState::startRenderContext() {
     N64RenderContext* inner = &this->renderContext;
     s32 ret;
-    if (inner->flags & 1) {
+    if (inner->flags & RENDERDEV_OPEN) {
         ret = inner->N64RenderContext::restore();
     } else {
-        inner->open(this, &this->frameBuffer, this->flags & 0x1000, 0x280);
+        inner->open(this, &this->frameBuffer, this->flags & DRAWSTATE_ZBUFFER, 640);
         ret = 0;
     }
     return ret;
 }
 
 void N64DrawState::enableDitherFilter() {
-    this->flags |= 0x80;
+    this->flags |= DRAWSTATE_DITHER_FILTER;
     this->applyViFeatures();
 }
 
 void N64DrawState::disableDitherFilter() {
-    this->flags &= ~0x80;
+    this->flags &= ~DRAWSTATE_DITHER_FILTER;
     this->applyViFeatures();
 }
 
 void N64DrawState::applyViFeatures() {
     u32 flags = 0;
-    flags |= (this->flags & 0x60) ? OS_VI_GAMMA_ON : OS_VI_GAMMA_OFF;
-    flags |= (this->flags & 0x40) ? OS_VI_GAMMA_DITHER_ON : OS_VI_GAMMA_DITHER_OFF;
-    flags |= (this->flags & 0x80) ? OS_VI_DITHER_FILTER_ON : OS_VI_DITHER_FILTER_OFF;
-    flags |= (this->flags & 0x100) ? OS_VI_DIVOT_ON : OS_VI_DIVOT_OFF;
+    flags |= (this->flags & (DRAWSTATE_GAMMA | DRAWSTATE_GAMMA_DITHER)) ? OS_VI_GAMMA_ON : OS_VI_GAMMA_OFF;
+    flags |= (this->flags & DRAWSTATE_GAMMA_DITHER) ? OS_VI_GAMMA_DITHER_ON : OS_VI_GAMMA_DITHER_OFF;
+    flags |= (this->flags & DRAWSTATE_DITHER_FILTER) ? OS_VI_DITHER_FILTER_ON : OS_VI_DITHER_FILTER_OFF;
+    flags |= (this->flags & DRAWSTATE_DIVOT) ? OS_VI_DIVOT_ON : OS_VI_DIVOT_OFF;
     osViSetSpecialFeatures(flags);
 }

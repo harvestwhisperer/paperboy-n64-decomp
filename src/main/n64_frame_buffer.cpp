@@ -17,20 +17,20 @@ N64FrameBuffer::~N64FrameBuffer() {
 
 void N64FrameBuffer::allocate(GolDrawState* owner, s32 w, s32 h, u32 bpp) {
     N64DrawState* ctx = (N64DrawState*)owner;
-    if (this->surfaceFlags & 1) {
+    if (this->surfaceFlags & SURFACE_ALLOCATED) {
         this->release();
     }
     this->width = w;
-    this->surfaceFlags = 1;
+    this->surfaceFlags = SURFACE_ALLOCATED;
     this->drawState = owner;
     this->height = h;
     this->backBuffer = NULL;
-    this->hdr.maskRed = 0xF800;
-    this->hdr.maskGreen = 0x7C0;
-    this->hdr.maskBlue = 0x3E;
+    this->hdr.maskRed = RGBA16_RED;
+    this->hdr.maskGreen = RGBA16_GREEN;
+    this->hdr.maskBlue = RGBA16_BLUE;
     this->pitch = this->width * bpp >> 3;
-    this->hdr.maskAlpha = 1;
-    this->hdr.bitDepth = 0x10;
+    this->hdr.maskAlpha = RGBA16_ALPHA;
+    this->hdr.bitDepth = 16;
     u32 size = this->pitch * this->height;
     Heap_PushId(gFrameBufferHeapId);
     this->pixels = new u8[size];
@@ -81,12 +81,12 @@ void N64FrameBuffer::lock(u8** outAddr, s32* outPitch, s32 mode) {
     *outPitch = this->pitch;
     *outAddr = this->backBuffer;
     u16 v = this->surfaceFlags;
-    this->surfaceFlags = v | 2;
-    if (mode & 1) {
-        this->surfaceFlags = v | 0xA;
+    this->surfaceFlags = v | SURFACE_LOCKED;
+    if (mode & LOCK_READ) {
+        this->surfaceFlags = v | SURFACE_LOCKED | SURFACE_LOCKED_READ;
     }
-    if (mode & 2) {
-        this->surfaceFlags = this->surfaceFlags | 0x10;
+    if (mode & LOCK_WRITE) {
+        this->surfaceFlags = this->surfaceFlags | SURFACE_LOCKED_WRITE;
     }
 }
 
