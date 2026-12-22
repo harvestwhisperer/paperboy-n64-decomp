@@ -60,7 +60,7 @@ void GolSkeletonBase::load(const char* path, s32 binary) {
     file->selectDriver(path);
     while ((token = file->nextToken()) != 0) {
         if (token != SDB_Bone) {
-            file->parseError(0);
+            file->parseError(PARSEERR_SYNTAX);
         }
         readBlock(file);
     }
@@ -136,7 +136,7 @@ void GolSkeletonBase::readBlock(GolFileParser* file) {
                     strncpy(name, (char*)file->stringValue, 8);
                     parent = (GolTransform*)findByName(name);
                     if (parent == NULL) {
-                        file->parseError(0xE);
+                        file->parseError(PARSEERR_INVALID_STRING);
                     }
                     parent->addChild(node);
                     break;

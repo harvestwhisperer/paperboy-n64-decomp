@@ -113,8 +113,8 @@ static inline u32 surfaceHeight(GolSurface* surface) {
 // Draws the source rectangle `area` (texels) of the tiled image `src` into the screen rectangle
 // `dst`, clipped to `clip` (else the render target), as one texture rectangle per tile in view:
 // the render state as N64Font::beginDraw has it (no perspective, point filtering, flat shading;
-// `color` modulates the texture unless flag 0x10 draws it as is; the alpha test with
-// texFlags 0x20), the first tile's palette, then each tile's texture load and texrect scaled
+// `color` modulates the texture unless MATERIAL_DECAL draws it as is; the alpha test with
+// TEXTURE_COLOR_KEYED), the first tile's palette, then each tile's texture load and texrect scaled
 // by the screen/texel ratio. Only while the surface is textured (flag 8).
 void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList* dl, f32 a3, GolRect* dst, GolRect* area, GolRect* clip) {
     TiledSurface* ts = (TiledSurface*)src;
@@ -132,7 +132,7 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
     f32 dx;
     f32 dy;
 
-    if (!(ts->flags & 8)) {
+    if (!(ts->flags & MATERIAL_TEXTURED)) {
         return;
     }
     s32 width = surfaceWidth(ctx->getSurface());
@@ -209,69 +209,69 @@ void N64TiledSurface_DrawRegion(void* src, N64RenderContext* ctx, N64DisplayList
     u32 state = ctx->stateFlags;
     gDPPipeSync(gfx++);
     gDPSetTexturePersp(gfx++, G_TP_NONE);
-    if (!(state & 0x800)) {
+    if (!(state & MATERIAL_POINT)) {
         gDPSetTextureFilter(gfx++, G_TF_POINT);
-        state |= 0x800;
-        state &= ~0x400;
+        state |= MATERIAL_POINT;
+        state &= ~MATERIAL_BILINEAR;
     }
-    if ((ts->flags & 2) && !(state & 2)) {
+    if ((ts->flags & MATERIAL_FLAT) && !(state & MATERIAL_FLAT)) {
         gSPClearGeometryMode(gfx++, G_SHADING_SMOOTH);
-        state |= 2;
-        state &= ~4;
-    } else if ((ts->flags & 4) && !(state & 4)) {
+        state |= MATERIAL_FLAT;
+        state &= ~MATERIAL_SMOOTH;
+    } else if ((ts->flags & MATERIAL_SMOOTH) && !(state & MATERIAL_SMOOTH)) {
         gSPSetGeometryMode(gfx++, G_SHADING_SMOOTH);
-        state |= 4;
-        state &= ~2;
+        state |= MATERIAL_SMOOTH;
+        state &= ~MATERIAL_FLAT;
     }
-    if (ts->flags & 0x10) {
-        if (ts->texFlags & 0x20) {
+    if (ts->flags & MATERIAL_DECAL) {
+        if (ts->texFlags & TEXTURE_COLOR_KEYED) {
             gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF279);
         } else {
             gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF87C);
         }
-        state |= 0x10;
-        state &= ~0x20;
+        state |= MATERIAL_DECAL;
+        state &= ~MATERIAL_MODULATE;
     } else {
-        if (ts->texFlags & 0x20) {
+        if (ts->texFlags & TEXTURE_COLOR_KEYED) {
             gDPSetCombineMode(gfx++, G_CC_MODULATERGBA_PRIM, G_CC_MODULATERGBA_PRIM);
         } else {
             gDPSetCombineMode(gfx++, G_CC_MODULATERGB_PRIM, G_CC_MODULATERGB_PRIM);
         }
-        state &= ~0x30;
+        state &= ~(MATERIAL_DECAL | MATERIAL_MODULATE);
         gDPSetPrimColor(gfx++, 0, 0, ts->color.r, ts->color.g, ts->color.b, ts->color.a);
     }
-    if (first->flags & 0x20) {
+    if (first->flags & TEXTURE_COLOR_KEYED) {
         gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);
-        if (ctx->flags & 0x40) {
+        if (ctx->flags & RENDERDEV_ANTI_ALIAS) {
             gDPSetRenderMode(gfx++, G_RM_AA_TEX_EDGE, G_RM_NOOP2);
         } else {
             gDPSetRenderMode(gfx++, G_RM_TEX_EDGE, G_RM_NOOP2);
         }
         gDPSetBlendColor(gfx++, 0, 0, 0, 0);
-        state |= 0x2240;
-        state &= ~0x1180;
+        state |= MATERIAL_ALPHA_TEST | MATERIAL_NO_BLEND | MATERIAL_NO_FOG;
+        state &= ~(MATERIAL_NO_ALPHA_TEST | MATERIAL_BLEND | MATERIAL_FOG);
         ctx->alphaRef = 0;
     } else {
-        if (state & 0x40) {
+        if (state & MATERIAL_ALPHA_TEST) {
             gDPSetAlphaCompare(gfx++, G_AC_NONE);
         }
-        if (ctx->flags & 0x40) {
-            if (ctx->flags & 0x20) {
+        if (ctx->flags & RENDERDEV_ANTI_ALIAS) {
+            if (ctx->flags & RENDERDEV_ZBUFFER_ON) {
                 gDPSetRenderMode(gfx++, G_RM_AA_ZB_OPA_SURF, G_RM_NOOP2);
             } else {
                 gDPSetRenderMode(gfx++, G_RM_AA_OPA_SURF, G_RM_NOOP2);
             }
-        } else if (ctx->flags & 0x20) {
+        } else if (ctx->flags & RENDERDEV_ZBUFFER_ON) {
             gDPSetRenderMode(gfx++, G_RM_ZB_OPA_SURF, G_RM_NOOP2);
         } else {
             gDPSetRenderMode(gfx++, G_RM_OPA_SURF, G_RM_NOOP2);
         }
-        state |= 0x2280;
-        state &= ~0x1140;
+        state |= MATERIAL_NO_ALPHA_TEST | MATERIAL_NO_BLEND | MATERIAL_NO_FOG;
+        state &= ~(MATERIAL_ALPHA_TEST | MATERIAL_BLEND | MATERIAL_FOG);
     }
-    if (!(state & 8)) {
+    if (!(state & MATERIAL_TEXTURED)) {
         gSPTexture(gfx++, 1, 1, 0, G_TX_RENDERTILE, G_ON);
-        state |= 8;
+        state |= MATERIAL_TEXTURED;
     }
     ctx->stateFlags = state;
     if (first->hdr.paletteMask != 0) {

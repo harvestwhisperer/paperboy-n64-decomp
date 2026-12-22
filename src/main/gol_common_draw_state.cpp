@@ -107,7 +107,7 @@ s32 GolCommonDrawState::vfunc12() {
 }
 
 s32 GolCommonDrawState::vfunc11() {
-    return 0x10;
+    return 16;
 }
 
 s32 GolCommonDrawState::vfunc13() {

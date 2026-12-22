@@ -92,7 +92,7 @@ void N64Model::free() {
 
 void N64Model::readTexVertices(GolFileParser* file) {
     if (vertices != NULL) {
-        file->parseError(0x12);
+        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     Heap_PushId(gModelHeap);
     N64TexVertexArray* v = new N64TexVertexArray;
@@ -107,7 +107,7 @@ void N64Model::readTexVertices(GolFileParser* file) {
 
 void N64Model::readColorVertices(GolFileParser* file) {
     if (vertices != NULL) {
-        file->parseError(0x12);
+        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     Heap_PushId(gModelHeap);
     N64ColorVertexArray* v = new N64ColorVertexArray;
@@ -122,7 +122,7 @@ void N64Model::readColorVertices(GolFileParser* file) {
 
 void N64Model::readLitVertices(GolFileParser* file) {
     if (vertices != NULL) {
-        file->parseError(0x12);
+        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     Heap_PushId(gModelHeap);
     N64LitVertexArray* v = new N64LitVertexArray;
@@ -149,27 +149,27 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
         GdbModelIndexArray::Indices* indices = faces->triangles;
-        gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
         while (p < end) {
             u32 cmd = *p;
             u32 index;
-            switch (cmd & 0x70000000) {
-                case 0: {
-                    index = cmd & 0xFFFF;
-                    u32 slot = (cmd >> 22) & 0x3F;
-                    u32 count = ((cmd >> 16) & 0x3F) + 1;
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES: {
+                    index = MODELCMD_INDEX(cmd);
+                    u32 slot = MODELCMD_VERTEX_SLOT(cmd);
+                    u32 count = MODELCMD_VERTEX_COUNT(cmd);
                     N64VertexArray_Vertex* v = vertices->vertices + index;
-                    gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
+                    gSPVertex(gfx++, OS_K0_TO_PHYSICAL(v), count, slot);
                     p++;
                     break;
                 }
-                case 0x10000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_FACES: {
+                    index = MODELCMD_INDEX(cmd);
                     GdbModelIndexArray::Indices* tri = &indices[index];
-                    GdbModelIndexArray::Indices* triEnd = &indices[index + ((cmd >> 16) & 0xFFF)];
-                    if ((cmd >> 16) & 1) {
+                    GdbModelIndexArray::Indices* triEnd = &indices[index + MODELCMD_FACE_COUNT(cmd)];
+                    if (MODELCMD_FACE_COUNT(cmd) & 1) {
                         gSP1Triangle(gfx++, tri->a, tri->b, tri->c, 0);
                         tri++;
                     }
@@ -182,12 +182,12 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
                     p++;
                     break;
                 }
-                case 0x40000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_MATERIAL:
+                    index = MODELCMD_INDEX(cmd);
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
                     p++;
                     break;
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     break;
                 default:
@@ -216,7 +216,7 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
     if (dl->reserve(&gfx, size + vertices->numVertices * 4)) {
         Gfx* start = gfx;
         GdbModelIndexArray::Indices* indices = faces->triangles;
-        gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
         s16 ds = s * 127.0f * 32.0f;
@@ -224,14 +224,14 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
         while (p < end) {
             u32 cmd = *p;
             u32 index;
-            switch (cmd & 0x70000000) {
-                case 0: {
-                    index = cmd & 0xFFFF;
-                    u32 slot = (cmd >> 22) & 0x3F;
-                    u32 count = ((cmd >> 16) & 0x3F) + 1;
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES: {
+                    index = MODELCMD_INDEX(cmd);
+                    u32 slot = MODELCMD_VERTEX_SLOT(cmd);
+                    u32 count = MODELCMD_VERTEX_COUNT(cmd);
                     N64VertexArray_Vertex* v = vertices->vertices + index;
                     N64VertexArray_Vertex* vEnd = v + count;
-                    gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
+                    gSPVertex(gfx++, OS_K0_TO_PHYSICAL(v), count, slot);
                     u32 n = slot;
                     while (v < vEnd) {
                         s32 vs = (v->s + ds) >> shiftS;
@@ -243,11 +243,11 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                     p++;
                     break;
                 }
-                case 0x10000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_FACES: {
+                    index = MODELCMD_INDEX(cmd);
                     GdbModelIndexArray::Indices* tri = &indices[index];
-                    GdbModelIndexArray::Indices* triEnd = &indices[index + ((cmd >> 16) & 0xFFF)];
-                    if ((cmd >> 16) & 1) {
+                    GdbModelIndexArray::Indices* triEnd = &indices[index + MODELCMD_FACE_COUNT(cmd)];
+                    if (MODELCMD_FACE_COUNT(cmd) & 1) {
                         gSP1Triangle(gfx++, tri->a, tri->b, tri->c, 0);
                         tri++;
                     }
@@ -260,8 +260,8 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                     p++;
                     break;
                 }
-                case 0x40000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_MATERIAL: {
+                    index = MODELCMD_INDEX(cmd);
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
                     GolSurface* tex = ctx->currentTexture;
                     if (tex != NULL) {
@@ -288,7 +288,7 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                     p++;
                     break;
                 }
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     break;
                 default:
@@ -315,27 +315,27 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
         GdbModelIndexArray::Indices* indices = faces->triangles;
-        gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
         while (p < end) {
             u32 cmd = *p;
             u32 index;
-            switch (cmd & 0x70000000) {
-                case 0: {
-                    index = cmd & 0xFFFF;
-                    u32 slot = (cmd >> 22) & 0x3F;
-                    u32 count = ((cmd >> 16) & 0x3F) + 1;
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES: {
+                    index = MODELCMD_INDEX(cmd);
+                    u32 slot = MODELCMD_VERTEX_SLOT(cmd);
+                    u32 count = MODELCMD_VERTEX_COUNT(cmd);
                     N64VertexArray_Vertex* v = vertices->vertices + index;
-                    gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
+                    gSPVertex(gfx++, OS_K0_TO_PHYSICAL(v), count, slot);
                     p++;
                     break;
                 }
-                case 0x10000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_FACES: {
+                    index = MODELCMD_INDEX(cmd);
                     GdbModelIndexArray::Indices* tri = &indices[index];
-                    GdbModelIndexArray::Indices* triEnd = &indices[index + ((cmd >> 16) & 0xFFF)];
-                    if ((cmd >> 16) & 1) {
+                    GdbModelIndexArray::Indices* triEnd = &indices[index + MODELCMD_FACE_COUNT(cmd)];
+                    if (MODELCMD_FACE_COUNT(cmd) & 1) {
                         gSP1Triangle(gfx++, tri->a, tri->b, tri->c, 0);
                         tri++;
                     }
@@ -348,19 +348,19 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
                     p++;
                     break;
                 }
-                case 0x50000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_BONE:
+                    index = MODELCMD_INDEX(cmd);
                     if (index < count) {
-                        gSPMatrix(gfx++, (u32)&bones[index] - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+                        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(&bones[index]), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
                     }
                     p++;
                     break;
-                case 0x40000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_MATERIAL:
+                    index = MODELCMD_INDEX(cmd);
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
                     p++;
                     break;
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     break;
                 default:
@@ -386,27 +386,27 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
         GdbModelIndexArray::Indices* indices = faces->triangles;
-        gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
         while (p < end) {
             u32 cmd = *p;
             u32 index;
-            switch (cmd & 0x70000000) {
-                case 0: {
-                    index = cmd & 0xFFFF;
-                    u32 slot = (cmd >> 22) & 0x3F;
-                    u32 count = ((cmd >> 16) & 0x3F) + 1;
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES: {
+                    index = MODELCMD_INDEX(cmd);
+                    u32 slot = MODELCMD_VERTEX_SLOT(cmd);
+                    u32 count = MODELCMD_VERTEX_COUNT(cmd);
                     N64VertexArray_Vertex* v = vertices->vertices + index;
-                    gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
+                    gSPVertex(gfx++, OS_K0_TO_PHYSICAL(v), count, slot);
                     p++;
                     break;
                 }
-                case 0x10000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_FACES: {
+                    index = MODELCMD_INDEX(cmd);
                     GdbModelIndexArray::Indices* tri = &indices[index];
-                    GdbModelIndexArray::Indices* triEnd = &indices[index + ((cmd >> 16) & 0xFFF)];
-                    if ((cmd >> 16) & 1) {
+                    GdbModelIndexArray::Indices* triEnd = &indices[index + MODELCMD_FACE_COUNT(cmd)];
+                    if (MODELCMD_FACE_COUNT(cmd) & 1) {
                         gSP1Triangle(gfx++, tri->a, tri->b, tri->c, 0);
                         tri++;
                     }
@@ -419,20 +419,20 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
                     p++;
                     break;
                 }
-                case 0x50000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_BONE:
+                    index = MODELCMD_INDEX(cmd);
                     if (index < count) {
-                        gSPMatrix(gfx++, (u32)&bones[index] - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
-                        gSPMatrix(gfx++, (u32)&bones2[index] - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+                        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(&bones[index]), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+                        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(&bones2[index]), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
                     }
                     p++;
                     break;
-                case 0x40000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_MATERIAL:
+                    index = MODELCMD_INDEX(cmd);
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
                     p++;
                     break;
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     break;
                 default:
@@ -460,7 +460,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
     if (dl->reserve(&gfx, size)) {
         Gfx* start = gfx;
         GdbModelIndexArray::Indices* indices = faces->triangles;
-        gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = commands;
         u32* end = p + this->commandCount;
         s16 ds = s * 127.0f * 32.0f;
@@ -468,14 +468,14 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
         while (p < end) {
             u32 cmd = *p;
             u32 index;
-            switch (cmd & 0x70000000) {
-                case 0: {
-                    index = cmd & 0xFFFF;
-                    u32 slot = (cmd >> 22) & 0x3F;
-                    u32 count = ((cmd >> 16) & 0x3F) + 1;
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES: {
+                    index = MODELCMD_INDEX(cmd);
+                    u32 slot = MODELCMD_VERTEX_SLOT(cmd);
+                    u32 count = MODELCMD_VERTEX_COUNT(cmd);
                     N64VertexArray_Vertex* v = vertices->vertices + index;
                     N64VertexArray_Vertex* vEnd = v + count;
-                    gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
+                    gSPVertex(gfx++, OS_K0_TO_PHYSICAL(v), count, slot);
                     u32 n = slot;
                     while (v < vEnd) {
                         s32 vs = (v->s + ds) >> shiftS;
@@ -487,11 +487,11 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                     p++;
                     break;
                 }
-                case 0x10000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_FACES: {
+                    index = MODELCMD_INDEX(cmd);
                     GdbModelIndexArray::Indices* tri = &indices[index];
-                    GdbModelIndexArray::Indices* triEnd = &indices[index + ((cmd >> 16) & 0xFFF)];
-                    if ((cmd >> 16) & 1) {
+                    GdbModelIndexArray::Indices* triEnd = &indices[index + MODELCMD_FACE_COUNT(cmd)];
+                    if (MODELCMD_FACE_COUNT(cmd) & 1) {
                         gSP1Triangle(gfx++, tri->a, tri->b, tri->c, 0);
                         tri++;
                     }
@@ -504,15 +504,15 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                     p++;
                     break;
                 }
-                case 0x50000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_BONE:
+                    index = MODELCMD_INDEX(cmd);
                     if (index < count) {
-                        gSPMatrix(gfx++, (u32)&bones[index] - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+                        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(&bones[index]), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
                     }
                     p++;
                     break;
-                case 0x40000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_MATERIAL: {
+                    index = MODELCMD_INDEX(cmd);
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
                     GolSurface* tex = ctx->currentTexture;
                     if (tex != NULL) {
@@ -539,7 +539,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                     p++;
                     break;
                 }
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     break;
                 default:
@@ -562,27 +562,27 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
     if (dl->reserve(&gfx, maxDlSize)) {
         Gfx* start = gfx;
         GdbModelIndexArray::Indices* indices = faces->triangles;
-        gSPMatrix(gfx++, (u32)m - 0x80000000, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+        gSPMatrix(gfx++, OS_K0_TO_PHYSICAL(m), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         u32* p = &commands[node->first];
         u32* end = &commands[node->first + node->count];
         while (p < end) {
             u32 cmd = *p;
             u32 index;
-            switch (cmd & 0x70000000) {
-                case 0: {
-                    index = cmd & 0xFFFF;
-                    u32 slot = (cmd >> 22) & 0x3F;
-                    u32 count = ((cmd >> 16) & 0x3F) + 1;
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES: {
+                    index = MODELCMD_INDEX(cmd);
+                    u32 slot = MODELCMD_VERTEX_SLOT(cmd);
+                    u32 count = MODELCMD_VERTEX_COUNT(cmd);
                     N64VertexArray_Vertex* v = vertices->vertices + index;
-                    gSPVertex(gfx++, (u32)v - 0x80000000, count, slot);
+                    gSPVertex(gfx++, OS_K0_TO_PHYSICAL(v), count, slot);
                     p++;
                     break;
                 }
-                case 0x10000000: {
-                    index = cmd & 0xFFFF;
+                case MODELCMD_FACES: {
+                    index = MODELCMD_INDEX(cmd);
                     GdbModelIndexArray::Indices* tri = &indices[index];
-                    GdbModelIndexArray::Indices* triEnd = &indices[index + ((cmd >> 16) & 0xFFF)];
-                    if ((cmd >> 16) & 1) {
+                    GdbModelIndexArray::Indices* triEnd = &indices[index + MODELCMD_FACE_COUNT(cmd)];
+                    if (MODELCMD_FACE_COUNT(cmd) & 1) {
                         gSP1Triangle(gfx++, tri->a, tri->b, tri->c, 0);
                         tri++;
                     }
@@ -595,12 +595,12 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
                     p++;
                     break;
                 }
-                case 0x40000000:
-                    index = cmd & 0xFFFF;
+                case MODELCMD_MATERIAL:
+                    index = MODELCMD_INDEX(cmd);
                     ctx->emitMaterial(override->materialTable.entries[index], &gfx);
                     p++;
                     break;
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     break;
                 default:
@@ -614,31 +614,31 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
 
 // The display-list size the command list needs (see computeMaxDlSize).
 u32 N64Model::computeDlSize(s32 unused, u32 count) {
-    u32 n = 0x10;
+    u32 n = 16;
     u32* p = commands;
     u32* end = p + this->commandCount;
     u32 cmd;
     while (p < end) {
         cmd = *p;
-        switch (cmd & 0x70000000) {
-            case 0:
+        switch (cmd & MODELCMD_KIND) {
+            case MODELCMD_VERTICES:
                 n += 1;
                 p++;
                 break;
-            case 0x10000000:
+            case MODELCMD_FACES:
                 cmd >>= 16;
                 n += ((cmd & 0xFFF) >> 1) + (cmd & 1);
                 p++;
                 break;
-            case 0x40000000:
+            case MODELCMD_MATERIAL:
                 n += 35;
                 p++;
                 break;
-            case 0x50000000:
+            case MODELCMD_BONE:
                 n += 2;
                 p++;
                 break;
-            case 0x60000000:
+            case MODELCMD_END:
                 p = end;
                 n += 1;
                 break;
@@ -658,7 +658,7 @@ void N64Model::computeMaxDlSize(BspTree* tree) {
     u32 count = tree->nodeCount;
     for (u32 i = 0; i < count; i++) {
         BspTree_Node* node = &tree->nodes[i];
-        u32 n = 0x10;
+        u32 n = 16;
         if (node->type == 0) {
             continue;
         }
@@ -667,25 +667,25 @@ void N64Model::computeMaxDlSize(BspTree* tree) {
         u32 cmd;
         while (p < end) {
             cmd = *p;
-            switch (cmd & 0x70000000) {
-                case 0:
+            switch (cmd & MODELCMD_KIND) {
+                case MODELCMD_VERTICES:
                     n += 1;
                     p++;
                     break;
-                case 0x10000000:
+                case MODELCMD_FACES:
                     cmd >>= 16;
                     n += ((cmd & 0xFFF) >> 1) + (cmd & 1);
                     p++;
                     break;
-                case 0x40000000:
+                case MODELCMD_MATERIAL:
                     n += 35;
                     p++;
                     break;
-                case 0x50000000:
+                case MODELCMD_BONE:
                     n += 2;
                     p++;
                     break;
-                case 0x60000000:
+                case MODELCMD_END:
                     p = end;
                     n += 1;
                     break;
@@ -711,24 +711,24 @@ void N64Model::drawTransformed(N64RenderContext* ctx, GolModelBase* override) {
     u32* end = p + this->commandCount;
     while (p < end) {
         u32 cmd = *p;
-        switch (cmd & 0x70000000) {
-            case 0:
-                ctx->transformVertices((cmd >> 22) & 0x3F, cmd & 0xFFFF, ((cmd >> 16) & 0x3F) + 1);
+        switch (cmd & MODELCMD_KIND) {
+            case MODELCMD_VERTICES:
+                ctx->transformVertices(MODELCMD_VERTEX_SLOT(cmd), MODELCMD_INDEX(cmd), MODELCMD_VERTEX_COUNT(cmd));
                 p++;
                 break;
-            case 0x10000000:
-                ctx->runCallbackDraw(cmd & 0xFFFF, (cmd >> 16) & 0xFFF);
+            case MODELCMD_FACES:
+                ctx->runCallbackDraw(MODELCMD_INDEX(cmd), MODELCMD_FACE_COUNT(cmd));
                 p++;
                 break;
-            case 0x50000000:
-                ctx->setBoneMatrix(cmd & 0xFFFF);
+            case MODELCMD_BONE:
+                ctx->setBoneMatrix(MODELCMD_INDEX(cmd));
                 p++;
                 break;
-            case 0x40000000:
-                ctx->setCallbackMaterial(override->materialTable.entries[cmd & 0xFFFF]);
+            case MODELCMD_MATERIAL:
+                ctx->setCallbackMaterial(override->materialTable.entries[MODELCMD_INDEX(cmd)]);
                 p++;
                 break;
-            case 0x60000000:
+            case MODELCMD_END:
                 p = end;
                 break;
             default:

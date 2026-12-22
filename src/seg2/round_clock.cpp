@@ -16,6 +16,7 @@
 #include "src/seg2/scripted_object.h"
 #include "src/seg2/player.h"
 #include "ids/sounds.h"
+#include "ids/tokens/obb.h"
 
 RoundClock* gRoundClock = NULL;
 s32 D_801274D4 = 15;
@@ -49,7 +50,7 @@ void TimedEvent::copy(TimedEvent* src) {
 }
 
 RoundClock::RoundClock()
-    : unk4(0x96), slow(0), slowLeft(0), dt(0), dtSeconds(0), clock(0), unk40(0), frames(0), fps(0),
+    : unk4(150), slow(0), slowLeft(0), dt(0), dtSeconds(0), clock(0), unk40(0), frames(0), fps(0),
       rate(1.0f) {
     gRoundClock = this;
 }
@@ -96,7 +97,7 @@ void RoundClock::reset() {
     unk50 = 0;
     unk54 = 0;
     rate = 1.0f;
-    for (i = 0; i < 0x100; i++) {
+    for (i = 0; i < 256; i++) {
         freeEvent(&events[i]);
     }
 }
@@ -131,31 +132,31 @@ void RoundClock::endRound() {
                         o->updateStats();
                         s32 delivered = o->delivered;
                         if ((u8)o->getThreshold(0) >= total - delivered) {
-                            player->setRoundResult(0x64);
+                            player->setRoundResult(100);
                         } else {
                             player->setRoundResult(0);
                         }
                     } else {
-                        player->setRoundResult(0x64);
+                        player->setRoundResult(100);
                     }
                 } else {
                     player->setRoundResult(0);
                 }
             } else {
-                player->setRoundResult(0x64);
+                player->setRoundResult(100);
             }
             break;
         case 1:
-            player->setRoundResult(0x32);
+            player->setRoundResult(50);
             break;
         case 2:
-            player->setRoundResult(0x4B);
+            player->setRoundResult(75);
             break;
         case 3:
-            player->setRoundResult(0x64);
+            player->setRoundResult(100);
             break;
         default:
-            gPlayer->setRoundResult(0x64);
+            gPlayer->setRoundResult(100);
             break;
     }
     startEnding();
@@ -197,7 +198,7 @@ void RoundClock::update(u32 ms) {
             ending = 0;
             running = 0;
         } else if (this->timed) {
-            if (left < 0x1F && before >= 0x1F) {
+            if (left < 31 && before >= 31) {
                 warnThirtySeconds();
             }
             if ((u32)(left - 1) < 6 && left < before) {
@@ -450,7 +451,7 @@ void RoundClock::startEnding() {
         limit = elapsed / 1000;
         gGameObjectManager->endSlowMotion();
         gPlayer->unfreeze();
-        gGameObjectManager->broadcast(0x36);
+        gGameObjectManager->broadcast(OBB_EV_LevelOver);
         gChaseCamera->applyZoomPreset(6);
         gChaseCamera->setBlendRate(5.0f);
     }

@@ -16,6 +16,8 @@
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/player.h"
 #include "ids/sounds.h"
+#include "ids/levels.h"
+#include "ids/tokens/obb.h"
 
 GameSubContext* gGameSubContext = NULL;
 
@@ -83,7 +85,7 @@ GameSubContext::GameSubContext() {
     lastHeadlinePage = -1;
     maxSubs = -1;
     gGameSubContext = this;
-    maxHealth = 0x64;
+    maxHealth = 100;
     headlinePage = 0;
     unk160 = 0;
     frontEndScreen = 0;
@@ -118,10 +120,10 @@ GameSubContext::~GameSubContext() {
 
 void GameSubContext::resetProgress() {
     delete[] levelRecords;
-    levelRecords = new LevelRecord[0x1C];
+    levelRecords = new LevelRecord[LEVEL_COUNT];
     u8 j = 0;
     while (1) {
-        if (j >= 0x1C)
+        if (j >= LEVEL_COUNT)
             break;
         settings->goalMet[j] = 0;
         j++;
@@ -135,23 +137,23 @@ void GameSubContext::resetProgress() {
     d->setDifficulty(0);
     d->setName("PLAYER");
     d->setCameraZoom(0, -1);
-    d->turnSensitivity = 0x2D;
-    d->throwAngle = 0x32;
+    d->turnSensitivity = 45;
+    d->throwAngle = 50;
     gHeadlineDb->resetUsed();
 }
 
 void GameSubContext::init() {
-    levelRecords = new LevelRecord[0x1C];
+    levelRecords = new LevelRecord[LEVEL_COUNT];
     noLevelPicked = 1;
     unk10C = 0;
     settings = new GameSettings();
     char* filename = "\\GameData\\nothing.txt";
     GolFile sp10;
-    if (GolStream::findFile(filename) != 8) {
-        sp10.open(filename, 0x8A, 0x20);
-        sp10.read(buildDate, 0xC);
+    if (GolStream::findFile(filename) != IOERR_NOT_FOUND) {
+        sp10.open(filename, OPEN_READ | OPEN_SEQUENTIAL | OPEN_80, 0x20);
+        sp10.read(buildDate, 12);
         sp10.close();
-        for (s32 i = 0; i < 0xC; i++) {
+        for (s32 i = 0; i < 12; i++) {
             if (buildDate[i] == 0)
                 break;
             if (buildDate[i] == '/') {
@@ -159,7 +161,7 @@ void GameSubContext::init() {
             }
         }
     }
-    for (u8 j = 0; j < 0x1C; j++) {
+    for (u8 j = 0; j < LEVEL_COUNT; j++) {
         levelUnlocked[j] = 0;
     }
     levelUnlocked[0] = 1;
@@ -195,7 +197,7 @@ u32 GameSubContext::getScoreTotal() {
     u32 acc = 0;
     u32 i = 0;
     while (1) {
-        if (i >= 0x1C)
+        if (i >= LEVEL_COUNT)
             break;
         LevelInfo* entry = tbl->levels[i];
         s32 a = levelRecords[i].getSubscriberCount();
@@ -238,7 +240,7 @@ void GameSubContext::takeDamage(s32 arg1) {
             cap += 3;
         }
         if ((cap >> 2) >= health) {
-            musicPlayer()->setTempoFlag(8);
+            musicPlayer()->setTempoFlag(TEMPO_8);
         }
         if (health > 0) {
             health = health - arg1;
@@ -257,7 +259,7 @@ void GameSubContext::updateUnlockedLevels() {
     unlockTotal = 0;
     u8 i = 0;
     while (1) {
-        if (i >= 0x1C)
+        if (i >= LEVEL_COUNT)
             break;
         LevelInfo* entry = tbl->levels[i];
         s32 count = 0;
@@ -368,7 +370,7 @@ void GameSubContext::addHealth(s32 delta) {
         cap += 3;
     }
     if (health > (cap >> 2)) {
-        gMusicPlayer->clearTempoFlag(8);
+        gMusicPlayer->clearTempoFlag(TEMPO_8);
     }
     if (health > maxHealth) {
         health = maxHealth;
@@ -396,7 +398,7 @@ void GameSubContext::killPlayer() {
     Player* obj = gPlayer;
     obj->playSound(S_DIE);
     obj->crash(obj);
-    DispatchMessage p(obj, obj, 0x2E);
+    DispatchMessage p(obj, obj, OBB_EV_Slam);
     MessageDispatcher* arg1 = gMessageDispatcher;
     arg1->send(p, 1);
     if (deathEndsLevel != 0) {
@@ -456,7 +458,7 @@ void GameSubContext::advanceState() {
 }
 
 void GameSubContext::finishLevel() {
-    if (levelIndex == 0x1B && gLevelTable->isGoalMet() != 0 && skipCinemas == 0) {
+    if (levelIndex == LEVEL_COUNT - 1 && gLevelTable->isGoalMet() != 0 && skipCinemas == 0) {
         nextState = 6;
         stateAfterCinema = 1;
         const char* name = "GAMEEND";
@@ -470,7 +472,7 @@ void GameSubContext::finishLevel() {
 
 void GameSubContext::resetUnlockedLevels() {
     s8 i;
-    for (i = 0; i < 0x1C; i++) {
+    for (i = 0; i < LEVEL_COUNT; i++) {
         levelUnlocked[i] = 0;
     }
     levelUnlocked[0] = 1;

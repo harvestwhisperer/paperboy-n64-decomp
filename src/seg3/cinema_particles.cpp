@@ -19,7 +19,7 @@ void CinemaParticles::parseParticles(GolFileParser* parser, CinemaScene* scene) 
             case CEB_Emitter:
                 index = parser->readInt();
                 if (index >= scene->embCount) {
-                    parser->parseError(0xF);
+                    parser->parseError(PARSEERR_INVALID_VALUE);
                 }
                 emb = &scene->embs[index];
                 parser->nextToken();
@@ -29,7 +29,7 @@ void CinemaParticles::parseParticles(GolFileParser* parser, CinemaScene* scene) 
                 pos.x = parser->readFloat();
                 pos.y = parser->readFloat();
                 pos.z = parser->readFloat();
-                flags |= 1;
+                flags |= CINEPART_POSITION;
                 break;
             case CEB_Orientation:
                 forward.x = parser->readFloat();
@@ -38,14 +38,14 @@ void CinemaParticles::parseParticles(GolFileParser* parser, CinemaScene* scene) 
                 up.x = parser->readFloat();
                 up.y = parser->readFloat();
                 up.z = parser->readFloat();
-                flags |= 2;
+                flags |= CINEPART_ORIENTATION;
                 break;
             case CEB_FollowObject:
-                flags |= 4;
+                flags |= CINEPART_FOLLOW_OBJECT;
                 break;
             case CEB_Joint:
                 joint = parser->readInt();
-                flags |= 8;
+                flags |= CINEPART_JOINT;
                 break;
             default:
                 parseModel(parser, scene, token);
@@ -115,18 +115,18 @@ void CinemaParticles::begin() {
 // of the attached object, else those of the event.
 void CinemaParticles::startAt(Vec3f* pos, Vec3f* a, Vec3f* b) {
     if (slot == NULL) {
-        if ((flags & 8) && jointed != NULL) {
+        if ((flags & CINEPART_JOINT) && jointed != NULL) {
             getJointPosition(joint, &this->pos);
             getJointAxes(joint, &forward, &up);
         } else {
-            if (!(flags & 1)) {
+            if (!(flags & CINEPART_POSITION)) {
                 if (entity != NULL) {
                     entity->getPosition(&this->pos);
                 } else {
                     this->pos = *pos;
                 }
             }
-            if (!(flags & 2)) {
+            if (!(flags & CINEPART_ORIENTATION)) {
                 if (entity != NULL) {
                     entity->getAxes(&forward, &up);
                 } else {
@@ -186,7 +186,7 @@ void CinemaParticles::update(s32 dt) {
     Vec3f upAxis;
     Vec3f p;
 
-    if (slot != NULL && (flags & 8) && jointed != NULL) {
+    if (slot != NULL && (flags & CINEPART_JOINT) && jointed != NULL) {
         getJointPosition(joint, &p);
         getJointAxes(joint, &fwd, &upAxis);
         setPos(slot, &p);

@@ -10,7 +10,7 @@
 s32 gHeapSize = 0;
 // The boot stack: entrypoint starts with $sp at its end.
 u64 gBootStack[0x2000 / sizeof(u64)] = { 0 };
-static u8 sArgBuffer[0x100];
+static u8 sArgBuffer[256];
 static s32 sArgc;
 static u8* sArgv[32];
 static OSThread sIdleThread;
@@ -65,7 +65,7 @@ void Boot_ParseArgs(void) {
     if (sArgBuffer[0] == 0) {
         return;
     }
-    for (; sArgc < 0x20; i += len + 1) {
+    for (; sArgc < 32; i += len + 1) {
         len = 0;
         while (sArgBuffer[i + len] && sArgBuffer[i + len] != ' ') {
             len++;

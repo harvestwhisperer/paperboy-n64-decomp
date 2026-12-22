@@ -68,7 +68,7 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
     u32 token;
     GolResourceName name;
     char texName[8];
-    char msg[0x80];
+    char msg[128];
 
     if (device != NULL) {
         clear();
@@ -110,12 +110,12 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
         exp.ambient.c[1] = 0xFF;
         exp.ambient.c[2] = 0xFF;
         exp.ambient.c[3] = 0xFF;
-        exp.flags = 0x50A694;
+        exp.flags = MATERIAL_DEFAULT;
         exp.texture = NULL;
         exp.alphaFunc = 2;
         exp.alphaRef = 0;
-        exp.srcBlend = 1;
-        exp.dstBlend = 0;
+        exp.srcBlend = BLEND_ONE;
+        exp.dstBlend = BLEND_ZERO;
         while ((token = file->nextToken()) != TOKEN_CLOSE_BRACE) {
             switch (token) {
                 case MDB_Ambient:
@@ -131,10 +131,10 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                     exp.diffuse.c[3] = file->readInt();
                     break;
                 case MDB_Flat:
-                    exp.flags = (exp.flags & ~4) | 2;
+                    exp.flags = (exp.flags & ~MATERIAL_SMOOTH) | MATERIAL_FLAT;
                     break;
                 case MDB_Smooth:
-                    exp.flags = (exp.flags & ~2) | 4;
+                    exp.flags = (exp.flags & ~MATERIAL_FLAT) | MATERIAL_SMOOTH;
                     break;
                 case MDB_Texture:
                     file->nextToken();
@@ -145,16 +145,16 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                         strcat(msg, texName);
                         __assert("", 0, 0, 0);
                     }
-                    exp.flags |= 8;
+                    exp.flags |= MATERIAL_TEXTURED;
                     break;
                 case MDB_Modulate:
-                    exp.flags = (exp.flags & ~0x10) | 0x20;
+                    exp.flags = (exp.flags & ~MATERIAL_DECAL) | MATERIAL_MODULATE;
                     break;
                 case MDB_Decal:
-                    exp.flags = (exp.flags & ~0x20) | 0x10;
+                    exp.flags = (exp.flags & ~MATERIAL_MODULATE) | MATERIAL_DECAL;
                     break;
                 case MDB_AlphaTest:
-                    exp.flags = (exp.flags & ~0x80) | 0x40;
+                    exp.flags = (exp.flags & ~MATERIAL_NO_ALPHA_TEST) | MATERIAL_ALPHA_TEST;
                     switch (file->nextToken()) {
                         case MDB_AlphaFunc0:
                             exp.alphaFunc = 0;
@@ -189,14 +189,14 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                     u8* dst = &exp.srcBlend;
                     u32 j;
 
-                    exp.flags = (exp.flags & ~0x1200) | 0x2100;
+                    exp.flags = (exp.flags & ~(MATERIAL_NO_BLEND | MATERIAL_FOG)) | MATERIAL_BLEND | MATERIAL_NO_FOG;
                     for (j = 0; j < 2; j++) {
                         switch (file->nextToken()) {
                             case MDB_BlendZero:
-                                *dst = 0;
+                                *dst = BLEND_ZERO;
                                 break;
                             case MDB_BlendOne:
-                                *dst = 1;
+                                *dst = BLEND_ONE;
                                 break;
                             case MDB_BlendFactor2:
                                 *dst = 2;
@@ -211,13 +211,13 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                                 *dst = 5;
                                 break;
                             case MDB_BlendSrcAlpha:
-                                *dst = 6;
+                                *dst = BLEND_SRC_ALPHA;
                                 break;
                             case MDB_BlendFactor7:
                                 *dst = 7;
                                 break;
                             case MDB_BlendInvSrcAlpha:
-                                *dst = 8;
+                                *dst = BLEND_INV_SRC_ALPHA;
                                 break;
                             case MDB_BlendFactor9:
                                 *dst = 9;
@@ -226,7 +226,7 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                                 *dst = 10;
                                 break;
                             default:
-                                file->parseError(0x13);
+                                file->parseError(PARSEERR_EXPECTED_KEYWORD);
                                 break;
                         }
                         dst = &exp.dstBlend;
@@ -234,51 +234,51 @@ void GolMaterialDatabase::load(GolRenderDevice* dev, const char* path, s32 binar
                     break;
                 }
                 case MDB_Bilinear:
-                    exp.flags = (exp.flags & ~0x800) | 0x400;
+                    exp.flags = (exp.flags & ~MATERIAL_POINT) | MATERIAL_BILINEAR;
                     break;
                 case MDB_PointFilter:
-                    exp.flags = (exp.flags & ~0x400) | 0x800;
+                    exp.flags = (exp.flags & ~MATERIAL_BILINEAR) | MATERIAL_POINT;
                     break;
                 case MDB_Flag4000:
-                    exp.flags |= 0x4000;
+                    exp.flags |= MATERIAL_4000;
                     break;
                 case MDB_Flag8000:
-                    exp.flags = (exp.flags & ~0x10000) | 0x8000;
+                    exp.flags = (exp.flags & ~MATERIAL_10000) | MATERIAL_8000;
                     break;
                 case MDB_Flag10000:
-                    exp.flags = (exp.flags & ~0x8000) | 0x10000;
+                    exp.flags = (exp.flags & ~MATERIAL_8000) | MATERIAL_10000;
                     break;
                 case MDB_Flag20000:
-                    exp.flags |= 0x20000;
+                    exp.flags |= MATERIAL_20000;
                     break;
                 case MDB_Flag80000:
-                    exp.flags = (exp.flags & ~0x100000) | 0x80000;
+                    exp.flags = (exp.flags & ~MATERIAL_100000) | MATERIAL_80000;
                     break;
                 case MDB_Flag200000:
-                    exp.flags = (exp.flags & ~0x400000) | 0x200000;
+                    exp.flags = (exp.flags & ~MATERIAL_400000) | MATERIAL_200000;
                     break;
                 case MDB_Opacity:
                     exp.dstBlend = file->readInt();
-                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    exp.flags = (exp.flags & ~(MATERIAL_BLEND | MATERIAL_NO_FOG)) | MATERIAL_NO_BLEND | MATERIAL_FOG;
                     break;
                 case MDB_Opacity2:
                     exp.dstBlend = file->readInt();
-                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    exp.flags = (exp.flags & ~(MATERIAL_BLEND | MATERIAL_NO_FOG)) | MATERIAL_NO_BLEND | MATERIAL_FOG;
                     break;
                 case MDB_Opacity3:
                     exp.dstBlend = file->readInt();
-                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    exp.flags = (exp.flags & ~(MATERIAL_BLEND | MATERIAL_NO_FOG)) | MATERIAL_NO_BLEND | MATERIAL_FOG;
                     break;
                 case MDB_Opacity4:
                     exp.dstBlend = file->readInt();
-                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    exp.flags = (exp.flags & ~(MATERIAL_BLEND | MATERIAL_NO_FOG)) | MATERIAL_NO_BLEND | MATERIAL_FOG;
                     break;
                 case MDB_Opacity5:
                     exp.dstBlend = file->readInt();
-                    exp.flags = (exp.flags & ~0x2100) | 0x1200;
+                    exp.flags = (exp.flags & ~(MATERIAL_BLEND | MATERIAL_NO_FOG)) | MATERIAL_NO_BLEND | MATERIAL_FOG;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -301,7 +301,7 @@ void GolMaterialDatabase::loadMaterials() {
             do {
                 material = getMaterial(i);
             } while (0);
-            if (material->flags & 1) {
+            if (material->flags & MATERIAL_LOADED) {
                 continue;
             }
             source->getSettings(i, &exp);
@@ -313,7 +313,7 @@ void GolMaterialDatabase::loadMaterials() {
     } else {
         for (i = 0; i < count; i++) {
             GolMaterial* material = getMaterial(i);
-            if (material->flags & 1) {
+            if (material->flags & MATERIAL_LOADED) {
                 continue;
             }
             loadMaterial(i);

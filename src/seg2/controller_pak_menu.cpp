@@ -9,6 +9,7 @@
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/controller_pak_menu.h"
 #include "src/seg2/text_renderer.h"
+#include "types/gol_stream.h"
 
 // How long the delete result stays shown.
 s32 sPakMessageTime = 2000;
@@ -86,7 +87,7 @@ s32 ControllerPakMenu::render() {
     text->scale = 0.8f;
     text->color = 1;
     while (i < 16) {
-        char buf[0x200];
+        char buf[512];
         sprintf(buf, "%d.", i + 1);
         text->align = 0;
         if (i == cursor) {
@@ -112,7 +113,7 @@ s32 ControllerPakMenu::render() {
 }
 
 void ControllerPakMenu::drawFreePages(TextRenderer* text) {
-    char buf[0x20];
+    char buf[32];
     text->scale = 0.8f;
     sprintf(buf, "Free Pages %d", freePages);
     text->align = 1;
@@ -122,7 +123,7 @@ void ControllerPakMenu::drawFreePages(TextRenderer* text) {
 
 // The delete dialogue, or the free pages and the buttons' help.
 void ControllerPakMenu::drawDialogue() {
-    char buf[0x68];
+    char buf[104];
     TextRenderer* text = gTextRenderer;
     text->align = 1;
     text->color = 3;
@@ -202,7 +203,7 @@ void ControllerPakMenu::advance(s32 dt) {
         readNotes(pak);
         refresh = 0;
     }
-    if (pak->state == 0x13) {
+    if (pak->state == IOERR_NEW_PAK) {
         paks->notePakChange(1);
         readNotes(pak);
     }
@@ -302,7 +303,7 @@ void ControllerPakMenu::deleteNote() {
         return;
     }
     PakSaveMenu* paks = gPakSaveMenu;
-    char name[0x18];
+    char name[24];
     sprintf(name, entries[cursor].name);
     PakFileSystem* pak = paks->getPak();
     pak->deleteFile(name);

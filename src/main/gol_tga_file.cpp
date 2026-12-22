@@ -14,7 +14,7 @@ char* gTgaExtension = ".tga";
 
 void GolTgaFile::readHeader() {
     s32 dummy;
-    u8 hdr[0x12];
+    u8 hdr[18];
 
     if (this->file.readAt(0, hdr, 0x12, &dummy) != 0) {
         __assert("", NULL, 0, NULL);
@@ -213,7 +213,7 @@ void GolTgaFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
         this->mapPalette(dstSurface->getPalette(), transColor);
     }
 
-    dstSurface->lock(&dstPtr, &stride, 3);
+    dstSurface->lock(&dstPtr, &stride, LOCK_READ | LOCK_WRITE);
     step = stride;
     fileOff = this->dataOffset;
 
@@ -396,7 +396,7 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
         r = 0;
         while (r < dstSurface->rowCount) {
             GolSurface* tile = dstSurface->getTile(c, r);
-            tile->lock(&ptrArr[c * dstSurface->rowCount + r], &lockPitch, 3);
+            tile->lock(&ptrArr[c * dstSurface->rowCount + r], &lockPitch, LOCK_READ | LOCK_WRITE);
             pitchArr[c * dstSurface->rowCount + r] = lockPitch;
             r++;
         }
@@ -525,10 +525,10 @@ void GolTgaFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
         }
     }
 
-    s32 flags = dstSurface->flags & ~6;
-    dstSurface->flags = flags | 8;
-    if (!((flags | 8) & 0x30)) {
-        dstSurface->flags = flags | 0x18;
+    s32 flags = dstSurface->flags & ~(MATERIAL_FLAT | MATERIAL_SMOOTH);
+    dstSurface->flags = flags | MATERIAL_TEXTURED;
+    if (!((flags | MATERIAL_TEXTURED) & (MATERIAL_DECAL | MATERIAL_MODULATE))) {
+        dstSurface->flags = flags | MATERIAL_TEXTURED | MATERIAL_DECAL;
     }
 }
 

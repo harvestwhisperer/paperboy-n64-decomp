@@ -48,6 +48,8 @@
 #include "src/seg2/camera_input.h"
 #include "src/seg2/dmb_reader.h"
 #include "src/seg2/game_state.h"
+#include "ids/objects.h"
+#include "types/input/input_device.h"
 
 char D_80125890[] = ":*";
 GameSession* gGameSession = NULL;
@@ -88,18 +90,18 @@ void GameSession::func_800BFA7C() {
 void GameSession::func_800BFA74(s32, s32) {
 }
 
-// Whether `pad` holds A (0x3000000F) or Start (0x3000000C).
+// Whether `pad` holds A or Start.
 static inline u8 holdsAOrStart(ControllerDevice* pad) {
-    if (pad->getButtonState(0x3000000F)) {
+    if (pad->getButtonState(INPUT_PAD_A)) {
         return 1;
     }
-    if (pad->getButtonState(0x3000000C)) {
+    if (pad->getButtonState(INPUT_PAD_START)) {
         return 1;
     }
     return 0;
 }
 
-// Whether controller 0 holds button 0x3000000F or 0x3000000C.
+// Whether controller 0 holds A or Start.
 s32 GameSession_IsAOrStartHeld(void) {
     ControllerDevice* pad = gGameContextPtr->app->getControllerSystem()->entries[0];
     if (pad == NULL) {
@@ -124,8 +126,8 @@ static inline void getTrackName(LevelInfo* level, char* out) {
 // the level table of the difficulty, a demo (`demos\<name>`), the level's track object, the free
 // and chase cameras, the message dispatcher and the input handlers (player, two cameras, menu).
 void GameSession::create(const char* name, s32 arg) {
-    char ocbName[0x20];
-    char uiName[0x20];
+    char ocbName[32];
+    char uiName[32];
     GameContext* game = gGameContextPtr;
     GolRenderDevice* device = game->app->renderDevice;
     this->game = game;
@@ -228,7 +230,7 @@ void GameSession::create(const char* name, s32 arg) {
     if (sub->playingDemo != 0) {
         demoRecording = new DemoRecording;
         demoRecording->clearFinished();
-        char demo[0x20] = "demos\\";
+        char demo[32] = "demos\\";
         strcat(demo, sub->demoName);
         Dmb_Read(demo);
         sub->levelIndex = demoRecording->level;
@@ -240,14 +242,14 @@ void GameSession::create(const char* name, s32 arg) {
     ObjectDesc* desc = objectDescs->add();
     char base[8];
     if (state->loadsLevelData()) {
-        char trackDir[0x50];
-        char dir[0x20];
+        char trackDir[80];
+        char dir[32];
         getTrackName(info, base);
         Name8_Copy(desc->name, base);
         Name8_Copy(desc->script, "TRACK");
         Name8_ToBaseName(desc->names[0].name[0], desc);
         ObjectRecord* rec = records->add(desc);
-        desc->objectClass = 0x14;
+        desc->objectClass = OBJCLASS_COLLIDE;
         desc->passThrough = 1;
         desc->isTrack = 1;
         desc->alwaysActive = 1;
@@ -274,14 +276,15 @@ void GameSession::create(const char* name, s32 arg) {
     freeCamera->smoothedPos = pos;
     freeCamera->viewForward = dir;
     if (gPlayer != NULL) {
-        chaseCamera = (ChaseCamera*)objects->makeObject(records->add(objectDescs->findByClass(0x18)), 1);
+        chaseCamera = (ChaseCamera*)objects->makeObject(
+            records->add(objectDescs->findByClass(OBJCLASS_CHASE_CAMERA)), 1);
         chaseCamera->setPassThrough();
         chaseCamera->follow((ScriptedObject*)gPlayer);
         f32 farClip = this->levels->getFarClip((u8)sub->levelIndex);
         sub->farClip = farClip;
         GolCameraBase* camera = chaseCamera->camera;
         camera->farClip = farClip;
-        camera->flags |= 2;
+        camera->flags |= CAMERA_PROJ_DIRTY;
         cameraRig->setDriver(0, chaseCamera);
         cameraRig->selectDriver(0);
     }

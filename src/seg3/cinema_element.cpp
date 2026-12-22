@@ -12,7 +12,7 @@
 // (AttachModel) or bsp model (AttachBsp) it is attached to, by name.
 void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 token) {
     char name[8];
-    char msg[0x40];
+    char msg[64];
 
     parser->nextToken();
     strncpy(name, (char*)parser->stringValue, 8);
@@ -45,7 +45,7 @@ void CinemaElement::parseModel(GolFileParser* parser, CinemaScene* player, u32 t
             }
             break;
         default:
-            parser->parseError(0);
+            parser->parseError(PARSEERR_SYNTAX);
             break;
     }
 }

@@ -23,7 +23,7 @@ u8* gDefaultCharSet = (u8*)"!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRS
 
 static GolPalettedTexture sFontTexture;
 // The glyph indices of the run being drawn.
-static u8 sGlyphIndexBuf[0x80];
+static u8 sGlyphIndexBuf[128];
 
 void GolFontBase::setFlags(u16 arg1) {
     this->flags = arg1;
@@ -31,7 +31,7 @@ void GolFontBase::setFlags(u16 arg1) {
 
 void GolFontBase::setColorKey(ColorRGBA* arg1) {
     this->colorKey = *arg1;
-    this->flags |= 0x800;
+    this->flags |= TEXTURE_COLOR_KEY_SET;
 }
 
 void GolFontBase::setImageName(Bytes8* arg1) {
@@ -55,7 +55,7 @@ void GolFontBase::setSpacing(s32 arg1) {
 }
 
 s32 GolFontBase::isColorKeyed() {
-    return this->flags & 0x20;
+    return this->flags & TEXTURE_COLOR_KEYED;
 }
 
 void GolFontBase::setColor(ColorRGBA* arg1) {
@@ -94,7 +94,7 @@ void GolFontBase::createFromTable(GolRenderDevice* a1, GolString* str, s32 count
         this->free();
     }
     allocGlyphs(count + 1);
-    this->glyphs[0].charCode = 0x20;
+    this->glyphs[0].charCode = ' ';
     for (u32 i = 1; i < this->glyphCount; i++) {
         this->glyphs[i].charCode = *str->charAt(i - 1);
     }
@@ -110,16 +110,16 @@ void GolFontBase::createFromCString(const char* a1, GolRenderDevice* a2, u8* col
     }
     if (str == NULL) {
         str = gDefaultCharSet;
-        count = 0x3F;
+        count = 63;
     }
     allocGlyphs(count + 1);
-    this->glyphs[0].charCode = 0x20;
+    this->glyphs[0].charCode = ' ';
     for (u32 i = 1; i < this->glyphCount; i++) {
         this->glyphs[i].charCode = str[i - 1];
     }
-    this->flags = 8;
+    this->flags = TEXTURE_BMP;
     if (color != NULL) {
-        this->flags = 0x28;
+        this->flags = TEXTURE_BMP | TEXTURE_COLOR_KEYED;
         this->colorKey.r = color[0];
         this->colorKey.g = color[1];
         this->colorKey.b = color[2];
@@ -133,13 +133,13 @@ void GolFontBase::createFromString(const char* a1, GolRenderDevice* a2, u8* colo
         this->free();
     }
     allocGlyphs(count + 1);
-    this->glyphs[0].charCode = 0x20;
+    this->glyphs[0].charCode = ' ';
     for (u32 i = 1; i < this->glyphCount; i++) {
         this->glyphs[i].charCode = *str->charAt(i - 1);
     }
-    this->flags = 8;
+    this->flags = TEXTURE_BMP;
     if (color != NULL) {
-        this->flags = 0x28;
+        this->flags = TEXTURE_BMP | TEXTURE_COLOR_KEYED;
         this->colorKey.r = color[0];
         this->colorKey.g = color[1];
         this->colorKey.b = color[2];
@@ -162,7 +162,7 @@ void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
     GolSurfaceFormat fmt;
 
     GolImgFile* ctx;
-    if (this->flags & 0x10) {
+    if (this->flags & TEXTURE_TGA) {
         ctx = &gTgaReader;
     } else {
         ctx = &gBmpReader;
@@ -175,10 +175,10 @@ void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
     sFontTexture.flags = this->flags;
     gFontTexturePtr = &sFontTexture;
 
-    if (this->flags & 0x20) {
+    if (this->flags & TEXTURE_COLOR_KEYED) {
         sFontTexture.colorKey = this->colorKey;
         sFontTexture.colorKey.a = 0;
-        sFontTexture.flags |= 0x800;
+        sFontTexture.flags |= TEXTURE_COLOR_KEY_SET;
     }
 
     gFontTexturePtr->loadImage(arg2, ctx);
@@ -193,7 +193,7 @@ void GolFontBase::build(const char* arg1, GolRenderDevice* arg2) {
     this->createStrips(arg2, &fmt);
 
     blitGlyphs();
-    qsort(this->glyphs, this->glyphCount, 0xC, Font_CompareGlyphs);
+    qsort(this->glyphs, this->glyphCount, sizeof(GolFontBase_Glyph), Font_CompareGlyphs);
 
     gFontTexturePtr->flags = 0;
     gFontTexturePtr->destroy();
@@ -225,7 +225,7 @@ void GolFontBase::measureGlyphs(const char* name) {
     if (ref == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    gFontTexturePtr->lock(&addr, &pitch, 1);
+    gFontTexturePtr->lock(&addr, &pitch, LOCK_READ);
     readReferenceColumn(ref, addr, pitch);
     s32 r = countSeparatorColumns(ref, addr, pitch, 0);
     this->spaceWidth = r;
@@ -370,13 +370,13 @@ void GolFontBase::packStrips(GolRenderDevice* device, GolSurfaceFormat* format) 
     s32 round;
 
     this->stripHeight = device->getMaxTextureHeight(depth);
-    if (this->stripHeight > 0x100) {
-        this->stripHeight = 0x100;
+    if (this->stripHeight > 256) {
+        this->stripHeight = 256;
     }
     if (device->needsPow2Textures()) {
         this->stripWidth = device->getMaxTextureWidth(depth);
-        if (this->stripWidth > 0x100) {
-            this->stripWidth = 0x100;
+        if (this->stripWidth > 256) {
+            this->stripWidth = 256;
         }
     } else {
         this->stripWidth = this->stripHeight;
@@ -468,15 +468,15 @@ void GolFontBase::blitGlyphs() {
     GolSurface* src = this->getStrip(ch);
     rect.top = 0;
     rect.bottom = this->height;
-    gFontTexturePtr->lock(&addr, &pitch, 1);
-    src->lock(&addr, &pitch, 2);
+    gFontTexturePtr->lock(&addr, &pitch, LOCK_READ);
+    src->lock(&addr, &pitch, LOCK_WRITE);
 
     for (u32 i = 0; i < this->glyphCount; i++) {
         if (this->glyphs[i].strip != ch) {
             src->unlock();
             ch = this->glyphs[i].strip;
             src = this->getStrip(ch);
-            src->lock(&addr, &pitch, 2);
+            src->lock(&addr, &pitch, LOCK_WRITE);
         }
         rect.left = this->glyphs[i].x;
         rect.right = rect.left + this->glyphs[i].width;
@@ -728,8 +728,8 @@ void GolFontBase::drawWrapped(GolString* str, GolRenderDevice* device, s32 x, s3
         }
         while (lineStart < pos) {
             wordW = pos - lineStart;
-            if (wordW > 0x80) {
-                wordW = 0x80;
+            if (wordW > 128) {
+                wordW = 128;
             }
             for (wordStart = 0; wordStart < wordW; wordStart++) {
                 sGlyphIndexBuf[wordStart] = findGlyph(*str->charAt(lineStart));
@@ -776,7 +776,7 @@ void GolFontBase::drawCString(u8* str, GolRenderDevice* device, s32 x, s32 y, f3
     u8* s = str;
     while (*s != 0) {
         u32 n = 0;
-        while (*s != 0 && n < 0x80) {
+        while (*s != 0 && n < 128) {
             sGlyphIndexBuf[n] = findGlyph(*s);
             n++;
             s++;
@@ -793,9 +793,9 @@ void GolFontBase::drawString(GolString* str, GolRenderDevice* device, s32 x, s32
         u32 remaining = len;
         while (remaining != 0) {
             u32 n;
-            if (remaining > 0x80) {
-                n = 0x80;
-                remaining -= 0x80;
+            if (remaining > 128) {
+                n = 128;
+                remaining -= 128;
             } else {
                 n = remaining;
                 remaining = 0;

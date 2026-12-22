@@ -179,25 +179,25 @@ void EffectDatabase::releaseAll() {
     for (i = 0; i < count; i++) {
         EffectRecord* rec = records[i];
         switch (rec->type) {
-            case 0x10000:
+            case EFFECT_TYPE1:
                 releaseType1((EffectType1Record*)rec);
                 break;
-            case 0x20000:
+            case EFFECT_TYPE2:
                 releaseType2((EffectType2Record*)rec);
                 break;
-            case 0x30000:
+            case EFFECT_PARTICLE:
                 releaseParticle((ParticleEffectRecord*)rec);
                 break;
-            case 0x70000:
+            case EFFECT_TRAIL:
                 releaseTrail((TrailEffectRecord*)rec);
                 break;
-            case 0x40000:
+            case EFFECT_TYPE4:
                 releaseType4((EffectType4Record*)rec);
                 break;
-            case 0x50000:
+            case EFFECT_MODEL:
                 releaseModel((ModelEffectRecord*)rec);
                 break;
-            case 0x60000:
+            case EFFECT_PALETTE_CYCLE:
                 releasePaletteCycle((PaletteCycleRecord*)rec);
                 break;
         }
@@ -220,25 +220,25 @@ void EffectDatabase::loadUsed() {
     for (i = 0; i < count; i++) {
         EffectRecord* rec = records[i];
         switch (rec->type) {
-            case 0x10000:
+            case EFFECT_TYPE1:
                 loadType1((EffectType1Record*)rec);
                 break;
-            case 0x20000:
+            case EFFECT_TYPE2:
                 loadType2((EffectType2Record*)rec);
                 break;
-            case 0x30000:
+            case EFFECT_PARTICLE:
                 loadParticle((ParticleEffectRecord*)rec);
                 break;
-            case 0x70000:
+            case EFFECT_TRAIL:
                 loadTrail((TrailEffectRecord*)rec);
                 break;
-            case 0x40000:
+            case EFFECT_TYPE4:
                 loadType4((EffectType4Record*)rec);
                 break;
-            case 0x50000:
+            case EFFECT_MODEL:
                 loadModel((ModelEffectRecord*)rec);
                 break;
-            case 0x60000:
+            case EFFECT_PALETTE_CYCLE:
                 loadPaletteCycle((PaletteCycleRecord*)rec);
                 break;
         }
@@ -269,7 +269,7 @@ void EffectDatabase::loadParticle(ParticleEffectRecord* rec) {
 
     setTextures(rec, res->acquireTextures(rec->resource));
     setMaterials(rec, trackObjs()->acquireMaterials(rec->resource));
-    handle = res->makeTrackObj(NULL, 0, 0, 0x800, contextId());
+    handle = res->makeTrackObj(NULL, 0, 0, TRACKRES_PARTICLES, contextId());
     systemOf(handle)->init(platform(), device(), 20, 20);
     resources()->lists[2].add(handle);
     setHandle(rec, handle);
@@ -293,7 +293,7 @@ void EffectDatabase::loadTrail(TrailEffectRecord* rec) {
     setMaterials(rec, trackObjs()->acquireMaterials(rec->resource));
     rec->handles = new TrackObj*[rec->count];
     for (i = 0; i < rec->count; i++) {
-        TrackObj* handle = res->makeTrackObj(NULL, 0, 0, 0x1000, contextId());
+        TrackObj* handle = res->makeTrackObj(NULL, 0, 0, TRACKRES_TRAIL, contextId());
         handle->trail->platform = platform();
         resources()->lists[5].add(handle);
         rec->handles[i] = handle;
@@ -326,7 +326,8 @@ void EffectDatabase::loadModel(ModelEffectRecord* rec) {
     TrackObjManager* res = gTrackObjManager;
     TrackObj* handle;
 
-    handle = res->makeTrackObj(gObjectDescDb->find(rec->model), 0, 0, 15, contextId());
+    handle = res->makeTrackObj(gObjectDescDb->find(rec->model), 0, 0,
+                               TRACKRES_MODEL | TRACKRES_MATERIALS | TRACKRES_TEXTURES | TRACKRES_ENTITY, contextId());
     resources()->lists[1].addNamed(rec->name, handle);
     rec->handle = handle;
 }

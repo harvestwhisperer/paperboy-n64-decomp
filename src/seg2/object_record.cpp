@@ -73,7 +73,7 @@ inline ObjectRecord_Props2::ObjectRecord_Props2() {
 
 inline ObjectRecord_Props6::ObjectRecord_Props6() {
     lineCount = 0;
-    for (u32 i = 0; i < 0x8C; i++) {
+    for (u32 i = 0; i < 140; i++) {
         lines[i][0] = 0;
     }
 }
@@ -86,7 +86,8 @@ inline ObjectRecord_Props7::ObjectRecord_Props7() {
 }
 
 ObjectRecord::ObjectRecord()
-    : obj(NULL), desc(NULL), variant(0), id(0xFF), unkA(0), unkC(0), unkE(0), unk44(0), useFlags(0x777), useSubscribers(0),
+    : obj(NULL), desc(NULL), variant(0), id(0xFF), unkA(0), unkC(0), unkE(0), unk44(0),
+      useFlags(USE_ALWAYS), useSubscribers(0),
       unk4B(0), poseAnim(0), poseTime(0), flags(0), numItems(0), numSpheres(0), numBlobs(0), numValues(0), items(NULL),
       spheres(NULL), blobs(NULL), values(NULL) {
     masks[0] = -1;
@@ -132,9 +133,9 @@ void ObjectRecord::setName(const char* s) {
 
 // Sets the variant once.
 void ObjectRecord::setVariantOnce(u8 v) {
-    if (!(flags & 0x4000)) {
+    if (!(flags & GAMEOBJ_VARIANT_SET)) {
         variant = v;
-        flags |= 0x4000;
+        flags |= GAMEOBJ_VARIANT_SET;
     }
 }
 

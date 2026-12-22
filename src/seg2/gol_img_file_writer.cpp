@@ -3,7 +3,7 @@
 #include "src/main/pak_note_name.h"
 
 void GolImgFileWriter::open(const char* filename) {
-    char msg[0x100];
+    char msg[256];
     s32 dot = -1;
     s32 len;
     const char* ext;
@@ -30,7 +30,7 @@ void GolImgFileWriter::open(const char* filename) {
         }
         strcpy(path, filename);
     }
-    err = file.open(path, 5, 0x1000);
+    err = file.open(path, OPEN_WRITE | OPEN_CREATE, 0x1000);
     if (err != 0) {
         strcpy(msg, GolStream::errorMessage(err));
         strcat(msg, "\nFile: ");

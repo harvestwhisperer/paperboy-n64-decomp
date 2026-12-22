@@ -171,7 +171,7 @@ static inline void Billboard_setAnimEntry(N64Billboard* b, GolModelMaterialTable
 
 // Makes a billboard turn about `axis`.
 static inline void Billboard_setAxis(N64Billboard* b, Vec3f* axis) {
-    b->flags |= 2;
+    b->flags |= BILLBOARD_HAS_AXIS;
     b->axis = *axis;
 }
 
@@ -249,7 +249,7 @@ void N64Scene::loadResources() {
     if (billboardCount != 0) {
     for (i = 0; i < billboardCount; i++) {
         f32 radius = billboardDescs[i].radius * billboardDescs[i].radius;
-        if (billboardDescs[i].flags & 4) {
+        if (billboardDescs[i].flags & BILLBOARD_ANIMATED) {
             if (billboardDescs[i].frameTable >= materialTableCount) {
                 __assert("", NULL, 0, NULL);
             }
@@ -269,7 +269,7 @@ void N64Scene::loadResources() {
             billboards[i].setImage(material, billboardDescs[i].width, billboardDescs[i].height, radius);
         }
         billboards[i].setPosition(&billboardDescs[i].pos);
-        if (billboardDescs[i].flags & 2) {
+        if (billboardDescs[i].flags & BILLBOARD_HAS_AXIS) {
             Billboard_setAxis(&billboards[i], &billboardDescs[i].axis);
         }
         bindBillboardTrack(&billboards[i], &billboardDescs[i]);

@@ -21,12 +21,18 @@ class SoundVoice {
     virtual class MusSoundBank* getBank() = 0;
 };
 
+// MusSoundVoice::flags bits.
+#define MUSVOICE_IN_USE 0x1
+#define MUSVOICE_PLAYING 0x2
+#define MUSVOICE_LOOPING 0x4
+#define MUSVOICE_PAUSED 0x8
+
 // A sound effect voice: one libmus effect handle of a sound bank (mus_sound_voice).
 class MusSoundVoice : public SoundVoice {
   public:
     /* 0x04 */ class MusSoundBank* bank;
     /* 0x08 */ MusSoundVoice* next;
-    /* 0x0C */ s32 flags;  // 1 in use, 2 playing, 4 looping, 8 paused
+    /* 0x0C */ s32 flags;  // MUSVOICE_*
     /* 0x10 */ s32 volume; // 0..0x100
     /* 0x14 */ s32 pan;    // 0..0x100
     /* 0x18 */ f32 freqOffset;

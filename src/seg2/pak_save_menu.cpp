@@ -19,6 +19,8 @@
 #include "src/seg2/level_table.h"
 #include "src/seg2/player.h"
 #include "types/route.h"
+#include "ids/levels.h"
+#include "types/gol_stream.h"
 #define SAVE_FILE "PBOY.1"
 #define SAVE_SIZE 0xC00
 
@@ -401,7 +403,7 @@ s32 PakSaveMenu::isPakDamaged() {
     pak->getFreeBlocks(buf);
     s32 state = pak->getState();
     s32 status = paks->getSystem()->tryInitAccessory(pak->getPfs(), port);
-    if ((state == 0x13 && pakDamaged == 0) || (pakDamaged != 0 && status != 10 && status != 1)) {
+    if ((state == IOERR_NEW_PAK && pakDamaged == 0) || (pakDamaged != 0 && status != 10 && status != 1)) {
         pakDamaged = 0;
         notePakChange(TRUE);
     }
@@ -627,7 +629,7 @@ void PakSaveMenu::buildSaveImage() {
 
     s32 routes = 0;
     s32 bonuses = 0;
-    for (i = 0; i < 0x1C; i++) {
+    for (i = 0; i < LEVEL_COUNT; i++) {
         LevelInfo* level = levelAt(gLevelTable, i);
         if (level->kind == 0) {
             LevelRecord* rec = &gGameSubContext->levelRecords[i];
@@ -652,13 +654,13 @@ void PakSaveMenu::buildSaveImage() {
     }
 
     char names[SAVE_NAME_COUNT][SAVE_NAME_LENGTH];
-    char name[0x10];
+    char name[16];
     for (i = 0; i < SAVE_NAME_COUNT; i++) {
         names[i][0] = '\0';
     }
     i = 0;
     LevelRecord* records = sub->levelRecords;
-    for (; i < 0x1C; i++) {
+    for (; i < LEVEL_COUNT; i++) {
         LevelRecord* rec = &records[i];
         for (s32 k = 0; k < 5; k++) {
             strcpy(name, rec->entries[(u8)k].name);
@@ -685,7 +687,7 @@ void PakSaveMenu::buildSaveImage() {
         char* to = image.names[i];
         strcpy(to, names[i]);
     }
-    for (i = 0; i < 0x1C; i++) {
+    for (i = 0; i < LEVEL_COUNT; i++) {
         for (s32 k = 0; k < 5; k++) {
             PakSaveMenu_SaveScore* score = scoreAt(&image, i, k);
             score->score = records->entries[(u8)k].score;
@@ -721,11 +723,11 @@ void PakSaveMenu::buildSaveImage() {
     image.throwAngle = settings->getThrowAngle();
     image.turnSensitivity = settings->turnSensitivity;
     u32 m;
-    for (m = 0; m < 0x1C; m++) {
+    for (m = 0; m < LEVEL_COUNT; m++) {
         u32 value = settings->goalMet[(u8)m];
         image.goalMet[m] = value;
     }
-    for (m = 0; m < 0x1C; m++) {
+    for (m = 0; m < LEVEL_COUNT; m++) {
         u32 value = sub->levelUnlocked[(u8)m];
         image.levelUnlocked[m] = value;
     }
@@ -734,7 +736,7 @@ void PakSaveMenu::buildSaveImage() {
         image.records[m].coins = sub->levelRecords[m].coins;
         image.records[m].bestGrade = sub->levelRecords[m].bestGrade;
         m++;
-    } while (m < 0x1C);
+    } while (m < LEVEL_COUNT);
     image.unlockTotal = sub->unlockTotal;
     image.magic = 12345;
     memset(save, 0, SAVE_SIZE);
@@ -783,7 +785,7 @@ void PakSaveMenu::applySaveImage() {
     Route* houses = gRoute;
     s32 routes = 0;
     s32 bonuses = 0;
-    for (i = 0; i < 0x1C; i++) {
+    for (i = 0; i < LEVEL_COUNT; i++) {
         LevelInfo* level = levelAt(levels, i);
         if (level->kind == 0) {
             LevelRecord* rec = &ctx->levelRecords[i];
@@ -818,7 +820,7 @@ void PakSaveMenu::applySaveImage() {
         strcpy(names[i], name);
     }
     LevelRecord* records = sub->levelRecords;
-    for (i = 0; i < 0x1C; i++) {
+    for (i = 0; i < LEVEL_COUNT; i++) {
         PakSaveMenu_SaveScore* row = image.scores[i];
         LevelRecord* rec = &records[i];
         for (s32 k = 0; k < 5; k++) {
@@ -839,11 +841,11 @@ void PakSaveMenu::applySaveImage() {
     settings->throwAngle = image.throwAngle;
     settings->turnSensitivity = image.turnSensitivity;
     u8 n;
-    for (n = 0; n < 0x1C; n++) {
+    for (n = 0; n < LEVEL_COUNT; n++) {
         u32 value = image.goalMet[n];
         settings->goalMet[n] = value;
     }
-    for (n = 0; n < 0x1C; n++) {
+    for (n = 0; n < LEVEL_COUNT; n++) {
         u32 value = image.levelUnlocked[n];
         sub->levelUnlocked[n] = value;
     }
@@ -852,7 +854,7 @@ void PakSaveMenu::applySaveImage() {
         sub->levelRecords[n].coins = image.records[n].coins;
         sub->levelRecords[n].bestGrade = image.records[n].bestGrade;
         n++;
-    } while (n < 0x1C);
+    } while (n < LEVEL_COUNT);
     sub->unlockTotal = image.unlockTotal;
     sub->buttonLayout = image.buttonLayout;
 }
@@ -970,7 +972,7 @@ void PakSaveMenu::pollPak(s32 dt) {
     PakFileSystem* pak = getPak();
     if (sPakPollTime > 500) {
         rereadPak();
-        if (pak->getState() == 0x13 || pak->getState() == 1) {
+        if (pak->getState() == IOERR_NEW_PAK || pak->getState() == 1) {
             if (isPakReady()) {
                 if (pak->isInactive()) {
                     notePakChange(TRUE);
@@ -1066,7 +1068,7 @@ void PakSaveMenu::rereadPak() {
 void PakSaveMenu::rereadPakStatus() {
     PakFileSystem* pak = paks->getPak(getPort());
     rereadPak();
-    if (pak->getState() == 0x13 || pak->getState() == 1) {
+    if (pak->getState() == IOERR_NEW_PAK || pak->getState() == 1) {
         notePakChange(TRUE);
     }
     lastStatus = pak->getState();

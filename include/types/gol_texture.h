@@ -12,6 +12,20 @@ struct GolResourceName {
 class GolRenderDevice;
 struct GolImgFile;
 
+// GolTexture::flags bits (TiledSurface::texFlags, GolFontBase::flags, GolTextureSource_Info::flags).
+#define TEXTURE_PARAM 0x1
+#define TEXTURE_2 0x2
+#define TEXTURE_FLIPPED 0x4
+#define TEXTURE_BMP 0x8
+#define TEXTURE_TGA 0x10
+#define TEXTURE_COLOR_KEYED 0x20
+#define TEXTURE_40 0x40               // the device's vfunc68
+#define TEXTURE_COLOR_KEY_ALPHA 0x80  // the key colour becomes zero alpha (RENDERDEV_COLOR_KEY_ALPHA)
+#define TEXTURE_100 0x100
+#define TEXTURE_200 0x200
+#define TEXTURE_COLOR_KEY_SET 0x800   // colorKey was given
+#define TEXTURE_1000 0x1000
+
 struct GolTexture : public GolSurface {
     /* 0x30 */ ColorRGBA colorKey;
     /* 0x34 */ u16 param;

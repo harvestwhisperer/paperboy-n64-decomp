@@ -12,6 +12,10 @@ class MoviePlacementEvent;
 class MovieAmbientEvent;
 class MovieLightEvent;
 
+// MovieAmbientEvent::flags and MovieLightEvent::flags bits.
+#define MOVIELIGHT_FLICKERS 0x1
+#define MOVIELIGHT_ON 0x2
+
 // A movie event (movie_event): a named span of a movie's time line, read from a `.cdb` file and
 // started and stopped by the movie (Movie) as its time passes `start` and `end`.
 // While it runs it is on the movie's list of active events (`prev`/`next`). Subclasses:

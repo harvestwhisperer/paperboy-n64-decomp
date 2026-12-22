@@ -87,7 +87,7 @@ static inline GolRenderDevice* renderDevice() {
 
 // ScriptedObject::isAwake, inlined.
 static inline u32 awake(GameObject* obj) {
-    return (obj->flags >> 2) & 1;
+    return GAMEOBJ_BITS(obj)->awake;
 }
 
 static inline s32 difficulty() {
@@ -336,7 +336,7 @@ void GameObjectManager::initRegions(GameObject* obj, u32 mask, ObjectBehavior* o
             continue;
         }
         if (r < obj->getRegionCount()) {
-            obj->getRegion(r)->flags |= 2;
+            obj->getRegion(r)->flags |= REGION_WATCHED;
         }
     }
 }
@@ -355,7 +355,7 @@ void GameObjectManager::func_800F40D4(s32 value) {
 // instances of spawnName (made and removed), and the list entry. `arg` (fromTrackObjDir): the track objects'
 // directories are pushed while loading.
 ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
-    char dirName[0x18];
+    char dirName[24];
     OdbFile* odb = NULL;
     GameObject* obj = NULL;
     ObjectDesc* desc;
@@ -460,7 +460,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
             ds->pop();
             ds->pop();
         }
-        char path[0x18];
+        char path[24];
         char name[8] = "";
         const char* script = rec->script;
         if (script[0] != '\0') {
@@ -472,7 +472,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
             Name8_MakeFileName(path, name, "OBB");
             DirectoryStack* ds = gDirectoryStack;
             ds->push("OBF");
-            if (GolStream::findFile(path) == 8) {
+            if (GolStream::findFile(path) == IOERR_NOT_FOUND) {
                 so->setupScript();
             } else {
                 ObjectBehavior* obb = getObb(name);
@@ -489,7 +489,7 @@ ScriptedObject* GameObjectManager::makeObject(ObjectRecord* rec, s32 arg) {
                 }
                 if (so->hasVar(OBB_VAR_BONUS)) {
                     s32 bonus = so->getVar(OBB_VAR_BONUS);
-                    if (bonus > 0x32) {
+                    if (bonus > 50) {
                         boss = so;
                     }
                 }
@@ -573,7 +573,7 @@ s32 GameObjectManager::indexOf(const char* name) {
 
 // The `.OBB` holder of a name, loaded with the first reference.
 ObjectBehavior* GameObjectManager::getObb(const char* name) {
-    char path[0x18];
+    char path[24];
     Name8_MakeFileName(path, name, "OBB");
     s32 i = indexOf(path);
     if (refs[i] == 0) {
@@ -590,7 +590,7 @@ void GameObjectManager::releaseObb(ObjectBehavior* obb) {
     if (obb != NULL) {
         const char* name = obb->name;
         if (name[0] != '\0') {
-            char path[0x18];
+            char path[24];
             Name8_MakeFileName(path, name, "OBB");
             s32 i = indexOf(path);
             if (--refs[i] == 0) {
@@ -603,7 +603,7 @@ void GameObjectManager::releaseObb(ObjectBehavior* obb) {
 
 // The `.ODB` database of a name, read with the first reference.
 OdbFile* GameObjectManager::getOdb(const char* name) {
-    char path[0x18];
+    char path[24];
     Name8_MakeFileName(path, name, "ODB");
     s32 i = indexOf(path);
     if (refs[i] == 0) {
@@ -619,7 +619,7 @@ OdbFile* GameObjectManager::getOdb(const char* name) {
 // Drops a reference to an `.ODB` database, freeing it with the last.
 void GameObjectManager::releaseOdb(OdbFile* odb) {
     if (odb != NULL && odb->name[0] != '\0') {
-        char path[0x18];
+        char path[24];
         Name8_MakeFileName(path, odb->name, "ODB");
         s32 i = indexOf(path);
         if (--refs[i] == 0) {
@@ -744,7 +744,7 @@ GameObject* GameObjectManager::makeBrightObject(ObjectRecord* rec) {
     BrightObject* obj = new BrightObject;
 
     obj->GameObject::setWorldObject(wo);
-    obj->setBrightness(0x200);
+    obj->setBrightness(512);
     return obj;
 }
 
@@ -802,7 +802,7 @@ void GameObjectManager::makeAllGroups() {
     for (u32 i = 0; i < count;) {
         GameObject* obj = items[i];
         i++;
-        if ((obj->flags >> 5) & 1) {
+        if ((obj->flags >> GAMEOBJ_INSTANCED_SHIFT) & 1) {
             ((ScriptedObject*)obj)->makeGroups();
         }
     }
@@ -811,7 +811,7 @@ void GameObjectManager::makeAllGroups() {
 void GameObjectManager::broadcast(s32 arg) {
     for (u32 i = 0; i < count; i++) {
         GameObject* obj = items[i];
-        if ((obj->flags >> 5) & 1) {
+        if ((obj->flags >> GAMEOBJ_INSTANCED_SHIFT) & 1) {
             ((ScriptedObject*)obj)->handleEvent(arg);
         }
     }
@@ -821,16 +821,16 @@ s32 GameObjectManager::matchesSubscriberCount(GameObject* obj) {
     u16 flags = obj->useFlags;
     u8 n = obj->useSubscribers;
 
-    if (!(flags & 0x7000)) {
+    if (!(flags & (USE_MORE_SUBSCRIBERS | USE_FEWER_SUBSCRIBERS | USE_4000))) {
         return 1;
     }
     Route* route = gRoute;
     route->updateStats();
     u8 count = route->subscribers;
-    if ((flags & 0x1000) && n < count) {
+    if ((flags & USE_MORE_SUBSCRIBERS) && n < count) {
         return 1;
     }
-    if ((flags & 0x2000) && count < n) {
+    if ((flags & USE_FEWER_SUBSCRIBERS) && count < n) {
         return 1;
     }
     return 0;
@@ -841,17 +841,17 @@ s32 GameObjectManager::matchesDifficulty(GameObject* obj) {
 
     switch (difficulty()) {
         case 0:
-            if (flags & 0x100) {
+            if (flags & USE_DIFFICULTY_0) {
                 return 1;
             }
             break;
         case 1:
-            if (flags & 0x200) {
+            if (flags & USE_DIFFICULTY_1) {
                 return 1;
             }
             break;
         case 2:
-            if (flags & 0x400) {
+            if (flags & USE_DIFFICULTY_2) {
                 return 1;
             }
             break;
@@ -886,8 +886,8 @@ void GameObjectManager::slamNearby(GameObject* obj) {
             o->copyPosition(&a);
             obj->copyPosition(&b);
             if (vec3_distSq(&a, &b) < 2500.0f) {
-                msg.set(o, obj, 0x2E);
-                dispatcher->send(msg, 1);
+                msg.set(o, obj, OBB_EV_Slam);
+                dispatcher->send(msg, SEND_TO_FIRST);
             }
         }
     }
@@ -897,7 +897,7 @@ void GameObjectManager::slamNearby(GameObject* obj) {
 void GameObjectManager::retireOutOfMode() {
     for (u32 i = 0; i < count; i++) {
         GameObject* obj = items[i];
-        if (((obj->flags >> 5) & 1) && !isInGameMode(obj)) {
+        if (((obj->flags >> GAMEOBJ_INSTANCED_SHIFT) & 1) && !isInGameMode(obj)) {
             obj->disappear();
             obj->setPassThrough();
             obj->retire();
@@ -910,7 +910,7 @@ u32 GameObjectManager::sumBonus() {
     u32 total = 0;
     for (u32 i = 0; i < count; i++) {
         GameObject* obj = items[i];
-        if (((obj->flags >> 5) & 1) && ((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS) != 0) {
+        if (((obj->flags >> GAMEOBJ_INSTANCED_SHIFT) & 1) && ((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS) != 0) {
             total += ((ScriptedObject*)obj)->getVar(OBB_VAR_BONUS);
         }
     }

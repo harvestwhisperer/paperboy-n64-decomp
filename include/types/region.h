@@ -7,7 +7,12 @@
 
 class GameObject;
 
-// A sphere (centre `pos`, `radius`); attached (flags bit 0) to a parent game object, `pos` is
+// Region::flags bits.
+#define REGION_ATTACHED 0x1     // `pos` is in the frame of `parent`
+#define REGION_WATCHED 0x2      // a script trigger names it
+#define REGION_INSIDE 0x4       // the object is inside
+
+// A sphere (centre `pos`, `radius`); attached (REGION_ATTACHED) to a parent game object, `pos` is
 // an offset in the frame of the parent's world object's entity.
 class Region {
   public:

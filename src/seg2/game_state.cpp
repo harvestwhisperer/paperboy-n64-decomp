@@ -14,6 +14,7 @@
 #include "src/seg3/movie_set.h"
 #include "src/seg3/world.h"
 #include "src/seg3/material_anim.h"
+#include "types/input/input_device.h"
 
 // The one GameState, whether seg3 is loaded, whether its memory is bound as a heap, and that heap.
 GameState* gGameState = NULL;
@@ -41,7 +42,7 @@ void GameState::loadSeg3() {
 }
 
 // Polls the controllers three times, 0.1 s apart; then whether controller 0 holds button
-// 0x3000000C.
+// INPUT_PAD_START.
 s32 GameState_IsStartHeldAtBoot(void) {
     s32 i = 0;
     N64ControllerSystem* controllers = gGameContextPtr->app->getControllerSystem();
@@ -56,7 +57,7 @@ s32 GameState_IsStartHeldAtBoot(void) {
     s32 held;
     if (pad != NULL) {
         controllers->poll(0);
-        held = pad->getButtonState(0x3000000C) != 0;
+        held = pad->getButtonState(INPUT_PAD_START) != 0;
     } else {
         held = 0;
     }

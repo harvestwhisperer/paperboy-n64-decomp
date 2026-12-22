@@ -81,6 +81,7 @@
 #include "types/n64_model.h"
 #include "ultra_gu.h"
 #include "ids/tokens/obb.h"
+#include "ids/levels.h"
 
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
@@ -184,7 +185,7 @@ void RoundHud::draw() {
     TextRenderer* font = gTextRenderer;
     RoundClock* clock = gRoundClock;
     ObjectNameTable* names = gObjectNameTable;
-    char text[0x10];
+    char text[16];
 
     ui->setHudCamera();
     f32 offset;
@@ -256,7 +257,7 @@ void RoundHud::updateTimeWarning() {
     if (sLastClockSecond != left) {
         sLastClockSecond = left;
         if (roundClock()->timed != 0 && left < 11) {
-            gMusicPlayer->setTempoFlag(2);
+            gMusicPlayer->setTempoFlag(TEMPO_CLOCK);
             if (left < 5) {
                 if (left != 0) {
                     time->playSound(0xF2);
@@ -268,21 +269,21 @@ void RoundHud::updateTimeWarning() {
             }
             return;
         }
-        gMusicPlayer->clearTempoFlag(2);
+        gMusicPlayer->clearTempoFlag(TEMPO_CLOCK);
     }
 }
 
 // Draws the time left ("%d:%02d" or "%2d") on "TIME": growing in the last ten seconds, colour
 // 4 under eleven seconds, else 5, shrinking in while the clock starts.
 void RoundHud::drawTime(TextRenderer* font, RoundClock* clock, ObjectNameTable* names) {
-    char text[0x20];
+    char text[32];
     s32 fade = 0;
     s32 left = clock->shown;
     s32 seconds = left;
     if (clock->running == 0) {
         fade = clock->elapsed - clock->limit * 1000;
         fade >>= 4;
-        fade = 0x100 - fade;
+        fade = 256 - fade;
         if (fade <= 0) {
             fade = 1;
         }
@@ -336,7 +337,7 @@ static inline LevelTable* levelTable() {
 // Draws the round's score on "SCOR" and, with no health left and no grade, a hint of two
 // lines from gCrashQuips (changing every two seconds of the clock).
 void RoundHud::drawCrashQuip(TextRenderer* font, ObjectNameTable* names) {
-    char text[0x20];
+    char text[32];
     s32 score = levelTable()->score;
     font->scale = 1.7f;
     s32 subscribers = gGameSubContext->health;
@@ -370,8 +371,8 @@ static inline void awardPoints(Player* player, s32 points) {
 // on "SUB"; the level's grade ("BRONZE!", "SILVER!!", "GOLD!!!") on "TIME"; and a star for each
 // coin found.
 void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
-    char count[0x20];
-    char goal[0x10];
+    char count[32];
+    char goal[16];
     u32 level = gGameSubContext->levelIndex;
     font->align = 0;
     font->scale = 1.5f;
@@ -397,7 +398,7 @@ void RoundHud::drawScore(TextRenderer* font, ObjectNameTable* names) {
             break;
         }
     }
-    if (level == 11 || level == 18 || level == 27) {
+    if (level == 11 || level == 18 || level == LEVEL_COUNT - 1) {
         bossPulse *= 0.96f;
         f32 scale = ihlt->getScale();
         ibos->setScale(bossPulse * scale + scale);
@@ -537,7 +538,7 @@ s32 sLowPaperBlink = 0;
 
 // Draws the papers left (the player's variable 0x37) and the "PAPR" icon; under six they blink.
 void RoundHud::drawPapers(TextRenderer* font, ObjectNameTable* names) {
-    char text[0x20];
+    char text[32];
     u8 papers = gPlayer->getVar(OBB_VAR_PAPERS);
     if (papers == 0) {
         return;
@@ -710,7 +711,7 @@ void RoundHud::drawBonusIcons(ObjectNameTable* names, UiManager* ui) {
 // Fills the bar texture of element `name` to `value` percent: the first 64 palette entries
 // after entry 0 become green up to the value, yellow at it, red after it.
 void RoundHud::setBar(u32 value, u32 max, const char* name) {
-    ColorRGBA colors[0x100];
+    ColorRGBA colors[256];
     ColorRGBA full;
     ColorRGBA empty;
     ColorRGBA edge;
@@ -718,8 +719,8 @@ void RoundHud::setBar(u32 value, u32 max, const char* name) {
     s32 pitch;
     GolTexture* tex = gObjectNameTable->find(name)->obj->obj->materials->getMaterial(0)->texture;
     GolPaletteBase* palette = tex->getPalette();
-    tex->lock(&addr, &pitch, 3);
-    palette->getEntries((u8*)colors, 0, 0x100);
+    tex->lock(&addr, &pitch, LOCK_READ | LOCK_WRITE);
+    palette->getEntries((u8*)colors, 0, 256);
     full.r = 0;
     full.g = 0xFF;
     full.b = 0;
@@ -742,7 +743,7 @@ void RoundHud::setBar(u32 value, u32 max, const char* name) {
             colors[i + 1] = empty;
         }
     }
-    palette->setEntries(colors, 0, 0x100);
+    palette->setEntries(colors, 0, 256);
     tex->unlock();
 }
 

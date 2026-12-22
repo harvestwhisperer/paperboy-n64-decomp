@@ -64,7 +64,7 @@ static inline void vec3_project(Vec3f* out, Vec3f* v, Vec3f* normal, Vec3f* n) {
 }
 
 WanderMotion::WanderMotion() {
-    kind = 0x30;
+    kind = OBB_MS_Wander;
     obj = NULL;
 }
 
@@ -201,7 +201,7 @@ void WanderMotion::update(s32 dt) {
     dist = vec3_length(&toCenter);
     vec3_normalize(&dir, &a);
     vec3_normalize(&toCenter, &b);
-    angle = gAcosTable[(s32)((vec3_dot(&a, &b) + 1.0f) * 511.5f) & 0x3FF];
+    angle = gAcosTable[(s32)((vec3_dot(&a, &b) + 1.0f) * 511.5f) & (ACOS_TABLE_SIZE - 1)];
     if (returning == 0 && radius < dist) {
         returning = 1;
     }

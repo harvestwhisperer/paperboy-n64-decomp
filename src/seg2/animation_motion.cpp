@@ -62,7 +62,7 @@ static inline void vec3_project(Vec3f* out, Vec3f* v, Vec3f* normal, Vec3f* n) {
 }
 
 AnimationMotion::AnimationMotion() {
-    kind = 0x28;
+    kind = OBB_MS_Animation;
     obj = NULL;
 }
 
@@ -190,7 +190,7 @@ void AnimationMotion::begin() {
     } else {
         u32 anim;
 
-        if (e->flags & 0x20000) {
+        if (e->flags & ENTITY_BLENDING) {
             anim = e->blendAnim;
         } else {
             anim = e->animIndex;

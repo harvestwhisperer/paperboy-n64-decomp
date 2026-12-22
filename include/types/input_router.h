@@ -7,8 +7,12 @@ struct N64ControllerSystem;
 class InputHandler;
 class ControllerDevice;
 
-// The rumble state of one controller port: flags 1 = the port has a rumble pak (pakInit
-// succeeded), 2 = rumbling, 4 = paused; the time left and the strength of the current rumble.
+// InputRouter_Port::flags bits.
+#define RUMBLE_HAS_PAK 0x1      // the port has a rumble pak (pakInit succeeded)
+#define RUMBLE_ON 0x2
+#define RUMBLE_PAUSED 0x4
+
+// The rumble state of one controller port: its RUMBLE_* flags, the time left and the strength of the current rumble.
 struct InputRouter_Port {
     /* 0x0 */ u32 flags;
     /* 0x4 */ s32 timer;
@@ -17,22 +21,22 @@ struct InputRouter_Port {
     InputRouter_Port();
     ~InputRouter_Port();
     s32 hasPak() {
-        if (flags & 1) {
+        if (flags & RUMBLE_HAS_PAK) {
             return TRUE;
         }
         return FALSE;
     }
-    u32 isRumbling() { return flags & 2; }
-    u32 isPaused() { return flags & 4; }
+    u32 isRumbling() { return flags & RUMBLE_ON; }
+    u32 isPaused() { return flags & RUMBLE_PAUSED; }
     void setHasPak(s32 on) {
         if (on) {
-            flags |= 1;
+            flags |= RUMBLE_HAS_PAK;
         } else {
-            flags &= ~1;
+            flags &= ~RUMBLE_HAS_PAK;
         }
     }
-    void setPaused() { flags |= 4; }
-    void clearPaused() { flags &= ~4; }
+    void setPaused() { flags |= RUMBLE_PAUSED; }
+    void clearPaused() { flags &= ~RUMBLE_PAUSED; }
 };
 SIZE_ASSERT(InputRouter_Port, 0xC);
 

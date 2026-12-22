@@ -6,6 +6,12 @@
 
 class MusSoundSource;
 
+// CinemaPositionalSound::flags bits.
+#define CINESOUND_POSITION 0x1      // at `pos`
+#define CINESOUND_FOLLOW_OBJECT 0x2
+#define CINESOUND_JOINT 0x4         // at joint `joint`
+#define CINESOUND_PLAYING 0x8
+
 // A positioned sound scene element (cinema_positional_sound): the sound element's effect played as a sound
 // source (MusSoundSource) at a fixed position, at the attached object or at a joint of the
 // attached jointed model, following it while it plays.
@@ -15,7 +21,7 @@ class CinemaPositionalSound : public CinemaSound {
     /* 0x34 */ f32 minDist;  // token 0x37
     /* 0x38 */ f32 maxDist;  // token 0x38
     /* 0x3C */ Vec3f pos;    // token 0x39
-    /* 0x48 */ s32 flags;    // 1: at `pos` (0x39), 2: at the object (0x3A), 4: at joint `joint` (0x3B), 8: playing
+    /* 0x48 */ s32 flags;    // CINESOUND_*
     /* 0x4C */ s32 joint;
 
     CinemaPositionalSound();

@@ -26,62 +26,62 @@ void GolAnimatedEntity::setBlendFrame(f32 frame) {
 }
 
 s32 GolAnimatedEntity::isPlaying() {
-    return flags & 0x10000;
+    return flags & ENTITY_PLAYING;
 }
 
 s32 GolAnimatedEntity::isBlending() {
-    return flags & 0x20000;
+    return flags & ENTITY_BLENDING;
 }
 
 s32 GolAnimatedEntity::isLoopSet() {
-    return flags & 0x40000;
+    return flags & ENTITY_LOOPING;
 }
 
 s32 GolAnimatedEntity::isLooping() {
-    return flags & 0x40000;
+    return flags & ENTITY_LOOPING;
 }
 
 s32 GolAnimatedEntity::isNextLooping() {
-    return flags & 0x400000;
+    return flags & ENTITY_NEXT_LOOPING;
 }
 
 s32 GolAnimatedEntity::isCurrentLooping() {
-    if (!(flags & 0x20000)) {
-        return flags & 0x40000;
+    if (!(flags & ENTITY_BLENDING)) {
+        return flags & ENTITY_LOOPING;
     }
-    return flags & 0x400000;
+    return flags & ENTITY_NEXT_LOOPING;
 }
 
 void GolAnimatedEntity::startPlaying() {
-    flags |= 0x10000;
+    flags |= ENTITY_PLAYING;
 }
 
 void GolAnimatedEntity::stopPlaying() {
-    flags &= ~0x10000;
+    flags &= ~ENTITY_PLAYING;
 }
 
 void GolAnimatedEntity::setLoop() {
-    flags |= 0x40000;
+    flags |= ENTITY_LOOPING;
 }
 
 void GolAnimatedEntity::clearLoop() {
-    flags &= ~0x40000;
+    flags &= ~ENTITY_LOOPING;
 }
 
 void GolAnimatedEntity::func_8002024C() {
-    flags |= 0x200000;
+    flags |= ENTITY_200000;
 }
 
 void GolAnimatedEntity::func_80020234() {
-    flags &= ~0x200000;
+    flags &= ~ENTITY_200000;
 }
 
 // Queues animation `anim` to start when the current one ends.
 void GolAnimatedEntity::queueAnim(u16 anim, s32 loop) {
     blendAnim = anim;
-    flags = (flags & ~0x4E0000) | 0x100000;
+    flags = (flags & ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_NEXT_LOOPING)) | ENTITY_QUEUED;
     if (loop) {
-        flags |= 0x400000;
+        flags |= ENTITY_NEXT_LOOPING;
     }
 }
 
@@ -90,12 +90,12 @@ u16 GolAnimatedEntity::getAnim() {
 }
 
 u16 GolAnimatedEntity::getCurrentAnim() {
-    return (flags & 0x20000) ? blendAnim : animIndex;
+    return (flags & ENTITY_BLENDING) ? blendAnim : animIndex;
 }
 
 s32 GolAnimatedEntity::getNextAnim() {
     s32 a = -1;
-    if (flags & 0x120000) {
+    if (flags & (ENTITY_BLENDING | ENTITY_QUEUED)) {
         a = blendAnim;
     }
     return a;
@@ -118,7 +118,7 @@ f32 GolAnimatedEntity::getSpeed() {
 }
 
 f32 GolAnimatedEntity::getCurrentSpeed() {
-    return (flags & 0x20000) ? blendSpeed : speed;
+    return (flags & ENTITY_BLENDING) ? blendSpeed : speed;
 }
 
 void GolAnimatedEntity::setSpeed(f32 v) {
@@ -134,7 +134,7 @@ f32 GolAnimatedEntity::getTime() {
 }
 
 f32 GolAnimatedEntity::getCurrentTime() {
-    return (flags & 0x20000) ? blendTime : time;
+    return (flags & ENTITY_BLENDING) ? blendTime : time;
 }
 
 f32 GolAnimatedEntity::getFrame() {
@@ -142,11 +142,11 @@ f32 GolAnimatedEntity::getFrame() {
 }
 
 f32 GolAnimatedEntity::getCurrentFrame() {
-    return (flags & 0x20000) ? blendTime / blendSpeed : time / speed;
+    return (flags & ENTITY_BLENDING) ? blendTime / blendSpeed : time / speed;
 }
 
 s32 GolAnimatedEntity::hasWrapped() {
-    return flags & 0x2000000;
+    return flags & ENTITY_WRAPPED;
 }
 
 GolSkeletonBase* GolAnimatedEntity::getSkeleton(s32 index) {
@@ -177,7 +177,7 @@ void GolAnimatedEntity::setup(N64Skeleton* skel, GolAnimationTable* set, f32 rad
     skeleton[0] = skel;
     animSet[0] = set;
     scale = 1.0f;
-    flags |= 1;
+    flags |= ENTITY_HAS_MODEL;
 }
 
 void GolAnimatedEntity::reset() {
@@ -244,7 +244,8 @@ void GolAnimatedEntity::setAnimAt(s32 anim, s32 startFrame) {
     animIndex = anim;
     halfExtent = -1.0f;
     animSet[0]->parts[animIndex].getPos((f32*)&target);
-    flags = (flags & ~0x5E0000) | 0x40000;
+    flags = (flags & ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_QUEUED |
+                       ENTITY_NEXT_LOOPING)) | ENTITY_LOOPING;
     speed = animSet[0]->parts[animIndex].speed;
     if (startFrame != 0) {
         time = (f32)startFrame * speed;
@@ -270,14 +271,14 @@ void GolAnimatedEntity::testFrustum(FrustumData* frustum, GolWorldEntity_Frustum
         while (lodDist2[0] < distSq) {
             i++;
             if (i >= N_ANIM_SLOTS) {
-                result->result = 0;
+                result->result = FRUSTUM_OUTSIDE;
                 return;
             }
         }
     }
     result->lod = i;
     if (models[i] == NULL) {
-        result->result = 0;
+        result->result = FRUSTUM_OUTSIDE;
         return;
     }
     if (i != 0) {
@@ -290,8 +291,8 @@ void GolAnimatedEntity::testFrustum(FrustumData* frustum, GolWorldEntity_Frustum
 // Whether a non-looping animation has reached its last frame.
 s32 GolAnimatedEntity::isFinished() {
     s32 done = 0;
-    if ((flags & 0x80000) ||
-        (!(flags & 0x40000) && (f32)(animSet[0]->parts[animIndex].frames - 1) <= time)) {
+    if ((flags & ENTITY_FINISHED) ||
+        (!(flags & ENTITY_LOOPING) && (f32)(animSet[0]->parts[animIndex].frames - 1) <= time)) {
         done = 1;
     }
     return done;
@@ -320,7 +321,7 @@ void GolAnimatedEntity::getEndRotation(s32 index, s32 part, s32 anim, f32* outRo
 }
 
 // Poses skeleton `index` from the current animation (blended with the second one when
-// flags & 0x20000), once per skeleton frame.
+// flags & ENTITY_BLENDING), once per skeleton frame.
 void GolAnimatedEntity::poseSkeleton(s32 index) {
     f32 rot[4];
     f32 blendRot[4];
@@ -337,7 +338,7 @@ void GolAnimatedEntity::poseSkeleton(s32 index) {
     s32 skip = 0;
     s32 hasRot;
 
-    if (!(this->flags & 0x10000) || this->animIndex >= (u32)this->animSet[index]->numParts) {
+    if (!(this->flags & ENTITY_PLAYING) || this->animIndex >= (u32)this->animSet[index]->numParts) {
         skip = 1;
     }
     if (skip) {
@@ -360,19 +361,19 @@ void GolAnimatedEntity::poseSkeleton(s32 index) {
     CmbModelPartTrackData* td = &this->animSet[index]->trackData;
     CmbModelPartData* a = &this->animSet[index]->parts[this->animIndex];
     base = a->trackBase;
-    if (this->flags & 0x40000) {
+    if (this->flags & ENTITY_LOOPING) {
         frames = a->loopFrames;
         t = a->wrapValue(this->time);
     } else {
         frames = a->frames;
         t = this->time;
     }
-    if (this->flags & 0x20000) {
+    if (this->flags & ENTITY_BLENDING) {
         GolAnimationTable* set = this->animSet[index];
         if (this->blendAnim < (u32)set->numParts) {
             CmbModelPartData* b = set->getAnim(this->blendAnim);
             blendBase = b->trackBase;
-            if (this->flags & 0x400000) {
+            if (this->flags & ENTITY_NEXT_LOOPING) {
                 blendFrames = b->loopFrames;
                 blendT = b->wrapValue(this->blendTime);
             } else {
@@ -394,7 +395,7 @@ void GolAnimatedEntity::poseSkeleton(s32 index) {
         CmbModelPartTrack* track = &this->animSet[index]->tracks[base + p];
         s32 hasPos = td->sampleOffset(&pos, track, t, frames);
         hasRot = td->sampleRotation(rot, track, t, frames);
-        if (this->flags & 0x20000) {
+        if (this->flags & ENTITY_BLENDING) {
             CmbModelPartTrack* track2 = &this->animSet[index]->tracks[blendBase + p];
             hasBlendPos = td->sampleOffset(&blendPos, track2, blendT, blendFrames);
             hasBlendRot = td->sampleRotation(blendRot, track2, blendT, blendFrames);
@@ -438,33 +439,33 @@ void GolAnimatedEntity::playAnim(s32 anim, s32 blendFrames, f32 startTime, s32 a
     if (blendFrames == 0) {
         setAnimAt(anim, startTime == 0.0f ? 0 : (s32)(startTime / animSet[0]->parts[animIndex].speed));
         if (!loop) {
-            flags &= ~0x40000;
+            flags &= ~ENTITY_LOOPING;
         }
     } else {
         u16 cur;
-        if (flags & 0x20000) {
+        if (flags & ENTITY_BLENDING) {
             cur = blendAnim;
         } else {
             cur = animIndex;
         }
         if (anim != cur) {
-            if (flags & 0x20000) {
+            if (flags & ENTITY_BLENDING) {
                 speed = blendSpeed;
                 time = blendTime;
                 animIndex = blendAnim;
                 halfExtent = -1.0f;
                 animVel = blendVel;
                 vel = blendVel;
-                if (flags & 0x400000) {
-                    flags |= 0x40000;
+                if (flags & ENTITY_NEXT_LOOPING) {
+                    flags |= ENTITY_LOOPING;
                 } else {
-                    flags &= ~0x40000;
+                    flags &= ~ENTITY_LOOPING;
                 }
             }
             blendAnim = anim;
-            flags = (flags & ~0x580000) | 0x20000;
+            flags = (flags & ~(ENTITY_FINISHED | ENTITY_QUEUED | ENTITY_NEXT_LOOPING)) | ENTITY_BLENDING;
             if (loop) {
-                flags |= 0x400000;
+                flags |= ENTITY_NEXT_LOOPING;
             }
             blendSpeed = animSet[0]->parts[blendAnim].speed;
             blendTime = startTime;
@@ -484,24 +485,24 @@ void GolAnimatedEntity::playAnim(s32 anim, s32 blendFrames, f32 startTime, s32 a
 
 // Advances the animation (and the blend) by dt frames.
 void GolAnimatedEntity::update(s32 dt) {
-    flags &= ~0x2000000;
-    if (flags & 0x10000) {
+    flags &= ~ENTITY_WRAPPED;
+    if (flags & ENTITY_PLAYING) {
         clearPosedFrames();
-        if (flags & 0x20000) {
+        if (flags & ENTITY_BLENDING) {
             f32 fdt = (f32)dt;
             f32 b = blend + fdt * blendRate;
             halfExtent = -1.0f;
             blend = b;
             if (b >= 1.0f) {
-                flags &= ~0x160000;
+                flags &= ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_QUEUED);
                 speed = blendSpeed;
                 time = blendTime;
                 animIndex = blendAnim;
                 animVel = blendVel;
                 vel = blendVel;
                 dt -= (s32)((blend - 1.0f) / blendRate);
-                if (flags & 0x400000) {
-                    flags |= 0x40000;
+                if (flags & ENTITY_NEXT_LOOPING) {
+                    flags |= ENTITY_LOOPING;
                 }
             } else {
                 if (animAdvances != 0) {
@@ -509,7 +510,7 @@ void GolAnimatedEntity::update(s32 dt) {
                     time = t;
                     f32 end = (f32)(animSet[0]->parts[animIndex].frames - 1);
                     if (end < t) {
-                        if (flags & 0x40000) {
+                        if (flags & ENTITY_LOOPING) {
                             end = animSet[0]->parts[animIndex].wrapValue(t);
                         }
                         time = end;
@@ -520,7 +521,7 @@ void GolAnimatedEntity::update(s32 dt) {
                     blendTime = t;
                     f32 end = (f32)(animSet[0]->parts[blendAnim].frames - 1);
                     if (end < t) {
-                        if (flags & 0x400000) {
+                        if (flags & ENTITY_NEXT_LOOPING) {
                             end = animSet[0]->parts[blendAnim].wrapValue(t);
                         }
                         blendTime = end;
@@ -542,24 +543,24 @@ void GolAnimatedEntity::update(s32 dt) {
                 v->z = from->z + d.z;
             }
         }
-        if (!(flags & 0x20000)) {
+        if (!(flags & ENTITY_BLENDING)) {
             f32 t = time + (f32)dt * speed;
             time = t;
             f32 end = (f32)(animSet[0]->parts[animIndex].frames - 1);
             if (end <= t) {
-                if (flags & 0x40000) {
+                if (flags & ENTITY_LOOPING) {
                     f32 w = animSet[0]->parts[animIndex].wrapValue(t);
                     if (w < time) {
-                        flags |= 0x2000000;
+                        flags |= ENTITY_WRAPPED;
                     }
                     time = w;
                 } else {
-                    if (flags & 0x100000) {
+                    if (flags & ENTITY_QUEUED) {
                         setAnim(blendAnim);
                     } else {
                         time = end;
                     }
-                    flags |= 0x80000;
+                    flags |= ENTITY_FINISHED;
                 }
             }
         }
@@ -580,9 +581,9 @@ void GolAnimatedEntity::updateBounds(s32 index) {
     f32 radius;
     f32 radius2;
     f32 s;
-    if (flags & 0x10000) {
+    if (flags & ENTITY_PLAYING) {
         animSet[index]->getBounds(animIndex, &c, &radius);
-        if (flags & 0x20000) {
+        if (flags & ENTITY_BLENDING) {
             animSet[index]->getBounds(blendAnim, &c2, &radius2);
             c.x = (c.x + c2.x) * 0.5f;
             c.y = (c.y + c2.y) * 0.5f;

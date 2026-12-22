@@ -15,6 +15,8 @@
 #include "types/object_name_table.h"
 #include "types/gol_animated_entity.h"
 #include "src/seg2/object_name_table.h"
+#include "ids/levels.h"
+#include "ids/tokens/obb.h"
 
 s32 gSecondsPerSubscriber = 0;
 s32 gPerfectTimeBonus = 0;
@@ -22,7 +24,7 @@ s32 gDeliveryTimeBonus = 0;
 s32 D_8012749C = 0;
 GameSettings* gGameSettings = NULL;
 // Camera zoom preset per level, -1: the player's.
-s8 gLevelZoomOverrides[0x1C] = {
+s8 gLevelZoomOverrides[LEVEL_COUNT] = {
     -1, -1, 4, -1, 4, -1, 2, -1, 3, -1, 2, 0, -1, 3, -1, 2, -1, 1, 4, -1, 4, -1, 1, -1, 3, -1, 1, 4,
 };
 
@@ -64,8 +66,8 @@ void GameSettings::setCameraZoom(u8 v, s8 index) {
 }
 
 GameSettings::GameSettings()
-    : sfxVolume(0x55), musicVolume(0x5A), difficulty(0), unk8(0), girl(0), cameraZoom(1), throwAngle(0x32),
-      turnSensitivity(0x2D) {
+    : sfxVolume(85), musicVolume(90), difficulty(0), unk8(0), girl(0), cameraZoom(1), throwAngle(50),
+      turnSensitivity(45) {
     u8 i;
 
     gGameSettings = this;
@@ -77,7 +79,7 @@ GameSettings::GameSettings()
     unkB8 = 0;
     poseHintDone = 0;
     setDefaultName(this);
-    for (i = 0; i < 0x1C; i++) {
+    for (i = 0; i < LEVEL_COUNT; i++) {
         goalMet[i] = 0;
     }
     roundSummary.clear();
@@ -127,9 +129,9 @@ static inline void setModelAnim(GameObject* e, s32 id) {
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->blendAnim = anim;
-    e->flags &= ~0x4E0000;
-    e->flags |= 0x100000;
-    e->flags |= 0x400000;
+    e->flags &= ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_NEXT_LOOPING);
+    e->flags |= ENTITY_QUEUED;
+    e->flags |= ENTITY_NEXT_LOOPING;
 }
 
 // In the front end (state 1): poses the boy ("BY") and the waving boy ("BYWV") as the paperboy
@@ -140,14 +142,14 @@ void GameSettings::applyCharacterAnims() {
     if (gGameSubContext->getState() == 1) {
         if (girl == 0) {
             e = gObjectNameTable->find("BY");
-            setModelAnim(e, 0xBD);
+            setModelAnim(e, OBB_AS_BOYIDLE);
             e = gObjectNameTable->find("BYWV");
-            setModelAnim(e, 0xBD);
+            setModelAnim(e, OBB_AS_BOYIDLE);
         } else if (girl == 1) {
             e = gObjectNameTable->find("BY");
-            setModelAnim(e, 0xBF);
+            setModelAnim(e, OBB_AS_GIRLIDLE);
             e = gObjectNameTable->find("BYWV");
-            setModelAnim(e, 0xBF);
+            setModelAnim(e, OBB_AS_GIRLIDLE);
         }
     }
 }
@@ -161,21 +163,21 @@ void GameSettings::blendCharacterAnims() {
     if (gGameSubContext->getState() == 1) {
         if (girl == 0) {
             e = gObjectNameTable->find("BY");
-            setModelAnim(e, 0xC0);
-            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
+            setModelAnim(e, OBB_AS_TOBOY);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_BOYIDLE);
             blendTo(e->obj->obj->animEntity, anim);
             e = gObjectNameTable->find("BYWV");
-            setModelAnim(e, 0xC0);
-            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBD);
+            setModelAnim(e, OBB_AS_TOBOY);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_BOYIDLE);
             blendTo(e->obj->obj->animEntity, anim);
         } else if (girl == 1) {
             e = gObjectNameTable->find("BY");
-            setModelAnim(e, 0xBE);
-            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
+            setModelAnim(e, OBB_AS_TOGIRL);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_GIRLIDLE);
             blendTo(e->obj->obj->animEntity, anim);
             e = gObjectNameTable->find("BYWV");
-            setModelAnim(e, 0xBE);
-            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(0xBF);
+            setModelAnim(e, OBB_AS_TOGIRL);
+            anim = (u8)((AnimWorldObject*)e->obj)->data->indexOf(OBB_AS_GIRLIDLE);
             blendTo(e->obj->obj->animEntity, anim);
         }
     }
@@ -205,17 +207,17 @@ u8 GameSettings::getThrowAngle() {
     CheatCodes* c = gCheatCodes;
 
     if (c->sides) {
-        return 0x5A;
+        return 90;
     }
     if (c->fronts) {
         return 0;
     }
     if (c->backward) {
-        return 0xB4;
+        return 180;
     }
     if (c->random) {
-        gRandIndex = (gRandIndex + 1) & 0x3FF;
-        return (gRandTable[gRandIndex] & 0x3F) + 0x1C;
+        gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
+        return (gRandTable[gRandIndex] & 0x3F) + 28;
     }
     return throwAngle;
 }

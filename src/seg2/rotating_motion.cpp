@@ -44,7 +44,7 @@ void RotatingMotion::update(s32 dt) {
 }
 
 RotatingMotion::RotatingMotion() {
-    kind = 0x2B;
+    kind = OBB_MS_Rotating;
     obj = NULL;
     rate = 1.0f;
 }

@@ -93,7 +93,7 @@ void BspTree::load(const char* path, s32 binary) {
                 readVisList(file);
                 break;
             default:
-                file->parseError(0);
+                file->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }
@@ -135,7 +135,7 @@ void BspTree::readNodes(GolFileParser* file) {
             if (file->readInt() < 0) {
                 n->split.back = NONE;
                 if (n->split.front == NONE) {
-                    file->parseError(0x11);
+                    file->parseError(PARSEERR_UNSUPPORTED);
                 }
             } else {
                 s32 v = file->intValue;
@@ -160,7 +160,7 @@ void BspTree::readNodes(GolFileParser* file) {
             n->leaf.visStart = file->readInt();
             n->leaf.visCount = file->readInt();
         } else {
-            file->parseError(0);
+            file->parseError(PARSEERR_SYNTAX);
         }
     }
     file->expectToken(TOKEN_CLOSE_BRACE);
@@ -296,11 +296,11 @@ void BspTree::cullFrustum(FrustumData* frustum, BspTree_Leaf** firstOut, BspTree
             leaf->clip = 1;
             if (leaf->bound >= 0) {
                 s32 result = Frustum_TestBox(frustum, bounds[leaf->bound].v);
-                if (result == 0) {
+                if (result == FRUSTUM_OUTSIDE) {
                     n = &nodes[n->parent];
                     continue;
                 }
-                if (result == 2) {
+                if (result == FRUSTUM_INSIDE) {
                     leaf->clip = 0;
                 }
             }
@@ -758,10 +758,10 @@ void BspTree::cullFrustumVis(FrustumData* frustum, BspTree_Node* node, BspTree_L
         leaf->clip = 1;
         if (leaf->bound >= 0) {
             result = Frustum_TestBox(frustum, bounds[leaf->bound].v);
-            if (result == 0) {
+            if (result == FRUSTUM_OUTSIDE) {
                 continue;
             }
-            if (result == 2) {
+            if (result == FRUSTUM_INSIDE) {
                 leaf->clip = 0;
             }
         }

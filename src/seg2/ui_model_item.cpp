@@ -11,6 +11,7 @@
 #include "src/seg2/game_settings.h"
 #include "src/seg2/ui_commands.h"
 #include "src/seg2/text_renderer.h"
+#include "ids/tokens/obb.h"
 
 // An unused "NULL" of a header's inline function.
 static inline const char* nullName() {
@@ -60,7 +61,7 @@ void UiModelItem::pressCRight() {
 void UiModelItem::reset() {
     UiElement::reset();
     GolAnimatedEntity* e = obj->obj->animEntity;
-    e->flags |= 0x10000;
+    e->flags |= ENTITY_PLAYING;
     obj->obj->animEntity->setAnim(0);
     playCharacterAnim();
 }
@@ -93,17 +94,17 @@ void UiModelItem::focusOut() {
 // Blends the animated entity into animation `anim`.
 static inline void blendTo(GolAnimatedEntity* e, u16 anim) {
     e->blendAnim = anim;
-    e->flags &= ~0x4E0000;
-    e->flags |= 0x100000;
-    e->flags |= 0x400000;
+    e->flags &= ~(ENTITY_BLENDING | ENTITY_LOOPING | ENTITY_FINISHED | ENTITY_NEXT_LOOPING);
+    e->flags |= ENTITY_QUEUED;
+    e->flags |= ENTITY_NEXT_LOOPING;
 }
 
 void UiModelItem::select() {
-    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0xB7);
+    s32 anim = (u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_PRESS);
     if (anim != 0xFF) {
         obj->obj->animEntity->setAnim(anim);
     }
-    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(0x4D);
+    anim = (u8)((AnimWorldObject*)obj)->data->indexOf(OBB_AS_IDLE);
     if (anim != 0xFF) {
         blendTo(obj->obj->animEntity, anim);
     }
@@ -175,12 +176,12 @@ void UiModelItem::playCharacterAnim() {
     if (isCharacterItem(this)) {
         AnimWorldObject* model = (AnimWorldObject*)obj;
         if (gGameSettings->girl == 0) {
-            obj->obj->animEntity->setAnim((u8)model->data->indexOf(0xBD));
-            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xBD);
+            obj->obj->animEntity->setAnim((u8)model->data->indexOf(OBB_AS_BOYIDLE));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_BOYIDLE);
             blendTo(obj->obj->animEntity, anim);
         } else {
-            obj->obj->animEntity->setAnim((u8)model->data->indexOf(0xBF));
-            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(0xBF);
+            obj->obj->animEntity->setAnim((u8)model->data->indexOf(OBB_AS_GIRLIDLE));
+            u8 anim = ((AnimWorldObject*)obj)->data->indexOf(OBB_AS_GIRLIDLE);
             blendTo(obj->obj->animEntity, anim);
         }
     }

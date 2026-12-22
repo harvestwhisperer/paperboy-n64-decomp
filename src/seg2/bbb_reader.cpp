@@ -19,7 +19,7 @@ BbbRecord* Bbb_Read(const char* name) {
     BbbRecord* records;
 
     Name8_MakeFileName(path, name, "BBB");
-    if (GolStream::findFile(path) == 8) {
+    if (GolStream::findFile(path) == IOERR_NOT_FOUND) {
         return NULL;
     }
     parser.selectDriver(path);

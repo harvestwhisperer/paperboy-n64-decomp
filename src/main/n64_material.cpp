@@ -2,10 +2,10 @@
 #include "types/n64_material.h"
 
 void N64Material::load() {
-    if (flags & 1) {
+    if (flags & MATERIAL_LOADED) {
         unload();
     }
-    flags |= 1;
+    flags |= MATERIAL_LOADED;
 }
 
 void N64Material::unload() {

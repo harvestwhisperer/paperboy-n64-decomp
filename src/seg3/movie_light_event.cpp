@@ -7,7 +7,7 @@
 
 void MovieLightEvent::begin(Movie* movie, MovieListener* listener) {
     countdown = onTime;
-    flags |= 2;
+    flags |= MOVIELIGHT_ON;
     movie->addLight(&light);
     MovieEvent::begin(movie, listener);
     if (listener != NULL) {
@@ -26,14 +26,14 @@ void MovieLightEvent::stop(Movie* movie, MovieListener* listener) {
 }
 
 void MovieLightEvent::update(s32 dt) {
-    if (flags & 1) {
+    if (flags & MOVIELIGHT_FLICKERS) {
         if (countdown < (u32)dt) {
-            if (flags & 2) {
-                flags &= ~2;
+            if (flags & MOVIELIGHT_ON) {
+                flags &= ~MOVIELIGHT_ON;
                 countdown = offTime;
                 movie->removeLight(&light);
             } else {
-                flags |= 2;
+                flags |= MOVIELIGHT_ON;
                 countdown = onTime;
                 movie->addLight(&light);
             }
@@ -87,7 +87,7 @@ void MovieLightEvent::read(GolFileParser* p) {
             case CDB_Flicker:
                 onTime = (s32)(p->readInt() * frameMs);
                 offTime = (s32)(p->readInt() * frameMs);
-                flags |= 1;
+                flags |= MOVIELIGHT_FLICKERS;
                 break;
         }
     }

@@ -6,6 +6,24 @@
 
 class Player;
 
+// The player's controls: the event of a press; a release is the next number. The button and stick
+// layouts (gButtonLayout, gStickLayout) hold them, CONTROL_NONE where a button has none.
+#define CONTROL_PAUSE 2
+#define CONTROL_RIGHT 10
+#define CONTROL_LEFT 12
+#define CONTROL_BACK 14
+#define CONTROL_FORWARD 16
+#define CONTROL_ACCELERATE 18
+#define CONTROL_BRAKE 20
+#define CONTROL_HOP 22
+#define CONTROL_POWERUP 24
+#define CONTROL_THROW_LEFT 26
+#define CONTROL_THROW_RIGHT 28
+#define CONTROL_ZOOM 30
+#define CONTROL_LOOK 32
+#define CONTROL_NONE 0xFFFF
+#define CONTROL_RELEASED(control) ((control) + 1)
+
 // The state of the 18 buttons of PlayerInput: an event `e` is button e / 2, pressed when e is
 // even and released when it is odd.
 struct ButtonState {

@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "common.h"
+#include "ids/levels.h"
 #include "PR/os.h"
 #include "types/game_session_base.h"
 #include "types/level_slot_flags.h"
@@ -26,7 +27,7 @@ struct PakFileSystem;
 // A named entry of LevelRecord ("NONE" when built).
 struct LevelHighScore {
     /* 0x00 */ s32 score;
-    /* 0x04 */ char name[0x14];
+    /* 0x04 */ char name[20];
 };
 SIZE_ASSERT(LevelHighScore, 0x18);
 
@@ -71,7 +72,7 @@ struct PakSaveMenu_SaveCheat {
     /* 0x00 */ s32 index;    // CheatEntry::index
     /* 0x04 */ s32 enabled;  // CheatEntry::enabled
     /* 0x08 */ s32 unk8;     // CheatEntry::unk4
-    /* 0x0C */ char name[0xC]; // the cheat's name, entered again on loading
+    /* 0x0C */ char name[12]; // the cheat's name, entered again on loading
 };
 SIZE_ASSERT(PakSaveMenu_SaveCheat, 0x18);
 
@@ -116,7 +117,7 @@ SIZE_ASSERT(PakSaveMenu_SaveRecord, 0x8);
 #define SAVE_NAME_LENGTH 0xE
 
 struct PakSaveMenu_Save {
-    /* 0x000 */ char name[0xC];       // GameSettings::name
+    /* 0x000 */ char name[12];       // GameSettings::name
     /* 0x00C */ u8 padC[8];
     /* 0x014 */ u8 musicVolume;
     /* 0x015 */ s8 cameraZoom;
@@ -128,13 +129,13 @@ struct PakSaveMenu_Save {
     /* 0x01C */ PakSaveMenu_SaveCheat cheats[20];
     /* 0x1FC */ PakSaveMenu_SaveRoute routes[12];
     /* 0x3AC */ PakSaveMenu_SaveBonus bonuses[18];
-    /* 0x43C */ PakSaveMenu_SaveScore scores[0x1C][5]; // LevelRecord::entries
+    /* 0x43C */ PakSaveMenu_SaveScore scores[LEVEL_COUNT][5]; // LevelRecord::entries
     /* 0x89C */ char names[SAVE_NAME_COUNT][SAVE_NAME_LENGTH]; // the high scores' names, each once
     /* 0x928 */ char screen[5];       // GameSubContext::levelSignName
     /* 0x92D */ u8 throwAngle;
     /* 0x92E */ u8 turnSensitivity;            // GameSettings::turnSensitivity
-    /* 0x930 */ u32 goalMet[0x1C]; // GameSettings::goalMet
-    /* 0x9A0 */ u32 levelUnlocked[0x1C];      // GameSubContext::levelUnlocked
+    /* 0x930 */ u32 goalMet[LEVEL_COUNT]; // GameSettings::goalMet
+    /* 0x9A0 */ u32 levelUnlocked[LEVEL_COUNT];      // GameSubContext::levelUnlocked
     /* 0xA10 */ u8 summaryKind;          // GameSettings::roundSummary (RoundSummary), field by field
     /* 0xA11 */ u8 summaryLevel;
     /* 0xA12 */ u8 summaryBestGrade;
@@ -143,7 +144,7 @@ struct PakSaveMenu_Save {
     /* 0xA1C */ s32 summarySecondCoin;
     /* 0xA20 */ u8 summaryDeliveryPct;
     /* 0xA21 */ u8 buttonLayout;            // GameSubContext::buttonLayout
-    /* 0xA24 */ PakSaveMenu_SaveRecord records[0x1C];
+    /* 0xA24 */ PakSaveMenu_SaveRecord records[LEVEL_COUNT];
     /* 0xB04 */ u32 unlockTotal;           // GameSubContext::unlockTotal
     /* 0xB08 */ s32 magic;            // 12345
 };
@@ -207,7 +208,7 @@ SIZE_ASSERT(PakSaveMenu, 0xC24);
 // popped one component at a time, each change copied to GolStream's current directory.
 class DirectoryStack {
   public:
-    /* 0x000 */ char path[0x100];
+    /* 0x000 */ char path[256];
 
     void pop();
     void push(const char* name);
@@ -368,7 +369,7 @@ class GameSubContext {
     /* 0x018 */ u32 headlineRun;
     /* 0x01C */ u32 cinemaRun;
     /* 0x020 */ u32 showAllObjects;
-    /* 0x024 */ u32 levelUnlocked[0x1C]; // 0x24..0x94
+    /* 0x024 */ u32 levelUnlocked[LEVEL_COUNT]; // 0x24..0x94
     /* 0x094 */ u32 unlockTotal;
     /* 0x098 */ LevelRecord* levelRecords;
     /* 0x09C */ CheatCodes* cheats;
@@ -429,7 +430,7 @@ class GameSubContext {
     /* 0x18C */ Vec3f mapEye;             // the map camera's eye
     /* 0x198 */ Vec3f mapScreenEye;       // the map screen's; not cleared by the constructor
     /* 0x1A4 */ Vec3f miniMapOffset;
-    /* 0x1B0 */ char cinemaName[0x400]; // "TITLES"; a level's name is copied in too
+    /* 0x1B0 */ char cinemaName[1024]; // "TITLES"; a level's name is copied in too
     /* 0x5B0 */ u32 stateAfterCinema;
     /* 0x5B4 */ u32 skipCinemas;
     /* 0x5B8 */ u32 unk5B8;

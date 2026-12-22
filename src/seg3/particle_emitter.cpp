@@ -180,7 +180,7 @@ static inline s32 descExpired(EmitterDesc* d, u32 age) {
 }
 
 static inline u16 nextRandom() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return gRandTable[gRandIndex];
 }
 

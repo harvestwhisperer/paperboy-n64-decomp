@@ -38,12 +38,12 @@ Route::~Route() {
 
 // Reads the houses of the level `name` (`levels\<name>.scb`).
 void Route::load(const char* name) {
-    char base[0x10];
+    char base[16];
     for (u32 i = 0; i < 32; i++) {
         houses[i].init();
     }
     Name8_ToString(base, name);
-    char path[0x20] = "levels\\";
+    char path[32] = "levels\\";
     strcat(path, base);
     strcat(path, ".scb");
     Scb_Read(path);

@@ -4,6 +4,7 @@
 #include "types/collision_manager.h"
 #include "src/seg2/collision_manager.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 static inline void vec3_sub(Vec3f* a, Vec3f* b, Vec3f* out) {
     out->x = a->x - b->x;
@@ -56,7 +57,7 @@ void GotoMotion::begin() {
 }
 
 GotoMotion::GotoMotion() {
-    kind = 0x36;
+    kind = OBB_MS_Goto;
     obj = NULL;
 }
 

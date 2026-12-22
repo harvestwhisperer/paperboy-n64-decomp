@@ -8,7 +8,7 @@
 char* gBinParserErrorFormat = "file %s\n";
 
 void GolBinParser::selectDriver(const char* path) {
-    if (this->state & 1) {
+    if (this->state & STREAM_OPEN) {
         this->close();
     }
     const char* ext;
@@ -26,7 +26,7 @@ void GolBinParser::selectDriver(const char* path) {
     if (dotIdx < 0) {
         ext = this->getExtension();
         pathLen += strlen(ext);
-        this->path = pathLen < 0x40 ? this->inlineBuf : new char[pathLen + 1];
+        this->path = pathLen < 64 ? this->inlineBuf : new char[pathLen + 1];
         if (this->path == NULL) {
             __assert("", 0, 0, 0);
         }
@@ -35,20 +35,20 @@ void GolBinParser::selectDriver(const char* path) {
     } else if (this->extension[0] != 0) {
         ext = this->getExtension();
         pathLen += strlen(ext);
-        this->path = pathLen < 0x40 ? this->inlineBuf : new char[pathLen + 1];
+        this->path = pathLen < 64 ? this->inlineBuf : new char[pathLen + 1];
         if (this->path == NULL) {
             __assert("", 0, 0, 0);
         }
         strcpy(this->path, path);
         strcpy(this->path + dotIdx, ext);
     } else {
-        this->path = pathLen < 0x40 ? this->inlineBuf : new char[pathLen + 1];
+        this->path = pathLen < 64 ? this->inlineBuf : new char[pathLen + 1];
         if (this->path == NULL) {
             __assert("", 0, 0, 0);
         }
         strcpy(this->path, path);
     }
-    s32 ret = this->GolStream::open(this->path, 2, 0x1000);
+    s32 ret = this->GolStream::open(this->path, OPEN_READ, 0x1000);
     if (ret != 0) {
         this->ioError(ret);
     }
@@ -86,9 +86,9 @@ s32 GolBinParser::nextToken() {
         switch (token) {
             case TOKEN_STRING: {
                 s32 actualRead;
-                s32 r = this->readAt(this->cursor, this->readBuf, 0x3F, &actualRead);
+                s32 r = this->readAt(this->cursor, this->readBuf, 63, &actualRead);
                 if (r != 0) {
-                    if (r == 0x10) {
+                    if (r == IOERR_EOF) {
                         if (actualRead == 0) {
                             this->currentType = 0;
                             return 0;
@@ -217,10 +217,10 @@ s32 GolBinParser::nextToken() {
                 repeatedType = this->repeatType;
                 idx = repeatedType - TOKEN_STRUCT_BASE;
                 this->inStruct = 0;
-                if (idx < 0x10) {
+                if (idx < 16) {
                     this->structId = idx;
                     if (&this->structDefs[idx][0] == NULL) {
-                        this->parseError(0);
+                        this->parseError(PARSEERR_SYNTAX);
                     }
                     this->structPos = 0;
                     this->inStruct = 1;
@@ -246,10 +246,10 @@ s32 GolBinParser::nextToken() {
             }
             default: {
                 idx = token - TOKEN_STRUCT_BASE;
-                if (idx < 0x10) {
+                if (idx < 16) {
                     this->structId = idx;
                     if (&this->structDefs[idx][0] == NULL) {
-                        this->parseError(0);
+                        this->parseError(PARSEERR_SYNTAX);
                     }
                     this->structPos = 0;
                     this->inStruct = 1;
@@ -316,7 +316,7 @@ s32 GolBinParser::readBytes(s32 nbytes) {
     s32 actualRead;
     s32 ret = this->readAt(this->cursor, this->readBuf, nbytes, &actualRead);
     if (ret != 0) {
-        if (ret == 0x10) {
+        if (ret == IOERR_EOF) {
             if (actualRead == 0) {
                 this->currentType = 0;
                 return 0;
@@ -326,7 +326,7 @@ s32 GolBinParser::readBytes(s32 nbytes) {
         }
     }
     if (actualRead != nbytes) {
-        this->parseError(0);
+        this->parseError(PARSEERR_SYNTAX);
     }
     this->cursor += nbytes;
     return 1;
@@ -340,7 +340,7 @@ void GolBinParser::parseError(s32 code) {
     if (this->path != NULL) {
         s32 total = strlen(this->path) + strlen(gBinParserErrorFormat) + strlen(this->errorMessage(code));
         this->readBuf[0] = 0;
-        if (total < 0xFF) {
+        if (total < 255) {
             sprintf((char*)this->readBuf, gBinParserErrorFormat, this->path);
         }
         strcat((char*)this->readBuf, this->errorMessage(code));

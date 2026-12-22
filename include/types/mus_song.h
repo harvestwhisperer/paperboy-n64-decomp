@@ -10,6 +10,12 @@
 
 class MusMusicBank;
 
+// MusSong::flags bits.
+#define MUSSONG_LOADED 0x1
+#define MUSSONG_PLAYING 0x2
+#define MUSSONG_LOOPING 0x4
+#define MUSSONG_PAUSED 0x8
+
 // A song: a libmus song binary (`<name>.bin`) of a music group (paperboy-n64 `StructWW`).
 class MusSong : public Song {
   public:
@@ -18,7 +24,7 @@ class MusSong : public Song {
     /* 0x0C */ u8* data;
     /* 0x10 */ u32 size;
     /* 0x14 */ musHandle handle;
-    /* 0x18 */ s32 flags;  // 1 loaded, 2 playing, 4 looping, 8 paused
+    /* 0x18 */ s32 flags;  // MUSSONG_*
     /* 0x1C */ s32 volume; // 0..0x100
     /* 0x20 */ s32 pan;    // 0..0x100
     /* 0x24 */ s32 unk24;
@@ -59,7 +65,7 @@ inline void MusSong::setOwner(MusMusicBank* owner) {
 }
 
 inline s32 MusSong::isLoaded() {
-    return this->flags & 1;
+    return this->flags & MUSSONG_LOADED;
 }
 
 inline MusMusicBank* MusSong::getOwner() {

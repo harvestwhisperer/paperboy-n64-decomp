@@ -7,7 +7,7 @@ EffectType1Record::EffectType1Record() {
     unk2C = 0;
     resource[0] = '\0';
     offset.clear();
-    type = 0x10000;
+    type = EFFECT_TYPE1;
 }
 
 EffectType1Record::~EffectType1Record() {
@@ -20,7 +20,7 @@ EffectType2Record::EffectType2Record() {
     unk34 = 0;
     resource[0] = '\0';
     offset.clear();
-    type = 0x20000;
+    type = EFFECT_TYPE2;
 }
 
 EffectType2Record::~EffectType2Record() {

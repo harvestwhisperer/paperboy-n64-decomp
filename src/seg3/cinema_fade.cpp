@@ -23,13 +23,13 @@ void CinemaFade::parseFade(GolFileParser* parser, CinemaScene* player, ScreenFad
             case CEB_Direction:
                 switch (parser->nextToken()) {
                     case CEB_In:
-                        flags |= 1;
+                        flags |= CINEFADE_IN;
                         break;
                     case CEB_Out:
-                        flags |= 2;
+                        flags |= CINEFADE_OUT;
                         break;
                     default:
-                        parser->parseError(0);
+                        parser->parseError(PARSEERR_SYNTAX);
                         break;
                 }
                 break;
@@ -82,9 +82,9 @@ void CinemaFade::resetFade() {
 }
 
 void CinemaFade::begin() {
-    if (flags & 1) {
+    if (flags & CINEFADE_IN) {
         fade = pool->startFade(duration, TRUE, material, NULL);
-    } else if (flags & 2) {
+    } else if (flags & CINEFADE_OUT) {
         fade = pool->startFade(duration, FALSE, material, NULL);
     }
     if (fade != NULL) {

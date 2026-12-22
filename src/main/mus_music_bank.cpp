@@ -38,14 +38,14 @@ MusMusicBank::~MusMusicBank() {
 
 void MusMusicBank::load(const char* arg1) {
     GolFile sp10;
-    char sp40[0x40];
+    char sp40[64];
 
     if (this->isLoaded()) {
         this->unload();
     }
     strcpy(sp40, arg1);
     strcat(sp40, ".mbk");
-    if (sp10.open(sp40, 0xA, 0x1000)) {
+    if (sp10.open(sp40, OPEN_READ | OPEN_SEQUENTIAL, 0x1000)) {
         __assert("", 0, 0, 0);
     }
     this->readSongNames(&sp10);
@@ -141,10 +141,10 @@ MusAudioDriver* MusMusicBank::getDriver() {
 }
 
 void MusMusicBank::readSongNames(RomFile* arg1) {
-    u8 sp10[0x10];
+    u8 sp10[16];
     u32 i;
 
-    if (arg1->read(sp10, 0x10) != 0) {
+    if (arg1->read(sp10, 16) != 0) {
         __assert("", 0, 0, 0);
     }
     this->songCount = atoi((char*)sp10);
@@ -160,7 +160,7 @@ void MusMusicBank::readSongNames(RomFile* arg1) {
     }
     i = 0;
     while (i < this->songCount) {
-        if (arg1->read(sp10, 0x10) != 0) {
+        if (arg1->read(sp10, 16) != 0) {
             __assert("", 0, 0, 0);
         }
         strncpy((char*)this->songNames + i * 8, (char*)sp10, 8);

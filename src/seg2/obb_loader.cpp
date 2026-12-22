@@ -17,7 +17,7 @@
 // The keywords of the scripts (with their tokens), the first-letter index and the flag prepare() fills.
 s32 gObbKeywordsReady = 0;
 
-GolKeywordParser_Entry gObbKeywords[0x21C] = {
+GolKeywordParser_Entry gObbKeywords[540] = {
     { 0, OBB_Variables, "Variables" },
     { 0, OBB_Expressions, "Expressions" },
     { 0, OBB_Regions, "Regions" },
@@ -564,7 +564,7 @@ u32 gObbKeywordIndex[27] = { 0 };
 
 // The name of the keyword with value `value` that starts with `name`, NULL if none.
 const char* Obb_FindKeywordName(s32 value, const char* name) {
-    for (u32 i = 0; i < 0x21C; i++) {
+    for (u32 i = 0; i < 540; i++) {
         if (gObbKeywords[i].value == value) {
             s32 len = strlen(name);
             if (strncmp(name, gObbKeywords[i].name, len) == 0) {
@@ -582,7 +582,7 @@ char* ObbParser::getExtension() {
 ObbParser::ObbParser() {
     alphaIndex = gObbKeywordIndex;
     entries = gObbKeywords;
-    count = 0x21C;
+    count = 540;
     readyFlag = &gObbKeywordsReady;
     prepare();
 }
@@ -634,7 +634,7 @@ static inline void markEffectUsed(EffectDatabase* db, const char* name) {
 // Paths, BehaviorStates and MotionStates (motion state tokens). An object without variables gets
 // VAR_ATTITUDE = 50 and VAR_SUBSCRIBING = 0.
 void Obb_Load(ObjectBehavior* obj, const char* name) {
-    char path[0x18];
+    char path[24];
     u32 token;
 
     obj->setName(name);
@@ -715,13 +715,13 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {
                     while ((token = parser.nextToken()) != TOKEN_CLOSE_BRACE) {
                         switch (token) {
                             case OBB_Time:
-                                obj->timers[i].time = parser.readInt() * 0x21;
+                                obj->timers[i].time = parser.readInt() * 33;
                                 break;
                             case OBB_EVENT:
                                 obj->timers[i].kind = parser.nextToken();
                                 break;
                             case OBB_LoopTime:
-                                obj->timers[i].period = parser.readInt() * 0x21;
+                                obj->timers[i].period = parser.readInt() * 33;
                                 break;
                             case OBB_LoopCount:
                                 obj->timers[i].repeat = parser.readInt();
@@ -892,7 +892,7 @@ void Obb_Load(ObjectBehavior* obj, const char* name) {
         obj->varIds->alloc(2);
         obj->varNames[0] = (s32) "VAR_ATTITUDE";
         obj->varIds->setAt(OBB_VAR_ATTITUDE, 0);
-        obj->varValues[0] = 0x32;
+        obj->varValues[0] = 50;
         obj->varNames[1] = (s32) "VAR_SUBSCRIBING";
         obj->varIds->setAt(OBB_VAR_SUBSCRIBING, 1);
         obj->varValues[1] = 0;

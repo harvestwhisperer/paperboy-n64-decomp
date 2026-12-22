@@ -13,7 +13,7 @@ void N64ColorNormalVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_OPEN_BRACKET);
     s32 count = parser->readInt();
     if (count == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);

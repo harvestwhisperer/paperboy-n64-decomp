@@ -110,7 +110,7 @@ void LevelState::enter() {
     s32 index = sub->levelIndex;
     if (kind == 2 || kind == 4) {
         map->collectMarkers(kind);
-    } else if (index == 0x18) {
+    } else if (index == 24) {
         map->placeHersHouse(kind);
     }
     ui->introRunning = 1;

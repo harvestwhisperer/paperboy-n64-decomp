@@ -2,6 +2,10 @@
 #include "types/n64_controller_system.h"
 #include "src/main/n64_controller_system.h"
 
+// OSContStatus::type of a controller, and the errno bits of a port without an answer.
+#define CONT_STICK_TYPES (CONT_ABSOLUTE | CONT_JOYPORT)
+#define CONT_FAILED (CONT_NO_RESPONSE_ERROR | CONT_OVERRUN_ERROR)
+
 // The requests to the controller thread, by code: 7 queries the controllers, 10 to 23 are the Controller Pak and Rumble Pak
 // calls. sContReplyMsg answers each.
 static OSScMsg sContQueryMsg = { 7 };
@@ -40,8 +44,8 @@ void N64ControllerSystem::setSched(OSSched* s) {
 }
 
 void N64ControllerSystem::init() {
-    memset(connected, 0, 0x10);
-    memset(pads, 0, 0x30);
+    memset(connected, 0, sizeof(connected));
+    memset(pads, 0, sizeof(pads));
     pollReady = 0;
     readIdx = 0;
     writeIdx = 1;
@@ -64,10 +68,10 @@ void N64ControllerSystem::refresh() {
 
 void N64ControllerSystem::startThread() {
     memset(&sContScClient, 0, 8);
-    osCreateMesgQueue(&sContRequestMQ, sContRequestMsgBuf, 0x10);
+    osCreateMesgQueue(&sContRequestMQ, sContRequestMsgBuf, ARRAY_COUNT(sContRequestMsgBuf));
     osCreateMesgQueue(&sContReplyMQ, sContReplyMsgBuf, 1);
     osScAddClient(sched, &sContScClient, &sContRequestMQ);
-    osCreateThread(&thread, 2, &ControllerSystem_ThreadMain, this, &stack[sizeof(stack)], 0x33);
+    osCreateThread(&thread, 2, &ControllerSystem_ThreadMain, this, &stack[sizeof(stack)], 51);
     osStartThread(&thread);
     sContThreadStarted = 1;
 }
@@ -125,11 +129,11 @@ s32 N64ControllerSystem::getChangeCount() {
 }
 
 s32 N64ControllerSystem::isJoyport(s32 i) {
-    return status[i].type & 1;
+    return status[i].type & CONT_ABSOLUTE;
 }
 
 s32 N64ControllerSystem::isAbsolute(s32 i) {
-    return status[i].type & 4;
+    return status[i].type & CONT_JOYPORT;
 }
 
 s32 N64ControllerSystem::pfsIsPlug(u8* bitpattern) {
@@ -156,10 +160,10 @@ s32 N64ControllerSystem::pfsInitPak(OSPfs* pfs, s32 controller_no) {
 s32 N64ControllerSystem::tryInitAccessory(OSPfs* pfs, s32 controller_no) {
     s32 v = pfsInitPak(pfs, controller_no);
     s32 pakResult = v;
-    if (v == 0xB) {
+    if (v == PFS_ERR_DEVICE) {
         v = motorInit(pfs, controller_no);
         if (v == pakResult) {
-            return 0xA;
+            return PFS_ERR_ID_FATAL;
         }
     }
     return v;
@@ -379,7 +383,7 @@ void ControllerSystem_ThreadMain(void* arg) {
                     osContGetQuery(this_->status);
                     this_->changeCount = 0;
                     for (i = 0; i < 4; i++) {
-                        if ((this_->status[i].type & 5) && (this_->connected[i] != !(this_->status[i].errno & 0xC))) {
+                        if ((this_->status[i].type & CONT_STICK_TYPES) && (this_->connected[i] != !(this_->status[i].errno & CONT_FAILED))) {
                             this_->changeCount++;
                         }
                     }
@@ -412,10 +416,10 @@ void ControllerSystem_ThreadMain(void* arg) {
                 osContGetQuery(this_->status);
                 this_->count = 0;
                 for (i = 0; i < 4; i++) {
-                    if (!(this_->status[i].type & 5)) {
+                    if (!(this_->status[i].type & CONT_STICK_TYPES)) {
                         this_->connected[i] = 0;
                     } else {
-                        this_->connected[i] = (this_->status[i].errno & 0xC) == 0;
+                        this_->connected[i] = (this_->status[i].errno & CONT_FAILED) == 0;
                         if (this_->connected[i]) {
                             this_->count++;
                         }

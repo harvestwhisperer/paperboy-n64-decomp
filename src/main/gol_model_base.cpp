@@ -44,7 +44,7 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
         switch (token) {
             case GDB_Material:
                 if (this->materialTable.context != NULL) {
-                    file->parseError(0x12);
+                    file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
                 }
                 this->materialTable.read(ctx, file);
                 break;
@@ -62,7 +62,7 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
                 break;
             case GDB_Commands:
                 if (this->commands != NULL) {
-                    file->parseError(0x12);
+                    file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
                 }
                 this->readCommands(file);
                 break;
@@ -73,7 +73,7 @@ void GolModelBase::load(GolRenderDevice* ctx, const char* path, s32 useBinaryPar
                 this->readVertices(file);
                 break;
             default:
-                file->parseError(0);
+                file->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }
@@ -151,15 +151,15 @@ void GolModelBase::readCommands(GolFileParser* file) {
                         dirty = 0;
                     }
                     numVerts = file->readInt();
-                    if (numVerts >= 0x20) {
-                        file->parseError(0x11);
+                    if (numVerts >= VERTEX_CACHE_SIZE) {
+                        file->parseError(PARSEERR_UNSUPPORTED);
                     }
                     startIdx = file->readInt();
                     count = file->readInt();
-                    if (numVerts + count >= 0x21) {
-                        file->parseError(0x11);
+                    if (numVerts + count > VERTEX_CACHE_SIZE) {
+                        file->parseError(PARSEERR_UNSUPPORTED);
                     }
-                    this->commands[cmdIdx] = 0;
+                    this->commands[cmdIdx] = MODELCMD_VERTICES;
                     this->commands[cmdIdx] |= (numVerts & 0x3F) << 22;
                     this->commands[cmdIdx] |= ((count - 1) & 0x3F) << 16;
                     this->commands[cmdIdx] |= startIdx & 0xFFFF;
@@ -172,10 +172,10 @@ void GolModelBase::readCommands(GolFileParser* file) {
                     }
                     startIdx = file->readInt();
                     count = file->readInt();
-                    if (count >= 0x100) {
-                        file->parseError(0x11);
+                    if (count >= 256) {
+                        file->parseError(PARSEERR_UNSUPPORTED);
                     }
-                    this->commands[cmdIdx] = 0x10000000;
+                    this->commands[cmdIdx] = MODELCMD_FACES;
                     this->commands[cmdIdx] |= (count & 0xFFF) << 16;
                     this->commands[cmdIdx] |= startIdx & 0xFFFF;
                     cmdIdx++;
@@ -183,26 +183,26 @@ void GolModelBase::readCommands(GolFileParser* file) {
                 case GDB_PushBone:
                     startIdx = file->readInt();
                     if (refDepth >= 10) {
-                        file->parseError(0x12);
+                        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
                     }
                     refStack[refDepth] = startIdx;
                     refDepth++;
-                    this->commands[cmdIdx] = 0x50000000;
+                    this->commands[cmdIdx] = MODELCMD_BONE;
                     this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     dirty = 1;
                     break;
                 case GDB_PopBone:
                     if (refDepth == 0) {
-                        file->parseError(0x12);
+                        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
                     }
                     refDepth--;
-                    this->commands[cmdIdx] = 0x50000000;
+                    this->commands[cmdIdx] = MODELCMD_BONE;
                     this->commands[cmdIdx] |= refStack[refDepth - 1] & 0xFFFFFF;
                     dirty = 1;
                     break;
                 case GDB_Bone:
                     startIdx = file->readInt();
-                    this->commands[cmdIdx] = 0x50000000;
+                    this->commands[cmdIdx] = MODELCMD_BONE;
                     this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     dirty = 1;
                     break;
@@ -212,12 +212,12 @@ void GolModelBase::readCommands(GolFileParser* file) {
                         dirty = 0;
                     }
                     startIdx = file->readInt();
-                    this->commands[cmdIdx] = 0x40000000;
+                    this->commands[cmdIdx] = MODELCMD_MATERIAL;
                     this->commands[cmdIdx] |= startIdx & 0xFFFFFF;
                     cmdIdx++;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
             loopIdx++;
@@ -226,7 +226,7 @@ void GolModelBase::readCommands(GolFileParser* file) {
 
     // the duplicated assignment gives the ROM's register allocation
     if (file->nextToken() != TOKEN_CLOSE_BRACE) {
-        file->parseError(6);
+        file->parseError(PARSEERR_EXPECTED_CLOSE_BRACE);
         this->commandCount = cmdIdx;
     } else {
         this->commandCount = cmdIdx;
@@ -260,20 +260,20 @@ void GolModelBase::computePlanes() {
     u32 startVertex;
     for (; cmdIdx < this->commandCount; cmdIdx++) {
         u32 cmd = this->commands[cmdIdx];
-        u32 masked = cmd & 0x70000000;
-        // this dead reference keeps 0x10000000 in a register, as in the ROM
-        u32 unused = masked + 0x10000000;
+        u32 masked = cmd & MODELCMD_KIND;
+        // this dead reference keeps MODELCMD_FACES in a register, as in the ROM
+        u32 unused = masked + MODELCMD_FACES;
         (void)unused;
 
         switch (masked) {
             case 0: {
-                startVertex = cmd & 0xFFFF;
+                startVertex = MODELCMD_INDEX(cmd);
                 vertBase = &sp40[startVertex];
                 continue;
             }
-            case 0x10000000: {
-                u32 vertexCount = (cmd >> 16) & 0xFFF;
-                startVertex = cmd & 0xFFFF;
+            case MODELCMD_FACES: {
+                u32 vertexCount = MODELCMD_FACE_COUNT(cmd);
+                startVertex = MODELCMD_INDEX(cmd);
                 u32 i = 0;
                 Vec3f* e1 = &edge1;
 
@@ -316,7 +316,7 @@ void GolModelBase::computePlanes() {
                 }
                 break;
             }
-            case 0x60000000: {
+            case MODELCMD_END: {
                 cmdIdx = this->commandCount;
                 continue;
             }
@@ -350,9 +350,9 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
 
     for (; cmdPtr < cmdEnd; cmdPtr++) {
         cmd = *cmdPtr;
-        if ((cmd & 0x70000000) == 0) {
-            n = ((cmd >> 16) & 0x3F) + 1;
-            startIdx = cmd & 0xFFFF;
+        if ((cmd & MODELCMD_KIND) == MODELCMD_VERTICES) {
+            n = MODELCMD_VERTEX_COUNT(cmd);
+            startIdx = MODELCMD_INDEX(cmd);
             endIdx = startIdx + n;
             for (; startIdx < endIdx; startIdx++) {
                 this->positions->getPosition(startIdx, &tmpVec);
@@ -370,7 +370,7 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
                     bmax.z = tmpVec.z;
             }
             vertRangeCount++;
-        } else if ((cmd & 0x70000000) == 0x60000000) {
+        } else if ((cmd & MODELCMD_KIND) == MODELCMD_END) {
             break;
         }
     }
@@ -388,11 +388,11 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
         for (; cmdPtr < cmdEnd; cmdPtr++) {
             cmd = *cmdPtr;
             // separate temporaries give the ROM's CSE and register allocation
-            kind = cmd & 0x70000000;
+            kind = cmd & MODELCMD_KIND;
             n = cmd >> 16;
             if (kind == 0) {
                 n = (n & 0x3F) + 1;
-                startIdx = cmd & 0xFFFF;
+                startIdx = MODELCMD_INDEX(cmd);
                 endIdx = startIdx + n;
                 for (; startIdx < endIdx; startIdx++) {
                     f32 dx, dy, dz, distSq;
@@ -404,7 +404,7 @@ void GolModelBase::computeBounds(Vec3f* center, f32* radius, f32 scale) {
                     if (distSq > maxDistSq)
                         maxDistSq = distSq;
                 }
-            } else if (kind == 0x60000000) {
+            } else if (kind == MODELCMD_END) {
                 break;
             }
         }
@@ -491,12 +491,12 @@ void GolModelBase::allocFacesAndCommands(s32 faceCount, u32 commandCount) {
     if (this->commands == NULL) {
         __assert("", NULL, 0, NULL);
     }
-    this->commands[0] = 0x60000000;
+    this->commands[0] = MODELCMD_END;
 }
 
 void GolModelBase::readIndices(GolFileParser* file) {
     if (this->faces != NULL) {
-        file->parseError(0x12);
+        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     Heap_PushId(gModelHeap);
     this->faces = new GdbModelIndexArray();
@@ -531,7 +531,7 @@ void GolModelBase::markDirty(s32 flags) {
 
 void GolModelBase::readVertices(GolFileParser* file) {
     if (this->vertexArray != NULL) {
-        file->parseError(0x12);
+        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     Heap_PushId(gModelHeap);
     GdbVertexArray* p = new GdbVertexArray();

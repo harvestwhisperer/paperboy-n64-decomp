@@ -32,7 +32,7 @@ void MusicPlayer::reset() {
 
 // Starts a track at the settings' music volume, then returns to GAMEDATA.
 void MusicPlayer::play(s32 track, s32 loop) {
-    this->flags = 0x20;
+    this->flags = TEMPO_CHANGED;
     this->track = track;
     this->music = gGameMusic->playSong(track);
     this->music->play(loop);
@@ -58,33 +58,33 @@ void MusicPlayer::setVolume(u8 volume) {
 // Sets a volume flag, marking the volume to update.
 void MusicPlayer::setTempoFlag(s32 flag) {
     if (!(this->flags & flag)) {
-        this->flags = this->flags | 0x20 | flag;
+        this->flags = this->flags | TEMPO_CHANGED | flag;
     }
 }
 
-// Clears a volume flag (flag 0x10 never), marking the volume to update. Called as free
+// Clears a volume flag (TEMPO_10 never), marking the volume to update. Called as free
 // functions on gMusicPlayer (game_sub_context).
 void MusicPlayer::clearTempoFlag(s32 flag) {
-    if (!(flag & 0x10) && (this->flags & flag)) {
-        this->flags = (this->flags | 0x20) & ~flag;
+    if (!(flag & TEMPO_10) && (this->flags & flag)) {
+        this->flags = (this->flags | TEMPO_CHANGED) & ~flag;
     }
 }
 
-// Applies a pending change: the more of the flags 0x01..0x08 are set, the faster the music
-// (tempo 10 + 2n percent of 0x500).
+// Applies a pending change: the more of the TEMPO_REASONS flags are set, the faster the music
+// (tempo 10 + 2n percent of 1280).
 void MusicPlayer::applyTempo() {
     if (this->active != 0) {
         u8 flags = this->flags;
-        if (flags & 0x20) {
-            this->flags = flags & ~0x20;
+        if (flags & TEMPO_CHANGED) {
+            this->flags = flags & ~TEMPO_CHANGED;
             if (this->music != NULL) {
-                u32 bits = flags & 0xF;
+                u32 bits = flags & TEMPO_REASONS;
                 s32 n = 0;
                 while (bits != 0) {
                     n += bits & 1;
                     bits >>= 1;
                 }
-                u32 tempo = (u32)((n * 2 + 10) * 0x500) / 100;
+                u32 tempo = (u32)((n * 2 + 10) * 1280) / 100;
                 if (tempo != 0 && this->music->isPlaying()) {
                     this->music->setTempo(tempo);
                 }

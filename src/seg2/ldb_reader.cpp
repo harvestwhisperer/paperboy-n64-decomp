@@ -53,7 +53,7 @@ void Ldb_SkipRecords(ObjectDescDb* db, LevelDb* section, GolFileParser* parser) 
                     parser->readInt();
                     break;
                 default:
-                    parser->parseError(0);
+                    parser->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -655,7 +655,7 @@ s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s3
                     parser->nextToken();
                     parser->readInt();
                     if (parser->nextToken() != LDB_Unk53) {
-                        parser->parseError(0);
+                        parser->parseError(PARSEERR_SYNTAX);
                     }
                     break;
                 case LDB_Paths:
@@ -673,7 +673,7 @@ s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s3
                 case LDB_UseFlags: {
                     u16 flags = parser->readInt();
                     rec->useFlags = flags;
-                    if (flags & 0x7000) {
+                    if (flags & (USE_MORE_SUBSCRIBERS | USE_FEWER_SUBSCRIBERS | USE_4000)) {
                         rec->useSubscribers = parser->readInt();
                     }
                     break;
@@ -750,7 +750,7 @@ s32 Ldb_ReadObject(ObjectDescDb* db, LevelDb* section, GolFileParser* parser, s3
                     Ldb_ReadProps(16, rec, parser);
                     break;
                 default:
-                    parser->parseError(0);
+                    parser->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -825,7 +825,7 @@ void Ldb_Read(const char* path, LevelDb* section, s32 link, s32 a3) {
                 done = TRUE;
                 break;
             default:
-                parser.parseError(0);
+                parser.parseError(PARSEERR_SYNTAX);
                 break;
         }
     }

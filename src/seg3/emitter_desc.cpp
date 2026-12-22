@@ -98,7 +98,7 @@ void EmitterDesc::parse(MaterialAnim* maf, GolRenderDevice* dev, GolFileParser* 
                 parser->expectToken(6);
                 break;
             default:
-                parser->parseError(0);
+                parser->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }

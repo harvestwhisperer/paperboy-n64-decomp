@@ -10,7 +10,7 @@
 const char* gJamReadErrorMessage = "Error reading JAM file.";
 s32 gGolDirEntryHeapId = -1;
 static char sJamNameBuffer[12];
-static u8 sJamLineBuffer[0x40];
+static u8 sJamLineBuffer[64];
 
 bool GolFileSource::hasIO() {
     return this->io != NULL;
@@ -60,7 +60,7 @@ s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
         u32 bufferPos = 0;
         while (path[++i] && path[i] != '\\') {
             if (bufferPos >= 12) {
-                return 6;
+                return IOERR_NOT_SUPPORTED;
             }
             sJamNameBuffer[bufferPos++] = path[i];
         }
@@ -70,7 +70,7 @@ s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
         if (path[i] == '\\') {
             node = node->findFolder(sJamNameBuffer, this->io);
             if (node == NULL) {
-                return 8;
+                return IOERR_NOT_FOUND;
             }
         } else {
             break;
@@ -78,7 +78,7 @@ s32 GolFileSource::locate(const char* path, u32* outOffset, u32* outSize) {
     }
     GolDirEntry::FileEntry* res = node->findFile(sJamNameBuffer, this->io);
     if (res == NULL) {
-        return 8;
+        return IOERR_NOT_FOUND;
     }
     *outOffset = res->offset;
     *outSize = res->size;
@@ -94,7 +94,7 @@ s32 GolFileSource::findFile(const char* path) {
         u32 bufferPos = 0;
         while (path[++i] && path[i] != '\\') {
             if (bufferPos >= 12) {
-                return 6;
+                return IOERR_NOT_SUPPORTED;
             }
             sJamNameBuffer[bufferPos++] = path[i];
         }
@@ -104,7 +104,7 @@ s32 GolFileSource::findFile(const char* path) {
         if (path[i] == '\\') {
             node = node->findFolder(sJamNameBuffer, this->io);
             if (node == NULL) {
-                return 8;
+                return IOERR_NOT_FOUND;
             }
         } else {
             break;
@@ -112,7 +112,7 @@ s32 GolFileSource::findFile(const char* path) {
     }
     GolDirEntry::FileEntry* res = node->findFile(sJamNameBuffer, this->io);
     if (res == NULL) {
-        return 8;
+        return IOERR_NOT_FOUND;
     }
     this->curFile = res;
     return 0;
@@ -130,7 +130,7 @@ s32 GolFileSource::read(s32 offset, void* buf, s32 size, s32* outRead) {
 s32 GolFileSource::readLine(s32 offset, u8* buffer, u32 bufferSize, u32 maxLength, u32* processedLength) {
     *processedLength = 0;
     if (bufferSize == 0) {
-        return 1;
+        return IOERR_GENERAL;
     }
 
     u32 currentOffset = 0;
@@ -140,8 +140,8 @@ s32 GolFileSource::readLine(s32 offset, u8* buffer, u32 bufferSize, u32 maxLengt
     u32 chunkSize;
 
     while (1) {
-        if (remainingSize > 0x40) {
-            chunkSize = 0x40;
+        if (remainingSize > 64) {
+            chunkSize = 64;
         } else {
             chunkSize = remainingSize;
         }
@@ -156,9 +156,9 @@ s32 GolFileSource::readLine(s32 offset, u8* buffer, u32 bufferSize, u32 maxLengt
         if (currentOffset < totalProcessed) {
             do {
                 u8 ch = buffer[currentOffset];
-                if (ch == 0x0D) {
+                if (ch == '\r') {
                     hasCR = 1;
-                } else if (ch == 0x0A) {
+                } else if (ch == '\n') {
                     *processedLength = currentOffset + 1;
                     if (hasCR) {
                         buffer[currentOffset - 1] = 0;
@@ -166,7 +166,7 @@ s32 GolFileSource::readLine(s32 offset, u8* buffer, u32 bufferSize, u32 maxLengt
                         buffer[currentOffset] = 0;
                     }
                     return 0;
-                } else if (ch == 0x1A || ch == 0x00) {
+                } else if (ch == 0x1A || ch == '\0') {
                     *processedLength = currentOffset + 1;
                     buffer[currentOffset] = 0;
                     return 0;
@@ -186,7 +186,7 @@ s32 GolFileSource::readLine(s32 offset, u8* buffer, u32 bufferSize, u32 maxLengt
     if (totalProcessed == 0) {
         *processedLength = 0;
         *buffer = 0;
-        return 0x10;
+        return IOERR_EOF;
     }
     if (totalProcessed < maxLength) {
         *processedLength = totalProcessed;
@@ -273,7 +273,7 @@ void GolDirEntry::load(GolStream* io) {
     offset += 4;
     this->fileCount = sJamLineBuffer[0] + (sJamLineBuffer[1] << 8)
                     + (sJamLineBuffer[2] << 16) + (sJamLineBuffer[3] << 24);
-    if (this->fileCount > 0x186A0) {
+    if (this->fileCount > 100000) {
         __assert("", 0, 0, 0);
     }
 
@@ -285,15 +285,15 @@ void GolDirEntry::load(GolStream* io) {
             __assert("", 0, 0, 0);
         }
         for (i = 0; i < this->fileCount; i++) {
-            if (io->readAt(offset, sJamLineBuffer, 0x14, &bytesRead) != 0) {
+            if (io->readAt(offset, sJamLineBuffer, 20, &bytesRead) != 0) {
                 __assert("", 0, 0, 0);
             }
             offset += bytesRead;
             memcpy(this->files[i].name, sJamLineBuffer, 12);
-            this->files[i].offset = sJamLineBuffer[0xC] + (sJamLineBuffer[0xD] << 8)
-                                  + (sJamLineBuffer[0xE] << 16) + (sJamLineBuffer[0xF] << 24);
-            this->files[i].size   = sJamLineBuffer[0x10] + (sJamLineBuffer[0x11] << 8)
-                                  + (sJamLineBuffer[0x12] << 16) + (sJamLineBuffer[0x13] << 24);
+            this->files[i].offset = sJamLineBuffer[12] + (sJamLineBuffer[13] << 8)
+                                  + (sJamLineBuffer[14] << 16) + (sJamLineBuffer[15] << 24);
+            this->files[i].size   = sJamLineBuffer[16] + (sJamLineBuffer[17] << 8)
+                                  + (sJamLineBuffer[18] << 16) + (sJamLineBuffer[19] << 24);
         }
     }
 
@@ -303,7 +303,7 @@ void GolDirEntry::load(GolStream* io) {
     offset += 4;
     this->folderCount = sJamLineBuffer[0] + (sJamLineBuffer[1] << 8)
                       + (sJamLineBuffer[2] << 16) + (sJamLineBuffer[3] << 24);
-    if (this->folderCount > 0x186A0) {
+    if (this->folderCount > 100000) {
         __assert("", 0, 0, 0);
     }
 
@@ -315,14 +315,14 @@ void GolDirEntry::load(GolStream* io) {
             __assert("", 0, 0, 0);
         }
         for (i = 0; i < this->folderCount; i++) {
-            if (io->readAt(offset, sJamLineBuffer, 0x10, &bytesRead) != 0) {
+            if (io->readAt(offset, sJamLineBuffer, 16, &bytesRead) != 0) {
                 __assert("", 0, 0, 0);
             }
             offset += bytesRead;
             memcpy(this->folders[i].name, sJamLineBuffer, 12);
             this->folders[i].initialized = 0;
-            this->folders[i].offset = sJamLineBuffer[0xC] + (sJamLineBuffer[0xD] << 8)
-                                    + (sJamLineBuffer[0xE] << 16) + (sJamLineBuffer[0xF] << 24);
+            this->folders[i].offset = sJamLineBuffer[12] + (sJamLineBuffer[13] << 8)
+                                    + (sJamLineBuffer[14] << 16) + (sJamLineBuffer[15] << 24);
         }
     }
     this->initialized = 1;

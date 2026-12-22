@@ -12,6 +12,13 @@ class N64Platform;
 class MaterialAnimTrack;
 class MaterialKey;
 
+// ParticleSystem::flags bits.
+#define PARTICLES_READY 0x1     // set up
+#define PARTICLES_RUNNING 0x2
+#define PARTICLES_GROW 0x4      // the sizes change with age
+#define PARTICLES_DRAWN 0x8     // drawn this frame
+#define PARTICLES_STOPPING 0x10 // resets once its last particle is gone
+
 // A particle system: a pool of Particles (free and active lists linked through Particle::next)
 // moved under an acceleration and drawn as
 // camera-facing quads of a growing size into a model (vertices, indices and the model's
@@ -29,7 +36,7 @@ class ParticleSystem {
     /* 0x0A0 */ Particle* particles;
     /* 0x0A4 */ Particle* freeList;
     /* 0x0A8 */ Particle* active;
-    /* 0x0AC */ u32 flags;         // 1 set up, 2 running, 4 sizes change with age, 8 drawn this frame, 0x10 stopping
+    /* 0x0AC */ u32 flags;         // PARTICLES_*
     /* 0x0B0 */ Vec3f accel;
     /* 0x0BC */ s32 animKeyCount;
     /* 0x0C0 */ MaterialKey* animKeys;
@@ -76,8 +83,8 @@ class ParticleSystem {
     void release();
     void clearFields();
 
-    s32 isReady() { return flags & 1; }
-    s32 isRunning() { return flags & 2; }
+    s32 isReady() { return flags & PARTICLES_READY; }
+    s32 isRunning() { return flags & PARTICLES_RUNNING; }
     s32 isOff() { return !isReady() || !isRunning(); }
     // nothing to draw
     s32 isIdle() { return !isReady() || !isRunning() || active == NULL; }

@@ -138,7 +138,7 @@ f32 gCosTable[1024] = {
 };
 
 // acos over [-1, 1] in 1024 steps: index (s32)((x + 1.0f) * 511.5f) & 0x3FF.
-f32 gAcosTable[1024] = {
+f32 gAcosTable[ACOS_TABLE_SIZE] = {
     3.1415927f, 3.079052f, 3.0531323f, 3.0332336f, 3.01645f, 3.001656f, 2.9882746f, 2.975963f, 2.9644983f,
     2.9537249f, 2.94353f, 2.9338288f, 2.9245548f, 2.9156554f, 2.9070878f, 2.898817f, 2.8908138f, 2.883053f,
     2.8755138f, 2.8681774f, 2.8610282f, 2.854052f, 2.8472369f, 2.8405714f, 2.8340461f, 2.8276522f, 2.821382f,
@@ -377,7 +377,7 @@ void quat_to_axis_angle(f32* arg0, f32* arg1, f32* arg2) {
     }
     if (var_f4 < 0.99999f) {
         s32 new_var = (s32)((temp_f2 + 1.0f) * 511.5f);
-        temp_f20 = gAcosTable[new_var & 0x3FF];
+        temp_f20 = gAcosTable[new_var & (ACOS_TABLE_SIZE - 1)];
         temp_f22_2 = 1.0f / __sinf(temp_f20);
         arg1[0] = arg0[0] * temp_f22_2;
         arg1[1] = arg0[1] * temp_f22_2;
@@ -773,7 +773,7 @@ void quat_slerp(f32* arg0, f32* arg1, f32 arg2, f32* arg3) {
     }
     if ((1.0f - var_f4) > 0.004f) {
         temp_f14 = (s32)((var_f4 + 1.0f) * 511.5f);
-        temp_f20 = gAcosTable[temp_f14 & 0x3FF];
+        temp_f20 = gAcosTable[temp_f14 & (ACOS_TABLE_SIZE - 1)];
         temp_f22 = 1.0f / __sinf(temp_f20);
         var_f20 = __sinf((1.0f - arg2) * temp_f20) * temp_f22;
         var_f12 = __sinf(arg2 * temp_f20) * temp_f22;

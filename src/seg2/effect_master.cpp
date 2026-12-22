@@ -30,26 +30,26 @@ Effect* EffectMaster::create(const char* name, GameObject* owner) {
 
     record = useRecord(name);
     type = record->type;
-    switch (type & 0xFFFF0000) {
-        case 0x10000:
+    switch (type & EFFECT_CLASS) {
+        case EFFECT_TYPE1:
             effect = new EffectType1;
             break;
-        case 0x20000:
+        case EFFECT_TYPE2:
             effect = new EffectType2;
             break;
-        case 0x30000:
+        case EFFECT_PARTICLE:
             effect = new ParticleEffect;
             break;
-        case 0x40000:
+        case EFFECT_TYPE4:
             effect = new EffectType4;
             break;
-        case 0x50000:
+        case EFFECT_MODEL:
             effect = new ModelEffect;
             break;
-        case 0x60000:
+        case EFFECT_PALETTE_CYCLE:
             effect = new PaletteCycleEffect;
             break;
-        case 0x70000:
+        case EFFECT_TRAIL:
             effect = new TrailEffect;
             break;
     }

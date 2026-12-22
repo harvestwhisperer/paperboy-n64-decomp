@@ -47,11 +47,11 @@ void CinemaSound::parseSound(GolFileParser* parser, CinemaScene* player) {
     parser->expectToken(TOKEN_OPEN_BRACE);
     while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         if (!parseSoundToken(parser, player, token)) {
-            parser->parseError(0);
+            parser->parseError(PARSEERR_SYNTAX);
         }
     }
     if (bank == NULL) {
-        parser->parseError(0x13);
+        parser->parseError(PARSEERR_EXPECTED_KEYWORD);
     }
 }
 
@@ -64,7 +64,7 @@ s32 CinemaSound::parseSoundToken(GolFileParser* parser, CinemaScene* player, s32
         case CEB_Effect:
             index = parser->readInt();
             if (index >= player->soundBankCount) {
-                parser->parseError(0xF);
+                parser->parseError(PARSEERR_INVALID_VALUE);
             }
             bank = player->soundBanks[index];
             effect = parser->readInt();

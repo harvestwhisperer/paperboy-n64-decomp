@@ -4,6 +4,7 @@
 #include "types/ui_manager.h"
 #include "src/seg2/ui_manager.h"
 #include "src/seg2/player_input.h"
+#include "types/input/input_device.h"
 
 // The menus' button and stick codes (MenuInput::processEvents), and the axes' button masks.
 static u16 gMenuInputButtonMap[16] = {
@@ -13,8 +14,8 @@ static u16 gMenuInputButtonMap[16] = {
 static u16 gMenuInputAxisMap[4] = { 10, 12, 14, 16 };
 AxisButtonPair gMenuInputAuxAxes[4] = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } };
 AxisButtonPair gMenuInputPadAxes[4] = {
-    { 0x30000008, 0x30000009 },
-    { 0x3000000A, 0x3000000B },
+    { INPUT_PAD_RIGHT, INPUT_PAD_LEFT },
+    { INPUT_PAD_DOWN, INPUT_PAD_UP },
     { 0, 0 },
     { 0, 0 },
 };

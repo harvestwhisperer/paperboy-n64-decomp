@@ -25,7 +25,7 @@ void CinemaImage::parseImage(GolFileParser* parser, CinemaScene* player, GolRend
     s32 token;
 
     parser->expectToken(TOKEN_OPEN_BRACE);
-    flags = 3;
+    flags = SCREENELEM_CENTER_X | SCREENELEM_CENTER_Y;
     while ((token = parser->nextToken()) != TOKEN_CLOSE_BRACE) {
         if (token == CEB_Image) {
             parser->nextToken();
@@ -35,13 +35,13 @@ void CinemaImage::parseImage(GolFileParser* parser, CinemaScene* player, GolRend
         }
     }
     if (imageName[0] == '\0') {
-        parser->parseError(0x13);
+        parser->parseError(PARSEERR_EXPECTED_KEYWORD);
     }
 }
 
 // Finds the image by name on the device.
 void CinemaImage::bindImage(GolRenderDevice* dev) {
-    char msg[0x40];
+    char msg[64];
 
     image = dev->findTiledSurface(imageName);
     if (image == NULL) {
@@ -74,11 +74,11 @@ void CinemaImage::drawContent(GolRenderDevice* dev, s32 x, s32 y, s32 w, s32 h, 
     rect.top = y;
     rect.right = x + w;
     rect.bottom = y + h;
-    if (flags & 0x100) {
+    if (flags & SCREENELEM_HAS_COLOR) {
         image->color = color;
     }
     dev->drawImageClipped(image, 0.0f, &rect, NULL);
-    if (flags & 0x100) {
+    if (flags & SCREENELEM_HAS_COLOR) {
         white.r = 0xFF;
         white.g = 0xFF;
         white.b = 0xFF;

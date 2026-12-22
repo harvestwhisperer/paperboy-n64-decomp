@@ -13,11 +13,11 @@ s32 gSoundBankHeapId = -1;
 // (isInUse, setOwner, isInUse, setBank, resume, pause,
 // poll; sound_source: setPosition, setDistances, setPitch).
 static inline s32 inUse(MusSoundVoice* v) {
-    return v->flags & 1;
+    return v->flags & MUSVOICE_IN_USE;
 }
 
 static inline s32 inUse(MusSoundSource* s) {
-    return s->voice.flags & 1;
+    return s->voice.flags & MUSVOICE_IN_USE;
 }
 
 static inline void resume(MusSoundSource* s) {
@@ -70,7 +70,7 @@ void MusSoundBank::load(const char* name) {
     ext = path + len;
     memcpy(ext, ".ptr", 4);
     ext[4] = '\0';
-    if (file.open(path, 2, 0)) {
+    if (file.open(path, OPEN_READ, 0)) {
         __assert("", 0, 0, 0);
     }
     Heap_PushId(gSoundBankHeapId);
@@ -85,7 +85,7 @@ void MusSoundBank::load(const char* name) {
     file.close();
     this->numEffects = *(s32*)(this->ptrBank + 0x20);
     memcpy(ext, ".bfx", 4);
-    if (file.open(path, 2, 0)) {
+    if (file.open(path, OPEN_READ, 0)) {
         __assert("", 0, 0, 0);
     }
     Heap_PushId(gSoundBankHeapId);
@@ -99,7 +99,7 @@ void MusSoundBank::load(const char* name) {
     }
     file.close();
     memcpy(ext, ".wbk", 4);
-    if (file.open(path, 2, 0)) {
+    if (file.open(path, OPEN_READ, 0)) {
         __assert("", 0, 0, 0);
     }
     this->waveBank = (u8*)file.getRomAddress();

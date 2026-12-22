@@ -122,7 +122,7 @@ void ChaseMotion::update(s32 dt) {
     if (target != NULL) {
         targetRadius = target->getRadius();
     }
-    if (kind == 0x31) {
+    if (kind == OBB_MS_Flee) {
         vec3_diff(&want, &pos, &targetPos);
     } else {
         vec3_diff(&want, &targetPos, &pos);
@@ -134,7 +134,7 @@ void ChaseMotion::update(s32 dt) {
     }
     if (!reached) {
         weight = 1.0f;
-        if (kind != 0x33) {
+        if (kind != OBB_MS_ChaseDumb) {
             f32 ahead = radius * 0.25f;
 
             vec3_scaleTo(&other, &dir, ahead);
@@ -233,7 +233,7 @@ void ChaseMotion::begin() {
 }
 
 ChaseMotion::ChaseMotion() {
-    kind = 0x32;
+    kind = OBB_MS_Chase;
     obj = NULL;
 }
 
@@ -241,7 +241,7 @@ ChaseMotion::~ChaseMotion() {
 }
 
 ChaseDumbMotion::ChaseDumbMotion() {
-    kind = 0x33;
+    kind = OBB_MS_ChaseDumb;
     obj = NULL;
 }
 

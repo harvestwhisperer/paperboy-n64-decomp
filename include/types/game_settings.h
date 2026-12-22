@@ -2,6 +2,7 @@
 #define GAME_SETTINGS_H
 
 #include "common.h"
+#include "ids/levels.h"
 
 // The 0x14-byte member at GameSettings::roundSummary (built by __12RoundSummary, cleared by
 // clear).
@@ -30,12 +31,12 @@ class GameSettings {
     /* 0x01 */ u8 musicVolume; // 0x5A; to the music player (setVolume)
     /* 0x04 */ s32 difficulty; // 0..2: LEVELS\EASY.UDB, MEDIUM.UDB, HARD.UDB
     /* 0x08 */ s32 unk8;
-    /* 0x0C */ char name[0xC]; // "PLAYER"
+    /* 0x0C */ char name[12]; // "PLAYER"
     /* 0x18 */ s32 girl;      // 0 or 1: picks the "BY"/"BYWV" animations
     /* 0x1C */ u8 cameraZoom;
     /* 0x1D */ u8 throwAngle;
     /* 0x1E */ u8 turnSensitivity;
-    /* 0x20 */ u32 goalMet[0x1C];
+    /* 0x20 */ u32 goalMet[LEVEL_COUNT];
     /* 0x90 */ RoundSummary roundSummary;
     /* 0xA4 */ s32 loadedFromPak;
     /* 0xA8 */ s32 hintsOn;

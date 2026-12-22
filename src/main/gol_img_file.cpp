@@ -11,7 +11,7 @@
 ColorRGBA gImgBlackColor = { 8, 8, 8, 255 };
 
 s32 GolImgFile::isOpen() {
-    return this->file.state & 1;
+    return this->file.state & STREAM_OPEN;
 }
 
 s32 GolImgFile::getWidth() {
@@ -156,8 +156,8 @@ GolImgFile::~GolImgFile() {
 }
 
 void GolImgFile::open(const char* filename) {
-    char buf[0x100];
-    s32 err = file.open(filename, 2, 0x2000);
+    char buf[256];
+    s32 err = file.open(filename, OPEN_READ, 0x2000);
     if (err != 0) {
         strcpy(buf, GolStream::errorMessage(err));
         strcat(buf, "\nFile: ");
@@ -1290,7 +1290,7 @@ void GolImgFile::decodeToSurface(u8*, GolSurface*, s32, u8*) {
 }
 
 void GolImgFile::setImage(GolSurfaceFormat* pf, u32 width, u32 height, u32 arg4, u8* palette, s32 paletteCount) {
-    if (this->file.state & 1) {
+    if (this->file.state & STREAM_OPEN) {
         this->close();
     }
     this->pixelFormat = *pf;

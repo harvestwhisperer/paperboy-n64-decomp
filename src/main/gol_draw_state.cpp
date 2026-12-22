@@ -18,63 +18,63 @@ s32 GolDrawState::getDepth() {
 }
 
 s32 GolDrawState::isOpen() {
-    return this->flags & 0x1;
+    return this->flags & DRAWSTATE_OPEN;
 }
 
 s32 GolDrawState::isSuspended() {
-    return this->flags & 0x2;
+    return this->flags & DRAWSTATE_SUSPENDED;
 }
 
 s32 GolDrawState::isInterlaced() {
-    return this->flags & 0x4;
+    return this->flags & DRAWSTATE_INTERLACED;
 }
 
 s32 GolDrawState::isAntiAliased() {
-    return this->flags & 0x8;
+    return this->flags & DRAWSTATE_ANTI_ALIAS;
 }
 
 s32 GolDrawState::isPal() {
-    return this->flags & 0x10;
+    return this->flags & DRAWSTATE_PAL;
 }
 
 s32 GolDrawState::isGammaOn() {
-    return this->flags & 0x20;
+    return this->flags & DRAWSTATE_GAMMA;
 }
 
 s32 GolDrawState::isGammaDither() {
-    return this->flags & 0x40;
+    return this->flags & DRAWSTATE_GAMMA_DITHER;
 }
 
 s32 GolDrawState::isDitherFilter() {
-    return this->flags & 0x40;
+    return this->flags & DRAWSTATE_GAMMA_DITHER;
 }
 
 s32 GolDrawState::isDivotOn() {
-    return this->flags & 0x100;
+    return this->flags & DRAWSTATE_DIVOT;
 }
 
 s32 GolDrawState::func_80016B00() {
-    return this->flags & 0x200;
+    return this->flags & DRAWSTATE_200;
 }
 
 s32 GolDrawState::func_80016AF4() {
-    return this->flags & 0x2000;
+    return this->flags & DRAWSTATE_2000;
 }
 
 s32 GolDrawState::func_80016AE8() {
-    return this->flags & 0x400;
+    return this->flags & DRAWSTATE_400;
 }
 
 s32 GolDrawState::func_80016AD8() {
-    return this->flags & 0x10000;
+    return this->flags & DRAWSTATE_10000;
 }
 
 s32 GolDrawState::func_80016AC8() {
-    return this->flags & 0x40000;
+    return this->flags & DRAWSTATE_40000;
 }
 
 s32 GolDrawState::func_80016AB8() {
-    return this->flags & 0x80000;
+    return this->flags & DRAWSTATE_80000;
 }
 
 GolDrawState::GolDrawState() {
@@ -89,10 +89,10 @@ GolDrawState::~GolDrawState() {
 }
 
 s32 GolDrawState::resetMode(s32 a, s32 b, s32 c, s32 d) {
-    if (this->flags & 1) {
+    if (this->flags & DRAWSTATE_OPEN) {
         this->close();
     }
-    this->flags |= 2;
+    this->flags |= DRAWSTATE_SUSPENDED;
     s32 ret = GolDrawState::setMode(a, b, c, d);
     if (ret) {
         return ret;
@@ -102,21 +102,21 @@ s32 GolDrawState::resetMode(s32 a, s32 b, s32 c, s32 d) {
 
 void GolDrawState::suspend() {
     GolDisplaySurface* obj = this->surface;
-    this->flags |= 2;
-    if (obj != NULL && (obj->surfaceFlags & 1)) {
+    this->flags |= DRAWSTATE_SUSPENDED;
+    if (obj != NULL && (obj->surfaceFlags & SURFACE_ALLOCATED)) {
         obj->release();
     }
 }
 
 s32 GolDrawState::setMode(s32 a, s32 b, s32 c, s32 d) {
     if (a == 0) {
-        a = 0x140;
+        a = 320;
     }
     if (b == 0) {
-        b = 0xF0;
+        b = 240;
     }
     if (c == 0) {
-        c = 0x10;
+        c = 16;
     }
     this->width = a;
     this->height = b;
@@ -128,7 +128,7 @@ s32 GolDrawState::setMode(s32 a, s32 b, s32 c, s32 d) {
     }
     GolDisplaySurface* obj = this->surface;
     obj->allocate(this, this->width, this->height, this->depth);
-    this->flags = (this->flags | 1) & ~2;
+    this->flags = (this->flags | DRAWSTATE_OPEN) & ~DRAWSTATE_SUSPENDED;
     return 0;
 }
 
@@ -144,8 +144,8 @@ void GolDrawState::swapBuffers() {
 
 void GolDrawState::close() {
     GolDisplaySurface* obj = this->surface;
-    this->flags &= ~1;
-    if (obj != NULL && (obj->surfaceFlags & 1)) {
+    this->flags &= ~DRAWSTATE_OPEN;
+    if (obj != NULL && (obj->surfaceFlags & SURFACE_ALLOCATED)) {
         obj->release();
     }
 }

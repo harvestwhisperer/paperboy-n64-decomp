@@ -1,5 +1,6 @@
 # Paperboy (N64) decompilation
 #
+#   make setup   [VERSION=us|pal]          prepare the first build: tools, libraries, split
 #   make split   [VERSION=us|pal]          regenerate asm/ + assets/ with splat
 #   make         [VERSION=...]             build and verify against the original ROM
 #   make all-versions                      split + build + verify every version
@@ -28,8 +29,8 @@ VERSION_DEFINE_pal   := VERSION_PAL
 ifeq ($(BASEROM),)
 $(error Unknown VERSION '$(VERSION)'; expected one of: $(VERSIONS))
 endif
-ifeq ($(wildcard lib/libmus/src/player.c),)
-$(error Missing lib/libmus/src; run tools/setup/setup_libmus.py)
+ifeq ($(filter setup clean distclean,$(MAKECMDGOALS))$(wildcard lib/libmus/src/player.c),)
+$(error Missing lib/libmus/src; run 'make setup')
 endif
 
 BASENAME  := paperboy.$(VERSION)
@@ -108,12 +109,17 @@ O_FILES := $(filter-out $(BUILD_DIR)/$(ASM_DIR)/data/pad/% $(BUILD_DIR)/$(ASM_DI
              $(BUILD_DIR)/$(ASSET_DIR)/romfill.o,$(O_FILES))
 endif
 
-.PHONY: all assets assets-check split verify progress clean distclean all-versions atlas lint shift-check boot-test FORCE check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
+.PHONY: all setup assets assets-check split verify progress clean distclean all-versions atlas lint shift-check boot-test FORCE check-nm print-cpp print-cxxcpp print-cflags print-c-asflags
 .DEFAULT_GOAL := all
 
 ifeq ($(SHIFTABLE),)
 all: verify
 endif
+
+# everything the first build needs: tools, library sources, libultra (whatever is missing), then the split
+setup:
+	@PYTHON="$(PYTHON)" tools/setup/setup.sh $(BASEROM)
+	@$(MAKE) --no-print-directory split VERSION=$(VERSION)
 
 split:
 	$(PYTHON) tools/atlas/atlas.py gen

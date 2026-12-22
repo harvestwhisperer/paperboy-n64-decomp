@@ -33,9 +33,9 @@ class CollisionBand {
         index = i;
         parity = i & 1;
         if (parity) {
-            mask = 0x10;
+            mask = GRIDLINK_ODD;
         } else {
-            mask = 8;
+            mask = GRIDLINK_EVEN;
         }
         depth = 0;
     }

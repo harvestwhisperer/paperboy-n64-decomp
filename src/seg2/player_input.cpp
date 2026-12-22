@@ -10,18 +10,19 @@
 #include "types/round_clock.h"
 #include "src/seg2/round_clock.h"
 #include "src/seg2/chase_camera.h"
+#include "types/input/input_device.h"
 
 // The actions of the controls screen.
 ControlAction gControlActions[9] = {
-    { 18, "Go" },
-    { 22, "Jump" },
-    { 30, "Zoom" },
-    { 20, "Brake" },
-    { 32, "Look" },
-    { 26, "Throw L" },
-    { 28, "Throw R" },
-    { 2, "Pause" },
-    { 24, "Powerup" },
+    { CONTROL_ACCELERATE, "Go" },
+    { CONTROL_HOP, "Jump" },
+    { CONTROL_ZOOM, "Zoom" },
+    { CONTROL_BRAKE, "Brake" },
+    { CONTROL_LOOK, "Look" },
+    { CONTROL_THROW_LEFT, "Throw L" },
+    { CONTROL_THROW_RIGHT, "Throw R" },
+    { CONTROL_PAUSE, "Pause" },
+    { CONTROL_POWERUP, "Powerup" },
 };
 
 ControllerButton gControllerButtons[10] = {
@@ -40,15 +41,37 @@ ControllerButton gControllerButtons[10] = {
 u8 gLayoutSlotGlyphs[16] = { 6, 5, 4, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1 };
 
 // The controller event of each button, by layout (GameSubContext::buttonLayout); 0xFFFF: none.
-u16 gButtonLayoutA[16] = { 32, 24, 22, 30, 28, 26, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 26, 20, 18 };
-u16 gButtonLayoutB[16] = { 32, 24, 22, 30, 28, 26, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 26, 18, 20 };
-u16 gButtonLayoutC[16] = { 28, 26, 24, 22, 20, 18, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 18, 32, 30 };
-u16 gButtonLayoutD[16] = { 32, 24, 28, 30, 20, 18, 0xFFFF, 0xFFFF, 10, 12, 14, 16, 2, 18, 22, 26 };
+u16 gButtonLayoutA[16] = {
+    CONTROL_LOOK, CONTROL_POWERUP, CONTROL_HOP, CONTROL_ZOOM,
+    CONTROL_THROW_RIGHT, CONTROL_THROW_LEFT, CONTROL_NONE, CONTROL_NONE,
+    CONTROL_RIGHT, CONTROL_LEFT, CONTROL_BACK, CONTROL_FORWARD,
+    CONTROL_PAUSE, CONTROL_THROW_LEFT, CONTROL_BRAKE, CONTROL_ACCELERATE,
+};
+u16 gButtonLayoutB[16] = {
+    CONTROL_LOOK, CONTROL_POWERUP, CONTROL_HOP, CONTROL_ZOOM,
+    CONTROL_THROW_RIGHT, CONTROL_THROW_LEFT, CONTROL_NONE, CONTROL_NONE,
+    CONTROL_RIGHT, CONTROL_LEFT, CONTROL_BACK, CONTROL_FORWARD,
+    CONTROL_PAUSE, CONTROL_THROW_LEFT, CONTROL_ACCELERATE, CONTROL_BRAKE,
+};
+u16 gButtonLayoutC[16] = {
+    CONTROL_THROW_RIGHT, CONTROL_THROW_LEFT, CONTROL_POWERUP, CONTROL_HOP,
+    CONTROL_BRAKE, CONTROL_ACCELERATE, CONTROL_NONE, CONTROL_NONE,
+    CONTROL_RIGHT, CONTROL_LEFT, CONTROL_BACK, CONTROL_FORWARD,
+    CONTROL_PAUSE, CONTROL_ACCELERATE, CONTROL_LOOK, CONTROL_ZOOM,
+};
+u16 gButtonLayoutD[16] = {
+    CONTROL_LOOK, CONTROL_POWERUP, CONTROL_THROW_RIGHT, CONTROL_ZOOM,
+    CONTROL_BRAKE, CONTROL_ACCELERATE, CONTROL_NONE, CONTROL_NONE,
+    CONTROL_RIGHT, CONTROL_LEFT, CONTROL_BACK, CONTROL_FORWARD,
+    CONTROL_PAUSE, CONTROL_ACCELERATE, CONTROL_HOP, CONTROL_THROW_LEFT,
+};
 
-u16 gPlayerInputStickMap[4] = { 10, 12, 14, 16 };
+u16 gPlayerInputStickMap[4] = { CONTROL_RIGHT, CONTROL_LEFT, CONTROL_BACK, CONTROL_FORWARD };
 
 AxisButtonPair gPlayerInputAuxAxes[4] = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } };
-AxisButtonPair gPlayerInputPadAxes[4] = { { 0x30000008, 0x30000009 }, { 0x3000000A, 0x3000000B }, { 0, 0 }, { 0, 0 } };
+AxisButtonPair gPlayerInputPadAxes[4] = {
+    { INPUT_PAD_RIGHT, INPUT_PAD_LEFT }, { INPUT_PAD_DOWN, INPUT_PAD_UP }, { 0, 0 }, { 0, 0 }
+};
 
 // The layout in use, and the stick's directions.
 u16* gButtonLayout = gButtonLayoutA;
@@ -247,9 +270,9 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
         switch (event) {
             case -1:
                 break;
-            case 10:
-                if (cur.down[10] != 0) {
-                    if (cur.down[9] != 0) {
+            case CONTROL_RIGHT:
+                if (cur.down[CONTROL_BRAKE / 2] != 0) {
+                    if (cur.down[CONTROL_ACCELERATE / 2] != 0) {
                         player->pressSkidRight();
                     }
                 } else {
@@ -259,14 +282,14 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                     player->pressPose2();
                 }
                 break;
-            case 11:
+            case CONTROL_RELEASED(CONTROL_RIGHT):
                 player->releaseSkidRight();
                 player->releasePose2();
                 player->releaseTurnRight();
                 break;
-            case 12:
-                if (cur.down[10] != 0) {
-                    if (cur.down[9] != 0) {
+            case CONTROL_LEFT:
+                if (cur.down[CONTROL_BRAKE / 2] != 0) {
+                    if (cur.down[CONTROL_ACCELERATE / 2] != 0) {
                         player->pressSkidLeft();
                     }
                 } else {
@@ -276,13 +299,13 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                     player->pressPose1();
                 }
                 break;
-            case 13:
+            case CONTROL_RELEASED(CONTROL_LEFT):
                 player->releaseSkidLeft();
                 player->releasePose1();
                 player->releaseTurnLeft();
                 break;
-            case 14:
-                if (cur.down[10] != 0 && cur.down[9] != 0) {
+            case CONTROL_BACK:
+                if (cur.down[CONTROL_BRAKE / 2] != 0 && cur.down[CONTROL_ACCELERATE / 2] != 0) {
                     player->pressSkidBack();
                 }
                 player->pressLeanBack();
@@ -290,13 +313,13 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                     player->pressPose4();
                 }
                 break;
-            case 15:
+            case CONTROL_RELEASED(CONTROL_BACK):
                 player->releaseLeanBack();
                 player->releaseSkidBack();
                 player->releasePose4();
                 break;
-            case 16:
-                if (cur.down[10] != 0 && cur.down[9] != 0) {
+            case CONTROL_FORWARD:
+                if (cur.down[CONTROL_BRAKE / 2] != 0 && cur.down[CONTROL_ACCELERATE / 2] != 0) {
                     player->pressSkidForward();
                 }
                 player->pressLeanForward();
@@ -304,61 +327,61 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                     player->pressPose3();
                 }
                 break;
-            case 17:
+            case CONTROL_RELEASED(CONTROL_FORWARD):
                 player->releaseLeanForward();
                 player->releasePose3();
                 player->releaseSkidForward();
                 break;
-            case 18:
-                if (cur.down[10] != 0) {
-                    if (cur.down[6] != 0) {
+            case CONTROL_ACCELERATE:
+                if (cur.down[CONTROL_BRAKE / 2] != 0) {
+                    if (cur.down[CONTROL_LEFT / 2] != 0) {
                         player->pressSkidLeft();
-                    } else if (cur.down[5] != 0) {
+                    } else if (cur.down[CONTROL_RIGHT / 2] != 0) {
                         player->pressSkidRight();
                     }
-                    if (cur.down[8] != 0) {
+                    if (cur.down[CONTROL_FORWARD / 2] != 0) {
                         player->pressSkidForward();
-                    } else if (cur.down[7] != 0) {
+                    } else if (cur.down[CONTROL_BACK / 2] != 0) {
                         player->pressSkidBack();
                     }
                 }
                 player->pressAccelerate();
                 break;
-            case 19:
+            case CONTROL_RELEASED(CONTROL_ACCELERATE):
                 player->releaseSkidLeft();
                 player->releaseSkidRight();
                 player->releaseSkidForward();
                 player->releaseSkidBack();
                 player->releaseAccelerate();
                 break;
-            case 20:
-                if (cur.down[9] != 0) {
-                    if (cur.down[6] != 0) {
+            case CONTROL_BRAKE:
+                if (cur.down[CONTROL_ACCELERATE / 2] != 0) {
+                    if (cur.down[CONTROL_LEFT / 2] != 0) {
                         player->pressSkidLeft();
-                    } else if (cur.down[5] != 0) {
+                    } else if (cur.down[CONTROL_RIGHT / 2] != 0) {
                         player->pressSkidRight();
                     }
-                    if (cur.down[8] != 0) {
+                    if (cur.down[CONTROL_FORWARD / 2] != 0) {
                         player->pressSkidForward();
-                    } else if (cur.down[7] != 0) {
+                    } else if (cur.down[CONTROL_BACK / 2] != 0) {
                         player->pressSkidBack();
                     }
                 }
                 player->pressBrake();
                 break;
-            case 21:
+            case CONTROL_RELEASED(CONTROL_BRAKE):
                 player->releaseSkidLeft();
                 player->releaseSkidRight();
                 player->releaseSkidForward();
                 player->releaseSkidBack();
                 player->releaseBrake();
                 break;
-            case 22:
+            case CONTROL_HOP:
                 player->windUpBunnyHop();
                 player->poseArmed = 1;
                 break;
-            case 23:
-                if (time - cur.stamp[11] < 175) {
+            case CONTROL_RELEASED(CONTROL_HOP):
+                if (time - cur.stamp[CONTROL_HOP / 2] < 175) {
                     player->shortBunnyHop();
                 } else {
                     player->fullBunnyHop();
@@ -368,44 +391,44 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                 player->releasePose3();
                 player->releasePose4();
                 break;
-            case 24:
+            case CONTROL_POWERUP:
                 player->windUpPowerup();
                 break;
-            case 25:
+            case CONTROL_RELEASED(CONTROL_POWERUP):
                 player->activatePowerup();
                 break;
-            case 26:
+            case CONTROL_THROW_LEFT:
                 player->windUpLeft();
                 break;
-            case 27:
-                if (time - cur.stamp[13] < 300) {
+            case CONTROL_RELEASED(CONTROL_THROW_LEFT):
+                if (time - cur.stamp[CONTROL_THROW_LEFT / 2] < 300) {
                     player->throwLeft();
                 } else {
                     player->throwPowerLeft();
                 }
                 break;
-            case 28:
+            case CONTROL_THROW_RIGHT:
                 player->windUpRight();
                 break;
-            case 29:
-                if (time - cur.stamp[14] < 300) {
+            case CONTROL_RELEASED(CONTROL_THROW_RIGHT):
+                if (time - cur.stamp[CONTROL_THROW_RIGHT / 2] < 300) {
                     player->throwRight();
                 } else {
                     player->throwPowerRight();
                 }
                 break;
-            case 30:
+            case CONTROL_ZOOM:
                 if (gRoundClock->isPaused() == 0) {
                     gChaseCamera->cycleZoom();
                 }
                 break;
-            case 31:
+            case CONTROL_RELEASED(CONTROL_ZOOM):
                 break;
         }
     }
 
     switch (event) {
-        case 32:
+        case CONTROL_LOOK:
             if (gRoundClock->isPaused() == 0) {
                 handled = TRUE;
                 player->startLook();
@@ -413,7 +436,7 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                 cur.set(event, 1, time);
             }
             break;
-        case 33:
+        case CONTROL_RELEASED(CONTROL_LOOK):
             if (player->looking != 0) {
                 player->stopLook();
                 cur.set(event, 0, time);
@@ -421,13 +444,13 @@ s32 PlayerInput::handleEvent(s32 event, u32 time) {
                 replayChanges(time);
             }
             break;
-        case 2:
+        case CONTROL_PAUSE:
             handled = TRUE;
             cur.set(event, 1, time);
             queue.clear();
             result = 2;
             break;
-        case 3:
+        case CONTROL_RELEASED(CONTROL_PAUSE):
             cur.set(event, 0, time);
             handled = TRUE;
             break;
@@ -531,7 +554,7 @@ s32 PlayerInput_IsHeld(s32 code) {
     }
     for (i = 0; i < 16; i++) {
         if (map[i] == code) {
-            held = dev->getButtonState(i | 0x30000000) != 0;
+            held = dev->getButtonState(i | INPUT_PAD_BUTTON) != 0;
             if (held) {
                 return held;
             }

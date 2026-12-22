@@ -17,7 +17,7 @@ void Odb_Read(OdbFile* obj) {
     GolBinParser parser;
 
     Name8_MakeFileName(path, obj->name, "ODB");
-    if (GolStream::findFile(path) == 8) {
+    if (GolStream::findFile(path) == IOERR_NOT_FOUND) {
         return;
     }
     parser.selectDriver(path);

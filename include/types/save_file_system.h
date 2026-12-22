@@ -2,9 +2,10 @@
 #define SAVE_FILE_SYSTEM_H
 
 #include "common.h"
+#include "types/gol_stream.h"
 
 struct FileInfo {
-    /* 0x00 */ char name[0x20];
+    /* 0x00 */ char name[32];
     /* 0x20 */ s32 fileSize;
     /* 0x24 */ s32 companyCode;
     /* 0x28 */ s32 gameCode;
@@ -44,19 +45,19 @@ inline void SaveFileSystem::reset() {
 }
 
 inline s32 SaveFileSystem::setMode12() {
-    state = 0x12;
-    return 0x12;
+    state = IOERR_NO_PAK;
+    return IOERR_NO_PAK;
 }
 
 inline s32 SaveFileSystem::setMode13() {
     flag = 1;
-    state = 0x13;
-    return 0x13;
+    state = IOERR_NEW_PAK;
+    return IOERR_NEW_PAK;
 }
 
 inline s32 SaveFileSystem::setMode14() {
-    state = 0x14;
-    return 0x14;
+    state = IOERR_PAK_CONTROLLER;
+    return IOERR_PAK_CONTROLLER;
 }
 
 inline s32 SaveFileSystem::setMode19() {
@@ -65,8 +66,8 @@ inline s32 SaveFileSystem::setMode19() {
 }
 
 inline s32 SaveFileSystem::setMode15() {
-    state = 0x15;
-    return 0x15;
+    state = IOERR_PAK_DEAD;
+    return IOERR_PAK_DEAD;
 }
 
 inline s32 SaveFileSystem::activate() {

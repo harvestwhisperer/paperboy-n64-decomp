@@ -83,7 +83,7 @@ void ScriptedObject::setScript(ObjectBehavior* script) {
 }
 
 s32 ScriptedObject::isAwake() {
-    return (flags >> 2) & 1;
+    return GAMEOBJ_BITS(this)->awake;
 }
 
 ObjectBehavior* ScriptedObject::getScript() {
@@ -141,7 +141,7 @@ ScriptedObject::ScriptedObject() {
     animDist = 0.0f;
     animSpeed = 0.0f;
     odb = NULL;
-    flags = 0xA5;
+    flags = GAMEOBJ_ACTIVE | GAMEOBJ_AWAKE | GAMEOBJ_INSTANCED | GAMEOBJ_PASS_THROUGH;
     targetPos.x = 0.0f;
     targetPos.y = 0.0f;
     targetPos.z = 0.0f;
@@ -275,7 +275,7 @@ static inline u32 memberCount(ObjectGroupIter* it) {
 
 // The next number from the random table.
 static inline u16 nextRandom() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return gRandTable[gRandIndex];
 }
 
@@ -309,11 +309,11 @@ static inline u16 currentAnim(GolAnimatedEntity* e) {
 }
 
 static inline void startPlaying(GolAnimatedEntity* e) {
-    e->flags |= 0x10000;
+    e->flags |= ENTITY_PLAYING;
 }
 
 static inline void stopPlaying(GolAnimatedEntity* e) {
-    e->flags &= ~0x10000;
+    e->flags &= ~ENTITY_PLAYING;
 }
 
 static inline GolAnimatedEntity* animEntity(WorldObject* obj) {
@@ -336,7 +336,7 @@ static inline u32 animCount(GolAnimatedEntity* e) {
 }
 
 static inline s32 isHouse(ObjectDesc* desc) {
-    return desc->flags & 0x1000;
+    return desc->flags & OBJDESC_HOUSE;
 }
 
 static inline s32 isSubscriber(House* house) {
@@ -472,7 +472,7 @@ void ScriptedObject::makeMotionStates(u32 count, u8* ids) {
         actions[i] = a;
     }
     if (desc->movable != 0) {
-        flags |= 0x40;
+        flags |= GAMEOBJ_MOVABLE;
     }
     actions[0]->begin();
 }
@@ -623,23 +623,23 @@ void ScriptedObject::advance(s32 frames) {
     GameObject::advance(frames);
 }
 
-// Sends EV_EnterRegion when the object enters one of its watched spheres (flag 2) and
+// Sends EV_EnterRegion when the object enters one of its watched spheres (REGION_WATCHED) and
 // EV_LeaveRegion when it leaves it; `sphere` says which.
 void ScriptedObject::checkRegions() {
     u32 n = getRegionCount();
     for (u32 i = 0; i < n; i++) {
-        if (spheres[i].flags & 2) {
+        if (spheres[i].flags & REGION_WATCHED) {
             Vec3f p = pos;
             if (spheres[i].contains(&p)) {
-                if (!(spheres[i].flags & 4)) {
+                if (!(spheres[i].flags & REGION_INSIDE)) {
                     sphere = i;
                     handleEvent(OBB_EV_EnterRegion);
-                    spheres[i].flags |= 4;
+                    spheres[i].flags |= REGION_INSIDE;
                 }
-            } else if (spheres[i].flags & 4) {
+            } else if (spheres[i].flags & REGION_INSIDE) {
                 sphere = i;
                 handleEvent(OBB_EV_LeaveRegion);
-                spheres[i].flags &= ~4;
+                spheres[i].flags &= ~REGION_INSIDE;
             }
         }
     }
@@ -666,7 +666,7 @@ void ScriptedObject::sendNear() {
                         f32 dy = p.y - q.y;
                         if (dx * dx + dy * dy <= nearDistSq) {
                             DispatchMessage msg((DispatchEntity*)this, (DispatchEntity*)o, OBB_EV_Near);
-                            dispatcher()->send(msg, 1);
+                            dispatcher()->send(msg, SEND_TO_FIRST);
                         }
                     }
                 }
@@ -682,7 +682,7 @@ void ScriptedObject::sendNear() {
                     f32 depth;
                     if (testCollision(o, &depth, &normal, &point) != 0) {
                         DispatchMessage msg((DispatchEntity*)this, (DispatchEntity*)o, OBB_EV_Near);
-                        dispatcher()->send(msg, 1);
+                        dispatcher()->send(msg, SEND_TO_FIRST);
                     }
                 }
             }
@@ -1006,7 +1006,7 @@ void ScriptedObject::interpret(u8* code) {
                 if (!tested || cond) {
                     if (target != NULL && target->isInstanced()) {
                         DispatchMessage msg(this, target, OBB_EV_Slam);
-                        dispatcher()->send(msg, 2);
+                        dispatcher()->send(msg, SEND_TO_SECOND);
                         if (target->isPlayerObject()) {
                             gGameSubContext->takeDamage(((Player*)target)->slamDamage);
                         }
@@ -1017,7 +1017,7 @@ void ScriptedObject::interpret(u8* code) {
                 if (!tested || cond) {
                     if (target != NULL && target->isInstanced()) {
                         DispatchMessage msg(this, target, OBB_EV_Bump);
-                        dispatcher()->send(msg, 2);
+                        dispatcher()->send(msg, SEND_TO_SECOND);
                     }
                 }
                 break;
@@ -1139,7 +1139,7 @@ void ScriptedObject::interpret(u8* code) {
                 s8 x = readArg(&code, NULL);
                 s8 t = readArg(&code, NULL);
                 if (!tested || cond) {
-                    gInputRouter->startRumble(0, x * 0x21, t);
+                    gInputRouter->startRumble(0, x * 33, t);
                 }
                 break;
             }
@@ -1658,7 +1658,7 @@ void ScriptedObject::interpret(u8* code) {
                 u8 t = readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (t < timerCount && (!tested || cond)) {
-                    timers[t].time = v * 0x21;
+                    timers[t].time = v * 33;
                 }
                 break;
             }
@@ -1666,7 +1666,7 @@ void ScriptedObject::interpret(u8* code) {
                 readArg(&code, NULL);
                 u8 v = readArg(&code, NULL);
                 if (!tested || cond) {
-                    timers[v].period = v * 0x21;
+                    timers[v].period = v * 33;
                 }
                 break;
             }
@@ -1940,16 +1940,16 @@ void ScriptedObject::interpret(u8* code) {
                 if (!tested || cond) {
                     switch ((u32)n) {
                         case 0:
-                            gPlayer->actions |= 0x200000;
+                            gPlayer->actions |= PLAYERACT_HIT_MAILBOX;
                             break;
                         case 1:
-                            gPlayer->actions |= 0x400000;
+                            gPlayer->actions |= PLAYERACT_HIT_PORCH;
                             break;
                         case 2:
-                            gPlayer->actions |= 0x800000;
+                            gPlayer->actions |= PLAYERACT_HIT_WINDOW;
                             break;
                         case 3:
-                            gPlayer->actions |= 0x1000000;
+                            gPlayer->actions |= PLAYERACT_HIT_TRASH_CAN;
                             break;
                     }
                 }
@@ -1981,7 +1981,7 @@ void ScriptedObject::wake() {
 
 // Starts (flag 4) and sends EV_Active.
 void ScriptedObject::activate() {
-    flags |= 4;
+    flags |= GAMEOBJ_AWAKE;
     handleEvent(OBB_EV_Active);
 }
 
@@ -1991,7 +1991,7 @@ void ScriptedObject::sleep() {
 
 // Stops (flag 4 off) and sends EV_NotActive.
 void ScriptedObject::deactivate() {
-    flags &= ~4;
+    flags &= ~GAMEOBJ_AWAKE;
     stopLoops();
     handleEvent(OBB_EV_NotActive);
 }
@@ -2272,7 +2272,7 @@ Vec3f* ScriptedObject::pathPoint(u32 i, u32 j) {
 Vec3f* ScriptedObject::randomPathPoint(u32 i) {
     if (i < getPathCount() && (u8)items[i].count != 0) {
         u8 n = items[i].count;
-        gRandIndex = (gRandIndex + 1) & 0x3FF;
+        gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
         items[i].getNode((s32)gRandTable[gRandIndex] % n, &sScriptPoint);
     } else {
         sScriptPoint = pos;
@@ -2402,9 +2402,9 @@ Vec3f* ScriptedObject::randomRegionPoint(u32 i) {
     if (i < getRegionCount()) {
         spheres[i].getWorldPos(&sScriptPoint);
         s32 r = (s32)spheres[i].radius;
-        gRandIndex = (gRandIndex + 1) & 0x3FF;
+        gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
         sScriptPoint.x += (s32)gRandTable[gRandIndex] % r - (r >> 1);
-        gRandIndex = (gRandIndex + 1) & 0x3FF;
+        gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
         sScriptPoint.y += (s32)gRandTable[gRandIndex] % r - (r >> 1);
     } else {
         sScriptPoint = pos;
@@ -2728,13 +2728,13 @@ void ScriptedObject::freeze(s32 frames, f32 rate) {
         RoundClock* clock = gRoundClock;
         clock->reschedule(&timers[i], frames);
     }
-    flags |= 0x10;
+    flags |= GAMEOBJ_FROZEN;
 }
 
 // Ends the slow motion: the timers get back the frames they lost.
 void ScriptedObject::unfreeze() {
     u32 i = 0;
-    if ((flags >> 4) & 1) {
+    if (isFrozen()) {
         for (; i < timerCount; i++) {
             RoundClock* clock = gRoundClock;
             clock->reschedule(&timers[i], -slowFrames);
@@ -2742,7 +2742,7 @@ void ScriptedObject::unfreeze() {
     }
     slowFrames = 0;
     slowRate = 1.0f / 6.0f;
-    flags &= ~0x10;
+    flags &= ~GAMEOBJ_FROZEN;
 }
 
 s32 ScriptedObject::isInRegion(Region* sphere) {
@@ -2791,21 +2791,21 @@ ScriptedObject* ScriptedObject::getTargetObject() {
 // Hit (once): shows the description's points with FXfont when the object is a child
 // (flag 0x20), half more for kind EV_Slam, and scores them (addScore of the base).
 void ScriptedObject::addScore(s32 kind) {
-    if ((flags >> 4) & 1) {
+    if (isFrozen()) {
         unfreeze();
     }
-    if (!((flags >> 17) & 1)) {
-        flags |= 0x20000;
+    if (!isScored()) {
+        flags |= GAMEOBJ_SCORED;
         s32 points = desc->points;
         if (points > 0) {
             char font[8];
-            char text[0x18];
+            char text[24];
             if (kind == OBB_EV_Slam) {
                 points += points >> 1;
             }
             Name8_Copy(font, "FXfont");
             sprintf(text, "%d", points);
-            if ((flags >> 5) & 1) {
+            if (isInstanced()) {
                 ParticleEffect* fx = (ParticleEffect*)gPlayer->findEffect(font);
                 if (fx != NULL) {
                     fx->emitText(text, this);
@@ -2840,7 +2840,7 @@ void ScriptedObject::setPose(u8 anim, u8 seconds) {
 
 // Draws the object and its effects when it is shown (flag 1).
 s32 ScriptedObject::render() {
-    if (!(flags & 1)) {
+    if (!(flags & GAMEOBJ_ACTIVE)) {
         return 0;
     }
     s32 drawn = obj->draw();

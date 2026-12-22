@@ -9,12 +9,12 @@ FreeCamera* gFreeCamera = NULL;
 // GolCameraBase's setters, inlined from its header.
 static inline void Camera_setPos(GolCameraBase* cam, f32* pos) {
     cam->node->setPosition(pos);
-    cam->flags |= 1;
+    cam->flags |= CAMERA_VIEW_DIRTY;
 }
 
 static inline void Camera_setDir(GolCameraBase* cam, f32* dir, f32* up) {
     cam->node->setForwardUp(dir, up);
-    cam->flags |= 1;
+    cam->flags |= CAMERA_VIEW_DIRTY;
 }
 
 FreeCamera* FreeCamera_GetInstance() {

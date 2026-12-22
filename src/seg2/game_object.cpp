@@ -584,7 +584,7 @@ void GameObject::initFromRecord(ObjectRecord* rec) {
         for (i = 0; i < numSpheres; i++) {
             spheres[i].copy(&rec->getSpheres()[i]);
             Region* sphere = (Region*)(i * sizeof(Region) + (u32)spheres);
-            if (sphere->flags & 1) {
+            if (sphere->flags & REGION_ATTACHED) {
                 sphere->attachTo(this);
             }
         }
@@ -915,15 +915,15 @@ void GameObject::bump(GameObject* other) {
 }
 
 u32 GameObject::followsGround() {
-    return desc->flags & 1;
+    return desc->flags & OBJDESC_FOLLOWS_GROUND;
 }
 
 u32 GameObject::tiltsToGround() {
-    return !((desc->flags >> 13) & 1);
+    return !(desc->flags & OBJDESC_NO_GROUND_TILT);
 }
 
 u32 GameObject::staysUpright() {
-    return !((desc->flags >> 1) & 1);
+    return !(desc->flags & OBJDESC_NOT_UPRIGHT);
 }
 
 void GameObject::addEffect(Effect* effect) {

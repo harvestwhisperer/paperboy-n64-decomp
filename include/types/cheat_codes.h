@@ -8,7 +8,7 @@
 // One cheat code of the table gCheatTable (cheat_codes): its name and the function that turns it on
 // or off.
 struct CheatCodes_Cheat {
-    /* 0x0 */ char name[0xC];
+    /* 0x0 */ char name[12];
     /* 0xC */ void (*apply)(s32 on);
 };
 SIZE_ASSERT(CheatCodes_Cheat, 0x10);
@@ -19,7 +19,7 @@ class CheatEntry {
     /* 0x00 */ s32 index; // -1: none
     /* 0x04 */ s32 unk4;
     /* 0x08 */ s32 enabled;
-    /* 0x0C */ char name[0xC];
+    /* 0x0C */ char name[12];
 
     CheatEntry();
     ~CheatEntry();

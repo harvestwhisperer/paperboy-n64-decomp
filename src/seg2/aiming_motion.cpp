@@ -2,6 +2,7 @@
 #include "types/aiming_motion.h"
 #include "types/scripted_object.h"
 #include "src/main/math.h"
+#include "ids/tokens/obb.h"
 
 static inline void vec3_sub(Vec3f* a, Vec3f* b, Vec3f* out) {
     out->x = a->x - b->x;
@@ -65,7 +66,7 @@ void AimingMotion::begin() {
 }
 
 AimingMotion::AimingMotion() {
-    kind = 0x2C;
+    kind = OBB_MS_Aiming;
     obj = NULL;
 }
 

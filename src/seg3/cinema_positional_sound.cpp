@@ -27,16 +27,16 @@ void CinemaPositionalSound::parsePositional(GolFileParser* parser, CinemaScene* 
                 pos.x = parser->readFloat();
                 pos.y = parser->readFloat();
                 pos.z = parser->readFloat();
-                flags |= 1;
+                flags |= CINESOUND_POSITION;
                 break;
             case CEB_FollowObject:
-                flags |= 2;
-                flags &= ~4;
+                flags |= CINESOUND_FOLLOW_OBJECT;
+                flags &= ~CINESOUND_JOINT;
                 break;
             case CEB_Joint:
                 joint = parser->readInt();
-                flags |= 4;
-                flags &= ~2;
+                flags |= CINESOUND_JOINT;
+                flags &= ~CINESOUND_FOLLOW_OBJECT;
                 break;
             default:
                 if (!parseSoundToken(parser, player, token)) {
@@ -46,7 +46,7 @@ void CinemaPositionalSound::parsePositional(GolFileParser* parser, CinemaScene* 
         }
     }
     if (bank == NULL) {
-        parser->parseError(0x13);
+        parser->parseError(PARSEERR_EXPECTED_KEYWORD);
     }
 }
 
@@ -109,11 +109,11 @@ void CinemaPositionalSound::begin() {
         vel.x = 0.0f;
         vel.y = 0.0f;
         vel.z = 0.0f;
-        if ((flags & 4) && jointed != NULL) {
+        if ((flags & CINESOUND_JOINT) && jointed != NULL) {
             getJointPosition(joint, &at);
             src = jointed;
             goto copyVel;
-        } else if (flags & 1) {
+        } else if (flags & CINESOUND_POSITION) {
             at = pos;
         } else if (entity != NULL) {
             entity->getPosition(&at);
@@ -140,8 +140,8 @@ void CinemaPositionalSound::startSourceAt(Vec3f* at) {
         voice->setVolume(volume);
         setPitch(sound, pitch);
         setDistances(sound, minDist, maxDist);
-        flags &= ~8;
-        if (flags & 1) {
+        flags &= ~CINESOUND_PLAYING;
+        if (flags & CINESOUND_POSITION) {
             setPosition(sound, &pos);
         } else {
             setPosition(sound, at);
@@ -171,7 +171,7 @@ void CinemaPositionalSound::attachJointed(GolModelEntity* jointed) {
 // Gives the sound source back to the bank.
 void CinemaPositionalSound::stop() {
     if (sound != NULL) {
-        flags &= ~8;
+        flags &= ~CINESOUND_PLAYING;
         bank->destroySource(sound);
         sound = NULL;
     }
@@ -180,7 +180,7 @@ void CinemaPositionalSound::stop() {
 // Place: starts at the event's position unless the element follows an object or `pos`.
 void CinemaPositionalSound::startAt(Vec3f* at, Vec3f* a, Vec3f* b) {
     if (sound == NULL) {
-        if (entity != NULL || (flags & 1)) {
+        if (entity != NULL || (flags & CINESOUND_POSITION)) {
             begin();
         } else {
             startSourceAt(at);
@@ -196,16 +196,16 @@ void CinemaPositionalSound::updatePositional() {
 
     if (sound != NULL) {
         if (sound->isPlaying() != 0) {
-            flags |= 8;
-        } else if (flags & 8) {
+            flags |= CINESOUND_PLAYING;
+        } else if (flags & CINESOUND_PLAYING) {
             stop();
             return;
         }
-        if (flags & 4) {
+        if (flags & CINESOUND_JOINT) {
             getJointPosition(joint, &at);
             sound->pos = at;
             src = jointed;
-        } else if (flags & 2) {
+        } else if (flags & CINESOUND_FOLLOW_OBJECT) {
             entity->getPosition(&at);
             sound->pos = at;
             src = entity;

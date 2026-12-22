@@ -6,7 +6,7 @@ EffectType4Record::EffectType4Record() {
     resource[0] = '\0';
     unk28.clear();
     unk34.clear();
-    type = 0x40000;
+    type = EFFECT_TYPE4;
 }
 
 EffectType4Record::~EffectType4Record() {

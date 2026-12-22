@@ -54,7 +54,7 @@ class RoundClock {
     /* 0x0050 */ s32 unk50;
     /* 0x0054 */ s32 unk54;
     /* 0x0058 */ s32 lastId;
-    /* 0x005C */ TimedEvent events[0x100];
+    /* 0x005C */ TimedEvent events[256];
     /* 0x1C5C */ TimedEvent* active;
     /* 0x1C60 */ TimedEvent* free;
 

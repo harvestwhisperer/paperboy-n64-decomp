@@ -16,7 +16,9 @@ CollisionWorldObject::~CollisionWorldObject() {
 
 s32 CollisionWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     WorldObject::load(desc, variant, binary);
-    obj = gTrackObjManager->makeTrackObj(desc, variant, 0, 0x606, binary);
+    obj = gTrackObjManager->makeTrackObj(desc, variant, 0,
+                                         TRACKRES_MATERIALS | TRACKRES_TEXTURES | TRACKRES_BOUNDING_VOLUME |
+                                         TRACKRES_BOUNDED, binary);
     GolMaterialDatabase* materials = obj->materials;
     GroundTable* table = gGroundTable;
     u32 count = materials->count;
@@ -24,7 +26,7 @@ s32 CollisionWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
         GolMaterial* mat = materials->getMaterial(i);
         Bytes8 name = *(Bytes8*)mat->name;
         mat->unk10 = (s32)table->findByName((const char*)&name);
-        mat->flags |= 0x40000;
+        mat->flags |= MATERIAL_GROUND;
     }
     return 0;
 }

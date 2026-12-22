@@ -15,20 +15,20 @@ MaterialAnimTrack::MaterialAnimTrack() {
 
 // Sets the key range, the length and the rate (frames per second).
 void MaterialAnimTrack::setTiming(s32 first, s32 count, s32 length, s32 fps) {
-    if (flags & 1) {
+    if (flags & MATTRACK_READY) {
         clear();
     }
     this->first = first;
     this->count = count;
     this->length = length;
     time = 0;
-    flags = 1;
+    flags = MATTRACK_READY;
     rate = (f32)fps / 1000.0f;
 }
 
 // Copies the key range and rate of `src`.
 void MaterialAnimTrack::copyTiming(MaterialAnimTrack* src) {
-    if (flags & 1) {
+    if (flags & MATTRACK_READY) {
         clear();
     }
     first = src->first;
@@ -36,7 +36,7 @@ void MaterialAnimTrack::copyTiming(MaterialAnimTrack* src) {
     length = src->length;
     rate = src->rate;
     time = 0;
-    flags = 1;
+    flags = MATTRACK_READY;
 }
 
 void MaterialAnimTrack::clear() {
@@ -55,16 +55,16 @@ void MaterialAnimTrack::start(GolModelMaterialTable* target, s32 index, s32 loop
     this->target = target;
     this->index = index;
     if (loop) {
-        flags |= 4;
+        flags |= MATTRACK_LOOPING;
     } else {
-        flags &= ~4;
+        flags &= ~MATTRACK_LOOPING;
     }
-    flags |= 2;
+    flags |= MATTRACK_PLAYING;
 }
 
 // Stops.
 void MaterialAnimTrack::stop() {
-    flags &= ~6;
+    flags &= ~(MATTRACK_PLAYING | MATTRACK_LOOPING);
 }
 
 // Seeks to the first frame.
@@ -83,7 +83,7 @@ void MaterialAnimTrack::seekEnd() {
 
 // Advances the track by `dt` and sets the current key's material.
 void MaterialAnimTrack::update(s32 dt, MaterialKey* keys, s32) {
-    if (flags & 2) {
+    if (flags & MATTRACK_PLAYING) {
         s32 last = first + count - 1;
         u32 frame;
         s32 i;
@@ -92,9 +92,9 @@ void MaterialAnimTrack::update(s32 dt, MaterialKey* keys, s32) {
 
         time += rate * (f32)dt;
         frame = (s32)time;
-        if (!(flags & 4)) {
+        if (!(flags & MATTRACK_LOOPING)) {
             if (frame >= length) {
-                flags &= ~6;
+                flags &= ~(MATTRACK_PLAYING | MATTRACK_LOOPING);
                 time = 0;
                 return;
             }

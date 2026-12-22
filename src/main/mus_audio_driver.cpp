@@ -34,7 +34,7 @@ static OSMesg gAudioThreadMsgBuf[16];
 static OSMesgQueue gAudioSyncMQ;
 static OSMesg gAudioSyncMsgBuf[1];
 static OSThread gAudioThread;
-static u8 gAudioThreadStack[0x400];
+static u8 gAudioThreadStack[1024];
 
 MusAudioDriver::MusAudioDriver() {
     this->clear();
@@ -59,10 +59,10 @@ s32 MusAudioDriver::init(s32 channels) {
     GolFile file;
     s32 nread;
     s32 size;
-    if (this->flags & 1) {
+    if (this->flags & AUDIO_INITIALIZED) {
         this->shutdown();
     }
-    if (file.open("genmidi.ptr", 2, 0)) {
+    if (file.open("genmidi.ptr", OPEN_READ, 0)) {
         __assert("", 0, 0, 0);
     }
     Heap_PushId(gAudioDriverHeapId);
@@ -75,7 +75,7 @@ s32 MusAudioDriver::init(s32 channels) {
         __assert("", 0, 0, 0);
     }
     file.close();
-    if (file.open("genmidi.wbk", 2, 0)) {
+    if (file.open("genmidi.wbk", OPEN_READ, 0)) {
         __assert("", 0, 0, 0);
     }
     this->wbk = (u8*)file.getRomAddress();
@@ -89,20 +89,20 @@ s32 MusAudioDriver::init(s32 channels) {
     }
     memset(this->heap, 0, size);
     this->config.control_flag = 0;
-    if ((u32)(channels - 1) >= 0x14U) {
-        channels = 0x14;
+    if ((u32)(channels - 1) >= 20U) {
+        channels = 20;
     }
     this->config.channels = channels;
-    this->config.thread_priority = 0x32;
+    this->config.thread_priority = 50;
     this->config.heap_length = size;
-    this->config.syn_output_rate = 0x7080;
-    this->config.syn_updates = 0x100;
-    this->config.syn_rsp_cmds = 0x1000;
+    this->config.syn_output_rate = 28800;
+    this->config.syn_updates = 256;
+    this->config.syn_rsp_cmds = 4096;
     this->config.syn_retraceCount = 1;
-    this->config.syn_num_dma_bufs = 0x24;
-    this->config.syn_dma_buf_size = 0x800;
+    this->config.syn_num_dma_bufs = 36;
+    this->config.syn_dma_buf_size = 2048;
     this->config.control_flag = 0;
-    this->config.fifo_length = 0x80;
+    this->config.fifo_length = 128;
     this->config.default_fxbank = NULL;
     this->config.sched = this->sched;
     this->config.heap = this->heap;
@@ -113,14 +113,14 @@ s32 MusAudioDriver::init(s32 channels) {
     }
     if (gAudioThreadStarted == 0) {
         memset(&gAudioScClient, 0, sizeof(gAudioScClient));
-        osCreateMesgQueue(&gAudioThreadMQ, gAudioThreadMsgBuf, 0x10);
+        osCreateMesgQueue(&gAudioThreadMQ, gAudioThreadMsgBuf, 16);
         osCreateMesgQueue(&gAudioSyncMQ, gAudioSyncMsgBuf, 1);
         osScAddClient((OSSched*)this->sched, &gAudioScClient, &gAudioThreadMQ);
-        osCreateThread(&gAudioThread, 0x3D, (void (*)(void*))MusAudioDriver_ThreadMain, this, gAudioThreadStack, 0x28);
+        osCreateThread(&gAudioThread, 61, (void (*)(void*))MusAudioDriver_ThreadMain, this, gAudioThreadStack, 40);
         osStartThread(&gAudioThread);
         gAudioThreadStarted = 1;
     }
-    this->flags |= 1;
+    this->flags |= AUDIO_INITIALIZED;
     return 1;
 }
 

@@ -6,7 +6,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern u16 gRandTable[0x400];
+// Random numbers, read in a ring by gRandIndex.
+#define RAND_TABLE_SIZE 1024
+extern u16 gRandTable[RAND_TABLE_SIZE];
 extern u32 gRandIndex;
 extern const char gEmptyName[1];
 f32 Str_ParseFixed(u8* str);

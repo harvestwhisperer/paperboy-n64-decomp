@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "types/gol_surface_format.h"
+#include "types/gol_material.h"
 #include "types/gol_texture.h"
 #include "types/surface/color.h"
 

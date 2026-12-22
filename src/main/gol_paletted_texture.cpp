@@ -23,13 +23,13 @@ GolPalettedTexture::~GolPalettedTexture() {
 }
 
 void GolPalettedTexture::create(GolRenderDevice* ctx, GolSurfaceFormat* pf, s32 w, s32 h) {
-    if (surfaceFlags & 1) {
+    if (surfaceFlags & SURFACE_ALLOCATED) {
         destroy();
     }
 
     width = w;
     height = h;
-    surfaceFlags |= 1;
+    surfaceFlags |= SURFACE_ALLOCATED;
 
     hdr = *pf;
 

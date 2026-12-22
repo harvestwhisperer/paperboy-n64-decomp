@@ -2,6 +2,7 @@
 #include "types/pak_manager.h"
 #include "types/pak_file_system.h"
 #include "src/main/pak_note_name.h"
+#include "types/gol_stream.h"
 
 inline PakFileSystem::PakFileSystem() {
     manager = NULL;
@@ -20,7 +21,7 @@ s32 PakFileSystem::deleteFile(const char* name) {
     s32 found = 0;
     u32 i = 0;
 
-    for (i = 0; i < 0x10; i++) {
+    for (i = 0; i < 16; i++) {
         this->getFileInfo(i, &info);
         if (stricmp(name, info.name) == 0) {
             found = 1;
@@ -29,7 +30,7 @@ s32 PakFileSystem::deleteFile(const char* name) {
     }
 
     if (!found) {
-        return 8;
+        return IOERR_NOT_FOUND;
     }
 
     this->manager->system->pfsFileState(&this->pfs, i, &entry);
@@ -37,25 +38,25 @@ s32 PakFileSystem::deleteFile(const char* name) {
     N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, entry.company_code, entry.game_code, (u8*)entry.game_name, (u8*)entry.ext_name);
-    if (status == 5) {
-        return 8;
+    if (status == PFS_ERR_INVALID) {
+        return IOERR_NOT_FOUND;
     }
     switch (status) {
         case 0:
             this->state = 0;
             break;
         case 1:
-            this->state = 0x12;
+            this->state = IOERR_NO_PAK;
             break;
         case 2:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
         case 4:
-            this->state = 0x14;
+            this->state = IOERR_PAK_CONTROLLER;
             break;
         case 10:
-            this->state = 0x15;
+            this->state = IOERR_PAK_DEAD;
             break;
         case 3:
         case 5:
@@ -72,7 +73,7 @@ s32 PakFileSystem::deleteFile(const char* name) {
 
 s32 PakFileSystem::deleteFileInfo(FileInfo* arg1) {
     char extBuf[4];
-    char nameBuf[0x10];
+    char nameBuf[16];
     char* extPtr = extBuf;
 
     memset(nameBuf, 0, 0x10);
@@ -110,25 +111,25 @@ s32 PakFileSystem::deleteFileInfo(FileInfo* arg1) {
     N64ControllerSystem* unk4 = s->system;
     OSPfs* pfs = &this->pfs;
     s32 status = unk4->pfsDeleteFile(pfs, (u16)arg1->companyCode, arg1->gameCode, (u8*)nameBuf, (u8*)extBuf);
-    if (status == 5) {
-        return 8;
+    if (status == PFS_ERR_INVALID) {
+        return IOERR_NOT_FOUND;
     }
     switch (status) {
         case 0:
             this->state = 0;
             break;
         case 1:
-            this->state = 0x12;
+            this->state = IOERR_NO_PAK;
             break;
         case 2:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
         case 4:
-            this->state = 0x14;
+            this->state = IOERR_PAK_CONTROLLER;
             break;
         case 10:
-            this->state = 0x15;
+            this->state = IOERR_PAK_DEAD;
             break;
         case 3:
         case 5:
@@ -149,7 +150,7 @@ inline void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
     if (hasInit) {
         this->mount();
     } else {
-        this->state = 0x12;
+        this->state = IOERR_NO_PAK;
     }
 }
 
@@ -163,7 +164,7 @@ inline s32 PakFileSystem::mount() {
     if (success) {
         this->setStateFromPfsError(y->pfsInitPak(&this->pfs, this->port));
     } else {
-        this->state = 0x12;
+        this->state = IOERR_NO_PAK;
     }
     return this->state;
 }
@@ -182,27 +183,27 @@ inline void PakFileSystem::setStateFromPfsError(s32 mode) {
         case 0:
             this->state = 0;
             break;
-        case 1:
-            this->state = 0x12;
+        case PFS_ERR_NOPACK:
+            this->state = IOERR_NO_PAK;
             break;
-        case 2:
+        case PFS_ERR_NEW_PACK:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
-        case 4:
-            this->state = 0x14;
+        case PFS_ERR_CONTRFAIL:
+            this->state = IOERR_PAK_CONTROLLER;
             break;
-        case 10:
-            this->state = 0x15;
+        case PFS_ERR_ID_FATAL:
+            this->state = IOERR_PAK_DEAD;
             break;
-        case 3:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
+        case PFS_ERR_INCONSISTENT:
+        case PFS_ERR_INVALID:
+        case PFS_ERR_BAD_DATA:
+        case PFS_DATA_FULL:
+        case PFS_DIR_FULL:
+        case PFS_ERR_EXIST:
         default:
-            this->state = 1;
+            this->state = IOERR_GENERAL;
             break;
     }
 }
@@ -213,7 +214,7 @@ inline void PakFileSystem::detach() {
 
 inline s32 PakFileSystem::findFile(const char* path) {
     char ext[4];
-    char name[0x10];
+    char name[16];
     s32 header[2];
     splitPath(path, name, ext);
     PakManager* s = this->manager;
@@ -222,25 +223,25 @@ inline s32 PakFileSystem::findFile(const char* path) {
     u16 unkA = s->companyCode;
     u32 unkC;
     s32 status = unk4->pfsFindFile(pfs, unkA, (unkC = s->gameCode), (u8*)name, (u8*)ext, header);
-    if (status == 5) {
-        return 8;
+    if (status == PFS_ERR_INVALID) {
+        return IOERR_NOT_FOUND;
     }
     switch (status) {
         case 0:
             this->state = 0;
             break;
         case 1:
-            this->state = 0x12;
+            this->state = IOERR_NO_PAK;
             break;
         case 2:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
         case 4:
-            this->state = 0x14;
+            this->state = IOERR_PAK_CONTROLLER;
             break;
         case 10:
-            this->state = 0x15;
+            this->state = IOERR_PAK_DEAD;
             break;
         case 3:
         case 5:
@@ -304,17 +305,17 @@ inline s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
             this->state = 0;
             break;
         case 1:
-            this->state = 0x12;
+            this->state = IOERR_NO_PAK;
             break;
         case 2:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
         case 4:
-            this->state = 0x14;
+            this->state = IOERR_PAK_CONTROLLER;
             break;
         case 10:
-            this->state = 0x15;
+            this->state = IOERR_PAK_DEAD;
             break;
         case 3:
         case 5:
@@ -349,17 +350,17 @@ inline s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
             this->state = 0;
             break;
         case 1:
-            this->state = 0x12;
+            this->state = IOERR_NO_PAK;
             break;
         case 2:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
         case 4:
-            this->state = 0x14;
+            this->state = IOERR_PAK_CONTROLLER;
             break;
         case 10:
-            this->state = 0x15;
+            this->state = IOERR_PAK_DEAD;
             break;
         case 3:
         case 5:
@@ -385,17 +386,17 @@ inline s32 PakFileSystem::getFreeBlocks(s32* out) {
             this->state = 0;
             break;
         case 1:
-            this->state = 0x12;
+            this->state = IOERR_NO_PAK;
             break;
         case 2:
             this->flag = 1;
-            this->state = 0x13;
+            this->state = IOERR_NEW_PAK;
             break;
         case 4:
-            this->state = 0x14;
+            this->state = IOERR_PAK_CONTROLLER;
             break;
         case 10:
-            this->state = 0x15;
+            this->state = IOERR_PAK_DEAD;
             break;
         case 3:
         case 5:

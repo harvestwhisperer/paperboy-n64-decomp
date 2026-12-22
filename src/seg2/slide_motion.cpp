@@ -50,7 +50,7 @@ static inline f32 vec3_dot(Vec3f* a, Vec3f* b) {
 }
 
 SlideMotion::SlideMotion() {
-    kind = 0x35;
+    kind = OBB_MS_Slide;
     obj = NULL;
 }
 

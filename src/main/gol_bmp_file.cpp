@@ -317,7 +317,7 @@ void GolBmpFile::readToSurface(GolSurface* dstSurface, s32 flipFlag, u8* transCo
         }
     }
 
-    dstSurface->lock(&dstPtr, &stride, 3);
+    dstSurface->lock(&dstPtr, &stride, LOCK_READ | LOCK_WRITE);
     step = stride;
     s32 fileOff = this->dataOffset;
 
@@ -456,7 +456,7 @@ void GolBmpFile::decodeToSurface(u8* srcBuffer, GolSurface* dstSurface, s32 flip
         }
     }
 
-    dstSurface->lock(&dstPtr, &stride, 3);
+    dstSurface->lock(&dstPtr, &stride, LOCK_READ | LOCK_WRITE);
     s32 step = stride;
 
     if (flipFlag == 0) {
@@ -853,10 +853,10 @@ void GolBmpFile::readToTiledSurface(TiledSurface* dstSurface, s32 flipFlag, u8* 
         }
     }
 
-    s32 flags = dstSurface->flags & ~6;
-    dstSurface->flags = flags | 8;
-    if (!((flags | 8) & 0x30)) {
-        dstSurface->flags = flags | 0x18;
+    s32 flags = dstSurface->flags & ~(MATERIAL_FLAT | MATERIAL_SMOOTH);
+    dstSurface->flags = flags | MATERIAL_TEXTURED;
+    if (!((flags | MATERIAL_TEXTURED) & (MATERIAL_DECAL | MATERIAL_MODULATE))) {
+        dstSurface->flags = flags | MATERIAL_TEXTURED | MATERIAL_DECAL;
     }
 }
 

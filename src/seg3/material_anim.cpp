@@ -102,7 +102,7 @@ void MaterialAnim::readKeys(GolRenderDevice* device, GolFileParser* p) {
         keys[i].setByName(device, name, v);
     }
     if (p->nextToken() != 6) {
-        p->parseError(6);
+        p->parseError(PARSEERR_EXPECTED_CLOSE_BRACE);
     }
 }
 
@@ -127,10 +127,10 @@ void MaterialAnim::readTracks(GolFileParser* p) {
         fps = 30;
 
         if (p->nextToken() != 0x28) {
-            p->parseError(5);
+            p->parseError(PARSEERR_EXPECTED_OPEN_BRACE);
         }
         if (p->nextToken() != 5) {
-            p->parseError(5);
+            p->parseError(PARSEERR_EXPECTED_OPEN_BRACE);
         }
         while ((token = p->nextToken()) != 6) {
             switch (token) {
@@ -145,14 +145,14 @@ void MaterialAnim::readTracks(GolFileParser* p) {
                     fps = p->readInt();
                     break;
                 default:
-                    p->parseError(0);
+                    p->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
         tracks[i].setTiming(first, count, length, fps);
     }
     if (p->nextToken() != 6) {
-        p->parseError(6);
+        p->parseError(PARSEERR_EXPECTED_CLOSE_BRACE);
     }
 }
 
@@ -162,7 +162,7 @@ void MaterialAnim::update(s32 dt) {
 
     for (i = 0; i < trackCount; i++) {
         MaterialAnimTrack* t = (MaterialAnimTrack*)(i * sizeof(MaterialAnimTrack) + (u32)tracks);
-        if (t->flags & 2) {
+        if (t->flags & MATTRACK_PLAYING) {
             t->update(dt, keys, keyCount);
         }
     }

@@ -68,16 +68,16 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
             }
             switch (token) {
                 case IDB_Flip:
-                    flags |= 4;
+                    flags |= TEXTURE_FLIPPED;
                     break;
                 case IDB_Bmp:
-                    flags = (flags | 8) & ~0x10;
+                    flags = (flags | TEXTURE_BMP) & ~TEXTURE_TGA;
                     break;
                 case IDB_Tga:
-                    flags = (flags | 0x10) & ~8;
+                    flags = (flags | TEXTURE_TGA) & ~TEXTURE_BMP;
                     break;
                 case IDB_ColorKey:
-                    flags |= 0x20;
+                    flags |= TEXTURE_COLOR_KEYED;
                     colorKey.r = file->readInt();
                     colorKey.g = file->readInt();
                     colorKey.b = file->readInt();
@@ -88,24 +88,24 @@ void GolImageDatabase::load(GolRenderDevice* dev, const char* path, s32 binary) 
                     color.b = file->readInt();
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
         image->name = name;
         if (dev->vfunc68()) {
-            flags |= 0x40;
+            flags |= TEXTURE_40;
         }
-        if (flags & 0x20) {
-            if (dev->flags & 0x200) {
-                flags |= 0x80;
+        if (flags & TEXTURE_COLOR_KEYED) {
+            if (dev->flags & RENDERDEV_COLOR_KEY_ALPHA) {
+                flags |= TEXTURE_COLOR_KEY_ALPHA;
             }
         }
         image->texFlags = flags;
         image->color = color;
-        if (flags & 0x20) {
+        if (flags & TEXTURE_COLOR_KEYED) {
             image->colorKey = colorKey;
-            image->texFlags |= 0x800;
+            image->texFlags |= TEXTURE_COLOR_KEY_SET;
         }
         image->device = dev;
     }
@@ -132,7 +132,7 @@ void GolImageDatabase::loadImages() {
 
     for (i = 0; i < count; i++) {
         TiledSurface* image = getSurface(i);
-        if (!(image->flags & 1)) {
+        if (!(image->flags & MATERIAL_LOADED)) {
             image->load();
         }
     }
