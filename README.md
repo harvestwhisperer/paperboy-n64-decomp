@@ -1,6 +1,6 @@
 # Paperboy (N64) decompilation
 
-Work-in-progress decompilation of *Paperboy* for the Nintendo 64. One tree rebuilds two
+Matching decompilation of *Paperboy* for the Nintendo 64. One tree rebuilds two
 versions byte-identically:
 
 | Version | ROM file | sha1 |
@@ -8,8 +8,9 @@ versions byte-identically:
 | `us` | `baserom.z64` | `b043c47b9758fa6bb289ca7dba2068bda6cafa3a` |
 | `pal` | `baserom.pal.z64` | `7db4808042b9651b47592e814ac4c125b51d4d2f` |
 
-Status: see `docs/roadmap.md`; `make progress` reports the share of code built from C or library
-source (it builds and verifies first).
+## AI Disclosure
+
+The game was 100% decompiled via Claude Opus with some human guidance and project scaffolding.
 
 ## Build
 
@@ -29,6 +30,10 @@ n_audio source (both proprietary, never committed), and `setup_ultralib.sh` buil
 archive the link uses from the ultralib submodule.
 
 ROMs are not included and must never be committed.
+
+## Modding
+
+Modding is supported via the dev (basic shiftability with no code changes) and dev-qol branches.
 
 ## Layout
 
