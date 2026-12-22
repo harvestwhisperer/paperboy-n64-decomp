@@ -118,7 +118,7 @@ s32 GameContext::exists() {
 }
 
 s32 GameContext::isAppOpen() {
-    return this->app->flags & 1;
+    return this->app->flags & APP_OPEN;
 }
 
 N64App* GameContext::getGameApp() {
@@ -152,7 +152,7 @@ GameContext::GameContext() : music(NULL) {
     screenDepth = gScreenDepth;
     app = 0;
     this->subContext.unkB0 = 1;
-    displayFlags = 0x58;
+    displayFlags = APP_8 | APP_ZBUFFER | APP_ANTI_ALIAS;
     this->subContext.running = 1;
     this->subContext.timed = 1;
     this->subContext.unkCC = 0;
@@ -170,7 +170,7 @@ GameContext::~GameContext() {
 
 s32 GameContext::createApp(s32, u8**) {
     this->app = new N64App();
-    if (this->app->flags & 1) {
+    if (this->app->flags & APP_OPEN) {
         this->destroyApp();
     }
     this->app->open("Paperboy", (s32)gArchiveName);
@@ -184,7 +184,7 @@ void GameContext::destroyApp() {
 }
 
 void GameContext::run() {
-    if (this->app->flags & 1) {
+    if (this->app->flags & APP_OPEN) {
         this->startup();
         this->mainLoop();
         this->shutdown();
@@ -199,7 +199,7 @@ void GameContext::startup() {
     GolStream::setCurrentDir("GAMEDATA\\AUDIO");
     this->music = new GameMusic();
     this->music->sched = &this->app->drawState->scheduler;
-    this->music->open(0x14);
+    this->music->open(20);
     GolStream::setCurrentDir("GAMEDATA");
 }
 

@@ -27,9 +27,16 @@ class CollisionGridNode {
 };
 SIZE_ASSERT(CollisionGridNode, 0x8);
 
+// CollisionGridLink::flags bits.
+#define GRIDLINK_MOVED 0x1
+#define GRIDLINK_REMOVED 0x2
+#define GRIDLINK_EVEN 0x8       // the current band is even
+#define GRIDLINK_ODD 0x10
+#define GRIDLINK_TWO_BANDS 0x20 // the requested band differs from the current one
+
 // collision_grid_link: a game object's place in the collision grid (GameObject at 0x38): one link for
-// the even and one for the odd bands, the current and the requested band, and flags (0x8:
-// current band even, 0x10: odd, 0x20: the requested band differs; 0x1: moved, 0x2: removed).
+// the even and one for the odd bands, the current and the requested band, and the
+// GRIDLINK_* flags.
 class CollisionGridLink {
   public:
     /* 0x00 */ CollisionGridNode nodes[2];

@@ -61,6 +61,7 @@
 #include "ids/songs.h"
 #include "ids/objects.h"
 #include "ids/tokens/obb.h"
+#include "ids/tokens/pgb.h"
 
 // Words of other owners' objects that their headers do not have yet (reported).
 
@@ -220,7 +221,7 @@ Vec3f gPlayerFrontPoint = { 0.0f, 0.0f, 0.0f };
 Vec3f gPlayerBackPoint = { 0.0f, 0.0f, 0.0f };
 
 // The name of the pose held, for the score display.
-static char sPoseName[0x30];
+static char sPoseName[48];
 
 static inline s32 Vec_isZero(Vec3f* v) {
     s32 zero = FALSE;
@@ -680,7 +681,7 @@ s32 TrickCounter::award() {
 // Shows a trick's label and points ("+%d", "%d") on the HUD (gUiManager).
 void TrickCounter::showAward(const char* lbl, s32 a2, s32 a3) {
     UiManager* hud = gUiManager;
-    char buf[0x18];
+    char buf[24];
 
     shown = a2;
     shownSeconds = a3;
@@ -700,7 +701,7 @@ void TrickCounter::showAward(const char* lbl, s32 a2, s32 a3) {
     hud->setTrickTime(buf);
 }
 
-// The base's, then a fresh round state (flag 0x200).
+// The base's, then a fresh round state (GAMEOBJ_PLAYER).
 void Player::reset() {
     ScriptedObject::reset();
     speed = 0;
@@ -716,7 +717,7 @@ void Player::reset() {
     aimTarget = NULL;
     poseTime = 0;
     actions = 0;
-    flags |= 0x200;
+    flags |= GAMEOBJ_PLAYER;
 }
 
 // The stick, then the throw arrows.
@@ -744,7 +745,7 @@ void Player::pressAccelerate() {
 
     accelerateHeld = 1;
     state = this->state;
-    actions |= 1;
+    actions |= PLAYERACT_ACCELERATE;
     if (state < 2 || state == 0x40 || state == 0x41) {
         if (!isAirborne()) {
             ScriptedObject::perform(0x49, 10);
@@ -757,68 +758,68 @@ void Player::pressAccelerate() {
 
 void Player::releaseAccelerate() {
     accelerateHeld = 0;
-    actions &= ~0x1;
-    sendInput(0x63);
+    actions &= ~PLAYERACT_ACCELERATE;
+    sendInput(OBB_EV_NoAccelerate);
 }
 
 void Player::pressBrake() {
     brakeHeld = 1;
-    actions |= 0x2;
-    sendInput(0x64);
+    actions |= PLAYERACT_BRAKE;
+    sendInput(OBB_EV_Brake);
 }
 
 void Player::releaseBrake() {
     brakeHeld = 0;
-    actions &= ~0x2;
-    sendInput(0x65);
+    actions &= ~PLAYERACT_BRAKE;
+    sendInput(OBB_EV_NoBrake);
 }
 
 void Player::pressTurnLeft() {
     turnLeftHeld = 1;
-    actions |= 0x4;
-    sendInput(0x66);
+    actions |= PLAYERACT_TURN_LEFT;
+    sendInput(OBB_EV_TurnLeft);
 }
 
 void Player::releaseTurnLeft() {
     turnLeftHeld = 0;
-    actions &= ~0x4;
-    sendInput(0x67);
+    actions &= ~PLAYERACT_TURN_LEFT;
+    sendInput(OBB_EV_NoTurnLeft);
 }
 
 void Player::pressTurnRight() {
     turnRightHeld = 1;
-    actions |= 0x8;
-    sendInput(0x68);
+    actions |= PLAYERACT_TURN_RIGHT;
+    sendInput(OBB_EV_TurnRight);
 }
 
 void Player::releaseTurnRight() {
     turnRightHeld = 0;
-    actions &= ~0x8;
-    sendInput(0x69);
+    actions &= ~PLAYERACT_TURN_RIGHT;
+    sendInput(OBB_EV_NoTurnRight);
 }
 
 void Player::pressSkidLeft() {
     skidLeftHeld = 1;
-    actions |= 0x10;
-    sendInput(0x6A);
+    actions |= PLAYERACT_SKID_LEFT;
+    sendInput(OBB_EV_SkidTurnLeft);
 }
 
 void Player::releaseSkidLeft() {
     skidLeftHeld = 0;
-    actions &= ~0x10;
-    sendInput(0x6B);
+    actions &= ~PLAYERACT_SKID_LEFT;
+    sendInput(OBB_EV_NoSkidTurnLeft);
 }
 
 void Player::pressSkidRight() {
     skidRightHeld = 1;
-    actions |= 0x20;
-    sendInput(0x6C);
+    actions |= PLAYERACT_SKID_RIGHT;
+    sendInput(OBB_EV_SkidTurnRight);
 }
 
 void Player::releaseSkidRight() {
     skidRightHeld = 0;
-    actions &= ~0x20;
-    sendInput(0x6D);
+    actions &= ~PLAYERACT_SKID_RIGHT;
+    sendInput(OBB_EV_NoSkidTurnRight);
 }
 
 void Player::pressSkidForward() {
@@ -839,60 +840,60 @@ void Player::releaseSkidBack() {
 
 void Player::windUpBunnyHop() {
     bunnyHopHeld = 1;
-    sendInput(0x6E);
+    sendInput(OBB_EV_BunnyHopWindup);
 }
 
 void Player::shortBunnyHop() {
     bunnyHopHeld = 0;
-    actions |= 0x200;
-    sendInput(0x6F);
+    actions |= PLAYERACT_SHORT_HOP;
+    sendInput(OBB_EV_ShortBunnyHop);
 }
 
 void Player::fullBunnyHop() {
     bunnyHopHeld = 0;
-    actions |= 0x400;
-    sendInput(0x70);
+    actions |= PLAYERACT_FULL_HOP;
+    sendInput(OBB_EV_FullBunnyHop);
 }
 
 void Player::pressLeanForward() {
     leanForwardHeld = 1;
-    actions |= 0x4000000;
-    sendInput(0x71);
+    actions |= PLAYERACT_LEAN_FORWARD;
+    sendInput(OBB_EV_LeanForward);
 }
 
 void Player::releaseLeanForward() {
     leanForwardHeld = 0;
-    actions &= ~0x4000000;
-    sendInput(0x72);
+    actions &= ~PLAYERACT_LEAN_FORWARD;
+    sendInput(OBB_EV_NoLeanForward);
 }
 
 void Player::pressLeanBack() {
     leanBackHeld = 1;
-    actions |= 0x8000000;
-    sendInput(0x73);
+    actions |= PLAYERACT_LEAN_BACK;
+    sendInput(OBB_EV_LeanBackward);
 }
 
 void Player::releaseLeanBack() {
     leanBackHeld = 0;
-    actions &= ~0x8000000;
-    sendInput(0x74);
+    actions &= ~PLAYERACT_LEAN_BACK;
+    sendInput(OBB_EV_NoLeanBackward);
 }
 
 void Player::pressWheelie() {
     wheelieHeld = 1;
-    sendInput(0x75);
+    sendInput(OBB_EV_Wheelie);
 }
 
 void Player::windUpPowerup() {
-    sendInput(0x76);
+    sendInput(OBB_EV_PowerupWindup);
 }
 
 // The single-action presses and releases (PlayerInput::handleEvent): each sets its held
 // state, its `actions` bit and sends its message.
 void Player::activatePowerup() {
     usedPowerup = getVar(OBB_VAR_POWERUP);
-    sendInput(0x77);
-    actions |= 0x2000000;
+    sendInput(OBB_EV_ActivatePowerup);
+    actions |= PLAYERACT_USE_POWERUP;
 }
 
 // Whether a pose can start: airborne and no pose held.
@@ -947,7 +948,7 @@ void Player::startObject() {
         if (gCheatCodes->sunday != 0) {
             o->setScale(o->getScale() * 4.0f);
         }
-        o->flags |= 0x10000;
+        o->flags |= GAMEOBJ_PAPER;
         o = (ScriptedObject*)list->nextObject();
         if (o == first) {
             break;
@@ -994,7 +995,7 @@ void Player::startObject() {
     }
     enterBehavior(1);
     if (gGameSettings->girl == 0) {
-        setBrightness(0x200);
+        setBrightness(512);
     }
     if (gCheatCodes->little != 0) {
         setScale(getScale() * 0.5f);
@@ -1035,9 +1036,9 @@ void Player::advance(s32 dt) {
     }
     MusicPlayer* music = gMusicPlayer;
     if (isMonster()) {
-        music->setTempoFlag(4);
+        music->setTempoFlag(TEMPO_4);
     } else {
-        music->clearTempoFlag(4);
+        music->clearTempoFlag(TEMPO_4);
     }
     papers = getVar(OBB_VAR_PAPERS);
     if (papers > 10) {
@@ -1049,7 +1050,7 @@ void Player::advance(s32 dt) {
         if (state == 0x6A) {
             enterBehavior(0);
         }
-    } else if ((actions & 2) || isAirborne()) {
+    } else if ((actions & PLAYERACT_BRAKE) || isAirborne()) {
         if (state == 1) {
             enterBehavior(0);
         }
@@ -1184,11 +1185,11 @@ s32 Player::pickUpBundle(s32 n) {
 
     s32 slot;
 
-    script->findVariableIndex(0x37);
+    script->findVariableIndex(OBB_VAR_PAPERS);
     if (hasVar(OBB_VAR_MAXPAPERS) != 0) {
-        slot = script->findVariableIndex(0x38);
+        slot = script->findVariableIndex(OBB_VAR_MAXPAPERS);
     } else {
-        slot = script->findVariableIndex(0x37);
+        slot = script->findVariableIndex(OBB_VAR_PAPERS);
     }
     max = script->varValues[(u8)slot];
     cur = getVar(OBB_VAR_PAPERS);
@@ -1211,8 +1212,8 @@ s32 Player::pickUpBundle(s32 n) {
 // Shows the arrows of the two throw buttons (0x1A left, 0x1C right) when a target can take a
 // paper and the round's HUD allows it.
 void Player::updateArrows() {
-    s32 left = PlayerInput_IsHeld(0x1A);
-    s32 right = PlayerInput_IsHeld(0x1C);
+    s32 left = PlayerInput_IsHeld(CONTROL_THROW_LEFT);
+    s32 right = PlayerInput_IsHeld(CONTROL_THROW_RIGHT);
     s32 l = 0;
     s32 r = 0;
     s32 ok = 0;
@@ -1223,13 +1224,13 @@ void Player::updateArrows() {
     if (left) {
         l = 0;
         if (ok) {
-            l = handlesEvent(0x79, state) != 0;
+            l = handlesEvent(OBB_EV_ThrowPaperLeft, state) != 0;
         }
     }
     if (right) {
         r = 0;
         if (ok) {
-            r = handlesEvent(0x7C, state) != 0;
+            r = handlesEvent(OBB_EV_ThrowPaperRight, state) != 0;
         }
     }
     if (arrowLeft != 0) {
@@ -1252,18 +1253,18 @@ void Player::updateArrows() {
 
 // Reads the held control inputs into the action states.
 void Player::readInputs() {
-    accelerateHeld = PlayerInput_IsHeld(0x12);
-    brakeHeld = PlayerInput_IsHeld(0x14);
-    turnLeftHeld = PlayerInput_IsHeld(0xC);
-    turnRightHeld = PlayerInput_IsHeld(0xA);
+    accelerateHeld = PlayerInput_IsHeld(CONTROL_ACCELERATE);
+    brakeHeld = PlayerInput_IsHeld(CONTROL_BRAKE);
+    turnLeftHeld = PlayerInput_IsHeld(CONTROL_LEFT);
+    turnRightHeld = PlayerInput_IsHeld(CONTROL_RIGHT);
     skidLeftHeld = accelerateHeld && brakeHeld && turnLeftHeld;
     skidRightHeld = accelerateHeld && brakeHeld && turnRightHeld;
-    skidForwardHeld = accelerateHeld && brakeHeld && PlayerInput_IsHeld(0x10);
-    skidBackHeld = accelerateHeld && brakeHeld && PlayerInput_IsHeld(0xE);
+    skidForwardHeld = accelerateHeld && brakeHeld && PlayerInput_IsHeld(CONTROL_FORWARD);
+    skidBackHeld = accelerateHeld && brakeHeld && PlayerInput_IsHeld(CONTROL_BACK);
     wheelieHeld = 0;
-    bunnyHopHeld = PlayerInput_IsHeld(0x16);
-    throwLeftHeld = PlayerInput_IsHeld(0x1A);
-    throwRightHeld = PlayerInput_IsHeld(0x1C);
+    bunnyHopHeld = PlayerInput_IsHeld(CONTROL_HOP);
+    throwLeftHeld = PlayerInput_IsHeld(CONTROL_THROW_LEFT);
+    throwRightHeld = PlayerInput_IsHeld(CONTROL_THROW_RIGHT);
     pose1Held = 0;
     pose2Held = 0;
     pose3Held = 0;
@@ -1298,7 +1299,7 @@ void Player::shoot(Vec3f* offset, Vec3f* v, const char* name) {
     f32 angle;
     f32 rise;
 
-    if ((flags >> 4) & 1) {
+    if (isFrozen()) {
         return;
     }
     far = FALSE;
@@ -1462,7 +1463,7 @@ void Player::custom(u8 event) {
                     enterBehavior(11);
                     setAnimDelay(10);
                 }
-            } else if (actions & 2) {
+            } else if (actions & PLAYERACT_BRAKE) {
                 if (state != 0) {
                     enterBehavior(0);
                 }
@@ -1493,7 +1494,7 @@ void Player::custom(u8 event) {
             break;
         case 12:
             if (frontProbe.surface != NULL) {
-                if (frontProbe.surface->id == 0x2C) {
+                if (frontProbe.surface->id == PGB_Water) {
                     spitEffect(4, this);
                     spitEffect(4, this);
                     spitEffect(4, this);
@@ -1513,7 +1514,7 @@ void Player::custom(u8 event) {
         case 14: {
             MotionState* m = ScriptedObject::actions[action];
 
-            if (m->kind == 0x3A) {
+            if (m->kind == OBB_MS_Driving) {
                 m->update(1);
                 return;
             }
@@ -1657,7 +1658,7 @@ void Player::startHoming(s32 ms) {
 // Whether `obj` (flag 0x20) can take a paper: its class is neither newspaper nor bright (door, step).
 s32 Player::canTakePaper(GameObject* obj) {
     s32 kind;
-    if (!((obj->flags >> 5) & 1)) {
+    if (!obj->isInstanced()) {
         return 0;
     }
     kind = obj->desc->objectClass;
@@ -1669,7 +1670,7 @@ s32 Player::canTakePaper(GameObject* obj) {
 
 // Whether `obj` (flag 0x20) is the second object (slot 1) of its own house.
 s32 Player::isHouseTarget(GameObject* obj) {
-    if (!((obj->flags >> 5) & 1)) {
+    if (!obj->isInstanced()) {
         return 0;
     }
     if (((ScriptedObject*)obj)->getHouse() == NULL) {
@@ -1764,14 +1765,14 @@ void Player::windUpLeft() {
 
 void Player::throwLeft() {
     throwLeftHeld = 0;
-    if (!((flags >> 4) & 1)) {
+    if (!isFrozen()) {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_ThrowPaperLeft);
         }
         if (gCheatCodes->noBundle != 0) {
             vars[3]++;
         }
-        actions |= 0x2000;
+        actions |= PLAYERACT_THROW_LEFT;
     }
 }
 
@@ -1783,7 +1784,7 @@ void Player::throwPowerLeft() {
     if (gCheatCodes->noBundle != 0) {
         vars[3]++;
     }
-    actions |= 0x800;
+    actions |= PLAYERACT_POWER_THROW_LEFT;
 }
 
 void Player::windUpRight() {
@@ -1795,14 +1796,14 @@ void Player::windUpRight() {
 
 void Player::throwRight() {
     throwRightHeld = 0;
-    if (!((flags >> 4) & 1)) {
+    if (!isFrozen()) {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_ThrowPaperRight);
         }
         if (gCheatCodes->noBundle != 0) {
             vars[3]++;
         }
-        actions |= 0x4000;
+        actions |= PLAYERACT_THROW_RIGHT;
     }
 }
 
@@ -1816,7 +1817,7 @@ void Player::throwPowerRight() {
     if (gCheatCodes->noBundle != 0) {
         vars[3]++;
     }
-    actions |= 0x1000;
+    actions |= PLAYERACT_POWER_THROW_RIGHT;
 }
 
 void Player::pressPose1() {
@@ -1825,7 +1826,7 @@ void Player::pressPose1() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose1);
         }
-        actions |= 0x8000;
+        actions |= PLAYERACT_POSE1;
     }
 }
 
@@ -1835,7 +1836,7 @@ void Player::releasePose1() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose1);
         }
-        actions &= ~0x8000;
+        actions &= ~PLAYERACT_POSE1;
     }
 }
 
@@ -1845,7 +1846,7 @@ void Player::pressPose2() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose2);
         }
-        actions |= 0x10000;
+        actions |= PLAYERACT_POSE2;
     }
 }
 
@@ -1855,7 +1856,7 @@ void Player::releasePose2() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose2);
         }
-        actions &= ~0x10000;
+        actions &= ~PLAYERACT_POSE2;
     }
 }
 
@@ -1865,7 +1866,7 @@ void Player::pressPose3() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose3);
         }
-        actions |= 0x20000;
+        actions |= PLAYERACT_POSE3;
     }
 }
 
@@ -1875,7 +1876,7 @@ void Player::releasePose3() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose3);
         }
-        actions &= ~0x20000;
+        actions &= ~PLAYERACT_POSE3;
     }
 }
 
@@ -1885,7 +1886,7 @@ void Player::pressPose4() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_Pose4);
         }
-        actions |= 0x40000;
+        actions |= PLAYERACT_POSE4;
     }
 }
 
@@ -1898,7 +1899,7 @@ void Player::releasePose4() {
         if (gRoundClock->isPaused() == 0) {
             handleEvent(OBB_EV_NoPose4);
         }
-        actions &= ~0x40000;
+        actions &= ~PLAYERACT_POSE4;
     }
 }
 
@@ -1939,7 +1940,7 @@ void Player::placeShadow(s32 a1) {
     }
     if (isInControl()) {
         shadow = gObjectNameTable->find("SHAD");
-        if (!(shadow->flags & 1)) {
+        if (!(shadow->flags & GAMEOBJ_ACTIVE)) {
             shadow->appear();
         }
         getObjectCenter(&me);
@@ -1987,7 +1988,7 @@ void Player::perform(s32 kind, u8 value) {
         backContact = 0;
         frontContact = 0;
         handleEvent(OBB_EV_Launched);
-        actions |= 0x10000000;
+        actions |= PLAYERACT_RAMP_JUMP;
         tricks.startJump();
         getMotion(&p, &angle);
         s = value * 0.4f;
@@ -2039,7 +2040,7 @@ s32 Player::render() {
     s32 r;
     s32 show;
 
-    if (!(flags & 1)) {
+    if (!(flags & GAMEOBJ_ACTIVE)) {
         return 0;
     }
     show = FALSE;
@@ -2147,7 +2148,7 @@ s32 Player::render() {
         }
     }
     if (poseTime != 0) {
-        char text[0x18];
+        char text[24];
 
         sprintf(text, "%d", poseTime);
         if (pose1Held != 0) {
@@ -2184,7 +2185,7 @@ s32 Player::render() {
     }
     if (stunTime > 0) {
         gChaseCamera->setBlendRate((5000 - stunTime) * 0.0194f + 3.0f);
-        ctx->app->renderDevice->setAlphaOverride(0x40, 1);
+        ctx->app->renderDevice->setAlphaOverride(64, 1);
         r = obj->draw();
         ctx->app->renderDevice->clearAlphaOverride();
     } else {
@@ -2193,7 +2194,7 @@ s32 Player::render() {
     if (effects != NULL) {
         effects->draw();
     }
-    if ((flags >> 4) & 1) {
+    if (isFrozen()) {
         showDebugBoxes();
     }
     return r;
@@ -2245,7 +2246,7 @@ void Player::crash(GameObject* other) {
                         fx->height = 4.0f;
                         break;
                 }
-                gRandIndex = (gRandIndex + 1) & 0x3FF;
+                gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
                 switch ((u32)(gRandTable[gRandIndex] & 3)) {
                     case 0:
                         fx->emitText("OW", this);
@@ -2272,10 +2273,10 @@ s32 Player::isInControl() {
     if (stunTime > 0) {
         return 0;
     }
-    if ((flags >> 4) & 1) {
+    if (isFrozen()) {
         return 0;
     }
-    return cur->kind == 0x3A;
+    return cur->kind == OBB_MS_Driving;
 }
 
 // Whether the player is the monster (mass above 100, from the potion).
@@ -2415,16 +2416,16 @@ void Player::updateRiding() {
     if (id != ridingSound) {
         stopLoops();
     }
-    if (id != 0xA0) {
+    if (id != S_QUIET_LOOPS) {
         if (id != ridingSound) {
             ridingSound = id;
             playSound(id);
             gRidingSoundDelay = 5;
-            if (ridingSound == 0xBB) {
+            if (ridingSound == S_GROUNDWATER) {
                 playSound(S_SPLASH);
             }
         }
-        top = vars[script->findVariableIndex(0x32)];
+        top = vars[script->findVariableIndex(OBB_VAR_SPEED)];
         speed = 0.0f;
         getMotion(&p, &speed);
         t = speed / top;
@@ -2436,7 +2437,7 @@ void Player::updateRiding() {
         setSoundVolume(id, t);
     }
     if (gRidingSoundDelay == 0 && isSoundPlaying(ridingSound) == 0) {
-        ridingSound = 0xA0;
+        ridingSound = S_QUIET_LOOPS;
     }
 }
 
@@ -2447,34 +2448,34 @@ static inline s32 surfaceKind(GroundProbe* probe) {
 
 s32 Player::getGroundSound() {
     if (backProbe.surface == NULL || isAirborne()) {
-        return 0xA0;
+        return S_QUIET_LOOPS;
     }
     if (isSkidTurning()) {
-        return 0xE6;
+        return S_SKID;
     }
     switch (surfaceKind(&backProbe)) {
-        case 0x28:
-        case 0x2F:
-            return 0xBD;
-        case 0x27:
-            return 0xB7;
-        case 0x2E:
-            return 0xBA;
-        case 0x2B:
-        case 0x32:
-            return 0xB9;
-        case 0x29:
-        case 0x2A:
-            return 0xB5;
-        case 0x2C:
-            return 0xBB;
-        case 0x30:
-            return 0xBC;
-        case 0x2D:
-        case 0x33:
-            return 0xA0;
+        case PGB_Pavement:
+        case PGB_Sidewalk:
+            return S_GROUNDSIDE;
+        case PGB_Grass:
+            return S_GROUNDGRASS;
+        case PGB_Edge:
+            return S_GROUNDSTONE;
+        case PGB_Sand:
+        case PGB_Ramp:
+            return S_GROUNDSAND;
+        case PGB_Dirt:
+        case PGB_DirtRoad:
+            return S_GROUNDDIRT;
+        case PGB_Water:
+            return S_GROUNDWATER;
+        case PGB_Wood:
+            return S_GROUNDWOOD;
+        case PGB_ResetGround:
+        case PGB_Lava:
+            return S_QUIET_LOOPS;
     }
-    return 0xA0;
+    return S_QUIET_LOOPS;
 }
 
 // Rights the player when it lies upside down (its up below the horizon): up becomes +z and the
@@ -2514,19 +2515,19 @@ void Player::playSound(s32 id) {
     GameObject::playSound(id);
     if (subContext()->playingDemo == 0) {
         switch (id) {
-            case 0xCB:
+            case S_ENDGOOD:
                 sfxPlayer()->fadeVoices = 1;
                 if (subContext()->levelInfo->kind == 7) {
                     musicPlayer()->play(SONG_WINBOSS9, 0);
                 } else {
                     musicPlayer()->play(SONG_WINLEV, 0);
                 }
-                musicPlayer()->setTempoFlag(0x10);
+                musicPlayer()->setTempoFlag(TEMPO_10);
                 break;
-            case 0xCC:
+            case S_ENDBAD:
                 sfxPlayer()->fadeVoices = 1;
                 musicPlayer()->play(SONG_LOSELEV, 0);
-                musicPlayer()->setTempoFlag(0x10);
+                musicPlayer()->setTempoFlag(TEMPO_10);
                 break;
         }
     }

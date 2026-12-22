@@ -8,7 +8,9 @@
 extern "C" {
 #endif
 extern f32 gCosTable[1024];
-extern f32 gAcosTable[1024];
+// acos over [-1, 1]: entry (x + 1) * 511.5.
+#define ACOS_TABLE_SIZE 1024
+extern f32 gAcosTable[ACOS_TABLE_SIZE];
 void mat4_mul(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]);
 void mat4_mul_affine(f32 (*a)[4], f32 (*b)[4], f32 (*out)[4]);
 void mat43_mul(f32 (*a)[3], f32 (*b)[3], f32 (*out)[3]);

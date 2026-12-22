@@ -69,7 +69,7 @@ void ParticleEffectSet::stopEffect(EmitterSlot* slot) {
         slot->emitter->kill();
     }
     slot->emitter = NULL;
-    slot->flags &= ~1;
+    slot->flags &= ~EMITTER_SLOT_IN_USE;
 }
 
 // Ends the effect a slot holds (its particles finish) and frees the slot.
@@ -78,7 +78,7 @@ void ParticleEffectSet::endEffect(EmitterSlot* slot) {
         slot->emitter->finish();
     }
     slot->emitter = NULL;
-    slot->flags &= ~1;
+    slot->flags &= ~EMITTER_SLOT_IN_USE;
 }
 
 // Stops every running emitter.
@@ -87,7 +87,7 @@ void ParticleEffectSet::stopAll() {
 
     for (i = 0; i < emitterCount; i++) {
         ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
+        if (e->particles.flags & PARTICLES_RUNNING) {
             e->kill();
         }
     }
@@ -99,7 +99,7 @@ void ParticleEffectSet::update(s32 dt) {
 
     for (i = 0; i < emitterCount; i++) {
         ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
+        if (e->particles.flags & PARTICLES_RUNNING) {
             e->update(dt);
         }
     }
@@ -110,7 +110,7 @@ void ParticleEffectSet::drawLate(GolRenderDevice* dev) {
 
     for (i = 0; i < emitterCount; i++) {
         ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
+        if (e->particles.flags & PARTICLES_RUNNING) {
             e->drawLate(dev);
         }
     }
@@ -122,7 +122,7 @@ void ParticleEffectSet::draw(GolRenderDevice* dev) {
 
     for (i = 0; i < emitterCount; i++) {
         ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (e->particles.flags & 2) {
+        if (e->particles.flags & PARTICLES_RUNNING) {
             e->draw(dev);
         }
     }
@@ -185,11 +185,11 @@ void ParticleEffectSet::load(u32 count, N64Platform* platform, GolRenderDevice* 
 }
 
 static inline s32 slotInUse(EmitterSlot* slot) {
-    return slot->flags & 1;
+    return slot->flags & EMITTER_SLOT_IN_USE;
 }
 
 static inline void takeSlot(EmitterSlot* slot) {
-    slot->flags |= 1;
+    slot->flags |= EMITTER_SLOT_IN_USE;
 }
 
 static inline void setEmitter(EmitterSlot* slot, ParticleEmitter* e) {
@@ -222,7 +222,7 @@ EmitterSlot* ParticleEffectSet::startEffect(const char* name, Vec3f* pos, Vec3f*
     }
     for (i = 0; i < emitterCount; i++) {
         ParticleEmitter* e = (ParticleEmitter*)(i * sizeof(ParticleEmitter) + (u32)emitters);
-        if (!(e->particles.flags & 2)) {
+        if (!(e->particles.flags & PARTICLES_RUNNING)) {
             e->start(desc);
             if (forward != NULL && up != NULL) {
                 emitters[i].orient(forward, up);

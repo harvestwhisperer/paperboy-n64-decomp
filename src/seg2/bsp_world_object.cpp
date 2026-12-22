@@ -20,7 +20,9 @@ BspWorldObject::~BspWorldObject() {
 
 s32 BspWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     WorldObject::load(desc, variant, binary);
-    obj = gTrackObjManager->makeTrackObj(desc, variant, 0, 0x4F, binary);
+    obj = gTrackObjManager->makeTrackObj(desc, variant, 0,
+                                         TRACKRES_MODEL | TRACKRES_MATERIALS | TRACKRES_TEXTURES |
+                                         TRACKRES_ENTITY | TRACKRES_BSP_TREE, binary);
     return 0;
 }
 

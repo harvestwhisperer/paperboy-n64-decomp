@@ -27,6 +27,17 @@ struct GolRect {
     /* 0x0C */ s32 bottom;
 };
 
+// GolSurface::surfaceFlags and backFlags bits.
+#define SURFACE_ALLOCATED 0x1
+#define SURFACE_LOCKED 0x2
+#define SURFACE_4 0x4
+#define SURFACE_LOCKED_READ 0x8
+#define SURFACE_LOCKED_WRITE 0x10
+
+// GolSurface::lock modes.
+#define LOCK_READ 0x1
+#define LOCK_WRITE 0x2
+
 class GolSurface {
   public:
     /* 0x00 */ GolSurfaceFormat hdr;

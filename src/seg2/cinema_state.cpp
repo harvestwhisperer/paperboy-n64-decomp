@@ -184,11 +184,11 @@ void CinemaState::update(s32 dt) {
         movie = &movies->movies[gCinemaMovieIndex];
         movie->play();
         if (strcmp(sub->cinemaName, "TITLES") == 0 && gCinemaMovieIndex == 3) {
-            sub->currentSong = 0x1F;
+            sub->currentSong = SONG_APBTHEME;
             gMusicPlayer->play(SONG_APBTHEME, 1);
         }
         if (strcmp(sub->cinemaName, "TITLES") == 0 && gCinemaMovieIndex == 2) {
-            sub->currentSong = 0x35;
+            sub->currentSong = SONG_HVSINTRO;
             gMusicPlayer->play(SONG_HVSINTRO, 1);
         }
         sub->skipMovie = 0;
@@ -244,16 +244,16 @@ void CinemaState::playEndingMusic() {
     char* name = strupr(sub->cinemaName);
 
     if (strcmp(name, "FTONE") == 0) {
-        sub->currentSong = 0x20;
+        sub->currentSong = SONG_BOSS1;
         found = TRUE;
     } else if (strcmp(name, "FTTWO") == 0) {
-        sub->currentSong = 0x21;
+        sub->currentSong = SONG_BOSS2;
         found = TRUE;
     } else if (strcmp(name, "FTTHREE") == 0) {
-        sub->currentSong = 0x22;
+        sub->currentSong = SONG_BOSS3;
         found = TRUE;
     } else if (strcmp(name, "GAMEEND") == 0) {
-        sub->currentSong = 0x23;
+        sub->currentSong = SONG_END;
         found = TRUE;
     }
     if (found) {

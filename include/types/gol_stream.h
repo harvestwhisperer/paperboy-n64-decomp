@@ -8,6 +8,47 @@
 
 class GolFileSource;
 
+// GolStream::openFlags bits (open's and openRom's mode).
+#define OPEN_WRITE 0x1
+#define OPEN_READ 0x2
+#define OPEN_CREATE 0x4
+#define OPEN_SEQUENTIAL 0x8
+#define OPEN_KEEP_BUFFER 0x20   // the buffer survives close and the next open
+#define OPEN_ROM 0x40           // set by openRom
+#define OPEN_80 0x80
+
+// GolStream::state bits.
+#define STREAM_OPEN 0x1
+#define STREAM_IN_ARCHIVE 0x2   // read through archive archiveIndex
+#define STREAM_BUFFERED 0x4     // the buffer holds file data
+#define STREAM_DIRTY 0x8        // ... not yet written
+
+// I/O errors: the index of their text in gGolStreamErrorMessages; those from IOERR_NO_PAK up, of the
+// Controller Pak (SaveFileSystem::state), have none.
+#define IOERR_GENERAL 1
+#define IOERR_INVALID_PARAM 2
+#define IOERR_INVALID_VALUE 3
+#define IOERR_NO_MEMORY 4
+#define IOERR_BUSY 5
+#define IOERR_NOT_SUPPORTED 6
+#define IOERR_NOT_OPEN 7
+#define IOERR_NOT_FOUND 8
+#define IOERR_ACCESS_DENIED 9
+#define IOERR_EXISTS 10
+#define IOERR_TOO_MANY_OPEN 11
+#define IOERR_INVALID_NAME 12
+#define IOERR_READ 13
+#define IOERR_WRITE 14
+#define IOERR_SEEK 15
+#define IOERR_EOF 16
+#define IOERR_INVALID_CHAR 17
+#define IOERR_NO_PAK 18
+#define IOERR_NEW_PAK 19
+#define IOERR_PAK_CONTROLLER 20
+#define IOERR_PAK_DEAD 21
+#define IOERR_PAK_DIR_FULL 22
+#define IOERR_PAK_DATA_FULL 23
+
 class GolStream {
   public:
     /* 0x00 */ s32 openFlags;
@@ -98,31 +139,31 @@ inline void GolStream::resetBufferRange() {
 }
 
 inline s32 GolStream::isOpen() {
-    return this->state & 1;
+    return this->state & STREAM_OPEN;
 }
 
 inline s32 GolStream::isSequentialMode() {
-    return this->openFlags & 8;
+    return this->openFlags & OPEN_SEQUENTIAL;
 }
 
 inline s32 GolStream::isReadMode() {
-    return this->openFlags & 2;
+    return this->openFlags & OPEN_READ;
 }
 
 inline s32 GolStream::isCreateMode() {
-    return this->openFlags & 4;
+    return this->openFlags & OPEN_CREATE;
 }
 
 inline s32 GolStream::isArchiveMode() {
-    return this->state & 2;
+    return this->state & STREAM_IN_ARCHIVE;
 }
 
 inline s32 GolStream::isBuffered() {
-    return this->state & 4;
+    return this->state & STREAM_BUFFERED;
 }
 
 inline s32 GolStream::isDirty() {
-    return this->state & 8;
+    return this->state & STREAM_DIRTY;
 }
 
 inline u32 GolStream::getFileSize() {

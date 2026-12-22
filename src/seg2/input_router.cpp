@@ -61,7 +61,7 @@ void InputRouter::startRumble(s32 port, s32 time, f32 strength) {
                 ports[port].timer = time;
                 ports[port].strength = strength;
             }
-            ports[port].flags |= 2;
+            ports[port].flags |= RUMBLE_ON;
         }
     }
 }
@@ -153,7 +153,7 @@ void InputRouter::stopRumble(s32 port) {
                 if (dev != NULL && dev->motorStop() == 0) {
                     ports[port].timer = 0;
                     ports[port].strength = 0;
-                    ports[port].flags &= ~2;
+                    ports[port].flags &= ~RUMBLE_ON;
                 }
             }
         }
@@ -273,10 +273,10 @@ void InputRouter::calcAxes(s32 i) {
         }
         for (s32 a = 0; a < 2; a++) {
             axes[a] += dev->getAxisValue(1 << a);
-            if ((h->padAxes[a].plus & 0x30000000) && dev->getButtonState(h->padAxes[a].plus)) {
+            if ((h->padAxes[a].plus & INPUT_PAD_BUTTON) && dev->getButtonState(h->padAxes[a].plus)) {
                 axes[a] += 1.0f;
             }
-            if ((h->padAxes[a].minus & 0x30000000) && dev->getButtonState(h->padAxes[a].minus)) {
+            if ((h->padAxes[a].minus & INPUT_PAD_BUTTON) && dev->getButtonState(h->padAxes[a].minus)) {
                 axes[a] += -1.0f;
             }
         }

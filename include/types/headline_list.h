@@ -4,7 +4,7 @@
 #include "common.h"
 
 /* One entry of an HeadlineList list, read by Headline_LoadLists from
- * headline.hdb: a kind token (0x101..0x107), a value (the headline's number), the condition
+ * headline.hdb: a kind token (HDB_Intro..HDB_General), a value (the headline's number), the condition
  * key testCondition tests (0..11) and its operand. */
 class HeadlineEntry {
   public:
@@ -26,7 +26,7 @@ class HeadlineList {
   public:
     /* 0x00 */ HeadlineEntry* entries;
     /* 0x04 */ u8 count;
-    /* 0x08 */ s32 kind; // the kind of entry picked next (0x101..0x107)
+    /* 0x08 */ s32 kind; // the kind of entry picked next (HDB_Intro..HDB_General)
     /* 0x0C */ char name[8];
 
     s32 testCondition(u8 index);

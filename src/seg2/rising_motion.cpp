@@ -22,7 +22,7 @@ void RisingMotion::update(s32 dt) {
 }
 
 RisingMotion::RisingMotion() {
-    kind = 0x3B;
+    kind = OBB_MS_Rising;
     obj = NULL;
 }
 

@@ -20,8 +20,8 @@ static inline const char* readString(GolFileParser* file) {
 // the two names of the entry whose id is gGameSubContext->headlinePage.
 void Headline_LoadPage(const char* path) {
     GolBinParser file;
-    char second[0x100];
-    char first[0x100];
+    char second[256];
+    char first[256];
     file.selectDriver(path);
     for (;;) {
         s32 tok = file.nextToken();

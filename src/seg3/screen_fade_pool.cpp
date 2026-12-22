@@ -58,7 +58,7 @@ ScreenFade* ScreenFadePool::startFade(u32 duration, s32 fadeIn, GolMaterial* mat
 
     for (i = 0; i < count; i++) {
         ScreenFade* fade = fadeAt(this, i);
-        if (!(fade->flags & 1)) {
+        if (!(fade->flags & SCREENFADE_ACTIVE)) {
             break;
         }
     }
@@ -70,7 +70,7 @@ ScreenFade* ScreenFadePool::startFade(u32 duration, s32 fadeIn, GolMaterial* mat
 }
 
 void ScreenFadePool::stopFade(ScreenFade* fade) {
-    if (fade->flags & 1) {
+    if (fade->flags & SCREENFADE_ACTIVE) {
         fade->stop();
     }
 }
@@ -78,7 +78,7 @@ void ScreenFadePool::stopFade(ScreenFade* fade) {
 s32 ScreenFadePool::isRunning() {
     for (u32 i = 0; i < count; i++) {
         ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
+        if (fade->flags & SCREENFADE_ACTIVE) {
             return TRUE;
         }
     }
@@ -88,7 +88,7 @@ s32 ScreenFadePool::isRunning() {
 void ScreenFadePool::update(s32 dt) {
     for (u32 i = 0; i < count; i++) {
         ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
+        if (fade->flags & SCREENFADE_ACTIVE) {
             fade->update(dt);
         }
     }
@@ -97,7 +97,7 @@ void ScreenFadePool::update(s32 dt) {
 void ScreenFadePool::draw(GolRenderDevice* dev) {
     for (u32 i = 0; i < count; i++) {
         ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
+        if (fade->flags & SCREENFADE_ACTIVE) {
             fade->draw(dev);
         }
     }
@@ -106,7 +106,7 @@ void ScreenFadePool::draw(GolRenderDevice* dev) {
 void ScreenFadePool::stopAll() {
     for (u32 i = 0; i < count; i++) {
         ScreenFade* fade = fadeAt(this, i);
-        if (fade->flags & 1) {
+        if (fade->flags & SCREENFADE_ACTIVE) {
             fade->stop();
         }
     }

@@ -22,6 +22,13 @@ class MovieAmbientEvent;
 class MovieLightEvent;
 class GolMovieSet;
 
+// Movie::flags bits.
+#define MOVIE_PLAYING 0x1
+#define MOVIE_LOOPING 0x2
+#define MOVIE_ENDED 0x4
+#define MOVIE_WRAPPED 0x8       // has looped in the last advance
+#define MOVIE_HAS_VIEWPORT 0x10
+
 // A movie of a `.cdb` movie set (movie): its events by kind, all of them sorted by start and
 // by end time, the running ones, and what they set up for drawing: a stack of cameras, the
 // ambient colour and up to three lights. `time` counts `rate` units per millisecond

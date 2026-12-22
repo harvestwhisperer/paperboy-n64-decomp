@@ -10,7 +10,7 @@ extern s32 gPerfectTimeBonus;
 extern s32 gDeliveryTimeBonus;
 extern s32 D_8012749C;
 extern GameSettings* gGameSettings;
-extern s8 gLevelZoomOverrides[0x1C];
+extern s8 gLevelZoomOverrides[28];
 }
 
 #endif

@@ -8,7 +8,7 @@ extern "C" {
 // The keyword parser's tables: first-letter index, ready flag, the 0x21C keywords.
 extern u32 gObbKeywordIndex[27];
 extern s32 gObbKeywordsReady;
-extern GolKeywordParser_Entry gObbKeywords[0x21C];
+extern GolKeywordParser_Entry gObbKeywords[540];
 
 void* func_800C6318(void* p);
 void* func_800C6320(void* p);

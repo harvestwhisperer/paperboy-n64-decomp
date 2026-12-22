@@ -13,26 +13,29 @@ source (it builds and verifies first).
 
 ## Build
 
-Requirements: Python 3 with `splat64`, `spimdisasm`, `rabbitizer`, GNU binutils for MIPS
-(`mips-linux-gnu-as`, `-ld`, `-objcopy`, `-cpp`), `wibo`, and the SN toolchain kits
-(`tools/setup/setup_sn.sh`; proprietary, never committed).
+Requirements: Python 3 with pip, curl, GNU binutils for MIPS (`mips-linux-gnu-as`, `-ld`,
+`-objcopy`, `-cpp`) and [wibo](https://github.com/decompals/wibo).
 
 ```
-git submodule update --init ultralib
-tools/setup/setup_ultralib.sh               # the libultra archive the link uses
-tools/setup/setup_sn.sh
-tools/setup/setup_libmus.py                 # downloads the libmus and n_audio source
 # put the ROMs (big-endian .z64) in the repo root under the names above
-make split VERSION=us && make VERSION=us
-make all-versions
+make setup                                  # installs what is missing, then splits the us ROM
+make -j                                     # builds and verifies us
+make all-versions                           # split + build + verify us and pal
 ```
+
+`make setup` installs the Python packages (`tools/requirements.txt`) and runs the scripts in
+`tools/setup/`: `setup_sn.sh` downloads the SN toolchain kits, `setup_libmus.py` the libmus and
+n_audio source (both proprietary, never committed), and `setup_ultralib.sh` builds the libultra
+archive the link uses from the ultralib submodule.
 
 ROMs are not included and must never be committed.
 
 ## Layout
 
+- `docs/engine.md` — **start here**: how the game and its asset files work, and a first edit
 - `docs/rom_layout.md` — boot, segments, sections, junk padding
 - `docs/versions.md` — the versions and how they relate; related projects
 - `docs/compiler.md` — SN 2.8.1, probes, the pattern log
+- `docs/resources.md`, `docs/assets.md` — every asset format; converting and rebuilding the files
 - `atlas/` — the symbol and TU registry (`atlas/README.md`)
 - `CLAUDE.md` — project rules

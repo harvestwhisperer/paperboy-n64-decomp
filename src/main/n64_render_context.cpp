@@ -137,16 +137,61 @@ static inline u32 Surface_height(GolSurface* s) {
     return s->height;
 }
 
+// The material flags each part of the render state depends on (emitMaterial).
+#define SHADE_FLAGS (MATERIAL_FLAT | MATERIAL_SMOOTH)
+#define FILTER_FLAGS (MATERIAL_BILINEAR | MATERIAL_POINT)
+#define COMBINE_FLAGS                                                                               \
+    (MATERIAL_TEXTURED | MATERIAL_DECAL | MATERIAL_MODULATE | MATERIAL_ALPHA_TEST | MATERIAL_BLEND)
+#define RENDERMODE_FLAGS                                                                            \
+    (MATERIAL_ALPHA_TEST | MATERIAL_NO_ALPHA_TEST | MATERIAL_BLEND | MATERIAL_NO_BLEND |            \
+     MATERIAL_FOG | MATERIAL_NO_FOG)
+
+// The bits of an index into sRenderModeTable.
+#define RENDERMODE_ALPHA_TEST 0x1
+#define RENDERMODE_BLEND 0x2
+#define RENDERMODE_FOG 0x4
+#define RENDERMODE_ZBUFFER 0x8
+#define RENDERMODE_ANTI_ALIAS 0x10
+#define RENDERMODE_ADDITIVE 0x20
+
+// Render modes the SDK has no name for: the alpha-tested edges with a z-buffer or blended, and a
+// translucent mode `rm` with the fog alpha for the pixel's (RM_FOG) or added to the frame (RM_ADDITIVE).
+#define RM_ZB_TEX_EDGE (G_RM_TEX_EDGE | Z_CMP | Z_UPD)
+#define RM_XLU_TEX_EDGE                                                                             \
+    (AA_EN | IM_RD | CVG_X_ALPHA | ALPHA_CVG_SEL | FORCE_BL |                                       \
+     GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define RM_ZB_XLU_TEX_EDGE                                                                          \
+    (Z_CMP | IM_RD | CLR_ON_CVG | CVG_DST_FULL | ZMODE_XLU | CVG_X_ALPHA | ALPHA_CVG_SEL |          \
+     FORCE_BL | GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define RM_FOG(rm) ((rm) | GBL_c1(G_BL_CLR_IN, G_BL_A_FOG, G_BL_CLR_IN, G_BL_1MA))
+#define RM_ADDITIVE(rm) ((rm) | GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_IN, G_BL_1))
+
 // The render modes emitMaterial picks from by index (othermode L words).
 static const u32 sRenderModeTable[64] = {
-    0x0C084000, 0x0C087008, 0x00404240, 0x0C087008, 0x04404240, 0x04407048, 0x04404240, 0x04407048,
-    0x00442230, 0x0C087038, 0x00404A50, 0x0C087038, 0x04404A50, 0x04407AD0, 0x04404A50, 0x04407AD0,
-    0x00442048, 0x0C087008, 0x004041C8, 0x0C087008, 0x044041C8, 0x04407048, 0x044041C8, 0x04407048,
-    0x00442078, 0x0C087038, 0x004049D8, 0x04407AD0, 0x04404A50, 0x04407AD0, 0x04404A50, 0x04407AD0,
-    0x0C084000, 0x0C087008, 0x00484240, 0x0C087008, 0x04484240, 0x04487048, 0x04484240, 0x04487048,
-    0x00442230, 0x0C087038, 0x00484A50, 0x0C087038, 0x04484A50, 0x04487AD0, 0x04484A50, 0x04487AD0,
-    0x00442048, 0x0C087008, 0x004841C8, 0x0C087008, 0x044841C8, 0x04487048, 0x044841C8, 0x04487048,
-    0x00442078, 0x0C087038, 0x004849D8, 0x04487AD0, 0x04484A50, 0x04487AD0, 0x04484A50, 0x04487AD0,
+    // aliased
+    G_RM_OPA_SURF, G_RM_TEX_EDGE, G_RM_XLU_SURF, G_RM_TEX_EDGE,
+    RM_FOG(G_RM_XLU_SURF), RM_FOG(RM_XLU_TEX_EDGE), RM_FOG(G_RM_XLU_SURF), RM_FOG(RM_XLU_TEX_EDGE),
+    G_RM_ZB_OPA_SURF, RM_ZB_TEX_EDGE, G_RM_ZB_XLU_SURF, RM_ZB_TEX_EDGE,
+    RM_FOG(G_RM_ZB_XLU_SURF), RM_FOG(RM_ZB_XLU_TEX_EDGE), RM_FOG(G_RM_ZB_XLU_SURF), RM_FOG(RM_ZB_XLU_TEX_EDGE),
+    // anti-aliased
+    G_RM_AA_OPA_SURF, G_RM_TEX_EDGE, G_RM_AA_XLU_SURF, G_RM_TEX_EDGE,
+    RM_FOG(G_RM_AA_XLU_SURF), RM_FOG(RM_XLU_TEX_EDGE), RM_FOG(G_RM_AA_XLU_SURF), RM_FOG(RM_XLU_TEX_EDGE),
+    G_RM_AA_ZB_OPA_SURF, RM_ZB_TEX_EDGE, G_RM_AA_ZB_XLU_SURF, RM_FOG(RM_ZB_XLU_TEX_EDGE),
+    RM_FOG(G_RM_ZB_XLU_SURF), RM_FOG(RM_ZB_XLU_TEX_EDGE), RM_FOG(G_RM_ZB_XLU_SURF), RM_FOG(RM_ZB_XLU_TEX_EDGE),
+    // aliased, additive
+    G_RM_OPA_SURF, G_RM_TEX_EDGE, RM_ADDITIVE(G_RM_XLU_SURF), G_RM_TEX_EDGE,
+    RM_FOG(RM_ADDITIVE(G_RM_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_XLU_TEX_EDGE)),
+    RM_FOG(RM_ADDITIVE(G_RM_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_XLU_TEX_EDGE)),
+    G_RM_ZB_OPA_SURF, RM_ZB_TEX_EDGE, RM_ADDITIVE(G_RM_ZB_XLU_SURF), RM_ZB_TEX_EDGE,
+    RM_FOG(RM_ADDITIVE(G_RM_ZB_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_ZB_XLU_TEX_EDGE)),
+    RM_FOG(RM_ADDITIVE(G_RM_ZB_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_ZB_XLU_TEX_EDGE)),
+    // anti-aliased, additive
+    G_RM_AA_OPA_SURF, G_RM_TEX_EDGE, RM_ADDITIVE(G_RM_AA_XLU_SURF), G_RM_TEX_EDGE,
+    RM_FOG(RM_ADDITIVE(G_RM_AA_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_XLU_TEX_EDGE)),
+    RM_FOG(RM_ADDITIVE(G_RM_AA_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_XLU_TEX_EDGE)),
+    G_RM_AA_ZB_OPA_SURF, RM_ZB_TEX_EDGE, RM_ADDITIVE(G_RM_AA_ZB_XLU_SURF), RM_FOG(RM_ADDITIVE(RM_ZB_XLU_TEX_EDGE)),
+    RM_FOG(RM_ADDITIVE(G_RM_ZB_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_ZB_XLU_TEX_EDGE)),
+    RM_FOG(RM_ADDITIVE(G_RM_ZB_XLU_SURF)), RM_FOG(RM_ADDITIVE(RM_ZB_XLU_TEX_EDGE)),
 };
 
 // The surface's bit depth as an unsigned word (Surface_width/Surface_height are above).
@@ -318,8 +363,8 @@ void N64RenderContext::setCamera(GolCameraBase* camera) {
 void N64RenderContext::drawModel(GolModelEntity* entity) {
     GolWorldEntity_FrustumResult result;
     entity->testFrustum(&this->frustum, &result);
-    if (result.result != 0) {
-        if (result.result == 2) {
+    if (result.result != FRUSTUM_OUTSIDE) {
+        if (result.result == FRUSTUM_INSIDE) {
             this->dl[this->frame].disableClipping();
         } else {
             this->dl[this->frame].enableClipping();
@@ -329,8 +374,8 @@ void N64RenderContext::drawModel(GolModelEntity* entity) {
 }
 
 void N64RenderContext::drawModelCulled(GolModelEntity* entity, GolWorldEntity_FrustumResult* result) {
-    if (result->result != 0) {
-        if (result->result == 2) {
+    if (result->result != FRUSTUM_OUTSIDE) {
+        if (result->result == FRUSTUM_INSIDE) {
             this->dl[this->frame].disableClipping();
         } else {
             this->dl[this->frame].enableClipping();
@@ -342,10 +387,10 @@ void N64RenderContext::drawModelCulled(GolModelEntity* entity, GolWorldEntity_Fr
 void N64RenderContext::drawModelScrolled(GolModelEntity* entity, f32 f1, f32 f2) {
     GolWorldEntity_FrustumResult result;
     entity->testFrustum(&this->frustum, &result);
-    if (result.result == 0) {
+    if (result.result == FRUSTUM_OUTSIDE) {
         return;
     }
-    if (result.result == 2) {
+    if (result.result == FRUSTUM_INSIDE) {
         this->dl[this->frame].disableClipping();
     } else {
         this->dl[this->frame].enableClipping();
@@ -398,7 +443,7 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
     lit = FALSE;
     m = &this->mtx[this->mtxCount++];
     model = (N64Model*)entity->models[idx];
-    if (N64RenderContext_isLit(model) && (this->flags & 0x8000)) {
+    if (N64RenderContext_isLit(model) && (this->flags & RENDERDEV_LIGHTS)) {
         lit = TRUE;
     }
     if (lit) {
@@ -468,7 +513,7 @@ void N64RenderContext::drawSortedModel(GolBspModelEntity* entity) {
     GolWorldEntity_FrustumResult result;
     BspTree_Leaf* lists[2];
     entity->testFrustum(&this->frustum, &result);
-    if (result.result == 0) {
+    if (result.result == FRUSTUM_OUTSIDE) {
         return;
     }
     BspTree* tree = entity->trees[result.lod];
@@ -495,8 +540,8 @@ void N64RenderContext::drawSortedModel(GolBspModelEntity* entity) {
     BspTree_Leaf* head;
     BspTree_Leaf* node;
     s32 front = FALSE;
-    if (this->flags & 0x20) {
-        u32 hidden = this->flags & 0x80;
+    if (this->flags & RENDERDEV_ZBUFFER_ON) {
+        u32 hidden = this->flags & RENDERDEV_COLOR_KEY_BLEND;
         front = hidden == 0;
     }
     if (front) {
@@ -523,7 +568,7 @@ void N64RenderContext::drawBillboard(GolBillboard* billboard) {
     Vec3f pos;
     Vec3f dir;
     billboard->testFrustum(&this->frustum, &result);
-    if (result.result == 0) {
+    if (result.result == FRUSTUM_OUTSIDE) {
         return;
     }
     if (this->mtxCount >= 640) {
@@ -534,7 +579,7 @@ void N64RenderContext::drawBillboard(GolBillboard* billboard) {
     dir.x = -dir.x;
     dir.y = -dir.y;
     dir.z = -dir.z;
-    if (result.result == 2) {
+    if (result.result == FRUSTUM_INSIDE) {
         this->dl[this->frame].disableClipping();
     } else {
         this->dl[this->frame].enableClipping();
@@ -554,7 +599,7 @@ void N64RenderContext::close() {
 }
 
 void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s32 useZBuffer, s32) {
-    if (this->flags & 1) {
+    if (this->flags & RENDERDEV_OPEN) {
         this->close();
     }
     this->drawState = drawState;
@@ -569,12 +614,12 @@ void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s3
     this->openDisplayLists();
     if (useZBuffer) {
         this->zbuffer.allocate((s32)this->drawState, this->surface);
-        this->flags |= 0x22;
+        this->flags |= RENDERDEV_ZBUFFER | RENDERDEV_ZBUFFER_ON;
     }
     s32 flags = this->flags;
-    this->flags = flags | 0x101;
-    if (this->drawState->flags & 8) {
-        this->flags = flags | 0x141;
+    this->flags = flags | RENDERDEV_OPEN | RENDERDEV_COLOR_KEY_TEST;
+    if (this->drawState->flags & DRAWSTATE_ANTI_ALIAS) {
+        this->flags = flags | RENDERDEV_OPEN | RENDERDEV_ANTI_ALIAS | RENDERDEV_COLOR_KEY_TEST;
     }
     this->initFormats();
     this->material.load();
@@ -584,7 +629,7 @@ void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s3
         osCreateMesgQueue(&sPreNmiMsgQueue, sPreNmiMsgBuf, ARRAY_COUNT(sPreNmiMsgBuf));
         osScAddClient(&this->drawState->scheduler, &sPreNmiScClient, &sPreNmiMsgQueue);
         // The stack pointer given is the base of the stack, not its top.
-        osCreateThread(&sPreNmiThread, 0x3E, N64RenderContext_PreNmiThread, this, sPreNmiThreadStack, 0x29);
+        osCreateThread(&sPreNmiThread, 62, N64RenderContext_PreNmiThread, this, sPreNmiThreadStack, 41);
         osStartThread(&sPreNmiThread);
         gPreNmiThreadStarted = 1;
     }
@@ -672,11 +717,11 @@ void N64RenderContext::disableDither() {
 }
 
 void N64RenderContext::vfunc54() {
-    this->frameFlags &= ~4;
+    this->frameFlags &= ~FRAME_4;
 }
 
 void N64RenderContext::vfunc53() {
-    this->frameFlags |= 4;
+    this->frameFlags |= FRAME_4;
 }
 
 void N64RenderContext::waitForFreeTask() {
@@ -693,19 +738,19 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     Gfx* gfx;
     u8* addr;
     s32 pitch;
-    if (!this->dl[this->frame].reserve(&gfx, 0x60)) {
+    if (!this->dl[this->frame].reserve(&gfx, 96)) {
         return;
     }
     Gfx* start = gfx;
     N64ZBuffer* zbuffer = &this->zbuffer;
 
     // Point the depth image at the z-buffer and clear it.
-    if (zbuffer->surfaceFlags & 1) {
-        zbuffer->GolSurface::lock(&addr, &pitch, 3);
+    if (zbuffer->surfaceFlags & SURFACE_ALLOCATED) {
+        zbuffer->GolSurface::lock(&addr, &pitch, LOCK_READ | LOCK_WRITE);
         gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, Surface_width(zbuffer), Surface_height(zbuffer));
         gDPSetDepthImage(gfx++, OS_K0_TO_PHYSICAL(addr));
         gDPPipeSync(gfx++);
-        if (flags & 5) {
+        if (flags & (SCENE_CLEAR | SCENE_CLEAR_ZBUFFER)) {
             gDPSetRenderMode(gfx++, G_RM_OPA_SURF, G_RM_NOOP2);
             gDPSetCycleType(gfx++, G_CYC_FILL);
             gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, zbuffer->width, OS_K0_TO_PHYSICAL(addr));
@@ -716,8 +761,8 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
         zbuffer->GolSurface::unlock();
     }
 
-    // Draw into the target, cleared to clearColor on flag 1.
-    target->lock(&addr, &pitch, 3);
+    // Draw into the target, cleared to clearColor on SCENE_CLEAR.
+    target->lock(&addr, &pitch, LOCK_READ | LOCK_WRITE);
     gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, Surface_width(target), Surface_height(target));
     if (target->hdr.bitDepth == 16) {
         gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, target->width, OS_K0_TO_PHYSICAL(addr));
@@ -725,7 +770,7 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
         gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_32b, target->width, OS_K0_TO_PHYSICAL(addr));
     }
     gDPPipeSync(gfx++);
-    if (flags & 1) {
+    if (flags & SCENE_CLEAR) {
         gDPSetRenderMode(gfx++, G_RM_OPA_SURF, G_RM_NOOP2);
         gDPSetCycleType(gfx++, G_CYC_FILL);
         gDPSetFillColor(gfx++, GPACK_RGBA5551(clearColor->r, clearColor->g, clearColor->b, clearColor->a) << 16 |
@@ -738,7 +783,7 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     gSPSegment(gfx++, 0, 0);
     gSPClearGeometryMode(gfx++, G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
                                     G_TEXTURE_GEN_LINEAR | G_LOD);
-    if (this->zbuffer.surfaceFlags & 1) {
+    if (this->zbuffer.surfaceFlags & SURFACE_ALLOCATED) {
         gSPSetGeometryMode(gfx++, G_ZBUFFER);
     } else {
         gSPClearGeometryMode(gfx++, G_ZBUFFER);
@@ -766,7 +811,7 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     gDPSetDepthSource(gfx++, G_ZS_PIXEL);
     gDPSetColorDither(gfx++, G_CD_BAYER);
     gDPSetAlphaDither(gfx++, G_AD_DISABLE);
-    this->stateFlags = 0x50A694;
+    this->stateFlags = MATERIAL_DEFAULT;
     this->srcBlend = 0;
     this->dstBlend = 0;
     this->currentTexture = 0;
@@ -774,13 +819,13 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
     this->alphaOverrideOn = 0;
     this->lightingOn = 0;
     this->numLightsSent = 0;
-    if (this->drawState->flags & 8) {
-        if (this->zbuffer.surfaceFlags & 1) {
+    if (this->drawState->flags & DRAWSTATE_ANTI_ALIAS) {
+        if (this->zbuffer.surfaceFlags & SURFACE_ALLOCATED) {
             gDPSetRenderMode(gfx++, G_RM_AA_ZB_OPA_SURF, G_RM_NOOP2);
         } else {
             gDPSetRenderMode(gfx++, G_RM_AA_OPA_SURF, G_RM_NOOP2);
         }
-    } else if (this->zbuffer.surfaceFlags & 1) {
+    } else if (this->zbuffer.surfaceFlags & SURFACE_ALLOCATED) {
         gDPSetRenderMode(gfx++, G_RM_ZB_OPA_SURF, G_RM_NOOP2);
     } else {
         gDPSetRenderMode(gfx++, G_RM_OPA_SURF, G_RM_NOOP2);
@@ -794,11 +839,11 @@ void N64RenderContext::setupFrame(s32 flags, GolSurface* target, GolCameraBase* 
 // Starts a frame (unless one is open): resets the display list and waits until at most one
 // task is in flight, then sets up the frame (setupFrame).
 void N64RenderContext::beginSceneOnTarget(s32 flags, GolSurface* target, GolCameraBase* camera, ColorRGBA* clearColor) {
-    if (!(this->frameFlags & 1)) {
+    if (!(this->frameFlags & FRAME_OPEN)) {
         (this->frame + this->dl)->count = 0;
-        this->frameFlags = 1;
-        if (flags & 2) {
-            this->frameFlags = 7;
+        this->frameFlags = FRAME_OPEN;
+        if (flags & SCENE_2) {
+            this->frameFlags = FRAME_OPEN | FRAME_2 | FRAME_4;
         }
         this->waitForFreeTask();
     }
@@ -808,7 +853,7 @@ void N64RenderContext::beginSceneOnTarget(s32 flags, GolSurface* target, GolCame
 void N64RenderContext::beginScene(s32 flags) {
     ((N64Camera*)this->camera)->prepare(this->frame);
     this->frustum = this->camera->frustum;
-    if (this->frameFlags & 1) {
+    if (this->frameFlags & FRAME_OPEN) {
         this->setupFrame(flags, this->surface, this->camera, &this->clearColor);
     } else {
         this->beginSceneOnTarget(flags, this->surface, this->camera, &this->clearColor);
@@ -826,7 +871,7 @@ void N64RenderContext_SetHeapId(s32 v) {
 void N64RenderContext::endScene() {
     u8* framebuffer;
     s32 pitch;
-    if (!(this->frameFlags & 1)) {
+    if (!(this->frameFlags & FRAME_OPEN)) {
         return;
     }
     this->dl[this->frame].close(1);
@@ -850,7 +895,7 @@ void N64RenderContext::endScene() {
     this->task[this->frame].list.t.yield_data_size = OS_YIELD_DATA_SIZE;
     this->task[this->frame].next = NULL;
     this->task[this->frame].flags = OS_SC_NEEDS_RSP | OS_SC_NEEDS_RDP | OS_SC_LAST_TASK | OS_SC_SWAPBUFFER;
-    this->surface->lock(&framebuffer, &pitch, 3);
+    this->surface->lock(&framebuffer, &pitch, LOCK_READ | LOCK_WRITE);
     this->task[this->frame].framebuffer = framebuffer;
     this->surface->unlock();
     this->task[this->frame].msgQ = &this->doneQueue;
@@ -866,9 +911,9 @@ void N64RenderContext::endScene() {
     }
     this->frame = (this->frame + 1) & 1;
     this->tasksPending++;
-    this->frameFlags &= ~7;
-    if (this->frameFlags & 8) {
-        this->frameFlags &= ~8;
+    this->frameFlags &= ~(FRAME_OPEN | FRAME_2 | FRAME_4);
+    if (this->frameFlags & FRAME_WAIT_IDLE) {
+        this->frameFlags &= ~FRAME_WAIT_IDLE;
         this->waitIdle();
     }
 }
@@ -922,10 +967,10 @@ void N64RenderContext::initFormats() {
     this->formats[4].paletteMask = 0;
     this->formats[4].bitDepth = 16;
     // RGBA16 (5551)
-    this->formats[5].maskRed = 0xF800;
-    this->formats[5].maskGreen = 0x7C0;
-    this->formats[5].maskBlue = 0x3E;
-    this->formats[5].maskAlpha = 1;
+    this->formats[5].maskRed = RGBA16_RED;
+    this->formats[5].maskGreen = RGBA16_GREEN;
+    this->formats[5].maskBlue = RGBA16_BLUE;
+    this->formats[5].maskAlpha = RGBA16_ALPHA;
     this->formats[5].maskIntensity = 0;
     this->formats[5].paletteMask = 0;
     this->formats[5].bitDepth = 16;
@@ -957,16 +1002,16 @@ void N64RenderContext::initFormats() {
 
 void N64RenderContext::setZBufferEnabled(s32 on) {
     Gfx* gfx;
-    if ((this->zbuffer.surfaceFlags & 1) && this->getDisplayList()->reserve(&gfx, 45)) {
+    if ((this->zbuffer.surfaceFlags & SURFACE_ALLOCATED) && this->getDisplayList()->reserve(&gfx, 45)) {
         Gfx* start = gfx;
         if (on) {
             gSPSetGeometryMode(gfx++, G_ZBUFFER);
-            this->flags |= 0x20;
+            this->flags |= RENDERDEV_ZBUFFER_ON;
         } else {
             gSPClearGeometryMode(gfx++, G_ZBUFFER);
-            this->flags &= ~0x20;
+            this->flags &= ~RENDERDEV_ZBUFFER_ON;
         }
-        this->stateFlags |= 0x100;
+        this->stateFlags |= MATERIAL_BLEND;
         this->emitMaterial(&this->material, &gfx);
         this->getDisplayList()->commit(gfx - start);
     }
@@ -974,13 +1019,13 @@ void N64RenderContext::setZBufferEnabled(s32 on) {
 
 void N64RenderContext::release() {
     this->waitIdle();
-    if (this->flags & 2) {
+    if (this->flags & RENDERDEV_ZBUFFER) {
         this->zbuffer.free();
     }
 }
 
 s32 N64RenderContext::restore() {
-    if (this->flags & 2) {
+    if (this->flags & RENDERDEV_ZBUFFER) {
         this->zbuffer.allocate((s32)this->drawState, this->surface);
     }
     return 0;
@@ -1007,9 +1052,9 @@ u32 N64RenderContext::getMinTextureWidth(u32) {
 
 u32 N64RenderContext::getMaxTextureWidth(u32 bitDepth) {
     if (bitDepth < 8) {
-        return 0x40;
+        return 64;
     }
-    return 0x20;
+    return 32;
 }
 
 u32 N64RenderContext::getMinTextureHeight(u32) {
@@ -1018,9 +1063,9 @@ u32 N64RenderContext::getMinTextureHeight(u32) {
 
 u32 N64RenderContext::getMaxTextureHeight(u32 bitDepth) {
     if (bitDepth < 8) {
-        return 0x40;
+        return 64;
     }
-    return 0x20;
+    return 32;
 }
 
 s32 N64RenderContext::needsPow2Textures() {
@@ -1093,8 +1138,8 @@ void N64RenderContext::vfunc33() {
 
 void N64RenderContext::waitIdle() {
     OSMesg msg;
-    if (this->frameFlags & 1) {
-        this->frameFlags |= 8;
+    if (this->frameFlags & FRAME_OPEN) {
+        this->frameFlags |= FRAME_WAIT_IDLE;
         return;
     }
     while (this->tasksPending != 0) {
@@ -1184,7 +1229,7 @@ void N64RenderContext::emitTextureLoad(Gfx** pgfx, GolSurface* tex) {
     u8* addr;
     s32 pitch;
     Gfx* gfx = *pgfx;
-    tex->lock(&addr, &pitch, 3);
+    tex->lock(&addr, &pitch, LOCK_READ | LOCK_WRITE);
     if (tex->hdr.paletteMask != 0) {
         if (tex->hdr.bitDepth == 4) {
             gDPLoadTextureBlock_4b(gfx++, addr, G_IM_FMT_CI, Surface_width(tex), Surface_height(tex), 0, G_TX_CLAMP, G_TX_CLAMP,
@@ -1239,7 +1284,7 @@ void N64RenderContext::drawModelTransformed(GolModelEntity* entity, DrawCallback
     GolWorldEntity_FrustumResult result;
     if (idx == -1) {
         entity->testFrustum(&this->frustum, &result);
-        if (result.result == 0) {
+        if (result.result == FRUSTUM_OUTSIDE) {
             return;
         }
     } else {
@@ -1417,7 +1462,7 @@ void N64RenderContext::addLight(DirectionalLight* light) {
         v = dir.z * 128.0f;
         this->lightDirs.l[this->lightCount].l.dir[2] = (v < 127.0f) ? -(s32)v : -127;
         this->numLightsSent = 0;
-        this->flags |= 0x8000;
+        this->flags |= RENDERDEV_LIGHTS;
         this->lights[this->lightCount++] = light;
     }
 }
@@ -1515,25 +1560,25 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
     u32 flags = material->flags;
     s32 synced = FALSE;
     if (this->alphaOverrideOn != 0) {
-        flags |= 0x1200;
-        flags &= ~0x2100;
+        flags |= MATERIAL_NO_BLEND | MATERIAL_FOG;
+        flags &= ~(MATERIAL_BLEND | MATERIAL_NO_FOG);
         if (this->fogAlpha != this->fogAlphaOverride) {
             gDPPipeSync(gfx++);
             synced = TRUE;
             this->fogAlpha = this->fogAlphaOverride;
             gDPSetFogColor(gfx++, 0, 0, 0, this->fogAlpha);
         }
-    } else if (flags & 0x1000) {
+    } else if (flags & MATERIAL_FOG) {
         if (this->fogAlpha != material->dstBlend) {
             gDPPipeSync(gfx++);
             synced = TRUE;
             this->fogAlpha = material->dstBlend;
             gDPSetFogColor(gfx++, 0, 0, 0, this->fogAlpha);
         }
-    } else if (flags & 0x100) {
+    } else if (flags & MATERIAL_BLEND) {
         s32 changed = this->srcBlend != material->srcBlend && this->dstBlend != material->dstBlend;
         if (changed) {
-            this->stateFlags |= 0x200;
+            this->stateFlags |= MATERIAL_NO_BLEND;
         }
     }
 
@@ -1542,68 +1587,68 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
             gDPPipeSync(gfx++);
             synced = TRUE;
         }
-        if ((flags & 0xC00) != (this->stateFlags & 0xC00)) {
-            if (flags & 0x800) {
+        if ((flags & FILTER_FLAGS) != (this->stateFlags & FILTER_FLAGS)) {
+            if (flags & MATERIAL_POINT) {
                 gDPSetTextureFilter(gfx++, G_TF_POINT);
             } else {
                 gDPSetTextureFilter(gfx++, G_TF_BILERP);
             }
         }
-        if ((flags & 6) != (this->stateFlags & 6)) {
-            if (flags & 4) {
+        if ((flags & SHADE_FLAGS) != (this->stateFlags & SHADE_FLAGS)) {
+            if (flags & MATERIAL_SMOOTH) {
                 gSPSetGeometryMode(gfx++, G_SHADING_SMOOTH);
             } else {
                 gSPClearGeometryMode(gfx++, G_SHADING_SMOOTH);
             }
         }
-        if (!(flags & 8)) {
-            if (this->stateFlags & 8) {
+        if (!(flags & MATERIAL_TEXTURED)) {
+            if (this->stateFlags & MATERIAL_TEXTURED) {
                 gSPTexture(gfx++, 0, 0, 0, G_TX_RENDERTILE, G_OFF);
                 this->currentTexture = 0;
                 gDPSetCombineMode(gfx++, G_CC_SHADE, G_CC_SHADE);
             }
-        } else if ((flags & 0x178) != (this->stateFlags & 0x178)) {
-            if (flags & 0x10) {
-                if (flags & 0x140) {
+        } else if ((flags & COMBINE_FLAGS) != (this->stateFlags & COMBINE_FLAGS)) {
+            if (flags & MATERIAL_DECAL) {
+                if (flags & (MATERIAL_ALPHA_TEST | MATERIAL_BLEND)) {
                     gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
                 } else {
                     gDPSetCombineMode(gfx++, G_CC_DECALRGB, G_CC_DECALRGB);
                 }
-            } else if (flags & 0x140) {
+            } else if (flags & (MATERIAL_ALPHA_TEST | MATERIAL_BLEND)) {
                 gDPSetCombineMode(gfx++, G_CC_MODULATERGBA, G_CC_MODULATERGBA);
             } else {
                 gDPSetCombineMode(gfx++, G_CC_MODULATERGB, G_CC_MODULATERGB);
             }
         }
-        if ((flags & 0x33C0) != (this->stateFlags & 0x33C0)) {
-            u32 mode = ((u32)this->flags >> 2) & 0x10;
-            if (this->flags & 0x20) {
-                mode |= 8;
+        if ((flags & RENDERMODE_FLAGS) != (this->stateFlags & RENDERMODE_FLAGS)) {
+            u32 mode = ((u32)this->flags >> 2) & RENDERMODE_ANTI_ALIAS;
+            if (this->flags & RENDERDEV_ZBUFFER_ON) {
+                mode |= RENDERMODE_ZBUFFER;
             }
-            if (flags & 0x1000) {
-                mode |= 4;
+            if (flags & MATERIAL_FOG) {
+                mode |= RENDERMODE_FOG;
             } else {
                 this->fogAlpha = -1;
             }
-            if (flags & 0x100) {
+            if (flags & MATERIAL_BLEND) {
                 u8 blend = material->srcBlend;
                 s32 additive = FALSE;
-                if (blend == 6) {
-                    additive = material->dstBlend == 1;
+                if (blend == BLEND_SRC_ALPHA) {
+                    additive = material->dstBlend == BLEND_ONE;
                 }
                 if (additive) {
-                    mode |= 0x20;
+                    mode |= RENDERMODE_ADDITIVE;
                 }
                 this->srcBlend = blend;
-                mode |= 2;
+                mode |= RENDERMODE_BLEND;
                 this->dstBlend = material->dstBlend;
             }
-            if (flags & 0x40) {
+            if (flags & MATERIAL_ALPHA_TEST) {
                 gDPSetAlphaCompare(gfx++, G_AC_THRESHOLD);
-                mode |= 1;
+                mode |= RENDERMODE_ALPHA_TEST;
                 gDPSetBlendColor(gfx++, 0, 0, 0, material->alphaRef);
                 this->alphaRef = material->alphaRef;
-            } else if (this->stateFlags & 0x40) {
+            } else if (this->stateFlags & MATERIAL_ALPHA_TEST) {
                 gDPSetAlphaCompare(gfx++, G_AC_NONE);
             }
             gSPSetOtherMode(gfx++, G_SETOTHERMODE_L, G_MDSFT_RENDERMODE, 29, sRenderModeTable[mode]);
@@ -1625,7 +1670,7 @@ void N64RenderContext::emitMaterial(GolMaterial* material, Gfx** pgfx) {
         gSPTexture(gfx++, tw, th, 0, G_TX_RENDERTILE, G_ON);
         u8* addr;
         s32 pitch;
-        tex->lock(&addr, &pitch, 3);
+        tex->lock(&addr, &pitch, LOCK_READ | LOCK_WRITE);
         u32 masks = 0;
         u32 n;
         for (n = tex->width; !(n & 1); n >>= 1) {

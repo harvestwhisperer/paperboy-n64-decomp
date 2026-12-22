@@ -26,7 +26,7 @@ void GdbModelIndexArray::read(GolFileParser* parser) {
         this->triangles[i].opcode = 0;
     }
     if (parser->nextToken() != TOKEN_CLOSE_BRACE) {
-        parser->parseError(TOKEN_CLOSE_BRACE);
+        parser->parseError(PARSEERR_EXPECTED_CLOSE_BRACE);
     }
 }
 

@@ -26,10 +26,15 @@ class SoundListener {
 };
 SIZE_ASSERT(SoundListener, 0x50);
 
+// AudioDriver::flags bits.
+#define AUDIO_INITIALIZED 0x1
+#define AUDIO_2 0x2             // never set
+#define AUDIO_MONO 0x4
+
 // The sound player's interface: libmus setup, music groups, sound banks, listeners.
 class AudioDriver {
   public:
-    /* 0x00 */ s32 flags;                 // 1 initialised, 2 never set, 4 mono
+    /* 0x00 */ s32 flags;                 // AUDIO_*
     /* 0x04 */ SoundListener* listeners;       // listeners, linked by next
     /* 0x08 */ SoundListener* activeListeners;       // active listeners, linked by activeNext
     /* 0x0C */ f32 soundVolume;
@@ -82,23 +87,23 @@ inline f32 AudioDriver::getMusicVolume() {
 }
 
 inline s32 AudioDriver::isInitialized() {
-    return this->flags & 1;
+    return this->flags & AUDIO_INITIALIZED;
 }
 
 inline s32 AudioDriver::func_8003C9A0() {
-    return this->flags & 2;
+    return this->flags & AUDIO_2;
 }
 
 inline void AudioDriver::setMono() {
-    this->flags |= 4;
+    this->flags |= AUDIO_MONO;
 }
 
 inline void AudioDriver::setStereo() {
-    this->flags &= ~4;
+    this->flags &= ~AUDIO_MONO;
 }
 
 inline s32 AudioDriver::isMono() {
-    return this->flags & 4;
+    return this->flags & AUDIO_MONO;
 }
 
 // The song player's interface (`MusSong`).

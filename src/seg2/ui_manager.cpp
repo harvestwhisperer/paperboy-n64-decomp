@@ -227,7 +227,7 @@ static UiManager_Action* gPakCheckActions = gPakCheckActionTable;
 // The pulse of "DEMO".
 static u8 sDemoPulse = 0;
 // The name of the screen shown last.
-static char gLastScreenName[0x200] = "";
+static char gLastScreenName[512] = "";
 // The screens attract mode shows, one after the other.
 static s32 gAutoRunIndex = 0;
 static const char* gAutoRunSigns[28] = {
@@ -318,11 +318,11 @@ void UiManager::setHudCamera() {
     GolRenderDevice* dev = gGameContextPtr->app->renderDevice;
     CameraWindow window;
     camera->node->setPosition(&camPos.x);
-    camera->flags |= 1;
+    camera->flags |= CAMERA_VIEW_DIRTY;
     camera->node->setForwardUp(&camForward.x, &camUp.x);
-    camera->flags |= 1;
+    camera->flags |= CAMERA_VIEW_DIRTY;
     camera->farClip = camFar;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
     window.left = -2.0f;
     window.top = -1.5f;
     window.right = 2.0f;
@@ -405,7 +405,7 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
         e->reset();
         // the record's script, else the description's, when its file exists
         ScriptedObject* so = e;
-        char file[0x18];
+        char file[24];
         char base[8];
         const char* script = desc->script;
         if (script[0] != '\0') {
@@ -417,7 +417,7 @@ UiElement* UiManager::buildElements(ObjectRecord* desc, s32 a2) {
             Name8_MakeFileName(file, base, "OBB");
             DirectoryStack* dirs = gDirectoryStack;
             dirs->push("OBF");
-            if (GolStream::findFile(file) != 8) {
+            if (GolStream::findFile(file) != IOERR_NOT_FOUND) {
                 so->newScript();
                 Obb_Load(so->script, base);
                 so->setupScript();
@@ -1002,7 +1002,7 @@ void UiManager::updateIntro(u32 dt) {
                 gMusicPlayer->play(track, 1);
             }
             if (level->kind == 3) {
-                gMusicPlayer->setTempoFlag(1);
+                gMusicPlayer->setTempoFlag(TEMPO_1);
             }
         }
         if (introStep < 4) {

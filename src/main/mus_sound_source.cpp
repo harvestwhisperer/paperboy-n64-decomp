@@ -15,7 +15,7 @@ void MusSoundSource::setBank(MusSoundBank* bank) {
 }
 
 s32 MusSoundSource::isInUse() {
-    return this->voice.flags & 1;
+    return this->voice.flags & MUSVOICE_IN_USE;
 }
 
 void MusSoundSource::setPriority(s32 priority) {

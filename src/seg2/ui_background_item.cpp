@@ -57,7 +57,7 @@ void UiBackgroundItem::pressCRight() {
 void UiBackgroundItem::reset() {
     UiElement::reset();
     GolAnimatedEntity* e = obj->obj->animEntity;
-    e->flags |= 0x10000;
+    e->flags |= ENTITY_PLAYING;
     obj->obj->animEntity->setAnim(0);
 }
 

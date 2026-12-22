@@ -8,6 +8,11 @@ class GolMaterial;
 class GolRenderDevice;
 struct GolCameraBase;
 
+// ScreenFade::flags bits.
+#define SCREENFADE_ACTIVE 0x1
+#define SCREENFADE_IN 0x2
+#define SCREENFADE_DONE 0x4     // no time left: stops on the next update
+
 // A screen fade (screen_fade; seg3's fade pool ScreenFadePool holds them): a quad over the camera's
 // viewport (or the whole screen) in `color` with `material`, whose alpha runs from opaque to
 // clear over `duration` ticks (from clear to opaque with flag 2). Flag 1: running; flag 4: done

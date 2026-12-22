@@ -19,12 +19,12 @@ void N64ZBuffer::setHeapId(s32 val) {
 }
 
 void N64ZBuffer::allocate(s32 unused, GolSurface* src) {
-    this->surfaceFlags = 1;
+    this->surfaceFlags = SURFACE_ALLOCATED;
     this->width = src->width;
     this->pitch = this->width * 2;
     this->height = src->height;
     this->attachedTo = src;
-    this->hdr.bitDepth = 0x10;
+    this->hdr.bitDepth = 16;
     u32 size = this->pitch * this->height;
     Heap_PushId(gZBufferHeapId);
     this->pixels = new u8[size];

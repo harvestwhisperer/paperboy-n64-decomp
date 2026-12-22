@@ -161,7 +161,7 @@ void FallingMotion::begin() {
 }
 
 FallingMotion::FallingMotion() {
-    kind = 0x39;
+    kind = OBB_MS_Falling;
     obj = NULL;
 }
 

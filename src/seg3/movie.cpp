@@ -96,7 +96,7 @@ void Movie::read(GolMovieSet* set, GolFileParser* p) {
                 length = p->readInt();
                 break;
             default:
-                p->parseError(0);
+                p->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }
@@ -261,10 +261,10 @@ void Movie::readLights(GolFileParser* p) {
 
 // Plays (from the start when it has ended).
 void Movie::play() {
-    if (flags & 4) {
+    if (flags & MOVIE_ENDED) {
         rewind();
     }
-    flags = (flags | 1) & ~4;
+    flags = (flags | MOVIE_PLAYING) & ~MOVIE_ENDED;
 }
 
 // Rewinds: stops the running events.
@@ -283,25 +283,25 @@ void Movie::rewind() {
         e->stop(this, l);
         unlinkEvent(running);
     }
-    flags &= ~0xC;
+    flags &= ~(MOVIE_ENDED | MOVIE_WRAPPED);
 }
 
 // Stops playing.
 void Movie::stop() {
-    flags &= ~0xD;
+    flags &= ~(MOVIE_PLAYING | MOVIE_ENDED | MOVIE_WRAPPED);
 }
 
 // Advances the movie by `dt` milliseconds: starts and stops the events in between and updates
 // the running ones once per frame. At the end it stops, or rewinds when looping.
 void Movie::advance(s32 dt) {
-    if (flags & 1) {
+    if (flags & MOVIE_PLAYING) {
         s32 step = dt * rate;
         u32 t = ticks + step;
         u32 now = t / 1000;
 
         if (now >= length) {
             startStopEvents(time, now);
-            if (flags & 2) {
+            if (flags & MOVIE_LOOPING) {
                 time = 0;
                 ticks = 0;
                 nextStart = 0;
@@ -318,13 +318,13 @@ void Movie::advance(s32 dt) {
                 t = 0;
                 now = 0;
                 frames = 0;
-                flags = (flags & ~0xC) | 8;
+                flags = (flags & ~(MOVIE_ENDED | MOVIE_WRAPPED)) | MOVIE_WRAPPED;
             } else {
-                flags = (flags & ~9) | 4;
+                flags = (flags & ~(MOVIE_PLAYING | MOVIE_WRAPPED)) | MOVIE_ENDED;
                 return;
             }
         } else {
-            flags &= ~0xC;
+            flags &= ~(MOVIE_ENDED | MOVIE_WRAPPED);
         }
         startStopEvents(time, now);
         if (rate == baseRate) {
@@ -344,7 +344,7 @@ void Movie::advance(s32 dt) {
 
 void Movie::setViewport(Viewport* vp) {
     viewport = *vp;
-    flags |= 0x10;
+    flags |= MOVIE_HAS_VIEWPORT;
 }
 
 // Draws the movie through `camera` of the camera stack (clamped to the top), with the ambient
@@ -357,7 +357,7 @@ void Movie::draw(GolRenderDevice* dev, u32 camera) {
         if (camera >= cameraDepth) {
             camera = cameraDepth - 1;
         }
-        if (flags & 0x10) {
+        if (flags & MOVIE_HAS_VIEWPORT) {
             cameraStack[camera]->setViewport(&viewport);
         }
         dev->setCamera(cameraStack[camera]);

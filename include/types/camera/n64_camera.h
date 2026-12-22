@@ -9,12 +9,6 @@
 
 class GolRenderDevice;
 
-// GolCameraBase::flags bits.
-#define CAMERA_VIEW_DIRTY 1
-#define CAMERA_PROJ_DIRTY 2
-#define CAMERA_WINDOW 4
-#define CAMERA_FIXED_ASPECT 8
-
 // The concrete camera: owns its transform node, keeps view, projection and view-projection
 // matrices, and the RSP viewport and perspective normalisation for the render device it draws
 // to.

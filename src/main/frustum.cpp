@@ -72,16 +72,16 @@ s32 Frustum_TestBox(FrustumData* frustum, f32* box) {
             }
 
             if (count == 8) {
-                return 0;
+                return FRUSTUM_OUTSIDE;
             }
             plane++;
         } while (plane < end);
     }
 
     if (bits == 0) {
-        return 2;
+        return FRUSTUM_INSIDE;
     }
-    return 1;
+    return FRUSTUM_CROSSING;
 }
 
 // Classifies a sphere against the six frustum planes: 0 outside, 1 crossing, 2 inside.
@@ -96,14 +96,14 @@ s32 Frustum_TestSphere(FrustumData* frustum, Vec3f* point, f32 radius) {
         if (radius < dot) {
             inside++;
         } else if (dot < -radius) {
-            return 0;
+            return FRUSTUM_OUTSIDE;
         }
 
         plane++;
     }
 
     if (inside == 6) {
-        return 2;
+        return FRUSTUM_INSIDE;
     }
-    return 1;
+    return FRUSTUM_CROSSING;
 }

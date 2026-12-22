@@ -6,7 +6,7 @@ ModelEffectRecord::ModelEffectRecord() {
     unk2C = 0;
     model[0] = '\0';
     offset.clear();
-    type = 0x50000;
+    type = EFFECT_MODEL;
 }
 
 ModelEffectRecord::~ModelEffectRecord() {

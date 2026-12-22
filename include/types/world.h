@@ -54,9 +54,9 @@ struct World_Object {
     /* 0x4C */ f32 scale;
     /* 0x50 */ World_Binding* bindings;
     /* 0x54 */ u32 bindingCount;
-    /* 0x58 */ f32 scrollSpeedS;                    // flags & 8 (GolModelEntity::setScrollSpeedS)
-    /* 0x5C */ f32 scrollSpeedT;                      // flags & 8 (GolModelEntity::setScrollSpeedT)
-    /* 0x60 */ u32 flags;                        // 2, 4: copied to the entity's flags; 8: the scroll speeds given
+    /* 0x58 */ f32 scrollSpeedS;                    // with ENTITY_SCROLLED
+    /* 0x5C */ f32 scrollSpeedT;                      // with ENTITY_SCROLLED
+    /* 0x60 */ u32 flags;                        // ENTITY_2, ENTITY_ENV_MAPPED, ENTITY_SCROLLED
 };
 SIZE_ASSERT(World_Object, 0x64);
 
@@ -64,11 +64,11 @@ SIZE_ASSERT(World_Object, 0x64);
 struct World_Billboard {
     /* 0x00 */ GolResourceName material; // the sprite material's name (when not animated)
     /* 0x08 */ Vec3f pos;
-    /* 0x14 */ Vec3f axis;                // GolBillboard::axis, when flags & 2
+    /* 0x14 */ Vec3f axis;                // GolBillboard::axis, with BILLBOARD_HAS_AXIS
     /* 0x20 */ f32 width;
     /* 0x24 */ f32 height;
     /* 0x28 */ f32 radius;
-    /* 0x2C */ u16 flags;                 // 2: axis given; 4: animated
+    /* 0x2C */ u16 flags;                 // BILLBOARD_HAS_AXIS, BILLBOARD_ANIMATED
     /* 0x2E */ u16 maf;                   // hasTrack: the .maf resource that animates it
     /* 0x30 */ u16 track;                 // hasTrack: the track in it
     /* 0x32 */ u16 hasTrack;

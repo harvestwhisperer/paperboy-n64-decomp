@@ -7,7 +7,7 @@ u32 GolMaterial::getFlags() {
 }
 
 u32 GolMaterial::isLoaded() {
-    return this->flags & 0x1;
+    return this->flags & MATERIAL_LOADED;
 }
 
 void GolMaterial::getAmbient(char* dst) {
@@ -27,67 +27,67 @@ u32 GolMaterial::getAlphaFunc() {
 }
 
 u32 GolMaterial::isUnshaded() {
-    return (this->flags & 0x6) == 0;
+    return (this->flags & (MATERIAL_FLAT | MATERIAL_SMOOTH)) == 0;
 }
 
 u32 GolMaterial::isFlatShaded() {
-    return this->flags & 0x2;
+    return this->flags & MATERIAL_FLAT;
 }
 
 u32 GolMaterial::isSmoothShaded() {
-    return this->flags & 0x4;
+    return this->flags & MATERIAL_SMOOTH;
 }
 
 u32 GolMaterial::isTextured() {
-    return this->flags & 0x8;
+    return this->flags & MATERIAL_TEXTURED;
 }
 
 u32 GolMaterial::isDecal() {
-    return this->flags & 0x10;
+    return this->flags & MATERIAL_DECAL;
 }
 
 u32 GolMaterial::isModulated() {
-    return this->flags & 0x20;
+    return this->flags & MATERIAL_MODULATE;
 }
 
 u32 GolMaterial::isBilinear() {
-    return this->flags & 0x400;
+    return this->flags & MATERIAL_BILINEAR;
 }
 
 u32 GolMaterial::func_800212BC() {
-    return this->flags & 0x8000;
+    return this->flags & MATERIAL_8000;
 }
 
 u32 GolMaterial::func_800212AC() {
-    return this->flags & 0x10000;
+    return this->flags & MATERIAL_10000;
 }
 
 u32 GolMaterial::func_8002129C() {
-    return this->flags & 0x20000;
+    return this->flags & MATERIAL_20000;
 }
 
 u32 GolMaterial::isPointFiltered() {
-    return this->flags & 0x800;
+    return this->flags & MATERIAL_POINT;
 }
 
 u32 GolMaterial::isFogged() {
-    return this->flags & 0x1000;
+    return this->flags & MATERIAL_FOG;
 }
 
 u32 GolMaterial::isAlphaTested() {
-    return this->flags & 0x40;
+    return this->flags & MATERIAL_ALPHA_TEST;
 }
 
 u32 GolMaterial::isBlended() {
-    return this->flags & 0x100;
+    return this->flags & MATERIAL_BLEND;
 }
 
 u32 GolMaterial::isBlendedOrFogged() {
-    return this->flags & 0x1100;
+    return this->flags & (MATERIAL_BLEND | MATERIAL_FOG);
 }
 
 u32 GolMaterial::func_80021254() {
-    return this->flags & 0x4000;
+    return this->flags & MATERIAL_4000;
 }
 
 u32 GolMaterial::getSrcBlendFactor() {
@@ -120,7 +120,7 @@ u32 GolMaterial::getSrcBlend() {
 
 void GolMaterial::func_800211B0(s32 val) {
     this->unk10 = val;
-    this->flags |= 0x40000;
+    this->flags |= MATERIAL_GROUND;
 }
 
 s32 GolMaterial::func_800211A4() {
@@ -128,7 +128,7 @@ s32 GolMaterial::func_800211A4() {
 }
 
 u32 GolMaterial::func_80021194() {
-    return this->flags & 0x40000;
+    return this->flags & MATERIAL_GROUND;
 }
 
 GolTexture* GolMaterial::getTexture() {
@@ -147,11 +147,11 @@ u32 GolMaterial::getTextureParam() {
 }
 
 u32 GolMaterial::func_80021158() {
-    return this->flags & 0x80000;
+    return this->flags & MATERIAL_80000;
 }
 
 u32 GolMaterial::func_80021148() {
-    return this->flags & 0x200000;
+    return this->flags & MATERIAL_200000;
 }
 
 GolMaterial::GolMaterial() {
@@ -164,13 +164,13 @@ GolMaterial::GolMaterial() {
     this->ambient.c[2] = (char)0xFF;
     this->ambient.c[3] = (char)0xFF;
     this->unk10 = 0;
-    this->flags = 0x50A694;
+    this->flags = MATERIAL_DEFAULT;
     this->texture = NULL;
     this->alphaRef = 0;
     this->alphaFunc = 0;
-    this->dstBlend = 0;
-    this->srcBlend = 1;
-    this->dstBlend = 0;
+    this->dstBlend = BLEND_ZERO;
+    this->srcBlend = BLEND_ONE;
+    this->dstBlend = BLEND_ZERO;
 }
 
 GolMaterial::~GolMaterial() {
@@ -188,28 +188,29 @@ void GolMaterial::importFrom(GolRenderDevice* ctx, GolMaterialSettings* src) {
     this->dstBlend = src->dstBlend;
     this->dstBlend = src->dstBlend;
 
-    if (this->flags & 0x8) {
+    if (this->flags & MATERIAL_TEXTURED) {
         this->texture = src->texture;
         cond = 0;
-        if (this->texture->flags & 0x20) {
-            u32 masked = ctx->flags & 0x180;
+        if (this->texture->flags & TEXTURE_COLOR_KEYED) {
+            u32 masked = ctx->flags & (RENDERDEV_COLOR_KEY_BLEND | RENDERDEV_COLOR_KEY_TEST);
             cond = cond < masked;
         }
         if (cond) {
             cond = 0;
-            if (ctx->flags & 0x80) {
-                u32 tmp = this->flags & 0x1000;
+            if (ctx->flags & RENDERDEV_COLOR_KEY_BLEND) {
+                u32 tmp = this->flags & MATERIAL_FOG;
                 cond = tmp < 1;
             }
             if (cond) {
-                this->srcBlend = 6;
-                this->dstBlend = 8;
-                this->flags = (this->flags | 0x112) & ~0x224;
+                this->srcBlend = BLEND_SRC_ALPHA;
+                this->dstBlend = BLEND_INV_SRC_ALPHA;
+                this->flags = (this->flags | MATERIAL_FLAT | MATERIAL_DECAL | MATERIAL_BLEND) &
+                              ~(MATERIAL_SMOOTH | MATERIAL_MODULATE | MATERIAL_NO_BLEND);
             }
-            if (ctx->flags & 0x100) {
+            if (ctx->flags & RENDERDEV_COLOR_KEY_TEST) {
                 this->alphaFunc = 2;
                 this->alphaRef = 0;
-                this->flags = (this->flags | 0x40) & ~0x80;
+                this->flags = (this->flags | MATERIAL_ALPHA_TEST) & ~MATERIAL_NO_ALPHA_TEST;
             }
         }
     } else {

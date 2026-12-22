@@ -49,7 +49,7 @@ void* WorldLevelDb::createObject(ObjectRecord* arg, s32 a2) {
     u8 a = arg->poseAnim;
     u8 b = arg->poseTime;
     ScriptedObject* obj = objects->makeObject(arg, a2);
-    if ((obj->flags >> 5) & 1) {
+    if (obj->isInstanced()) {
         obj->setPose(a, b);
     }
     return obj;

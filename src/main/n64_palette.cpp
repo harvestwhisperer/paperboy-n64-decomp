@@ -11,19 +11,19 @@ void N64Palette::getEntries(u8* dst, s32 start, u32 num) {
     u32 i = 0;
     if (num != 0) {
         do {
-            colors[i].r = (data[i + start] & 0xF800) >> 8;
+            colors[i].r = (data[i + start] & RGBA16_RED) >> 8;
 
             u16 px = data[i + start];
             s32 g6 = px & 0x40;
-            colors[i].g = ((px & 0x7C0) >> 3) | (g6 << 2) | (g6 << 1) | g6;
+            colors[i].g = ((px & RGBA16_GREEN) >> 3) | (g6 << 2) | (g6 << 1) | g6;
 
             u16 px2 = data[i + start];
             colors[i].a = 0;
-            s32 bmask = px2 & 0x3E;
+            s32 bmask = px2 & RGBA16_BLUE;
             s32 b1 = px2 & 0x2;
             colors[i].b = (bmask << 2) | (b1 << 2) | (b1 << 1) | b1;
 
-            if (data[i + start] & 0x1) {
+            if (data[i + start] & RGBA16_ALPHA) {
                 colors[i].a = 0xFF;
             }
             i++;
@@ -93,19 +93,19 @@ void N64Palette::setEntries(ColorRGBA* colors, s32 start, u32 num) {
 }
 
 void N64Palette::getEntry(u8* dst, s32 index) {
-    dst[0] = (data[index] & 0xF800) >> 8;
+    dst[0] = (data[index] & RGBA16_RED) >> 8;
 
     u16 px = data[index];
     s32 g6 = px & 0x40;
-    dst[1] = ((px & 0x7C0) >> 3) | (g6 << 2) | (g6 << 1) | g6;
+    dst[1] = ((px & RGBA16_GREEN) >> 3) | (g6 << 2) | (g6 << 1) | g6;
 
     u16 px2 = data[index];
     dst[3] = 0;
-    s32 bmask = px2 & 0x3E;
+    s32 bmask = px2 & RGBA16_BLUE;
     s32 b1 = px2 & 0x2;
     dst[2] = (bmask << 2) | (b1 << 2) | (b1 << 1) | b1;
 
-    if (data[index] & 0x1) {
+    if (data[index] & RGBA16_ALPHA) {
         dst[3] = 0xFF;
     }
 }

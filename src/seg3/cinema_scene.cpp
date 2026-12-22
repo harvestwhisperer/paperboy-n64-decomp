@@ -276,7 +276,7 @@ void CinemaScene::load(N64Platform* platform, GolRenderDevice* device,
                 readEffects(parser, CEB_OnLightStop, &onLightStopCount, &onLightStopEffects, &onLightStopNames);
                 break;
             default:
-                parser->parseError(0);
+                parser->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }
@@ -376,11 +376,11 @@ void CinemaScene::readEmbSets(GolFileParser* parser) {
     u32 i;
 
     if (embs != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((embCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -410,11 +410,11 @@ void CinemaScene::readStringTables(GolFileParser* parser) {
     u32 i;
 
     if (stringTables != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((stringTableCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -446,7 +446,7 @@ void CinemaScene::loadStringTables() {
 
     if (stringTableNames != NULL) {
         for (i = 0; i < stringTableCount; i++) {
-            char msg[0x30];
+            char msg[48];
 
             stringTables[i].init();
             if (!stringTables[i].load(stringTableNames[i])) {
@@ -465,11 +465,11 @@ void CinemaScene::readSoundBanks(GolFileParser* parser) {
     u32 i;
 
     if (soundBanks != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((soundBankCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -502,11 +502,11 @@ void CinemaScene::readFonts(GolFileParser* parser) {
     u32 i;
 
     if (fonts != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((fontCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -535,11 +535,11 @@ void CinemaScene::readImageSets(GolFileParser* parser) {
     u32 i;
 
     if (images != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((imageCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -568,11 +568,11 @@ void CinemaScene::readColorRamps(GolFileParser* parser) {
     u32 i;
 
     if (colorRamps != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((colorRampCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -600,11 +600,11 @@ void CinemaScene::readSounds(GolFileParser* parser) {
     u32 i;
 
     if (sounds != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((soundCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -632,11 +632,11 @@ void CinemaScene::readPositionalSounds(GolFileParser* parser) {
     u32 i;
 
     if (positionalSounds != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((positionalSoundCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -664,11 +664,11 @@ void CinemaScene::readParticles(GolFileParser* parser) {
     u32 i;
 
     if (particleElems != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((particlesCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -696,11 +696,11 @@ void CinemaScene::readFades(GolFileParser* parser) {
     u32 i;
 
     if (fades != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((fadeCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -733,11 +733,11 @@ void CinemaScene::readTexts(GolFileParser* parser) {
     u32 i;
 
     if (texts != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((textCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -765,11 +765,11 @@ void CinemaScene::readImages(GolFileParser* parser) {
     u32 i;
 
     if (imageElems != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((imageElemCount = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -804,11 +804,11 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
     CinemaEffect* end;
 
     if (*effects != NULL) {
-        parser->parseError(0x12);
+        parser->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     parser->expectToken(TOKEN_OPEN_BRACKET);
     if ((n = parser->readInt()) == 0) {
-        parser->parseError(4);
+        parser->parseError(PARSEERR_EXPECTED_INT);
     }
     parser->expectToken(TOKEN_CLOSE_BRACKET);
     parser->expectToken(TOKEN_OPEN_BRACE);
@@ -825,7 +825,7 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
     for (end = e + n; e < end; e++) {
         char name[8];
         char targetName[8];
-        char msg[0x40];
+        char msg[64];
         CinemaEffect* first;
         s32 kind;
         s32 state;
@@ -848,7 +848,7 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
         } else if (state == CEB_Off) {
             on = 0;
         } else {
-            parser->parseError(0x13);
+            parser->parseError(PARSEERR_EXPECTED_KEYWORD);
         }
         parser->nextToken();
         strncpy(targetName, (char*)parser->stringValue, 8);
@@ -875,7 +875,7 @@ void CinemaScene::readEffects(GolFileParser* parser, s32 token, u32* count,
                 target = (CinemaElement*)imageElemNames.findByName(targetName);
                 break;
             default:
-                parser->parseError(0);
+                parser->parseError(PARSEERR_SYNTAX);
                 break;
         }
         if (target == NULL) {

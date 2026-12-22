@@ -1,6 +1,7 @@
 #include "common.h"
 #include "types/stationary_motion.h"
 #include "types/scripted_object.h"
+#include "ids/tokens/obb.h"
 
 // Stops the object; one with flags bit 16 is stood upright, keeping its heading.
 void StationaryMotion::begin() {
@@ -30,7 +31,7 @@ void StationaryMotion::update(s32 dt) {
 }
 
 StationaryMotion::StationaryMotion() {
-    kind = 0x2A;
+    kind = OBB_MS_Stationary;
     obj = NULL;
 }
 

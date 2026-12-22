@@ -14,6 +14,22 @@ class GolStringTable;
 struct InputEvent;
 class DirectionPad;
 
+// Input codes: the kind of control, and its index in the low 16 bits.
+#define INPUT_KIND 0xF0000000
+#define INPUT_INDEX 0xFFFF
+#define INPUT_10000000 0x10000000      // a button of a type 3 device
+#define INPUT_20000000 0x20000000      // a button of a type 2 device
+#define INPUT_PAD_BUTTON 0x30000000    // a button of a controller (type 4)
+#define INPUT_ANALOG 0x40000000        // a direction of an analog axis
+#define INPUT_PAD_DIRECTION 0x50000000 // a direction of a controller's pad (DirectionPad)
+// Controller buttons by their bit in OSContPad::button.
+#define INPUT_PAD_RIGHT (INPUT_PAD_BUTTON | 8)
+#define INPUT_PAD_LEFT (INPUT_PAD_BUTTON | 9)
+#define INPUT_PAD_DOWN (INPUT_PAD_BUTTON | 10)
+#define INPUT_PAD_UP (INPUT_PAD_BUTTON | 11)
+#define INPUT_PAD_START (INPUT_PAD_BUTTON | 12)
+#define INPUT_PAD_A (INPUT_PAD_BUTTON | 15)
+
 class InputDevice {
   public:
     class Callback;
@@ -36,7 +52,7 @@ class InputDevice {
     /* 0x4C */ s32 listenerCount;
     /* 0x50 */ s32 unk50;
     /* 0x54 */ s32 deviceType;
-    /* 0x58 */ char name[0x20];
+    /* 0x58 */ char name[32];
     /* 0x78 */ u8 pad78[0x10];
     /* 0x88 */ s32 port;
     /* 0x8C */ InputDevice::Callback* handler;

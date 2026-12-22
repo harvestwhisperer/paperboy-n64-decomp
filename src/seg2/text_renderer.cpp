@@ -163,7 +163,7 @@ void TextRenderer::init(s32 unused, s32 fonts) {
     DirectoryStack* dirs = gDirectoryStack;
     dirs->push("FONTS");
     this->fonts = fonts;
-    if (fonts & 1) {
+    if (fonts & TEXTFONT_MAIN) {
         dirs->push("MAINFONT");
         Name8_Copy(name, "mfonts.mdf");
         this->mainTextures = gTrackObjManager->acquireTextures(name);
@@ -177,7 +177,7 @@ void TextRenderer::init(s32 unused, s32 fonts) {
         }
         dirs->pop();
     }
-    if (fonts & 4) {
+    if (fonts & TEXTFONT_PAPER) {
         dirs->push("PAPER");
         Name8_Copy(name, "nfonts.mdf");
         this->paperTextures = gTrackObjManager->acquireTextures(name);
@@ -191,7 +191,7 @@ void TextRenderer::init(s32 unused, s32 fonts) {
         }
         dirs->pop();
     }
-    if (fonts & 2) {
+    if (fonts & TEXTFONT_TITLE) {
         dirs->push("TITLE");
         Name8_Copy(name, "tfonts.mdf");
         this->titleTextures = gTrackObjManager->acquireTextures(name);
@@ -219,7 +219,7 @@ void TextRenderer::init(s32 unused, s32 fonts) {
         Name8_Copy(desc->name, tag);
         Name8_ToBaseName(desc->names[0].name[0], desc);
         desc->unk60 = 8;
-        desc->flags = 0x4000;
+        desc->flags = OBJDESC_NO_TEXTURES;
         this->objs[i] = this->factory->createStatic(desc, 0);
         this->objs[i]->init();
         i++;
@@ -245,7 +245,7 @@ void TextRenderer::release() {
     if (this->objs != NULL) {
         delete[] this->objs;
     }
-    if (this->fonts & 1) {
+    if (this->fonts & TEXTFONT_MAIN) {
         Name8_Copy(name, "mfonts.mdf");
         i = 0;
         do {
@@ -256,7 +256,7 @@ void TextRenderer::release() {
         gTrackObjManager->releaseMaterials(name, this->mainMaterials);
         gTrackObjManager->releaseTextures(name, this->mainTextures);
     }
-    if (this->fonts & 4) {
+    if (this->fonts & TEXTFONT_PAPER) {
         Name8_Copy(name, "nfonts.mdf");
         i = 0;
         do {
@@ -267,7 +267,7 @@ void TextRenderer::release() {
         gTrackObjManager->releaseMaterials(name, this->paperMaterials);
         gTrackObjManager->releaseTextures(name, this->paperTextures);
     }
-    if (this->fonts & 2) {
+    if (this->fonts & TEXTFONT_TITLE) {
         Name8_Copy(name, "tfonts.mdf");
         i = 0;
         do {
@@ -285,21 +285,21 @@ s8 TextRenderer::getGlyphIndex(s8 ch) {
     s8 i;
     if (font == 0) {
         i = gMainFontGlyphs[ch].index;
-        if (i >= 0x40 || i == -1) {
+        if (i >= 64 || i == -1) {
             return -1;
         }
         return i;
     }
     if (font == 1) {
         i = gTitleFontGlyphs[ch].index;
-        if (i >= 0x2F || i == -1) {
+        if (i >= 47 || i == -1) {
             return -1;
         }
         return i;
     }
     if (font == 2) {
         i = gPaperFontGlyphs[ch].index;
-        if (i >= 0x2F || i == -1) {
+        if (i >= 47 || i == -1) {
             return -1;
         }
         return i;
@@ -361,7 +361,7 @@ void TextRenderer::drawShadowed(const char* str, void* dev, f32 x, f32 y, f32 si
     s16 i;
     f32 offset;
 
-    ctx->app->renderDevice->setAlphaOverride(0x80, 1);
+    ctx->app->renderDevice->setAlphaOverride(128, 1);
     color = 0;
     scale += 0.1f;
     offset = 0.0f;
@@ -528,8 +528,8 @@ void TextRenderer::drawCharAtObject(u8 ch, GameObject* owner, s16 i, f32 len, Ma
 // "%V<act>" the glyph of the pad button bound to an action (ACC BRA HOP MAP PWR CAM TRL TRR
 // SWI) or of A/B (ABT, BBT); with `shadowed` each line is drawn with drawShadowed.
 void TextRenderer::drawFormatted(const char* str, void* dev, f32 x, f32 y, f32 size, s32 shadowed) {
-    char text[0x400];
-    char line[0x40];
+    char text[1024];
+    char line[64];
     char tag[8];
     u32 len;
     TextRenderer* drawer = gTextRenderer;
@@ -606,23 +606,23 @@ void TextRenderer::drawFormatted(const char* str, void* dev, f32 x, f32 y, f32 s
                 strncpy(tag, &text[i], 5);
                 tag[5] = '\0';
                 if (strcmp(tag, "%VACC") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x12));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_ACCELERATE));
                 } else if (strcmp(tag, "%VBRA") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x14));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_BRAKE));
                 } else if (strcmp(tag, "%VHOP") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x16));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_HOP));
                 } else if (strcmp(tag, "%VMAP") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x20));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_LOOK));
                 } else if (strcmp(tag, "%VPWR") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x18));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_POWERUP));
                 } else if (strcmp(tag, "%VCAM") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x1E));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_ZOOM));
                 } else if (strcmp(tag, "%VTRL") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x1A));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_THROW_LEFT));
                 } else if (strcmp(tag, "%VTRR") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(0x1C));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_THROW_RIGHT));
                 } else if (strcmp(tag, "%VSWI") == 0) {
-                    glyph = input->getSlotGlyph(input->findLayoutSlot(2));
+                    glyph = input->getSlotGlyph(input->findLayoutSlot(CONTROL_PAUSE));
                 } else if (strcmp(tag, "%VABT") == 0) {
                     glyph = 1;
                 } else if (strcmp(tag, "%VBBT") == 0) {

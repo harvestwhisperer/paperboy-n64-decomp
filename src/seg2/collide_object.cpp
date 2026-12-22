@@ -13,7 +13,7 @@ WorldObject* CollideObject::getCollider() {
 
 void CollideObject::reset() {
     ScriptedObject::reset();
-    flags |= 0x100;
+    flags |= GAMEOBJ_COLLIDE;
 }
 
 void CollideObject::advance(s32 dt) {

@@ -124,7 +124,7 @@ void GolString::selectAll() {
 void GolString::firstLine() {
     this->length = 0;
     this->start = 0;
-    while (this->data[this->length] != 0 && this->data[this->length] != 0xA) {
+    while (this->data[this->length] != 0 && this->data[this->length] != '\n') {
         this->length++;
     }
 }
@@ -135,7 +135,7 @@ void GolString::nextLine() {
     }
     this->length++;
     this->start = this->length;
-    while (this->data[this->length] != 0 && this->data[this->length] != 0xA) {
+    while (this->data[this->length] != 0 && this->data[this->length] != '\n') {
         this->length++;
     }
 }
@@ -241,7 +241,7 @@ s32 GolString::countLines() {
     s32 i = wideLength(this->data);
     s32 lines = 1;
     for (i--; i >= 0; i--) {
-        if (this->data[i] == 0xA) {
+        if (this->data[i] == '\n') {
             lines++;
         }
     }

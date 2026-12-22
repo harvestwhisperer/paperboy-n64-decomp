@@ -27,17 +27,40 @@ enum ParrotToken {
     TOKEN_STRUCT_BASE = 0x17 // user struct IDs are 0x17..0x26
 };
 
+// parseError codes: the index of their text in gParseErrorMessages.
+#define PARSEERR_SYNTAX 0
+#define PARSEERR_NUMERIC_TOO_LONG 1
+#define PARSEERR_EXPECTED_STRING 2
+#define PARSEERR_EXPECTED_FLOAT 3
+#define PARSEERR_EXPECTED_INT 4
+#define PARSEERR_EXPECTED_OPEN_BRACE 5
+#define PARSEERR_EXPECTED_CLOSE_BRACE 6
+#define PARSEERR_EXPECTED_OPEN_BRACKET 7
+#define PARSEERR_EXPECTED_CLOSE_BRACKET 8
+#define PARSEERR_EXPECTED_COMMA 9
+#define PARSEERR_EXPECTED_SEMICOLON 10
+#define PARSEERR_EXPECTED_EOF 11
+#define PARSEERR_EXPECTED_STRING_OR_BRACKET 12
+#define PARSEERR_INVALID_KEYWORD 13
+#define PARSEERR_INVALID_STRING 14
+#define PARSEERR_INVALID_VALUE 15
+#define PARSEERR_DUPLICATE_NAME 16
+#define PARSEERR_UNSUPPORTED 17
+#define PARSEERR_UNEXPECTED_KEYWORD 18
+#define PARSEERR_EXPECTED_KEYWORD 19
+#define PARSEERR_COUNT 20
+
 struct GolFileParser : public RomFile {
     /* 0x030 */ s32 pushedBack;
     /* 0x034 */ s32 currentType;
     /* 0x038 */ s32 intValue;
     /* 0x03C */ f32 unk3C;
     /* 0x040 */ f32 floatValue;
-    /* 0x044 */ u8 stringValue[0x40];
+    /* 0x044 */ u8 stringValue[64];
     /* 0x084 */ u8 unk84[0x20];
-    /* 0x0A4 */ u8 readBuf[0x100];
+    /* 0x0A4 */ u8 readBuf[256];
     /* 0x1A4 */ char* path;
-    /* 0x1A8 */ char inlineBuf[0x40];
+    /* 0x1A8 */ char inlineBuf[64];
     /* 0x1E8 */ s32 cursor;
     /* 0x1EC */ char extension[5];
     /* 0x1F4 */ s32 repeatCount;
@@ -47,7 +70,7 @@ struct GolFileParser : public RomFile {
     /* 0x204 */ s32 structId;
     /* 0x208 */ u32 structPos;
     /* 0x20C */ u32 structDefs[16][16];
-    /* 0x60C */ u32 structLengths[0x10];
+    /* 0x60C */ u32 structLengths[16];
     /* 0x64C */ GolStream* stream; // the archive's stream the file is read from (selectDriver)
 
     GolFileParser();

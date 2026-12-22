@@ -20,7 +20,8 @@ BillboardWorldObject::~BillboardWorldObject() {
 
 s32 BillboardWorldObject::load(ObjectDesc* desc, u8 variant, s32 binary) {
     WorldObject::load(desc, variant, binary);
-    obj = gTrackObjManager->makeTrackObj(desc, variant, 0, 0x106, binary);
+    obj = gTrackObjManager->makeTrackObj(desc, variant, 0,
+                                         TRACKRES_MATERIALS | TRACKRES_TEXTURES | TRACKRES_BILLBOARD, binary);
     return 0;
 }
 

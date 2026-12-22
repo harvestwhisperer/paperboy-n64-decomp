@@ -131,7 +131,7 @@ s32 GolFileParser::close() {
 }
 
 const char* GolFileParser::errorMessage(s32 code) {
-    if (code >= 0x14) {
+    if (code >= PARSEERR_COUNT) {
         __assert("", 0, 0, 0);
     }
     return gParseErrorMessages[code];
@@ -141,7 +141,7 @@ void GolFileParser::ioError(s32 err) {
     if (this->path != NULL) {
         s32 total = strlen(this->path) + strlen(gIoErrorFormat) + strlen(GolStream::errorMessage(err));
         this->readBuf[0] = 0;
-        if (total < 0xFF) {
+        if (total < 255) {
             sprintf((char*)this->readBuf, gIoErrorFormat, this->path);
         }
         strcat((char*)this->readBuf, GolStream::errorMessage(err));

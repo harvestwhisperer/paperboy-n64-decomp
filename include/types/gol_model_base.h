@@ -13,6 +13,22 @@ struct GolFacePlane {
     /* 0x0C */ f32 distance;
 };
 
+// A model command (GolModelBase::commands): the kind in bits 28..30, its operands below.
+#define MODELCMD_KIND 0x70000000
+#define MODELCMD_VERTICES 0x00000000   // load vertices: first slot, count - 1, first vertex
+#define MODELCMD_FACES 0x10000000      // draw faces: count, first face
+#define MODELCMD_MATERIAL 0x40000000   // use a material: index
+#define MODELCMD_BONE 0x50000000       // load a bone's matrix: index
+#define MODELCMD_END 0x60000000
+
+// The vertices the RSP holds at a time (F3DEX2).
+#define VERTEX_CACHE_SIZE 32
+
+#define MODELCMD_INDEX(cmd) ((cmd) & 0xFFFF)
+#define MODELCMD_VERTEX_SLOT(cmd) (((cmd) >> 22) & 0x3F)
+#define MODELCMD_VERTEX_COUNT(cmd) ((((cmd) >> 16) & 0x3F) + 1)
+#define MODELCMD_FACE_COUNT(cmd) (((cmd) >> 16) & 0xFFF)
+
 struct GolModelBase {
     /* 0x00 */ GolModelMaterialTable materialTable;
     /* 0x0C */ GdbVertexArray* positions;
@@ -115,7 +131,7 @@ inline void GolModelBase::setCommand(s32 idx, u32 val) {
 }
 
 inline void GolModelBase::writeLoadVerticesCmd(s32 idx, s32 arg2, s32 arg3, s32 arg4) {
-    commands[idx] = 0;
+    commands[idx] = MODELCMD_VERTICES;
     commands[idx] |= (arg2 & 0x3F) << 22;
     commands[idx] |= ((arg4 - 1) & 0x3F) << 16;
     commands[idx] |= arg3 & 0xFFFF;
@@ -123,26 +139,26 @@ inline void GolModelBase::writeLoadVerticesCmd(s32 idx, s32 arg2, s32 arg3, s32 
 }
 
 inline void GolModelBase::writeFacesCmd(s32 idx, s32 arg2, s32 arg3) {
-    commands[idx] = 0x10000000;
+    commands[idx] = MODELCMD_FACES;
     commands[idx] |= (arg3 & 0xFFF) << 16;
     commands[idx] |= arg2 & 0xFFFF;
     dirtyFlags = 1;
 }
 
 inline void GolModelBase::writeBoneCmd(s32 idx, s32 val) {
-    commands[idx] = 0x50000000;
+    commands[idx] = MODELCMD_BONE;
     commands[idx] |= val & 0xFFFFFF;
     dirtyFlags = 1;
 }
 
 inline void GolModelBase::writeMaterialCmd(s32 idx, s32 val) {
-    commands[idx] = 0x40000000;
+    commands[idx] = MODELCMD_MATERIAL;
     commands[idx] |= val & 0xFFFFFF;
     dirtyFlags = 1;
 }
 
 inline void GolModelBase::writeEndCmd(s32 idx) {
-    commands[idx] = 0x60000000;
+    commands[idx] = MODELCMD_END;
     dirtyFlags = 1;
 }
 

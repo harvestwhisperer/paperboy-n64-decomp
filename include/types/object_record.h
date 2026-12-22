@@ -11,6 +11,20 @@ class GroupDef;
 struct ObjectDesc;
 struct ObjectRecord_Props;
 
+// ObjectRecord::useFlags (GameObject::useFlags) bits: when the object takes part in the round.
+#define USE_SUBSCRIBER_1 0x1        // at a subscriber's house (House::isShownOnDay)
+#define USE_SUBSCRIBER_2 0x2
+#define USE_SUBSCRIBER_4 0x4
+#define USE_OTHER_10 0x10           // at another house
+#define USE_OTHER_20 0x20
+#define USE_DIFFICULTY_0 0x100
+#define USE_DIFFICULTY_1 0x200
+#define USE_DIFFICULTY_2 0x400
+#define USE_MORE_SUBSCRIBERS 0x1000  // with more than useSubscribers subscribers
+#define USE_FEWER_SUBSCRIBERS 0x2000 // with fewer
+#define USE_4000 0x4000              // never tested alone
+#define USE_ALWAYS 0x777             // the default: every house and difficulty
+
 // object_record: a record of the object list, what a game object (GameObject) is made from
 // (GameObject::initFromRecord): its description and variant, its place, flags, the arrays it
 // copies and a properties block of a type-dependent size. Once the object exists (`instanced`),

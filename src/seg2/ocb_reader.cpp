@@ -82,7 +82,7 @@ void Ocb_Read(const char* name, s32 flags) {
                             desc->kind = OBJKIND_SKY;
                             break;
                         default:
-                            parser.parseError(0);
+                            parser.parseError(PARSEERR_SYNTAX);
                             break;
                     }
                     break;
@@ -131,7 +131,7 @@ void Ocb_Read(const char* name, s32 flags) {
                             desc->unk60 = 10;
                             break;
                         default:
-                            parser.parseError(0);
+                            parser.parseError(PARSEERR_SYNTAX);
                             break;
                     }
                     break;
@@ -150,7 +150,7 @@ void Ocb_Read(const char* name, s32 flags) {
                         case OCB_CharacterObject: desc->objectClass = OBJCLASS_CHARACTER; break;
                         case OCB_Pulsing: desc->objectClass = OBJCLASS_PULSING; break;
                         case OCB_Newspaper: desc->objectClass = OBJCLASS_NEWSPAPER; break;
-                        case OCB_Class16: desc->objectClass = 0x10; break;
+                        case OCB_Class16: desc->objectClass = 16; break;
                         case OCB_Player: desc->objectClass = OBJCLASS_PLAYER; break;
                         case OCB_Collectable: desc->objectClass = OBJCLASS_COLLECTABLE; break;
                         case OCB_Class1: desc->objectClass = 1; break;
@@ -167,7 +167,7 @@ void Ocb_Read(const char* name, s32 flags) {
                         case OCB_ChaseCamera: desc->objectClass = OBJCLASS_CHASE_CAMERA; break;
                         case OCB_LevelSignItem: desc->objectClass = OBJCLASS_UI_LEVEL_SIGN; break;
                         case OCB_LevelIntro: desc->objectClass = OBJCLASS_UI_LEVEL_INTRO; break;
-                        case OCB_Class26: desc->objectClass = 0x1A; break;
+                        case OCB_Class26: desc->objectClass = 26; break;
                         case OCB_Results: desc->objectClass = OBJCLASS_UI_RESULTS; break;
                         case OCB_CaptionItem: desc->objectClass = OBJCLASS_UI_CAPTION; break;
                         case OCB_TitleFlight: desc->objectClass = OBJCLASS_UI_TITLE_FLIGHT; break;
@@ -175,7 +175,7 @@ void Ocb_Read(const char* name, s32 flags) {
                         case OCB_BackgroundItem: desc->objectClass = OBJCLASS_UI_BACKGROUND; break;
                         case OCB_PakMenu: desc->objectClass = OBJCLASS_UI_PAK_MENU; break;
                         default:
-                            parser.parseError(0);
+                            parser.parseError(PARSEERR_SYNTAX);
                             break;
                     }
                     break;
@@ -183,7 +183,7 @@ void Ocb_Read(const char* name, s32 flags) {
                     desc->ownModel = 1;
                     break;
                 case OCB_AllResources:
-                    desc->flags &= ~0x4000;
+                    desc->flags &= ~OBJDESC_NO_TEXTURES;
                     break;
                 case OCB_Fixed:
                     if (parser.nextToken() == OCB_Yes) {
@@ -218,9 +218,9 @@ void Ocb_Read(const char* name, s32 flags) {
                     break;
                 case OCB_FullSize:
                     if (parser.nextToken() == OCB_No) {
-                        desc->flags &= ~0x8000;
+                        desc->flags &= ~OBJDESC_FULL_SIZE;
                     } else {
-                        desc->flags |= 0x8000;
+                        desc->flags |= OBJDESC_FULL_SIZE;
                     }
                     break;
                 case OCB_AlwaysActive:
@@ -230,14 +230,14 @@ void Ocb_Read(const char* name, s32 flags) {
                     break;
                 case OCB_Upright:
                     if (parser.nextToken() == OCB_No) {
-                        desc->flags |= 2;
+                        desc->flags |= OBJDESC_NOT_UPRIGHT;
                     } else {
-                        desc->flags &= ~2;
+                        desc->flags &= ~OBJDESC_NOT_UPRIGHT;
                     }
                     break;
                 case OCB_FollowsGround:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->flags |= 1;
+                        desc->flags |= OBJDESC_FOLLOWS_GROUND;
                     }
                     break;
                 case OCB_FacePath:
@@ -253,22 +253,22 @@ void Ocb_Read(const char* name, s32 flags) {
                     break;
                 case OCB_HasBbb:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->flags |= 0x400;
+                        desc->flags |= OBJDESC_HAS_BBB;
                     }
                     break;
                 case OCB_Unk3A:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->flags |= 0x800;
+                        desc->flags |= OBJDESC_800;
                     }
                     break;
                 case OCB_House:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->flags |= 0x1000;
+                        desc->flags |= OBJDESC_HOUSE;
                     }
                     break;
                 case OCB_NoGroundTilt:
                     if (parser.nextToken() == OCB_Yes) {
-                        desc->flags |= 0x2000;
+                        desc->flags |= OBJDESC_NO_GROUND_TILT;
                     }
                     break;
                 case OCB_Brightness:

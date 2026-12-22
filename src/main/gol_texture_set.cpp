@@ -64,32 +64,32 @@ void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinar
             while ((token = file->nextToken()) != TOKEN_CLOSE_BRACE) {
                 switch (token) {
                     case TDB_Flip:
-                        flags |= 4;
+                        flags |= TEXTURE_FLIPPED;
                         break;
                     case TDB_Param:
                         unk34 = file->readInt();
-                        flags |= 1;
+                        flags |= TEXTURE_PARAM;
                         break;
                     case TDB_Bmp:
-                        flags = (flags | 8) & ~0x10;
+                        flags = (flags | TEXTURE_BMP) & ~TEXTURE_TGA;
                         break;
                     case TDB_Tga:
-                        flags = (flags | 0x10) & ~8;
+                        flags = (flags | TEXTURE_TGA) & ~TEXTURE_BMP;
                         break;
                     case TDB_ColorKey:
-                        flags |= 0x20;
+                        flags |= TEXTURE_COLOR_KEYED;
                         color.r = file->readInt();
                         color.g = file->readInt();
                         color.b = file->readInt();
                         break;
                     case TDB_Flag100:
-                        flags |= 0x100;
+                        flags |= TEXTURE_100;
                         break;
                     case TDB_Flag200:
-                        flags |= 0x200;
+                        flags |= TEXTURE_200;
                         break;
                     default:
-                        file->parseError(0);
+                        file->parseError(PARSEERR_SYNTAX);
                         break;
                 }
             }
@@ -98,7 +98,7 @@ void GolTextureSet::load(GolRenderDevice* device, const char* name, s32 useBinar
             tex->param = unk34;
             tex->colorKey = color;
             tex->colorKey.a = 0;
-            tex->flags |= 0x800;
+            tex->flags |= TEXTURE_COLOR_KEY_SET;
         }
         file->expectToken(TOKEN_CLOSE_BRACE);
         file->close();
@@ -119,31 +119,31 @@ void GolTextureSet::loadImages() {
     if (this->source != NULL) {
         for (; i < this->count; i++) {
             GolTexture* tex = this->getTexture(i);
-            if (tex->surfaceFlags & 1) {
+            if (tex->surfaceFlags & SURFACE_ALLOCATED) {
                 continue;
             }
             this->source->getInfo(i, &info);
             u16 flags = info.flags;
             if (this->device->vfunc68()) {
-                flags |= 0x40;
+                flags |= TEXTURE_40;
             }
-            if ((flags & 0x20) && (this->device->flags & 0x200)) {
-                flags |= 0x80;
+            if ((flags & TEXTURE_COLOR_KEYED) && (this->device->flags & RENDERDEV_COLOR_KEY_ALPHA)) {
+                flags |= TEXTURE_COLOR_KEY_ALPHA;
             }
             tex->flags = flags;
             s32 unk34 = info.param;
             tex->param = unk34;
             tex->colorKey = info.color;
             tex->colorKey.a = 0;
-            tex->flags |= 0x800;
-            this->device->findFormat(&info.format, &format, tex->flags & 0x20);
+            tex->flags |= TEXTURE_COLOR_KEY_SET;
+            this->device->findFormat(&info.format, &format, tex->flags & TEXTURE_COLOR_KEYED);
             this->createTexture(i, &format, info.width, info.height);
             this->source->readImage(i, 0, tex);
         }
     } else {
         for (; i < this->count; i++) {
             GolTexture* tex = this->getTexture(i);
-            if (tex->surfaceFlags & 1) {
+            if (tex->surfaceFlags & SURFACE_ALLOCATED) {
                 continue;
             }
             texName = tex->imageName;
@@ -154,7 +154,7 @@ void GolTextureSet::loadImages() {
             path[8] = 0;
 
             GolImgFile* img;
-            if (tex->flags & 8) {
+            if (tex->flags & TEXTURE_BMP) {
                 img = &gBmpReader;
             } else {
                 img = &gTgaReader;

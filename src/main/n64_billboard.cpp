@@ -58,31 +58,31 @@ void N64Billboard::setImage(GolMaterial* obj, f32 width, f32 height, f32 radius)
     GolSurface* tex = Material_texture(obj);
     u32 w = Surface_width(tex);
     switch (w) {
-        case 0x20:
-        case 0x40:
+        case 32:
+        case 64:
             perRow = 1;
             Billboard_setVerts(this, gBillboardQuads1);
             Billboard_setFrameSize(this, w);
             break;
-        case 0x60:
+        case 96:
             perRow = 3;
             Billboard_setVerts(this, gBillboardQuads3);
-            Billboard_setFrameSize(this, 0x20);
+            Billboard_setFrameSize(this, 32);
             break;
-        case 0x80:
+        case 128:
             perRow = 2;
             Billboard_setVerts(this, gBillboardQuads2);
-            Billboard_setFrameSize(this, 0x40);
+            Billboard_setFrameSize(this, 64);
             break;
-        case 0xC0:
+        case 192:
             perRow = 3;
             Billboard_setVerts(this, gBillboardQuads3);
-            Billboard_setFrameSize(this, 0x40);
+            Billboard_setFrameSize(this, 64);
             break;
-        case 0x100:
+        case 256:
             perRow = 4;
             Billboard_setVerts(this, gBillboardQuads4);
-            Billboard_setFrameSize(this, 0x40);
+            Billboard_setFrameSize(this, 64);
             break;
         default:
             __assert("", NULL, 0, NULL);
@@ -108,7 +108,7 @@ static inline void Vec3_cross(Vec3f* a, Vec3f* b, Vec3f* out) {
 }
 
 // The billboard's matrix: facing back along `look` (kept perpendicular to its own `axis`
-// when flag 2 is set, else using `up`), scaled to one frame, centred on the entity.
+// when BILLBOARD_HAS_AXIS is set, else using `up`), scaled to one frame, centred on the entity.
 s32 N64Billboard::buildMatrix(Vec3f* look, Vec3f* up, Mat4f* out) {
     Vec3f n;
     Vec3f right;
@@ -118,7 +118,7 @@ s32 N64Billboard::buildMatrix(Vec3f* look, Vec3f* up, Mat4f* out) {
     n.x = -look->x;
     n.y = -look->y;
     n.z = -look->z;
-    if (this->flags & 2) {
+    if (this->flags & BILLBOARD_HAS_AXIS) {
         axis = &this->axis;
         f32 d = Vec3_dot(&n, axis);
         n.x -= d * axis->x;
@@ -202,7 +202,7 @@ void N64Billboard::drawQuad(N64RenderContext* ctx, N64DisplayList* dl, Vec3f* lo
     if (changed) {
         if (load) {
             gSPTexture(gfx++, this->frameSize << 9, 32 << 9, 0, G_TX_RENDERTILE, G_ON);
-            tex->lock(&addr, &pitch, 3);
+            tex->lock(&addr, &pitch, LOCK_READ | LOCK_WRITE);
         }
         if (tex->hdr.paletteMask != 0) {
             GolTexturePalette* pal = (GolTexturePalette*)tex->getPalette();

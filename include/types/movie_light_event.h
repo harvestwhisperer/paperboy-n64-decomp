@@ -15,7 +15,7 @@ class MovieLightEvent : public MovieEvent {
     /* 0x30 */ u32 onTime;
     /* 0x34 */ u32 offTime;
     /* 0x38 */ u32 countdown;
-    /* 0x3C */ u8 flags;                // 1 flickers, 2 on
+    /* 0x3C */ u8 flags;                // MOVIELIGHT_*
     /* 0x40 */ Movie* movie;
 
     void update(s32 dt);

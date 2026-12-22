@@ -16,7 +16,7 @@ void MusSoundVoice::setOwner(MusSoundBank* bank) {
 }
 
 s32 MusSoundVoice::isInUse() {
-    return this->flags & 1;
+    return this->flags & MUSVOICE_IN_USE;
 }
 
 MusSoundBank* MusSoundVoice::getOwner() {
@@ -24,8 +24,8 @@ MusSoundBank* MusSoundVoice::getOwner() {
 }
 
 MusSoundVoice::MusSoundVoice() {
-    this->volume = 0x80;
-    this->pan = 0x80;
+    this->volume = 128;
+    this->pan = 128;
     this->bank = NULL;
     this->next = NULL;
     this->flags = 0;
@@ -40,9 +40,9 @@ MusSoundVoice::~MusSoundVoice() {
 }
 
 void MusSoundVoice::init(s32 effect) {
-    this->flags = 1;
-    this->volume = 0x80;
-    this->pan = 0x80;
+    this->flags = MUSVOICE_IN_USE;
+    this->volume = 128;
+    this->pan = 128;
     this->effect = effect;
     this->freqOffset = 0.0f;
     this->priority = -1;
@@ -50,7 +50,7 @@ void MusSoundVoice::init(s32 effect) {
 
 // Releases the voice: stops it and clears every flag.
 void MusSoundVoice::release() {
-    if (this->flags & 1) {
+    if (this->flags & MUSVOICE_IN_USE) {
         this->stop();
         this->flags = 0;
     }
@@ -58,7 +58,7 @@ void MusSoundVoice::release() {
 
 void MusSoundVoice::start(s32 loop) {
     s32 flags;
-    if ((this->flags & 0xA) != 2) {
+    if ((this->flags & (MUSVOICE_PLAYING | MUSVOICE_PAUSED)) != MUSVOICE_PLAYING) {
         MusFxBankSetSingle(this->bank->fxBank);
         MusPtrBankSetSingle(this->bank->ptrBank);
         s32 effect = this->effect;
@@ -67,23 +67,23 @@ void MusSoundVoice::start(s32 loop) {
         MusHandleSetFreqOffset(this->handle, this->freqOffset);
         MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->soundVolume));
         MusHandleSetPan(this->handle, this->pan);
-        flags = this->flags & ~8;
-        this->flags = flags | 2;
+        flags = this->flags & ~MUSVOICE_PAUSED;
+        this->flags = flags | MUSVOICE_PLAYING;
         if (loop) {
-            this->flags = flags | 6;
+            this->flags = flags | MUSVOICE_PLAYING | MUSVOICE_LOOPING;
         }
     }
 }
 
 void MusSoundVoice::stop() {
-    if (this->flags & 2) {
+    if (this->flags & MUSVOICE_PLAYING) {
         MusHandleStop(this->handle, 0);
-        this->flags &= ~6;
+        this->flags &= ~(MUSVOICE_PLAYING | MUSVOICE_LOOPING);
     }
 }
 
 s32 MusSoundVoice::isPlaying() {
-    return this->flags & 2;
+    return this->flags & MUSVOICE_PLAYING;
 }
 
 void MusSoundVoice::setVolume(f32 volume) {
@@ -91,35 +91,35 @@ void MusSoundVoice::setVolume(f32 volume) {
     if (this->volume < 0) {
         this->volume = 0;
     }
-    if (this->volume > 0x100) {
-        this->volume = 0x100;
+    if (this->volume > 256) {
+        this->volume = 256;
     }
-    if (this->flags & 2) {
+    if (this->flags & MUSVOICE_PLAYING) {
         MusHandleSetVolume(this->handle, (s32)(this->volume * this->bank->getDriver()->soundVolume));
     }
 }
 
 void MusSoundVoice::setPan(f32 pan) {
-    if (this->bank->owner->flags & 4) {
+    if (this->bank->owner->flags & AUDIO_MONO) {
         pan = 0.0f;
     }
-    this->pan = (s32)(pan * 128.0f) + 0x80;
+    this->pan = (s32)(pan * 128.0f) + 128;
     if (this->pan < 0) {
         this->pan = 0;
     }
-    if (this->pan > 0x100) {
-        this->pan = 0x100;
+    if (this->pan > 256) {
+        this->pan = 256;
     }
     MusHandleSetPan(this->handle, this->pan);
 }
 
 void MusSoundVoice::setPitch(f32 pitch) {
     u32 i = (s32)(pitch * 1024.0f);
-    if (i >= 0x800) {
-        i = 0x7FF;
+    if (i >= 2048) {
+        i = 2047;
     }
     this->freqOffset = gSemitoneTable[i];
-    if (this->flags & 2) {
+    if (this->flags & MUSVOICE_PLAYING) {
         MusHandleSetFreqOffset(this->handle, this->freqOffset);
     }
 }
@@ -130,25 +130,25 @@ void MusSoundVoice::setPriority(s32 priority) {
 
 // Clears the playing flags once libmus has finished the effect.
 void MusSoundVoice::poll() {
-    if ((this->flags & 2) && MusHandleAsk(this->handle) <= 0) {
+    if ((this->flags & MUSVOICE_PLAYING) && MusHandleAsk(this->handle) <= 0) {
         MusHandleStop(this->handle, 0);
-        this->flags &= ~6;
+        this->flags &= ~(MUSVOICE_PLAYING | MUSVOICE_LOOPING);
     }
 }
 
 // Pauses: stops a one-shot sound; stops a looping one and marks it paused.
 void MusSoundVoice::pause() {
-    if (!(this->flags & 4)) {
+    if (!(this->flags & MUSVOICE_LOOPING)) {
         this->stop();
     } else {
         MusHandleStop(this->handle, 0);
-        this->flags |= 8;
+        this->flags |= MUSVOICE_PAUSED;
     }
 }
 
 // Restarts a looping sound (after a pause).
 void MusSoundVoice::resume() {
-    if (this->flags & 4) {
+    if (this->flags & MUSVOICE_LOOPING) {
         this->start(1);
     }
 }

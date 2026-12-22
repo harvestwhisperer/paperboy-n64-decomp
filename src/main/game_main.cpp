@@ -32,7 +32,7 @@ s32 gGameHeap;
 s32 gSurfaceHeap;
 
 // The message of a fatal error or a failed assertion.
-static char sErrorText[0x100];
+static char sErrorText[256];
 
 // Divides gHeapPool into the game's heaps and gives each subsystem its heap. The game heap gets
 // what the fixed sizes leave.

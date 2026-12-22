@@ -24,6 +24,7 @@
 #include "src/main/name_utils.h"
 #include "ultra_gu.h"
 #include "ids/objects.h"
+#include "ids/levels.h"
 
 // The zoom presets: distances behind the player, angles in degrees, the view angle.
 ChaseCamera_Params gChaseCameraZoomPresets[7] = {
@@ -49,7 +50,7 @@ static inline Player* thePlayer() {
 }
 
 static inline u16 nextRandom() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return gRandTable[gRandIndex];
 }
 
@@ -161,7 +162,7 @@ void ChaseCamera::getTrailPoint(Vec3f* out) {
 
 void ChaseCamera::cycleZoom() {
     s32 mode = gGameSubContext->levelIndex;
-    if (mode == 18 || mode == 27) {
+    if (mode == 18 || mode == LEVEL_COUNT - 1) {
         return;
     }
     zoomStep++;
@@ -281,7 +282,7 @@ s32 Ground_DropPoint(Vec3f* pos, GolTriangle* result) {
 
 void ChaseCamera::applyZoomPreset(s32 g) {
     s32 special = FALSE;
-    if (gGameSubContext->levelIndex == 18 || gGameSubContext->levelIndex == 27) {
+    if (gGameSubContext->levelIndex == 18 || gGameSubContext->levelIndex == LEVEL_COUNT - 1) {
         special = TRUE;
     }
     if (special) {
@@ -371,7 +372,7 @@ f32 Math_TriangleAngle(f32 a, f32 b, f32 c) {
     } else if (cosv < -1.0f) {
         cosv = -1.0f;
     }
-    return gAcosTable[(s32)((cosv + 1.0f) * 511.5f) & 0x3FF];
+    return gAcosTable[(s32)((cosv + 1.0f) * 511.5f) & (ACOS_TABLE_SIZE - 1)];
 }
 
 // Whether its description's class is a house or a collide object.
@@ -502,7 +503,7 @@ void ChaseCamera::updateView(s32 dt) {
             f32 cosine = Vec3f_dot(&dir, &viewDir);
             f32 k = 1.0f - (1.0f - cosine) * 0.5f;
             turn *= 2.0f * (1.0f - k * k);
-            f32 angle = gAcosTable[(s32)((cosine + 1.0f) * 511.5f) & 0x3FF];
+            f32 angle = gAcosTable[(s32)((cosine + 1.0f) * 511.5f) & (ACOS_TABLE_SIZE - 1)];
             if (turn > 0.0f) {
                 if (Vec3f_dot(&viewDir, &a) < 0.0f) {
                     if (turn < angle || cosine < 0.0f) {
@@ -573,7 +574,7 @@ void ChaseCamera::updateView(s32 dt) {
     gChaseCameraLastDir = viewDir;
     if ((u32)(mode - 19) < 2) {
         nearVolcano = 1;
-    } else if (mode == 11 || mode == 18 || mode == 27) {
+    } else if (mode == 11 || mode == 18 || mode == LEVEL_COUNT - 1) {
         bossLevel = 1;
     }
     if (nearVolcano != 0) {
@@ -872,10 +873,10 @@ void ChaseCamera::updateCamera(s32 dt, s32 selected) {
     if (selected) {
         GolCameraBase* cam = camera;
         cam->node->setPosition((f32*)&a);
-        cam->flags |= 1;
+        cam->flags |= CAMERA_VIEW_DIRTY;
         cam = camera;
         cam->node->setForwardUp((f32*)&viewForward, (f32*)&up);
-        cam->flags |= 1;
+        cam->flags |= CAMERA_VIEW_DIRTY;
     }
 }
 
@@ -913,10 +914,10 @@ void ChaseCamera::moveTo(Vec3f* p, s32 b) {
         if (isSelected != 0) {
             GolCameraBase* cam = camera;
             cam->node->setForwardUp((f32*)&viewForward, (f32*)&down);
-            cam->flags |= 1;
+            cam->flags |= CAMERA_VIEW_DIRTY;
             cam = camera;
             cam->node->setPosition((f32*)p);
-            cam->flags |= 1;
+            cam->flags |= CAMERA_VIEW_DIRTY;
         }
     }
 }

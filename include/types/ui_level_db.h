@@ -12,7 +12,7 @@ class UiManager;
 class UiLevelDb : public LevelDb {
   public:
     /* 0x48 */ UiManager* uiManager;
-    /* 0x4C */ char dirName[0x20];
+    /* 0x4C */ char dirName[32];
     /* 0x6C */ char dbName[8];
 
     void loadHudDb();

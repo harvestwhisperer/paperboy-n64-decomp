@@ -148,8 +148,8 @@ static inline void trackName(LevelInfo* level, char* out) {
 
 // Makes the track's directory (GAMEDATA\TRACKS\<track>) the current one, then GAMEDATA.
 void TrackObjManager::enterTrackDir() {
-    char file[0x50];
-    char dir[0x50];
+    char file[80];
+    char dir[80];
     char track[8];
     char name[8];
     char unused[8];
@@ -250,7 +250,7 @@ N64TextureSet* TrackObjManager::acquireTextures(const char* name) {
     } else {
         Name8_MakeFileName(path, name, "TDF");
     }
-    if (GolStream::findFile(path) == 8) {
+    if (GolStream::findFile(path) == IOERR_NOT_FOUND) {
         return NULL;
     }
     i = findResource(path);
@@ -584,10 +584,10 @@ void TrackObjManager::releaseModel(const char* name, s32 own, N64Model* model) {
 void TrackObjManager::beginScene() {
     switch (gGameSubContext->getState()) {
         case 1:
-            device->beginScene(1);
+            device->beginScene(SCENE_CLEAR);
             break;
         default:
-            device->beginScene(1);
+            device->beginScene(SCENE_CLEAR);
             break;
     }
 }

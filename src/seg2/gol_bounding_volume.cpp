@@ -89,7 +89,7 @@ void GolBoundingVolume::load(GolRenderDevice* ctx, const char* path, s32 useBina
             case BVB_Materials: {
                 GolModelMaterialTable* sk = &this->materialTable;
                 if (sk->context != NULL) {
-                    file->parseError(0x12);
+                    file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
                 }
                 sk->read(ctx, file);
                 break;
@@ -107,7 +107,7 @@ void GolBoundingVolume::load(GolRenderDevice* ctx, const char* path, s32 useBina
                 this->readNodesFixed(file);
                 break;
             default:
-                file->parseError(0);
+                file->parseError(PARSEERR_SYNTAX);
                 break;
         }
     }
@@ -147,7 +147,7 @@ void GolBoundingVolume::release() {
 
 void GolBoundingVolume::readVertices(GolFileParser* file) {
     if (this->mesh != NULL) {
-        file->parseError(0x12);
+        file->parseError(PARSEERR_UNEXPECTED_KEYWORD);
     }
     Heap_PushId(gBoundingVolumeHeapId);
     this->mesh = new GdbVertexArray();
@@ -210,7 +210,7 @@ void GolBoundingVolume::readNodes(GolFileParser* file) {
                     this->nodes[i].children[j] = 0xFFFE;
                     break;
                 default:
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                     break;
             }
         }
@@ -248,7 +248,7 @@ void GolBoundingVolume::readNodesFixed(GolFileParser* file) {
                 } else if (val == -2) {
                     this->nodes[i].children[j] = 0xFFFE;
                 } else {
-                    file->parseError(0);
+                    file->parseError(PARSEERR_SYNTAX);
                 }
             } else {
                 this->nodes[i].children[j] = val;

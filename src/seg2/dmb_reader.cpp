@@ -19,7 +19,7 @@ void Dmb_Read(const char* name) {
     s32 poolSize;
     s32 count;
     strcat(path, ".DMB");
-    if (GolStream::findFile(path) == 8) {
+    if (GolStream::findFile(path) == IOERR_NOT_FOUND) {
         return;
     }
     parser.selectDriver(path);

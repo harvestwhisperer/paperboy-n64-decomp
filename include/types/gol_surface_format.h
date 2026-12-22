@@ -3,6 +3,12 @@
 
 #include "common.h"
 
+// The channel masks of the RDP's 16-bit RGBA (5551) pixels and TLUT entries.
+#define RGBA16_RED 0xF800
+#define RGBA16_GREEN 0x7C0
+#define RGBA16_BLUE 0x3E
+#define RGBA16_ALPHA 0x1
+
 class GolSurfaceFormat {
   public:
     /* 0x00 */ u32 maskRed;

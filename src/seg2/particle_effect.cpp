@@ -48,7 +48,7 @@ static inline void vec3_addTo(Vec3f* v, Vec3f* d) {
 
 // -256..255 from the shared random table (name_utils).
 static inline s32 randomSpread() {
-    gRandIndex = (gRandIndex + 1) & 0x3FF;
+    gRandIndex = (gRandIndex + 1) & (RAND_TABLE_SIZE - 1);
     return (gRandTable[gRandIndex] & 0x1FF) - 0x100;
 }
 

@@ -35,6 +35,16 @@ struct ObjectDesc_Names {
 };
 SIZE_ASSERT(ObjectDesc_Names, 0x10);
 
+// ObjectDesc::flags bits: the OCB keywords that set or clear them.
+#define OBJDESC_FOLLOWS_GROUND 0x1
+#define OBJDESC_NOT_UPRIGHT 0x2
+#define OBJDESC_HAS_BBB 0x400
+#define OBJDESC_800 0x800
+#define OBJDESC_HOUSE 0x1000
+#define OBJDESC_NO_GROUND_TILT 0x2000
+#define OBJDESC_NO_TEXTURES 0x4000     // loads no textures and materials of its own (AllResources clears it)
+#define OBJDESC_FULL_SIZE 0x8000       // no 0.8 scale
+
 // The description of a world object a track object is loaded from (an entry of the object
 // database ObjectDescDb, object_desc_db; the class's members are in object_desc): `names[variant].name[part]`
 // are the resource names, `flags` its options. The round objects made from it are kept in a
@@ -68,7 +78,7 @@ struct ObjectDesc {
     /* 0x95 */ u8 count;     // objects in the list
     /* 0x96 */ u8 made;      // objects ever added
     /* 0x97 */ u8 partCount; // descriptions this one uses (`parts`)
-    /* 0x98 */ u16 flags; // 0x400: has a BBB file; 0x4000: ...; 0x8000: full size (no 0.8 scale)
+    /* 0x98 */ u16 flags; // OBJDESC_*
     /* 0x9A */ u16 brightness;
     /* 0x9C */ u16 points;   // shown with FXfont when the object is hit
     /* 0x9E */ char spawnName[10];
@@ -107,6 +117,22 @@ SIZE_ASSERT(ObjectDesc, 0xBC);
 #define TRACKOBJ_TRAIL 0x1000000      // trail
 #define TRACKOBJ_ANIM_CHANGED 0x10000000
 #define TRACKOBJ_RADIUS_STALE 0x20000000
+
+// TrackObj::flags bits: the resources TrackObj::load is asked for.
+#define TRACKRES_MODEL 0x1
+#define TRACKRES_MATERIALS 0x2
+#define TRACKRES_TEXTURES 0x4
+#define TRACKRES_ENTITY 0x8
+#define TRACKRES_SKELETON 0x10
+#define TRACKRES_ANIMS 0x20
+#define TRACKRES_BSP_TREE 0x40
+#define TRACKRES_MATERIAL_TABLE 0x80
+#define TRACKRES_BILLBOARD 0x100
+#define TRACKRES_BOUNDING_VOLUME 0x200
+#define TRACKRES_BOUNDED 0x400
+#define TRACKRES_PARTICLES 0x800
+#define TRACKRES_TRAIL 0x1000
+#define TRACKRES_VARIANT0_ANIMS 0x2000 // the animations are variant 0's
 
 // A track object: the resources one world object loads through the track-object manager
 // (gTrackObjManager, track_obj_manager) and the entity it puts in the world. The low bits of `flags` say

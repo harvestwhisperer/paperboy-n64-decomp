@@ -193,7 +193,7 @@ void setMapCamera(void) {
     target.y = eye.y;
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
     camera->farClip = 3000.0f;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
     device->setCamera(camera);
     device->applyCamera();
 }
@@ -207,7 +207,7 @@ static inline void aimScreenCamera() {
     N64Camera* camera = gCameraRig->uiCamera;
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
     camera->farClip = 3000.0f;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
     device->setCamera(camera);
     device->applyCamera();
 }
@@ -338,7 +338,7 @@ void RouteMap::drawMarkers(s32 running) {
     text->scale = 0.6f;
     s32 kind = gLevelTable->levels[sub->levelIndex]->kind;
     route = gRoute;
-    if (kind == 2 || kind == 4 || sub->levelIndex == 0x18) {
+    if (kind == 2 || kind == 4 || sub->levelIndex == 24) {
         onRoute = FALSE;
     }
     st.x = 0.0f;
@@ -439,7 +439,7 @@ void RouteMap::drawMarkerText() {
     GameSubContext* sub = gGameSubContext;
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
     camera->farClip = 3000.0f;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
     gUiManager->setHudCamera();
     GameObject* dummy = gObjectNameTable->find("DUMY");
     text->align = 1;
@@ -518,7 +518,7 @@ void RouteMap::drawMiniMap() {
     v[2].y = this->arrowHalfHeight;
     v[2].z = 0.0f;
     f32 angle = heading(dir.x, dir.y);
-    s32 turned = levelOf(sub) == 0x15 || levelOf(sub) == 0x16;
+    s32 turned = levelOf(sub) == 21 || levelOf(sub) == 22;
     if (turned) {
         angle -= 1.5707964f;
     }
@@ -536,7 +536,7 @@ void RouteMap::drawMiniMap() {
     v[2].y += screen.y;
     device->drawScreenTriangle(&v[0], &v[1], &v[2], NULL);
     s32 kind = gLevelTable->levels[sub->levelIndex]->kind;
-    if (kind == 2 || kind == 4 || kind == 0 || sub->levelIndex == 0x18) {
+    if (kind == 2 || kind == 4 || kind == 0 || sub->levelIndex == 24) {
         this->drawMarkers(gRoundClock->running);
     }
 }
@@ -611,10 +611,10 @@ void RouteMap::drawHouses() {
     eye = sub->mapScreenEye;
     camera->lookAt((f32*)&eye, (f32*)&target, (f32*)&up);
     camera->farClip = 3000.0f;
-    camera->flags |= 2;
+    camera->flags |= CAMERA_PROJ_DIRTY;
     getForwardUp(camera, &fwd, &fup);
     setForwardUp(camera, &fwd, &fup);
-    camera->flags |= 1;
+    camera->flags |= CAMERA_VIEW_DIRTY;
     eye2 = sub->mapScreenEye;
     LevelTable* table = gLevelTable;
     s32 n = this->count;
@@ -734,7 +734,7 @@ void RouteMap::collectMarkers(s32 arg) {
     markerCount = 0;
     for (s32 i = 0; i < (s32)mgr->getCount(); i++) {
         GameObject* obj = mgr->getItem(i);
-        if (((u32)obj->flags >> 5) & 1) {
+        if (obj->isInstanced()) {
             if (((ScriptedObject*)obj)->hasVar(OBB_VAR_BONUS)) {
                 markers[n] = (ScriptedObject*)obj;
                 n++;
@@ -887,9 +887,9 @@ void RouteMap::init() {
 void RouteMap::loadLevelMap() {
     char name[8];
     char base[8];
-    char level[0x10];
-    char dir[0x50];
-    char objName[0x20];
+    char level[16];
+    char dir[80];
+    char objName[32];
     levelName(gLevelTable->levels[gGameSubContext->levelIndex], base);
     Name8_ToString(level, base);
     ObjectDesc* desc = gObjectDescDb->add();
@@ -948,9 +948,9 @@ void RouteMap::loadLevelMap() {
 void RouteMap::loadNeighborhoodMap() {
     char name[8];
     char base[8];
-    char dir[0x50];
-    char level[0x10];
-    char objName[0x20];
+    char dir[80];
+    char level[16];
+    char objName[32];
     LevelInfo* info = gLevelTable->levels[gGameSubContext->levelIndex];
     levelName(info, base);
     Name8_ToString(level, base);
@@ -1041,7 +1041,7 @@ void RouteMap::updateMarkers() {
 
 // Reads the PlayerMark vector of `LEVELS\<level>.scb` into playerMarkX..playerMarkZ.
 void RouteMap::readScbFloats() {
-    char path[0x20];
+    char path[32];
     GolStream::setCurrentDir("GameData");
     GolBinParser parser;
     char* level = gGameSubContext->levelName;
@@ -1065,7 +1065,7 @@ static inline u8* nextString(GolFileParser* parser) {
 // houses: per house a name, `[n]` n ints and its Position.
 void RouteMap::readScb() {
     Vec3f mark;
-    char path[0x20];
+    char path[32];
     this->count = gUiManager->getHouseCount(gGameSubContext->levelName);
     GolStream::setCurrentDir("GameData");
     GolBinParser parser;
@@ -1149,7 +1149,7 @@ void RouteMap::loadHouses() {
     if (kind == 2 || kind == 4) {
         this->readScbFloats();
         updateMarkers();
-    } else if (level == 0x18) {
+    } else if (level == 24) {
         this->readScbFloats();
         placeHersHouse(0);
     } else {
@@ -1227,7 +1227,7 @@ void RouteMap::update(u32 dt) {
     if (sub->getState() == 5) {
         if (info->kind == 2 || info->kind == 4) {
             this->updateMarkerKeys();
-        } else if (level == 0x18) {
+        } else if (level == 24) {
             this->findHersHouse();
         } else if (info->kind == 0) {
             this->checkNearHouse(dt);

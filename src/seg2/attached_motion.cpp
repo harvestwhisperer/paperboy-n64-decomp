@@ -4,6 +4,7 @@
 #include "types/track_obj.h"
 #include "types/world_object.h"
 #include "types/gol_animated_entity.h"
+#include "ids/tokens/obb.h"
 
 static inline GolAnimatedEntity* animOf(GameObject* o) {
     return o->obj->obj->animEntity;
@@ -42,7 +43,7 @@ void AttachedMotion::begin() {
 }
 
 AttachedMotion::AttachedMotion() {
-    kind = 0x29;
+    kind = OBB_MS_Attached;
     obj = NULL;
 }
 

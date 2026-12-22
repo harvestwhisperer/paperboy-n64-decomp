@@ -5,6 +5,7 @@
 #include "src/seg2/camera_input.h"
 #include "src/seg2/chase_camera.h"
 #include "src/seg2/player.h"
+#include "types/input/input_device.h"
 
 u16 gCameraInputButtonMap[16] = {
     0x16, 0x18, 0x24, 0x22, 0x12, 0x14, 0xFFFF, 0xFFFF,
@@ -13,9 +14,9 @@ u16 gCameraInputButtonMap[16] = {
 
 u16 gCameraInputAxisMap[4] = { 0xA, 0xC, 0xE, 0x10 };
 
-AxisButtonPair gCameraInputAuxAxes[4] = { { 0x10000000, 0x10000000 }, { 0x10000000, 0x10000000 } };
+AxisButtonPair gCameraInputAuxAxes[4] = { { INPUT_10000000, INPUT_10000000 }, { INPUT_10000000, INPUT_10000000 } };
 
-AxisButtonPair gCameraInputPadAxes[4] = { { 0x30000008, 0x30000009 }, { 0x3000000A, 0x3000000B } };
+AxisButtonPair gCameraInputPadAxes[4] = { { INPUT_PAD_RIGHT, INPUT_PAD_LEFT }, { INPUT_PAD_DOWN, INPUT_PAD_UP } };
 
 InputHandler_Maps gCameraInputMaps[3] = { { gCameraInputButtonMap, gCameraInputAxisMap } };
 

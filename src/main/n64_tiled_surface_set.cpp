@@ -44,7 +44,7 @@ void N64TiledSurfaceSet::release() {
     if (count != 0) {
         for (u32 i = 0; i < count; i++) {
             TiledSurface* t = (N64TiledSurface*)(i * sizeof(N64TiledSurface) + (u32)textures);
-            if (t->flags & 1) {
+            if (t->flags & MATERIAL_LOADED) {
                 t->reset();
             }
         }

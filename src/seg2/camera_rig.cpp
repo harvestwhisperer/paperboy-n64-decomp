@@ -17,27 +17,27 @@ CameraRig* gCameraRig = NULL;
 // GolCameraBase's setters, inlined from its header.
 static inline void Camera_setPos(GolCameraBase* cam, f32* pos) {
     cam->node->setPosition(pos);
-    cam->flags |= 1;
+    cam->flags |= CAMERA_VIEW_DIRTY;
 }
 
 static inline void Camera_setDir(GolCameraBase* cam, f32* dir, f32* up) {
     cam->node->setForwardUp(dir, up);
-    cam->flags |= 1;
+    cam->flags |= CAMERA_VIEW_DIRTY;
 }
 
 static inline void Camera_setFov(GolCameraBase* cam, f32 value) {
     cam->fov = value;
-    cam->flags |= 2;
+    cam->flags |= CAMERA_PROJ_DIRTY;
 }
 
 static inline void Camera_setNear(GolCameraBase* cam, f32 value) {
     cam->nearClip = value;
-    cam->flags |= 2;
+    cam->flags |= CAMERA_PROJ_DIRTY;
 }
 
 static inline void Camera_setFar(GolCameraBase* cam, f32 value) {
     cam->farClip = value;
-    cam->flags |= 2;
+    cam->flags |= CAMERA_PROJ_DIRTY;
 }
 
 CameraRig::CameraRig() {

@@ -21,6 +21,7 @@
 #include "src/seg2/cheat_codes.h"
 #include "src/seg2/tutorial.h"
 #include "src/seg2/player.h"
+#include "ids/levels.h"
 
 LevelTable* gLevelTable = NULL;
 
@@ -226,10 +227,10 @@ void* LevelTable::createObject(ObjectRecord* arg, s32 a2) {
 
 // Whether level `level` can be played at this difficulty: 0..11 always, 12..18 not on easy.
 s32 LevelTable::isAllowedAtDifficulty(u8 level) {
-    if (level < 0xC) {
+    if (level < 12) {
         return 1;
     }
-    if (level < 0x13 && gGameSettings->difficulty == 0) {
+    if (level < 19 && gGameSettings->difficulty == 0) {
         return 0;
     }
     return 1;
@@ -240,20 +241,20 @@ s32 LevelTable::isUnlockedByCheat(u8 level) {
     CheatCodes* c = gCheatCodes;
 
     if (c->unlockAll != 0) {
-        return level < 0x1C;
+        return level < LEVEL_COUNT;
     }
     if (c->unlockFirst19 != 0) {
-        return level < 0x13;
+        return level < 19;
     }
     if (c->unlockFirst12 != 0) {
-        return level < 0xC;
+        return level < 12;
     }
     return 0;
 }
 
 // Level `level`'s gLevelFarClip value (45 while the cheat magoo is on), else 1023.
 f32 LevelTable::getFarClip(u8 level) {
-    if (level < 0x1C) {
+    if (level < LEVEL_COUNT) {
         if (gCheatCodes->magoo != 0) {
             return 45.0f;
         }
@@ -289,7 +290,7 @@ void LevelTable::load(const char* path) {
     LevelInfo* level;
     char base[8];
     char file[8];
-    char name[0x10];
+    char name[16];
 
     sub->getState();
     objectDescs = gObjectDescDb;
@@ -312,7 +313,7 @@ void LevelTable::load(const char* path) {
     if (state->loadsLevelData() == 0) {
         strcpy(name, "Empty");
     }
-    char full[0x20] = "levels\\";
+    char full[32] = "levels\\";
     strcat(full, name);
     if (gGameContextPtr->binaryFiles != 0) {
         strcat(full, ".LDB");
@@ -675,7 +676,7 @@ s32 LevelTable::getTotalBestScore() {
     LevelRecord* e = gGameSubContext->levelRecords;
 
     while (1) {
-        if (i >= 0x1C) {
+        if (i >= LEVEL_COUNT) {
             break;
         }
         i++;
@@ -692,7 +693,7 @@ s32 LevelTable::sumBestScores() {
     LevelRecord* e = gGameSubContext->levelRecords;
 
     while (1) {
-        if (i >= 0x1C) {
+        if (i >= LEVEL_COUNT) {
             break;
         }
         i++;

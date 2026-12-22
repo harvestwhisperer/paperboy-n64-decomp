@@ -36,11 +36,11 @@ void Region::release() {
 }
 
 void Region::copyAttached(Region* other) {
-    setAttached(other->flags & 1);
+    setAttached(other->flags & REGION_ATTACHED);
 }
 
 void Region::copy(Region* other) {
-    setAttached(other->flags & 1);
+    setAttached(other->flags & REGION_ATTACHED);
     radius = other->radius;
     setWorldPos(&other->pos);
 }
@@ -50,16 +50,16 @@ void Region::setAttached(s32 attached) {
 
     getWorldPos(&world);
     if (attached) {
-        flags |= 1;
+        flags |= REGION_ATTACHED;
     } else {
-        flags &= ~1;
+        flags &= ~REGION_ATTACHED;
     }
     setWorldPos(&world);
 }
 
 // Attached, the centre is an offset in the frame of the parent's entity.
 void Region::getWorldPos(Vec3f* out) {
-    if (parent != NULL && (flags & 1)) {
+    if (parent != NULL && (flags & REGION_ATTACHED)) {
         Vec3f rel;
         Vec3f origin;
         parent->obj->obj->entity->localToWorldDir(&pos, &rel);
@@ -72,7 +72,7 @@ void Region::getWorldPos(Vec3f* out) {
 
 void Region::setWorldPos(Vec3f* world) {
     pos = *world;
-    if (parent != NULL && (flags & 1)) {
+    if (parent != NULL && (flags & REGION_ATTACHED)) {
         Vec3f rel;
         Vec3f origin = parent->pos;
         vec3_sub(&rel, world, &origin);

@@ -143,7 +143,7 @@ void StrictPathMotion::update(s32 dt) {
         vec3_normalize(&up, &up);
         obj->turnTo(&dir, &up);
     }
-    obj->moveTo(&next, (obj->flags >> 2) & 1);
+    obj->moveTo(&next, GAMEOBJ_BITS(obj)->awake);
     lastPos = next;
     i = 0;
     if (seg > lastSeg) {
@@ -151,7 +151,7 @@ void StrictPathMotion::update(s32 dt) {
             s8 flag = path->getNodeFlag(seg);
 
             if (flag != 0) {
-                obj->handleEvent(flag + 0x3F);
+                obj->handleEvent(flag + OBB_EV_PathNode0);
             }
             i++;
         }
@@ -160,7 +160,7 @@ void StrictPathMotion::update(s32 dt) {
             s8 flag = path->getNodeFlag(lastSeg - i);
 
             if (flag != 0) {
-                obj->handleEvent(flag + 0x3F);
+                obj->handleEvent(flag + OBB_EV_PathNode0);
             }
             i++;
         }
@@ -200,7 +200,7 @@ void StrictPathMotion::reset() {
 }
 
 StrictPathMotion::StrictPathMotion() {
-    kind = 0x2E;
+    kind = OBB_MS_StrictPath;
     forward = 1;
     obj = NULL;
     path = NULL;

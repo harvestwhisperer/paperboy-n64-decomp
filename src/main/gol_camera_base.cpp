@@ -412,14 +412,14 @@ void GolCameraBase::snapToTarget() {
     scene->localToWorldDir(&dir2, &newDir2);
 
     this->node->setPosition(&newPos.x);
-    this->flags |= 1;
+    this->flags |= CAMERA_VIEW_DIRTY;
 
     newDir2.x = -newDir2.x;
     newDir2.y = -newDir2.y;
     newDir2.z = -newDir2.z;
 
     this->node->setForwardUp(&newDir1.x, &newDir2.x);
-    this->flags |= 1;
+    this->flags |= CAMERA_VIEW_DIRTY;
 }
 
 void GolCameraBase::transformPoint(f32* src, f32* dst) {
@@ -477,22 +477,22 @@ void GolCameraBase::getOrientation(f32* a, f32* b) {
 
 void GolCameraBase::setOrientation(f32* dir, f32* up) {
     this->node->setForwardUp(dir, up);
-    this->flags |= 1;
+    this->flags |= CAMERA_VIEW_DIRTY;
 }
 
 void GolCameraBase::copyTransform(GolTransformBase** arg) {
     this->node->copyFrom(*arg);
-    this->flags |= 1;
+    this->flags |= CAMERA_VIEW_DIRTY;
 }
 
 void GolCameraBase::setPosition(f32* pos) {
     this->node->setPosition(pos);
-    this->flags |= 1;
+    this->flags |= CAMERA_VIEW_DIRTY;
 }
 
 void GolCameraBase::setFov(f32 value) {
     this->fov = value;
-    this->flags |= 2;
+    this->flags |= CAMERA_PROJ_DIRTY;
 }
 
 f32 GolCameraBase::getFov() {
@@ -509,7 +509,7 @@ f32 GolCameraBase::getNear() {
 
 void GolCameraBase::setNear(f32 value) {
     this->nearClip = value;
-    this->flags |= 2;
+    this->flags |= CAMERA_PROJ_DIRTY;
 }
 
 f32 GolCameraBase::getFar() {
@@ -518,7 +518,7 @@ f32 GolCameraBase::getFar() {
 
 void GolCameraBase::setFar(f32 value) {
     this->farClip = value;
-    this->flags |= 2;
+    this->flags |= CAMERA_PROJ_DIRTY;
 }
 
 void GolCameraBase::getPosition(f32* out) {
@@ -542,15 +542,15 @@ f32 GolCameraBase::getFarHalfHeight() {
 }
 
 s32 GolCameraBase::isViewValid() {
-    return (this->flags ^ 1) & 1;
+    return !(this->flags & CAMERA_VIEW_DIRTY);
 }
 
 s32 GolCameraBase::isProjectionValid() {
-    return ((this->flags >> 1) ^ 1) & 1;
+    return !(this->flags & CAMERA_PROJ_DIRTY);
 }
 
 s32 GolCameraBase::hasWindow() {
-    return this->flags & 4;
+    return this->flags & CAMERA_WINDOW;
 }
 
 void GolCameraBase::getViewport(Viewport* out) {
@@ -571,7 +571,7 @@ s32 GolCameraBase::getTargetNode() {
 
 GolCameraBase::GolCameraBase() {
     node = NULL;
-    flags = 3;
+    flags = CAMERA_VIEW_DIRTY | CAMERA_PROJ_DIRTY;
     viewport.left = 0;
     viewport.right = 0;
     viewport.top = 0;
@@ -618,11 +618,11 @@ void GolCameraBase::setProjection(f32 fov, f32 nearClip, f32 farClip, f32 aspect
 void GolCameraBase::setAspect(f32 value) {
     if (value > 0.0f) {
         this->aspect = value;
-        this->flags |= 8;
+        this->flags |= CAMERA_FIXED_ASPECT;
     } else {
-        this->flags &= ~8;
+        this->flags &= ~CAMERA_FIXED_ASPECT;
     }
-    this->flags |= 3;
+    this->flags |= CAMERA_VIEW_DIRTY | CAMERA_PROJ_DIRTY;
 }
 
 void GolCameraBase::worldToScreen(f32* point, f32* out) {

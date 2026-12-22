@@ -31,9 +31,9 @@ static inline const char* nullName() {
     return "NULL";
 }
 
-// Whether a subscriber's house (slot flag 0x40000000 of the level's record).
+// Whether a subscriber's house (a slot of the level's record).
 static inline u32 isSubscriber(LevelSlotFlags_Slot* slot) {
-    return *(u32*)slot & 0x40000000;
+    return *(u32*)slot & LEVELSLOT_SUBSCRIBED;
 }
 
 // The level the round opened, -1: none.
@@ -207,7 +207,7 @@ void UiRoundResults::drawSubscriberHits(s32 arg) {
 // Draws the rating (all hit: "PERFECT!", else by the subscribers gained), "YOU GOT %d OF %d", the
 // "MBOX" bonus for the subscribers gained, and the secret code.
 void UiRoundResults::drawRating() {
-    char text[0x100];
+    char text[256];
     const char* ratings[5] = { "TRY AGAIN!", "NICE!", "GOOD JOB!", "GREAT!", "PERFECT!" };
     TextRenderer* tr = gTextRenderer;
     const char* rating;
@@ -255,7 +255,7 @@ void UiRoundResults::drawSecretCode() {
         "", "JUMBLE", "", "THUNK", "", "RANDOM", "", "SCREAM", "", "BACKWARD", "", "ALLJUMP", "SIDES", "",
         "RUSH", "", "FRONTS", "", "GOFAST", "WAKING", "", "MOON", "", "UNTIMED", "", "OBVIOUS", "", "NOBUNDLE",
     };
-    char text[0x40];
+    char text[64];
     TextRenderer* tr = gTextRenderer;
     u32 index = sub->levelIndex;
     LevelRecord* record = stats;
@@ -292,7 +292,7 @@ void UiRoundResults::drawSecretCode() {
 // blinking), the points that earned it ("You've earned %d", the "MBOX" model), and "You collected
 // all 3 coins" / "New Bonus Level Open" when the level's coins opened a bonus level.
 void UiRoundResults::drawUnlocks() {
-    char text[0x64];
+    char text[100];
     s8 next = nextLevelIndex();
     s32 level = next;
     if (level == -1) {
@@ -349,7 +349,7 @@ void UiRoundResults::drawUnlocks() {
 
 // A finished timed level: "You finished with %d" "second(s) remaining".
 void UiRoundResults::drawTimeRemaining() {
-    char text[0x80];
+    char text[128];
     f32 y = 4.0f;
     TextRenderer* tr = gTextRenderer;
     tr->scale = 1.2f;
@@ -372,8 +372,8 @@ void UiRoundResults::drawTimeRemaining() {
 
 // The things collected on the levels 6, 10 and 15 (fireflies, brains, frogs): "You got all of the %s" or "You got %d of %d".
 void UiRoundResults::drawCollected() {
-    char text[0x80];
-    char what[0x80];
+    char text[128];
+    char what[128];
     TextRenderer* tr = gTextRenderer;
     tr->scale = 1.2f;
     tr->align = 1;
@@ -411,8 +411,8 @@ void UiRoundResults::drawCollected() {
 
 // The targets of the levels 17, 22 and 26 (animals, zombies, aliens): "You hit all of the %s" or "You hit %d of %d".
 void UiRoundResults::drawHitTally() {
-    char text[0x80];
-    char what[0x80];
+    char text[128];
+    char what[128];
     f32 y = 4.0f;
     TextRenderer* tr = gTextRenderer;
     tr->scale = 1.2f;
@@ -451,7 +451,7 @@ void UiRoundResults::drawHitTally() {
 
 // "You got %d points".
 void UiRoundResults::drawPoints() {
-    char text[0x80];
+    char text[128];
     TextRenderer* tr = gTextRenderer;
     tr->scale = 1.2f;
     tr->align = 1;
@@ -589,7 +589,7 @@ void UiRoundResults::drawMedalResult() {
     tr->align = 1;
     tr->color = 1;
     const char* medals[4] = { "No", "Bronze", "Silver", "Gold" };
-    char text[0x80];
+    char text[128];
     u32 medal = *(u32*)&stats->roundGrade;
     sprintf(text, medals[medal]);
     switch (medal) {

@@ -10,8 +10,18 @@
 #include "types/cmb_model_part_track_data.h"
 #include "types/gol_animation_table.h"
 
+// GolModelEntity::flags bits of an animated entity.
+#define ENTITY_PLAYING 0x10000
+#define ENTITY_BLENDING 0x20000        // blending into blendAnim
+#define ENTITY_LOOPING 0x40000         // animIndex loops
+#define ENTITY_FINISHED 0x80000        // animIndex does not loop and has reached its last frame
+#define ENTITY_QUEUED 0x100000         // blendAnim starts when animIndex ends (queueAnim)
+#define ENTITY_200000 0x200000
+#define ENTITY_NEXT_LOOPING 0x400000   // blendAnim loops
+#define ENTITY_WRAPPED 0x2000000       // animIndex has looped in the last update
+
 // An animated model entity: plays animation `animIndex` of an GolAnimationTable on a skeleton,
-// optionally blending into a second animation (`blendAnim`, flags 0x20000).
+// optionally blending into a second animation (`blendAnim`, ENTITY_BLENDING).
 struct GolAnimatedEntity : GolModelEntity {
     /* 0x84 */ N64Skeleton* skeleton[N_ANIM_SLOTS];
     /* 0x88 */ s32 posedFrame[N_ANIM_SLOTS];

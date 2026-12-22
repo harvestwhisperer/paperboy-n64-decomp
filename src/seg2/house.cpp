@@ -55,7 +55,7 @@ void House::joinObjects() {
     for (u32 i = 0; i < keyCount; i++) {
         HouseKey* key = &keys[i];
         GameObject* o = db->findObject(key->name, key->value);
-        if (o != NULL && ((o->flags >> 5) & 1)) {
+        if (o != NULL && o->isInstanced()) {
             route->attachObject(this, (ScriptedObject*)o);
         }
     }
@@ -240,19 +240,19 @@ void House::damage() {
     if (subscriber != 0 && damaged == 0) {
         gPlayer->playBankSound(0x29);
         route->dirty = 1;
-        sendEvent(0x49);
+        sendEvent(OBB_EV_Damage);
         damaged = 1;
     }
 }
 
 // Message 0x4C to the house's objects.
 void House::stunt() {
-    sendEvent(0x4C);
+    sendEvent(OBB_EV_Stunt);
 }
 
 // Message 0x4D to the house's objects.
 void House::bigStunt() {
-    sendEvent(0x4D);
+    sendEvent(OBB_EV_BigStunt);
 }
 
 // A paper delivered to a subscriber's house: "NICE" / "DELIVERY", 250 points, message
@@ -265,7 +265,7 @@ void House::deliver() {
         gRoundClock->addSeconds(gDeliveryTimeBonus);
         gUiManager->setTimeValue(1);
         gPlayer->tricks.showAward("DELIVERY", 250, gDeliveryTimeBonus);
-        sendEvent(0x47);
+        sendEvent(OBB_EV_Delivery);
         gPlayer->handleEvent(OBB_EV_Delivery);
         gRoute->dirty = 1;
         delivered = 1;
@@ -279,7 +279,7 @@ void House::deliver() {
 // 500 points and the sound of its rank, message 0x48, sound 0xAC.
 void House::perfect(f32 dist) {
     if (delivered == 0 && bonus == 0 && subscriber != 0) {
-        char text[0x18];
+        char text[24];
         s32 rank;
         if (dist > 30.0f) {
             gPlayer->playSound(0xF0);
@@ -315,7 +315,7 @@ void House::perfect(f32 dist) {
         gRoundClock->addSeconds(gPerfectTimeBonus + rank);
         gUiManager->setTimeValue(1);
         gPlayer->tricks.showAward("PERFECT", 500, gPerfectTimeBonus + rank);
-        sendEvent(0x48);
+        sendEvent(OBB_EV_Perfect);
         gPlayer->handleEvent(OBB_EV_Perfect);
         gRoute->dirty = 1;
         delivered = 1;
@@ -356,62 +356,62 @@ s32 House::isHouseObject(ScriptedObject* obj) {
 s32 House::isShownOnDay(s32 f) {
     s32 sub = subscriber;
     s32 other = sub == 0;
-    if (sub && (f & 1)) {
+    if (sub && (f & USE_SUBSCRIBER_1)) {
         return TRUE;
     }
-    if (other && (f & 0x10)) {
+    if (other && (f & USE_OTHER_10)) {
         return TRUE;
     }
-    if (sub && (f & 2)) {
+    if (sub && (f & USE_SUBSCRIBER_2)) {
         return TRUE;
     }
-    if (other && (f & 0x20)) {
+    if (other && (f & USE_OTHER_20)) {
         return TRUE;
     }
-    if (sub && (f & 4)) {
+    if (sub && (f & USE_SUBSCRIBER_4)) {
         return TRUE;
     }
-    if (other && (f & 0x20)) {
+    if (other && (f & USE_OTHER_20)) {
         return TRUE;
     }
     return FALSE;
 }
 
-// Whether an object with the day flags `f` is shown at this house: 1/2/4 at a subscriber's,
-// 0x10/0x20 at the others.
+// Whether an object with the day flags `f` is shown at this house: USE_SUBSCRIBER_* at a
+// subscriber's, USE_OTHER_* at the others.
 s32 House::isShownToday(s32 f) {
     s32 sub = subscriber;
     s32 other = sub == 0;
     s32 shown;
-    if (sub && (f & 1)) {
+    if (sub && (f & USE_SUBSCRIBER_1)) {
         shown = TRUE;
-    } else if (other && (f & 0x10)) {
+    } else if (other && (f & USE_OTHER_10)) {
         shown = TRUE;
-    } else if (sub && (f & 2)) {
+    } else if (sub && (f & USE_SUBSCRIBER_2)) {
         shown = TRUE;
-    } else if (other && (f & 0x20)) {
+    } else if (other && (f & USE_OTHER_20)) {
         shown = TRUE;
-    } else if (sub && (f & 4)) {
+    } else if (sub && (f & USE_SUBSCRIBER_4)) {
         shown = TRUE;
     } else {
         shown = FALSE;
         if (other) {
-            u32 bit = f & 0x20;
+            u32 bit = f & USE_OTHER_20;
             shown = bit != 0;
         }
     }
     return shown;
 }
 
-// Hides the house's objects not shown today: flags 1/2/4 (subscribers) and 0x10/0x20
-// (others) in each object's useFlags; the first object's 0x10/0x20 are ignored.
+// Hides the house's objects not shown today: USE_SUBSCRIBER_* and USE_OTHER_* in each object's
+// useFlags; the first object's USE_OTHER_* are ignored.
 void House::hideNotToday() {
     s32 skip = gGameSubContext->showAllObjects;
     for (u32 i = 0; i < objCountA; i++) {
         ScriptedObject* obj = getObject(i);
         s32 f = obj->useFlags;
         if (i == 0) {
-            f &= ~0x30;
+            f &= ~(USE_OTHER_10 | USE_OTHER_20);
         }
         if (skip == 0 && !isShownToday(f)) {
             obj->disappear();

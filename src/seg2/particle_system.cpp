@@ -81,7 +81,7 @@ void ParticleSystem::clearFields() {
 }
 
 void ParticleSystem::init(N64Platform* f, GolRenderDevice* device, s32 materials, u32 count) {
-    if (flags & 1) {
+    if (flags & PARTICLES_READY) {
         release();
     }
     factory = f;
@@ -102,7 +102,7 @@ void ParticleSystem::init(N64Platform* f, GolRenderDevice* device, s32 materials
     if (particles == NULL) {
         __assert("", 0, 0, 0);
     }
-    flags = 1;
+    flags = PARTICLES_READY;
     freeAll();
 }
 
@@ -142,15 +142,15 @@ void ParticleSystem::setShape(f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius
     height = h * 32.0f;
     widthGrowth = wGrowth * 32.0f;
     if (widthGrowth != 0.0f || heightGrowth != 0.0f) {
-        flags |= 4;
+        flags |= PARTICLES_GROW;
     } else {
-        flags &= ~4;
+        flags &= ~PARTICLES_GROW;
     }
     heightGrowth = hGrowth * 32.0f;
     if (widthGrowth != 0.0f || heightGrowth != 0.0f) {
-        flags |= 4;
+        flags |= PARTICLES_GROW;
     } else {
-        flags &= ~4;
+        flags &= ~PARTICLES_GROW;
     }
     accel.x = a->x * 32.0f;
     accel.y = a->y * 32.0f;
@@ -159,7 +159,7 @@ void ParticleSystem::setShape(f32 w, f32 h, f32 wGrowth, f32 hGrowth, f32 radius
     entity.lodDist2[0] = radius * radius;
     materialIndex = 0;
     cmdIndex = 0;
-    flags |= 0xA;
+    flags |= PARTICLES_RUNNING | PARTICLES_DRAWN;
 }
 
 Particle* ParticleSystem::spawn(Vec3f* pos, Vec3f* vel, u32 lifetime) {
@@ -197,12 +197,12 @@ void ParticleSystem::stop() {
     if (active == NULL) {
         reset();
     } else {
-        flags |= 0x10;
+        flags |= PARTICLES_STOPPING;
     }
 }
 
 void ParticleSystem::reset() {
-    if (flags & 2) {
+    if (flags & PARTICLES_RUNNING) {
         freeAll();
         animTrack = 0;
         material = NULL;
@@ -210,7 +210,7 @@ void ParticleSystem::reset() {
         height = 0.0f;
         widthGrowth = 0.0f;
         heightGrowth = 0.0f;
-        flags &= ~0x1E;
+        flags &= ~(PARTICLES_RUNNING | PARTICLES_GROW | PARTICLES_DRAWN | PARTICLES_STOPPING);
     }
 }
 
@@ -221,9 +221,9 @@ void ParticleSystem::update(s32 dt) {
     if (isOff()) {
         return;
     }
-    flags &= ~8;
+    flags &= ~PARTICLES_DRAWN;
     if (active == NULL) {
-        if (flags & 0x10) {
+        if (flags & PARTICLES_STOPPING) {
             reset();
         }
         return;
@@ -356,10 +356,10 @@ void ParticleSystem::draw(GolRenderDevice* dev) {
     if (isIdle()) {
         return;
     }
-    if (flags & 8) {
+    if (flags & PARTICLES_DRAWN) {
         update(0);
     }
-    flags |= 8;
+    flags |= PARTICLES_DRAWN;
     camera = dev->camera;
     e = &entity;
     e->GolOrientedEntity::getPosition(&origin);
@@ -436,7 +436,7 @@ void ParticleSystem::buildQuad(Particle* p) {
         }
         flushBatch();
     }
-    if (flags & 4) {
+    if (flags & PARTICLES_GROW) {
         f32 t = (f32)(s32)p->age / (f32)(s32)p->lifetime;
         f32 w = width + t * widthGrowth;
         f32 h = height + t * heightGrowth;

@@ -19,6 +19,11 @@ struct TextRenderer_Glyph {
     /* 0x2 */ u8 unk2;
 };
 
+// TextRenderer::fonts bits.
+#define TEXTFONT_MAIN 0x1
+#define TEXTFONT_TITLE 0x2
+#define TEXTFONT_PAPER 0x4
+
 // text_renderer's text drawer (every game state makes one; gTextRenderer while it lives): three fonts
 // (`font` 0..2, each with a glyph table and its images), a scale (`scale`, the width of 10
 // units of a glyph's width) and the "FU*" colour tags its text may carry ("%C" starts a line).

@@ -23,6 +23,7 @@ struct ObjectRecord_Props;
 #define GAMEOBJ_ALWAYS_ACTIVE 0x8  // runs although not awake (VAR_ALWAYSACTIVE)
 #define GAMEOBJ_FROZEN 0x10        // slowed down (freeze)
 #define GAMEOBJ_INSTANCED 0x20     // made from a record (ObjectRecord) of the object list
+#define GAMEOBJ_INSTANCED_SHIFT 5  // where the code shifts the flag down instead of masking it
 #define GAMEOBJ_MOVABLE 0x40       // pushed out of what it hits (ObjectDesc::movable)
 #define GAMEOBJ_PASS_THROUGH 0x80  // out of the collision grid (setPassThrough)
 #define GAMEOBJ_COLLIDE 0x100      // a CollideObject
@@ -31,6 +32,7 @@ struct ObjectRecord_Props;
 #define GAMEOBJ_COIN 0x800         // drops a coin ("GIcoin") once (dropCoin)
 #define GAMEOBJ_COIN_DROPPED 0x1000
 #define GAMEOBJ_2000 0x2000
+#define GAMEOBJ_VARIANT_SET 0x4000 // of a record: its variant is set (ObjectRecord::setVariantOnce)
 #define GAMEOBJ_HIDDEN 0x8000      // GameObject::hide
 #define GAMEOBJ_PAPER 0x10000      // a thrown paper ("gopapr")
 #define GAMEOBJ_SCORED 0x20000     // has given its points (addScore)
