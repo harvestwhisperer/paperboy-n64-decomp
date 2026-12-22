@@ -27,11 +27,11 @@ C/C++; then byte-matching code. Roadmap and status: `docs/roadmap.md`. Guidebook
 ## Build
 
 ```
-pip install splat64 spimdisasm rabbitizer   # binutils: mips-linux-gnu-{as,ld,objcopy}; wibo
-tools/setup/setup_sn.sh                     # SN cc1n64/cc1pln64/asn64 kits into tools/sn/
-tools/setup/setup_libmus.py                 # libmus and n_audio source (proprietary, gitignored)
-git submodule update --init ultralib        # libultra headers and source
-tools/setup/setup_ultralib.sh               # builds the 2.0J libgultra_rom archive the link uses
+make setup                                  # fresh clone: installs what is missing (below), then make split
+pip install -r tools/requirements.txt       #   splat etc.; by hand: mips-linux-gnu-{cpp,as,ld,objcopy}, wibo
+tools/setup/setup_sn.sh                     #   SN cc1n64/cc1pln64/asn64 kits into tools/sn/
+tools/setup/setup_libmus.py                 #   libmus and n_audio source (proprietary, gitignored)
+tools/setup/setup_ultralib.sh               #   the ultralib submodule and its 2.0J libgultra_rom archive
 make split VERSION=us && make VERSION=us    # one version
 make -j4 all-versions                       # split + build + verify us and pal (side by side)
 make lint                                   # atlas, stub and section checks
