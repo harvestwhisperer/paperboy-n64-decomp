@@ -39,7 +39,7 @@ void N64ColorVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-inline N64ColorVertexArray::N64ColorVertexArray() {
+N64ColorVertexArray::N64ColorVertexArray() {
     vertices = NULL;
     type = 1;
 }

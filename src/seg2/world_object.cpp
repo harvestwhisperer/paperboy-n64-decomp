@@ -457,12 +457,12 @@ void WorldObject::setMaterialTable(void* materials) {
     s32 i;
 
     if (shown != NULL) {
-        shown->overrideModels[0] = (GolModelBase*)materials;
+        shown->overrideModels[0] = (GolModelMaterialTable*)materials;
     }
     for (i = 0; i < 2; i++) {
         TrackObj* o = objs[i];
         if (o != NULL && o->entity != NULL && o->entity != shown) {
-            o->entity->overrideModels[0] = (GolModelBase*)materials;
+            o->entity->overrideModels[0] = (GolModelMaterialTable*)materials;
         }
     }
 }

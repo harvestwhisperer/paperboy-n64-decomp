@@ -136,11 +136,11 @@ void N64Model::readLitVertices(GolFileParser* file) {
 }
 
 // Draws the model with matrix `m`: runs the command list into display list `dl`.
-void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override) {
+void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelMaterialTable* override) {
     Gfx* gfx;
 
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     u32 size = dlSize;
     if (size == 0) {
@@ -184,7 +184,7 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
                 }
                 case MODELCMD_MATERIAL:
                     index = MODELCMD_INDEX(cmd);
-                    ctx->emitMaterial(override->materialTable.entries[index], &gfx);
+                    ctx->emitMaterial(override->entries[index], &gfx);
                     p++;
                     break;
                 case MODELCMD_END:
@@ -201,13 +201,13 @@ void N64Model::buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* 
 
 // Like buildDisplayList, with the texture scrolled by (s, t) texels: after each vertex load, every
 // loaded vertex's texture coordinates are offset and scaled to the current texture's size.
-void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override, f32 s, f32 t) {
+void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelMaterialTable* override, f32 s, f32 t) {
     Gfx* gfx;
     u32 shiftS = 0;
     u32 shiftT = 0;
 
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     u32 size = dlSize;
     if (size == 0) {
@@ -262,7 +262,7 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
                 }
                 case MODELCMD_MATERIAL: {
                     index = MODELCMD_INDEX(cmd);
-                    ctx->emitMaterial(override->materialTable.entries[index], &gfx);
+                    ctx->emitMaterial(override->entries[index], &gfx);
                     GolSurface* tex = ctx->currentTexture;
                     if (tex != NULL) {
                         u32 size = tex->width;
@@ -302,11 +302,11 @@ void N64Model::buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* d
 
 // Like buildDisplayList, for a skinned model: a bone command (5) loads bone `n`'s matrix when the
 // skeleton has it.
-void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override) {
+void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelMaterialTable* override) {
     Gfx* gfx;
 
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     u32 size = dlSize;
     if (size == 0) {
@@ -357,7 +357,7 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
                     break;
                 case MODELCMD_MATERIAL:
                     index = MODELCMD_INDEX(cmd);
-                    ctx->emitMaterial(override->materialTable.entries[index], &gfx);
+                    ctx->emitMaterial(override->entries[index], &gfx);
                     p++;
                     break;
                 case MODELCMD_END:
@@ -373,11 +373,11 @@ void N64Model::buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl
 }
 
 // buildSkinnedDisplayList with a second matrix per bone, loaded as the projection.
-void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, Mtx* bones2, u32 count, GolModelBase* override) {
+void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, Mtx* bones2, u32 count, GolModelMaterialTable* override) {
     Gfx* gfx;
 
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     u32 size = dlSize;
     if (size == 0) {
@@ -429,7 +429,7 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
                     break;
                 case MODELCMD_MATERIAL:
                     index = MODELCMD_INDEX(cmd);
-                    ctx->emitMaterial(override->materialTable.entries[index], &gfx);
+                    ctx->emitMaterial(override->entries[index], &gfx);
                     p++;
                     break;
                 case MODELCMD_END:
@@ -445,13 +445,13 @@ void N64Model::buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList
 }
 
 // buildSkinnedDisplayList with the texture scrolled as in buildDisplayListScrolled.
-void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override, f32 s, f32 t) {
+void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelMaterialTable* override, f32 s, f32 t) {
     Gfx* gfx;
     u32 shiftS = 0;
     u32 shiftT = 0;
 
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     u32 size = dlSize;
     if (size == 0) {
@@ -513,7 +513,7 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
                     break;
                 case MODELCMD_MATERIAL: {
                     index = MODELCMD_INDEX(cmd);
-                    ctx->emitMaterial(override->materialTable.entries[index], &gfx);
+                    ctx->emitMaterial(override->entries[index], &gfx);
                     GolSurface* tex = ctx->currentTexture;
                     if (tex != NULL) {
                         u32 size = tex->width;
@@ -553,11 +553,11 @@ void N64Model::buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64Display
 
 // Like buildDisplayList for one node's run of the command list (a BSP node of the world model),
 // with the display list reserved for the largest run (maxDlSize).
-void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override, BspTree_Leaf* node) {
+void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelMaterialTable* override, BspTree_Leaf* node) {
     Gfx* gfx;
 
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     if (dl->reserve(&gfx, maxDlSize)) {
         Gfx* start = gfx;
@@ -597,7 +597,7 @@ void N64Model::buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, M
                 }
                 case MODELCMD_MATERIAL:
                     index = MODELCMD_INDEX(cmd);
-                    ctx->emitMaterial(override->materialTable.entries[index], &gfx);
+                    ctx->emitMaterial(override->entries[index], &gfx);
                     p++;
                     break;
                 case MODELCMD_END:
@@ -702,9 +702,9 @@ void N64Model::computeMaxDlSize(BspTree* tree) {
 
 // Runs the command list on the render context: triangles (0), strips (1), bone (5) and
 // material (4) commands, up to the end (6). Materials come from `override` when it is set.
-void N64Model::drawTransformed(N64RenderContext* ctx, GolModelBase* override) {
+void N64Model::drawTransformed(N64RenderContext* ctx, GolModelMaterialTable* override) {
     if (override == NULL) {
-        override = this;
+        override = &materialTable;
     }
     ctx->drawBatch.triangles = faces->triangles;
     u32* p = commands;
@@ -725,7 +725,7 @@ void N64Model::drawTransformed(N64RenderContext* ctx, GolModelBase* override) {
                 p++;
                 break;
             case MODELCMD_MATERIAL:
-                ctx->setCallbackMaterial(override->materialTable.entries[MODELCMD_INDEX(cmd)]);
+                ctx->setCallbackMaterial(override->entries[MODELCMD_INDEX(cmd)]);
                 p++;
                 break;
             case MODELCMD_END:

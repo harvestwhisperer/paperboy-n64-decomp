@@ -459,7 +459,7 @@ void TextRenderer::drawChar(u8 ch, void* dev, s16 i, f32 width, f32 x, f32 y, f3
     } else if (font == 2) {
         image = images2[getGlyphIndex(ch)];
     }
-    entity->overrideModels[0] = (GolModelBase*)image;
+    entity->overrideModels[0] = image;
     if (!(rot.m[1][1] >= 0.0f)) {
         rot.m[1][1] = -rot.m[1][1];
         glyph->obj->entity->setRotation(&rot);

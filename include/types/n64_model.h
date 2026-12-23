@@ -38,14 +38,14 @@ struct N64Model : GolModelBase {
     u32 getMaxDlSize();
     u32 getDlSize();
 
-    // Draw calls N64RenderContext makes (`override` is the entity's override model for the slot).
-    void buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override);
-    void buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override, f32 s, f32 t);
-    void buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override);
-    void buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, Mtx* bones2, u32 count, GolModelBase* override);
-    void buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelBase* override, f32 s, f32 t);
-    void buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelBase* override, BspTree_Leaf* leaf);
-    void drawTransformed(N64RenderContext* ctx, GolModelBase* override);
+    // Draw calls N64RenderContext makes (`override` is the entity's material table for the slot, NULL: the model's own).
+    void buildDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelMaterialTable* override);
+    void buildDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelMaterialTable* override, f32 s, f32 t);
+    void buildSkinnedDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelMaterialTable* override);
+    void buildSkinnedDisplayListProj(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, Mtx* bones2, u32 count, GolModelMaterialTable* override);
+    void buildSkinnedDisplayListScrolled(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, Mtx* bones, u32 count, GolModelMaterialTable* override, f32 s, f32 t);
+    void buildNodeDisplayList(N64RenderContext* ctx, N64DisplayList* dl, Mtx* m, GolModelMaterialTable* override, BspTree_Leaf* leaf);
+    void drawTransformed(N64RenderContext* ctx, GolModelMaterialTable* override);
 };
 SIZE_ASSERT(N64Model, 0x58);
 

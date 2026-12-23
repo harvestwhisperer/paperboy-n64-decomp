@@ -116,7 +116,8 @@ s32 MusAudioDriver::init(s32 channels) {
         osCreateMesgQueue(&gAudioThreadMQ, gAudioThreadMsgBuf, 16);
         osCreateMesgQueue(&gAudioSyncMQ, gAudioSyncMsgBuf, 1);
         osScAddClient((OSSched*)this->sched, &gAudioScClient, &gAudioThreadMQ);
-        osCreateThread(&gAudioThread, 61, (void (*)(void*))MusAudioDriver_ThreadMain, this, gAudioThreadStack, 40);
+        osCreateThread(&gAudioThread, 61, (void (*)(void*))MusAudioDriver_ThreadMain, this,
+                       gAudioThreadStack + ARRAY_COUNT(gAudioThreadStack), 40);
         osStartThread(&gAudioThread);
         gAudioThreadStarted = 1;
     }

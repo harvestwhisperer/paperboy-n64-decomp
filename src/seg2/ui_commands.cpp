@@ -754,7 +754,8 @@ void UiCmd_ShowControls(s32 layout) {
     gGameSubContext->buttonLayout = mode;
     PlayerInput* input = (PlayerInput*)gInputRouter->handlers[1];
     input->selectLayout();
-    input->setMaps((InputHandler_Maps*)&gButtonLayout);
+    InputHandler_Maps maps[3] = { { gButtonLayout, gStickLayout }, { NULL, NULL }, { NULL, NULL } };
+    input->setMaps(maps);
     for (i = 0; i < 10; i++) {
         ObjectRecord_Props5* props = (ObjectRecord_Props5*)gObjectNameTable->find(input->getButton(i)->name)->props;
         s32 code = input->getButtonCode(i);

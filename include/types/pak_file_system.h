@@ -23,7 +23,7 @@ struct PakFileSystem : public SaveFileSystem {
         return this->manager;
     }
 
-    // Defined inline in pak_file_system.cpp: other TUs call them out of line.
+    // Defined in pak_file_system.cpp.
     PakFileSystem();
     virtual ~PakFileSystem();
 

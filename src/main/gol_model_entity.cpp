@@ -11,21 +11,21 @@ s32 GolModelEntity::hasModel() {
     return flags & ENTITY_HAS_MODEL;
 }
 
-GolModelBase* GolModelEntity::getDrawModel(s32 index) {
-    GolModelBase* result = overrideModels[index];
+GolModelMaterialTable* GolModelEntity::getDrawModel(s32 index) {
+    GolModelMaterialTable* result = overrideModels[index];
     if (result != NULL) {
         return result;
     }
-    return models[index];
+    return models[index] != NULL ? &models[index]->materialTable : NULL;
 }
 
-GolModelBase* GolModelEntity::getOverrideModel(s32 index) {
+GolModelMaterialTable* GolModelEntity::getOverrideModel(s32 index) {
     return overrideModels[index];
 }
 
-void GolModelEntity::setOverrideModel(GolModelBase* model, s32 index) {
+void GolModelEntity::setOverrideModel(GolModelMaterialTable* table, s32 index) {
     if (index == 0) {
-        overrideModels[0] = model;
+        overrideModels[0] = table;
     }
 }
 
@@ -394,17 +394,17 @@ void GolModelEntity::setScrollSpeedT(f32 val) {
 }
 
 s32 GolModelEntity::isTranslucent() {
-    GolModelBase* a;
+    GolModelMaterialTable* a;
     if (overrideModels[0] != NULL) {
         a = overrideModels[0];
     } else if (models[0] == NULL) {
         return 0;
     } else {
-        a = models[0];
+        a = &models[0]->materialTable;
     }
-    u32 count = a->materialTable.count;
+    u32 count = a->count;
     for (u32 i = 0; i < count; i++) {
-        GolMaterial* entry = a->materialTable.entries[i];
+        GolMaterial* entry = a->entries[i];
         if (entry == NULL)
             continue;
         if (entry->flags & (MATERIAL_BLEND | MATERIAL_FOG))

@@ -48,8 +48,8 @@ static OSThread sPreNmiThread;
 static u64 sPreNmiThreadStack[0x400 / 8];
 static OSScClient sPreNmiScClient;
 
-// The model an entity draws in place of part `part`'s own.
-static inline GolModelBase* ModelEntity_override(GolModelEntity* entity, s32 part) {
+// The material table an entity draws part `part` with in place of the model's own.
+static inline GolModelMaterialTable* ModelEntity_override(GolModelEntity* entity, s32 part) {
     return entity->overrideModels[part];
 }
 
@@ -402,7 +402,7 @@ void N64RenderContext::drawModelScrolled(GolModelEntity* entity, f32 f1, f32 f2)
     this->computeModelMatrix(entity, result.lod);
     N64RenderContext_mtxF2L(this, m);
     N64Model* model = (N64Model*)entity->models[result.lod];
-    GolModelBase* override = ModelEntity_override(entity, result.lod);
+    GolModelMaterialTable* override = ModelEntity_override(entity, result.lod);
     N64Skeleton* skeleton = (N64Skeleton*)entity->getSkeleton(result.lod);
     this->skeleton = skeleton;
     if (skeleton != NULL) {
@@ -435,7 +435,7 @@ void N64RenderContext::emitModel(GolModelEntity* entity, N64DisplayList* dl, s32
     Vec3f pos;
     N64Model* model;
     N64Skeleton* skeleton;
-    GolModelBase* override;
+    GolModelMaterialTable* override;
     Mtx* m;
     if (this->mtxCount >= 640) {
         this->mtxCount = 0;
@@ -535,7 +535,7 @@ void N64RenderContext::drawSortedModel(GolBspModelEntity* entity) {
     if (model->maxDlSize == 0) {
         model->computeMaxDlSize(tree);
     }
-    GolModelBase* override = ModelEntity_override(entity, result.lod);
+    GolModelMaterialTable* override = ModelEntity_override(entity, result.lod);
     s32 back;
     BspTree_Leaf* head;
     BspTree_Leaf* node;
@@ -628,8 +628,8 @@ void N64RenderContext::open(N64DrawState* drawState, N64FrameBuffer* surface, s3
         memset(&sPreNmiScClient, 0, sizeof(sPreNmiScClient));
         osCreateMesgQueue(&sPreNmiMsgQueue, sPreNmiMsgBuf, ARRAY_COUNT(sPreNmiMsgBuf));
         osScAddClient(&this->drawState->scheduler, &sPreNmiScClient, &sPreNmiMsgQueue);
-        // The stack pointer given is the base of the stack, not its top.
-        osCreateThread(&sPreNmiThread, 62, N64RenderContext_PreNmiThread, this, sPreNmiThreadStack, 41);
+        osCreateThread(&sPreNmiThread, 62, N64RenderContext_PreNmiThread, this,
+                       sPreNmiThreadStack + ARRAY_COUNT(sPreNmiThreadStack), 41);
         osStartThread(&sPreNmiThread);
         gPreNmiThreadStarted = 1;
     }
@@ -1308,7 +1308,7 @@ void N64RenderContext::drawModelTransformed(GolModelEntity* entity, DrawCallback
     this->vertexBatch.entity = entity;
     this->drawBatch.entity = entity;
     this->callbackVertexArray = vertices;
-    GolModelBase* override = ModelEntity_override(entity, result.lod);
+    GolModelMaterialTable* override = ModelEntity_override(entity, result.lod);
     this->skeleton = (N64Skeleton*)entity->getSkeleton(result.lod);
     if (this->skeleton != NULL) {
         entity->poseSkeleton(result.lod);

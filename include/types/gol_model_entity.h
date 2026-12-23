@@ -25,7 +25,7 @@ struct GolModelEntity : public GolOrientedEntity {
     /* 0x6E */ u16 scrollT;
     /* 0x70 */ s32 scrollSpeedS;
     /* 0x74 */ s32 scrollSpeedT;
-    /* 0x78 */ GolModelBase* overrideModels[N_ANIM_SLOTS];
+    /* 0x78 */ GolModelMaterialTable* overrideModels[N_ANIM_SLOTS]; // drawn with in place of the models' own
     /* 0x7C */ GolModelBase* models[N_ANIM_SLOTS];
     /* 0x80 */ f32 lodDist2[N_ANIM_SLOTS];
 
@@ -75,9 +75,9 @@ struct GolModelEntity : public GolOrientedEntity {
     void setLodDistance(s32 index, f32 radius);
     f32 getLodDistance(s32 index);
     GolModelBase* getModel(s32 index);
-    void setOverrideModel(GolModelBase* model, s32 index);
-    GolModelBase* getOverrideModel(s32 index);
-    GolModelBase* getDrawModel(s32 index);
+    void setOverrideModel(GolModelMaterialTable* table, s32 index);
+    GolModelMaterialTable* getOverrideModel(s32 index);
+    GolModelMaterialTable* getDrawModel(s32 index);
     s32 hasModel();
 };
 

@@ -396,7 +396,7 @@ void ChaseCamera::attachToPlayer() {
     if (o != NULL) {
         if (o->isCollideObject()) {
             if (gPlayer->groundObject == 0) {
-                gPlayer->groundObject = (s32)o;
+                gPlayer->groundObject = (CollideObject*)o;
             }
         } else {
             // testAndSeparate ignores its object: called here on the grid.

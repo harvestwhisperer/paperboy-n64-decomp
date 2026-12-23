@@ -228,18 +228,16 @@ void InputRouter::stickToEvents(InputHandler* handler, ControllerDevice* dev) {
 
 s32 InputRouter::processEvents() {
     ControllerDevice* dev = input->mouse;
-    InputHandler* bound = NULL;
+    InputDevice::Callback* bound = NULL;
     if (dev != NULL) {
-        bound = (InputHandler*)dev->handler;
+        bound = dev->handler;
     }
     for (s32 i = 0; i < 4; i++) {
         if (handlers[i] == NULL) {
             continue;
         }
-        if (handlers[i] == bound) {
-            do {  // the block's loop level decides which of `this` and `bound` gets the lower register
-                stickToEvents(bound, dev);
-            } while (0);
+        if (&handlers[i]->queue == bound) {
+            stickToEvents(handlers[i], dev);
         }
         switch (handlers[i]->processEvents()) {
             case 0:

@@ -6,6 +6,7 @@ Every change here makes the game differ from retail. Fixes that keep the ROM mat
 | Change | Where | Effect |
 |---|---|---|
 | Expansion Pak | `mainproc` (`src/main/boot.cpp`): the heap ends at `osMemSize`, not at 4 MiB | With the Pak the game heap is 4 MiB larger; every other heap keeps its size. Without it nothing changes |
+| Thread stacks | `MusAudioDriver::init` (`mus_audio_driver.cpp`), `N64RenderContext` (`n64_render_context.cpp`) | The audio and pre-NMI threads were given the start of their stack as its top, so they wrote over the variables before it (their own `OSThread` and message buffers). They get the end |
 
 ## RAM budget
 

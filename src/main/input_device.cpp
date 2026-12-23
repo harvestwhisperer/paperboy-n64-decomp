@@ -229,7 +229,7 @@ void InputDevice::init() {
     this->enabled = 0;
     this->analogMap = gIdentityCodeMap;
     this->buttonMap = gIdentityCodeMap;
-    memset(this, 0, 16);
+    memset(this->listeners, 0, sizeof(this->listeners));
     this->unk10 = 0;
     this->buttonNames = 0;
     this->analogNames = 0;

@@ -40,7 +40,7 @@ void N64LitVertexArray::read(GolFileParser* parser) {
     parser->expectToken(TOKEN_CLOSE_BRACE);
 }
 
-inline N64LitVertexArray::N64LitVertexArray() {
+N64LitVertexArray::N64LitVertexArray() {
     vertices = NULL;
     type = 2;
 }

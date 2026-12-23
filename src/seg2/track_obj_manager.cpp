@@ -228,7 +228,7 @@ s32 TrackObjManager::findResource(const char* path) {
 
     key[0] = '\0';
     Str_AppendBounded(key, path, 12);
-    v = findByName(key);
+    v = (s32)findByName(key);
     i = v - 1;
     if (v == 0) {
         i = count;

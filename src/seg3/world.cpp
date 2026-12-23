@@ -1259,7 +1259,7 @@ static inline MaterialAnimTrack* mafTrack(MaterialAnim* maf, s32 track) {
 // Replaces model slot `slot`'s material table (GolModelEntity::setOverrideModel).
 static inline void setSlotTable(GolModelEntity* entity, GolModelMaterialTable* table, u32 slot) {
     if (slot == 0) {
-        entity->overrideModels[0] = (GolModelBase*)table;
+        entity->overrideModels[0] = table;
     }
 }
 
@@ -1269,9 +1269,9 @@ void World::bindEntityTracks(GolModelEntity* entity, World_Object* desc) {
         World_Binding* b = &desc->bindings[i];
         if (b->maf < mafCount) {
             MaterialAnimTrack* track = &getMaf(b->maf)->tracks[b->track];
-            GolModelBase* m = entity->overrideModels[b->slot];
+            GolModelMaterialTable* m = entity->overrideModels[b->slot];
             if (m != NULL) {
-                track->start(&m->materialTable, b->frame, 1);
+                track->start(m, b->frame, 1);
             } else {
                 track->start(&entity->models[b->slot]->materialTable, b->frame, 1);
             }

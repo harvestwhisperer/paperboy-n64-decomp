@@ -26,7 +26,7 @@ void RomFile_InitDma(void) {
 s32 RomFile::getRomAddress() {
     if (this->state & STREAM_IN_ARCHIVE) {
         u32 offset = this->archiveIndex * sizeof(GolFileSource);
-        RomFile* parent = *(RomFile**)(offset + (u32)gGolStreamArchives);
+        RomFile* parent = (RomFile*)((GolFileSource*)(offset + (u32)gGolStreamArchives))->io;
         return this->fileOffset + parent->getRomAddress();
     }
     return this->romAddress;

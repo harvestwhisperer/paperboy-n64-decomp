@@ -298,7 +298,8 @@ void GameSession::create(const char* name, s32 arg) {
     playerInput = player;
     player->reset();
     ((PlayerInput*)playerInput)->selectLayout();
-    playerInput->setMaps((InputHandler_Maps*)&gButtonLayout);
+    InputHandler_Maps maps[3] = { { gButtonLayout, gStickLayout }, { NULL, NULL }, { NULL, NULL } };
+    playerInput->setMaps(maps);
     if (gPlayer != NULL) {
         ((PlayerInput*)playerInput)->player = gPlayer;
     }

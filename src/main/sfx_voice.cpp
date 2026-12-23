@@ -75,7 +75,7 @@ void SfxVoice::update() {
             Vec3f listener;
             if (gPlayer != NULL) {
                 if (this->sound->atPlayer != 0) {
-                    listener = *(Vec3f*)gPlayer;
+                    listener = gPlayer->pos;
                     this->source->pos = listener;
                 } else {
                     this->source->pos = *this->pos;

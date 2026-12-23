@@ -4,13 +4,13 @@
 #include "src/main/pak_note_name.h"
 #include "types/gol_stream.h"
 
-inline PakFileSystem::PakFileSystem() {
+PakFileSystem::PakFileSystem() {
     manager = NULL;
     port = 0;
     memset(&pfs, 0, sizeof(pfs));
 }
 
-inline PakFileSystem::~PakFileSystem() {
+PakFileSystem::~PakFileSystem() {
     this->detach();
 }
 
@@ -144,7 +144,7 @@ s32 PakFileSystem::deleteFileInfo(FileInfo* arg1) {
     return this->state;
 }
 
-inline void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
+void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
     this->manager = arg0;
     this->port = mode;
     if (hasInit) {
@@ -154,7 +154,7 @@ inline void PakFileSystem::attach(PakManager* arg0, s32 mode, s32 hasInit) {
     }
 }
 
-inline s32 PakFileSystem::mount() {
+s32 PakFileSystem::mount() {
     s32 success = 0;
     N64ControllerSystem* x = this->manager->system;
     N64ControllerSystem* y = x;
@@ -169,7 +169,7 @@ inline s32 PakFileSystem::mount() {
     return this->state;
 }
 
-inline s32 PakFileSystem::repair() {
+s32 PakFileSystem::repair() {
     s32 status = this->manager->system->pfsRepairId(&this->pfs);
     this->setStateFromPfsError(status);
     if (this->state == 0) {
@@ -178,7 +178,7 @@ inline s32 PakFileSystem::repair() {
     return this->state;
 }
 
-inline void PakFileSystem::setStateFromPfsError(s32 mode) {
+void PakFileSystem::setStateFromPfsError(s32 mode) {
     switch (mode) {
         case 0:
             this->state = 0;
@@ -208,11 +208,11 @@ inline void PakFileSystem::setStateFromPfsError(s32 mode) {
     }
 }
 
-inline void PakFileSystem::detach() {
+void PakFileSystem::detach() {
     this->manager = NULL;
 }
 
-inline s32 PakFileSystem::findFile(const char* path) {
+s32 PakFileSystem::findFile(const char* path) {
     char ext[4];
     char name[16];
     s32 header[2];
@@ -256,7 +256,7 @@ inline s32 PakFileSystem::findFile(const char* path) {
     return this->state;
 }
 
-inline void PakFileSystem::splitPath(const char* path, char* name, char* ext) {
+void PakFileSystem::splitPath(const char* path, char* name, char* ext) {
     memset(name, 0, 0x10);
     memset(ext, 0, 4);
 
@@ -292,7 +292,7 @@ inline void PakFileSystem::splitPath(const char* path, char* name, char* ext) {
     }
 }
 
-inline s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
+s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
     s32 outSecond;
     s32 outFirst;
     s32 status = this->manager->system->pfsNumFiles(&this->pfs, &outFirst, &outSecond);
@@ -330,7 +330,7 @@ inline s32 PakFileSystem::getFileCounts(s32* out1, s32* out2) {
     return this->state;
 }
 
-inline s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
+s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
     OSPfsState entry;
     s32 status = this->manager->system->pfsFileState(&this->pfs, arg1, &entry);
     if (status == 0) {
@@ -375,7 +375,7 @@ inline s32 PakFileSystem::getFileInfo(s32 arg1, FileInfo* info) {
     return this->state;
 }
 
-inline s32 PakFileSystem::getFreeBlocks(s32* out) {
+s32 PakFileSystem::getFreeBlocks(s32* out) {
     s32 outVal;
     s32 status = this->manager->system->pfsFreeBlocks(&this->pfs, &outVal);
     if (status == 0) {

@@ -115,7 +115,7 @@ s32 TrackObj::load(ObjectDesc* desc, s32 variant, s32 part, s32 parts) {
             vec3_set(&up2, 0.0f, 0.0f, 1.0f);
             entity->setPosition(&pos);
             entity->setOrientation(&dir, &up2);
-            entity->overrideModels[0] = (GolModelBase*)materialTable;
+            entity->overrideModels[0] = materialTable;
         }
     }
     flags |= TRACKOBJ_RADIUS_STALE;
