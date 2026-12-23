@@ -21,7 +21,7 @@ extern Trick gTricks[137];
 extern s32 gTrickCount;
 extern s32 gRidingSoundDelay;
 void Model_SwitchAnim(GolAnimatedEntity* model, s32 anim, s32 blend);
-void TrickCounter_startJump(TrickCounter* t) asm("startJump__12TrickCounter");
+void TrickCounter_startJump(TrickCounter* t) CXX_LABEL("startJump__12TrickCounter", "_ZN12TrickCounter9startJumpEv");
 // Ground points around the player that event 18 levels it on (left, right, front, back).
 extern Vec3f gPlayerRightPoint;
 extern Vec3f gPlayerLeftPoint;

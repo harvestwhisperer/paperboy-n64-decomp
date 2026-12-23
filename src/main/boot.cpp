@@ -14,9 +14,9 @@ static u8 sArgBuffer[256];
 static s32 sArgc;
 static u8* sArgv[32];
 static OSThread sIdleThread;
-static u8 sIdleStack[0x2000];
+static u8 sIdleStack[0x2000] ALIGNED(16);
 static OSThread sMainThread;
-static u8 sMainStack[0x4000];
+static u8 sMainStack[0x4000] ALIGNED(16);
 static OSMesg sPiMesgBuf[32];
 static OSMesgQueue sPiMesgQueue;
 

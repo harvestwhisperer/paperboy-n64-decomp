@@ -4,6 +4,7 @@
 #   make split   [VERSION=us|pal]          regenerate asm/ + assets/ with splat
 #   make         [VERSION=...]             build the ROM, build/<ver>/shift/ (docs/shiftable.md)
 #   make all-versions                      split + build every version
+#   make MODERN_GCC=1 [VERSION=...]        build with $(CROSS)gcc/g++, not the SN compilers, into build/<ver>-modern/
 #   make shift-check [VERSION=...]         the ROM and moved test ROMs: every address must move
 #   make boot-test [VERSION=...]           those ROMs in mupen64plus against the retail one
 #   make progress [VERSION=...]           matched/asm/library share of the code (verified build)
@@ -33,7 +34,12 @@ $(error Missing lib/libmus/src; run 'make setup')
 endif
 
 BASENAME  := paperboy.$(VERSION)
-BUILD_DIR := build/$(VERSION)
+# 1: the game and every library, libultra too, with a current GCC (README.md, "Modern GCC")
+MODERN_GCC ?= 0
+ifeq ($(filter 0 1,$(subst $() ,_,$(MODERN_GCC))),)
+$(error Unknown MODERN_GCC '$(MODERN_GCC)'; expected 0 or 1)
+endif
+BUILD_DIR := build/$(VERSION)$(if $(filter 1,$(MODERN_GCC)),-modern)
 ASM_DIR   := asm/$(VERSION)
 ASSET_DIR := assets/$(VERSION)
 CONFIG    := config/$(VERSION)
@@ -58,7 +64,7 @@ OUT_DIR := $(BUILD_DIR)$(if $(SHIFTABLE),/shift$(patsubst %,-%,$(filter-out 1,$(
 
 ROM := $(OUT_DIR)/$(BASENAME).z64
 ELF := $(OUT_DIR)/$(BASENAME).elf
-SPLAT_LD := $(BUILD_DIR)/$(BASENAME).ld
+SPLAT_LD := build/$(VERSION)/$(BASENAME).ld
 LD_SCRIPT := $(OUT_DIR)/$(BASENAME).ld
 LD_MAP := $(OUT_DIR)/$(BASENAME).map
 
@@ -101,9 +107,49 @@ C_CPPFLAGS   := -x c -D_LANGUAGE_C -P $(CPPFLAGS)
 CXX_CPPFLAGS := -x c++ -D_LANGUAGE_C_PLUS_PLUS -U__cplusplus -D__cplusplus -DF3DEX_GBI_2 $(CPPFLAGS)
 C_ASFLAGS := -EB -march=vr4300 -mtune=vr4300 -G0 --no-pad-sections -I. -Iinclude
 
+ifeq ($(MODERN_GCC),1)
+ifeq ($(SHIFTABLE),)
+$(error MODERN_GCC=1 needs a shiftable layout (SHIFTABLE=1, pad or scatter))
+endif
+CC  := $(CROSS)gcc
+CXX := $(CROSS)g++
+# the SN compilers' own macros (-undef, __GNUC__=2) are left out: this GCC defines its own
+CPPFLAGS := -nostdinc -D_MIPS_SZINT=32 -D_MIPS_SZLONG=32 -D_MIPSEB -DMODERN_GCC \
+            -D$(VERSION_DEFINE_$(VERSION)) -DBUILD_VERSION=VERSION_J -Iinclude -I. -Iultralib/include
+C_CPPFLAGS   := -D_LANGUAGE_C $(CPPFLAGS)
+CXX_CPPFLAGS := -nostdinc++ -D_LANGUAGE_C_PLUS_PLUS -DF3DEX_GBI_2 $(CPPFLAGS)
+MODERN_FLAGS := -O2 -G0 -EB -march=vr4300 -mtune=vr4300 -mfix4300 -mabi=32 -mgp32 -mfp32 \
+                -mno-abicalls -fno-PIC -mno-shared -ffreestanding -fno-builtin -funsigned-char
+# The code was written for a 1998 compiler and depends on what later ones treat as undefined.
+MODERN_FLAGS += -fno-strict-aliasing -fwrapv -fno-aggressive-loop-optimizations -fno-delete-null-pointer-checks
+# Keep variables and functions in source order, as the SN compiler does
+MODERN_FLAGS += -fno-toplevel-reorder
+# Don't merge neighbouring 8/16-bit accesses into 32-bit ones: a cast to a stricter type can
+# make the merged address misaligned, which the console doesn't tolerate (emulators do)
+MODERN_FLAGS += -fno-store-merging
+# Don't turn the loops in memcpy/memset-style functions into calls to themselves
+MODERN_FLAGS += -fno-tree-loop-distribute-patterns
+# Give uninitialized locals a fixed value: the SN build relies on what registers happen to hold.
+# Falling off the end of a non-void function is the same problem.
+MODERN_FLAGS += -ftrivial-auto-var-init=zero -Werror=return-type
+# Same division by zero check as the SN compiler (break instead of teq)
+MODERN_FLAGS += -mdivide-breaks
+# Keep strings in .rodata, which tools/shift_check.py compares section by section
+MODERN_FLAGS += -fno-merge-constants
+MODERN_FLAGS += -Wall -Wno-unused-variable -Wno-unused-but-set-variable -Wno-parentheses -Wno-missing-braces \
+                -Wno-sign-compare
+MODERN_CFLAGS   := -std=gnu89 $(MODERN_FLAGS) -Werror=implicit-function-declaration
+# No C++ runtime: constructors and destructors run from the lists tools/shift_ld.py builds; an
+# allocation can return NULL (-fcheck-new)
+MODERN_CXXFLAGS := -std=gnu++98 $(MODERN_FLAGS) -fno-exceptions -fno-rtti -fno-threadsafe-statics \
+                   -fno-use-cxa-atexit -fcheck-new -Wno-write-strings -Wno-delete-non-virtual-dtor
+# the SDK's n_loadParam ends without its return value, which no caller reads
+$(BUILD_DIR)/lib/n_audio/src/n_load.o: MODERN_CFLAGS += -Wno-error=return-type
+endif
+
 # ---------------------------------------------------------------- sources
 # Every object the splat-generated linker script links (asm, bins in any subdirectory).
-O_FILES := $(sort $(shell grep -oE '$(BUILD_DIR)/[^ ()]+\.o' $(SPLAT_LD) 2>/dev/null))
+O_FILES := $(patsubst build/$(VERSION)/%,$(BUILD_DIR)/%,$(sort $(shell grep -oE 'build/$(VERSION)/[^ ()]+\.o' $(SPLAT_LD) 2>/dev/null)))
 ifneq ($(SHIFTABLE),)
 O_FILES := $(filter-out $(BUILD_DIR)/$(ASM_DIR)/data/pad/% $(BUILD_DIR)/$(ASM_DIR)/data/link/% \
              $(BUILD_DIR)/$(ASSET_DIR)/romfill.o,$(O_FILES))
@@ -151,8 +197,17 @@ $(SPLAT_LD):
 $(BUILD_DIR)/lib/libmus/src/%.o: C_CPPFLAGS += -Ilib/libmus/src -Iultralib/include/PR -DSUPPORT_NAUDIO
 # n_audio: the n_gaudio_sc source (its makefile says -O3; -O2 is what matches)
 $(BUILD_DIR)/lib/n_audio/src/%.o: C_CPPFLAGS += -Ilib/n_audio/src -Iultralib/include/PR \
-                                               -Iultralib/include/compiler/gcc -DN_MICRO
+                                               -Iultralib/include/compiler/$(if $(filter 1,$(MODERN_GCC)),modern_gcc,gcc) -DN_MICRO
 
+ifeq ($(MODERN_GCC),1)
+$(BUILD_DIR)/%.o: %.c Makefile
+	@mkdir -p $(dir $@)
+	$(CC) $(C_CPPFLAGS) $(MODERN_CFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -c -o $@ $<
+
+$(BUILD_DIR)/%.o: %.cpp Makefile
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXX_CPPFLAGS) $(MODERN_CXXFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -c -o $@ $<
+else
 $(BUILD_DIR)/%.o: %.c $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s) Makefile
 	@mkdir -p $(dir $@)
 	$(CPP) $(C_CPPFLAGS) -MMD -MP -MT $@ -MF $(@:.o=.d) -o $(@:.o=.i) $<
@@ -167,14 +222,25 @@ $(BUILD_DIR)/%.o: %.cpp $$(wildcard $(ASM_DIR)/nonmatchings/$$*/*.s) Makefile
 	$(CC1PL) $(call cflags_for,$<) $(@:.o=.ii) -o $(@:.o=.cc.s) 2> $(@:.o=.err); s=$$?; cat $(@:.o=.err) >&2; \
 	    if grep -q "implicit declaration" $(@:.o=.err); then echo "$<: call to an undeclared function" >&2; exit 1; fi; exit $$s
 	$(ASN64) $(AS) $(@:.o=.cc.s) $(C_ASFLAGS) -o $@
+endif
 
 # libultra (splat segment type `ultralib`): the members of ultralib's 2.0J libgultra_rom archive
+ifeq ($(MODERN_GCC),1)
+ULTRALIB_A := ultralib/build/modern/J/libgultra_rom/libgultra_rom.a
+$(ULTRALIB_A): tools/setup/setup_ultralib.sh
+	@env -u VERSION -u MAKEFLAGS -u MFLAGS -u MAKELEVEL CROSS=$(CROSS) tools/setup/setup_ultralib.sh modern
+	@touch $@
+$(BUILD_DIR)/lib/libultra/src/%.o: $(ULTRALIB_A)
+	@mkdir -p $(dir $@)
+	$(CROSS)ar p $(ULTRALIB_A) $(notdir $*).o > $@
+else
 ULTRALIB_A := ultralib/build/J/libgultra_rom/libgultra_rom.a
 $(ULTRALIB_A):
 	@echo "Missing $(ULTRALIB_A); run tools/setup/setup_ultralib.sh" && false
 $(BUILD_DIR)/lib/libultra/src/%.o: $(ULTRALIB_A) tools/lib_member.py
 	@mkdir -p $(dir $@)
 	$(PYTHON) tools/lib_member.py $(ULTRALIB_A) $(notdir $*).o $@
+endif
 
 $(BUILD_DIR)/%.o: %.s
 	@mkdir -p $(dir $@)
@@ -207,7 +273,7 @@ all: $(ROM)
 
 # written again only when it changes
 $(LD_SCRIPT): $(SPLAT_LD) $(O_FILES) FORCE
-	$(PYTHON) tools/shift_ld.py $(VERSION) $(OUT_DIR) $(SHIFT_ARGS_$(SHIFTABLE))
+	$(PYTHON) tools/shift_ld.py $(VERSION) $(OUT_DIR) $(SHIFT_ARGS_$(SHIFTABLE)) $(if $(filter 1,$(MODERN_GCC)),--build $(BUILD_DIR))
 $(OUT_DIR)/link_lists.s: $(LD_SCRIPT)
 $(OUT_DIR)/link_lists.o: $(OUT_DIR)/link_lists.s
 	$(AS) $(ASFLAGS) -o $@ $<
@@ -224,14 +290,14 @@ endif
 shift-check:
 	@$(MAKE) --no-print-directory VERSION=$(VERSION) SHIFTABLE=1
 	@$(MAKE) --no-print-directory -j2 $(foreach l,pad scatter,shiftable-$(VERSION)-$(l))
-	$(PYTHON) tools/shift_check.py $(VERSION) --base shift
+	$(PYTHON) tools/shift_check.py $(VERSION) --base shift --build $(BUILD_DIR)
 shiftable-$(VERSION)-%:
 	@$(MAKE) --no-print-directory VERSION=$(VERSION) SHIFTABLE=$*
 
 # the retail ROM and the shiftable ones play the same inputs (needs mupen64plus and Pillow)
 boot-test: shift-check
-	$(PYTHON) tools/emu/boot_test.py -v $(VERSION)
-	$(PYTHON) tools/emu/boot_test.py -v $(VERSION) --no-pak shift
+	$(PYTHON) tools/emu/boot_test.py -v $(VERSION) --build $(BUILD_DIR)
+	$(PYTHON) tools/emu/boot_test.py -v $(VERSION) --build $(BUILD_DIR) --no-pak shift
 
 all-versions:
 	$(PYTHON) tools/atlas/atlas.py gen

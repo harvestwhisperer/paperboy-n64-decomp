@@ -34,7 +34,7 @@ static OSMesg gAudioThreadMsgBuf[16];
 static OSMesgQueue gAudioSyncMQ;
 static OSMesg gAudioSyncMsgBuf[1];
 static OSThread gAudioThread;
-static u8 gAudioThreadStack[1024];
+static u8 gAudioThreadStack[1024] ALIGNED(16);
 
 MusAudioDriver::MusAudioDriver() {
     this->clear();

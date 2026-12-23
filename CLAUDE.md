@@ -40,6 +40,7 @@ make progress                               # matched/library share of the code 
 make SHIFTABLE=1 VERSION=us                 # the shiftable ROM (docs/shiftable.md)
 make shift-check VERSION=us                 # moved layouts: every address must move
 make boot-test VERSION=us                   # and play like the retail ROM in mupen64plus
+make MODERN_GCC=1 VERSION=us                # dev-qol: with $(CROSS)gcc/g++, into build/us-modern/ (docs/qol.md)
 make assets                                 # convert the archive's files to assets/extract/
 make assets-check                           # round trip: convert, rebuild, same bytes
 ```

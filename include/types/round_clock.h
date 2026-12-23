@@ -72,7 +72,7 @@ class RoundClock {
     void stop();
     void startEnding(); // the round has ended: stops the clock and starts the closing camera moves
     // The same function as game_session_clock calls it, with an argument it ignores.
-    void startEnding(GameSession* unused) asm("startEnding__10RoundClock");
+    void startEnding(GameSession* unused) CXX_LABEL("startEnding__10RoundClock", "_ZN10RoundClock11startEndingEv");
     void release();
     void unqueue(TimedEvent* event);
     void fireDueEvents(u32 dt);

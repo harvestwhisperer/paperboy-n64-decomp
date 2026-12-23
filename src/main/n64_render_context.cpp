@@ -38,9 +38,9 @@ u32 gDisplayListSize;
 Mtx gOrthoMtx;
 
 // The RSP task's stack, command fifo and yield buffer.
-static u64 sRspDramStack[0x400 / 8];
-static u64 sRspFifoBuffer[0x20000 / 8];
-static u64 sRspYieldBuffer[0xC00 / 8];
+static u64 sRspDramStack[0x400 / 8] ALIGNED(16);
+static u64 sRspFifoBuffer[0x20000 / 8] ALIGNED(16);
+static u64 sRspYieldBuffer[0xC00 / 8] ALIGNED(16);
 // The pre-NMI thread and the queue its messages come on.
 static OSMesgQueue sPreNmiMsgQueue;
 static OSMesg sPreNmiMsgBuf[16];

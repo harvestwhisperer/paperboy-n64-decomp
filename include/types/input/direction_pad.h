@@ -32,7 +32,8 @@ class DirectionPad : public DirectionPad_Base {
     virtual ~DirectionPad();
 #if defined(VERSION_PAL)
 #else
-    virtual void vfunc5() asm("drawImageRegion__18N64OffscreenDevicePvfllllllll");
+    virtual void vfunc5() CXX_LABEL("drawImageRegion__18N64OffscreenDevicePvfllllllll",
+                                     "_ZN18N64OffscreenDevice15drawImageRegionEPvfllllllll");
 #endif
 
     DirectionPad();

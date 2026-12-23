@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the linker script of a shiftable build from splat's: the layout follows the content.
 
-    tools/shift_ld.py VERSION OUTDIR [--pad N] [--scatter SEED]
+    tools/shift_ld.py VERSION OUTDIR [--pad N] [--scatter SEED] [--build DIR]
 
 Reads build/<ver>/paperboy.<ver>.ld and the built objects; writes OUTDIR/paperboy.<ver>.ld and
 OUTDIR/link_lists.s. Against splat's script:
@@ -19,6 +19,10 @@ Test layouts: --pad inserts N bytes at the start of every section class of every
 --scatter also puts 0 or 0x10 bytes, by the seed, in front of every object section, so that
 neighbours do not keep their distance. Larger gaps would test the heap instead: the game has little
 RAM to spare (docs/shiftable.md).
+
+--build DIR: link the objects a current GCC built in DIR (MODERN_GCC=1). Each inline function and
+vtable is a section of its own there, taken with its object's, and a file's constructor and
+destructor functions are local: their lists are the objects' `.init_array` and `.fini_array`.
 """
 from __future__ import annotations
 
@@ -64,19 +68,41 @@ def link_lists(objects: list[str]) -> dict[str, list[str]]:
     return out
 
 
+def array_lists(seg: str, kind: str, syms: list[tuple[str, str, str]], objects: list[str],
+                outdir: Path) -> list[str]:
+    """The script lines of a segment's list(s) for a current GCC's objects: each object's pointer
+    in a 0x10-byte slot (SUBALIGN). seg2's place stands for both of its lists."""
+    names = {p: n for n, p, o in syms if o == seg}
+    out = []
+    for k in ("ctors", "dtors") if seg != "main" else (kind,):
+        out += ["        . = ALIGN(16);", f"        {names[k]} = .;"]
+        for obj in (o for o in objects if f"/{seg}/" in o):
+            out.append(f"        {obj}({'.init_array .init_array.*' if k == 'ctors' else '.fini_array .fini_array.*'});")
+        if k == "ctors":
+            out += [f"        {outdir}/link_lists.o(.rodata.{f});" for f in sorted(NAMED_CTORS) if seg == "seg2"]
+        if k == "dtors":
+            out += ["        . = ALIGN(16);", f"        {names['dtors_end']} = .;"]
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("version")
     ap.add_argument("outdir", type=Path)
     ap.add_argument("--pad", type=lambda x: int(x, 0), default=0)
     ap.add_argument("--scatter", type=int)
+    ap.add_argument("--build")
     a = ap.parse_args()
     if a.pad % 0x10:
         sys.exit("--pad: a multiple of 0x10 (the segments are loaded by 0x10-aligned DMAs)")
     rng = random.Random(a.scatter)
-    src = (ROOT / f"build/{a.version}/paperboy.{a.version}.ld").read_text().splitlines()
+    src = (ROOT / f"build/{a.version}/paperboy.{a.version}.ld").read_text()
+    if a.build:
+        src = src.replace(f"build/{a.version}/", f"{a.build}/")
+    src = src.splitlines()
 
     syms = places()
+    all_objects = [m[1] for ln in src if (m := re.match(r"^\s+(build/\S+\.o)\(\.text\);$", ln))]
     objects: dict[str, list[str]] = {}
     out: list[str] = []
     seg = None      # code segment whose output section (or .bss) this line is in
@@ -99,12 +125,14 @@ def main() -> int:
         m = re.match(r"^\s+(build/\S+\.o)\((\.\w+)\);$", ln)
         if m and seg:
             obj, sect = m[1], m[2]
-            rel = re.sub(r"^build/\w+/(asm/\w+/data/)?", "", obj).removesuffix(".o")
+            rel = re.sub(r"^build/[\w-]+/(asm/\w+/data/)?", "", obj).removesuffix(".o")
             if rel.startswith("pad/"):
                 continue
             if rel.startswith("link/"):
                 kind = rel.split("_")[-1].split(".")[0]
-                if sect == ".rodata":
+                if sect == ".rodata" and a.build:
+                    out += array_lists(seg, kind, syms, all_objects, a.outdir)
+                elif sect == ".rodata":
                     out.append(f"        {a.outdir}/link_lists.o(.rodata.{seg}_{kind});")
                     if seg != "main":  # seg2's object stands for both lists (its destructor list is empty)
                         out.append(f"        {a.outdir}/link_lists.o(.rodata.{seg}_dtors);")
@@ -113,6 +141,8 @@ def main() -> int:
                 objects.setdefault(seg, []).append(obj)
             if a.scatter is not None:
                 out.append(f"        . = ALIGN(16) + 0x{rng.randrange(2) * 0x10:X};")
+            if a.build:
+                ln = ln.replace(f"({sect})", f"({sect} {sect}.*)")
             out.append(ln)
             continue
         m = re.match(r"^\s+(\w+)_(RODATA|TEXT|DATA|BSS)_(START|END) = \.;$", ln)
@@ -123,7 +153,9 @@ def main() -> int:
             out.append(f"        . += 0x{a.pad:X};")
 
     lists = [".section .rodata, \"a\""]
-    for s in CODE_SEGMENTS:
+    for f in sorted(NAMED_CTORS) if a.build else ():
+        lists += [f".section .rodata.{f}, \"a\"", ".balign 16", f"    .word {f}, 0, 0, 0"]
+    for s in () if a.build else CODE_SEGMENTS:
         fns = link_lists(objects[s])
         names = {p: n for n, p, o in syms if o == s}
         if not names:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Play the same inputs on the retail ROM and on shiftable ones, and compare their screenshots.
 
-    tools/emu/boot_test.py [-v VERSION] [-s SCRIPT] [--no-pak] [LAYOUT ...]    (default: every shift layout)
+    tools/emu/boot_test.py [-v VERSION] [--build DIR] [-s SCRIPT] [--no-pak] [LAYOUT ...]    (default: every shift layout)
 
 Runs mupen64plus without a window, one process per ROM side by side, each on one core with its own
 save and config folders. SCRIPT (tools/emu/boot.input) is the button script that input_script.c
@@ -65,6 +65,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-v", "--version", default="us")
     ap.add_argument("-s", "--script", type=Path, default=ROOT / "tools/emu/boot.input")
+    ap.add_argument("--build", type=Path, help="the build folder (default: build/<ver>)")
     ap.add_argument("layouts", nargs="*", default=["shift", "shift-pad", "shift-scatter"],
                     help="`none`: the retail ROM alone")
     ap.add_argument("--no-pak", action="store_true", help="4 MiB of RAM: a console without the Expansion Pak")
@@ -72,7 +73,7 @@ def main() -> int:
     if not PLUGIN.exists() or PLUGIN.stat().st_mtime < SRC.stat().st_mtime:
         PLUGIN.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-o", str(PLUGIN), str(SRC), "-ldl"], check=True)
-    base = ROOT / "build" / a.version
+    base = ROOT / (a.build or f"build/{a.version}")
     name = f"paperboy.{a.version}.z64"
     roms = {"retail": ROOT / BASEROMS[a.version], **{la: base / la / name for la in a.layouts if la != "none"}}
     cores = sorted(os.sched_getaffinity(0))[-len(roms):]

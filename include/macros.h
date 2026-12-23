@@ -19,6 +19,21 @@
 /* x rounded up to a multiple of n (a power of two). */
 #define ALIGN_UP(x, n) (((u32)(x) + ((n) - 1)) & ~((n) - 1))
 
+/* An asm label for a C++ function: its name as mangled by the SN compiler and by a modern one. */
+#ifdef MODERN_GCC
+#define CXX_LABEL(sn, itanium) asm(itanium)
+#else
+#define CXX_LABEL(sn, itanium) asm(sn)
+#endif
+
+/* Aligns a variable that hardware reads or writes. The SN build already places these well
+   enough, and its assembler step has no use for the attribute. */
+#ifdef MODERN_GCC
+#define ALIGNED(n) __attribute__((aligned(n)))
+#else
+#define ALIGNED(n)
+#endif
+
 /* osGetTime ticks (the CPU counter) in a millisecond. */
 #define TICKS_PER_MSEC (OS_CPU_COUNTER / 1000)
 

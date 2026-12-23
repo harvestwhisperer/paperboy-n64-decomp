@@ -35,6 +35,13 @@ ROMs are not included and must never be committed.
 
 Modding is supported via the dev (basic shiftability with no code changes) and dev-qol branches.
 
+### Modern GCC
+
+On `dev-qol`, `make MODERN_GCC=1 [VERSION=pal]` compiles the game and every library, libultra too,
+with the system's `mips-linux-gnu-gcc` and `mips-linux-gnu-g++` instead of the SN and KMC compilers.
+The ROM goes to `build/<version>-modern/shift/`, next to the normal build. Run `make split` for the
+version first. Tested with GCC 14.2, in mupen64plus only: not on a console yet.
+
 ## Layout
 
 - `docs/engine.md` — **start here**: how the game and its asset files work, and a first edit

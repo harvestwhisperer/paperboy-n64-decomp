@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check that moved ROMs moved every address: nothing in the code or data is hard-coded.
 
-    tools/shift_check.py VERSION [--base LAYOUT] [LAYOUT ...]
+    tools/shift_check.py VERSION [--base LAYOUT] [--build DIR] [LAYOUT ...]
         (layouts: shift shift-pad shift-scatter)
     --base: compare with this layout, not the matching build (for a branch whose code has changed)
+    --build: the build folder, if not build/<ver>
     -v: list the %lo relocations whose %hi was not found
 
 Compares the matching build (build/<ver>/; or --base) with each shiftable layout (build/<ver>/<layout>/,
@@ -31,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CROSS = "mips-linux-gnu-"
 LAYOUTS = ("shift", "shift-pad", "shift-scatter")
-SECTION = re.compile(r"^ (\.text|\.data|\.rodata|\.bss)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o)$", re.M)
+SECTION = re.compile(r"^ (\.(?:text|data|rodata|bss|init_array|fini_array)(?:\.\S+)?)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.o)$", re.M)
 KNOWN: dict[tuple[str, int], str] = {}
 
 
@@ -41,11 +42,12 @@ def run(*cmd: str) -> str:
 
 class Build:
     def __init__(self, ver: str, layout: str = ""):
-        base = ROOT / "build" / ver / layout
+        base = ROOT / BUILD / layout
         self.rom = (base / f"paperboy.{ver}.z64").read_bytes()
         text = (base / f"paperboy.{ver}.map").read_text()
-        text = re.sub(r"^( \.\w+)\n\s+", r"\1 ", text, flags=re.M)
-        self.sections = {(o, s): (int(a, 16), int(n, 16)) for s, a, n, o in SECTION.findall(text) if int(n, 16)}
+        text = re.sub(r"^( \.\S+)\n\s+", r"\1 ", text, flags=re.M)
+        self.sections = {(o, s): (int(a, 16), int(n, 16)) for s, a, n, o in SECTION.findall(text)
+                         if int(n, 16) and int(a, 16)}  # at 0: a second copy of an inline function, dropped
         elf = str(base / f"paperboy.{ver}.elf")
         self.syms = {}
         for ln in run(f"{CROSS}nm", elf).splitlines():
@@ -104,6 +106,9 @@ def pair_hi(words: list[int], rels: dict[int, tuple[str, str]], i: int) -> int |
 
 def lui_address(words: list[int], i: int) -> int | None:
     """The address a `lui` builds, if the first instruction that reads its register completes one."""
+    before = words[i - 1] if i else 0
+    if before >> 16 == 0x1000 or before >> 26 == 2 or before & 0xFC1FFFFF == 8:
+        return None  # in the delay slot of a jump: what follows does not run next
     reg, upper = words[i] >> 16 & 31, (words[i] & 0xFFFF) << 16
     for w in words[i + 1:i + 24]:
         op, rs, rt, rd = w >> 26, w >> 21 & 31, w >> 16 & 31, w >> 11 & 31
@@ -157,10 +162,11 @@ def check(ver: str, old: Build, layout: str) -> int:
             problems.append(f"{where}: {text}")
 
     for (obj, sect), (a, n) in sorted(old.sections.items(), key=lambda kv: kv[1][0]):
-        if sect == ".bss" or not lo <= a < hi or (obj, sect) not in new.sections:
+        if sect.startswith(".bss") or not lo <= a < hi or (obj, sect) not in new.sections:
             continue
         b, n2 = new.sections[(obj, sect)]
-        rel = obj.split(f"build/{ver}/", 1)[1]
+        rel = obj.split(f"{BUILD}/", 1)[1]
+        text = sect.startswith(".text")
         if n != n2:
             problems.append(f"{rel}({sect}): size 0x{n:X} -> 0x{n2:X}")
             continue
@@ -176,11 +182,11 @@ def check(ver: str, old: Build, layout: str) -> int:
                     problem(where, f"{w:08X} -> {v:08X} without a relocation", key)
                 elif rsp:
                     continue
-                elif sect != ".text" and w in symbols:
+                elif not text and w in symbols:
                     problem(where, f"{w:08X} is the address of a symbol, without a relocation", key)
-                elif sect == ".text" and w >> 26 in (2, 3) and in_object((w & 0x3FFFFFF) << 2 | 0x80000000):
+                elif text and w >> 26 in (2, 3) and in_object((w & 0x3FFFFFF) << 2 | 0x80000000):
                     problem(where, f"{w:08X} jumps to a fixed address, without a relocation", key)
-                elif sect == ".text" and w >> 26 == 0x0F and lo >> 16 <= w & 0xFFFF <= hi >> 16:
+                elif text and w >> 26 == 0x0F and lo >> 16 <= w & 0xFFFF <= hi >> 16:
                     t = lui_address(ws, i)
                     if t is not None and in_object(t):
                         problem(where, f"a lui builds {t:08X}, inside an object, without a relocation", key)
@@ -223,6 +229,7 @@ def check(ver: str, old: Build, layout: str) -> int:
 
 
 VERBOSE = "-v" in sys.argv
+BUILD = ""  # the build folder, from the root
 ANCHORS = {ln.split("\t")[0] for ln in (ROOT / "config/shift_syms.tsv").read_text().splitlines()[1:]}
 
 
@@ -234,6 +241,12 @@ def main() -> int:
     if "--base" in args:
         i = args.index("--base")
         base = args[i + 1]
+        del args[i:i + 2]
+    global BUILD
+    BUILD = f"build/{sys.argv[1]}"
+    if "--build" in args:
+        i = args.index("--build")
+        BUILD = args[i + 1]
         del args[i:i + 2]
     old = Build(sys.argv[1], base)
     return 1 if sum([check(sys.argv[1], old, la) for la in args or LAYOUTS if la != base]) else 0
